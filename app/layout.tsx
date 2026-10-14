@@ -7,6 +7,7 @@ import { AuthProvider } from "@/components/AuthContext";
 import { LocationProvider } from "@/components/LocationContext";
 import { Navbar } from "@/components/Navbar";
 import { MobileNav } from "@/components/MobileNav";
+import { Logo } from "@/components/Logo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,8 +38,11 @@ export const metadata: Metadata = {
   publisher: "KhujeDekho",
   manifest: "/manifest.json",
   icons: {
-    icon: "/favicon.ico",
-    apple: "/icons/icon-192x192.png",
+    icon: [
+      { url: "/logo-icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico" }
+    ],
+    apple: "/logo-icon.svg",
   },
   openGraph: {
     title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
@@ -82,10 +86,8 @@ export default function RootLayout({
             <footer className="hidden md:block border-t border-zinc-200/80 bg-white py-10 dark:border-zinc-800 dark:bg-zinc-950">
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                  <div className="md:col-span-2">
-                    <span className="text-lg font-black text-emerald-800 dark:text-emerald-400">
-                      খোলা আছে? (KholaAche)
-                    </span>
+                  <div className="md:col-span-2 space-y-2">
+                    <Logo size="lg" />
                     <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400 max-w-sm">
                       বাংলাদেশের মানুষের সময় বাঁচাতে স্থানীয় দোকান, মার্কেট, ফার্মেসি ও সেবাদাতাদের রিয়েল-টাইম খোলার সময় ও ছুটির তথ্য এক ক্লিকেই।
                     </p>
@@ -117,6 +119,7 @@ export default function RootLayout({
                       <li><a href="/add-business" className="hover:text-emerald-600">নতুন দোকান যোগ করুন</a></li>
                       <li><a href="/owner/dashboard" className="hover:text-emerald-600">দোকান মালিক পোর্টাল</a></li>
                       <li><a href="/admin" className="hover:text-emerald-600">অ্যাডমিন ড্যাশবোর্ড</a></li>
+                      <li><a href="/brand" className="hover:text-emerald-600 font-bold text-emerald-700 dark:text-emerald-400">লোগো ও ব্র্যান্ড কিট 🎨</a></li>
                     </ul>
                   </div>
                 </div>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useAuth } from "./AuthContext";
+import { Logo } from "./Logo";
 import {
   Search,
   Bookmark,
@@ -52,19 +53,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <div className="flex items-center gap-6">
-          <Link href="/" className="group flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-              <Store className="h-5 w-5" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-tight text-emerald-950 dark:text-emerald-400 font-sans">
-                {lang === "bn" ? "খুঁজে দেখো" : "KhujeDekho"}
-              </span>
-              <span className="text-[10px] -mt-1 font-medium text-emerald-600 dark:text-emerald-500">
-                {lang === "bn" ? "সঠিক সময়ে সঠিক ঠিকানায়" : "Right Time, Right Place"}
-              </span>
-            </div>
-          </Link>
+          <Logo size="md" />
 
           {/* Desktop Search input in Navbar */}
           <form
