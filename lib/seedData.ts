@@ -1,0 +1,524 @@
+// lib/seedData.ts - Realistic Bangladesh Seed Data for KholaAche
+import { Division, District, Area, Category, Holiday, Business, OpeningHourSlot, SpecialHour, User, TransitInfo } from "./types";
+import bcrypt from "bcryptjs";
+
+// Salt password helper
+export function hashPass(password: string): string {
+  return bcrypt.hashSync(password, 10);
+}
+
+export const initialUsers: User[] = [
+  {
+    id: "usr-admin-1",
+    name: "Admin KholaAche",
+    email: "admin@kholaache.com",
+    passwordHash: hashPass("admin123"),
+    role: "ADMIN",
+    phone: "01711000000",
+    avatar: "/avatars/admin.png",
+    contributionCount: 154,
+    reputationScore: 100,
+    isVerified: true,
+    createdAt: "2026-01-01T00:00:00.000Z",
+  },
+  {
+    id: "usr-owner-1",
+    name: "Aarong Store Manager",
+    email: "owner@aarong.com",
+    passwordHash: hashPass("owner123"),
+    role: "OWNER",
+    phone: "01819000000",
+    avatar: "/avatars/owner.png",
+    contributionCount: 42,
+    reputationScore: 85,
+    isVerified: true,
+    createdAt: "2026-01-15T00:00:00.000Z",
+  },
+  {
+    id: "usr-contributor-1",
+    name: "Tanvir Ahmed",
+    email: "user@kholaache.com",
+    passwordHash: hashPass("user123"),
+    role: "USER",
+    phone: "01912000000",
+    avatar: "/avatars/user.png",
+    contributionCount: 68,
+    reputationScore: 78,
+    isVerified: true,
+    createdAt: "2026-02-01T00:00:00.000Z",
+  },
+];
+
+export const initialDivisions: Division[] = [
+  { id: "div-dhaka", name: "Dhaka", banglaName: "ঢাকা", slug: "dhaka" },
+  { id: "div-chattogram", name: "Chattogram", banglaName: "চট্টগ্রাম", slug: "chattogram" },
+  { id: "div-sylhet", name: "Sylhet", banglaName: "সিলেট", slug: "sylhet" },
+  { id: "div-rajshahi", name: "Rajshahi", banglaName: "রাজশাহী", slug: "rajshahi" },
+  { id: "div-khulna", name: "Khulna", banglaName: "খুলনা", slug: "khulna" },
+  { id: "div-barishal", name: "Barishal", banglaName: "বরিশাল", slug: "barishal" },
+  { id: "div-rangpur", name: "Rangpur", banglaName: "রংপুর", slug: "rangpur" },
+  { id: "div-mymensingh", name: "Mymensingh", banglaName: "ময়মনসিংহ", slug: "mymensingh" },
+];
+
+export const initialDistricts: District[] = [
+  { id: "dist-dhaka", divisionId: "div-dhaka", name: "Dhaka", banglaName: "ঢাকা", slug: "dhaka" },
+  { id: "dist-gazipur", divisionId: "div-dhaka", name: "Gazipur", banglaName: "গাজীপুর", slug: "gazipur" },
+  { id: "dist-narayanganj", divisionId: "div-dhaka", name: "Narayanganj", banglaName: "নারায়ণগঞ্জ", slug: "narayanganj" },
+  { id: "dist-chattogram", divisionId: "div-chattogram", name: "Chattogram", banglaName: "চট্টগ্রাম", slug: "chattogram" },
+  { id: "dist-coxsbazar", divisionId: "div-chattogram", name: "Cox's Bazar", banglaName: "কক্সবাজার", slug: "coxs-bazar" },
+  { id: "dist-sylhet", divisionId: "div-sylhet", name: "Sylhet", banglaName: "সিলেট", slug: "sylhet" },
+  { id: "dist-rajshahi", divisionId: "div-rajshahi", name: "Rajshahi", banglaName: "রাজশাহী", slug: "rajshahi" },
+  { id: "dist-khulna", divisionId: "div-khulna", name: "Khulna", banglaName: "খুলনা", slug: "khulna" },
+  { id: "dist-barishal", divisionId: "div-barishal", name: "Barishal", banglaName: "বরিশাল", slug: "barishal" },
+  { id: "dist-rangpur", divisionId: "div-rangpur", name: "Rangpur", banglaName: "রংপুর", slug: "rangpur" },
+  { id: "dist-mymensingh", divisionId: "div-mymensingh", name: "Mymensingh", banglaName: "ময়মনসিংহ", slug: "mymensingh" },
+];
+
+export const initialAreas: Area[] = [
+  // Dhaka Areas
+  { id: "area-dhanmondi", districtId: "dist-dhaka", name: "Dhanmondi", banglaName: "ধানমন্ডি", slug: "dhanmondi" },
+  { id: "area-gulshan", districtId: "dist-dhaka", name: "Gulshan", banglaName: "গুলশান", slug: "gulshan" },
+  { id: "area-banani", districtId: "dist-dhaka", name: "Banani", banglaName: "বনানী", slug: "banani" },
+  { id: "area-uttara", districtId: "dist-dhaka", name: "Uttara", banglaName: "উত্তরা", slug: "uttara" },
+  { id: "area-mirpur", districtId: "dist-dhaka", name: "Mirpur", banglaName: "মিরপুর", slug: "mirpur" },
+  { id: "area-newmarket", districtId: "dist-dhaka", name: "New Market", banglaName: "নিউ মার্কেট", slug: "new-market" },
+  { id: "area-panthapath", districtId: "dist-dhaka", name: "Panthapath", banglaName: "পান্থপথ", slug: "panthapath" },
+  { id: "area-motijheel", districtId: "dist-dhaka", name: "Motijheel", banglaName: "মতিঝিল", slug: "motijheel" },
+  { id: "area-olddhaka", districtId: "dist-dhaka", name: "Old Dhaka", banglaName: "পুরান ঢাকা", slug: "old-dhaka" },
+  { id: "area-kalabagan", districtId: "dist-dhaka", name: "Kalabagan", banglaName: "কলাবাগান", slug: "kalabagan" },
+  { id: "area-elephantroad", districtId: "dist-dhaka", name: "Elephant Road", banglaName: "এলিফ্যান্ট রোড", slug: "elephant-road" },
+  { id: "area-bashundhara", districtId: "dist-dhaka", name: "Bashundhara R/A", banglaName: "বসুন্ধরা আ/এ", slug: "bashundhara-ra" },
+  { id: "area-lalbagh", districtId: "dist-dhaka", name: "Lalbagh", banglaName: "লালবাগ", slug: "lalbagh" },
+  { id: "area-shahbagh", districtId: "dist-dhaka", name: "Shahbagh", banglaName: "শাহবাগ", slug: "shahbagh" },
+  { id: "area-farmgate", districtId: "dist-dhaka", name: "Farmgate / Tejgaon", banglaName: "ফার্মগেট / তেজগাঁও", slug: "farmgate" },
+  { id: "area-mohammadpur", districtId: "dist-dhaka", name: "Mohammadpur", banglaName: "মোহাম্মদপুর", slug: "mohammadpur" },
+  { id: "area-airport", districtId: "dist-dhaka", name: "Airport / Kurmitola", banglaName: "বিমানবন্দর / কুর্মিটোলা", slug: "airport" },
+  { id: "area-agargaon", districtId: "dist-dhaka", name: "Agargaon", banglaName: "আগারগাঁও", slug: "agargaon" },
+  { id: "area-badda", districtId: "dist-dhaka", name: "Badda / Rampura", banglaName: "বাড্ডা / রামপুরা", slug: "badda" },
+  { id: "area-segunbagicha", districtId: "dist-dhaka", name: "Segunbagicha", banglaName: "সেগুনবাগিচা", slug: "segunbagicha" },
+  { id: "area-khilgaon", districtId: "dist-dhaka", name: "Khilgaon / Malibagh", banglaName: "খিলগাঁও / মালিবাগ", slug: "khilgaon" },
+  { id: "area-savar", districtId: "dist-dhaka", name: "Savar", banglaName: "সাভার", slug: "savar" },
+  { id: "area-keraniganj", districtId: "dist-dhaka", name: "Keraniganj", banglaName: "কেরানীগঞ্জ", slug: "keraniganj" },
+  // Chattogram Areas
+  { id: "area-agrabad", districtId: "dist-chattogram", name: "Agrabad", banglaName: "আগ্রাবাদ", slug: "agrabad" },
+  { id: "area-gec", districtId: "dist-chattogram", name: "GEC Circle", banglaName: "জিইসি মোড়", slug: "gec-circle" },
+  { id: "area-nasirabad", districtId: "dist-chattogram", name: "Nasirabad", banglaName: "নাসিরাবাদ", slug: "nasirabad" },
+  { id: "area-chawkbazar-ctg", districtId: "dist-chattogram", name: "Chawkbazar", banglaName: "চকবাজার", slug: "chawkbazar-ctg" },
+  // Sylhet Areas
+  { id: "area-zindabazar", districtId: "dist-sylhet", name: "Zindabazar", banglaName: "জিন্দাবাজার", slug: "zindabazar" },
+  { id: "area-amberkhana", districtId: "dist-sylhet", name: "Amberkhana", banglaName: "আম্বারখানা", slug: "amberkhana" },
+  { id: "area-subidbazar", districtId: "dist-sylhet", name: "Subidbazar", banglaName: "সুবিদবাজার", slug: "subidbazar" },
+  // Rajshahi Areas
+  { id: "area-shahebbazar", districtId: "dist-rajshahi", name: "Shaheb Bazar", banglaName: "সাহেব বাজার", slug: "shaheb-bazar" },
+  { id: "area-motihar", districtId: "dist-rajshahi", name: "Motihar", banglaName: "মতিহার", slug: "motihar" },
+  // Khulna Areas
+  { id: "area-shibbari", districtId: "dist-khulna", name: "Shibbari", banglaName: "শিববাড়ি", slug: "shibbari" },
+  { id: "area-daulatpur", districtId: "dist-khulna", name: "Daulatpur", banglaName: "দৌলতপুর", slug: "daulatpur" },
+  // Barishal Areas
+  { id: "area-sadar-barishal", districtId: "dist-barishal", name: "Sadar Road", banglaName: "সদর রোড", slug: "sadar-road-barishal" },
+  // Rangpur Areas
+  { id: "area-jahajcompany", districtId: "dist-rangpur", name: "Jahaj Company More", banglaName: "জাহাজ কোম্পানি মোড়", slug: "jahaj-company-more" },
+  // Mymensingh Areas
+  { id: "area-ganginarpar", districtId: "dist-mymensingh", name: "Ganginarpar", banglaName: "গাঙ্গিনারপাড়", slug: "ganginarpar" },
+];
+
+export const initialCategories: Category[] = [
+  { id: "cat-store", name: "General Shop", banglaName: "দোকান", slug: "shop", icon: "Store", description: "Local retail and variety stores" },
+  { id: "cat-restaurant", name: "Restaurant & Food", banglaName: "রেস্টুরেন্ট", slug: "restaurant", icon: "UtensilsCrossed", description: "Food, dine-in, biryani, and cafes" },
+  { id: "cat-pharmacy", name: "Pharmacy & Medicine", banglaName: "ফার্মেসি", slug: "pharmacy", icon: "Pill", description: "Medicine stores, 24/7 pharmacies, dispensaries" },
+  { id: "cat-hospital", name: "Hospital & Medical", banglaName: "হাসপাতাল", slug: "hospital", icon: "Hospital", description: "Government and private hospitals, 24/7 emergency care" },
+  { id: "cat-police", name: "Police Station (Thana)", banglaName: "পুলিশ ও থানা", slug: "police", icon: "ShieldAlert", description: "Police stations, thana emergency service, 999 hotline" },
+  { id: "cat-fire", name: "Fire Service Station", banglaName: "ফায়ার সার্ভিস", slug: "fire-service", icon: "Flame", description: "Fire rescue stations and emergency civil defence" },
+  { id: "cat-university", name: "University", banglaName: "বিশ্ববিদ্যালয়", slug: "university", icon: "GraduationCap", description: "Public and private universities and administrative offices" },
+  { id: "cat-school", name: "College & School", banglaName: "কলেজ ও স্কুল", slug: "school", icon: "BookOpen", description: "Colleges, higher secondary institutes, and schools" },
+  { id: "cat-market", name: "Market & Bazar", banglaName: "মার্কেট", slug: "market", icon: "ShoppingCart", description: "Traditional bazars and kacha bazars" },
+  { id: "cat-mall", name: "Shopping Mall", banglaName: "শপিং মল", slug: "mall", icon: "ShoppingBag", description: "Modern multi-storey shopping complexes" },
+  { id: "cat-bank", name: "Bank & Financial", banglaName: "ব্যাংক", slug: "bank", icon: "Landmark", description: "Commercial bank branches and ATM booths" },
+  { id: "cat-salon", name: "Salon & Parlour", banglaName: "সেলুন", slug: "salon", icon: "Scissors", description: "Hair cut, grooming, beauty salons" },
+  { id: "cat-service", name: "Service & Care Center", banglaName: "সার্ভিস সেন্টার ও রিপেয়ার", slug: "service", icon: "Wrench", description: "Mobile brand service, electronics care, vehicle repairs" },
+  { id: "cat-electronics", name: "Electronics & Mobile", banglaName: "ইলেকট্রনিক্স", slug: "electronics", icon: "Smartphone", description: "Mobile phone, computer, and appliance shops" },
+  { id: "cat-grocery", name: "Grocery & Super Shop", banglaName: "মুদি দোকান", slug: "grocery", icon: "PackageCheck", description: "Neighborhood grocery and supershops" },
+  { id: "cat-corporate", name: "Corporate Office & MNC", banglaName: "কর্পোরেট অফিস", slug: "corporate", icon: "Briefcase", description: "Head offices, MNCs, corporate houses, and tech firms" },
+  { id: "cat-place", name: "Popular Place & Spot", banglaName: "ঘোরার স্থান ও আড্ডা", slug: "place", icon: "Compass", description: "Parks, promenades, hangout spots, and heritage places" },
+  { id: "cat-heritage", name: "Tourist & Heritage Spot", banglaName: "দর্শনীয় স্থান ও পর্যটন", slug: "tourist", icon: "Landmark", description: "Historic forts, palaces, museums, lakes, gardens, and sightseeing" },
+  { id: "cat-govt", name: "Government Office & Public Service", banglaName: "সরকারি দপ্তর ও জনসেবা", slug: "govt", icon: "Building2", description: "Passport offices, BRTA, City Corporations, Ministries, NID wings" },
+];
+
+export const initialHolidays: Holiday[] = [
+  { id: "hol-1", name: "Pohela Boishakh (Bengali New Year)", banglaName: "পহেলা বৈশাখ", date: "2026-04-14", year: 2026, isRecurring: true, description: "Celebration of the Bengali New Year" },
+  { id: "hol-2", name: "Eid-ul-Fitr (Day 1)", banglaName: "ঈদুল ফিতর (১ম দিন)", date: "2026-03-21", year: 2026, isRecurring: false, description: "Major Muslim festival celebration" },
+  { id: "hol-3", name: "Eid-ul-Fitr (Day 2)", banglaName: "ঈদুল ফিতর (২য় দিন)", date: "2026-03-22", year: 2026, isRecurring: false, description: "Second day of Eid celebration" },
+  { id: "hol-4", name: "Eid-ul-Fitr (Day 3)", banglaName: "ঈদুল ফিতর (৩য় দিন)", date: "2026-03-23", year: 2026, isRecurring: false, description: "Third day of Eid celebration" },
+  { id: "hol-5", name: "Eid-ul-Adha (Day 1)", banglaName: "ঈদুল আজহা (১ম দিন)", date: "2026-05-27", year: 2026, isRecurring: false, description: "Feast of Sacrifice" },
+  { id: "hol-6", name: "Independence Day", banglaName: "স্বাধীনতা দিবস", date: "2026-03-26", year: 2026, isRecurring: true, description: "National Independence Day" },
+  { id: "hol-7", name: "Victory Day", banglaName: "বিজয় দিবস", date: "2026-12-16", year: 2026, isRecurring: true, description: "National Victory Day" },
+  { id: "hol-8", name: "International Mother Language Day", banglaName: "আন্তর্জাতিক মাতৃভাষা দিবস", date: "2026-02-21", year: 2026, isRecurring: true, description: "Shahid Dibosh" },
+  { id: "hol-9", name: "May Day", banglaName: "মে দিবস", date: "2026-05-01", year: 2026, isRecurring: true, description: "International Workers' Day" },
+];
+
+// Helper to generate full weekly standard opening hours
+export function generateWeeklyHours(
+  businessId: string,
+  config: {
+    weekdays: { open: string; close: string; isClosed?: boolean };
+    friday?: { open: string; close: string; isClosed?: boolean; note?: string };
+    saturday?: { open: string; close: string; isClosed?: boolean };
+  }
+): OpeningHourSlot[] {
+  const result: OpeningHourSlot[] = [];
+  // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+  const days = [0, 1, 2, 3, 4, 5, 6];
+
+  for (const day of days) {
+    if (day === 5 && config.friday) {
+      result.push({
+        id: `hour-${businessId}-${day}-1`,
+        businessId,
+        dayOfWeek: day,
+        isClosed: !!config.friday.isClosed,
+        openTime: config.friday.open,
+        closeTime: config.friday.close,
+        slotNumber: 1,
+        note: config.friday.note || "Friday special schedule",
+      });
+    } else if (day === 6 && config.saturday) {
+      result.push({
+        id: `hour-${businessId}-${day}-1`,
+        businessId,
+        dayOfWeek: day,
+        isClosed: !!config.saturday.isClosed,
+        openTime: config.saturday.open,
+        closeTime: config.saturday.close,
+        slotNumber: 1,
+      });
+    } else {
+      result.push({
+        id: `hour-${businessId}-${day}-1`,
+        businessId,
+        dayOfWeek: day,
+        isClosed: !!config.weekdays.isClosed,
+        openTime: config.weekdays.open,
+        closeTime: config.weekdays.close,
+        slotNumber: 1,
+      });
+    }
+  }
+
+  return result;
+}
+
+// 24/7 Hours Generator
+export function generate24x7Hours(businessId: string): OpeningHourSlot[] {
+  return [0, 1, 2, 3, 4, 5, 6].map((day) => ({
+    id: `hour-${businessId}-${day}-1`,
+    businessId,
+    dayOfWeek: day,
+    isClosed: false,
+    openTime: "00:00",
+    closeTime: "23:59",
+    slotNumber: 1,
+    note: "Open 24 Hours / ২৪ ঘণ্টা খোলা",
+  }));
+}
+
+// Bank Hours Generator (Sunday-Thursday 10:00 - 16:00, Friday/Saturday Closed)
+export function generateBankHours(businessId: string): OpeningHourSlot[] {
+  const slots: OpeningHourSlot[] = [];
+  for (let day = 0; day <= 6; day++) {
+    const isWeekend = day === 5 || day === 6; // Fri or Sat
+    slots.push({
+      id: `hour-${businessId}-${day}-1`,
+      businessId,
+      dayOfWeek: day,
+      isClosed: isWeekend,
+      openTime: isWeekend ? undefined : "10:00",
+      closeTime: isWeekend ? undefined : "16:00",
+      slotNumber: 1,
+      note: isWeekend ? "Weekend Closed" : "Banking hours (Cash till 3:30 PM)",
+    });
+  }
+  return slots;
+}
+
+// Corporate Office Hours (Sunday-Thursday 09:00 - 18:00, Friday/Saturday Closed)
+export function generateOfficeHours(businessId: string): OpeningHourSlot[] {
+  const slots: OpeningHourSlot[] = [];
+  for (let day = 0; day <= 6; day++) {
+    const isWeekend = day === 5 || day === 6; // Friday & Saturday
+    slots.push({
+      id: `hour-${businessId}-${day}-1`,
+      businessId,
+      dayOfWeek: day,
+      isClosed: isWeekend,
+      openTime: isWeekend ? undefined : "09:00",
+      closeTime: isWeekend ? undefined : "18:00",
+      slotNumber: 1,
+      note: isWeekend ? "Weekend Official Closure (সাপ্তাহিক ছুটি)" : "Official Working Hours (সকাল ৯:০০ – সন্ধ্যা ৬:০০)",
+    });
+  }
+  return slots;
+}
+
+// Public Place & Park Hours (Every day 06:00 - 22:00)
+export function generateParkHours(businessId: string): OpeningHourSlot[] {
+  const slots: OpeningHourSlot[] = [];
+  for (let day = 0; day <= 6; day++) {
+    slots.push({
+      id: `hour-${businessId}-${day}-1`,
+      businessId,
+      dayOfWeek: day,
+      isClosed: false,
+      openTime: "06:00",
+      closeTime: "22:00",
+      slotNumber: 1,
+      note: "Open Daily for Public Walk & Sightseeing (সকাল ৬:০০ – রাত ১০:০০)",
+    });
+  }
+  return slots;
+}
+
+// Transit & Fare Guide Generator for Bangladesh Places
+export function getTransitGuide(businessId: string, areaId: string, categoryId: string): TransitInfo {
+  // 1. Specific top landmarks
+  if (businessId === "biz-newmarket-dhaka") {
+    return {
+      busStops: "নিউ মার্কেট ওভারব্রিজ / নীলক্ষেত মোড়",
+      metroStation: "ঢাকা বিশ্ববিদ্যালয় বা সচিবালয় স্টেশন (নেমে রিকশায় ৩০ টাকা)",
+      popularBuses: "বিহঙ্গ, বিকাশ, ঠিকানা, মিরপুর লিংক, তানজিল, ভিআইপি",
+      busFare: "৳২০ – ৳৪০",
+      cngFare: "৳২৫০ – ৳৪০০",
+      lastMileTransit: "বাস থেকে নেমে ওভারব্রিজ পার হয়ে সরাসরি ১ নং বা ২ নং গেট দিয়ে ঢুকবেন। কোনো রিকশায় ওঠার প্রয়োজন নেই।",
+      directionTips: "মিরপুর বা উত্তরা থেকে বাসে এলে সোজা নিউ মার্কেট স্টপেজে নামবেন। গুলিস্তান থেকে এলে আজিমপুর বা নীলক্ষেতগামী বাসে আসবেন।",
+    };
+  }
+
+  if (businessId === "biz-bashundhara-city") {
+    return {
+      busStops: "পান্থপথ সিগন্যাল / কারওয়ান বাজার মোড়",
+      metroStation: "কারওয়ান বাজার মেট্রো স্টেশন (সোজা হেঁটে ৫ মিনিট)",
+      popularBuses: "তরঙ্গ প্লাস, বোরাক, শুভযাত্রা, ৮ নম্বর, বিকল্প অটো",
+      busFare: "৳১৫ – ৳৩৫",
+      cngFare: "৳১৫০ – ৳৩০০",
+      lastMileTransit: "কারওয়ান বাজার মোড় বা মেট্রো স্টেশন থেকে সোজা পশ্চিম দিকে হেঁটে ৫ মিনিটেই মলের গেট। রিকশায় ২০ টাকা ভাড়া।",
+      directionTips: "সোনারগাঁও হোটেলের পাশ দিয়ে পান্থপথ রোডে ঢুকে ঠিক বামেই সুবিশাল মল।",
+    };
+  }
+
+  if (businessId === "biz-dhaka-medical-college-hospital-dmch") {
+    return {
+      busStops: "চাঁনখারপুল মোড় / বকশীবাজার / শহীদ মিনার মোড়",
+      metroStation: "ঢাকা বিশ্ববিদ্যালয় মেট্রো স্টেশন (১ কিমি দূরে, রিকশায় ২৫ টাকা)",
+      popularBuses: "তানজিল, মিডলাইন, বাহন, দেওয়ান, স্কাইলাইন",
+      busFare: "৳২০ – ৳৩৫",
+      cngFare: "৳২০০ – ৳৩৫০",
+      lastMileTransit: "চাঁনখারপুল বা বকশীবাজার মোড়ে বাস থেকে নেমে রিকশায় ২০ টাকা দিয়ে জরুরি টিকিট কাউন্টারের সামনে নামা যায়। হেঁটে ৫ মিনিট।",
+      directionTips: "জরুরি রোগী নিয়ে এলে গুলিস্তান বা চাঁনখারপুল ফ্লাইওভার দিয়ে দ্রুত পৌঁছানো যায়।",
+    };
+  }
+
+  if (businessId === "biz-dhaka-university") {
+    return {
+      busStops: "টিএসসি চত্বর / নীলক্ষেত মোড় / শাহবাগ",
+      metroStation: "সরাসরি ঢাকা বিশ্ববিদ্যালয় মেট্রো স্টেশন (টিএসসিতে)",
+      popularBuses: "বিহঙ্গ, দেওয়ান, মিডলাইন, স্বাধীন, বিকল্প",
+      busFare: "৳১৫ – ৳৩৫",
+      cngFare: "৳২০০ – ৳৩৫০",
+      lastMileTransit: "মেট্রোরেলে এলে সরাসরি টিএসসি চত্বরে নামবেন। কোনো রিকশা লাগবে না। নীলক্ষেতে নামলে ক্যাম্পাসে রিকশা ভাড়া ১৫-২০ টাকা।",
+      directionTips: "মেট্রোরেল হলো ঢাকা বিশ্ববিদ্যালয়ে আসার সবচেয়ে দ্রুত ও জ্যামমুক্ত মাধ্যম।",
+    };
+  }
+
+  if (businessId === "biz-buet") {
+    return {
+      busStops: "পলাশী মোড় / নীলক্ষেত মোড়",
+      metroStation: "ঢাকা বিশ্ববিদ্যালয় মেট্রো স্টেশন (টিএসসি থেকে রিকশায় ২০ টাকা)",
+      popularBuses: "বিহঙ্গ, দেওয়ান, তানজিল, বিকাশ",
+      busFare: "৳২০ – ৳৩৫",
+      cngFare: "৳২০০ – ৳৩৫০",
+      lastMileTransit: "পলাশী মোড়ে বাস থেকে নেমে হেঁটে ২ মিনিটেই বুয়েটের অডিটোরিয়াম ও ক্যাফেটেরিয়া। অন্য গাড়িতে ওঠার প্রয়োজন নেই।",
+      directionTips: "আজিমপুর বা নীলক্ষেত হয়ে পলাশী মোড়ে প্রবেশ করুন।",
+    };
+  }
+
+  if (businessId === "biz-hatirjheel") {
+    return {
+      busStops: "এফডিসি মোড় / রামপুরা ব্রিজ / মধুবাগ",
+      popularBuses: "তরঙ্গ প্লাস, রাইদা, তুরাগ, অনাবিল",
+      busFare: "৳২০ – ৳৩৫",
+      cngFare: "৳১৫০ – ৳৩০০",
+      lastMileTransit: "এফডিসি বা রামপুরায় বাস থেকে নেমে হাতিরঝিলের চক্রাকার এসি বাস (ভাড়া ৳১৫-৳৩০) অথবা ওয়াটার ট্যাক্সি (বোট ভাড়া ৳৩০)।",
+      directionTips: "কারওয়ান বাজার বা রামপুরা থেকে সরাসরি হাতিরঝিলে নামা যায়।",
+    };
+  }
+
+  if (businessId === "biz-gphouse") {
+    return {
+      busStops: "বসুন্ধরা মেইন গেট / কুড়িল বিশ্বরোড",
+      popularBuses: "অনাবিল, রাইদা, তুরাগ, ভিক্টর, বসুমতি",
+      busFare: "৳২৫ – ৳৪৫",
+      cngFare: "৳৩০০ – ৳৪৫০",
+      lastMileTransit: "কুড়িল বা বসুন্ধরা মেইন গেটে বাস থেকে নেমে রিকশা বা সিএনজি নিতে হবে, জিপি হাউজ পর্যন্ত ভাড়া ৩০-৪০ টাকা।",
+      directionTips: "এয়ারপোর্ট রোড বা কুড়িল ফ্লাইওভার পার হয়ে বসুন্ধরা গেটে নামুন।",
+    };
+  }
+
+  if (businessId === "biz-lalbagh-fort") {
+    return {
+      busStops: "আজিমপুর বাস স্ট্যান্ড / লালবাগ কেল্লার মোড়",
+      metroStation: "ঢাকা বিশ্ববিদ্যালয় স্টেশন (নেমে রিকশায় ৩৫ টাকা)",
+      popularBuses: "আজমিরী গ্লোরি, শিকড়, বিকাশ",
+      busFare: "৳২৫ – ৳৪০",
+      cngFare: "৳২৫০ – ৳৪০০",
+      lastMileTransit: "আজিমপুর বাস স্ট্যান্ডে নামার পর রিকশা ছাড়া কেল্লায় যাওয়া কঠিন। আজিমপুর থেকে লালবাগ কেল্লার গেট পর্যন্ত রিকশা ভাড়া ২৫-৩০ টাকা।",
+      directionTips: "আজিমপুর কবরস্থানের পাশ দিয়ে কেল্লার রাস্তা সোজা চলে গেছে।",
+    };
+  }
+
+  if (businessId === "biz-rabindra-sarobar") {
+    return {
+      busStops: "জিগাতলা বাস স্ট্যান্ড / কলাবাগান সোবহানবাগ",
+      popularBuses: "বিকাশ, মিডলাইন, তরঙ্গ প্লাস, ভিআইপি",
+      busFare: "৳২০ – ৳৩৫",
+      cngFare: "৳২০০ – ৳৩৫০",
+      lastMileTransit: "জিগাতলা বাস স্ট্যান্ডে নেমে সোজা রোড ৮/এ দিয়ে হেঁটে ৩ মিনিটেই রবীন্দ্র সরোবর মুক্তমঞ্চ। রিকশায় ২০ টাকা।",
+      directionTips: "ধানমন্ডি লেকের ৮/এ রোডে অবস্থিত।",
+    };
+  }
+
+  if (businessId === "biz-sultans-dine" || businessId === "biz-kacchi-bhai") {
+    return {
+      busStops: "ধানমন্ডি ২৭ / জিগাতলা / শংকর",
+      popularBuses: "বিকাশ, মিরপুর লিংক, তরঙ্গ প্লাস, ভিআইপি",
+      busFare: "৳২০ – ৳৩৫",
+      cngFare: "৳১৮০ – ৳৩০০",
+      lastMileTransit: "সাতমসজিদ রোডের বাসে নামলে ঠিক সামনেই নামবেন। মিরপুর রোডের বাসে নামলে সোবহানবাগে নেমে রিকশায় ২০ টাকা।",
+      directionTips: "সাতমসজিদ রোডের মূল খাবারের গলিতে অবস্থিত।",
+    };
+  }
+
+  if (businessId === "biz-square-hospital") {
+    return {
+      busStops: "পান্থপথ সিগন্যাল / রাসেল স্কয়ার / শুক্রাবাদ",
+      metroStation: "কারওয়ান বাজার স্টেশন (নেমে রিকশায় ২৫ টাকা বা হেঁটে ৮ মিনিট)",
+      popularBuses: "বিকাশ, তরঙ্গ প্লাস, ভিআইপি, বোরাক, মিরপুর সুপার",
+      busFare: "৳১৫ – ৳৩৫",
+      cngFare: "৳১৫০ – ৳৩০০",
+      lastMileTransit: "রাসেল স্কয়ার বা শুক্রাবাদ মোড়ে বাস থেকে নেমে সোজা হেঁটে ২ মিনিটেই স্কয়ার হাসপাতালের জরুরি গেট। অন্য কোনো গাড়িতে ওঠার প্রয়োজন নেই।",
+      directionTips: "পান্থপথ প্রধান সড়কের ঠিক উত্তর পাশে সুবিশাল হাসপাতাল কমপ্লেক্স।",
+    };
+  }
+
+  if (businessId === "biz-evercare-hospital") {
+    return {
+      busStops: "বসুন্ধরা আবাসিক গেট / কুড়িল বিশ্বরোড",
+      popularBuses: "অনাবিল, রাইদা, তুরাগ, ভিক্টর, বসুমতি",
+      busFare: "৳২৫ – ৳৪৫",
+      cngFare: "৳৩০০ – ৳৫০০",
+      lastMileTransit: "কুড়িল বা বসুন্ধরা মেইন গেট থেকে হাসপাতালটি কিছুটা ভেতরে (ব্লক-ই)। গেট থেকে সিএনজি বা ব্যাটারি অটোরিকশা নিতে হবে, ভাড়া ৪০-৫০ টাকা।",
+      directionTips: "কুড়িল ফ্লাইওভার পার হয়ে বসুন্ধরা মেইন এভিনিউ ধরে সোজা ভেতরে যেতে হবে।",
+    };
+  }
+
+  if (businessId === "biz-bkash-headquarters") {
+    return {
+      busStops: "বাংলামোটর মোড় / সোনারগাঁও মোড়",
+      metroStation: "শাহবাগ বা কারওয়ান বাজার মেট্রো স্টেশন (নেমে রিকশায় ২০ টাকা)",
+      popularBuses: "তরঙ্গ প্লাস, বিহঙ্গ, শিকড়, বিকল্প, ভিআইপি",
+      busFare: "৳১৫ – ৳৩৫",
+      cngFare: "৳১৫০ – ৳৩০০",
+      lastMileTransit: "বাংলামোটর মোড়ে বাস থেকে নেমে হাতিরপুলমুখী সি আর দত্ত রোডে হেঁটে ৩ মিনিটেই স্বাধীনতা টাওয়ার।",
+      directionTips: "বীর উত্তম সি আর দত্ত রোডে অবস্থিত।",
+    };
+  }
+
+  if (businessId === "biz-pathao-hq") {
+    return {
+      busStops: "মহাখালী আমতলী / গুলশান-১ গোলচত্বর",
+      popularBuses: "রাইদা, অনাবিল, তুরাগ, প্রজাপতি, দেওয়ান",
+      busFare: "৳২০ – ৳৪০",
+      cngFare: "৳২০০ – ৳৩৫০",
+      lastMileTransit: "আমতলী বা গুলশান-১ মোড় থেকে রিকশায় ২০-২৫ টাকা ভাড়া অথবা লিঙ্ক রোড ধরে হেঁটে ৫ মিনিট।",
+      directionTips: "মহাখালী-গুলশান লিঙ্ক রোডের শান্তিনিকেতনে অবস্থিত।",
+    };
+  }
+
+  if (businessId === "biz-dhanmondi-thana") {
+    return {
+      busStops: "ধানমন্ডি ২৭ মোড় / জেনেটিক প্লাজা",
+      popularBuses: "বিকাশ, মিডলাইন, তরঙ্গ, মিরপুর লিংক, প্রজাপতি",
+      busFare: "৳১৫ – ৳৩০",
+      cngFare: "৳১৫০ – ৳৩০০",
+      lastMileTransit: "ধানমন্ডি ২৭ নম্বরে বাসে নেমে জেনেটিক প্লাজার পাশে হেঁটে ১-২ মিনিটেই থানা। অন্য গাড়িতে ওঠার প্রয়োজন নেই।",
+      directionTips: "২৭ নম্বর প্রধান সড়কের প্রবেশমুখের কাছেই অবস্থিত।",
+    };
+  }
+
+  if (businessId === "biz-fire-service-hq") {
+    return {
+      busStops: "ফুলবাড়িয়া বাস স্ট্যান্ড / গুলিস্তান গোলচত্বর",
+      metroStation: "বাংলাদেশ সচিবালয় বা মতিঝিল মেট্রো স্টেশন (নেমে হেঁটে ৫-৭ মিনিট)",
+      popularBuses: "আজমিরী, শিকড়, গাজীপুর পরিবহন, সাভার পরিবহন, ভিক্টর",
+      busFare: "৳২০ – ৳৪৫",
+      cngFare: "৳২০০ – ৳৪০০",
+      lastMileTransit: "গুলিস্তান বা ফুলবাড়িয়া বাস টার্মিনালে নেমে সোজা হেঁটে ৩ মিনিটেই ফায়ার সার্ভিস হেডকোয়ার্টার কমপ্লেক্স।",
+      directionTips: "ফুলবাড়িয়া রেলওয়ে ভবনের ঠিক বিপরীত দিকে সদর দপ্তর।",
+    };
+  }
+
+  // 2. Area fallback
+  if (areaId === "area-dhanmondi") {
+    return {
+      busStops: "ধানমন্ডি ২৭ / রাসেল স্কয়ার / সোবহানবাগ / জিগাতলা",
+      popularBuses: "বিকাশ, তরঙ্গ প্লাস, মিডলাইন, প্রজাপতি",
+      busFare: "৳২০ – ৳৩৫",
+      cngFare: "৳২০০ – ৳৩৫০",
+      lastMileTransit: "বাস থেকে নেমে নির্দিষ্ট রোডে যেতে রিকশায় ২০-৩০ টাকা ভাড়া লাগবে অথবা হেঁটে ৩-৫ মিনিট।",
+      directionTips: "মিরপুর রোড বা সাতমসজিদ রোড দিয়ে সহজে যাতায়াত করা যায়।",
+    };
+  }
+
+  if (areaId === "area-gulshan" || areaId === "area-banani") {
+    return {
+      busStops: "গুলশান-১ গোলচত্বর / কাকলী বাস স্ট্যান্ড",
+      popularBuses: "তুরাগ, অনাবিল, রাইদা, ভিক্টর, দেওয়ান",
+      busFare: "৳২৫ – ৳৪৫",
+      cngFare: "৳২৫০ – ৳৪৫০",
+      lastMileTransit: "গুলশান চত্বর থেকে হেঁটে ৩-৫ মিনিট অথবা রিকশায় ২৫-৩০ টাকা। হাতিরঝিল থেকে ওয়াটার ট্যাক্সিও ব্যবহার করতে পারেন।",
+      directionTips: "মহাখালী বা প্রগতি সরণি হয়ে সহজে আসা যায়।",
+    };
+  }
+
+  if (areaId === "area-uttara") {
+    return {
+      busStops: "উত্তরা রাজলক্ষ্মী / হাউজবিল্ডিং / আজমপুর",
+      metroStation: "উত্তরা উত্তর বা সেন্টার মেট্রো স্টেশন",
+      popularBuses: "এনা, এয়ারপোর্ট পরিবহন, বিকাশ, তুরাগ",
+      busFare: "৳২০ – ৳৪৫",
+      cngFare: "৳২৫০ – ৳৪৫০",
+      lastMileTransit: "মেইন রোডের বাস বা মেট্রো স্টেশন থেকে নেমে সেক্টরের ভেতর যেতে রিকশায় ২০-৪০ টাকা ভাড়া লাগবে।",
+      directionTips: "মেট্রোরেল অথবা এয়ারপোর্ট রোড দিয়ে সবচেয়ে সহজে আসা যায়।",
+    };
+  }
+
+  if (areaId === "area-mirpur") {
+    return {
+      busStops: "মিরপুর ১০ গোলচত্বর / মিরপুর ১",
+      metroStation: "মিরপুর ১০ বা ১১ মেট্রো স্টেশন",
+      popularBuses: "শিকড়, বিহঙ্গ, প্রজাপতি, বিকল্প, তানজিল",
+      busFare: "৳১৫ – ৳৩৫",
+      cngFare: "৳২০০ – ৳৩৫০",
+      lastMileTransit: "মেট্রো থেকে নেমে হেঁটে ৩ মিনিট অথবা অটোরিকশায় ২০ টাকা।",
+      directionTips: "মেট্রোরেলে সবচেয়ে দ্রুত পৌঁছানো সম্ভব।",
+    };
+  }
+
+  // 3. General Fallback
+  return {
+    busStops: "নিকটস্থ লোকাল বাস স্ট্যান্ড ও সিএনজি মোড়",
+    popularBuses: "লোকাল ও সিটিং সার্ভিস বাস",
+    busFare: "৳১৫ – ৳৪০",
+    cngFare: "৳১৫০ – ৳৩৫০",
+    lastMileTransit: "বাস বা সিএনজি থেকে নেমে নির্দিষ্ট ঠিকানায় যেতে রিকশায় ২০-৩০ টাকা ভাড়া লাগবে অথবা হেঁটে ২-৫ মিনিট।",
+    directionTips: "গুগল ম্যাপে লাইভ ট্রাফিক ও ডিরেকশন দেখে রওয়ানা দিন।",
+  };
+}

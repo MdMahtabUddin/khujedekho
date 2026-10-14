@@ -1,0 +1,229 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                String                 @id @default(uuid())
+  name              String
+  email             String                 @unique
+  passwordHash      String
+  role              String                 @default("USER") // USER, OWNER, ADMIN
+  phone             String?
+  avatar            String?
+  contributionCount Int                    @default(0)
+  reputationScore   Int                    @default(10)
+  isVerified        Boolean                @default(false)
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+
+  businessesOwned   Business[]             @relation("BusinessOwner")
+  reports           BusinessReport[]
+  verifications     BusinessVerification[]
+  ownerClaims       OwnerClaim[]
+  favorites         Favorite[]
+  reviews           Review[]
+}
+
+model Division {
+  id         String     @id @default(uuid())
+  name       String     @unique
+  banglaName String
+  slug       String     @unique
+  districts  District[]
+}
+
+model District {
+  id         String   @id @default(uuid())
+  divisionId String
+  division   Division @relation(fields: [divisionId], references: [id], onDelete: Cascade)
+  name       String
+  banglaName String
+  slug       String
+  areas      Area[]
+}
+
+model Area {
+  id         String     @id @default(uuid())
+  districtId String
+  district   District   @relation(fields: [districtId], references: [id], onDelete: Cascade)
+  name       String
+  banglaName String
+  slug       String
+  businesses Business[]
+}
+
+model Category {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  banglaName  String
+  slug        String     @unique
+  icon        String     // e.g. Store, UtensilsCrossed, Pill, ShoppingCart, Landmark, Scissors, Wrench, Smartphone, Stethoscope, ShoppingBag
+  description String?
+  businesses  Business[]
+}
+
+model Business {
+  id              String                 @id @default(uuid())
+  name            String
+  banglaName      String
+  slug            String                 @unique
+  description     String?
+  banglaDescription String?
+  categoryId      String
+  category        Category               @relation(fields: [categoryId], references: [id])
+  areaId          String
+  area            Area                   @relation(fields: [areaId], references: [id])
+  address         String
+  banglaAddress   String?
+  latitude        Float?
+  longitude       Float?
+  phone           String?
+  website         String?
+  googleMapsUrl   String?
+  status          String                 @default("ACTIVE") // ACTIVE, PENDING, SUSPENDED
+  verified        Boolean                @default(false)
+  ownerVerified   Boolean                @default(false)
+  confidenceScore String                 @default("HIGH") // HIGH, MEDIUM, LOW
+  ownerId         String?
+  owner           User?                  @relation("BusinessOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  lastVerifiedAt  DateTime?
+
+  openingHours    OpeningHour[]
+  specialHours    SpecialHour[]
+  reports         BusinessReport[]
+  verifications   BusinessVerification[]
+  claims          OwnerClaim[]
+  favorites       Favorite[]
+  reviews         Review[]
+  analytics       BusinessAnalytics[]
+}
+
+model OpeningHour {
+  id         String   @id @default(uuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  dayOfWeek  Int      // 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday
+  isClosed   Boolean  @default(false)
+  openTime   String?  // HH:MM 24-hr e.g. "09:00"
+  closeTime  String?  // HH:MM 24-hr e.g. "21:00"
+  slotNumber Int      @default(1) // For multiple shifts (e.g. 12:00-16:00 and 18:00-23:00)
+  note       String?  // e.g. "Jummah break 12:30 PM - 2:00 PM"
+
+  @@index([businessId, dayOfWeek])
+}
+
+model SpecialHour {
+  id          String   @id @default(uuid())
+  businessId  String
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  startDate   String   // YYYY-MM-DD
+  endDate     String   // YYYY-MM-DD
+  title       String
+  banglaTitle String
+  isClosed    Boolean  @default(false)
+  openTime    String?  // HH:MM
+  closeTime   String?  // HH:MM
+  reasonType  String   @default("CUSTOM") // EID, FRIDAY, HOLIDAY, RENOVATION, EMERGENCY, CUSTOM
+  note        String?
+
+  @@index([businessId, startDate, endDate])
+}
+
+model Holiday {
+  id          String   @id @default(uuid())
+  name        String
+  banglaName  String
+  date        String   // YYYY-MM-DD
+  year        Int
+  isRecurring Boolean  @default(false)
+  description String?
+}
+
+model BusinessVerification {
+  id                   String   @id @default(uuid())
+  businessId           String
+  business             Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId               String?
+  user                 User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  isOpen               Boolean
+  userReputationWeight Int      @default(1)
+  comment              String?
+  createdAt            DateTime @default(now())
+
+  @@index([businessId, createdAt])
+}
+
+model BusinessReport {
+  id          String   @id @default(uuid())
+  businessId  String
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reportType  String   // WRONG_HOURS, PERMANENTLY_CLOSED, TEMPORARILY_CLOSED, WRONG_PHONE, WRONG_ADDRESS, DOES_NOT_EXIST, DUPLICATE, OTHER
+  details     String
+  status      String   @default("PENDING") // PENDING, RESOLVED, DISMISSED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([businessId, status])
+}
+
+model OwnerClaim {
+  id               String   @id @default(uuid())
+  businessId       String
+  business         Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicantName    String
+  applicantPhone   String
+  businessEmail    String?
+  proofDescription String
+  status           String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  reviewNote       String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([businessId, status])
+}
+
+model Favorite {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, businessId])
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating     Int      @default(5)
+  comment    String?
+  createdAt  DateTime @default(now())
+}
+
+model BusinessAnalytics {
+  id                String   @id @default(uuid())
+  businessId        String
+  business          Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  date              String   // YYYY-MM-DD
+  views             Int      @default(0)
+  searchImpressions Int      @default(0)
+  directionClicks   Int      @default(0)
+  phoneClicks       Int      @default(0)
+
+  @@unique([businessId, date])
+}
