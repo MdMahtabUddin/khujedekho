@@ -10,7 +10,7 @@ import { BusinessCard } from "@/components/BusinessCard";
 import { PublicReactionSection } from "@/components/PublicReactionSection";
 import { CityLiveHub } from "@/components/CityLiveHub";
 import { BdFreeLiveWidget } from "@/components/BdFreeLiveWidget";
-import { PrayerBreakAlert } from "@/components/PrayerBreakAlert";
+import { CivicDirectoryCards } from "@/components/CivicDirectoryCards";
 import { AnimatedHero } from "@/components/AnimatedHero";
 import {
   Search,
@@ -39,7 +39,7 @@ import {
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
-  const { userLocation, locationName, detecting, detectLocation } = useUserLocation();
+  const { userLocation, locationName } = useUserLocation();
   const router = useRouter();
 
   const [selectedDivision, setSelectedDivision] = useState("");
@@ -183,50 +183,10 @@ export default function HomePage() {
       {/* 1. ANIMATED HERO SECTION */}
       <AnimatedHero stats={{ ...stats, openNow: openNowCount }} />
 
-      {/* 2. COMPACT LOCATION & PRAYER SCHEDULE BAR */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3">
-        {/* Location Status Banner */}
-        {!userLocation ? (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-xl bg-emerald-600/10 flex items-center justify-center shrink-0 text-emerald-600">
-                <Navigation className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
-                  {lang === "bn" ? "আপনার অবস্থান থেকে দূরত্ব দেখতে চান?" : "Want to see distances from your location?"}
-                </h3>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                  {lang === "bn" ? "লোকেশন চালু করলেই সবচেয়ে কাছের প্রতিষ্ঠানগুলো সবার আগে দেখাবে।" : "Enable GPS to sort places by closest distance."}
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={detectLocation}
-              disabled={detecting}
-              className="shrink-0 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95 transition-all flex items-center justify-center gap-1.5"
-            >
-              <Navigation className={`h-3 w-3 ${detecting ? "animate-spin" : ""}`} />
-              <span>{detecting ? "খোঁজা হচ্ছে..." : "📍 লোকেশন চালু করুন"}</span>
-            </button>
-          </div>
-        ) : (
-          <div className="rounded-xl border border-emerald-300 bg-emerald-50/70 px-4 py-2.5 text-xs font-semibold text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <span>📍 বর্তমান অবস্থান: <strong>{locationName}</strong> — আপনার নিকটবর্তী দূরত্বের ক্রমানুসারে সাজানো।</span>
-            </div>
-            <button onClick={detectLocation} className="text-[11px] underline font-bold shrink-0">
-              রিফ্রেশ
-            </button>
-          </div>
-        )}
+      {/* 2. NATIONAL CIVIC & TRANSIT DIRECTORY QUICK HUB */}
+      <CivicDirectoryCards />
 
-        {/* Compact Prayer Alert */}
-        <PrayerBreakAlert />
-      </section>
-
-      {/* 3. MAIN EXPLORER: NEARBY BUSINESSES WITH CLEAN CATEGORY TABS */}
+      {/* 4. MAIN EXPLORER: NEARBY BUSINESSES WITH CLEAN CATEGORY TABS */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>

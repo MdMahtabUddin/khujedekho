@@ -27,10 +27,14 @@ import {
   PlaneTakeoff,
   PlaneLanding,
   Search,
+  Ticket,
+  ExternalLink,
 } from "lucide-react";
 import {
-  sampleFlights,
+  AirportCode,
+  airportMetaMap,
   airportTransitGuide,
+  getLiveFlights,
   getFlightStatusBadge,
   FlightInfo,
 } from "@/lib/flightData";
@@ -68,6 +72,7 @@ export function CityLiveHub() {
   const [sportsSubTab, setSportsSubTab] = useState<"cricket" | "football">("cricket");
 
   // Flight State
+  const [flightAirport, setFlightAirport] = useState<AirportCode>("DAC");
   const [flightDirection, setFlightDirection] = useState<"departure" | "arrival">("departure");
   const [flightSector, setFlightSector] = useState<"all" | "international" | "domestic">("all");
   const [flightSearch, setFlightSearch] = useState("");
@@ -263,7 +268,8 @@ export function CityLiveHub() {
     },
   ];
 
-  const filteredFlights = sampleFlights.filter((flight) => {
+  const liveFlights = getLiveFlights(flightAirport);
+  const filteredFlights = liveFlights.filter((flight) => {
     if (flight.direction !== flightDirection) return false;
     if (flightSector !== "all" && flight.type !== flightSector) return false;
     if (flightSearch.trim()) {
@@ -275,7 +281,8 @@ export function CityLiveHub() {
         flight.destinationCity.toLowerCase().includes(q) ||
         flight.destinationCityBn.toLowerCase().includes(q) ||
         flight.airline.toLowerCase().includes(q) ||
-        flight.airlineBn.toLowerCase().includes(q);
+        flight.airlineBn.toLowerCase().includes(q) ||
+        flight.ticketPriceFormatted.includes(q);
       if (!match) return false;
     }
     return true;
@@ -724,7 +731,7 @@ export function CityLiveHub() {
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-sky-500 animate-ping" />
                   <span className="text-xs font-black uppercase tracking-wider text-sky-800 dark:text-sky-300">
-                    {lang === "bn" ? "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC)" : "Hazrat Shahjalal International Airport (DAC)"}
+                    {airportMetaMap[flightAirport].nameBn}
                   </span>
                   <span className="text-[10px] bg-sky-200/80 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-bold px-2 py-0.5 rounded-full">
                     ২৪/৭ লাইভ
@@ -732,9 +739,43 @@ export function CityLiveHub() {
                 </div>
                 <p className="text-xs text-zinc-600 dark:text-zinc-300">
                   {lang === "bn"
-                    ? "টার্মিনাল ১, ২ ও অভ্যন্তরীণ টার্মিনালের সকল ফ্লাইটের সময়সূচি, বোর্ডিং ও আগমন-বহির্গমন স্ট্যাটাস।"
-                    : "Real-time departure, arrival, gate, belt, and boarding statuses across T1, T2 & Domestic."}
+                    ? "সকল ফ্লাইটের সময়সূচি, বোর্ডিং, টিকিট ভাড়া ও আগমন-বহির্গমন স্ট্যাটাস।"
+                    : "Real-time departure, arrival, gate, belt, and ticket fare statuses."}
                 </p>
+
+                {/* 3-Airport Selector Pills */}
+                <div className="flex items-center gap-1.5 pt-1">
+                  <button
+                    onClick={() => setFlightAirport("DAC")}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                      flightAirport === "DAC"
+                        ? "bg-sky-600 text-white shadow-2xs"
+                        : "bg-white/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                    }`}
+                  >
+                    🛫 ঢাকা (DAC)
+                  </button>
+                  <button
+                    onClick={() => setFlightAirport("CGP")}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                      flightAirport === "CGP"
+                        ? "bg-sky-600 text-white shadow-2xs"
+                        : "bg-white/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                    }`}
+                  >
+                    🛫 চট্টগ্রাম (CGP)
+                  </button>
+                  <button
+                    onClick={() => setFlightAirport("ZYL")}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                      flightAirport === "ZYL"
+                        ? "bg-sky-600 text-white shadow-2xs"
+                        : "bg-white/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                    }`}
+                  >
+                    🛫 সিলেট (ZYL)
+                  </button>
+                </div>
               </div>
 
               {/* Direction Toggle: Departure vs Arrival */}
@@ -862,6 +903,24 @@ export function CityLiveHub() {
                             {lang === "bn" ? flight.destinationCityBn : flight.destinationCity} ({flight.destinationCode})
                           </p>
                         </div>
+                      </div>
+
+                      {/* Ticket Price Row */}
+                      <div className="flex items-center justify-between bg-amber-50/70 dark:bg-amber-950/20 px-3 py-1.5 rounded-xl border border-amber-200/60 dark:border-amber-900/40">
+                        <div className="flex items-center gap-1.5">
+                          <Ticket className="h-3.5 w-3.5 text-amber-600" />
+                          <span className="text-[11px] font-bold text-zinc-600 dark:text-zinc-300">টিকিট ভাড়া:</span>
+                          <span className="text-xs font-black text-amber-800 dark:text-amber-300">{flight.ticketPriceFormatted}</span>
+                        </div>
+                        <a
+                          href={flight.bookingUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 rounded-md bg-amber-500 hover:bg-amber-600 text-white px-2 py-0.5 text-[10px] font-bold shadow-2xs transition-colors"
+                        >
+                          <span>বুকিং</span>
+                          <ExternalLink className="h-2.5 w-2.5" />
+                        </a>
                       </div>
 
                       {/* Bottom Info: Times, Terminal & Gate/Belt */}

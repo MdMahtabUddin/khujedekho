@@ -1,7 +1,7 @@
-// components/Navbar.tsx
+// components/Navbar.tsx - Clean, Responsive & Overflow-Free Navigation Bar
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
@@ -18,7 +18,6 @@ import {
   Globe,
   Menu,
   X,
-  CheckCircle,
   Plane,
   Sparkles,
   Flame,
@@ -31,6 +30,8 @@ import {
   FileText,
   Hospital,
   Coins,
+  ChevronDown,
+  Compass
 } from "lucide-react";
 
 export function Navbar() {
@@ -39,6 +40,8 @@ export function Navbar() {
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [civicMenuOpen, setCivicMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,111 +51,279 @@ export function Navbar() {
     }
   };
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setCivicMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-emerald-100 bg-white/95 backdrop-blur-md shadow-xs dark:border-zinc-800 dark:bg-zinc-950/95">
+    <header className="sticky top-0 z-40 w-full border-b border-emerald-100 bg-white/95 backdrop-blur-md shadow-xs dark:border-zinc-800 dark:bg-zinc-950/95 overflow-visible">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <div className="flex items-center gap-6">
+        {/* Left: Brand Logo & Desktop Search */}
+        <div className="flex items-center gap-4 lg:gap-6 min-w-0">
           <Logo size="md" />
 
           {/* Desktop Search input in Navbar */}
           <form
             onSubmit={handleSearchSubmit}
-            className="hidden md:flex relative items-center w-72 lg:w-96"
+            className="hidden md:flex relative items-center w-56 lg:w-80"
           >
-            <Search className="absolute left-3 h-4 w-4 text-zinc-400" />
+            <Search className="absolute left-3.5 h-4 w-4 text-zinc-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={lang === "bn" ? "দোকান বা মার্কেট খুঁজুন..." : "Search shop, market, area..."}
-              className="w-full rounded-full border border-zinc-200 bg-zinc-50 py-1.5 pl-9 pr-4 text-xs font-medium placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              placeholder={lang === "bn" ? "দোকান, সেবা বা রুট খুঁজুন..." : "Search shop, transit or service..."}
+              className="w-full rounded-full border border-zinc-200 bg-zinc-50 py-1.5 pl-9 pr-4 text-xs font-medium placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 transition-all"
             />
           </form>
         </div>
 
-        {/* Right side navigation items */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Quick 24/7 Night Pill */}
+        {/* Right side navigation items - Compact & Clutter-Free */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* Quick 24/7 Night Spot Link */}
           <Link
             href="/search?openNow=true"
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-bold text-indigo-900 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300 transition-colors"
+            className="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-bold text-indigo-900 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300 transition-colors"
           >
             <span>🌙</span>
-            <span>{lang === "bn" ? "রাত জাগা ঢাকা (২৪/৭)" : "Night Owl (24/7)"}</span>
+            <span>{lang === "bn" ? "রাত জাগা ঢাকা" : "Night Owl"}</span>
           </Link>
 
-          {/* Dhaka Airport Flights Pill */}
-          <Link
-            href="/flights"
-            className="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-bold text-sky-900 hover:bg-sky-100 dark:bg-sky-950/50 dark:border-sky-800 dark:text-sky-300 transition-colors"
-          >
-            <Plane className="h-3.5 w-3.5 text-sky-600" />
-            <span>{lang === "bn" ? "এয়ারপোর্ট ফ্লাইট" : "Airport Flights"}</span>
-          </Link>
+          {/* Unified Civic & Transit Mega Dropdown */}
+          <div className="relative hidden md:block" ref={dropdownRef}>
+            <button
+              onClick={() => setCivicMenuOpen(!civicMenuOpen)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 px-3 py-1 text-xs font-black text-emerald-950 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300 transition-all shadow-2xs"
+            >
+              <Compass className="h-3.5 w-3.5 text-emerald-600 animate-spin-slow" />
+              <span>{lang === "bn" ? "নাগরিক সেবা ও ট্রানজিট" : "Civic & Transit"}</span>
+              <ChevronDown className={`h-3 w-3 text-emerald-700 transition-transform ${civicMenuOpen ? "rotate-180" : ""}`} />
+            </button>
 
-          {/* All 14 BD Airports & Fares Pill */}
-          <Link
-            href="/airports"
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold text-amber-900 hover:bg-amber-100 dark:bg-amber-950/50 dark:border-amber-800 dark:text-amber-300 transition-colors"
-          >
-            <Plane className="h-3.5 w-3.5 text-amber-600" />
-            <span>{lang === "bn" ? "১৪ বিমানবন্দর ও ভাড়া" : "Airports & Fares"}</span>
-          </Link>
+            {/* Mega Menu Dropdown */}
+            {civicMenuOpen && (
+              <div className="absolute right-0 mt-2 w-[520px] rounded-3xl border border-zinc-200 bg-white p-5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
+                  <span className="text-xs font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                    <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+                    <span>বাংলাদেশ সিটি ও ট্রানজিট ডিরেক্টরি</span>
+                  </span>
+                  <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">
+                    এক ক্লিকেই লাইভ সেবা
+                  </span>
+                </div>
 
-          {/* Sports Live Pill */}
-          <Link
-            href="/sports"
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-bold text-rose-900 hover:bg-rose-100 dark:bg-rose-950/50 dark:border-rose-800 dark:text-rose-300 transition-colors"
-          >
-            <Flame className="h-3.5 w-3.5 text-rose-600 animate-pulse" />
-            <span>{lang === "bn" ? "খেলাধুলা লাইভ" : "Live Sports"}</span>
-          </Link>
+                <div className="grid grid-cols-2 gap-4 text-xs">
+                  {/* Column 1: Transport & Transit */}
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-black uppercase text-sky-700 dark:text-sky-400 tracking-wider">
+                      🚗 যাতায়াত ও ট্রানজিট
+                    </div>
+                    <ul className="space-y-1">
+                      <li>
+                        <Link
+                          href="/flights"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
+                        >
+                          <Plane className="h-4 w-4 text-sky-600" />
+                          <div>
+                            <span className="font-bold block">ঢাকা, চট্টগ্রাম ও সিলেট ফ্লাইট</span>
+                            <span className="text-[10px] text-zinc-400">লাইভ FIDS ও টিকিট ভাড়া</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/airports"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
+                        >
+                          <Plane className="h-4 w-4 text-amber-600" />
+                          <div>
+                            <span className="font-bold block">১৪টি বিমানবন্দর ও ভাড়া</span>
+                            <span className="text-[10px] text-zinc-400">অভ্যন্তরীণ ও আন্তর্জাতিক এয়ারলাইন্স</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/metro"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-teal-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-teal-700 transition-colors"
+                        >
+                          <Train className="h-4 w-4 text-teal-600" />
+                          <div>
+                            <span className="font-bold block">মেট্রোরেল MRT-6 গাইড</span>
+                            <span className="text-[10px] text-zinc-400">১৬ স্টেশন ভাড়া ক্যালকুলেটর</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/buses"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-blue-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-blue-700 transition-colors"
+                        >
+                          <Bus className="h-4 w-4 text-blue-600" />
+                          <div>
+                            <span className="font-bold block">ঢাকা সিটি ও দূরপাল্লার বাস</span>
+                            <span className="text-[10px] text-zinc-400">স্টপেজ ও ট্রাফিক সিগন্যাল</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/trains"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
+                        >
+                          <Train className="h-4 w-4 text-amber-600" />
+                          <div>
+                            <span className="font-bold block">রেলওয়ে লাইভ ট্রেন ট্র্যাকার</span>
+                            <span className="text-[10px] text-zinc-400">কোন ট্রেন কোন স্টেশনে আছে</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/launches"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-cyan-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-cyan-700 transition-colors"
+                        >
+                          <Ship className="h-4 w-4 text-cyan-600" />
+                          <div>
+                            <span className="font-bold block">সদরঘাট লঞ্চ ও কেবিন ভাড়া</span>
+                            <span className="text-[10px] text-zinc-400">বরিশাল, চাঁদপুর ও ভোলা নৌরুট</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/tolls"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
+                        >
+                          <Coins className="h-4 w-4 text-amber-600" />
+                          <div>
+                            <span className="font-bold block">সেতু, এক্সপ্রেসওয়ে ও টোল</span>
+                            <span className="text-[10px] text-zinc-400">পদ্মা সেতু, এলিভেটেড ও টানেল</span>
+                          </div>
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
 
-          {/* Metro Rail Guide Pill */}
-          <Link
-            href="/metro"
-            className="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-bold text-teal-900 hover:bg-teal-100 dark:bg-teal-950/50 dark:border-teal-800 dark:text-teal-300 transition-colors"
-          >
-            <Train className="h-3.5 w-3.5 text-teal-600" />
-            <span>{lang === "bn" ? "মেট্রোরেল" : "Metro Rail"}</span>
-          </Link>
-
-          {/* BD Live APIs Pill */}
-          <Link
-            href="/bd-apis"
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-900 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300 transition-colors"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-            <span>{lang === "bn" ? "লাইভ বিডি সেবা" : "Live BD APIs"}</span>
-          </Link>
-
-          {/* Bus Route Pill */}
-          <Link
-            href="/buses"
-            className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-blue-900 hover:bg-blue-100 dark:bg-blue-950/50 dark:border-blue-800 dark:text-blue-300 transition-colors"
-          >
-            <Bus className="h-3.5 w-3.5 text-blue-600" />
-            <span>{lang === "bn" ? "সিটি বাস" : "City Bus"}</span>
-          </Link>
-
-          {/* Launch Pill */}
-          <Link
-            href="/launches"
-            className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-cyan-50 border border-cyan-200 px-3 py-1 text-xs font-bold text-cyan-900 hover:bg-cyan-100 dark:bg-cyan-950/50 dark:border-cyan-800 dark:text-cyan-300 transition-colors"
-          >
-            <Ship className="h-3.5 w-3.5 text-cyan-600" />
-            <span>{lang === "bn" ? "লঞ্চ শিডিউল" : "Launches"}</span>
-          </Link>
-
-          {/* Hospitals Pill */}
-          <Link
-            href="/hospitals"
-            className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-bold text-rose-900 hover:bg-rose-100 dark:bg-rose-950/50 dark:border-rose-800 dark:text-rose-300 transition-colors"
-          >
-            <Hospital className="h-3.5 w-3.5 text-rose-600" />
-            <span>{lang === "bn" ? "হাসপাতাল ওপিডি" : "Hospitals"}</span>
-          </Link>
+                  {/* Column 2: Health, Civic & Live */}
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-black uppercase text-rose-700 dark:text-rose-400 tracking-wider">
+                      🏥 স্বাস্থ্য ও নাগরিক সেবা
+                    </div>
+                    <ul className="space-y-1">
+                      <li>
+                        <Link
+                          href="/hospitals"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
+                        >
+                          <Hospital className="h-4 w-4 text-rose-600" />
+                          <div>
+                            <span className="font-bold block">বিশেষায়িত সরকারি হাসপাতাল</span>
+                            <span className="text-[10px] text-zinc-400">১০-৩০ টাকায় ওপিডি টিকিট</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/ambulance"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
+                        >
+                          <Siren className="h-4 w-4 text-rose-600" />
+                          <div>
+                            <span className="font-bold block">জরুরি অ্যাম্বুলেন্স ও আইসিইউ</span>
+                            <span className="text-[10px] text-zinc-400">২৪/৭ হটলাইন ডিরেক্টরি</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/blood"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
+                        >
+                          <Droplet className="h-4 w-4 text-rose-600" />
+                          <div>
+                            <span className="font-bold block">ব্লাড ব্যাংক ও ডোনার</span>
+                            <span className="text-[10px] text-zinc-400">সন্ধানী, রেডক্রিসেন্ট ও কোয়ান্টাম</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/gov-services"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
+                        >
+                          <FileText className="h-4 w-4 text-emerald-600" />
+                          <div>
+                            <span className="font-bold block">পাসপোর্ট ও এনআইডি সরকারি ফি</span>
+                            <span className="text-[10px] text-zinc-400">ভোক্তা অধিকার ১৬১২১ হেল্পলাইন</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/market-holidays"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-indigo-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-indigo-700 transition-colors"
+                        >
+                          <Store className="h-4 w-4 text-indigo-600" />
+                          <div>
+                            <span className="font-bold block">আজ কোন মার্কেট বন্ধ?</span>
+                            <span className="text-[10px] text-zinc-400">সাপ্তাহিক ছুটির ক্যালেন্ডার</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/sports"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
+                        >
+                          <Flame className="h-4 w-4 text-rose-600 animate-pulse" />
+                          <div>
+                            <span className="font-bold block">খেলাধুলা লাইভ স্কোর</span>
+                            <span className="text-[10px] text-zinc-400">ক্রিকেট ও ফুটবল লাইভ ম্যাচ</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/bajaar"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
+                        >
+                          <ShoppingCart className="h-4 w-4 text-teal-600" />
+                          <div>
+                            <span className="font-bold block">কাঁচাবাজারের দরদাম</span>
+                            <span className="text-[10px] text-zinc-400">টিসিবি বাজার দর ও পাইকারি হাট</span>
+                          </div>
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Language Switcher */}
           <button
@@ -202,7 +373,7 @@ export function Navbar() {
                 )}
               </button>
 
-              {/* Dropdown Menu */}
+              {/* User Dropdown */}
               <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 transition-all absolute right-0 mt-1 w-48 rounded-xl border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 z-50">
                 <div className="px-3 py-2 border-b border-zinc-100 dark:border-zinc-800">
                   <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">{user.name}</p>
@@ -227,14 +398,14 @@ export function Navbar() {
                     href="/owner/dashboard"
                     className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                   >
-                    <Store className="h-4 w-4 text-amber-600" />
+                    <Store className="h-4 w-4 text-emerald-600" />
                     <span>{t.navOwner}</span>
                   </Link>
                 )}
 
                 <button
-                  onClick={() => logout()}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                  onClick={logout}
+                  className="flex w-full items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                 >
                   <LogOut className="h-4 w-4" />
                   <span>{t.logout}</span>
@@ -244,17 +415,17 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-emerald-700 active:scale-95 transition-all"
+              className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-zinc-700 hover:border-emerald-600 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 transition-colors"
             >
-              <User className="h-3.5 w-3.5" />
+              <User className="h-3.5 w-3.5 text-zinc-400" />
               <span>{t.login}</span>
             </Link>
           )}
 
-          {/* Mobile hamburger menu toggle */}
+          {/* Mobile hamburger menu button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden inline-flex p-1.5 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400"
+            className="md:hidden flex items-center justify-center rounded-xl p-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -264,14 +435,14 @@ export function Navbar() {
 
       {/* Mobile expandable drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-zinc-100 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-950 space-y-3">
+        <div className="md:hidden border-t border-zinc-100 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-950 space-y-3 max-h-[85vh] overflow-y-auto">
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={lang === "bn" ? "দোকান বা মার্কেট খুঁজুন..." : "Search shop, market, area..."}
+              placeholder={lang === "bn" ? "দোকান বা সেবা খুঁজুন..." : "Search shop or service..."}
               className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-4 text-sm placeholder-zinc-400 dark:border-zinc-800 dark:bg-zinc-900"
             />
           </form>
@@ -293,21 +464,45 @@ export function Navbar() {
               <Bookmark className="h-4 w-4 text-emerald-600" />
               <span>{t.navFavorites}</span>
             </Link>
+
+            {/* Flights */}
+            <Link
+              href="/flights"
+              onClick={() => setMobileMenuOpen(false)}
+              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 py-2.5 text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 font-bold"
+            >
+              <Plane className="h-4 w-4 text-sky-600" />
+              <span>✈️ ঢাকা, চট্টগ্রাম ও সিলেট ফ্লাইট শিডিউল</span>
+            </Link>
+
+            {/* 14 Airports */}
+            <Link
+              href="/airports"
+              onClick={() => setMobileMenuOpen(false)}
+              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 py-2.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-bold"
+            >
+              <Plane className="h-4 w-4 text-amber-600" />
+              <span>🛫 ১৪টি বিমানবন্দর ও টিকিট ভাড়া গাইড</span>
+            </Link>
+
+            {/* Sports */}
             <Link
               href="/sports"
               onClick={() => setMobileMenuOpen(false)}
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 py-2.5 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 font-bold"
             >
               <Flame className="h-4 w-4 text-rose-600 animate-pulse" />
-              <span>{lang === "bn" ? "🏏 খেলাধুলা লাইভ স্কোর (ক্রিকেট ও ফুটবল)" : "Live Sports Scores"}</span>
+              <span>🏏 খেলাধুলা লাইভ স্কোর (ক্রিকেট ও ফুটবল)</span>
             </Link>
+
+            {/* Metro & Bajaar */}
             <Link
               href="/metro"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 py-2.5 text-teal-900 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-300 font-bold"
             >
               <Train className="h-4 w-4 text-teal-600" />
-              <span>{lang === "bn" ? "🚇 মেট্রোরেল" : "Metro Rail"}</span>
+              <span>🚇 মেট্রোরেল</span>
             </Link>
             <Link
               href="/bajaar"
@@ -315,15 +510,17 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 py-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-850 dark:text-zinc-200 font-bold"
             >
               <ShoppingCart className="h-4 w-4 text-teal-600" />
-              <span>{lang === "bn" ? "🛒 কাঁচাবাজার" : "Bajaar Rates"}</span>
+              <span>🛒 কাঁচাবাজার</span>
             </Link>
+
+            {/* Buses & Trains */}
             <Link
               href="/buses"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 py-2.5 text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300 font-bold"
             >
               <Bus className="h-4 w-4 text-blue-600" />
-              <span>{lang === "bn" ? "🚌 সিটি বাস" : "City Bus"}</span>
+              <span>🚌 সিটি বাস</span>
             </Link>
             <Link
               href="/trains"
@@ -331,108 +528,86 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 py-2.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-bold"
             >
               <Train className="h-4 w-4 text-amber-600" />
-              <span>{lang === "bn" ? "🚆 ট্রেন শিডিউল" : "Train Schedules"}</span>
+              <span>🚆 ট্রেন শিডিউল</span>
             </Link>
-            <Link
-              href="/market-holidays"
-              onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 py-2.5 text-indigo-900 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300 font-bold"
-            >
-              <Store className="h-4 w-4 text-indigo-600" />
-              <span>{lang === "bn" ? "🏪 আজ কোন মার্কেট বন্ধ? (ছুটির তালিকা)" : "Markets Weekly Off-Days"}</span>
-            </Link>
-            <Link
-              href="/ambulance"
-              onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50/70 py-2.5 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300 font-bold"
-            >
-              <Siren className="h-4 w-4 text-rose-600" />
-              <span>{lang === "bn" ? "🚑 জরুরি অ্যাম্বুলেন্স ও আইসিইউ সার্ভিস" : "Emergency Ambulance & ICU"}</span>
-            </Link>
-            <Link
-              href="/blood"
-              onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50/70 py-2.5 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300 font-bold"
-            >
-              <Droplet className="h-4 w-4 text-rose-600" />
-              <span>{lang === "bn" ? "🩸 জরুরি ব্লাড ব্যাংক ডিরেক্টরি" : "Emergency Blood Banks"}</span>
-            </Link>
-            <Link
-              href="/flights"
-              onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 py-2.5 text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300"
-            >
-              <Plane className="h-4 w-4 text-sky-600" />
-              <span>{lang === "bn" ? "✈️ ঢাকা এয়ারপোর্ট ফ্লাইট সময়সূচি" : "Dhaka Airport Flight Schedule"}</span>
-            </Link>
-            <Link
-              href="/airports"
-              onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 py-2.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-bold"
-            >
-              <Plane className="h-4 w-4 text-amber-600" />
-              <span>{lang === "bn" ? "🛫 বাংলাদেশের ১৪টি বিমানবন্দর ও টিকিট ভাড়া গাইড" : "BD 14 Airports & Ticket Fares Guide"}</span>
-            </Link>
-            <Link
-              href="/bd-apis"
-              onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 py-2.5 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
-            >
-              <Sparkles className="h-4 w-4 text-emerald-600" />
-              <span>{lang === "bn" ? "🌐 বাংলাদেশ ওপেন এপিআই ও লাইভ সেবা" : "Bangladesh Open APIs & Live Services"}</span>
-            </Link>
+
+            {/* Launches */}
             <Link
               href="/launches"
               onClick={() => setMobileMenuOpen(false)}
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-cyan-200 bg-cyan-50 py-2.5 text-cyan-900 dark:border-cyan-800 dark:bg-cyan-950/40 dark:text-cyan-300 font-bold"
             >
               <Ship className="h-4 w-4 text-cyan-600" />
-              <span>{lang === "bn" ? "🚢 সদরঘাট লঞ্চ শিডিউল ও কেবিন ভাড়া" : "Launch Schedules & Cabin Fares"}</span>
+              <span>🚢 সদরঘাট লঞ্চ শিডিউল ও কেবিন ভাড়া</span>
             </Link>
-            <Link
-              href="/gov-services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 py-2.5 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold"
-            >
-              <FileText className="h-4 w-4 text-emerald-600" />
-              <span>{lang === "bn" ? "🛂 ই-পাসপোর্ট, এনআইডি ও বিআরটিএ সরকারি ফি" : "Passport, NID & BRTA Govt Fees"}</span>
-            </Link>
+
+            {/* Hospitals */}
             <Link
               href="/hospitals"
               onClick={() => setMobileMenuOpen(false)}
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 py-2.5 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 font-bold"
             >
               <Hospital className="h-4 w-4 text-rose-600" />
-              <span>{lang === "bn" ? "🏥 বিশেষায়িত সরকারি হাসপাতাল ও ওপিডি গাইড" : "Govt Specialized Hospitals OPD"}</span>
+              <span>🏥 বিশেষায়িত সরকারি হাসপাতাল ও ওপিডি গাইড</span>
             </Link>
+
+            {/* Tolls */}
             <Link
               href="/tolls"
               onClick={() => setMobileMenuOpen(false)}
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 py-2.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-bold"
             >
               <Coins className="h-4 w-4 text-amber-600" />
-              <span>{lang === "bn" ? "🌉 পদ্মা সেতু, এক্সপ্রেসওয়ে ও টানেল টোল চার্ট" : "Bridges, Expressway & Tunnel Tolls"}</span>
+              <span>🌉 পদ্মা সেতু, এক্সপ্রেসওয়ে ও টানেল টোল চার্ট</span>
             </Link>
-            {user?.role === "ADMIN" && (
-              <Link
-                href="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg bg-rose-50 py-2.5 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300"
-              >
-                <ShieldCheck className="h-4 w-4" />
-                <span>{t.navAdmin}</span>
-              </Link>
-            )}
-            {(user?.role === "OWNER" || user?.role === "ADMIN") && (
-              <Link
-                href="/owner/dashboard"
-                onClick={() => setMobileMenuOpen(false)}
-                className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg bg-amber-50 py-2.5 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
-              >
-                <Store className="h-4 w-4" />
-                <span>{t.navOwner}</span>
-              </Link>
-            )}
+
+            {/* Gov Services */}
+            <Link
+              href="/gov-services"
+              onClick={() => setMobileMenuOpen(false)}
+              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 py-2.5 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold"
+            >
+              <FileText className="h-4 w-4 text-emerald-600" />
+              <span>🛂 ই-পাসপোর্ট, এনআইডি ও বিআরটিএ সরকারি ফি</span>
+            </Link>
+
+            {/* Markets Off Day */}
+            <Link
+              href="/market-holidays"
+              onClick={() => setMobileMenuOpen(false)}
+              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 py-2.5 text-indigo-900 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300 font-bold"
+            >
+              <Store className="h-4 w-4 text-indigo-600" />
+              <span>🏪 আজ কোন মার্কেট বন্ধ? (ছুটির তালিকা)</span>
+            </Link>
+
+            {/* Ambulance & Blood */}
+            <Link
+              href="/ambulance"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50/70 py-2.5 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300 font-bold"
+            >
+              <Siren className="h-4 w-4 text-rose-600" />
+              <span>🚑 অ্যাম্বুলেন্স</span>
+            </Link>
+            <Link
+              href="/blood"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50/70 py-2.5 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300 font-bold"
+            >
+              <Droplet className="h-4 w-4 text-rose-600" />
+              <span>🩸 ব্লাড ব্যাংক</span>
+            </Link>
+
+            {/* BD APIs */}
+            <Link
+              href="/bd-apis"
+              onClick={() => setMobileMenuOpen(false)}
+              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 py-2.5 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+            >
+              <Sparkles className="h-4 w-4 text-emerald-600" />
+              <span>🌐 বাংলাদেশ ওপেন এপিআই ও লাইভ সেবা</span>
+            </Link>
           </div>
         </div>
       )}

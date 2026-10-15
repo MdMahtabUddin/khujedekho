@@ -61,8 +61,8 @@ export function Logo({
         >
           <defs>
             <linearGradient id="inner-pin-grad" x1="14" y1="10" x2="34" y2="38" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF" />
-              <stop offset="100%" stop-color="#E0F2FE" />
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#E0F2FE" />
             </linearGradient>
           </defs>
 
