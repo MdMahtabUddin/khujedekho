@@ -87,6 +87,18 @@ export function Navbar() {
 
         {/* Right side navigation items - Compact & Clutter-Free */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* Quick Central Live Tracking Hub Link */}
+          <Link
+            href="/live-tracking"
+            className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-black text-rose-800 hover:bg-rose-100 dark:bg-rose-950/50 dark:border-rose-900 dark:text-rose-300 transition-colors shadow-2xs"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+            </span>
+            <span>{lang === "bn" ? "লাইভ ট্র্যাকিং হাব" : "Live Tracking Hub"}</span>
+          </Link>
+
           {/* Quick 24/7 Night Spot Link */}
           <Link
             href="/search?openNow=true"
@@ -119,6 +131,26 @@ export function Navbar() {
                     এক ক্লিকেই লাইভ সেবা
                   </span>
                 </div>
+
+                {/* Live Hub Featured Card */}
+                <Link
+                  href="/live-tracking"
+                  onClick={() => setCivicMenuOpen(false)}
+                  className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-700 to-cyan-800 p-3 text-white shadow-md hover:opacity-95 transition-all"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white font-black text-sm">
+                      🔴
+                    </span>
+                    <div>
+                      <span className="font-black text-xs block">বাংলাদেশ লাইভ ট্র্যাকিং হাব (৯টি লাইভ সেবা)</span>
+                      <span className="text-[10px] text-emerald-100">মেট্রো, ট্রেন, ফ্লাইট, বাস, ফেরিঘাট, টোল ও গ্যাস রেশনিং</span>
+                    </div>
+                  </div>
+                  <span className="text-[10px] bg-white text-emerald-950 font-black px-2.5 py-1 rounded-full shrink-0">
+                    OPEN →
+                  </span>
+                </Link>
 
                 <div className="grid grid-cols-2 gap-4 text-xs">
                   {/* Column 1: Transport & Transit */}
@@ -448,6 +480,23 @@ export function Navbar() {
           </form>
 
           <div className="grid grid-cols-2 gap-2 pt-2 text-xs font-semibold">
+            {/* Live Tracking Hub */}
+            <Link
+              href="/live-tracking"
+              onClick={() => setMobileMenuOpen(false)}
+              className="col-span-2 flex items-center justify-between rounded-xl bg-gradient-to-r from-emerald-600 via-teal-700 to-cyan-800 p-2.5 text-white font-black shadow-md"
+            >
+              <div className="flex items-center gap-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/20 text-xs">
+                  🔴
+                </span>
+                <span>বাংলাদেশ লাইভ ট্র্যাকিং হাব (৯টি সেবা)</span>
+              </div>
+              <span className="text-[10px] bg-white text-emerald-950 px-2 py-0.5 rounded-full font-bold">
+                লাইভ →
+              </span>
+            </Link>
+
             <Link
               href="/add-business"
               onClick={() => setMobileMenuOpen(false)}

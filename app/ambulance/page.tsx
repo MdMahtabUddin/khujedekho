@@ -1,13 +1,10 @@
-// app/ambulance/page.tsx - Emergency Ambulance & ICU Services Directory
+// app/ambulance/page.tsx - Emergency Ambulance Live Readiness, One-Tap Dispatch & Proximity Directory
 "use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
-import {
-  EMERGENCY_AMBULANCES,
-  AmbulanceService,
-} from "@/lib/bangladeshTransitData";
+import { LIVE_AMBULANCE_FLEET, LiveAmbulanceUnit } from "@/lib/ambulanceLiveTracking";
 import {
   ArrowLeft,
   Siren,
@@ -19,22 +16,29 @@ import {
   HeartPulse,
   Activity,
   AlertCircle,
+  Radio,
+  Zap,
+  CheckCircle2,
+  Phone,
 } from "lucide-react";
 
 export default function AmbulancePage() {
   const { lang } = useLanguage();
   const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
 
-  const filtered = EMERGENCY_AMBULANCES.filter((a) => {
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      return (
-        a.titleBn.toLowerCase().includes(q) ||
-        a.typeBn.toLowerCase().includes(q) ||
-        a.coverageAreaBn.toLowerCase().includes(q)
-      );
-    }
-    return true;
+  const filtered = LIVE_AMBULANCE_FLEET.filter((a) => {
+    const matchesCat =
+      selectedCategory === "ALL" || a.category === selectedCategory;
+    const q = search.toLowerCase().trim();
+    const matchesQuery =
+      !q ||
+      a.nameBn.toLowerCase().includes(q) ||
+      a.categoryBn.toLowerCase().includes(q) ||
+      a.baseHospitalOrAreaBn.toLowerCase().includes(q) ||
+      a.driverOrDoctorNameBn.toLowerCase().includes(q);
+
+    return matchesCat && matchesQuery;
   });
 
   return (
@@ -42,112 +46,186 @@ export default function AmbulancePage() {
       {/* Header */}
       <div className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-emerald-700 dark:text-zinc-400 mb-2 transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
-          </Link>
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-600 text-white shadow-xs">
-              <Siren className="h-6 w-6" />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-zinc-100">
-                {lang === "bn" ? "জরুরি অ্যাম্বুলেন্স ও আইসিইউ সার্ভিস ডিরেক্টরি" : "Emergency Ambulance & ICU Services"}
-              </h1>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                আইসিইউ ভেন্টিলেটর অ্যাম্বুলেন্স, এসি, ফ্রিজিং ও এয়ার অ্যাম্বুলেন্স — ২৪ ঘণ্টা এক ক্লিকে কল সুবিধা।
-              </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-emerald-700 dark:text-zinc-400 transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
+            </Link>
+
+            <div className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+              </span>
+              <span>জাতীয় জরুরি সেবা: ৯৯৯ (বিনামূল্যে ২৪/৭)</span>
             </div>
           </div>
 
-          <div className="mt-5 max-w-md">
-            <div className="relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-600 text-white shadow-md shadow-rose-600/20">
+                <Siren className="h-7 w-7 animate-bounce" />
+              </div>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                  <span>জরুরি অ্যাম্বুলেন্স লাইভ ডিসপ্যাচ হাব</span>
+                  <span className="text-xs bg-rose-600 text-white px-2.5 py-0.5 rounded-full font-bold">
+                    ২৪ ঘণ্টা লাইভ
+                  </span>
+                </h1>
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+                  আইসিইউ ভেন্টিলেটর, কার্ডিয়াক এসি, ফ্রিজিং ও এয়ার অ্যাম্বুলেন্স — সরাসরি চালক/ডাক্তারকে এক-ক্লিকে ফোন করুন।
+                </p>
+              </div>
+            </div>
+
+            {/* Quick Emergency 999 Button */}
+            <a
+              href="tel:999"
+              className="inline-flex items-center gap-2 rounded-2xl bg-rose-600 px-5 py-3 text-sm font-black text-white shadow-lg shadow-rose-600/30 hover:bg-rose-700 active:scale-95 transition-all self-start sm:self-auto"
+            >
+              <PhoneCall className="h-4 w-4 animate-ping" />
+              <span>জরুরি ৯৯৯ কল করুন</span>
+            </a>
+          </div>
+
+          {/* Search & Category Filter */}
+          <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
+            <div className="relative w-full sm:w-80">
+              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-zinc-400" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="আইসিইউ, এসি বা এলাকা দিয়ে খুঁজুন..."
-                className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden"
+                placeholder="এলাকা বা হাসপাতাল দিয়ে খুঁজুন..."
+                className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden shadow-xs"
               />
+            </div>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto w-full pb-1 scrollbar-none">
+              {[
+                { id: "ALL", label: "সব অ্যাম্বুলেন্স" },
+                { id: "ICU_VENTILATOR", label: "আইসিইউ ভেন্টিলেটর" },
+                { id: "CARDIAC_AC", label: "কার্ডিয়াক এসি" },
+                { id: "FREEZING", label: "মৃতদেহ ফ্রিজিং" },
+                { id: "AIR_HELICOPTER", label: "এয়ার অ্যাম্বুলেন্স" },
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                    selectedCategory === cat.id
+                      ? "bg-rose-600 text-white shadow-xs"
+                      : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* National 999 & Emergency Banner */}
-        <div className="rounded-3xl bg-linear-to-r from-rose-700 to-red-800 p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-white animate-ping" />
-              <span className="text-xs font-black uppercase tracking-wider text-rose-200">
-                জাতীয় জরুরি অ্যাম্বুলেন্স সেবা
-              </span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-black">
-              যেকোনো পুলিশ, ফায়ার সার্ভিস বা সরকারি অ্যাম্বুলেন্সের জন্য ৯৯৯ কল দিন
-            </h3>
-            <p className="text-xs text-rose-100">
-              ২৪ ঘণ্টা সম্পূর্ণ টোল-ফ্রি। সরকারি হাসপাতালে রোগী স্থানান্তরে জরুরি সহায়তা পাওয়া যায়।
-            </p>
-          </div>
-
-          <a
-            href="tel:999"
-            className="self-start sm:self-auto rounded-2xl bg-white px-5 py-3 text-sm font-black text-rose-800 shadow-md hover:bg-rose-50 transition-colors whitespace-nowrap"
-          >
-            📞 কল দিন ৯৯৯
-          </a>
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold text-zinc-500">
+            বর্তমানে মোট {filtered.length}টি রেডি অ্যাম্বুলেন্স ইউনিট তালিকাভুক্ত
+          </span>
+          <span className="text-xs text-emerald-600 font-bold flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+            <span>গড় রেসপন্স টাইম: ৫ – ১০ মিনিট</span>
+          </span>
         </div>
 
-        {/* Ambulance Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((amb) => (
             <div
               key={amb.id}
-              className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between space-y-4 hover:border-rose-300 transition-all"
+              className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4 hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950 px-2.5 py-0.5 rounded-full border border-rose-200 dark:border-rose-900">
-                    🚑 {amb.typeBn}
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
+                  <div>
+                    <span className="text-[10px] font-black uppercase text-rose-600 tracking-wider">
+                      {amb.categoryBn}
+                    </span>
+                    <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 mt-0.5">
+                      {amb.nameBn}
+                    </h3>
+                  </div>
+
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-black shrink-0 ${amb.statusBadgeColor}`}
+                  >
+                    <span>{amb.currentLiveStatus}</span>
                   </span>
-                  <span className="text-[11px] text-zinc-500 font-bold">{amb.hours}</span>
                 </div>
 
-                <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100">
-                  {amb.titleBn}
-                </h3>
+                <div className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                  <div className="flex items-start gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-rose-600 shrink-0 mt-0.5" />
+                    <span>
+                      বেস পয়েন্ট: <strong>{amb.baseHospitalOrAreaBn}</strong> ({amb.cityDivisionBn})
+                    </span>
+                  </div>
 
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 flex items-start gap-1.5">
-                  <MapPin className="h-4 w-4 text-zinc-400 shrink-0 mt-0.5" />
-                  <span><strong>কভারেজ:</strong> {amb.coverageAreaBn}</span>
-                </p>
+                  <div className="flex items-center gap-1.5 text-emerald-600 font-bold">
+                    <Clock className="h-3.5 w-3.5 shrink-0" />
+                    <span>আনুমানিক পৌঁছানোর সময়: ~{amb.estArrivalMins} মিনিট</span>
+                  </div>
 
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 pt-1">
-                  💡 {amb.notesBn}
-                </p>
+                  <div className="text-[11px] text-zinc-500">
+                    দায়িত্বরত: {amb.driverOrDoctorNameBn}
+                  </div>
+                </div>
+
+                {/* Features Badges */}
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {amb.hasVentilator && (
+                    <span className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-emerald-200 dark:border-emerald-800">
+                      ✓ ভেন্টিলেটর
+                    </span>
+                  )}
+                  {amb.hasOxygenCylinder && (
+                    <span className="bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-sky-200 dark:border-sky-800">
+                      ✓ সেন্ট্রাল অক্সিজেন
+                    </span>
+                  )}
+                  {amb.hasDefibrillator && (
+                    <span className="bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-amber-200 dark:border-amber-800">
+                      ✓ ডিফিব্রিলেটর
+                    </span>
+                  )}
+                </div>
+
+                <div className="text-[11px] text-zinc-500 bg-zinc-50 dark:bg-zinc-800/40 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-800">
+                  ভাড়া: <strong className="text-zinc-800 dark:text-zinc-200">{amb.fareEstimateBn}</strong>
+                </div>
               </div>
 
-              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
-                <div className="space-y-0.5">
-                  <span className="text-[10px] text-zinc-400 block font-bold">সার্বক্ষণিক হটলাইন:</span>
-                  <span className="text-base font-black text-zinc-900 dark:text-white font-mono">
-                    {amb.hotline}
-                  </span>
-                </div>
-
+              {/* Bottom Direct Call Actions */}
+              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2">
                 <a
-                  href={`tel:${amb.hotline}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-md hover:bg-rose-700 transition-colors active:scale-95"
+                  href={`tel:${amb.primaryPhone}`}
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 py-2.5 text-xs font-black text-white hover:bg-rose-700 active:scale-95 transition-all shadow-md shadow-rose-600/20"
                 >
-                  <PhoneCall className="h-3.5 w-3.5" />
-                  <span>কল করুন</span>
+                  <PhoneCall className="h-3.5 w-3.5 animate-pulse" />
+                  <span>কল করুন: {amb.primaryPhone}</span>
                 </a>
+
+                {amb.hotlineEmergency !== amb.primaryPhone && (
+                  <a
+                    href={`tel:${amb.hotlineEmergency}`}
+                    title="বিকল্প হেল্পলাইন"
+                    className="p-2.5 rounded-2xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
+                  >
+                    <Phone className="h-4 w-4" />
+                  </a>
+                )}
               </div>
             </div>
           ))}

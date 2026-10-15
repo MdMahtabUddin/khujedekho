@@ -18,13 +18,32 @@ import {
   ChevronRight,
   Flame,
   Clock,
-  Compass
+  Compass,
+  Radio
 } from "lucide-react";
 
 export function CivicDirectoryCards() {
   const { lang } = useLanguage();
 
   const DIRECTORY_SERVICES = [
+    {
+      id: "live-tracking",
+      titleBn: "বাংলাদেশ লাইভ ট্র্যাকিং হাব",
+      titleEn: "Central Live Tracking Hub",
+      tagBn: "🔴 ৯টি লাইভ সার্ভিস",
+      tagEn: "9 Live Trackers",
+      descBn: "মেট্রোরেল, ট্রেন, ফ্লাইট, বাস, পাটুরিয়া ফেরিঘাট, পদ্মা সেতু টোল ও সিএনজি গ্যাস রেশনিংয়ের একক লাইভ ড্যাশবোর্ড।",
+      descEn: "Live tracking command center for Dhaka Metro, Trains, Flights, Buses, Ferry queues & CNG rationing.",
+      href: "/live-tracking",
+      badgeColor: "bg-rose-500/10 text-rose-700 border-rose-300/60 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+      accentBg: "from-rose-500/15 via-teal-500/10 to-emerald-500/10",
+      borderHover: "hover:border-rose-400 dark:hover:border-rose-600",
+      iconBg: "bg-gradient-to-tr from-rose-600 to-teal-700 text-white shadow-md shadow-rose-600/20",
+      icon: <Radio className="h-5 w-5 animate-pulse" />,
+      actionTextBn: "লাইভ ট্র্যাকিং হাব খুলুন",
+      actionTextEn: "Open Live Hub",
+      isLive: true,
+    },
     {
       id: "flights",
       titleBn: "ফ্লাইট শিডিউল ও টিকিট ভাড়া",
