@@ -1,4 +1,4 @@
-// components/BdFreeLiveWidget.tsx - Interactive Live Widget powered by Bangladesh Free APIs
+// components/BdFreeLiveWidget.tsx - Interactive Daily Civic Utilities Hub powered by Bangladesh Open APIs
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -9,7 +9,6 @@ import {
   CityWeatherData,
   CurrencyRate,
   PublicHoliday,
-  EmergencyHelpline,
   FuelAndCommodityPrice,
 } from "@/lib/bdFreeApis";
 import {
@@ -20,15 +19,17 @@ import {
   Clock,
   DollarSign,
   Calendar,
-  PhoneCall,
   Fuel,
   RefreshCw,
   Droplets,
   Activity,
   ArrowUpRight,
-  ShieldAlert,
   ChevronRight,
   Sparkles,
+  Calculator,
+  Compass,
+  AlertCircle,
+  TrendingUp,
 } from "lucide-react";
 
 export function BdFreeLiveWidget() {
@@ -36,11 +37,12 @@ export function BdFreeLiveWidget() {
   const [data, setData] = useState<BdLiveInfoPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeSubTab, setActiveSubTab] = useState<
-    "prayer" | "weather" | "forex" | "holidays" | "helplines" | "fuel"
+    "prayer" | "weather" | "forex" | "holidays" | "fuel"
   >("prayer");
   const [selectedCityId, setSelectedCityId] = useState<string>("dhaka");
   const [calcAmount, setCalcAmount] = useState<number>(100);
   const [calcCurrency, setCalcCurrency] = useState<string>("USD");
+  const [includeIncentive, setIncludeIncentive] = useState<boolean>(true);
 
   const loadData = async () => {
     try {
@@ -59,7 +61,7 @@ export function BdFreeLiveWidget() {
 
   useEffect(() => {
     loadData();
-    const interval = setInterval(loadData, 5 * 60 * 1000); // 5 min refresh
+    const interval = setInterval(loadData, 5 * 60 * 1000); // 5 min auto refresh
     return () => clearInterval(interval);
   }, []);
 
@@ -69,17 +71,19 @@ export function BdFreeLiveWidget() {
   const selectedForex: CurrencyRate | undefined =
     data?.currencies.find((c) => c.currencyCode === calcCurrency) || data?.currencies[0];
 
-  const calculatedBdt = selectedForex ? Math.round(calcAmount * selectedForex.rateInBdt) : 0;
+  const baseCalculatedBdt = selectedForex ? Math.round(calcAmount * selectedForex.rateInBdt) : 0;
+  const incentiveBdt = includeIncentive ? Math.round(baseCalculatedBdt * 0.025) : 0;
+  const totalCalculatedBdt = baseCalculatedBdt + incentiveBdt;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-      <div className="overflow-hidden rounded-3xl border border-emerald-200/80 bg-linear-to-b from-emerald-50/50 via-white to-white p-5 sm:p-7 shadow-xs dark:border-emerald-900/50 dark:from-emerald-950/20 dark:via-zinc-900 dark:bg-zinc-900">
-        {/* Header & Sub-tab navigation */}
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <div className="overflow-hidden rounded-3xl border border-emerald-200/90 bg-gradient-to-b from-emerald-50/60 via-white to-white p-5 sm:p-7 shadow-xs dark:border-emerald-900/60 dark:from-emerald-950/20 dark:via-zinc-900 dark:bg-zinc-900 transition-all">
+        {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-100 pb-5 dark:border-zinc-800">
           <div>
             <div className="flex items-center gap-2">
               <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping" />
-              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100/70 dark:bg-emerald-900/60 px-2.5 py-0.5 rounded-full">
+              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-900/60 px-2.5 py-0.5 rounded-full">
                 {lang === "bn" ? "বাংলাদেশ ওপেন এপিআই লাইভ ফিড" : "Bangladesh Open API Live Feed"}
               </span>
               <span className="text-[10px] text-zinc-500 font-bold hidden sm:inline">
@@ -87,12 +91,12 @@ export function BdFreeLiveWidget() {
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-zinc-950 dark:text-zinc-100 mt-1">
-              {lang === "bn" ? "দৈনন্দিন নাগরিক সেবা ও তথ্য হাব" : "Daily Civic Utilities & Live Hub"}
+              {lang === "bn" ? "দৈনন্দিন নাগরিক ইউটিলিটি হাব" : "Daily Civic Utilities & Live Hub"}
             </h2>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               {lang === "bn"
-                ? "নামাজের সময়সূচি, আবহাওয়া ও ঢাকার বায়ুমান (AQI), টাকার রেট, সরকারি ছুটি এবং জরুরি হেল্পলাইন এক নজরে।"
-                : "Live prayer times, weather & air quality, forex rates, upcoming public holidays & helplines."}
+                ? "নামাজের সময়সূচি, আবহাওয়া ও বায়ুমান (AQI), টাকার এক্সচেঞ্জ রেট, সরকারি ছুটির ক্যালেন্ডার ও জ্বালানি দর।"
+                : "Real-time prayer times, weather & AQI, remittance forex rates, public holidays & fuel prices."}
             </p>
           </div>
 
@@ -100,7 +104,7 @@ export function BdFreeLiveWidget() {
             <button
               onClick={loadData}
               title="তথ্য রিফ্রেশ করুন"
-              className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-300"
+              className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 transition-all shadow-2xs"
             >
               <RefreshCw className={`h-3 w-3 text-emerald-600 ${loading ? "animate-spin" : ""}`} />
               <span>{lang === "bn" ? "রিফ্রেশ" : "Refresh"}</span>
@@ -109,14 +113,14 @@ export function BdFreeLiveWidget() {
               href="/bd-apis"
               className="flex items-center gap-1 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 transition-colors"
             >
-              <span>{lang === "bn" ? "বিস্তারিত ডেটা পোর্টাল" : "Full Data Portal"}</span>
-              <ArrowUpRight className="h-3 w-3" />
+              <span>{lang === "bn" ? "পূর্ণাঙ্গ ডেটা পোর্টাল" : "Full Data Portal"}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* Tab Selection Pill Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto py-4 scrollbar-none border-b border-zinc-100 dark:border-zinc-800">
+        {/* Tab Selection Pill Bar (Clean 5 Daily Civic Utilities) */}
+        <div className="flex items-center gap-2 overflow-x-auto py-3.5 scrollbar-none border-b border-zinc-100 dark:border-zinc-800">
           <button
             onClick={() => setActiveSubTab("prayer")}
             className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all ${
@@ -166,18 +170,6 @@ export function BdFreeLiveWidget() {
           </button>
 
           <button
-            onClick={() => setActiveSubTab("helplines")}
-            className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all ${
-              activeSubTab === "helplines"
-                ? "bg-rose-600 text-white shadow-md shadow-rose-600/20"
-                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
-            }`}
-          >
-            <PhoneCall className="h-3.5 w-3.5" />
-            <span>{lang === "bn" ? "🚨 জরুরি হেল্পলাইন ৯৯৯/৩ss" : "🚨 Emergency Helplines"}</span>
-          </button>
-
-          <button
             onClick={() => setActiveSubTab("fuel")}
             className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all ${
               activeSubTab === "fuel"
@@ -186,7 +178,7 @@ export function BdFreeLiveWidget() {
             }`}
           >
             <Fuel className="h-3.5 w-3.5" />
-            <span>{lang === "bn" ? "⛽ জ্বালানি ও এলপিজি দর" : "⛽ Fuel & LPG Prices"}</span>
+            <span>{lang === "bn" ? "⛽ জ্বালানি তেল ও এলপিজি" : "⛽ Fuel & LPG Rates"}</span>
           </button>
         </div>
 
@@ -196,9 +188,9 @@ export function BdFreeLiveWidget() {
         {activeSubTab === "prayer" && data?.prayer && (
           <div className="pt-5 space-y-4 animate-fade-in">
             {/* Status Hero Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-emerald-900 text-white p-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-800/80 border border-emerald-700">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-950 text-white p-4 sm:p-5 shadow-sm">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-800/80 border border-emerald-700 shadow-inner">
                   <Clock className="h-6 w-6 text-emerald-300" />
                 </div>
                 <div>
@@ -206,22 +198,22 @@ export function BdFreeLiveWidget() {
                     <span className="text-xs uppercase font-extrabold tracking-wider text-emerald-300">
                       {lang === "bn" ? "বর্তমান ওয়াক্ত:" : "Current Wakht:"} {data.prayer.currentWakhtBn}
                     </span>
-                    <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-200 border border-emerald-500/30">
+                    <span className="rounded-full bg-emerald-500/25 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200 border border-emerald-400/30">
                       ঢাকা সময়
                     </span>
                   </div>
-                  <p className="text-sm font-black text-white">
+                  <p className="text-sm font-black text-white mt-0.5">
                     {lang === "bn" ? "পরবর্তী ওয়াক্ত:" : "Next Wakht:"} {data.prayer.nextWakhtBn} (
                     {data.prayer.timeRemainingToNextWakht})
                   </p>
                 </div>
               </div>
 
-              <div className="text-right sm:border-l sm:border-emerald-800 sm:pl-4">
+              <div className="text-left sm:text-right sm:border-l sm:border-emerald-800 sm:pl-5">
                 <p className="text-xs text-emerald-300 font-bold">
                   {lang === "bn" ? "হিজরি ক্যালেন্ডার" : "Hijri Date"}
                 </p>
-                <p className="text-xs font-semibold text-white">
+                <p className="text-sm font-semibold text-white mt-0.5">
                   {data.prayer.hijriDate.day} {data.prayer.hijriDate.monthBn} {data.prayer.hijriDate.year} হিজরি
                 </p>
               </div>
@@ -264,7 +256,7 @@ export function BdFreeLiveWidget() {
                       {w.time}
                     </p>
                     {isCurrent && (
-                      <span className="mt-1 inline-block text-[9px] font-black text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900 px-1.5 py-0.5 rounded-md">
+                      <span className="mt-1 inline-block text-[9px] font-black text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900 px-2 py-0.5 rounded-full">
                         চলমান
                       </span>
                     )}
@@ -278,11 +270,11 @@ export function BdFreeLiveWidget() {
               <div className="flex items-center gap-2">
                 <span className="font-black text-sm">💡</span>
                 <span>
-                  <strong>শুক্রবার জুমার নামাজ:</strong> দুপুর ১২:৪৫ থেকে ১:৪৫ পর্যন্ত ঢাকার অধিকাংশ মার্কেট ও দোকান সাময়িক বিরতি থাকে।
+                  <strong>শুক্রবার জুমার নামাজ:</strong> দুপুর ১২:৪৫ থেকে ১:৪৫ পর্যন্ত ঢাকার অধিকাংশ মার্কেট, দোকান ও সরকারি কাউন্টার সাময়িক বিরতিতে থাকে।
                 </span>
               </div>
-              <span className="text-[10px] text-amber-700 dark:text-amber-300 font-bold">
-                উৎস: ইসলামিক ফাউন্ডেশন ও Aladhan API
+              <span className="text-[10px] text-amber-700 dark:text-amber-300 font-bold shrink-0">
+                উৎস: ইসলামিক ফাউন্ডেশন বাংলাদেশ ও Aladhan API
               </span>
             </div>
           </div>
@@ -367,7 +359,7 @@ export function BdFreeLiveWidget() {
                 </div>
 
                 <p className="text-[10px] text-zinc-500">
-                  বাইরে বের হওয়ার আগে ছাতা বা পানির বোতল সাথে রাখুন।
+                  বাইরে বের হওয়ার আগে আবহাওয়া ও পানির বোতল সাথে রাখুন।
                 </p>
               </div>
 
@@ -398,30 +390,42 @@ export function BdFreeLiveWidget() {
               </div>
             </div>
 
-            {/* Note */}
-            <p className="text-[10px] text-zinc-500 text-right">
-              উৎস: Open-Meteo Weather & Global Atmospheric Air Quality API (ফ্রি ও ওপেন সোর্স)
-            </p>
+            {/* Quick Action Ribbon to Weather/AQI Portal */}
+            <div className="flex items-center justify-between pt-1">
+              <Link
+                href="/weather-aqi"
+                className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-700 dark:text-sky-400"
+              >
+                <span>৬৪ জেলার লাইভ বায়ুমান ও বৃষ্টির পূর্বাভাস ড্যাশবোর্ড দেখুন</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+              <p className="text-[10px] text-zinc-500">
+                উৎস: Open-Meteo & European Air Quality Standard
+              </p>
+            </div>
           </div>
         )}
 
         {/* ============================================================== */}
-        {/* SUB-TAB 3: FOREX CURRENCY EXCHANGE RATES */}
+        {/* SUB-TAB 3: FOREX CURRENCY EXCHANGE RATES & REMITTANCE */}
         {/* ============================================================== */}
         {activeSubTab === "forex" && data?.currencies && (
           <div className="pt-5 space-y-4 animate-fade-in">
             {/* Quick Currency Calculator Bar */}
-            <div className="rounded-2xl bg-zinc-900 text-white p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="space-y-1 text-center sm:text-left">
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">
-                  লাইভ কারেন্সি কনভার্টার
-                </span>
+            <div className="rounded-2xl bg-zinc-900 text-white p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+              <div className="space-y-1 text-center md:text-left">
+                <div className="flex items-center gap-2 justify-center md:justify-start">
+                  <Calculator className="h-4 w-4 text-emerald-400" />
+                  <span className="text-xs font-black uppercase tracking-wider text-emerald-400">
+                    লাইভ কারেন্সি কনভার্টার ও রেমিট্যান্স হিসাব
+                  </span>
+                </div>
                 <p className="text-xs text-zinc-300">
-                  প্রবাসী আয় (রেমিট্যান্স) ও ব্যাংক দর এক ক্লিকে হিসাব করুন
+                  প্রবাসী আয় (রেমিট্যান্স) ও সরকারি ২.৫% প্রণোদনা সহ এক ক্লিকে হিসাব করুন
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-2.5 justify-center md:justify-end">
                 <input
                   type="number"
                   min="1"
@@ -441,9 +445,19 @@ export function BdFreeLiveWidget() {
                   ))}
                 </select>
                 <span className="text-emerald-400 font-bold">=</span>
-                <div className="rounded-xl bg-emerald-600/30 border border-emerald-500/40 px-3 py-1.5 text-sm font-black text-emerald-300 font-mono">
-                  ৳ {calculatedBdt.toLocaleString("bn-BD")} টাকা
+                <div className="rounded-xl bg-emerald-600/30 border border-emerald-500/40 px-3.5 py-1.5 text-sm font-black text-emerald-300 font-mono">
+                  ৳ {totalCalculatedBdt.toLocaleString("bn-BD")} টাকা
                 </div>
+
+                <label className="flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer ml-1">
+                  <input
+                    type="checkbox"
+                    checked={includeIncentive}
+                    onChange={(e) => setIncludeIncentive(e.target.checked)}
+                    className="rounded border-zinc-700 text-emerald-600 focus:ring-0"
+                  />
+                  <span>+২.৫% সরকারি বোনাস</span>
+                </label>
               </div>
             </div>
 
@@ -456,7 +470,7 @@ export function BdFreeLiveWidget() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xl">{curr.flag}</span>
-                    <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.5 rounded-sm">
+                    <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-md">
                       {curr.currencyCode}
                     </span>
                   </div>
@@ -473,9 +487,18 @@ export function BdFreeLiveWidget() {
               ))}
             </div>
 
-            <p className="text-[10px] text-zinc-500 text-right">
-              উৎস: Open Exchange Rates / ER-API (রিয়েল-টাইম ইন্টারব্যাংক এক্সচেঞ্জ রেট)
-            </p>
+            <div className="flex items-center justify-between pt-1">
+              <Link
+                href="/forex"
+                className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800 dark:text-amber-400"
+              >
+                <span>সব ব্যাংক ও খোলা বাজারের রেমিট্যান্স রেট দেখুন</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+              <p className="text-[10px] text-zinc-500">
+                উৎস: বাংলাদেশ ব্যাংক ও ER-API (ইন্টারব্যাংক এক্সচেঞ্জ রেট)
+              </p>
+            </div>
           </div>
         )}
 
@@ -496,7 +519,7 @@ export function BdFreeLiveWidget() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300 text-xs font-bold">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300 text-sm font-bold">
                         📅
                       </span>
                       <div>
@@ -510,7 +533,7 @@ export function BdFreeLiveWidget() {
                     </div>
 
                     {h.daysRemaining !== undefined && h.isUpcoming && (
-                      <span className="rounded-full bg-indigo-600 text-white text-[10px] font-black px-2.5 py-0.5 whitespace-nowrap">
+                      <span className="rounded-full bg-indigo-600 text-white text-[10px] font-black px-2.5 py-0.5 whitespace-nowrap shadow-2xs">
                         {h.daysRemaining === 0 ? "আজকে ছুটি!" : `${h.daysRemaining} দিন বাকি`}
                       </span>
                     )}
@@ -530,53 +553,7 @@ export function BdFreeLiveWidget() {
         )}
 
         {/* ============================================================== */}
-        {/* SUB-TAB 5: EMERGENCY HELPLINES */}
-        {/* ============================================================== */}
-        {activeSubTab === "helplines" && data?.helplines && (
-          <div className="pt-5 space-y-4 animate-fade-in">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {data.helplines.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-850 flex flex-col justify-between space-y-3 hover:border-rose-300 transition-all"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xl font-black text-rose-600 dark:text-rose-400 font-mono">
-                        📞 {item.number}
-                      </span>
-                      {item.isTollFree && (
-                        <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold px-2 py-0.5">
-                          টোল-ফ্রি (বিনামূল্যে)
-                        </span>
-                      )}
-                    </div>
-                    <h4 className="text-xs font-black text-zinc-900 dark:text-zinc-100 mt-2">
-                      {item.titleBn}
-                    </h4>
-                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-1">
-                      {item.descBn}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                    <span className="text-[10px] text-zinc-500">{item.availableHours}</span>
-                    <a
-                      href={`tel:${item.number}`}
-                      className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-3 py-1 text-xs font-bold text-white hover:bg-rose-700 transition-colors shadow-xs"
-                    >
-                      <PhoneCall className="h-3 w-3" />
-                      <span>কল করুন</span>
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ============================================================== */}
-        {/* SUB-TAB 6: FUEL & LPG PRICES */}
+        {/* SUB-TAB 5: FUEL & LPG PRICES */}
         {/* ============================================================== */}
         {activeSubTab === "fuel" && data?.fuelPrices && (
           <div className="pt-5 space-y-4 animate-fade-in">
@@ -584,25 +561,43 @@ export function BdFreeLiveWidget() {
               {data.fuelPrices.map((fp, i) => (
                 <div
                   key={i}
-                  className="rounded-2xl border border-teal-200/80 bg-teal-50/40 p-4 dark:border-teal-900/50 dark:bg-teal-950/20"
+                  className="rounded-2xl border border-teal-200/80 bg-teal-50/40 p-4 dark:border-teal-900/50 dark:bg-teal-950/20 flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-teal-900 dark:text-teal-200">
-                      {fp.itemBn}
-                    </span>
-                    <span className="text-[10px] text-teal-700 dark:text-teal-300 font-bold bg-white dark:bg-zinc-800 px-2 py-0.5 rounded-full border border-teal-200 dark:border-teal-800">
-                      {fp.unitBn}
-                    </span>
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-teal-900 dark:text-teal-200">
+                        {fp.itemBn}
+                      </span>
+                      <span className="text-[10px] text-teal-700 dark:text-teal-300 font-bold bg-white dark:bg-zinc-800 px-2.5 py-0.5 rounded-full border border-teal-200 dark:border-teal-800">
+                        {fp.unitBn}
+                      </span>
+                    </div>
+                    <p className="text-2xl font-black text-zinc-950 dark:text-zinc-50 mt-2 font-mono">
+                      {fp.price}
+                    </p>
                   </div>
-                  <p className="text-2xl font-black text-zinc-950 dark:text-zinc-50 mt-2 font-mono">
-                    {fp.price}
-                  </p>
-                  <div className="mt-2 text-[10px] text-zinc-500 space-y-0.5">
+                  <div className="mt-3 text-[10px] text-zinc-500 space-y-0.5 border-t border-teal-100 dark:border-teal-900/40 pt-2">
                     <p>• {fp.effectiveFrom}</p>
                     <p>• কর্তৃপক্ষ: {fp.authorityBn}</p>
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* CNG Rationing Alert Note */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 rounded-xl bg-teal-50 p-3 text-xs text-teal-950 dark:bg-teal-950/30 dark:text-teal-200 border border-teal-200/80 dark:border-teal-900/40">
+              <div className="flex items-center gap-2">
+                <span className="font-black text-sm">⏱️</span>
+                <span>
+                  <strong>সিএনজি গ্যাস রেশনিং নোটিশ:</strong> প্রতিদিন বিকেল ৫:০০ টা থেকে রাত ৯:০০ টা পর্যন্ত সিএনজি পাম্পে গ্যাস সরবরাহ বন্ধ থাকে।
+                </span>
+              </div>
+              <Link
+                href="/live-tracking"
+                className="text-teal-700 hover:text-teal-800 dark:text-teal-300 font-bold text-[11px] underline shrink-0"
+              >
+                লাইভ সিএনজি প্রেশার ট্র্যাকার →
+              </Link>
             </div>
           </div>
         )}
