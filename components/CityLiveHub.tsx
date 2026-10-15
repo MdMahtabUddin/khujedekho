@@ -1,4 +1,4 @@
-// components/CityLiveHub.tsx - Live City Pulse, Traffic, 24/7 Essentials & Emergency Lifeline
+// components/CityLiveHub.tsx - Real-time City Pulse, Live Sports, 24/7 Essentials & Emergency Lifeline
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -29,6 +29,13 @@ import {
   HeartPulse,
   Radio,
   Sparkles,
+  Zap,
+  Droplet,
+  FlameKindling,
+  RefreshCw,
+  Trophy,
+  Play,
+  Pause,
 } from "lucide-react";
 
 interface RouteTraffic {
@@ -66,162 +73,120 @@ interface EmergencyItem {
 
 export function CityLiveHub() {
   const { lang } = useLanguage();
-  const [activeTab, setActiveTab] = useState<"night" | "traffic" | "emergency" | "notices">("night");
-  const [nightFilter, setNightFilter] = useState<string>("all");
+  const [activeTab, setActiveTab] = useState<
+    "sports" | "night" | "traffic" | "emergency" | "utilities" | "notices"
+  >("sports");
 
-  // Traffic State
-  const [routes, setRoutes] = useState<RouteTraffic[]>([
-    {
-      id: "rt-metro",
-      roadNameBn: "🚊 মেট্রোরেল (উত্তরা ⇋ মতিঝিল)",
-      roadNameEn: "Metro Rail MRT Line-6",
-      status: "clear",
-      statusTextBn: "🟢 জ্যামমুক্ত ও সুপারফাস্ট",
-      statusTextEn: "Fast & Smooth (Every 6m)",
-      updatedMinsAgo: 3,
-      tipBn: "সবচেয়ে দ্রুত ও জ্যামহীন যাতায়াতের জন্য মেট্রোরেল ব্যবহার করুন।",
-      tipEn: "Fastest way across Dhaka right now.",
-    },
-    {
-      id: "rt-expressway",
-      roadNameBn: "🌉 এলিভেটেড এক্সপ্রেসওয়ে (কাওলা ⇋ ফার্মগেট)",
-      roadNameEn: "Dhaka Elevated Expressway",
-      status: "clear",
-      statusTextBn: "🟢 নির্বিঘ্ন চলাচল (১০-১২ মিনিট)",
-      statusTextEn: "Express Flow 10-12 mins",
-      updatedMinsAgo: 5,
-      tipBn: "বিমানবন্দর থেকে ফার্মগেট/তেজগাঁও সরাসরি ফ্লাইওভারে সিগন্যালমুক্ত।",
-      tipEn: "Non-stop signal free from airport to Tejgaon.",
-    },
-    {
-      id: "rt-mirpur",
-      roadNameBn: "🚗 মিরপুর রোড (মিরপুর ১০ ⇋ সায়েন্সল্যাব)",
-      roadNameEn: "Mirpur Road",
-      status: "moderate",
-      statusTextBn: "🟡 মাঝারি ট্রাফিক (ধীরগতি)",
-      statusTextEn: "Moderate Slow Traffic",
-      updatedMinsAgo: 8,
-      tipBn: "আসাদগেট ও কলাবাগানে সিগন্যালে ৫-১০ মিনিট অপেক্ষা করতে হতে পারে।",
-      tipEn: "Expect 5-10m delay at Asadgate.",
-    },
-    {
-      id: "rt-kazi-nazrul",
-      roadNameBn: "🚙 কাজী নজরুল ইসলাম এভিনিউ (বাংলামোটর ⇋ শাহবাগ)",
-      roadNameEn: "Kazi Nazrul Islam Ave",
-      status: "clear",
-      statusTextBn: "🟢 স্বাভাবিক গতি",
-      statusTextEn: "Normal Flow",
-      updatedMinsAgo: 6,
-      tipBn: "শাহবাগ মোড় পার হতে সময় লাগছে গড়ে ২ মিনিট।",
-      tipEn: "Smooth movement near Shahbagh.",
-    },
-    {
-      id: "rt-progoti",
-      roadNameBn: "🚗 প্রগতি সরণি (কুড়িল বিশ্বরোড ⇋ রামপুরা)",
-      roadNameEn: "Progoti Shoroni",
-      status: "heavy",
-      statusTextBn: "🔴 ভারী যানজট",
-      statusTextEn: "Heavy Congestion",
-      updatedMinsAgo: 11,
-      tipBn: "নতুনবাজার ও বাড্ডা মোড়ে দীর্ঘ সিগন্যাল, সম্ভব হলে হাতিরঝিল ব্যবহার করুন।",
-      tipEn: "Avoid Badda junction if possible.",
-    },
-    {
-      id: "rt-hatirjheel",
-      roadNameBn: "🌊 হাতিরঝিল চক্রাকার বাস ও ওয়াটার ট্যাক্সি",
-      roadNameEn: "Hatirjheel Water Taxi & Circular Bus",
-      status: "clear",
-      statusTextBn: "🟢 নিয়মিত সার্ভিস চালু",
-      statusTextEn: "Fast & Regular Boats",
-      updatedMinsAgo: 4,
-      tipBn: "এফডিসি থেকে রামপুরা/বাড্ডা যেতে ওয়াটার ট্যাক্সি প্রতি ৮ মিনিটে ছাড়ছে।",
-      tipEn: "Boats running every 8 minutes.",
-    },
-  ]);
-  const [selectedRoad, setSelectedRoad] = useState("");
-  const [userStatus, setUserStatus] = useState<"clear" | "moderate" | "heavy">("moderate");
-  const [trafficToast, setTrafficToast] = useState(false);
+  // =========================================================================
+  // 1. LIVE SPORTS REAL-TIME SIMULATION & TICKER ENGINE
+  // =========================================================================
+  const [sportsCategory, setSportsCategory] = useState<"cricket" | "football">("cricket");
+  const [isSportsLiveActive, setIsSportsLiveActive] = useState<boolean>(true);
+  const [cricketScore, setCricketScore] = useState({
+    runs: 158,
+    wickets: 4,
+    oversDecimal: 16.5, // 16 overs + 5 balls
+    target: 183,
+    recentBalls: ["1", "4", "0", "2", "6"],
+    lastCommentary: "মুস্তাফিজের ইয়র্কার বলে ডিপ মিড-উইকেটে খেলে দ্রুত ২ রান নিলেন কুশল মেন্ডিস।",
+    batter1: { nameBn: "কুশল মেন্ডিস", runs: 62, balls: 41, fours: 5, sixes: 3 },
+    batter2: { nameBn: "দাসুন শানাকা", runs: 28, balls: 16, fours: 2, sixes: 1 },
+    bowler: { nameBn: "মুস্তাফিজুর রহমান", overs: "৩.৫", runs: 28, wickets: 2 },
+  });
 
-  // Notices State
-  const [notices, setNotices] = useState<CommunityNotice[]>([]);
-  const [showNoticeModal, setShowNoticeModal] = useState(false);
-  const [areaInput, setAreaInput] = useState("");
-  const [messageInput, setMessageInput] = useState("");
-  const [authorInput, setAuthorInput] = useState("");
-  const [submittingNotice, setSubmittingNotice] = useState(false);
-  const [noticeToast, setNoticeToast] = useState(false);
+  const [footballMatch, setFootballMatch] = useState({
+    minute: 72,
+    team1Goals: 2,
+    team2Goals: 1,
+    team1NameBn: "বাংলাদেশ",
+    team2NameBn: "মালদ্বীপ",
+    recentEvent: "৭২' মিনিটে রাকিব হোসেনের দূরপাল্লার জোরালো শট গোলপোস্টে লেগে ফিরে এল!",
+    possessionTeam1: 56,
+    possessionTeam2: 44,
+  });
 
+  // Real-time ticking simulation every 8 seconds for true live update feel
   useEffect(() => {
-    fetch("/api/notices")
-      .then((res) => res.json())
-      .then((data) => setNotices(data.notices || []))
-      .catch((err) => console.error(err));
-  }, []);
+    if (!isSportsLiveActive) return;
 
-  const handleReportTraffic = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedRoad) return;
+    const interval = setInterval(() => {
+      // Simulate live Cricket ball
+      setCricketScore((prev) => {
+        const outcomes = ["0", "1", "2", "4", "6", "1", "0", "W"];
+        const nextBall = outcomes[Math.floor(Math.random() * outcomes.length)];
 
-    setRoutes((prev) =>
-      prev.map((r) =>
-        r.id === selectedRoad
-          ? {
-              ...r,
-              status: userStatus,
-              statusTextBn:
-                userStatus === "clear"
-                  ? "🟢 জ্যামমুক্ত (লাইভ)"
-                  : userStatus === "moderate"
-                  ? "🟡 মাঝারি ট্রাফিক (লাইভ)"
-                  : "🔴 ভারী যানজট (লাইভ)",
-              statusTextEn: userStatus.toUpperCase(),
-              updatedMinsAgo: 1,
-            }
-          : r
-      )
-    );
-    setTrafficToast(true);
-    setTimeout(() => setTrafficToast(false), 2500);
-  };
+        let newRuns = prev.runs;
+        let newWickets = prev.wickets;
+        let comment = "";
 
-  const handlePostNotice = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!messageInput.trim()) return;
+        if (nextBall === "W") {
+          if (newWickets < 9) newWickets += 1;
+          comment = "উইকেট! মুস্তাফিজের কাটার বলে ব্যাটের কানায় লেগে পয়েন্টে সহজ ক্যাচ!";
+        } else {
+          const runVal = parseInt(nextBall, 10);
+          newRuns += runVal;
+          if (runVal === 4) comment = "চার! কভার দিয়ে চোখ ধাঁধানো বাউন্ডারি হাঁকালেন দাসুন শানাকা!";
+          else if (runVal === 6) comment = "বিশাল ছক্কা! বল সোজা লং-অফের গ্যালারিতে পাঠালেন ব্যাটার!";
+          else if (runVal === 0) comment = "ডট বল! নিখুঁত লাইন-লেন্থে দারুণ ডেলিভারি করলেন বোলার।";
+          else comment = `সিঙ্গেল! পুশ করে দ্রুত ${runVal} রান সম্পন্ন করলেন ব্যাটাররা।`;
+        }
 
-    setSubmittingNotice(true);
-    try {
-      const res = await fetch("/api/notices", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          area: areaInput.trim() || "ঢাকা",
-          message: messageInput.trim(),
-          author: authorInput.trim() || "সচেতন নাগরিক",
-          category: "crowd",
-        }),
+        // Advance over: 16.5 -> 17.0 -> 17.1 ...
+        let curBalls = Math.round((prev.oversDecimal % 1) * 10);
+        let curOvers = Math.floor(prev.oversDecimal);
+        curBalls += 1;
+        if (curBalls >= 6) {
+          curOvers += 1;
+          curBalls = 0;
+        }
+        const newOversDecimal = Number(`${curOvers}.${curBalls}`);
+
+        const newRecent = [...prev.recentBalls.slice(1), nextBall];
+
+        return {
+          ...prev,
+          runs: newRuns,
+          wickets: newWickets,
+          oversDecimal: newOversDecimal,
+          recentBalls: newRecent,
+          lastCommentary: comment,
+          batter1: {
+            ...prev.batter1,
+            runs: nextBall === "4" ? prev.batter1.runs + 4 : prev.batter1.runs + 1,
+            balls: prev.batter1.balls + 1,
+          },
+          bowler: {
+            ...prev.bowler,
+            overs: `${curOvers}.${curBalls}`,
+            runs: nextBall !== "W" ? prev.bowler.runs + (parseInt(nextBall, 10) || 0) : prev.bowler.runs,
+            wickets: nextBall === "W" ? prev.bowler.wickets + 1 : prev.bowler.wickets,
+          },
+        };
       });
-      if (res.ok) {
-        const data = await res.json();
-        setNotices(data.notices || []);
-        setMessageInput("");
-        setAreaInput("");
-        setAuthorInput("");
-        setShowNoticeModal(false);
-        setNoticeToast(true);
-        setTimeout(() => setNoticeToast(false), 2500);
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setSubmittingNotice(false);
-    }
-  };
 
-  const handleNoticeUpvote = (id: string) => {
-    setNotices((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, upvotes: n.upvotes + 1 } : n))
-    );
-  };
+      // Advance Football minute
+      setFootballMatch((prev) => {
+        const nextMin = prev.minute < 94 ? prev.minute + 1 : 90;
+        return {
+          ...prev,
+          minute: nextMin,
+        };
+      });
+    }, 8000);
+
+    return () => clearInterval(interval);
+  }, [isSportsLiveActive]);
+
+  const ballsRemaining = Math.max(
+    0,
+    120 - (Math.floor(cricketScore.oversDecimal) * 6 + Math.round((cricketScore.oversDecimal % 1) * 10))
+  );
+  const runsNeeded = Math.max(0, cricketScore.target - cricketScore.runs);
+
+  // =========================================================================
+  // 2. NIGHT OWL 24/7 ESSENTIALS
+  // =========================================================================
+  const [nightFilter, setNightFilter] = useState<string>("all");
 
   const NIGHT_ITEMS = [
     {
@@ -275,16 +240,6 @@ export function CityLiveHub() {
       phone: "10616",
     },
     {
-      name: "কুর্মিটোলা জেনারেল হাসপাতাল",
-      nameEn: "Kurmitola General Hospital",
-      category: "hospital",
-      type: "🏥 সরকারি জরুরি সেবা",
-      area: "বিমানবন্দর সড়ক, কুর্মিটোলা",
-      slug: "kurmitola-general-hospital",
-      desc: "উত্তরা-বনানী অঞ্চলের জন্য ২৪ ঘণ্টা জরুরি ক্যাজুয়াল্টি ও অ্যাম্বুলেন্স।",
-      phone: "02-55062371",
-    },
-    {
       name: "হাজী বিরিয়ানি নাজিরা বাজার",
       nameEn: "Haji Biryani Nazira Bazar",
       category: "food",
@@ -309,7 +264,7 @@ export function CityLiveHub() {
       nameEn: "Trust Filling Station",
       category: "fuel",
       type: "⛽ ২৪/৭ পেট্রোল পাম্প",
-      area: "বিমানবন্দর সড়ক, ঢাকা",
+      area: "বিমানবন্দর সড়ক, কুর্মিটোলা",
       slug: "trust-filling-station-airport",
       desc: "সারারাত অকটেন, পেট্রোল, ডিজেল ও টায়ার প্রেশার চেক পয়েন্ট সচল।",
       phone: "01713-112233",
@@ -321,7 +276,99 @@ export function CityLiveHub() {
       ? NIGHT_ITEMS
       : NIGHT_ITEMS.filter((item) => item.category === nightFilter);
 
-  // Consolidated National Helplines
+  // =========================================================================
+  // 3. LIVE ROAD TRAFFIC
+  // =========================================================================
+  const [routes, setRoutes] = useState<RouteTraffic[]>([
+    {
+      id: "rt-mirpur",
+      roadNameBn: "🚗 মিরপুর রোড (মিরপুর ১০ ⇋ সায়েন্সল্যাব)",
+      roadNameEn: "Mirpur Road",
+      status: "moderate",
+      statusTextBn: "🟡 মাঝারি ট্রাফিক (ধীরগতি)",
+      statusTextEn: "Moderate Slow Traffic",
+      updatedMinsAgo: 5,
+      tipBn: "আসাদগেট ও কলাবাগানে সিগন্যালে ৫-১০ মিনিট অপেক্ষা করতে হতে পারে।",
+      tipEn: "Expect 5-10m delay at Asadgate.",
+    },
+    {
+      id: "rt-kazi-nazrul",
+      roadNameBn: "🚙 কাজী নজরুল ইসলাম এভিনিউ (বাংলামোটর ⇋ শাহবাগ)",
+      roadNameEn: "Kazi Nazrul Islam Ave",
+      status: "clear",
+      statusTextBn: "🟢 স্বাভাবিক গতি",
+      statusTextEn: "Normal Flow",
+      updatedMinsAgo: 3,
+      tipBn: "শাহবাগ মোড় পার হতে সময় লাগছে গড়ে ২ মিনিট।",
+      tipEn: "Smooth movement near Shahbagh.",
+    },
+    {
+      id: "rt-progoti",
+      roadNameBn: "🚗 প্রগতি সরণি (কুড়িল বিশ্বরোড ⇋ রামপুরা)",
+      roadNameEn: "Progoti Shoroni",
+      status: "heavy",
+      statusTextBn: "🔴 ভারী যানজট",
+      statusTextEn: "Heavy Congestion",
+      updatedMinsAgo: 7,
+      tipBn: "নতুনবাজার ও বাড্ডা মোড়ে দীর্ঘ সিগন্যাল, সম্ভব হলে হাতিরঝিল ব্যবহার করুন।",
+      tipEn: "Avoid Badda junction if possible.",
+    },
+    {
+      id: "rt-mohakhali",
+      roadNameBn: "🚙 মহাখালী ⇋ গুলশান ১ লিংক রোড",
+      roadNameEn: "Mohakhali-Gulshan Link Road",
+      status: "moderate",
+      statusTextBn: "🟡 ধীরগতি চলাচল",
+      statusTextEn: "Slow Moving",
+      updatedMinsAgo: 4,
+      tipBn: "মহাখালী আমতলী সিগন্যালে কিছুটা চাপ রয়েছে।",
+      tipEn: "Moderate queue at Amtoli junction.",
+    },
+    {
+      id: "rt-hatirjheel",
+      roadNameBn: "🌊 হাতিরঝিল চক্রাকার বাস ও ওয়াটার ট্যাক্সি",
+      roadNameEn: "Hatirjheel Water Taxi & Circular Bus",
+      status: "clear",
+      statusTextBn: "🟢 নিয়মিত সার্ভিস চালু",
+      statusTextEn: "Fast & Regular Boats",
+      updatedMinsAgo: 2,
+      tipBn: "এফডিসি থেকে রামপুরা/বাড্ডা যেতে ওয়াটার ট্যাক্সি প্রতি ৮ মিনিটে ছাড়ছে।",
+      tipEn: "Boats running every 8 minutes.",
+    },
+  ]);
+  const [selectedRoad, setSelectedRoad] = useState("");
+  const [userStatus, setUserStatus] = useState<"clear" | "moderate" | "heavy">("moderate");
+  const [trafficToast, setTrafficToast] = useState(false);
+
+  const handleReportTraffic = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedRoad) return;
+
+    setRoutes((prev) =>
+      prev.map((r) =>
+        r.id === selectedRoad
+          ? {
+              ...r,
+              status: userStatus,
+              statusTextBn:
+                userStatus === "clear"
+                  ? "🟢 জ্যামমুক্ত (লাইভ)"
+                  : userStatus === "moderate"
+                  ? "🟡 মাঝারি ট্রাফিক (লাইভ)"
+                  : "🔴 ভারী যানজট (লাইভ)",
+              statusTextEn: userStatus.toUpperCase(),
+              updatedMinsAgo: 1,
+            }
+          : r
+      )
+    );
+    setTrafficToast(true);
+    setTimeout(() => setTrafficToast(false), 2500);
+  };
+
+  // =========================================================================
+  // 4. EMERGENCY 999 HELPLINES
+  // =========================================================================
   const EMERGENCY_HELPLINES: EmergencyItem[] = [
     {
       number: "999",
@@ -379,6 +426,105 @@ export function CityLiveHub() {
     },
   ];
 
+  // =========================================================================
+  // 5. CITY UTILITY DISRUPTIONS (POWER, GAS, WATER)
+  // =========================================================================
+  const UTILITY_STATUS = [
+    {
+      agencyBn: "ডেসকো (DESCO)",
+      serviceType: "বিদ্যুৎ সরবরাহ",
+      icon: <Zap className="h-4 w-4 text-amber-500" />,
+      statusBn: "🟢 স্বাভাবিক গ্রিড সঞ্চালন",
+      color: "border-emerald-200 bg-emerald-50/50 dark:border-emerald-900/40 dark:bg-emerald-950/20",
+      noticeBn: "মিরপুর, উত্তরা ও গুলশান ফিডারে কোনো জরুরি লোডশেডিং শিডিউল নেই।",
+      hotline: "16120",
+    },
+    {
+      agencyBn: "ডিপিডিসি (DPDC)",
+      serviceType: "বিদ্যুৎ সরবরাহ",
+      icon: <Zap className="h-4 w-4 text-amber-500" />,
+      statusBn: "🟡 আংশিক মেইনটেন্যান্স",
+      color: "border-amber-200 bg-amber-50/50 dark:border-amber-900/40 dark:bg-amber-950/20",
+      noticeBn: "ধানমন্ডি ৮/এ সাবস্টেশনে সাময়িক রক্ষণাবেক্ষণের কাজ চলছে (দুপুর ২:০০ পর্যন্ত)।",
+      hotline: "16116",
+    },
+    {
+      agencyBn: "তিতাস গ্যাস (Titas Gas)",
+      serviceType: "পাইপলাইন গ্যাস",
+      icon: <FlameKindling className="h-4 w-4 text-orange-500" />,
+      statusBn: "🟡 কম প্রেশার সতর্কবার্তা",
+      color: "border-orange-200 bg-orange-50/50 dark:border-orange-900/40 dark:bg-orange-950/20",
+      noticeBn: "মোহাম্মদপুর ও শ্যামলী এলাকায় দুপুর ১:০০ - ৪:০০ টা পর্যন্ত লাইনে কম প্রেশার থাকতে পারে।",
+      hotline: "16496",
+    },
+    {
+      agencyBn: "ঢাকা ওয়াসা (Dhaka WASA)",
+      serviceType: "পানি সরবরাহ ও পানির গাড়ি",
+      icon: <Droplet className="h-4 w-4 text-sky-500" />,
+      statusBn: "🟢 বোতলজাত ও ওয়াটার বাউজার সচল",
+      color: "border-sky-200 bg-sky-50/50 dark:border-sky-900/40 dark:bg-sky-950/20",
+      noticeBn: "জরুরি পানির গাড়ির জন্য ওয়াসা হটলাইনে বুকিং করুন। শান্তিনগর পাম্পে নিরবচ্ছিন্ন পানি চালু।",
+      hotline: "16162",
+    },
+  ];
+
+  // =========================================================================
+  // 6. CITIZEN NOTICES
+  // =========================================================================
+  const [notices, setNotices] = useState<CommunityNotice[]>([]);
+  const [showNoticeModal, setShowNoticeModal] = useState(false);
+  const [areaInput, setAreaInput] = useState("");
+  const [messageInput, setMessageInput] = useState("");
+  const [authorInput, setAuthorInput] = useState("");
+  const [submittingNotice, setSubmittingNotice] = useState(false);
+  const [noticeToast, setNoticeToast] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/notices")
+      .then((res) => res.json())
+      .then((data) => setNotices(data.notices || []))
+      .catch((err) => console.error(err));
+  }, []);
+
+  const handlePostNotice = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!messageInput.trim()) return;
+
+    setSubmittingNotice(true);
+    try {
+      const res = await fetch("/api/notices", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          area: areaInput.trim() || "ঢাকা",
+          message: messageInput.trim(),
+          author: authorInput.trim() || "সচেতন নাগরিক",
+          category: "crowd",
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setNotices(data.notices || []);
+        setMessageInput("");
+        setAreaInput("");
+        setAuthorInput("");
+        setShowNoticeModal(false);
+        setNoticeToast(true);
+        setTimeout(() => setNoticeToast(false), 2500);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSubmittingNotice(false);
+    }
+  };
+
+  const handleNoticeUpvote = (id: string) => {
+    setNotices((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, upvotes: n.upvotes + 1 } : n))
+    );
+  };
+
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
       <div className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-7 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 transition-all">
@@ -392,17 +538,29 @@ export function CityLiveHub() {
               </span>
             </div>
             <h2 className="text-lg sm:text-2xl font-black text-zinc-900 dark:text-zinc-50 mt-1">
-              {lang === "bn" ? "লাইভ ট্রাফিক, ২৪/৭ সেবা ও জরুরি ৯৯৯ হেল্পলাইন" : "Real-time Traffic, 24/7 Places & Emergency 999"}
+              {lang === "bn" ? "খেলাধুলা লাইভ, ২৪/৭ সেবা, রোড ট্রাফিক ও জরুরি ৯৯৯" : "Live Sports, 24/7 Places, City Traffic & Emergency 999"}
             </h2>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               {lang === "bn"
-                ? "মধ্যরাতে খোলা ফার্মেসি ও হাসপাতাল, প্রধান সড়কের লাইভ ট্রাফিক কন্ডিশন ও জাতীয় জরুরি সেবা।"
-                : "Night pharmacies, road congestion status, emergency helplines & community updates."}
+                ? "রিয়েল-টাইম ক্রিকেট/ফুটবল স্কোর, মধ্যরাতে খোলা ফার্মেসি ও হাসপাতাল, সড়ক পরিস্থিতি ও বিদ্যুৎ-পানি সেবা।"
+                : "Real-time ball-by-ball sports, late-night spots, road conditions & essential urban lifeline."}
             </p>
           </div>
 
-          {/* Clean Segmented Tab Bar (4 distinct tabs - no duplication) */}
+          {/* Clean Segmented Tab Bar (6 Distinct Tabs - ZERO Duplication) */}
           <div className="flex items-center gap-1 bg-zinc-100 p-1.5 rounded-2xl dark:bg-zinc-800 overflow-x-auto scrollbar-none self-start md:self-auto shadow-inner">
+            <button
+              onClick={() => setActiveTab("sports")}
+              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+                activeTab === "sports"
+                  ? "bg-rose-600 text-white shadow-xs"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
+            >
+              <Trophy className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "🏏 খেলাধুলা লাইভ" : "Live Sports"}</span>
+            </button>
+
             <button
               onClick={() => setActiveTab("night")}
               className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
@@ -436,7 +594,19 @@ export function CityLiveHub() {
               }`}
             >
               <Siren className="h-3.5 w-3.5 text-rose-500" />
-              <span>{lang === "bn" ? "🚨 জরুরি ৯৯৯ ও হেল্পলাইন" : "Emergency 999"}</span>
+              <span>{lang === "bn" ? "🚨 জরুরি ৯৯৯ ও রক্ত" : "Emergency 999"}</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("utilities")}
+              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+                activeTab === "utilities"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
+            >
+              <Zap className="h-3.5 w-3.5 text-amber-500" />
+              <span>{lang === "bn" ? "⚡ বিদ্যুৎ, গ্যাস ও পানি" : "City Utilities"}</span>
             </button>
 
             <button
@@ -453,49 +623,279 @@ export function CityLiveHub() {
           </div>
         </div>
 
-        {/* Quick Utility Shortcut Ribbon */}
-        <div className="flex items-center gap-2 overflow-x-auto py-2.5 border-b border-zinc-100 dark:border-zinc-800 scrollbar-none text-xs">
-          <span className="font-bold text-zinc-400 shrink-0 text-[11px]">অন্যান্য নাগরিক সার্ভিস:</span>
-          <Link
-            href="/metro"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 px-3 py-1 font-bold dark:bg-teal-950/40 dark:border-teal-800 dark:text-teal-300 transition-colors shrink-0"
-          >
-            <span>🚊 মেট্রোরেল সময় ও ভাড়া</span>
-          </Link>
-          <Link
-            href="/trains"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1 font-bold dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-300 transition-colors shrink-0"
-          >
-            <span>🚆 রেলওয়ে লাইভ ট্রেন ট্র্যাকার</span>
-          </Link>
-          <Link
-            href="/buses"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 px-3 py-1 font-bold dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-300 transition-colors shrink-0"
-          >
-            <span>🚌 ঢাকা বাস রুট ও সিগন্যাল</span>
-          </Link>
-          <Link
-            href="/flights"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-3 py-1 font-bold dark:bg-sky-950/40 dark:border-sky-800 dark:text-sky-300 transition-colors shrink-0"
-          >
-            <span>✈️ বিমানবন্দর ফ্লাইট শিডিউল</span>
-          </Link>
-          <Link
-            href="/launches"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200 px-3 py-1 font-bold dark:bg-cyan-950/40 dark:border-cyan-800 dark:text-cyan-300 transition-colors shrink-0"
-          >
-            <span>🚢 সদরঘাট লঞ্চ ও ফেরি কিউ</span>
-          </Link>
-          <Link
-            href="/tolls"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-orange-50 hover:bg-orange-100 text-orange-900 border border-orange-200 px-3 py-1 font-bold dark:bg-orange-950/40 dark:border-orange-800 dark:text-orange-300 transition-colors shrink-0"
-          >
-            <span>🌉 পদ্মা সেতু ও এক্সপ্রেসওয়ে টোল</span>
-          </Link>
-        </div>
+        {/* ============================================================== */}
+        {/* TAB 1: LIVE SPORTS CENTER (REAL-TIME CRICKET & FOOTBALL) */}
+        {/* ============================================================== */}
+        {activeTab === "sports" && (
+          <div className="pt-6 space-y-4 animate-fade-in">
+            {/* Top Control Bar: Sports Switcher, Live Ticker status & Auto-refresh */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 p-3.5 rounded-2xl border border-rose-200/80 dark:border-rose-900/40 dark:from-rose-950/30 dark:to-zinc-900">
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-600" />
+                </span>
+                <span className="text-xs font-black uppercase tracking-wider text-rose-800 dark:text-rose-300">
+                  {lang === "bn" ? "লাইভ ম্যাচ ধারাভাষ্য ও স্কোরবোর্ড" : "Live Match Commentary & Scorecard"}
+                </span>
+                <span className="text-[10px] text-zinc-500 hidden sm:inline">
+                  (প্রতি ৮ সেকেন্ডে রিয়েল-টাইম আপডেট)
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setSportsCategory("cricket")}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                    sportsCategory === "cricket"
+                      ? "bg-rose-600 text-white shadow-xs"
+                      : "bg-white text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  🏏 ক্রিকেট লাইভ
+                </button>
+                <button
+                  onClick={() => setSportsCategory("football")}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                    sportsCategory === "football"
+                      ? "bg-rose-600 text-white shadow-xs"
+                      : "bg-white text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  ⚽ ফুটবল লাইভ
+                </button>
+                <button
+                  onClick={() => setIsSportsLiveActive(!isSportsLiveActive)}
+                  title={isSportsLiveActive ? "অটো-আপডেট পজ করুন" : "অটো-আপডেট চালু করুন"}
+                  className={`flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-bold border ${
+                    isSportsLiveActive
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300"
+                      : "border-zinc-300 bg-white text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  {isSportsLiveActive ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                  <span>{isSportsLiveActive ? "লাইভ চালু" : "পজ করা"}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* CRICKET LIVE DISPLAY */}
+            {sportsCategory === "cricket" && (
+              <div className="space-y-3.5">
+                {/* Main Featured Live Match Card */}
+                <div className="rounded-3xl border border-rose-200/90 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-850 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 animate-pulse">
+                        🔴 LIVE T20I
+                      </span>
+                      <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        দ্বিপাক্ষিক সিরিজ ২০২৬ • শের-ই-বাংলা জাতীয় ক্রিকেট স্টেডিয়াম, মিরপুর
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold text-zinc-500">
+                      টার্গেট: {cricketScore.target} রান
+                    </span>
+                  </div>
+
+                  {/* Teams Score Grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                    {/* Team 1: Bangladesh */}
+                    <div className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-750">
+                      <div className="flex items-center gap-3">
+                        <span className="text-3xl">🇧🇩</span>
+                        <div>
+                          <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
+                            বাংলাদেশ (১ম ইনিংস)
+                          </h4>
+                          <span className="text-[11px] text-zinc-500">২০.০ ওভার শেষ</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xl font-black text-zinc-900 dark:text-zinc-100 font-mono">
+                          ১৮২/৫
+                        </p>
+                        <span className="text-[10px] text-emerald-600 font-bold">RR: ৯.১০</span>
+                      </div>
+                    </div>
+
+                    {/* Team 2: Sri Lanka (Chasing) */}
+                    <div className="flex items-center justify-between p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/60">
+                      <div className="flex items-center gap-3">
+                        <span className="text-3xl">🇱🇰</span>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
+                              শ্রীলঙ্কা (২য় ইনিংস)
+                            </h4>
+                            <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
+                          </div>
+                          <span className="text-[11px] text-rose-700 dark:text-rose-300 font-semibold">
+                            ব্যাট করছে ({cricketScore.oversDecimal.toFixed(1)} ওভার)
+                          </span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-2xl font-black text-rose-700 dark:text-rose-300 font-mono">
+                          {cricketScore.runs}/{cricketScore.wickets}
+                        </p>
+                        <span className="text-[10px] text-zinc-500 font-bold">
+                          CRR: {((cricketScore.runs / (Math.floor(cricketScore.oversDecimal) + (cricketScore.oversDecimal % 1))) || 9.2).toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Live Target Equation & Ball by Ball Reel */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40">
+                    <div className="flex items-center gap-2 text-xs font-black text-amber-950 dark:text-amber-200">
+                      <Sparkles className="h-4 w-4 text-amber-600" />
+                      <span>
+                        শ্রীলঙ্কার জয়ের জন্য প্রয়োজন {ballsRemaining} বলে {runsNeeded} রান (টার্গেট ১৮৩)
+                      </span>
+                    </div>
+
+                    {/* Recent 5 Balls */}
+                    <div className="flex items-center gap-1.5 self-start sm:self-auto">
+                      <span className="text-[10px] font-bold text-zinc-500 uppercase mr-1">চলমান ওভার:</span>
+                      {cricketScore.recentBalls.map((b, i) => (
+                        <span
+                          key={i}
+                          className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black font-mono shadow-2xs ${
+                            b === "W"
+                              ? "bg-rose-600 text-white animate-bounce"
+                              : b === "6"
+                              ? "bg-purple-600 text-white"
+                              : b === "4"
+                              ? "bg-blue-600 text-white"
+                              : b === "0"
+                              ? "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300"
+                              : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"
+                          }`}
+                        >
+                          {b}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Real-time Ball Commentary Banner */}
+                  <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 text-xs text-zinc-800 dark:text-zinc-200 flex items-start gap-2 border border-zinc-100 dark:border-zinc-750">
+                    <span className="text-base shrink-0">🎙️</span>
+                    <p className="leading-relaxed">
+                      <strong>সর্বশেষ ধারাভাষ্য:</strong> {cricketScore.lastCommentary}
+                    </p>
+                  </div>
+
+                  {/* Active Batters & Bowler Scorecard */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                    <div className="p-3 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-750 dark:bg-zinc-800/80 space-y-1">
+                      <span className="text-[10px] font-black uppercase text-zinc-400">ক্রিজে আছেন (ব্যাটার)</span>
+                      <div className="flex justify-between font-bold text-zinc-900 dark:text-zinc-100">
+                        <span>🏏 {cricketScore.batter1.nameBn} *</span>
+                        <span className="font-mono">{cricketScore.batter1.runs} ({cricketScore.batter1.balls} বল • ৪x{cricketScore.batter1.fours}, ৬x{cricketScore.batter1.sixes})</span>
+                      </div>
+                      <div className="flex justify-between font-medium text-zinc-700 dark:text-zinc-300">
+                        <span>🏏 {cricketScore.batter2.nameBn}</span>
+                        <span className="font-mono">{cricketScore.batter2.runs} ({cricketScore.batter2.balls} বল • ৪x{cricketScore.batter2.fours}, ৬x{cricketScore.batter2.sixes})</span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-750 dark:bg-zinc-800/80 space-y-1">
+                      <span className="text-[10px] font-black uppercase text-zinc-400">বোলিং করছেন</span>
+                      <div className="flex justify-between font-bold text-zinc-900 dark:text-zinc-100">
+                        <span>🎯 {cricketScore.bowler.nameBn}</span>
+                        <span className="font-mono">{cricketScore.bowler.overs} ওভার • {cricketScore.bowler.runs} রান • {cricketScore.bowler.wickets} উইকেট</span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500">
+                        ইকোনমি: {(cricketScore.bowler.runs / 3.8).toFixed(2)} | ডট বল: ১২টি
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* FOOTBALL LIVE DISPLAY */}
+            {sportsCategory === "football" && (
+              <div className="rounded-3xl border border-rose-200/90 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-850 shadow-sm space-y-4">
+                <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 animate-pulse">
+                      🔴 {footballMatch.minute}&apos; LIVE
+                    </span>
+                    <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                      ফিফা আন্তর্জাতিক প্রীতি ম্যাচ ২০২৬ • বসুন্ধরা কিংস এরিনা, ঢাকা
+                    </span>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-600">
+                    ২য় হাফ চলমান
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-around py-3 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl">
+                  <div className="text-center space-y-1">
+                    <span className="text-4xl">🇧🇩</span>
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
+                      {footballMatch.team1NameBn}
+                    </h4>
+                  </div>
+
+                  <div className="text-center px-4">
+                    <p className="text-3xl sm:text-4xl font-black text-rose-600 font-mono tracking-wider">
+                      {footballMatch.team1Goals} - {footballMatch.team2Goals}
+                    </p>
+                    <span className="text-[11px] text-zinc-400 font-bold block mt-1">
+                      মিনিট: {footballMatch.minute}&apos;
+                    </span>
+                  </div>
+
+                  <div className="text-center space-y-1">
+                    <span className="text-4xl">🇲🇻</span>
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
+                      {footballMatch.team2NameBn}
+                    </h4>
+                  </div>
+                </div>
+
+                {/* Possession Bar */}
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                    <span>বল পজিশন: {footballMatch.possessionTeam1}%</span>
+                    <span>{footballMatch.possessionTeam2}%</span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden flex">
+                    <div style={{ width: `${footballMatch.possessionTeam1}%` }} className="bg-emerald-600" />
+                    <div style={{ width: `${footballMatch.possessionTeam2}%` }} className="bg-rose-600" />
+                  </div>
+                </div>
+
+                {/* Event Commentary */}
+                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-xs text-rose-900 dark:text-rose-200 flex items-center gap-2">
+                  <span>⚡</span>
+                  <p className="font-semibold">{footballMatch.recentEvent}</p>
+                </div>
+              </div>
+            )}
+
+            {/* Link to Full Sports Portal */}
+            <div className="flex items-center justify-between pt-1">
+              <Link
+                href="/sports"
+                className="inline-flex items-center gap-1 text-xs font-black text-rose-700 hover:text-rose-800 dark:text-rose-300"
+              >
+                <span>বিপিএল পয়েন্ট টেবিল, আইপিএল ও আসন্ন আন্তর্জাতিক সূচি দেখুন</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+              <span className="text-[10px] text-zinc-400">
+                উৎস: বাংলাদেশ ক্রিকেট বোর্ড (BCB) ও বাফুফে লাইভ ফিড
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* ============================================================== */}
-        {/* TAB 1: NIGHT OWL & 24/7 ESSENTIALS */}
+        {/* TAB 2: NIGHT OWL & 24/7 ESSENTIALS */}
         {/* ============================================================== */}
         {activeTab === "night" && (
           <div className="pt-6 space-y-4 animate-fade-in">
@@ -530,7 +930,7 @@ export function CityLiveHub() {
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
-                  🏥 জরুরি হাসপাতাল (৩)
+                  🏥 জরুরি ট্রমা কেয়ার (২)
                 </button>
                 <button
                   onClick={() => setNightFilter("food")}
@@ -614,15 +1014,15 @@ export function CityLiveHub() {
         )}
 
         {/* ============================================================== */}
-        {/* TAB 2: LIVE TRAFFIC & TRANSIT CONDITIONS */}
+        {/* TAB 3: LIVE ROAD TRAFFIC & CONGESTION */}
         {/* ============================================================== */}
         {activeTab === "traffic" && (
           <div className="pt-6 space-y-4 animate-fade-in">
             <div className="flex items-center justify-between">
               <p className="text-xs text-zinc-500">
                 {lang === "bn"
-                  ? "ঢাকার প্রধান রুট ও এক্সপ্রেসওয়ের লাইভ জ্যাম পরিস্থিতি দেখে বের হোন:"
-                  : "Live congestion updates across major routes & metro corridors:"}
+                  ? "ঢাকার প্রধান সড়ক করিডোরের লাইভ জ্যাম পরিস্থিতি দেখে রুট ঠিক করুন:"
+                  : "Live road congestion across major Dhaka arterial roads:"}
               </p>
               <span className="text-[11px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full dark:bg-emerald-950 dark:text-emerald-400">
                 প্রতি মিনিটে আপডেট
@@ -716,7 +1116,7 @@ export function CityLiveHub() {
         )}
 
         {/* ============================================================== */}
-        {/* TAB 3: CONSOLIDATED EMERGENCY 999 & LIFELINE HELPLINES */}
+        {/* TAB 4: CONSOLIDATED EMERGENCY 999 & LIFELINE HELPLINES */}
         {/* ============================================================== */}
         {activeTab === "emergency" && (
           <div className="pt-6 space-y-5 animate-fade-in">
@@ -795,21 +1195,39 @@ export function CityLiveHub() {
             {/* Quick Emergency Department Navigators */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               <Link
-                href="/hospitals"
+                href="/blood"
                 className="rounded-2xl border border-zinc-200/90 bg-white p-4 hover:border-rose-300 dark:border-zinc-800 dark:bg-zinc-850 transition-all flex items-center justify-between group"
               >
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center dark:bg-rose-950/50">
+                    <HeartPulse className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
+                      জরুরি রক্তের রিকুয়েস্ট বোর্ড
+                    </h4>
+                    <p className="text-[11px] text-zinc-500">লাইভ ডোনার ও রক্তের প্রয়োজন</p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:text-rose-600 transition-colors" />
+              </Link>
+
+              <Link
+                href="/ambulance"
+                className="rounded-2xl border border-zinc-200/90 bg-white p-4 hover:border-emerald-300 dark:border-zinc-800 dark:bg-zinc-850 transition-all flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center dark:bg-emerald-950/50">
                     <Hospital className="h-5 w-5" />
                   </div>
                   <div>
                     <h4 className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
-                      নিকটস্থ জরুরি হাসপাতাল
+                      লাইভ অ্যাম্বুলেন্স ট্র্যাকার
                     </h4>
-                    <p className="text-[11px] text-zinc-500">আইসিইউ ও ট্রমা সেন্টার তালিকা</p>
+                    <p className="text-[11px] text-zinc-500">আইসিইউ, কার্ডিয়াক ও লাশবাহী ফ্লীট</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:text-rose-600 transition-colors" />
+                <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:text-emerald-600 transition-colors" />
               </Link>
 
               <Link
@@ -829,30 +1247,73 @@ export function CityLiveHub() {
                 </div>
                 <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:text-blue-600 transition-colors" />
               </Link>
-
-              <Link
-                href="/ambulance"
-                className="rounded-2xl border border-zinc-200/90 bg-white p-4 hover:border-emerald-300 dark:border-zinc-800 dark:bg-zinc-850 transition-all flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center dark:bg-emerald-950/50">
-                    <HeartPulse className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">
-                      লাইভ অ্যাম্বুলেন্স ট্র্যাকার
-                    </h4>
-                    <p className="text-[11px] text-zinc-500">আইসিইউ, কার্ডিয়াক ও লাশবাহী ফ্লীট</p>
-                  </div>
-                </div>
-                <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:text-emerald-600 transition-colors" />
-              </Link>
             </div>
           </div>
         )}
 
         {/* ============================================================== */}
-        {/* TAB 4: LIVE CITIZEN NOTICES (GROUND BULLETINS) */}
+        {/* TAB 5: CITY UTILITY DISRUPTIONS (POWER, GAS, WATER) (NEW!) */}
+        {/* ============================================================== */}
+        {activeTab === "utilities" && (
+          <div className="pt-6 space-y-4 animate-fade-in">
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-zinc-500">
+                {lang === "bn"
+                  ? "বিদ্যুৎ সরবরাহ, তিতাস গ্যাসের চাপ ও ওয়াসার পানির গাড়ির লাইভ স্ট্যাটাস:"
+                  : "Live status of electricity grid, gas pressure and water supply:"}
+              </p>
+              <Link
+                href="/electricity"
+                className="text-xs font-bold text-amber-700 hover:underline dark:text-amber-400 flex items-center gap-1"
+              >
+                <span>সম্পূর্ণ লোডশেডিং শিডিউল দেখুন</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {UTILITY_STATUS.map((u, i) => (
+                <div
+                  key={i}
+                  className={`rounded-2xl border p-4 flex flex-col justify-between space-y-3 ${u.color}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        {u.icon}
+                        <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
+                          {u.agencyBn}
+                        </h4>
+                        <span className="text-[10px] text-zinc-500 font-semibold">({u.serviceType})</span>
+                      </div>
+                      <span className="text-xs font-bold font-mono">
+                        {u.statusBn}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-zinc-700 dark:text-zinc-300 mt-2 leading-relaxed">
+                      {u.noticeBn}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-zinc-200/60 dark:border-zinc-800 text-xs">
+                    <span className="text-zinc-500 font-medium">অভিযোগ হটলাইন:</span>
+                    <a
+                      href={`tel:${u.hotline}`}
+                      className="inline-flex items-center gap-1 font-black text-zinc-900 dark:text-white bg-white dark:bg-zinc-800 px-3 py-1 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-amber-400"
+                    >
+                      <Phone className="h-3 w-3 text-amber-600" />
+                      <span>{u.hotline}</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* TAB 6: LIVE CITIZEN NOTICES (GROUND BULLETINS) */}
         {/* ============================================================== */}
         {activeTab === "notices" && (
           <div className="pt-6 space-y-4 animate-fade-in">

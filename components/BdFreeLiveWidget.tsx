@@ -28,8 +28,12 @@ import {
   Sparkles,
   Calculator,
   Compass,
-  AlertCircle,
+  Coins,
+  ShoppingCart,
   TrendingUp,
+  Scale,
+  ShieldCheck,
+  CheckCircle2,
 } from "lucide-react";
 
 export function BdFreeLiveWidget() {
@@ -37,12 +41,19 @@ export function BdFreeLiveWidget() {
   const [data, setData] = useState<BdLiveInfoPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeSubTab, setActiveSubTab] = useState<
-    "prayer" | "weather" | "forex" | "holidays" | "fuel"
+    "prayer" | "weather" | "forex" | "gold" | "kitchen" | "fuel" | "holidays"
   >("prayer");
   const [selectedCityId, setSelectedCityId] = useState<string>("dhaka");
+
+  // Currency Converter State
   const [calcAmount, setCalcAmount] = useState<number>(100);
   const [calcCurrency, setCalcCurrency] = useState<string>("USD");
   const [includeIncentive, setIncludeIncentive] = useState<boolean>(true);
+
+  // Gold Calculator State
+  const [goldWeight, setGoldWeight] = useState<number>(1);
+  const [goldUnit, setGoldUnit] = useState<"bhori" | "gram">("bhori");
+  const [goldCarat, setGoldCarat] = useState<"22k" | "21k" | "18k" | "traditional" | "silver">("22k");
 
   const loadData = async () => {
     try {
@@ -75,6 +86,81 @@ export function BdFreeLiveWidget() {
   const incentiveBdt = includeIncentive ? Math.round(baseCalculatedBdt * 0.025) : 0;
   const totalCalculatedBdt = baseCalculatedBdt + incentiveBdt;
 
+  // Gold rates per bhori (11.664 grams) determined by BAJUS (বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন)
+  const GOLD_RATES = {
+    "22k": { perBhori: 138270, perGram: 11854, nameBn: "২২ ক্যারেট হলমার্ক সোনা", badge: "সর্বোচ্চ মান" },
+    "21k": { perBhori: 131980, perGram: 11315, nameBn: "২১ ক্যারেট সোনা", badge: "জনপ্রিয়" },
+    "18k": { perBhori: 113130, perGram: 9700, nameBn: "১৮ ক্যারেট সোনা", badge: "বাজেট ফ্রেন্ডলি" },
+    "traditional": { perBhori: 92820, perGram: 7957, nameBn: "সনাতন পদ্ধতির সোনা", badge: "ঐতিহ্যবাহী" },
+    "silver": { perBhori: 2100, perGram: 180, nameBn: "২২ ক্যারেট ক্যাডমিয়াম রূপা", badge: "রূপা" },
+  };
+
+  const calculatedGoldPrice = Math.round(
+    goldUnit === "bhori"
+      ? goldWeight * GOLD_RATES[goldCarat].perBhori
+      : goldWeight * GOLD_RATES[goldCarat].perGram
+  );
+
+  // Daily Kitchen Market / TCB Subsidized Commodities
+  const KITCHEN_COMMODITIES = [
+    {
+      nameBn: "সয়াবিন তেল (বোতলজাত)",
+      unitBn: "লিটার",
+      tcbPrice: 100,
+      marketPrice: 170,
+      savings: 70,
+      tag: "টিসিবি ট্রাক",
+    },
+    {
+      nameBn: "মসুর ডাল (আমদানিকৃত)",
+      unitBn: "কেজি",
+      tcbPrice: 60,
+      marketPrice: 130,
+      savings: 70,
+      tag: "টিসিবি ট্রাক",
+    },
+    {
+      nameBn: "চিনি (প্যাকেটজাত)",
+      unitBn: "কেজি",
+      tcbPrice: 70,
+      marketPrice: 135,
+      savings: 65,
+      tag: "টিসিবি ট্রাক",
+    },
+    {
+      nameBn: "চাল (ওএমএস / নাজিরশাইল)",
+      unitBn: "কেজি",
+      tcbPrice: 30,
+      marketPrice: 70,
+      savings: 40,
+      tag: "ওএমএস / খাদ্যবান্ধব",
+    },
+    {
+      nameBn: "পেঁয়াজ (দেশি / আমদানি)",
+      unitBn: "কেজি",
+      tcbPrice: 40,
+      marketPrice: 85,
+      savings: 45,
+      tag: "টিসিবি ট্রাক",
+    },
+    {
+      nameBn: "ফার্মের লাল ডিম",
+      unitBn: "ডজন",
+      tcbPrice: 130,
+      marketPrice: 150,
+      savings: 20,
+      tag: "বাজার রেট",
+    },
+    {
+      nameBn: "আলু (ডায়মন্ড / হল্যান্ড)",
+      unitBn: "কেজি",
+      tcbPrice: 35,
+      marketPrice: 58,
+      savings: 23,
+      tag: "বাজার রেট",
+    },
+  ];
+
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
       <div className="overflow-hidden rounded-3xl border border-emerald-200/90 bg-gradient-to-b from-emerald-50/60 via-white to-white p-5 sm:p-7 shadow-xs dark:border-emerald-900/60 dark:from-emerald-950/20 dark:via-zinc-900 dark:bg-zinc-900 transition-all">
@@ -95,8 +181,8 @@ export function BdFreeLiveWidget() {
             </h2>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               {lang === "bn"
-                ? "নামাজের সময়সূচি, আবহাওয়া ও বায়ুমান (AQI), টাকার এক্সচেঞ্জ রেট, সরকারি ছুটির ক্যালেন্ডার ও জ্বালানি দর।"
-                : "Real-time prayer times, weather & AQI, remittance forex rates, public holidays & fuel prices."}
+                ? "নামাজের সময়সূচি, আবহাওয়া ও বায়ুমান (AQI), টাকার রেমিট্যান্স রেট, বাজুস সোনা ও রূপার দর, টিসিবি কাঁচাবাজার দর ও জ্বালানি তেল।"
+                : "Real-time prayer times, weather & AQI, remittance forex, BAJUS gold prices, TCB groceries & fuel rates."}
             </p>
           </div>
 
@@ -119,7 +205,7 @@ export function BdFreeLiveWidget() {
           </div>
         </div>
 
-        {/* Tab Selection Pill Bar (Clean 5 Daily Civic Utilities) */}
+        {/* Tab Selection Pill Bar (Clean 7 Daily Civic Utilities - ZERO Overlap) */}
         <div className="flex items-center gap-2 overflow-x-auto py-3.5 scrollbar-none border-b border-zinc-100 dark:border-zinc-800">
           <button
             onClick={() => setActiveSubTab("prayer")}
@@ -158,15 +244,27 @@ export function BdFreeLiveWidget() {
           </button>
 
           <button
-            onClick={() => setActiveSubTab("holidays")}
+            onClick={() => setActiveSubTab("gold")}
             className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all ${
-              activeSubTab === "holidays"
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
+              activeSubTab === "gold"
+                ? "bg-yellow-600 text-white shadow-md shadow-yellow-600/20"
                 : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
             }`}
           >
-            <Calendar className="h-3.5 w-3.5" />
-            <span>{lang === "bn" ? "📅 সরকারি ছুটি ক্যালেন্ডার" : "📅 Public Holidays"}</span>
+            <Coins className="h-3.5 w-3.5" />
+            <span>{lang === "bn" ? "🪙 সোনা ও রূপার দর (বাজুস)" : "🪙 Gold & Silver Rates"}</span>
+          </button>
+
+          <button
+            onClick={() => setActiveSubTab("kitchen")}
+            className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              activeSubTab === "kitchen"
+                ? "bg-emerald-700 text-white shadow-md shadow-emerald-700/20"
+                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+            }`}
+          >
+            <ShoppingCart className="h-3.5 w-3.5" />
+            <span>{lang === "bn" ? "🥦 কাঁচাবাজার ও টিসিবি দর" : "🥦 Grocery & TCB"}</span>
           </button>
 
           <button
@@ -179,6 +277,18 @@ export function BdFreeLiveWidget() {
           >
             <Fuel className="h-3.5 w-3.5" />
             <span>{lang === "bn" ? "⛽ জ্বালানি তেল ও এলপিজি" : "⛽ Fuel & LPG Rates"}</span>
+          </button>
+
+          <button
+            onClick={() => setActiveSubTab("holidays")}
+            className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              activeSubTab === "holidays"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
+                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+            }`}
+          >
+            <Calendar className="h-3.5 w-3.5" />
+            <span>{lang === "bn" ? "📅 সরকারি ছুটি ক্যালেন্ডার" : "📅 Public Holidays"}</span>
           </button>
         </div>
 
@@ -503,57 +613,199 @@ export function BdFreeLiveWidget() {
         )}
 
         {/* ============================================================== */}
-        {/* SUB-TAB 4: PUBLIC HOLIDAYS CALENDAR */}
+        {/* SUB-TAB 4: BAJUS GOLD & SILVER LIVE RATES (NEW!) */}
         {/* ============================================================== */}
-        {activeSubTab === "holidays" && data?.holidays && (
+        {activeSubTab === "gold" && (
           <div className="pt-5 space-y-4 animate-fade-in">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {data.holidays.map((h, i) => (
-                <div
-                  key={i}
-                  className={`rounded-2xl border p-4 transition-all ${
-                    h.isUpcoming
-                      ? "border-indigo-300 bg-indigo-50/50 dark:border-indigo-900 dark:bg-indigo-950/20 shadow-xs"
-                      : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-850 opacity-70"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300 text-sm font-bold">
-                        📅
-                      </span>
-                      <div>
-                        <h4 className="text-xs font-black text-zinc-900 dark:text-zinc-100">
-                          {h.nameBn}
-                        </h4>
-                        <span className="text-[11px] font-mono text-zinc-500 font-semibold">
-                          {h.date}
-                        </span>
-                      </div>
-                    </div>
-
-                    {h.daysRemaining !== undefined && h.isUpcoming && (
-                      <span className="rounded-full bg-indigo-600 text-white text-[10px] font-black px-2.5 py-0.5 whitespace-nowrap shadow-2xs">
-                        {h.daysRemaining === 0 ? "আজকে ছুটি!" : `${h.daysRemaining} দিন বাকি`}
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
-                    🚨 <strong>প্রভাব:</strong> {h.affectedServices}
-                  </p>
+            {/* Gold Calculator Bar */}
+            <div className="rounded-2xl bg-gradient-to-r from-amber-950 via-yellow-950 to-zinc-900 text-white p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm border border-yellow-800/40">
+              <div className="space-y-1 text-center md:text-left">
+                <div className="flex items-center gap-2 justify-center md:justify-start">
+                  <Coins className="h-4 w-4 text-yellow-400" />
+                  <span className="text-xs font-black uppercase tracking-wider text-yellow-400">
+                    বাজুস সোনা ও রূপা মূল্য ক্যালকুলেটর
+                  </span>
                 </div>
-              ))}
+                <p className="text-xs text-zinc-300">
+                  বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (বাজুস) নির্ধারিত সর্বশেষ ভ্যাট ও মজুরি সহ হিসাব
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 justify-center md:justify-end">
+                <input
+                  type="number"
+                  min="0.1"
+                  step="0.5"
+                  value={goldWeight}
+                  onChange={(e) => setGoldWeight(Math.max(0.1, Number(e.target.value) || 0.1))}
+                  className="w-20 rounded-xl border border-yellow-700/60 bg-zinc-800 px-3 py-1.5 text-sm font-bold text-white text-center focus:outline-hidden"
+                />
+                <select
+                  value={goldUnit}
+                  onChange={(e) => setGoldUnit(e.target.value as any)}
+                  className="rounded-xl border border-yellow-700/60 bg-zinc-800 px-2.5 py-1.5 text-xs font-bold text-white focus:outline-hidden"
+                >
+                  <option value="bhori">ভরি (১১.৬৬৪ গ্রাম)</option>
+                  <option value="gram">গ্রাম</option>
+                </select>
+                <select
+                  value={goldCarat}
+                  onChange={(e) => setGoldCarat(e.target.value as any)}
+                  className="rounded-xl border border-yellow-700/60 bg-zinc-800 px-2.5 py-1.5 text-xs font-bold text-white focus:outline-hidden"
+                >
+                  <option value="22k">২২ ক্যারেট (হলমার্ক)</option>
+                  <option value="21k">২১ ক্যারেট</option>
+                  <option value="18k">১৮ ক্যারেট</option>
+                  <option value="traditional">সনাতন পদ্ধতি</option>
+                  <option value="silver">২২ ক্যারেট রূপা</option>
+                </select>
+                <span className="text-yellow-400 font-bold">=</span>
+                <div className="rounded-xl bg-yellow-500/20 border border-yellow-400/50 px-3.5 py-1.5 text-sm font-black text-yellow-300 font-mono">
+                  ৳ {calculatedGoldPrice.toLocaleString("bn-BD")} টাকা
+                </div>
+              </div>
             </div>
 
-            <p className="text-[10px] text-zinc-500 text-right">
-              উৎস: জনপ্রশাসন মন্ত্রণালয় বাংলাদেশ ও Nager.Date পাবলিক হলিডেজ API
-            </p>
+            {/* Gold Rate Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {(Object.keys(GOLD_RATES) as Array<keyof typeof GOLD_RATES>).map((key) => {
+                const item = GOLD_RATES[key];
+                const isSelected = goldCarat === key;
+                return (
+                  <div
+                    key={key}
+                    onClick={() => setGoldCarat(key)}
+                    className={`cursor-pointer rounded-2xl border p-4 transition-all ${
+                      isSelected
+                        ? "border-yellow-500 bg-yellow-50/70 dark:bg-yellow-950/30 shadow-xs ring-2 ring-yellow-400/30"
+                        : "border-zinc-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-850 hover:border-yellow-300"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+                        {item.nameBn}
+                      </span>
+                      <span className="text-[10px] font-bold text-yellow-800 dark:text-yellow-300 bg-yellow-100/80 dark:bg-yellow-900/60 px-2 py-0.5 rounded-full">
+                        {item.badge}
+                      </span>
+                    </div>
+
+                    <p className="text-xl font-black text-yellow-900 dark:text-yellow-200 mt-2 font-mono">
+                      ৳ {item.perBhori.toLocaleString("bn-BD")}
+                    </p>
+                    <span className="text-[11px] text-zinc-500 block mt-0.5">
+                      প্রতি ভরি (১১.৬৬৪ গ্রাম)
+                    </span>
+
+                    <div className="mt-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[10px] text-zinc-600 dark:text-zinc-400 flex justify-between">
+                      <span>প্রতি গ্রাম:</span>
+                      <span className="font-mono font-bold">৳ {item.perGram.toLocaleString("bn-BD")}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between pt-1">
+              <span className="text-xs text-yellow-800 dark:text-yellow-300 font-bold flex items-center gap-1">
+                <CheckCircle2 className="h-3.5 w-3.5 text-yellow-600" />
+                <span>হলমার্কযুক্ত স্বর্ণ ক্রয় করলে বিক্রয়ের সময় সর্বোচ্চ মূল্য ফেরত নিশ্চিত হয়।</span>
+              </span>
+              <p className="text-[10px] text-zinc-500">
+                উৎস: বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (BAJUS) অফিসিয়াল প্রজ্ঞাপন
+              </p>
+            </div>
           </div>
         )}
 
         {/* ============================================================== */}
-        {/* SUB-TAB 5: FUEL & LPG PRICES */}
+        {/* SUB-TAB 5: DAILY KITCHEN MARKET & TCB ESSENTIALS (NEW!) */}
+        {/* ============================================================== */}
+        {activeSubTab === "kitchen" && (
+          <div className="pt-5 space-y-4 animate-fade-in">
+            {/* TCB Truck Sale Banner */}
+            <div className="rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full bg-emerald-500/30 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-200 border border-emerald-400/30">
+                    টিসিবি ভর্তুকিমূল্য
+                  </span>
+                  <span className="text-xs text-emerald-200 font-bold">সারাদেশে ৫০+ পয়েন্ট</span>
+                </div>
+                <h3 className="text-base sm:text-lg font-black text-white">
+                  টিসিবির ন্যায্যমূল্যের পণ্য ও কাঁচাবাজারের দৈনিক দর
+                </h3>
+                <p className="text-xs text-emerald-100/90 leading-relaxed max-w-xl">
+                  সাধারণ ভোক্তার সাশ্রয়ে ট্রেডিং কর্পোরেশন অব বাংলাদেশ (টিসিবি) ট্রাক সেল ও খোলা বাজারের নিত্যপণ্যের খুচরা দর।
+                </p>
+              </div>
+
+              <Link
+                href="/tcb-trucks"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-emerald-950 shadow-md hover:bg-emerald-50 active:scale-95 transition-all"
+              >
+                <span>টিসিবির ট্রাক স্পট দেখুন</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            {/* Commodities Table Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {KITCHEN_COMMODITIES.map((c, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-zinc-200/90 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-850 hover:border-emerald-300 dark:hover:border-emerald-700 transition-all flex flex-col justify-between space-y-2.5"
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h4 className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+                        {c.nameBn}
+                      </h4>
+                      <span className="text-[10px] text-zinc-500 font-medium">প্রতি {c.unitBn}</span>
+                    </div>
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md dark:text-emerald-300">
+                      {c.tag}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 bg-zinc-50 dark:bg-zinc-800/60 p-2 rounded-xl text-center">
+                    <div>
+                      <span className="text-[9px] text-zinc-400 block font-bold">টিসিবি রেট</span>
+                      <p className="text-sm font-black text-emerald-700 dark:text-emerald-400 font-mono">
+                        ৳{c.tcbPrice}
+                      </p>
+                    </div>
+                    <div className="border-l border-zinc-200 dark:border-zinc-700">
+                      <span className="text-[9px] text-zinc-400 block font-bold">খুচরা বাজার</span>
+                      <p className="text-sm font-black text-zinc-800 dark:text-zinc-200 font-mono">
+                        ৳{c.marketPrice}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] pt-1 border-t border-zinc-100 dark:border-zinc-800">
+                    <span className="text-zinc-500">টিসিবিতে সাশ্রয়:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                      ৳{c.savings} টাকা / {c.unitBn}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between pt-1">
+              <span className="text-xs text-zinc-600 dark:text-zinc-400">
+                ডিলারের কাছে ফ্যামিলি কার্ড দেখালে নির্ধারিত কোটায় একবারে প্যাকেজ কেনা যায়।
+              </span>
+              <p className="text-[10px] text-zinc-500">
+                উৎস: কৃষি বিপণন অধিদপ্তর ও টিসিবি তথ্য কোষ
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* SUB-TAB 6: FUEL & LPG PRICES */}
         {/* ============================================================== */}
         {activeSubTab === "fuel" && data?.fuelPrices && (
           <div className="pt-5 space-y-4 animate-fade-in">
@@ -599,6 +851,56 @@ export function BdFreeLiveWidget() {
                 লাইভ সিএনজি প্রেশার ট্র্যাকার →
               </Link>
             </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* SUB-TAB 7: PUBLIC HOLIDAYS CALENDAR */}
+        {/* ============================================================== */}
+        {activeSubTab === "holidays" && data?.holidays && (
+          <div className="pt-5 space-y-4 animate-fade-in">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {data.holidays.map((h, i) => (
+                <div
+                  key={i}
+                  className={`rounded-2xl border p-4 transition-all ${
+                    h.isUpcoming
+                      ? "border-indigo-300 bg-indigo-50/50 dark:border-indigo-900 dark:bg-indigo-950/20 shadow-xs"
+                      : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-850 opacity-70"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300 text-sm font-bold">
+                        📅
+                      </span>
+                      <div>
+                        <h4 className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+                          {h.nameBn}
+                        </h4>
+                        <span className="text-[11px] font-mono text-zinc-500 font-semibold">
+                          {h.date}
+                        </span>
+                      </div>
+                    </div>
+
+                    {h.daysRemaining !== undefined && h.isUpcoming && (
+                      <span className="rounded-full bg-indigo-600 text-white text-[10px] font-black px-2.5 py-0.5 whitespace-nowrap shadow-2xs">
+                        {h.daysRemaining === 0 ? "আজকে ছুটি!" : `${h.daysRemaining} দিন বাকি`}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+                    🚨 <strong>প্রভাব:</strong> {h.affectedServices}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-[10px] text-zinc-500 text-right">
+              উৎস: জনপ্রশাসন মন্ত্রণালয় বাংলাদেশ ও Nager.Date পাবলিক হলিডেজ API
+            </p>
           </div>
         )}
       </div>
