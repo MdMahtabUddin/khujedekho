@@ -30,6 +30,11 @@ import {
   ChevronRight,
   Activity,
   Layers,
+  Zap,
+  Wind,
+  Truck,
+  Droplet,
+  Coins,
 } from "lucide-react";
 
 export default function LiveTrackingHubPage() {
@@ -554,6 +559,211 @@ export default function LiveTrackingHubPage() {
 
               <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-400 group-hover:underline">
                 <span>আজকের বাজার দর দেখুন</span>
+                <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            {/* 10. Electricity & Loadshedding */}
+            <Link
+              href="/electricity"
+              className="group rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs hover:border-amber-500 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-white shadow-xs">
+                    <Zap className="h-6 w-6" />
+                  </div>
+                  <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping" />
+                    <span>ডেসকো • ডিপিডিসি • নেসকো</span>
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 transition-colors">
+                    বিদ্যুৎ ও লোডশেডিং লাইভ নোটিস
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-1 line-clamp-2">
+                    এলাকাভিত্তিক পাওয়ার বিভ্রাট, সাবস্টেশন গ্রিড রক্ষণাবেক্ষণ নোটিস এবং ২৪/৭ অভিযোগ হটলাইন।
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 text-xs text-zinc-600 dark:text-zinc-300 space-y-1">
+                  <div>
+                    হটলাইন: <strong>ডেসকো ১৬১২০ • ডিপিডিসি ১৬১১৬</strong>
+                  </div>
+                  <div>
+                    পিক আওয়ার: <strong>সন্ধ্যা ৫:০০ টা – রাত ১১:০০ টা</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs font-bold text-amber-700 dark:text-amber-400 group-hover:underline">
+                <span>এলাকাভিত্তিক নোটিস দেখুন</span>
+                <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            {/* 11. Weather & AQI */}
+            <Link
+              href="/weather-aqi"
+              className="group rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs hover:border-sky-500 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-xs">
+                    <Wind className="h-6 w-6" />
+                  </div>
+                  <span className="text-[10px] font-black uppercase text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-ping" />
+                    <span>রিয়েল-টাইম AQI</span>
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 transition-colors">
+                    লাইভ বায়ুমান (AQI) ও বৃষ্টিতে জলাবদ্ধতা
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-1 line-clamp-2">
+                    ঢাকা ও প্রধান শহরের এয়ার কোয়ালিটি ইনডেক্স, স্বাস্থ্য সতর্কতা এবং ড্রেনেজ হটস্পটের বাইপাস রুট।
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 text-xs text-zinc-600 dark:text-zinc-300 space-y-1">
+                  <div>
+                    স্বাস্থ্য পরামর্শ: <strong>মাস্ক পরিধান নির্দেশিকা</strong>
+                  </div>
+                  <div>
+                    জলাবদ্ধতা: <strong>মিরপুর, গ্রিন রোড ও শান্তিনগর</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs font-bold text-sky-700 dark:text-sky-400 group-hover:underline">
+                <span>বায়ুমান ও আবহাওয়া দেখুন</span>
+                <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            {/* 12. TCB Subsidized Trucks */}
+            <Link
+              href="/tcb-trucks"
+              className="group rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs hover:border-emerald-500 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-xs">
+                    <Truck className="h-6 w-6" />
+                  </div>
+                  <span className="text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
+                    <span>সাশ্রয়ী ভর্তুকি</span>
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 transition-colors">
+                    টিসিবি ট্রাকসেল স্পট ও ওএমএস খাদ্যপণ্য
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-1 line-clamp-2">
+                    আজকের সক্রিয় ট্রাকের বিক্রয় স্থান, লাইন স্ট্যাটাস এবং তেল, ডাল, চিনি ও চালের সাশ্রয়ী মূল্যতালিকা।
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 text-xs text-zinc-600 dark:text-zinc-300 space-y-1">
+                  <div>
+                    সয়াবিন তেল: <strong>১০০ ৳/লিটার (সাশ্রয় ৭০ ৳)</strong>
+                  </div>
+                  <div>
+                    মসুর ডাল: <strong>৬০ ৳/কেজি • চাল: ৩০ ৳/কেজি</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-400 group-hover:underline">
+                <span>আজকের ট্রাকের স্পট দেখুন</span>
+                <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            {/* 13. Forex & Remittance Calculator */}
+            <Link
+              href="/forex"
+              className="group rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs hover:border-teal-500 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-600 text-white shadow-xs">
+                    <Coins className="h-6 w-6" />
+                  </div>
+                  <span className="text-[10px] font-black uppercase text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-teal-500 animate-ping" />
+                    <span>+২.৫% নগদ প্রণোদনা</span>
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 group-hover:text-teal-600 transition-colors">
+                    বৈদেশিক মুদ্রা ও রেমিট্যান্স ক্যালকুলেটর
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-1 line-clamp-2">
+                    ডলার, রিয়াল, দিরহাম ও ইউরোর অফিশিয়াল ব্যাংক রেট, কার্ব মার্কেট ক্যাশ রেট এবং প্রণোদনা হিসাব।
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 text-xs text-zinc-600 dark:text-zinc-300 space-y-1">
+                  <div>
+                    ডলার (USD): <strong>১২০.৫০ ৳ – ১২২.০০ ৳</strong>
+                  </div>
+                  <div>
+                    রিয়াল (SAR): <strong>৩২.১২ ৳ • দিরহাম: ৩২.৮০ ৳</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs font-bold text-teal-700 dark:text-teal-400 group-hover:underline">
+                <span>মুদ্রার দর ও কনভার্টার খুলুন</span>
+                <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            {/* 14. Emergency Blood Board */}
+            <Link
+              href="/blood"
+              className="group rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs hover:border-rose-500 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-600 text-white shadow-xs">
+                    <Droplet className="h-6 w-6" />
+                  </div>
+                  <span className="text-[10px] font-black uppercase text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-ping" />
+                    <span>জরুরি লাইভ রিকোয়েস্ট</span>
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 group-hover:text-rose-600 transition-colors">
+                    জরুরি রক্তের লাইভ আবেদন ও ডোনার ডিরেক্টরি
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-1 line-clamp-2">
+                    হাসপাতালে চিকিৎসাধীন রোগীদের তাৎক্ষণিক রক্তের চাহিদা বোর্ড এবং সরাসরি আবেদন পোস্ট করার সুবিধা।
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 text-xs text-zinc-600 dark:text-zinc-300 space-y-1">
+                  <div>
+                    সংগঠন: <strong>কোয়ান্টাম, রেড ক্রিসেন্ট, সন্ধানী ও বাঁধন</strong>
+                  </div>
+                  <div>
+                    সরাসরি: <strong>এক ক্লিকে রক্তের আবেদন পোস্ট</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs font-bold text-rose-700 dark:text-rose-400 group-hover:underline">
+                <span>রক্তের আবেদন বোর্ড দেখুন</span>
                 <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>

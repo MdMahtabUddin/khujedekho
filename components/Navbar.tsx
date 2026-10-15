@@ -31,7 +31,10 @@ import {
   Hospital,
   Coins,
   ChevronDown,
-  Compass
+  Compass,
+  Zap,
+  Wind,
+  Truck
 } from "lucide-react";
 
 export function Navbar() {
@@ -347,6 +350,58 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block">কাঁচাবাজারের দরদাম</span>
                             <span className="text-[10px] text-zinc-400">টিসিবি বাজার দর ও পাইকারি হাট</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/electricity"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
+                        >
+                          <Zap className="h-4 w-4 text-amber-500" />
+                          <div>
+                            <span className="font-bold block">বিদ্যুৎ ও লোডশেডিং নোটিস</span>
+                            <span className="text-[10px] text-zinc-400">ডেসকো ও ডিপিডিসি এরিয়া শিডিউল</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/weather-aqi"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
+                        >
+                          <Wind className="h-4 w-4 text-sky-600" />
+                          <div>
+                            <span className="font-bold block">লাইভ বায়ুমান (AQI) ও আবহাওয়া</span>
+                            <span className="text-[10px] text-zinc-400">স্বাস্থ্য পরামর্শ ও বৃষ্টি সতর্কতা</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/tcb-trucks"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
+                        >
+                          <Truck className="h-4 w-4 text-emerald-600" />
+                          <div>
+                            <span className="font-bold block">টিসিবি ট্রাকসেল স্পট ও ওএমএস</span>
+                            <span className="text-[10px] text-zinc-400">ভর্তুকি মূল্যে তেল, ডাল ও চাল</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/forex"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-teal-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-teal-700 transition-colors"
+                        >
+                          <Coins className="h-4 w-4 text-teal-600" />
+                          <div>
+                            <span className="font-bold block">বৈদেশিক মুদ্রা ও রেমিট্যান্স</span>
+                            <span className="text-[10px] text-zinc-400">ডলার, রিয়াল ব্যাংক ও খোলা বাজার রেট</span>
                           </div>
                         </Link>
                       </li>
