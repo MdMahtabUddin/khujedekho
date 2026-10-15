@@ -226,6 +226,11 @@ export default function LiveTrackingHubPage() {
                   <div>
                     সচল ট্রেন: <strong>{metroStatus.activeTrainsCount}টি ট্রেন</strong>
                   </div>
+                  <div className="flex items-center gap-2 pt-1 text-[11px] font-bold border-t border-zinc-200/60 dark:border-zinc-700/60">
+                    <span className="text-red-600 dark:text-red-400">🔴 উত্তরা অভিমুখী (লাল)</span>
+                    <span>•</span>
+                    <span className="text-emerald-600 dark:text-emerald-400">🟢 মতিঝিল অভিমুখী (সবুজ)</span>
+                  </div>
                 </div>
               </div>
 

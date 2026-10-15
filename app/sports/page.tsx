@@ -32,11 +32,21 @@ export default function SportsPage() {
   const [loading, setLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
 
-  const loadData = () => {
+  const loadData = async (force = false) => {
     setLoading(true);
-    const data = getSportsData();
-    setSportsData(data);
-    setLoading(false);
+    try {
+      const res = await fetch(`/api/sports${force ? "?refresh=true" : ""}`, { cache: "no-store" });
+      const json = await res.json();
+      if (json.success && json.data) {
+        setSportsData(json.data);
+      } else {
+        setSportsData(getSportsData());
+      }
+    } catch {
+      setSportsData(getSportsData());
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -119,7 +129,7 @@ export default function SportsPage() {
                 </span>
               </div>
               <button
-                onClick={loadData}
+                onClick={() => loadData(true)}
                 title="রিফ্রেশ করুন"
                 className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-zinc-700 shadow-xs hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
               >

@@ -5,6 +5,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "./LanguageContext";
 import {
+  CricketMatch,
+  FootballMatch,
+  sampleCricketMatches,
+  sampleFootballMatches,
+} from "@/lib/sportsData";
+import {
   Moon,
   Car,
   Siren,
@@ -78,110 +84,66 @@ export function CityLiveHub() {
   >("sports");
 
   // =========================================================================
-  // 1. LIVE SPORTS REAL-TIME SIMULATION & TICKER ENGINE
+  // 1. LIVE SPORTS REAL-TIME ENGINE (AUTHENTIC CRICINFO & ESPN API INTEGRATION)
   // =========================================================================
   const [sportsCategory, setSportsCategory] = useState<"cricket" | "football">("cricket");
-  const [isSportsLiveActive, setIsSportsLiveActive] = useState<boolean>(true);
-  const [cricketScore, setCricketScore] = useState({
-    runs: 158,
-    wickets: 4,
-    oversDecimal: 16.5, // 16 overs + 5 balls
-    target: 183,
-    recentBalls: ["1", "4", "0", "2", "6"],
-    lastCommentary: "মুস্তাফিজের ইয়র্কার বলে ডিপ মিড-উইকেটে খেলে দ্রুত ২ রান নিলেন কুশল মেন্ডিস।",
-    batter1: { nameBn: "কুশল মেন্ডিস", runs: 62, balls: 41, fours: 5, sixes: 3 },
-    batter2: { nameBn: "দাসুন শানাকা", runs: 28, balls: 16, fours: 2, sixes: 1 },
-    bowler: { nameBn: "মুস্তাফিজুর রহমান", overs: "৩.৫", runs: 28, wickets: 2 },
-  });
+  const [liveCricketList, setLiveCricketList] = useState<CricketMatch[]>(sampleCricketMatches);
+  const [liveFootballList, setLiveFootballList] = useState<FootballMatch[]>(sampleFootballMatches);
+  const [selectedCricketIdx, setSelectedCricketIdx] = useState<number>(0);
+  const [selectedFootballIdx, setSelectedFootballIdx] = useState<number>(0);
+  const [isSportsLoading, setIsSportsLoading] = useState<boolean>(false);
+  const [lastSportsSync, setLastSportsSync] = useState<string>("");
+  const [isSportsAutoRefresh, setIsSportsAutoRefresh] = useState<boolean>(true);
 
-  const [footballMatch, setFootballMatch] = useState({
-    minute: 72,
-    team1Goals: 2,
-    team2Goals: 1,
-    team1NameBn: "বাংলাদেশ",
-    team2NameBn: "মালদ্বীপ",
-    recentEvent: "৭২' মিনিটে রাকিব হোসেনের দূরপাল্লার জোরালো শট গোলপোস্টে লেগে ফিরে এল!",
-    possessionTeam1: 56,
-    possessionTeam2: 44,
-  });
+  const fetchLiveScores = async (force = false) => {
+    setIsSportsLoading(true);
+    try {
+      const res = await fetch(`/api/sports${force ? "?refresh=true" : ""}`, { cache: "no-store" });
+      const json = await res.json();
+      if (json.success && json.data) {
+        const cric =
+          json.data.liveCricket?.length > 0
+            ? json.data.liveCricket
+            : json.data.recentCricket?.length > 0
+            ? json.data.recentCricket
+            : sampleCricketMatches;
+        const fb =
+          json.data.liveFootball?.length > 0
+            ? json.data.liveFootball
+            : json.data.recentFootball?.length > 0
+            ? json.data.recentFootball
+            : sampleFootballMatches;
 
-  // Real-time ticking simulation every 8 seconds for true live update feel
+        setLiveCricketList(cric);
+        setLiveFootballList(fb);
+        const now = new Date();
+        setLastSportsSync(
+          now.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true,
+          })
+        );
+      }
+    } catch (e) {
+      console.warn("Failed to fetch live sports:", e);
+    } finally {
+      setIsSportsLoading(false);
+    }
+  };
+
   useEffect(() => {
-    if (!isSportsLiveActive) return;
-
+    fetchLiveScores();
+    if (!isSportsAutoRefresh) return;
     const interval = setInterval(() => {
-      // Simulate live Cricket ball
-      setCricketScore((prev) => {
-        const outcomes = ["0", "1", "2", "4", "6", "1", "0", "W"];
-        const nextBall = outcomes[Math.floor(Math.random() * outcomes.length)];
-
-        let newRuns = prev.runs;
-        let newWickets = prev.wickets;
-        let comment = "";
-
-        if (nextBall === "W") {
-          if (newWickets < 9) newWickets += 1;
-          comment = "উইকেট! মুস্তাফিজের কাটার বলে ব্যাটের কানায় লেগে পয়েন্টে সহজ ক্যাচ!";
-        } else {
-          const runVal = parseInt(nextBall, 10);
-          newRuns += runVal;
-          if (runVal === 4) comment = "চার! কভার দিয়ে চোখ ধাঁধানো বাউন্ডারি হাঁকালেন দাসুন শানাকা!";
-          else if (runVal === 6) comment = "বিশাল ছক্কা! বল সোজা লং-অফের গ্যালারিতে পাঠালেন ব্যাটার!";
-          else if (runVal === 0) comment = "ডট বল! নিখুঁত লাইন-লেন্থে দারুণ ডেলিভারি করলেন বোলার।";
-          else comment = `সিঙ্গেল! পুশ করে দ্রুত ${runVal} রান সম্পন্ন করলেন ব্যাটাররা।`;
-        }
-
-        // Advance over: 16.5 -> 17.0 -> 17.1 ...
-        let curBalls = Math.round((prev.oversDecimal % 1) * 10);
-        let curOvers = Math.floor(prev.oversDecimal);
-        curBalls += 1;
-        if (curBalls >= 6) {
-          curOvers += 1;
-          curBalls = 0;
-        }
-        const newOversDecimal = Number(`${curOvers}.${curBalls}`);
-
-        const newRecent = [...prev.recentBalls.slice(1), nextBall];
-
-        return {
-          ...prev,
-          runs: newRuns,
-          wickets: newWickets,
-          oversDecimal: newOversDecimal,
-          recentBalls: newRecent,
-          lastCommentary: comment,
-          batter1: {
-            ...prev.batter1,
-            runs: nextBall === "4" ? prev.batter1.runs + 4 : prev.batter1.runs + 1,
-            balls: prev.batter1.balls + 1,
-          },
-          bowler: {
-            ...prev.bowler,
-            overs: `${curOvers}.${curBalls}`,
-            runs: nextBall !== "W" ? prev.bowler.runs + (parseInt(nextBall, 10) || 0) : prev.bowler.runs,
-            wickets: nextBall === "W" ? prev.bowler.wickets + 1 : prev.bowler.wickets,
-          },
-        };
-      });
-
-      // Advance Football minute
-      setFootballMatch((prev) => {
-        const nextMin = prev.minute < 94 ? prev.minute + 1 : 90;
-        return {
-          ...prev,
-          minute: nextMin,
-        };
-      });
-    }, 8000);
-
+      fetchLiveScores();
+    }, 25000); // 25 seconds auto-refresh
     return () => clearInterval(interval);
-  }, [isSportsLiveActive]);
+  }, [isSportsAutoRefresh]);
 
-  const ballsRemaining = Math.max(
-    0,
-    120 - (Math.floor(cricketScore.oversDecimal) * 6 + Math.round((cricketScore.oversDecimal % 1) * 10))
-  );
-  const runsNeeded = Math.max(0, cricketScore.target - cricketScore.runs);
+  const activeCricket = liveCricketList[selectedCricketIdx] || liveCricketList[0] || sampleCricketMatches[0];
+  const activeFootball = liveFootballList[selectedFootballIdx] || liveFootballList[0] || sampleFootballMatches[0];
 
   // =========================================================================
   // 2. NIGHT OWL 24/7 ESSENTIALS
@@ -636,11 +598,13 @@ export function CityLiveHub() {
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-600" />
                 </span>
                 <span className="text-xs font-black uppercase tracking-wider text-rose-800 dark:text-rose-300">
-                  {lang === "bn" ? "লাইভ ম্যাচ ধারাভাষ্য ও স্কোরবোর্ড" : "Live Match Commentary & Scorecard"}
+                  {lang === "bn" ? "লাইভ ম্যাচ ধারাভাষ্য ও রিয়েল-টাইম স্কোরবোর্ড" : "Live Match Commentary & Real-Time Scorecard"}
                 </span>
-                <span className="text-[10px] text-zinc-500 hidden sm:inline">
-                  (প্রতি ৮ সেকেন্ডে রিয়েল-টাইম আপডেট)
-                </span>
+                {lastSportsSync && (
+                  <span className="text-[10px] text-zinc-500 hidden sm:inline">
+                    (সর্বশেষ আপডেট: {lastSportsSync})
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center gap-2">
@@ -665,16 +629,25 @@ export function CityLiveHub() {
                   ⚽ ফুটবল লাইভ
                 </button>
                 <button
-                  onClick={() => setIsSportsLiveActive(!isSportsLiveActive)}
-                  title={isSportsLiveActive ? "অটো-আপডেট পজ করুন" : "অটো-আপডেট চালু করুন"}
+                  onClick={() => fetchLiveScores(true)}
+                  disabled={isSportsLoading}
+                  title="তাত্ক্ষণিক স্কোর রিফ্রেশ"
+                  className="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300 transition-all"
+                >
+                  <RefreshCw className={`h-3 w-3 ${isSportsLoading ? "animate-spin text-rose-600" : ""}`} />
+                  <span className="hidden sm:inline">{isSportsLoading ? "লোড..." : "রিফ্রেশ"}</span>
+                </button>
+                <button
+                  onClick={() => setIsSportsAutoRefresh(!isSportsAutoRefresh)}
+                  title={isSportsAutoRefresh ? "অটো-আপডেট পজ করুন" : "অটো-আপডেট চালু করুন"}
                   className={`flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-bold border ${
-                    isSportsLiveActive
+                    isSportsAutoRefresh
                       ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300"
                       : "border-zinc-300 bg-white text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
-                  {isSportsLiveActive ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-                  <span>{isSportsLiveActive ? "লাইভ চালু" : "পজ করা"}</span>
+                  {isSportsAutoRefresh ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                  <span>{isSportsAutoRefresh ? "লাইভ চালু" : "পজ করা"}</span>
                 </button>
               </div>
             </div>
@@ -682,198 +655,239 @@ export function CityLiveHub() {
             {/* CRICKET LIVE DISPLAY */}
             {sportsCategory === "cricket" && (
               <div className="space-y-3.5">
+                {/* Match Switcher Tabs if multiple matches available */}
+                {liveCricketList.length > 1 && (
+                  <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
+                    <span className="text-[10px] font-bold text-zinc-400 uppercase shrink-0">ম্যাচ নির্বাচন:</span>
+                    {liveCricketList.map((m, idx) => (
+                      <button
+                        key={m.id || idx}
+                        onClick={() => setSelectedCricketIdx(idx)}
+                        className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
+                          selectedCricketIdx === idx
+                            ? "bg-rose-600 text-white border-rose-600 shadow-2xs"
+                            : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
+                        }`}
+                      >
+                        {m.team1.shortName || m.team1.nameBn} বনাম {m.team2.shortName || m.team2.nameBn} {m.status === "LIVE" ? "🔴" : ""}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 {/* Main Featured Live Match Card */}
                 <div className="rounded-3xl border border-rose-200/90 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-850 shadow-sm space-y-4">
-                  <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 animate-pulse">
-                        🔴 LIVE T20I
+                      <span className={`rounded-full text-white text-[10px] font-black px-2.5 py-0.5 ${activeCricket.status === "LIVE" ? "bg-rose-600 animate-pulse" : "bg-zinc-600"}`}>
+                        {activeCricket.status === "LIVE" ? `🔴 LIVE ${activeCricket.matchType}` : activeCricket.status === "RECENT" ? "সমাপ্ত ম্যাচ" : "আসন্ন ম্যাচ"}
                       </span>
                       <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                        দ্বিপাক্ষিক সিরিজ ২০২৬ • শের-ই-বাংলা জাতীয় ক্রিকেট স্টেডিয়াম, মিরপুর
+                        {activeCricket.tournamentBn} • {activeCricket.venueBn}
                       </span>
                     </div>
-                    <span className="text-[11px] font-bold text-zinc-500">
-                      টার্গেট: {cricketScore.target} রান
+                    <span className="text-[11px] font-bold text-rose-700 dark:text-rose-300">
+                      {activeCricket.statusNoteBn}
                     </span>
                   </div>
 
                   {/* Teams Score Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-                    {/* Team 1: Bangladesh */}
+                    {/* Team 1 */}
                     <div className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-750">
                       <div className="flex items-center gap-3">
-                        <span className="text-3xl">🇧🇩</span>
+                        <span className="text-3xl">{activeCricket.team1.flag || "🏏"}</span>
                         <div>
                           <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
-                            বাংলাদেশ (১ম ইনিংস)
+                            {activeCricket.team1.nameBn}
                           </h4>
-                          <span className="text-[11px] text-zinc-500">২০.০ ওভার শেষ</span>
+                          {activeCricket.team1.overs && (
+                            <span className="text-[11px] text-zinc-500">{activeCricket.team1.overs} ওভার</span>
+                          )}
                         </div>
                       </div>
                       <div className="text-right">
                         <p className="text-xl font-black text-zinc-900 dark:text-zinc-100 font-mono">
-                          ১৮২/৫
+                          {activeCricket.team1.score || "—"}
                         </p>
-                        <span className="text-[10px] text-emerald-600 font-bold">RR: ৯.১০</span>
                       </div>
                     </div>
 
-                    {/* Team 2: Sri Lanka (Chasing) */}
+                    {/* Team 2 */}
                     <div className="flex items-center justify-between p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/60">
                       <div className="flex items-center gap-3">
-                        <span className="text-3xl">🇱🇰</span>
+                        <span className="text-3xl">{activeCricket.team2.flag || "🏏"}</span>
                         <div>
                           <div className="flex items-center gap-1.5">
                             <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
-                              শ্রীলঙ্কা (২য় ইনিংস)
+                              {activeCricket.team2.nameBn}
                             </h4>
-                            <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
+                            {activeCricket.status === "LIVE" && (
+                              <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
+                            )}
                           </div>
                           <span className="text-[11px] text-rose-700 dark:text-rose-300 font-semibold">
-                            ব্যাট করছে ({cricketScore.oversDecimal.toFixed(1)} ওভার)
+                            {activeCricket.team2.overs ? `${activeCricket.team2.overs} ওভার` : (activeCricket.status === "LIVE" ? "ব্যাট করছে" : "")}
                           </span>
                         </div>
                       </div>
                       <div className="text-right">
                         <p className="text-2xl font-black text-rose-700 dark:text-rose-300 font-mono">
-                          {cricketScore.runs}/{cricketScore.wickets}
+                          {activeCricket.team2.score || "—"}
                         </p>
-                        <span className="text-[10px] text-zinc-500 font-bold">
-                          CRR: {((cricketScore.runs / (Math.floor(cricketScore.oversDecimal) + (cricketScore.oversDecimal % 1))) || 9.2).toFixed(2)}
-                        </span>
+                        {activeCricket.liveDetails?.currentRunRate && (
+                          <span className="text-[10px] text-zinc-500 font-bold">
+                            CRR: {activeCricket.liveDetails.currentRunRate}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>
 
                   {/* Live Target Equation & Ball by Ball Reel */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40">
-                    <div className="flex items-center gap-2 text-xs font-black text-amber-950 dark:text-amber-200">
-                      <Sparkles className="h-4 w-4 text-amber-600" />
-                      <span>
-                        শ্রীলঙ্কার জয়ের জন্য প্রয়োজন {ballsRemaining} বলে {runsNeeded} রান (টার্গেট ১৮৩)
-                      </span>
-                    </div>
-
-                    {/* Recent 5 Balls */}
-                    <div className="flex items-center gap-1.5 self-start sm:self-auto">
-                      <span className="text-[10px] font-bold text-zinc-500 uppercase mr-1">চলমান ওভার:</span>
-                      {cricketScore.recentBalls.map((b, i) => (
-                        <span
-                          key={i}
-                          className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black font-mono shadow-2xs ${
-                            b === "W"
-                              ? "bg-rose-600 text-white animate-bounce"
-                              : b === "6"
-                              ? "bg-purple-600 text-white"
-                              : b === "4"
-                              ? "bg-blue-600 text-white"
-                              : b === "0"
-                              ? "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300"
-                              : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"
-                          }`}
-                        >
-                          {b}
+                  {(activeCricket.liveDetails?.equationBn || activeCricket.statusNoteBn) && (
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40">
+                      <div className="flex items-center gap-2 text-xs font-black text-amber-950 dark:text-amber-200">
+                        <Sparkles className="h-4 w-4 text-amber-600 shrink-0" />
+                        <span>
+                          {activeCricket.liveDetails?.equationBn || activeCricket.statusNoteBn}
                         </span>
-                      ))}
-                    </div>
-                  </div>
+                      </div>
 
-                  {/* Real-time Ball Commentary Banner */}
-                  <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 text-xs text-zinc-800 dark:text-zinc-200 flex items-start gap-2 border border-zinc-100 dark:border-zinc-750">
-                    <span className="text-base shrink-0">🎙️</span>
-                    <p className="leading-relaxed">
-                      <strong>সর্বশেষ ধারাভাষ্য:</strong> {cricketScore.lastCommentary}
-                    </p>
-                  </div>
+                      {/* Recent Balls */}
+                      {activeCricket.liveDetails?.recentBalls && (
+                        <div className="flex items-center gap-1.5 self-start sm:self-auto">
+                          <span className="text-[10px] font-bold text-zinc-500 uppercase mr-1">চলমান ওভার:</span>
+                          {activeCricket.liveDetails.recentBalls.map((b, i) => (
+                            <span
+                              key={i}
+                              className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black font-mono shadow-2xs ${
+                                b === "W"
+                                  ? "bg-rose-600 text-white animate-bounce"
+                                  : b === "6"
+                                  ? "bg-purple-600 text-white"
+                                  : b === "4"
+                                  ? "bg-blue-600 text-white"
+                                  : b === "0"
+                                  ? "bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300"
+                                  : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"
+                              }`}
+                            >
+                              {b}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* Active Batters & Bowler Scorecard */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
-                    <div className="p-3 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-750 dark:bg-zinc-800/80 space-y-1">
-                      <span className="text-[10px] font-black uppercase text-zinc-400">ক্রিজে আছেন (ব্যাটার)</span>
-                      <div className="flex justify-between font-bold text-zinc-900 dark:text-zinc-100">
-                        <span>🏏 {cricketScore.batter1.nameBn} *</span>
-                        <span className="font-mono">{cricketScore.batter1.runs} ({cricketScore.batter1.balls} বল • ৪x{cricketScore.batter1.fours}, ৬x{cricketScore.batter1.sixes})</span>
+                  {(activeCricket.liveDetails?.batter1 || activeCricket.liveDetails?.bowler) && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                      <div className="p-3 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-750 dark:bg-zinc-800/80 space-y-1">
+                        <span className="text-[10px] font-black uppercase text-zinc-400">ক্রিজে আছেন (ব্যাটার)</span>
+                        {activeCricket.liveDetails?.batter1 && (
+                          <div className="flex justify-between font-bold text-zinc-900 dark:text-zinc-100">
+                            <span>🏏 {activeCricket.liveDetails.batter1.nameBn} {activeCricket.liveDetails.batter1.isStriker ? "*" : ""}</span>
+                            <span className="font-mono">{activeCricket.liveDetails.batter1.runs} ({activeCricket.liveDetails.batter1.balls} বল • ৪x{activeCricket.liveDetails.batter1.fours}, ৬x{activeCricket.liveDetails.batter1.sixes})</span>
+                          </div>
+                        )}
+                        {activeCricket.liveDetails?.batter2 && (
+                          <div className="flex justify-between font-medium text-zinc-700 dark:text-zinc-300">
+                            <span>🏏 {activeCricket.liveDetails.batter2.nameBn}</span>
+                            <span className="font-mono">{activeCricket.liveDetails.batter2.runs} ({activeCricket.liveDetails.batter2.balls} বল • ৪x{activeCricket.liveDetails.batter2.fours}, ৬x{activeCricket.liveDetails.batter2.sixes})</span>
+                          </div>
+                        )}
                       </div>
-                      <div className="flex justify-between font-medium text-zinc-700 dark:text-zinc-300">
-                        <span>🏏 {cricketScore.batter2.nameBn}</span>
-                        <span className="font-mono">{cricketScore.batter2.runs} ({cricketScore.batter2.balls} বল • ৪x{cricketScore.batter2.fours}, ৬x{cricketScore.batter2.sixes})</span>
-                      </div>
-                    </div>
 
-                    <div className="p-3 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-750 dark:bg-zinc-800/80 space-y-1">
-                      <span className="text-[10px] font-black uppercase text-zinc-400">বোলিং করছেন</span>
-                      <div className="flex justify-between font-bold text-zinc-900 dark:text-zinc-100">
-                        <span>🎯 {cricketScore.bowler.nameBn}</span>
-                        <span className="font-mono">{cricketScore.bowler.overs} ওভার • {cricketScore.bowler.runs} রান • {cricketScore.bowler.wickets} উইকেট</span>
+                      <div className="p-3 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-750 dark:bg-zinc-800/80 space-y-1">
+                        <span className="text-[10px] font-black uppercase text-zinc-400">বোলিং করছেন</span>
+                        {activeCricket.liveDetails?.bowler && (
+                          <>
+                            <div className="flex justify-between font-bold text-zinc-900 dark:text-zinc-100">
+                              <span>🎯 {activeCricket.liveDetails.bowler.nameBn}</span>
+                              <span className="font-mono">{activeCricket.liveDetails.bowler.overs} ওভার • {activeCricket.liveDetails.bowler.runs} রান • {activeCricket.liveDetails.bowler.wickets} উইকেট</span>
+                            </div>
+                            <p className="text-[11px] text-zinc-500">
+                              ইকোনমি: {activeCricket.liveDetails.currentRunRate ? `${activeCricket.liveDetails.currentRunRate} (CRR)` : "—"} | মেডেন: {activeCricket.liveDetails.bowler.maidens}টি
+                            </p>
+                          </>
+                        )}
                       </div>
-                      <p className="text-[11px] text-zinc-500">
-                        ইকোনমি: {(cricketScore.bowler.runs / 3.8).toFixed(2)} | ডট বল: ১২টি
-                      </p>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             )}
 
             {/* FOOTBALL LIVE DISPLAY */}
             {sportsCategory === "football" && (
-              <div className="rounded-3xl border border-rose-200/90 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-850 shadow-sm space-y-4">
-                <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 animate-pulse">
-                      🔴 {footballMatch.minute}&apos; LIVE
+              <div className="space-y-3.5">
+                {liveFootballList.length > 1 && (
+                  <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
+                    <span className="text-[10px] font-bold text-zinc-400 uppercase shrink-0">ম্যাচ নির্বাচন:</span>
+                    {liveFootballList.map((m, idx) => (
+                      <button
+                        key={m.id || idx}
+                        onClick={() => setSelectedFootballIdx(idx)}
+                        className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
+                          selectedFootballIdx === idx
+                            ? "bg-rose-600 text-white border-rose-600 shadow-2xs"
+                            : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
+                        }`}
+                      >
+                        {m.team1.shortName || m.team1.nameBn} বনাম {m.team2.shortName || m.team2.nameBn} {m.status === "LIVE" ? "🔴" : ""}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div className="rounded-3xl border border-rose-200/90 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-850 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                    <div className="flex items-center gap-2">
+                      <span className={`rounded-full text-white text-[10px] font-black px-2.5 py-0.5 ${activeFootball.status === "LIVE" ? "bg-rose-600 animate-pulse" : "bg-zinc-600"}`}>
+                        {activeFootball.status === "LIVE" ? `🔴 ${activeFootball.minute || "LIVE"}` : activeFootball.status === "RECENT" ? "ম্যাচ সমাপ্ত" : "আসন্ন ম্যাচ"}
+                      </span>
+                      <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        {activeFootball.tournamentBn} • {activeFootball.venueBn}
+                      </span>
+                    </div>
+                    <span className="text-xs font-bold text-emerald-600">
+                      {activeFootball.statusNoteBn}
                     </span>
-                    <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                      ফিফা আন্তর্জাতিক প্রীতি ম্যাচ ২০২৬ • বসুন্ধরা কিংস এরিনা, ঢাকা
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold text-emerald-600">
-                    ২য় হাফ চলমান
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-around py-3 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl">
-                  <div className="text-center space-y-1">
-                    <span className="text-4xl">🇧🇩</span>
-                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
-                      {footballMatch.team1NameBn}
-                    </h4>
                   </div>
 
-                  <div className="text-center px-4">
-                    <p className="text-3xl sm:text-4xl font-black text-rose-600 font-mono tracking-wider">
-                      {footballMatch.team1Goals} - {footballMatch.team2Goals}
-                    </p>
-                    <span className="text-[11px] text-zinc-400 font-bold block mt-1">
-                      মিনিট: {footballMatch.minute}&apos;
-                    </span>
+                  <div className="flex items-center justify-around py-3 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl">
+                    <div className="text-center space-y-1">
+                      <span className="text-4xl">{activeFootball.team1.flag || "⚽"}</span>
+                      <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
+                        {activeFootball.team1.nameBn}
+                      </h4>
+                    </div>
+
+                    <div className="text-center px-4">
+                      <p className="text-3xl sm:text-4xl font-black text-rose-600 font-mono tracking-wider">
+                        {activeFootball.team1.goals ?? 0} - {activeFootball.team2.goals ?? 0}
+                      </p>
+                      <span className="text-[11px] text-zinc-400 font-bold block mt-1">
+                        {activeFootball.minute ? `মিনিট: ${activeFootball.minute}` : activeFootball.statusNoteBn}
+                      </span>
+                    </div>
+
+                    <div className="text-center space-y-1">
+                      <span className="text-4xl">{activeFootball.team2.flag || "⚽"}</span>
+                      <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
+                        {activeFootball.team2.nameBn}
+                      </h4>
+                    </div>
                   </div>
 
-                  <div className="text-center space-y-1">
-                    <span className="text-4xl">🇲🇻</span>
-                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
-                      {footballMatch.team2NameBn}
-                    </h4>
-                  </div>
-                </div>
-
-                {/* Possession Bar */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold text-zinc-600 dark:text-zinc-300">
-                    <span>বল পজিশন: {footballMatch.possessionTeam1}%</span>
-                    <span>{footballMatch.possessionTeam2}%</span>
-                  </div>
-                  <div className="h-2 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden flex">
-                    <div style={{ width: `${footballMatch.possessionTeam1}%` }} className="bg-emerald-600" />
-                    <div style={{ width: `${footballMatch.possessionTeam2}%` }} className="bg-rose-600" />
-                  </div>
-                </div>
-
-                {/* Event Commentary */}
-                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-xs text-rose-900 dark:text-rose-200 flex items-center gap-2">
-                  <span>⚡</span>
-                  <p className="font-semibold">{footballMatch.recentEvent}</p>
+                  {activeFootball.scorersBn && activeFootball.scorersBn.length > 0 && (
+                    <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-xs text-rose-900 dark:text-rose-200 flex items-center gap-2">
+                      <span>⚡</span>
+                      <p className="font-semibold">গোলদাতা: {activeFootball.scorersBn.join(", ")}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -884,11 +898,11 @@ export function CityLiveHub() {
                 href="/sports"
                 className="inline-flex items-center gap-1 text-xs font-black text-rose-700 hover:text-rose-800 dark:text-rose-300"
               >
-                <span>বিপিএল পয়েন্ট টেবিল, আইপিএল ও আসন্ন আন্তর্জাতিক সূচি দেখুন</span>
+                <span>বিপিএল পয়েন্ট টেবিল, আইসিসি ক্রিকেট ও প্রিমিয়ার লিগ বিস্তারিত দেখুন</span>
                 <ChevronRight className="h-3.5 w-3.5" />
               </Link>
               <span className="text-[10px] text-zinc-400">
-                উৎস: বাংলাদেশ ক্রিকেট বোর্ড (BCB) ও বাফুফে লাইভ ফিড
+                উৎস: ইএসপিএন (ESPN) ও ক্রিকেট লাইভ ফিড
               </span>
             </div>
           </div>

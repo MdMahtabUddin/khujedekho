@@ -1,15 +1,16 @@
-// app/api/sports/route.ts - API endpoint for Live Sports (Cricket & Football)
 import { NextResponse } from "next/server";
-import { getSportsData } from "@/lib/sportsData";
+import { fetchRealTimeSportsData } from "@/lib/sportsData";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const type = searchParams.get("type"); // "cricket" | "football" | "bpl" | undefined
+    const refresh = searchParams.get("refresh") === "true" || searchParams.get("force") === "true";
 
-    const data = getSportsData();
+    const data = await fetchRealTimeSportsData(refresh);
 
     if (type === "cricket") {
       return NextResponse.json({

@@ -244,3 +244,43 @@ export function getNextTrainArrivals(
 
   return { downTrain, upTrain };
 }
+
+// Direction styling helpers:
+// Direction UP: Towards Uttara North (RED / লাল)
+// Direction DOWN: Towards Motijheel (GREEN / সবুজ)
+export function getMetroDirectionTheme(direction: "UP" | "DOWN") {
+  if (direction === "UP") {
+    return {
+      direction: "UP",
+      destinationBn: "উত্তরা উত্তর (দিয়াবাড়ী)",
+      destinationEn: "Uttara North",
+      colorName: "red",
+      badgeColor: "bg-red-500/20 text-red-200 border-red-500/50",
+      cardBg: "from-red-950/40 to-zinc-900 border-red-500/40",
+      textAccent: "text-red-400",
+      pillBg: "bg-red-600",
+      dotBg: "bg-red-500",
+      ringColor: "ring-red-500",
+      borderActive: "border-red-500",
+      iconEmoji: "🔴",
+      trainBadge: "🔴 উত্তরা অভিমুখী (লাল)",
+    };
+  } else {
+    return {
+      direction: "DOWN",
+      destinationBn: "মতিঝিল",
+      destinationEn: "Motijheel",
+      colorName: "green",
+      badgeColor: "bg-emerald-500/20 text-emerald-200 border-emerald-500/50",
+      cardBg: "from-emerald-950/40 to-zinc-900 border-emerald-500/40",
+      textAccent: "text-emerald-400",
+      pillBg: "bg-emerald-600",
+      dotBg: "bg-emerald-500",
+      ringColor: "ring-emerald-500",
+      borderActive: "border-emerald-500",
+      iconEmoji: "🟢",
+      trainBadge: "🟢 মতিঝিল অভিমুখী (সবুজ)",
+    };
+  }
+}
+

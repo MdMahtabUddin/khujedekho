@@ -166,31 +166,31 @@ export default function MetroPage() {
             </div>
           </div>
 
-          {/* Dual Direction Live Cards */}
+          {/* Dual Direction Live Cards (Uttara: RED, Motijheel: GREEN) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Direction 1: Towards Motijheel (Down line) */}
-            <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-md border border-white/15 space-y-3">
+            {/* Direction 1: Towards Motijheel (Down line -> GREEN / সবুজ) */}
+            <div className="rounded-2xl bg-gradient-to-br from-emerald-950/60 via-zinc-900 to-zinc-900 p-5 backdrop-blur-md border border-emerald-500/40 space-y-3 shadow-md">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                  <ArrowRight className="h-4 w-4" />
-                  <span>মতিঝিল অভিমুখী (দক্ষিণগামী)</span>
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+                  <span>🟢 মতিঝিল অভিমুখী (সবুজ লাইন)</span>
                 </span>
-                <span className="text-[10px] bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full font-bold">
-                  প্ল্যাটফর্ম ২
+                <span className="text-[10px] bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-bold">
+                  প্ল্যাটফর্ম ২ (দক্ষিণগামী)
                 </span>
               </div>
 
               {arrivals.downTrain ? (
                 <div className="space-y-2">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-black font-mono text-emerald-300 tracking-tight">
                       {String(arrivals.downTrain.minutesUntilArrival).padStart(2, "0")}:
                       {String(arrivals.downTrain.secondsUntilArrival).padStart(2, "0")}
                     </span>
-                    <span className="text-xs text-teal-200 font-bold">মিনিট বাকি</span>
+                    <span className="text-xs text-emerald-200 font-bold">মিনিট বাকি</span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-teal-100/90 pt-1 border-t border-white/10">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-emerald-100/90 pt-1 border-t border-emerald-500/20">
                     <div>
                       নির্ধারিত সময়: <strong className="text-white">{arrivals.downTrain.scheduledTimeStr}</strong>
                     </div>
@@ -211,29 +211,29 @@ export default function MetroPage() {
               )}
             </div>
 
-            {/* Direction 2: Towards Uttara North (Up line) */}
-            <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-md border border-white/15 space-y-3">
+            {/* Direction 2: Towards Uttara North (Up line -> RED / লাল) */}
+            <div className="rounded-2xl bg-gradient-to-br from-red-950/60 via-zinc-900 to-zinc-900 p-5 backdrop-blur-md border border-red-500/40 space-y-3 shadow-md">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-teal-300 flex items-center gap-1.5">
-                  <ArrowRight className="h-4 w-4" />
-                  <span>উত্তরা উত্তর (দিয়াবাড়ী) অভিমুখী (উত্তরগামী)</span>
+                <span className="text-xs font-bold text-red-300 flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
+                  <span>🔴 উত্তরা উত্তর (দিয়াবাড়ী) অভিমুখী (লাল লাইন)</span>
                 </span>
-                <span className="text-[10px] bg-teal-500/30 text-teal-200 border border-teal-400/30 px-2 py-0.5 rounded-full font-bold">
-                  প্ল্যাটফর্ম ১
+                <span className="text-[10px] bg-red-500/30 text-red-200 border border-red-400/40 px-2.5 py-0.5 rounded-full font-bold">
+                  প্ল্যাটফর্ম ১ (উত্তরগামী)
                 </span>
               </div>
 
               {arrivals.upTrain ? (
                 <div className="space-y-2">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-black font-mono text-red-300 tracking-tight">
                       {String(arrivals.upTrain.minutesUntilArrival).padStart(2, "0")}:
                       {String(arrivals.upTrain.secondsUntilArrival).padStart(2, "0")}
                     </span>
-                    <span className="text-xs text-teal-200 font-bold">মিনিট বাকি</span>
+                    <span className="text-xs text-red-200 font-bold">মিনিট বাকি</span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-teal-100/90 pt-1 border-t border-white/10">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-red-100/90 pt-1 border-t border-red-500/20">
                     <div>
                       নির্ধারিত সময়: <strong className="text-white">{arrivals.upTrain.scheduledTimeStr}</strong>
                     </div>
@@ -277,23 +277,34 @@ export default function MetroPage() {
                 বর্তমানে লাইনে {systemStatus.activeTrainsCount}টি ৬-কোচের এসি ট্রেন সচল রয়েছে।
               </p>
             </div>
-            <span className="text-xs text-teal-700 dark:text-teal-400 font-bold">
-              সবুজ সিলেক্টেড: {trackedStation.nameBn}
-            </span>
+            {/* Color Code Legend */}
+            <div className="flex items-center gap-3 text-xs font-bold bg-zinc-100 dark:bg-zinc-800 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700">
+              <span className="flex items-center gap-1.5 text-red-600 dark:text-red-400">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse" />
+                <span>🔴 উত্তরা অভিমুখী (লাল)</span>
+              </span>
+              <span className="text-zinc-400">•</span>
+              <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>🟢 মতিঝিল অভিমুখী (সবুজ)</span>
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2.5 pt-2">
             {METRO_STATIONS.map((st) => {
               const isSelected = st.id === trackedStationId;
-              const hasTrainAt = systemStatus.activeTrains.some(
+              const trainsAtStation = systemStatus.activeTrains.filter(
                 (t) => t.currentStationId === st.id
               );
+              const hasUpTrain = trainsAtStation.some((t) => t.direction === "UP");
+              const hasDownTrain = trainsAtStation.some((t) => t.direction === "DOWN");
 
               return (
                 <button
                   key={st.id}
                   onClick={() => setTrackedStationId(st.id)}
-                  className={`p-3 rounded-2xl border text-left transition-all relative flex flex-col justify-between min-h-[92px] ${
+                  className={`p-3 rounded-2xl border text-left transition-all relative flex flex-col justify-between min-h-[96px] ${
                     isSelected
                       ? "border-teal-500 bg-teal-50 dark:bg-teal-950/40 ring-2 ring-teal-500 shadow-md"
                       : "border-zinc-200 bg-zinc-50/70 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-850 dark:hover:bg-zinc-800"
@@ -309,14 +320,26 @@ export default function MetroPage() {
                     >
                       {st.order}
                     </span>
-                    {hasTrainAt && (
-                      <span
-                        title="স্টেশনে ট্রেন অবস্থান করছে"
-                        className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white text-[9px] animate-bounce"
-                      >
-                        🚈
-                      </span>
-                    )}
+                    
+                    {/* Live Train Badges: Red for Uttara, Green for Motijheel */}
+                    <div className="flex items-center gap-1">
+                      {hasUpTrain && (
+                        <span
+                          title="উত্তরা অভিমুখী লাল ট্রেন অবস্থান করছে"
+                          className="flex items-center justify-center rounded-full bg-red-600 text-white text-[9px] px-1 py-0.5 font-black animate-bounce shadow-xs"
+                        >
+                          🔴
+                        </span>
+                      )}
+                      {hasDownTrain && (
+                        <span
+                          title="মতিঝিল অভিমুখী সবুজ ট্রেন অবস্থান করছে"
+                          className="flex items-center justify-center rounded-full bg-emerald-600 text-white text-[9px] px-1 py-0.5 font-black animate-bounce shadow-xs"
+                        >
+                          🟢
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div>
@@ -336,6 +359,103 @@ export default function MetroPage() {
                 </button>
               );
             })}
+          </div>
+
+          {/* Dual Direction Fleet Breakdown: Red (Uttara) vs Green (Motijheel) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+            {/* Red Fleet: Towards Uttara */}
+            <div className="rounded-2xl border border-red-200 bg-red-50/40 dark:border-red-900/40 dark:bg-red-950/20 p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5 text-xs font-black text-red-700 dark:text-red-300">
+                  <span className="h-2.5 w-2.5 rounded-full bg-red-600 animate-ping" />
+                  <span>🔴 উত্তরা উত্তর অভিমুখী ট্রেন (লাল লাইন)</span>
+                </span>
+                <span className="text-[10px] bg-red-100 dark:bg-red-900/60 text-red-800 dark:text-red-200 px-2 py-0.5 rounded-full font-bold">
+                  {systemStatus.activeTrains.filter((t) => t.direction === "UP").length}টি ট্রেন লাইনে
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {systemStatus.activeTrains
+                  .filter((t) => t.direction === "UP")
+                  .map((t) => {
+                    const curStation = METRO_STATIONS.find((s) => s.id === t.currentStationId);
+                    const nxtStation = METRO_STATIONS.find((s) => s.id === t.nextStationId);
+                    return (
+                      <div
+                        key={t.id}
+                        className="p-2.5 rounded-xl bg-white dark:bg-zinc-850 border border-red-200/60 dark:border-red-900/30 flex items-center justify-between text-xs shadow-2xs"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+                          <div>
+                            <span className="font-mono font-black text-red-700 dark:text-red-400">
+                              {t.trainNumber}
+                            </span>
+                            <p className="text-[11px] text-zinc-600 dark:text-zinc-300 font-medium">
+                              অবস্থান: <strong>{curStation?.nameBn || t.currentStationId}</strong>
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="text-right">
+                          <span className="text-[10px] text-zinc-400 block">পরবর্তী: {nxtStation?.nameBn}</span>
+                          <span className="text-[10px] font-bold text-red-600 dark:text-red-400">
+                            {t.status === "AT_STATION" ? "স্টেশনে থামানো" : "যাত্রাপথে (১ মিনিট)"}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+
+            {/* Green Fleet: Towards Motijheel */}
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 dark:border-emerald-900/40 dark:bg-emerald-950/20 p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5 text-xs font-black text-emerald-700 dark:text-emerald-300">
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 animate-ping" />
+                  <span>🟢 মতিঝিল অভিমুখী ট্রেন (সবুজ লাইন)</span>
+                </span>
+                <span className="text-[10px] bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 px-2 py-0.5 rounded-full font-bold">
+                  {systemStatus.activeTrains.filter((t) => t.direction === "DOWN").length}টি ট্রেন লাইনে
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {systemStatus.activeTrains
+                  .filter((t) => t.direction === "DOWN")
+                  .map((t) => {
+                    const curStation = METRO_STATIONS.find((s) => s.id === t.currentStationId);
+                    const nxtStation = METRO_STATIONS.find((s) => s.id === t.nextStationId);
+                    return (
+                      <div
+                        key={t.id}
+                        className="p-2.5 rounded-xl bg-white dark:bg-zinc-850 border border-emerald-200/60 dark:border-emerald-900/30 flex items-center justify-between text-xs shadow-2xs"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                          <div>
+                            <span className="font-mono font-black text-emerald-700 dark:text-emerald-400">
+                              {t.trainNumber}
+                            </span>
+                            <p className="text-[11px] text-zinc-600 dark:text-zinc-300 font-medium">
+                              অবস্থান: <strong>{curStation?.nameBn || t.currentStationId}</strong>
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="text-right">
+                          <span className="text-[10px] text-zinc-400 block">পরবর্তী: {nxtStation?.nameBn}</span>
+                          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                            {t.status === "AT_STATION" ? "স্টেশনে থামানো" : "যাত্রাপথে (১ মিনিট)"}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
           </div>
         </div>
 
