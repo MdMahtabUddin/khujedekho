@@ -23,7 +23,6 @@ import {
 } from "@/lib/busLiveTracking";
 import { bangladeshTollFacilities, TollFacility } from "@/lib/bridgeTollsData";
 import {
-  ELEVATED_EXPRESSWAY_RAMPS,
   TOLL_PLAZAS_LIVE,
 } from "@/lib/expresswayTollLive";
 import {
@@ -265,8 +264,8 @@ export default function BusRoutesPage() {
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
                   {lang === "bn"
-                    ? "রিয়েল-টাইম বাস ট্র্যাকিং, ঢাকা সিটি ও দূরপাল্লার রুট, এক্সপ্রেসওয়ে র‍্যাম্প ট্রাফিক এবং পদ্মা ও যমুনা সেতু টোল প্লাজা।"
-                    : "Real-time bus tracking, city & highway routes, expressway ramps and bridge toll plazas in one unified place."}
+                    ? "রিয়েল-টাইম বাস ট্র্যাকিং, ঢাকা সিটি ও দূরপাল্লার রুট এবং পদ্মা ও যমুনা সেতু টোল প্লাজা।"
+                    : "Real-time bus tracking, city & highway routes and bridge toll plazas in one unified place."}
                 </p>
               </div>
             </div>
@@ -1479,7 +1478,7 @@ export default function BusRoutesPage() {
         )}
 
         {/* ========================================================= */}
-        {/* TAB 4: EXPRESSWAY RAMPS & TOLL PLAZAS LIVE QUEUES & RATES */}
+        {/* TAB 4: BRIDGE & EXPRESSWAY TOLL PLAZAS LIVE QUEUES & RATES */}
         {/* ========================================================= */}
         {activeTab === "tolls" && (
           <div className="space-y-8 animate-in fade-in duration-200">
@@ -1493,17 +1492,16 @@ export default function BusRoutesPage() {
                 </div>
 
                 <h2 className="text-xl sm:text-3xl font-black tracking-tight">
-                  {lang === "bn" ? "এক্সপ্রেসওয়ে র‍্যাম্প ট্রাফিক ও সেতু টোল প্লাজা লাইভ কিউ" : "Expressway Ramp Traffic & Bridge Toll Plaza Live Queue"}
+                  {lang === "bn" ? "সেতু ও এক্সপ্রেসওয়ে টোল প্লাজা লাইভ কিউ" : "Bridge & Expressway Toll Plaza Live Queue"}
                 </h2>
 
                 <p className="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
                   {lang === "bn"
-                    ? "ঢাকা এলিভেটেড এক্সপ্রেসওয়ের কাওলা, কুড়িল, বনানী ও ফার্মগেট র‍্যাম্পের লাইভ ট্রাফিক অবস্থা, পদ্মা সেতু ও যমুনা সেতু টোল প্লাজায় ইটিসি (ETC FastPass) ও নগদ লেনের লাইভ অপেক্ষার সময়।"
-                    : "Real-time traffic at Dhaka Elevated Expressway ramps (Kawla, Kuril, Banani, Farmgate), and ETC FastPass vs Cash lane wait times for Padma & Jamuna Bridge."}
+                    ? "পদ্মা সেতু ও যমুনা সেতু টোল প্লাজায় ইটিসি (ETC FastPass) ও নগদ লেনের লাইভ অপেক্ষার সময় এবং টোল রেট।"
+                    : "Live wait times for Padma & Jamuna Bridge toll plazas with ETC FastPass vs Cash lane comparison."}
                 </p>
 
                 <div className="pt-2 flex flex-wrap gap-2 text-xs font-bold text-amber-200">
-                  <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ কাওলা-ফার্মগেট র‍্যাম্প ট্রাফিক" : "✓ Kawla-Farmgate Ramps"}</span>
                   <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ পদ্মা ও যমুনা টোল প্লাজা কিউ" : "✓ Padma & Jamuna Toll Queue"}</span>
                   <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ ইটিসি ফাস্টপাস আরএফআইডি লেন" : "✓ ETC FastPass RFID Lanes"}</span>
                   <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ অফিশিয়াল যানবাহনভিত্তিক টোল চার্ট" : "✓ Official Vehicle Toll Rates"}</span>
@@ -1522,7 +1520,7 @@ export default function BusRoutesPage() {
                 }`}
               >
                 <Radio className="h-4 w-4" />
-                <span>{lang === "bn" ? "🔴 লাইভ এক্সপ্রেসওয়ে র‍্যাম্প ও টোল প্লাজা কিউ" : "🔴 Live Ramp Traffic & Toll Queue"}</span>
+                <span>{lang === "bn" ? "🔴 লাইভ সেতু টোল প্লাজা কিউ" : "🔴 Live Bridge Toll Plaza Queues"}</span>
               </button>
 
               <button
@@ -1538,88 +1536,11 @@ export default function BusRoutesPage() {
               </button>
             </div>
 
-            {/* Sub-Tab 1: Live Expressway Ramps & Toll Queues */}
+            {/* Sub-Tab 1: Live Bridge Toll Queues */}
             {tollSubTab === "toll-live" && (
               <div className="space-y-8 animate-in fade-in duration-200">
-                {/* Section A: Dhaka Elevated Expressway Ramps */}
+                {/* Bridge Toll Plazas Live Queues */}
                 <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                        <Navigation className="h-5 w-5 text-amber-600" />
-                        <span>{lang === "bn" ? "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে — র‍্যাম্পভিত্তিক লাইভ ট্রাফিক" : "Dhaka Elevated Expressway — Ramp Traffic"}</span>
-                      </h3>
-                      <p className="text-xs text-zinc-500">
-                        {lang === "bn"
-                          ? "বিমানবন্দর (কাওলা) থেকে ফার্মগেট ইন্দিরা রোড পর্যন্ত প্রতিটি প্রবেশ ও প্রস্থান র‍্যাম্পের লাইভ অবস্থা।"
-                          : "Live entry and exit ramp conditions from Airport (Kawla) to Farmgate Indira Road."}
-                      </p>
-                    </div>
-                    <span className="text-xs bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-full font-bold self-start sm:self-auto">
-                      {lang === "bn" ? "সর্বোচ্চ গতি ৬০ কিমি/ঘণ্টা" : "Speed Limit: 60 km/h"}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {ELEVATED_EXPRESSWAY_RAMPS.map((ramp) => (
-                      <div
-                        key={ramp.rampId}
-                        className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-3 hover:border-amber-400 transition-all"
-                      >
-                        <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
-                          <div>
-                            <span className="text-[10px] font-black uppercase text-amber-600 tracking-wider">
-                              {ramp.type === "ENTRY"
-                                ? (lang === "bn" ? "প্রবেশ র‍্যাম্প (Entry)" : "Entry Ramp")
-                                : (lang === "bn" ? "প্রস্থান র‍্যাম্প (Exit)" : "Exit Ramp")}
-                            </span>
-                            <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
-                              {ramp.nameBn}
-                            </h4>
-                          </div>
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-black ${ramp.trafficColorClass}`}
-                          >
-                            <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
-                            <span>{ramp.trafficState}</span>
-                          </span>
-                        </div>
-
-                        <p className="text-xs text-zinc-500">
-                          📍 {ramp.locationBn}
-                        </p>
-
-                        <div className="grid grid-cols-2 gap-2 text-center text-xs">
-                          <div className="rounded-xl bg-zinc-50 p-2 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800">
-                            <span className="text-[10px] text-zinc-400 block">{lang === "bn" ? "গড় গতি" : "Avg Speed"}</span>
-                            <strong className="text-zinc-900 dark:text-zinc-100 font-mono text-sm">
-                              {ramp.avgSpeedKmph} {lang === "bn" ? "কিমি/ঘণ্টা" : "km/h"}
-                            </strong>
-                          </div>
-
-                          <div className="rounded-xl bg-zinc-50 p-2 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800">
-                            <span className="text-[10px] text-zinc-400 block">{lang === "bn" ? "বিলম্ব / অপেক্ষা" : "Est Delay"}</span>
-                            <strong className="text-emerald-600 dark:text-emerald-400 font-mono text-sm">
-                              {ramp.estDelayMins === 0 ? (lang === "bn" ? "০ মিনিট (ক্লিয়ার)" : "0 min (Clear)") : `~${ramp.estDelayMins} ${lang === "bn" ? "মিনিট" : "mins"}`}
-                            </strong>
-                          </div>
-                        </div>
-
-                        <div className="text-[11px] text-zinc-600 dark:text-zinc-300 bg-amber-50/60 dark:bg-amber-950/20 p-2.5 rounded-xl border border-amber-200/50 dark:border-amber-900/40">
-                          💡 <strong>{lang === "bn" ? "কমিউটার টিপস:" : "Commuter Tip:"}</strong> {ramp.commuterTipBn}
-                        </div>
-
-                        <div className="flex items-center justify-between text-[11px] text-zinc-400 pt-1 border-t border-zinc-100 dark:border-zinc-800">
-                          <span>{lang === "bn" ? `বুথ লেন: ${ramp.tollBoothLanesOpen}টি সচল` : `${ramp.tollBoothLanesOpen} Booths Open`}</span>
-                          <span className="text-emerald-600 font-semibold">{ramp.fastTagLaneStatus}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Section B: Bridge Toll Plazas Live Queues */}
-                <div className="space-y-4 pt-4 border-t border-zinc-200 dark:border-zinc-800">
                   <div>
                     <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                       <Timer className="h-5 w-5 text-amber-600" />

@@ -331,19 +331,7 @@ export function Navbar() {
                           </div>
                         </Link>
                       </li>
-                      <li>
-                        <Link
-                          href="/sports"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
-                        >
-                          <Flame className="h-4 w-4 text-rose-600 animate-pulse" />
-                          <div>
-                            <span className="font-bold block">{lang === "bn" ? "খেলাধুলা লাইভ স্কোর" : "Sports Live Scores"}</span>
-                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "ক্রিকেট ও ফুটবল লাইভ ম্যাচ" : "Cricket & Football Matches"}</span>
-                          </div>
-                        </Link>
-                      </li>
+
                       <li>
                         <Link
                           href="/bajaar"
@@ -593,15 +581,7 @@ export function Navbar() {
               <span>🛫 {lang === "bn" ? "১৪টি বিমানবন্দর ও টিকিট ভাড়া গাইড" : "14 Airports & Ticket Fares Guide"}</span>
             </Link>
 
-            {/* Sports */}
-            <Link
-              href="/sports"
-              onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 py-2.5 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 font-bold"
-            >
-              <Flame className="h-4 w-4 text-rose-600 animate-pulse" />
-              <span>🏏 {lang === "bn" ? "খেলাধুলা লাইভ স্কোর (ক্রিকেট ও ফুটবল)" : "Live Sports Scores (Cricket & Football)"}</span>
-            </Link>
+
 
             {/* Metro & Bajaar */}
             <Link
