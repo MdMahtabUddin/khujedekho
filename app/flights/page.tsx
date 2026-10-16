@@ -216,23 +216,33 @@ export default function FlightSchedulePage() {
           {/* Live BST Clock Badge */}
           <div className="inline-flex items-center gap-2 rounded-full bg-sky-100 dark:bg-sky-950/80 px-3.5 py-1 text-xs font-bold text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shadow-2xs">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-            <span>বাংলাদেশ সময়: {currentTime || "লাইভ"} (BST)</span>
+            <span>
+              {lang === "bn"
+                ? `বাংলাদেশ সময়: ${currentTime || "লাইভ"} (BST)`
+                : `Bangladesh Time: ${currentTime || "LIVE"} (BST)`}
+            </span>
           </div>
 
           {/* Auto Refresh Countdown */}
           <div className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 dark:bg-zinc-850 px-3 py-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
             <Clock className="h-3 w-3 text-sky-600" />
-            <span>স্বয়ংক্রিয় রিফ্রেশ: {autoRefreshSecs}s</span>
+            <span>
+              {lang === "bn"
+                ? `স্বয়ংক্রিয় রিফ্রেশ: ${autoRefreshSecs}s`
+                : `Auto Refresh: ${autoRefreshSecs}s`}
+            </span>
           </div>
 
           {/* Manual Refresh Button */}
           <button
             onClick={() => refreshLiveFlights(selectedAirport, scheduleMode)}
             className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:border-sky-400 hover:text-sky-600 transition-colors shadow-2xs"
-            title="লাইভ ফ্লাইট শিডিউল এখনই রিফ্রেশ করুন"
+            title={lang === "bn" ? "লাইভ ফ্লাইট শিডিউল এখনই রিফ্রেশ করুন" : "Refresh live flight schedule now"}
           >
             <RefreshCw className="h-3.5 w-3.5 text-sky-600" />
-            <span>রিফ্রেশ ({lastRefreshed})</span>
+            <span>
+              {lang === "bn" ? `রিফ্রেশ (${lastRefreshed})` : `Refresh (${lastRefreshed})`}
+            </span>
           </button>
         </div>
       </div>
@@ -247,36 +257,56 @@ export default function FlightSchedulePage() {
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-400/30 px-3.5 py-1 text-xs font-black text-sky-300 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
-              <span>বাংলাদেশ আন্তর্জাতিক বিমানবন্দর লাইভ ট্র্যাকার (LIVE)</span>
+              <span>
+                {lang === "bn"
+                  ? "বাংলাদেশ আন্তর্জাতিক বিমানবন্দর লাইভ ট্র্যাকার (LIVE)"
+                  : "Bangladesh International Airports Live Radar (LIVE)"}
+              </span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              ঢাকা, চট্টগ্রাম ও সিলেট বিমানবন্দর <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-amber-300">
-                লাইভ ফ্লাইট শিডিউল ও টিকিট ভাড়া
-              </span>
+              {lang === "bn" ? (
+                <>
+                  ঢাকা, চট্টগ্রাম ও সিলেট বিমানবন্দর <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-amber-300">
+                    লাইভ ফ্লাইট শিডিউল ও টিকিট ভাড়া
+                  </span>
+                </>
+              ) : (
+                <>
+                  Dhaka, Chattogram & Sylhet Airports <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-amber-300">
+                    Live Flight Timetable & Airfares
+                  </span>
+                </>
+              )}
             </h1>
 
             <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed max-w-2xl">
-              হযরত শাহজালাল (DAC), শাহ আমানত (CGP) এবং ওসমানী (ZYL) আন্তর্জাতিক বিমানবন্দরের সকল ফ্লাইটের রিয়েল-টাইম
-              উড্ডয়ন, অবতরণ, আকাশে বর্তমান অবস্থান, বোর্ডিং গেট এবং এয়ারলাইন্সের অফিশিয়াল টিকিট ভাড়ার সরাসরি আপডেট।
+              {lang === "bn"
+                ? "হযরত শাহজালাল (DAC), শাহ আমানত (CGP) এবং ওসমানী (ZYL) আন্তর্জাতিক বিমানবন্দরের সকল ফ্লাইটের রিয়েল-টাইম উড্ডয়ন, অবতরণ, আকাশে বর্তমান অবস্থান, বোর্ডিং গেট এবং এয়ারলাইন্সের অফিশিয়াল টিকিট ভাড়ার সরাসরি আপডেট।"
+                : "Real-time departure, arrival, live in-flight radar tracking, boarding gate, baggage belt, and official airline ticket fares for Hazrat Shahjalal (DAC), Shah Amanat (CGP), and Osmani (ZYL) international airports."}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-bold text-sky-200">
               <span className="bg-white/10 px-3 py-1 rounded-full border border-white/10 backdrop-blur-xs">
-                ✓ রিয়েল-টাইম রোলিং LIVE শিডিউল
+                {lang === "bn" ? "✓ রিয়েল-টাইম রোলিং LIVE শিডিউল" : "✓ Real-Time Rolling LIVE Timetable"}
               </span>
               <span className="bg-white/10 px-3 py-1 rounded-full border border-white/10 backdrop-blur-xs">
-                ✓ এয়ারলাইন্সে ক্লিকে লাইভ অবস্থান ও বিস্তারিত
+                {lang === "bn" ? "✓ এয়ারলাইন্সে ক্লিকে লাইভ অবস্থান ও বিস্তারিত" : "✓ Click Airline for Live Radar & Details"}
               </span>
               <span className="bg-white/10 px-3 py-1 rounded-full border border-white/10 backdrop-blur-xs">
-                ✓ বহির্গমন ও আগমন উভয় তথ্য
+                {lang === "bn" ? "✓ বহির্গমন ও আগমন উভয় তথ্য" : "✓ Departures & Arrivals Both Included"}
               </span>
               <Link
                 href="/airports"
                 className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-zinc-950 px-4 py-1.5 rounded-full font-black text-xs transition-all shadow-md ml-auto sm:ml-0"
               >
-                <span>দেশের সকল ১৪টি বিমানবন্দরের পূর্ণ বিবরণ →</span>
+                <span>
+                  {lang === "bn"
+                    ? "দেশের সকল ১৪টি বিমানবন্দরের পূর্ণ বিবরণ →"
+                    : "View All 14 Bangladesh Airports →"}
+                </span>
               </Link>
             </div>
           </div>
@@ -334,125 +364,161 @@ export default function FlightSchedulePage() {
       <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 mb-1">
-            <span className="text-xs font-bold">আজকের মোট ফ্লাইট</span>
+            <span className="text-xs font-bold">
+              {lang === "bn" ? "আজকের মোট ফ্লাইট" : "Today's Total Flights"}
+            </span>
             <Plane className="h-4 w-4 text-sky-600" />
           </div>
           <div className="text-2xl font-black text-zinc-900 dark:text-zinc-100 font-mono">
-            {stats.total} <span className="text-xs font-normal text-zinc-400">টি শিডিউল</span>
+            {stats.total}{" "}
+            <span className="text-xs font-normal text-zinc-400">
+              {lang === "bn" ? "টি শিডিউল" : "Scheduled"}
+            </span>
           </div>
-          <span className="text-[11px] text-zinc-500">নির্বাচিত বিমানবন্দরে পরিচালিত</span>
+          <span className="text-[11px] text-zinc-500">
+            {lang === "bn" ? "নির্বাচিত বিমানবন্দরে পরিচালিত" : "At selected airport today"}
+          </span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 mb-1">
-            <span className="text-xs font-bold">বর্তমানে LIVE ট্র্যাকিং</span>
+            <span className="text-xs font-bold">
+              {lang === "bn" ? "বর্তমানে LIVE ট্র্যাকিং" : "Currently Active (LIVE)"}
+            </span>
             <Radio className="h-4 w-4 text-rose-500 animate-pulse" />
           </div>
           <div className="text-2xl font-black text-rose-600 dark:text-rose-400 font-mono">
-            {stats.airborne} <span className="text-xs font-normal text-zinc-400">টি সক্রিয়</span>
+            {stats.airborne}{" "}
+            <span className="text-xs font-normal text-zinc-400">
+              {lang === "bn" ? "টি সক্রিয়" : "Active Now"}
+            </span>
           </div>
-          <span className="text-[11px] text-zinc-500">আকাশে উড্ডয়নরত বা বোর্ডিংয়ে</span>
+          <span className="text-[11px] text-zinc-500">
+            {lang === "bn" ? "আকাশে উড্ডয়নরত বা বোর্ডিংয়ে" : "In-flight or boarding now"}
+          </span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 mb-1">
-            <span className="text-xs font-bold">অন-টাইম পারফরম্যান্স</span>
+            <span className="text-xs font-bold">
+              {lang === "bn" ? "অন-টাইম পারফরম্যান্স" : "On-Time Performance"}
+            </span>
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
           </div>
           <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
             {stats.onTimeRate}%
           </div>
-          <span className="text-[11px] text-zinc-500">নির্ধারিত সময়সূচি বজায় রাখার হার</span>
+          <span className="text-[11px] text-zinc-500">
+            {lang === "bn" ? "নির্ধারিত সময়সূচি বজায় রাখার হার" : "Schedule reliability rate"}
+          </span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 mb-1">
-            <span className="text-xs font-bold">টিকিট বুকিং সুবিধা</span>
+            <span className="text-xs font-bold">
+              {lang === "bn" ? "টিকিট বুকিং সুবিধা" : "Fares Starting From"}
+            </span>
             <Ticket className="h-4 w-4 text-amber-500" />
           </div>
           <div className="text-2xl font-black text-amber-600 dark:text-amber-400 font-mono">
-            ৳ ৩,২০০ <span className="text-xs font-normal text-zinc-400">থেকে শুরু</span>
+            {lang === "bn" ? "৳ ৩,২০০" : "BDT 3,200"}{" "}
+            <span className="text-xs font-normal text-zinc-400">
+              {lang === "bn" ? "থেকে শুরু" : "Upwards"}
+            </span>
           </div>
-          <span className="text-[11px] text-zinc-500">সরাসরি এয়ারলাইন্স মূল্যে বুকিং</span>
+          <span className="text-[11px] text-zinc-500">
+            {lang === "bn" ? "সরাসরি এয়ারলাইন্স মূল্যে বুকিং" : "Direct airline prices"}
+          </span>
         </div>
       </div>
 
-      {/* 3 AIRPORTS SELECTION TABS */}
-      <div className="mx-auto max-w-7xl">
-        <div className="text-xs font-black uppercase text-zinc-500 tracking-wider mb-2.5 flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-sky-600" />
-          <span>বিমানবন্দর নির্বাচন করুন (Select Airport):</span>
+      {/* 3 AIRPORTS SELECTION TABS - ULTRA-PREMIUM REDESIGN */}
+      <div className="mx-auto max-w-7xl space-y-3">
+        <div className="text-xs font-black uppercase text-zinc-500 tracking-wider flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 text-sky-600" />
+            <span>
+              {lang === "bn"
+                ? "প্রধান বিমানবন্দর হাব নির্বাচন করুন:"
+                : "Select International Airport Hub:"}
+            </span>
+          </div>
+          <span className="text-[11px] font-bold text-sky-600">
+            {lang === "bn" ? "৩টি আন্তর্জাতিক হাব উপলব্ধ" : "3 International Hubs Available"}
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {/* DAC */}
-          <button
-            onClick={() => setSelectedAirport("DAC")}
-            className={`p-4 rounded-2xl border text-left transition-all relative overflow-hidden ${
-              selectedAirport === "DAC"
-                ? "bg-white border-sky-500 shadow-md ring-2 ring-sky-500/20 dark:bg-zinc-900 dark:border-sky-400"
-                : "bg-white/80 border-zinc-200 hover:bg-white hover:border-zinc-300 dark:bg-zinc-900/60 dark:border-zinc-800"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-sky-700 dark:text-sky-400">DAC / VGHS</span>
-              <span
-                className={`h-2.5 w-2.5 rounded-full ${
-                  selectedAirport === "DAC" ? "bg-emerald-500 animate-pulse" : "bg-zinc-300"
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          {(["DAC", "CGP", "ZYL"] as AirportCode[]).map((code) => {
+            const meta = airportMetaMap[code];
+            const isSelected = selectedAirport === code;
+            return (
+              <button
+                key={code}
+                onClick={() => setSelectedAirport(code)}
+                className={`p-4 sm:p-5 rounded-3xl border text-left transition-all relative overflow-hidden flex flex-col justify-between group ${
+                  isSelected
+                    ? "bg-gradient-to-br from-white via-sky-50/40 to-sky-100/30 border-sky-500 shadow-lg ring-2 ring-sky-500/20 dark:from-zinc-900 dark:via-sky-950/30 dark:to-zinc-850 dark:border-sky-400"
+                    : "bg-white/90 border-zinc-200/90 hover:bg-white hover:border-zinc-300 dark:bg-zinc-900/70 dark:border-zinc-800 dark:hover:bg-zinc-850 shadow-2xs"
                 }`}
-              />
-            </div>
-            <div className="text-sm font-black text-zinc-900 dark:text-zinc-100 mt-1">
-              হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর
-            </div>
-            <div className="text-xs text-zinc-500 mt-0.5">কুর্মিটোলা, ঢাকা • টার্মিনাল ১, ২ ও ৩</div>
-          </button>
+              >
+                {/* Accent glow line on top when selected */}
+                {isSelected && (
+                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-500 via-teal-400 to-indigo-500" />
+                )}
 
-          {/* CGP */}
-          <button
-            onClick={() => setSelectedAirport("CGP")}
-            className={`p-4 rounded-2xl border text-left transition-all relative overflow-hidden ${
-              selectedAirport === "CGP"
-                ? "bg-white border-sky-500 shadow-md ring-2 ring-sky-500/20 dark:bg-zinc-900 dark:border-sky-400"
-                : "bg-white/80 border-zinc-200 hover:bg-white hover:border-zinc-300 dark:bg-zinc-900/60 dark:border-zinc-800"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-sky-700 dark:text-sky-400">CGP / VGEG</span>
-              <span
-                className={`h-2.5 w-2.5 rounded-full ${
-                  selectedAirport === "CGP" ? "bg-emerald-500 animate-pulse" : "bg-zinc-300"
-                }`}
-              />
-            </div>
-            <div className="text-sm font-black text-zinc-900 dark:text-zinc-100 mt-1">
-              শাহ আমানত আন্তর্জাতিক বিমানবন্দর
-            </div>
-            <div className="text-xs text-zinc-500 mt-0.5">পতেঙ্গা, চট্টগ্রাম • আন্তর্জাতিক ও অভ্যন্তরীণ</div>
-          </button>
+                <div className="flex items-center justify-between w-full">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`font-mono font-black text-xs px-2.5 py-1 rounded-xl uppercase tracking-wider ${
+                        isSelected
+                          ? "bg-sky-600 text-white shadow-xs"
+                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                      }`}
+                    >
+                      {meta.code} • {meta.icao}
+                    </span>
+                  </div>
 
-          {/* ZYL */}
-          <button
-            onClick={() => setSelectedAirport("ZYL")}
-            className={`p-4 rounded-2xl border text-left transition-all relative overflow-hidden ${
-              selectedAirport === "ZYL"
-                ? "bg-white border-sky-500 shadow-md ring-2 ring-sky-500/20 dark:bg-zinc-900 dark:border-sky-400"
-                : "bg-white/80 border-zinc-200 hover:bg-white hover:border-zinc-300 dark:bg-zinc-900/60 dark:border-zinc-800"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-sky-700 dark:text-sky-400">ZYL / VGSY</span>
-              <span
-                className={`h-2.5 w-2.5 rounded-full ${
-                  selectedAirport === "ZYL" ? "bg-emerald-500 animate-pulse" : "bg-zinc-300"
-                }`}
-              />
-            </div>
-            <div className="text-sm font-black text-zinc-900 dark:text-zinc-100 mt-1">
-              ওসমানী আন্তর্জাতিক বিমানবন্দর
-            </div>
-            <div className="text-xs text-zinc-500 mt-0.5">আম্বরখানা রোড, সিলেট • ইউকে ডিরেক্ট ফ্লাইট</div>
-          </button>
+                  <span className="flex items-center gap-1.5 text-[11px] font-bold">
+                    <span
+                      className={`h-2.5 w-2.5 rounded-full ${
+                        isSelected ? "bg-emerald-500 animate-ping" : "bg-zinc-300 dark:bg-zinc-600"
+                      }`}
+                    />
+                    <span className={isSelected ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400"}>
+                      {isSelected
+                        ? lang === "bn"
+                          ? "সক্রিয় হাব"
+                          : "Active Hub"
+                        : lang === "bn"
+                        ? "নির্বাচন করুন"
+                        : "Select"}
+                    </span>
+                  </span>
+                </div>
+
+                <div className="mt-3">
+                  <div className="text-base font-black text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                    {lang === "bn" ? meta.nameBn : meta.nameEn}
+                  </div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-medium">
+                    {lang === "bn" ? meta.locationBn : meta.locationEn}
+                  </div>
+                </div>
+
+                <div className="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
+                  <span className="text-zinc-400 font-medium">
+                    {lang === "bn" ? meta.terminalCount : meta.terminalCountEn}
+                  </span>
+                  <span className="font-mono font-bold text-sky-700 dark:text-sky-300">
+                    {meta.code === selectedAirport ? flights.length : "20+"}{" "}
+                    {lang === "bn" ? "টি ফ্লাইট" : "Flights"}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -472,7 +538,7 @@ export default function FlightSchedulePage() {
                 }`}
               >
                 <PlaneTakeoff className="h-4 w-4" />
-                <span>{lang === "bn" ? "🛫 বহির্গমন (Departures)" : "Departures"}</span>
+                <span>{lang === "bn" ? "🛫 বহির্গমন" : "🛫 Departures"}</span>
               </button>
               <button
                 onClick={() => setDirection("arrival")}
@@ -483,7 +549,7 @@ export default function FlightSchedulePage() {
                 }`}
               >
                 <PlaneLanding className="h-4 w-4" />
-                <span>{lang === "bn" ? "🛬 আগমনী (Arrivals)" : "Arrivals"}</span>
+                <span>{lang === "bn" ? "🛬 আগমনী" : "🛬 Arrivals"}</span>
               </button>
             </div>
 
@@ -494,22 +560,26 @@ export default function FlightSchedulePage() {
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-black transition-all ${
                   scheduleMode === "window"
                     ? "bg-sky-600 text-white shadow-xs"
-                    : "text-sky-800 dark:text-sky-300 hover:bg-sky-100"
+                    : "text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/50"
                 }`}
               >
-                <Radio className="h-3.5 w-3.5 animate-pulse" />
-                <span>🔴 LIVE (বর্তমান সময়)</span>
+                <Radio className="h-3.5 w-3.5 animate-pulse text-rose-500" />
+                <span>
+                  {lang === "bn" ? "🔴 LIVE (বর্তমান সময়)" : "🔴 LIVE (Current Window)"}
+                </span>
               </button>
               <button
                 onClick={() => setScheduleMode("24h")}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-black transition-all ${
                   scheduleMode === "24h"
                     ? "bg-sky-600 text-white shadow-xs"
-                    : "text-sky-800 dark:text-sky-300 hover:bg-sky-100"
+                    : "text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/50"
                 }`}
               >
                 <Calendar className="h-3.5 w-3.5" />
-                <span>📅 সম্পূর্ণ ২৪ ঘণ্টার শিডিউল</span>
+                <span>
+                  {lang === "bn" ? "📅 সম্পূর্ণ ২৪ ঘণ্টার শিডিউল" : "📅 Full 24H Timetable"}
+                </span>
               </button>
             </div>
           </div>
@@ -525,7 +595,7 @@ export default function FlightSchedulePage() {
                     : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400"
                 }`}
               >
-                {lang === "bn" ? "সব ফ্লাইট" : "All"}
+                {lang === "bn" ? "সব ফ্লাইট" : "All Flights"}
               </button>
               <button
                 onClick={() => setSector("international")}
@@ -535,7 +605,7 @@ export default function FlightSchedulePage() {
                     : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400"
                 }`}
               >
-                {lang === "bn" ? "🌐 আন্তর্জাতিক" : "International"}
+                {lang === "bn" ? "🌐 আন্তর্জাতিক" : "🌐 International"}
               </button>
               <button
                 onClick={() => setSector("domestic")}
@@ -545,7 +615,7 @@ export default function FlightSchedulePage() {
                     : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400"
                 }`}
               >
-                {lang === "bn" ? "🇧🇩 অভ্যন্তরীণ" : "Domestic"}
+                {lang === "bn" ? "🇧🇩 অভ্যন্তরীণ" : "🇧🇩 Domestic"}
               </button>
             </div>
 
@@ -553,7 +623,7 @@ export default function FlightSchedulePage() {
             <div className="flex items-center gap-1 bg-zinc-100 p-1 rounded-xl dark:bg-zinc-800">
               <button
                 onClick={() => setViewMode("table")}
-                title="টেবিল ভিউ"
+                title={lang === "bn" ? "টেবিল ভিউ" : "Table View"}
                 className={`p-1.5 rounded-lg transition-all ${
                   viewMode === "table"
                     ? "bg-white text-sky-600 shadow-2xs dark:bg-zinc-900 dark:text-sky-400"
@@ -564,7 +634,7 @@ export default function FlightSchedulePage() {
               </button>
               <button
                 onClick={() => setViewMode("grid")}
-                title="বোর্ডিং পাস কার্ড গ্রিড"
+                title={lang === "bn" ? "বোর্ডিং পাস কার্ড গ্রিড" : "Boarding Pass Cards Grid"}
                 className={`p-1.5 rounded-lg transition-all ${
                   viewMode === "grid"
                     ? "bg-white text-sky-600 shadow-2xs dark:bg-zinc-900 dark:text-sky-400"
@@ -577,12 +647,12 @@ export default function FlightSchedulePage() {
           </div>
         </div>
 
-        {/* Quick Airline Filter Chips */}
+        {/* Quick Airline Filter Chips with Custom Brand Badges */}
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none text-xs">
             <span className="text-[11px] font-bold text-zinc-400 shrink-0 uppercase tracking-wider flex items-center gap-1">
               <SlidersHorizontal className="h-3 w-3" />
-              <span>এয়ারলাইন্স:</span>
+              <span>{lang === "bn" ? "এয়ারলাইন্স:" : "Airlines:"}</span>
             </span>
 
             <button
@@ -593,22 +663,28 @@ export default function FlightSchedulePage() {
                   : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
               }`}
             >
-              সব এয়ারলাইন্স ({flights.length})
+              {lang === "bn" ? `সব এয়ারলাইন্স (${flights.length})` : `All Airlines (${flights.length})`}
             </button>
 
             {airlineList.map((item) => {
               const meta = getAirlineMeta(item.airline);
+              const isSelected = selectedAirlineFilter === item.airline;
               return (
                 <button
                   key={item.airline}
                   onClick={() => setSelectedAirlineFilter(item.airline)}
-                  className={`px-3 py-1 rounded-xl font-bold whitespace-nowrap transition-all border flex items-center gap-1.5 ${
-                    selectedAirlineFilter === item.airline
+                  className={`px-3 py-1 rounded-xl font-bold whitespace-nowrap transition-all border flex items-center gap-2 ${
+                    isSelected
                       ? "bg-sky-600 text-white border-sky-600 shadow-2xs"
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  <span>{meta.flag}</span>
+                  {/* Rich airline emblem pill to avoid Windows emoji flag fallback */}
+                  <span
+                    className={`px-1.5 py-0.2 rounded text-[10px] font-mono font-black uppercase shadow-2xs ${meta.brandBg}`}
+                  >
+                    {meta.code}
+                  </span>
                   <span>{lang === "bn" ? item.airlineBn : item.airline}</span>
                   <span className="text-[10px] opacity-70">({item.count})</span>
                 </button>
@@ -620,13 +696,35 @@ export default function FlightSchedulePage() {
         {/* Time Slot Filter (shown when 24h mode is active) */}
         {scheduleMode === "24h" && (
           <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none text-xs font-bold">
-            <span className="text-zinc-400 shrink-0 text-[11px]">সময় অনুযায়ী:</span>
+            <span className="text-zinc-400 shrink-0 text-[11px]">
+              {lang === "bn" ? "সময় অনুযায়ী:" : "Time Slot:"}
+            </span>
             {[
-              { id: "all", label: "সারাদিন (২৪ ঘণ্টা)" },
-              { id: "morning", label: "সকাল (০৬:০০ - ১২:০০)" },
-              { id: "afternoon", label: "দুপুর ও বিকাল (১২:০০ - ১৮:০০)" },
-              { id: "evening", label: "সন্ধ্যা ও রাত (১৮:০০ - ২৪:০০)" },
-              { id: "night", label: "গভীর রাত (০০:০০ - ০৬:০০)" },
+              {
+                id: "all",
+                labelBn: "সারাদিন (২৪ ঘণ্টা)",
+                labelEn: "All Day (24 Hours)",
+              },
+              {
+                id: "morning",
+                labelBn: "সকাল (০৬:০০ - ১২:০০)",
+                labelEn: "Morning (06:00 - 12:00)",
+              },
+              {
+                id: "afternoon",
+                labelBn: "দুপুর ও বিকাল (১২:০০ - ১৮:০০)",
+                labelEn: "Afternoon (12:00 - 18:00)",
+              },
+              {
+                id: "evening",
+                labelBn: "সন্ধ্যা ও রাত (১৮:০০ - ২৪:০০)",
+                labelEn: "Evening (18:00 - 24:00)",
+              },
+              {
+                id: "night",
+                labelBn: "গভীর রাত (০০:০০ - ০৬:০০)",
+                labelEn: "Night (00:00 - 06:00)",
+              },
             ].map((slot) => (
               <button
                 key={slot.id}
@@ -637,7 +735,7 @@ export default function FlightSchedulePage() {
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
                 }`}
               >
-                {slot.label}
+                {lang === "bn" ? slot.labelBn : slot.labelEn}
               </button>
             ))}
           </div>
@@ -655,8 +753,16 @@ export default function FlightSchedulePage() {
                 ? `ফ্লাইট নম্বর, এয়ারলাইন্স, গন্তব্য বা টিকিট ভাড়া খুঁজুন... (যেমন: Dubai, BG 084, কক্সবাজার, ৳ ৪,২০০, 14:15)`
                 : "Search by flight no, airline, destination city, time or ticket price..."
             }
-            className="w-full rounded-2xl border border-zinc-200 pl-10 pr-4 py-3 text-xs sm:text-sm bg-zinc-50 dark:bg-zinc-800/80 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-sky-500"
+            className="w-full rounded-2xl border border-zinc-200 pl-10 pr-10 py-3 text-xs sm:text-sm bg-zinc-50 dark:bg-zinc-800/80 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-sky-500"
           />
+          {search && (
+            <button
+              onClick={() => setSearch("")}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
 
         {/* Dynamic Context Banner */}
@@ -665,21 +771,34 @@ export default function FlightSchedulePage() {
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping" />
             <span>
               {scheduleMode === "window" ? (
-                <>
-                  <strong>LIVE শিডিউল সক্রিয়:</strong> বর্তমান ঢাকা সময় ({currentTime || "লাইভ"}) অনুযায়ী নিকটবর্তী
-                  ফ্লাইটগুলো স্বয়ংক্রিয়ভাবে সাজানো। এয়ারলাইন্সের নামের উপর ক্লিক করে বর্তমান অবস্থান, বহির্গমন ও আগমন
-                  উভয় বিবরণ দেখুন।
-                </>
-              ) : (
+                lang === "bn" ? (
+                  <>
+                    <strong>LIVE শিডিউল সক্রিয়:</strong> বর্তমান ঢাকা সময় ({currentTime || "লাইভ"}) অনুযায়ী নিকটবর্তী
+                    ফ্লাইটগুলো স্বয়ংক্রিয়ভাবে সাজানো। এয়ারলাইন্সের নামের উপর ক্লিক করে বর্তমান অবস্থান, বহির্গমন ও আগমন
+                    উভয় বিবরণ দেখুন।
+                  </>
+                ) : (
+                  <>
+                    <strong>LIVE Window Active:</strong> Real-time rolling schedule synced with Bangladesh Standard
+                    Time ({currentTime || "LIVE"}). Click any airline name to view live radar position, departure & arrival
+                    details.
+                  </>
+                )
+              ) : lang === "bn" ? (
                 <>
                   <strong>পূর্ণাঙ্গ ২৪ ঘণ্টার মাস্টার শিডিউল:</strong> সারাদিনের প্রতিটি ফ্লাইট সময়ানুযায়ী সাজানো। নির্দিষ্ট
                   সময়ের ফ্লাইট দেখতে উপরের স্লটগুলো ব্যবহার করুন।
+                </>
+              ) : (
+                <>
+                  <strong>Full 24-Hour Master Timetable:</strong> Complete daily departures and arrivals arranged chronologically.
+                  Use time slots above to inspect specific flight windows.
                 </>
               )}
             </span>
           </div>
           <span className="shrink-0 font-bold bg-white dark:bg-zinc-900 px-2.5 py-1 rounded-lg border border-sky-200 dark:border-sky-800">
-            {filteredFlights.length} টি ফ্লাইট তালিকাভুক্ত
+            {filteredFlights.length} {lang === "bn" ? "টি ফ্লাইট তালিকাভুক্ত" : "Flights Listed"}
           </span>
         </div>
 
@@ -691,11 +810,11 @@ export default function FlightSchedulePage() {
                 <tr className="border-b border-zinc-200 bg-zinc-50/70 text-zinc-500 uppercase tracking-wider dark:border-zinc-800 dark:bg-zinc-800/50">
                   <th className="py-3 px-3 font-black">{lang === "bn" ? "ফ্লাইট" : "Flight"}</th>
                   <th className="py-3 px-3 font-black">
-                    {lang === "bn" ? "এয়ারলাইন্স (ক্লিক করুন)" : "Airline (Clickable)"}
+                    {lang === "bn" ? "এয়ারলাইন্স (ক্লিক করুন)" : "Airline (Click for Details)"}
                   </th>
-                  <th className="py-3 px-3 font-black">{lang === "bn" ? "রুট / শহর" : "Route"}</th>
+                  <th className="py-3 px-3 font-black">{lang === "bn" ? "রুট / শহর" : "Route / Cities"}</th>
                   <th className="py-3 px-3 font-black text-amber-700 dark:text-amber-400 bg-amber-50/40 dark:bg-amber-950/20">
-                    {lang === "bn" ? "🎫 টিকিট ভাড়া" : "Ticket Price"}
+                    {lang === "bn" ? "🎫 টিকিট ভাড়া" : "🎫 Ticket Fare"}
                   </th>
                   <th className="py-3 px-3 font-black">{lang === "bn" ? "নির্ধারিত সময়" : "Scheduled Time"}</th>
                   <th className="py-3 px-3 font-black">
@@ -708,7 +827,7 @@ export default function FlightSchedulePage() {
                       : "Terminal / Belt"}
                   </th>
                   <th className="py-3 px-3 font-black">{lang === "bn" ? "লাইভ স্ট্যাটাস" : "Live Status"}</th>
-                  <th className="py-3 px-3 font-black text-right">{lang === "bn" ? "বিস্তারিত" : "Details"}</th>
+                  <th className="py-3 px-3 font-black text-right">{lang === "bn" ? "অবস্থান" : "Live Track"}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
@@ -738,11 +857,18 @@ export default function FlightSchedulePage() {
                         <td className="py-3.5 px-3">
                           <button
                             onClick={() => setSelectedFlightForDetails(flight)}
-                            className="flex items-center gap-2 text-left hover:text-sky-600 dark:hover:text-sky-400 transition-colors group/btn"
-                            title="এয়ারলাইন্সের বিস্তারিত তথ্য, বর্তমান অবস্থান ও শিডিউল দেখতে ক্লিক করুন"
+                            className="flex items-center gap-2.5 text-left hover:text-sky-600 dark:hover:text-sky-400 transition-colors group/btn"
+                            title={
+                              lang === "bn"
+                                ? "এয়ারলাইন্সের বিস্তারিত তথ্য, বর্তমান অবস্থান ও শিডিউল দেখতে ক্লিক করুন"
+                                : "Click to view airline profile, live radar position & flight details"
+                            }
                           >
-                            <span className="text-base select-none shrink-0 group-hover/btn:scale-125 transition-transform">
-                              {airlineMeta.flag}
+                            {/* Rich Airline Emblem Badge */}
+                            <span
+                              className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-black uppercase shrink-0 shadow-2xs ${airlineMeta.brandBg}`}
+                            >
+                              {airlineMeta.code}
                             </span>
                             <div>
                               <div className="font-bold text-zinc-900 dark:text-zinc-100 group-hover/btn:underline flex items-center gap-1">
@@ -750,7 +876,7 @@ export default function FlightSchedulePage() {
                                 <span className="text-[10px] text-sky-600 dark:text-sky-400 font-normal">ⓘ</span>
                               </div>
                               <div className="text-[10px] text-zinc-400 font-mono">
-                                {airlineMeta.code} • ক্লিক করে অবস্থান দেখুন
+                                {airlineMeta.code} • {lang === "bn" ? "ক্লিক করে অবস্থান দেখুন" : "Click to track"}
                               </div>
                             </div>
                           </button>
@@ -767,7 +893,14 @@ export default function FlightSchedulePage() {
                           </div>
                           <div className="text-[10px] text-zinc-400">
                             {flight.originCode} ➔ {flight.destinationCode} (
-                            {flight.type === "domestic" ? "অভ্যন্তরীণ" : "আন্তর্জাতিক"})
+                            {flight.type === "domestic"
+                              ? lang === "bn"
+                                ? "অভ্যন্তরীণ"
+                                : "Domestic"
+                              : lang === "bn"
+                              ? "আন্তর্জাতিক"
+                              : "International"}
+                            )
                           </div>
                         </td>
 
@@ -775,20 +908,28 @@ export default function FlightSchedulePage() {
                         <td className="py-3.5 px-3 bg-amber-50/30 dark:bg-amber-950/10">
                           <div className="flex items-center gap-2">
                             <span className="text-sm font-black text-amber-800 dark:text-amber-300">
-                              {flight.ticketPriceFormatted}
+                              {lang === "bn"
+                                ? flight.ticketPriceFormatted
+                                : `BDT ${flight.ticketPriceNumeric.toLocaleString()}`}
                             </span>
                             <a
                               href={flight.bookingUrl}
                               target="_blank"
                               rel="noreferrer"
                               className="inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white px-2 py-1 text-[10px] font-black shadow-2xs transition-colors"
-                              title="অফিশিয়াল এয়ারলাইন্স পোর্টালে টিকিট বুকিং করুন"
+                              title={
+                                lang === "bn"
+                                  ? "অফিশিয়াল এয়ারলাইন্স পোর্টালে টিকিট বুকিং করুন"
+                                  : "Book flight ticket on official carrier portal"
+                              }
                             >
-                              <span>বুকিং</span>
+                              <span>{lang === "bn" ? "বুকিং" : "Book"}</span>
                               <ExternalLink className="h-2.5 w-2.5" />
                             </a>
                           </div>
-                          <div className="text-[10px] text-zinc-400">প্রারম্ভিক একমুখী ভাড়া</div>
+                          <div className="text-[10px] text-zinc-400">
+                            {lang === "bn" ? "প্রারম্ভিক একমুখী ভাড়া" : "Starting One-Way Fare"}
+                          </div>
                         </td>
 
                         {/* 5. Scheduled & Estimated Time */}
@@ -796,14 +937,14 @@ export default function FlightSchedulePage() {
                           <div className="font-mono font-black text-zinc-900 dark:text-zinc-100 text-sm">
                             {flight.scheduledTime}
                           </div>
-                          {flight.countdownNoticeBn && (
+                          {(lang === "bn" ? flight.countdownNoticeBn : flight.countdownNoticeEn) && (
                             <div className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-                              {flight.countdownNoticeBn}
+                              {lang === "bn" ? flight.countdownNoticeBn : flight.countdownNoticeEn}
                             </div>
                           )}
                           {flight.estimatedTime !== flight.scheduledTime && (
                             <div className="text-[10px] text-rose-500 font-semibold">
-                              অনুমান: {flight.estimatedTime}
+                              {lang === "bn" ? `অনুমান: ${flight.estimatedTime}` : `Est: ${flight.estimatedTime}`}
                             </div>
                           )}
                         </td>
@@ -811,12 +952,16 @@ export default function FlightSchedulePage() {
                         {/* 6. Terminal & Gate/Belt */}
                         <td className="py-3.5 px-3">
                           <div className="font-bold text-zinc-800 dark:text-zinc-200">
-                            {flight.terminalBn}
+                            {lang === "bn" ? flight.terminalBn : flight.terminal}
                           </div>
                           <div className="text-[10px] text-zinc-500 font-semibold">
                             {direction === "departure"
-                              ? `গেট: ${flight.gate || "ঘোষিত হবে"}`
-                              : `লাগেজ বেল্ট: ${flight.belt || "অপেক্ষমান"}`}
+                              ? lang === "bn"
+                                ? `গেট: ${flight.gate || "ঘোষিত হবে"}`
+                                : `Gate: ${flight.gate || "TBA"}`
+                              : lang === "bn"
+                              ? `লাগেজ বেল্ট: ${flight.belt || "অপেক্ষমান"}`
+                              : `Baggage Belt: ${flight.belt || "Pending"}`}
                           </div>
                         </td>
 
@@ -825,10 +970,10 @@ export default function FlightSchedulePage() {
                           <span
                             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold shadow-2xs ${badge.color}`}
                           >
-                            {flight.status === "BOARDING" && (
+                            {(flight.status === "BOARDING" || flight.status === "DEPARTED") && (
                               <span className="h-2 w-2 rounded-full bg-amber-500 animate-ping" />
                             )}
-                            <span>{badge.labelBn}</span>
+                            <span>{lang === "bn" ? badge.labelBn : badge.labelEn}</span>
                           </span>
                         </td>
 
@@ -839,7 +984,7 @@ export default function FlightSchedulePage() {
                             className="inline-flex items-center gap-1 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 px-2.5 py-1 text-xs font-bold transition-all shadow-2xs"
                           >
                             <Eye className="h-3 w-3" />
-                            <span>অবস্থান</span>
+                            <span>{lang === "bn" ? "অবস্থান" : "Track"}</span>
                           </button>
                         </td>
                       </tr>
@@ -849,8 +994,14 @@ export default function FlightSchedulePage() {
                   <tr>
                     <td colSpan={8} className="py-12 text-center text-zinc-500 dark:text-zinc-400">
                       <Plane className="h-8 w-8 text-zinc-300 mx-auto mb-2 animate-bounce" />
-                      <p className="font-bold text-sm">কোনো ফ্লাইট তথ্য পাওয়া যায়নি।</p>
-                      <p className="text-xs mt-1">অন্য কোনো এয়ারলাইন্স, ফিল্টার বা অনুসন্ধান শব্দ ব্যবহার করে দেখুন।</p>
+                      <p className="font-bold text-sm">
+                        {lang === "bn" ? "কোনো ফ্লাইট তথ্য পাওয়া যায়নি।" : "No flight records found."}
+                      </p>
+                      <p className="text-xs mt-1">
+                        {lang === "bn"
+                          ? "অন্য কোনো এয়ারলাইন্স, ফিল্টার বা অনুসন্ধান শব্দ ব্যবহার করে দেখুন।"
+                          : "Try adjusting your airline filters or search keywords."}
+                      </p>
                     </td>
                   </tr>
                 )}
@@ -875,9 +1026,13 @@ export default function FlightSchedulePage() {
                     <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
                       <button
                         onClick={() => setSelectedFlightForDetails(flight)}
-                        className="flex items-center gap-2 text-left hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                        className="flex items-center gap-2.5 text-left hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
                       >
-                        <span className="text-2xl">{airlineMeta.flag}</span>
+                        <span
+                          className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-black uppercase shadow-2xs ${airlineMeta.brandBg}`}
+                        >
+                          {airlineMeta.code}
+                        </span>
                         <div>
                           <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 group-hover:underline">
                             {lang === "bn" ? flight.airlineBn : flight.airline}
@@ -893,7 +1048,13 @@ export default function FlightSchedulePage() {
                           {flight.flightNumber}
                         </span>
                         <div className="text-[10px] text-zinc-400">
-                          {flight.type === "domestic" ? "অভ্যন্তরীণ" : "আন্তর্জাতিক"}
+                          {flight.type === "domestic"
+                            ? lang === "bn"
+                              ? "অভ্যন্তরীণ"
+                              : "Domestic"
+                            : lang === "bn"
+                            ? "আন্তর্জাতিক"
+                            : "International"}
                         </div>
                       </div>
                     </div>
@@ -916,7 +1077,13 @@ export default function FlightSchedulePage() {
                         {/* Animated Plane Trail */}
                         <div className="flex-1 mx-4 flex flex-col items-center">
                           <span className="text-[10px] font-bold text-sky-600 dark:text-sky-400 mb-1">
-                            {flight.status === "DEPARTED" ? "আকাশে চলমান" : "ফ্লাইট রুট"}
+                            {flight.status === "DEPARTED"
+                              ? lang === "bn"
+                                ? "আকাশে চলমান"
+                                : "In Airway"
+                              : lang === "bn"
+                              ? "ফ্লাইট রুট"
+                              : "Route"}
                           </span>
                           <div className="relative w-full flex items-center justify-center">
                             <div className="h-0.5 w-full bg-gradient-to-r from-sky-400 via-indigo-400 to-sky-400 rounded-full" />
@@ -924,7 +1091,9 @@ export default function FlightSchedulePage() {
                               <Plane className="h-4 w-4 text-sky-600 dark:text-sky-400 rotate-90" />
                             </div>
                           </div>
-                          <span className="text-[9px] text-zinc-400 mt-1">{flight.terminalBn}</span>
+                          <span className="text-[9px] text-zinc-400 mt-1">
+                            {lang === "bn" ? flight.terminalBn : flight.terminal}
+                          </span>
                         </div>
 
                         <div className="text-right">
@@ -936,8 +1105,12 @@ export default function FlightSchedulePage() {
                           </p>
                           <span className="text-[11px] font-mono text-zinc-400">
                             {direction === "departure"
-                              ? `গেট: ${flight.gate || "ঘোষিত হবে"}`
-                              : `বেল্ট: ${flight.belt || "৩"}`}
+                              ? lang === "bn"
+                                ? `গেট: ${flight.gate || "ঘোষিত হবে"}`
+                                : `Gate: ${flight.gate || "TBA"}`
+                              : lang === "bn"
+                              ? `বেল্ট: ${flight.belt || "৩"}`
+                              : `Belt: ${flight.belt || "3"}`}
                           </span>
                         </div>
                       </div>
@@ -953,19 +1126,23 @@ export default function FlightSchedulePage() {
                     {/* Ticket Price & Status Badges */}
                     <div className="flex items-center justify-between pt-1">
                       <div>
-                        <span className="text-[10px] text-zinc-400 block">একমুখী ভাড়া:</span>
+                        <span className="text-[10px] text-zinc-400 block">
+                          {lang === "bn" ? "একমুখী ভাড়া:" : "One-Way Fare:"}
+                        </span>
                         <span className="text-sm font-black text-amber-700 dark:text-amber-300">
-                          {flight.ticketPriceFormatted}
+                          {lang === "bn"
+                            ? flight.ticketPriceFormatted
+                            : `BDT ${flight.ticketPriceNumeric.toLocaleString()}`}
                         </span>
                       </div>
 
                       <span
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-black ${badge.color}`}
                       >
-                        {flight.status === "BOARDING" && (
+                        {(flight.status === "BOARDING" || flight.status === "DEPARTED") && (
                           <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping" />
                         )}
-                        <span>{badge.labelBn}</span>
+                        <span>{lang === "bn" ? badge.labelBn : badge.labelEn}</span>
                       </span>
                     </div>
 
@@ -976,7 +1153,7 @@ export default function FlightSchedulePage() {
                         className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/50 hover:bg-sky-100 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 py-2 text-xs font-black transition-colors"
                       >
                         <Compass className="h-3.5 w-3.5" />
-                        <span>কোথায় আছে</span>
+                        <span>{lang === "bn" ? "কোথায় আছে" : "Where It Is"}</span>
                       </button>
 
                       <a
@@ -985,7 +1162,7 @@ export default function FlightSchedulePage() {
                         rel="noreferrer"
                         className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white py-2 text-xs font-black shadow-2xs transition-colors"
                       >
-                        <span>বুকিং</span>
+                        <span>{lang === "bn" ? "বুকিং" : "Book Ticket"}</span>
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     </div>
@@ -995,8 +1172,14 @@ export default function FlightSchedulePage() {
             ) : (
               <div className="col-span-full py-12 text-center text-zinc-500 dark:text-zinc-400">
                 <Plane className="h-8 w-8 text-zinc-300 mx-auto mb-2 animate-bounce" />
-                <p className="font-bold text-sm">কোনো ফ্লাইট তথ্য পাওয়া যায়নি।</p>
-                <p className="text-xs mt-1">অন্য কোনো ফিল্টার বা অনুসন্ধান শব্দ ব্যবহার করে দেখুন।</p>
+                <p className="font-bold text-sm">
+                  {lang === "bn" ? "কোনো ফ্লাইট তথ্য পাওয়া যায়নি।" : "No flight records found."}
+                </p>
+                <p className="text-xs mt-1">
+                  {lang === "bn"
+                    ? "অন্য কোনো ফিল্টার বা অনুসন্ধান শব্দ ব্যবহার করে দেখুন।"
+                    : "Try adjusting your filters or search terms."}
+                </p>
               </div>
             )}
           </div>
@@ -1014,14 +1197,18 @@ export default function FlightSchedulePage() {
               <button
                 onClick={() => setSelectedFlightForDetails(null)}
                 className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all"
-                title="বন্ধ করুন"
+                title={lang === "bn" ? "বন্ধ করুন" : "Close"}
               >
                 <X className="h-4 w-4" />
               </button>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pr-10">
                 <div className="flex items-center gap-3">
-                  <span className="text-4xl">{selectedFlightAirlineMeta.flag}</span>
+                  <span
+                    className={`px-3 py-1 rounded-xl text-base font-mono font-black uppercase shadow-md ${selectedFlightAirlineMeta.brandBg}`}
+                  >
+                    {selectedFlightAirlineMeta.code}
+                  </span>
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-xl sm:text-2xl font-black">
@@ -1034,7 +1221,9 @@ export default function FlightSchedulePage() {
                       </span>
                     </div>
                     <p className="text-xs text-sky-200/80">
-                      {selectedFlightAirlineMeta.countryBn} • হাব: {selectedFlightAirlineMeta.hubBn}
+                      {lang === "bn" ? selectedFlightAirlineMeta.countryBn : selectedFlightAirlineMeta.countryEn} •{" "}
+                      {lang === "bn" ? "হাব:" : "Hub:"}{" "}
+                      {lang === "bn" ? selectedFlightAirlineMeta.hubBn : selectedFlightAirlineMeta.hubEn}
                     </p>
                   </div>
                 </div>
@@ -1048,7 +1237,11 @@ export default function FlightSchedulePage() {
                       getFlightStatusBadge(selectedFlightForDetails.status).color
                     }`}
                   >
-                    <span>{getFlightStatusBadge(selectedFlightForDetails.status).labelBn}</span>
+                    <span>
+                      {lang === "bn"
+                        ? getFlightStatusBadge(selectedFlightForDetails.status).labelBn
+                        : getFlightStatusBadge(selectedFlightForDetails.status).labelEn}
+                    </span>
                   </span>
                 </div>
               </div>
@@ -1062,12 +1255,18 @@ export default function FlightSchedulePage() {
                   <div className="flex items-center gap-2">
                     <Compass className="h-4 w-4 text-sky-600 animate-spin [animation-duration:12s]" />
                     <span className="text-xs font-black uppercase text-sky-900 dark:text-sky-200 tracking-wider">
-                      📍 বর্তমান অবস্থান ট্র্যাকার (Where It Is):
+                      {lang === "bn"
+                        ? "📍 বর্তমান অবস্থান ট্র্যাকার (Where It Is):"
+                        : "📍 Live Airspace Position & Telemetry:"}
                     </span>
                   </div>
                   <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-                    <span>{selectedFlightLiveLoc.stageBn}</span>
+                    <span>
+                      {lang === "bn"
+                        ? selectedFlightLiveLoc.stageBn
+                        : selectedFlightLiveLoc.stageEn}
+                    </span>
                   </span>
                 </div>
 
@@ -1076,15 +1275,21 @@ export default function FlightSchedulePage() {
                   <div className="flex items-center justify-between text-xs font-black text-zinc-900 dark:text-zinc-100">
                     <div className="flex items-center gap-1.5">
                       <PlaneTakeoff className="h-4 w-4 text-sky-600" />
-                      <span>{selectedFlightForDetails.originCityBn} ({selectedFlightForDetails.originCode})</span>
+                      <span>
+                        {lang === "bn" ? selectedFlightForDetails.originCityBn : selectedFlightForDetails.originCity}{" "}
+                        ({selectedFlightForDetails.originCode})
+                      </span>
                     </div>
 
                     <span className="text-[11px] font-mono font-bold text-sky-600 dark:text-sky-400">
-                      অগ্রগতি: {selectedFlightLiveLoc.progressPercent}%
+                      {lang === "bn" ? "অগ্রগতি:" : "Progress:"} {selectedFlightLiveLoc.progressPercent}%
                     </span>
 
                     <div className="flex items-center gap-1.5">
-                      <span>{selectedFlightForDetails.destinationCityBn} ({selectedFlightForDetails.destinationCode})</span>
+                      <span>
+                        {lang === "bn" ? selectedFlightForDetails.destinationCityBn : selectedFlightForDetails.destinationCity}{" "}
+                        ({selectedFlightForDetails.destinationCode})
+                      </span>
                       <PlaneLanding className="h-4 w-4 text-emerald-600" />
                     </div>
                   </div>
@@ -1101,30 +1306,38 @@ export default function FlightSchedulePage() {
                 {/* In-Flight Live Telemetry Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
                   <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
-                    <span className="text-[10px] font-bold text-zinc-400 block">বর্তমান অবস্থান:</span>
+                    <span className="text-[10px] font-bold text-zinc-400 block">
+                      {lang === "bn" ? "বর্তমান অবস্থান:" : "Current Location:"}
+                    </span>
                     <span className="font-black text-zinc-900 dark:text-zinc-100 text-[11px] leading-tight block mt-0.5">
-                      {selectedFlightLiveLoc.locationBn}
+                      {lang === "bn" ? selectedFlightLiveLoc.locationBn : selectedFlightLiveLoc.locationEn}
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
-                    <span className="text-[10px] font-bold text-zinc-400 block">উচ্চতা (Altitude):</span>
+                    <span className="text-[10px] font-bold text-zinc-400 block">
+                      {lang === "bn" ? "উচ্চতা (Altitude):" : "Flight Altitude:"}
+                    </span>
                     <span className="font-black text-sky-700 dark:text-sky-300 font-mono text-sm block mt-0.5">
-                      {selectedFlightLiveLoc.altitude}
+                      {lang === "bn" ? selectedFlightLiveLoc.altitudeBn : selectedFlightLiveLoc.altitudeEn}
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
-                    <span className="text-[10px] font-bold text-zinc-400 block">গতিবেগ (Airspeed):</span>
+                    <span className="text-[10px] font-bold text-zinc-400 block">
+                      {lang === "bn" ? "গতিবেগ (Airspeed):" : "Ground Speed:"}
+                    </span>
                     <span className="font-black text-indigo-700 dark:text-indigo-300 font-mono text-sm block mt-0.5">
-                      {selectedFlightLiveLoc.speed}
+                      {lang === "bn" ? selectedFlightLiveLoc.speedBn : selectedFlightLiveLoc.speedEn}
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
-                    <span className="text-[10px] font-bold text-zinc-400 block">অবশিষ্ট সময়:</span>
+                    <span className="text-[10px] font-bold text-zinc-400 block">
+                      {lang === "bn" ? "অবশিষ্ট সময়:" : "Time Remaining:"}
+                    </span>
                     <span className="font-black text-emerald-700 dark:text-emerald-300 text-[11px] block mt-0.5">
-                      {selectedFlightLiveLoc.remainingTimeBn}
+                      {lang === "bn" ? selectedFlightLiveLoc.remainingTimeBn : selectedFlightLiveLoc.remainingTimeEn}
                     </span>
                   </div>
                 </div>
@@ -1135,7 +1348,9 @@ export default function FlightSchedulePage() {
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="h-4 w-4 text-sky-600" />
                   <h4 className="text-xs font-black uppercase text-zinc-500 tracking-wider">
-                    বহির্গমন ও আগমন পূর্ণাঙ্গ বিবরণ (Departure & Arrival Both):
+                    {lang === "bn"
+                      ? "বহির্গমন ও আগমন পূর্ণাঙ্গ বিবরণ (Departure & Arrival Both):"
+                      : "Complete Departure & Arrival Details:"}
                   </h4>
                 </div>
 
@@ -1145,7 +1360,7 @@ export default function FlightSchedulePage() {
                     <div className="flex items-center justify-between border-b border-sky-100 dark:border-sky-900/40 pb-2">
                       <div className="flex items-center gap-1.5 text-sky-800 dark:text-sky-300 font-black text-sm">
                         <PlaneTakeoff className="h-4 w-4" />
-                        <span>🛫 বহির্গমন তথ্য (Departure)</span>
+                        <span>{lang === "bn" ? "🛫 বহির্গমন তথ্য (Departure)" : "🛫 Departure Details"}</span>
                       </div>
                       <span className="font-mono text-xs font-bold text-sky-700 dark:text-sky-300">
                         {selectedFlightForDetails.originCode}
@@ -1154,39 +1369,50 @@ export default function FlightSchedulePage() {
 
                     <div className="space-y-1.5 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">প্রস্থান বিমানবন্দর:</span>
+                        <span className="text-zinc-500">
+                          {lang === "bn" ? "প্রস্থান বিমানবন্দর:" : "Origin Hub:"}
+                        </span>
                         <span className="font-bold text-zinc-900 dark:text-zinc-100">
-                          {selectedFlightForDetails.originCityBn} ({selectedFlightForDetails.originCode})
+                          {lang === "bn" ? selectedFlightForDetails.originCityBn : selectedFlightForDetails.originCity}{" "}
+                          ({selectedFlightForDetails.originCode})
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">টার্মিনাল:</span>
+                        <span className="text-zinc-500">{lang === "bn" ? "টার্মিনাল:" : "Terminal:"}</span>
                         <span className="font-bold text-zinc-900 dark:text-zinc-100">
-                          {selectedFlightForDetails.terminalBn}
+                          {lang === "bn" ? selectedFlightForDetails.terminalBn : selectedFlightForDetails.terminal}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">বোর্ডিং গেট:</span>
+                        <span className="text-zinc-500">{lang === "bn" ? "বোর্ডিং গেট:" : "Boarding Gate:"}</span>
                         <span className="font-bold text-amber-700 dark:text-amber-400">
-                          {selectedFlightForDetails.gate || "ঘোষিত হবে"}
+                          {selectedFlightForDetails.gate || (lang === "bn" ? "ঘোষিত হবে" : "TBA")}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">নির্ধারিত প্রস্থান:</span>
+                        <span className="text-zinc-500">
+                          {lang === "bn" ? "নির্ধারিত প্রস্থান:" : "Scheduled Departure:"}
+                        </span>
                         <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100">
                           {selectedFlightForDetails.scheduledTime} (BST)
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">আনুমানিক প্রস্থান:</span>
+                        <span className="text-zinc-500">
+                          {lang === "bn" ? "আনুমানিক প্রস্থান:" : "Estimated Departure:"}
+                        </span>
                         <span className="font-mono font-bold text-emerald-600">
                           {selectedFlightForDetails.estimatedTime} (BST)
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">চেক-ইন কাউন্টার:</span>
+                        <span className="text-zinc-500">
+                          {lang === "bn" ? "চেক-ইন কাউন্টার:" : "Check-in Counters:"}
+                        </span>
                         <span className="font-bold text-zinc-700 dark:text-zinc-300 text-right">
-                          {selectedFlightAirlineMeta.counterBn}
+                          {lang === "bn"
+                            ? selectedFlightAirlineMeta.counterBn
+                            : selectedFlightAirlineMeta.counterEn}
                         </span>
                       </div>
                     </div>
@@ -1197,7 +1423,7 @@ export default function FlightSchedulePage() {
                     <div className="flex items-center justify-between border-b border-emerald-100 dark:border-emerald-900/40 pb-2">
                       <div className="flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300 font-black text-sm">
                         <PlaneLanding className="h-4 w-4" />
-                        <span>🛬 আগমনী তথ্য (Arrival)</span>
+                        <span>{lang === "bn" ? "🛬 আগমনী তথ্য (Arrival)" : "🛬 Arrival Details"}</span>
                       </div>
                       <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
                         {selectedFlightForDetails.destinationCode}
@@ -1206,45 +1432,66 @@ export default function FlightSchedulePage() {
 
                     <div className="space-y-1.5 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">গন্তব্য বিমানবন্দর:</span>
+                        <span className="text-zinc-500">
+                          {lang === "bn" ? "গন্তব্য বিমানবন্দর:" : "Destination Hub:"}
+                        </span>
                         <span className="font-bold text-zinc-900 dark:text-zinc-100">
-                          {selectedFlightForDetails.destinationCityBn} ({selectedFlightForDetails.destinationCode})
+                          {lang === "bn" ? selectedFlightForDetails.destinationCityBn : selectedFlightForDetails.destinationCity}{" "}
+                          ({selectedFlightForDetails.destinationCode})
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">টার্মিনাল:</span>
+                        <span className="text-zinc-500">{lang === "bn" ? "টার্মিনাল:" : "Terminal:"}</span>
                         <span className="font-bold text-zinc-900 dark:text-zinc-100">
                           {selectedFlightForDetails.type === "domestic"
-                            ? "অভ্যন্তরীণ টার্মিনাল"
-                            : "আন্তর্জাতিক প্যাসেঞ্জার টার্মিনাল"}
+                            ? lang === "bn"
+                              ? "অভ্যন্তরীণ টার্মিনাল"
+                              : "Domestic Terminal"
+                            : lang === "bn"
+                            ? "আন্তর্জাতিক প্যাসেঞ্জার টার্মিনাল"
+                            : "International Passenger Terminal"}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">লাগেজ বেল্ট:</span>
+                        <span className="text-zinc-500">{lang === "bn" ? "লাগেজ বেল্ট:" : "Baggage Carousel:"}</span>
                         <span className="font-bold text-sky-700 dark:text-sky-400">
-                          {selectedFlightForDetails.belt || "লাগেজ বেল্ট ৩ (ঘোষণা অনুযায়ী)"}
+                          {selectedFlightForDetails.belt
+                            ? `${lang === "bn" ? "বেল্ট" : "Belt"} ${selectedFlightForDetails.belt}`
+                            : lang === "bn"
+                            ? "লাগেজ বেল্ট ৩ (ঘোষণা অনুযায়ী)"
+                            : "Belt 3 (As announced)"}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">রানওয়ে স্ট্যাটাস:</span>
+                        <span className="text-zinc-500">{lang === "bn" ? "রানওয়ে স্ট্যাটাস:" : "Runway Status:"}</span>
                         <span className="font-bold text-emerald-600">
                           {selectedFlightForDetails.status === "LANDED"
-                            ? "অবতরণ সম্পন্ন (Runway Cleared)"
-                            : "ক্লিয়ারেন্স প্রাপ্ত (On Approach)"}
+                            ? lang === "bn"
+                              ? "অবতরণ সম্পন্ন (Runway Cleared)"
+                              : "Landed & Cleared"
+                            : lang === "bn"
+                            ? "ক্লিয়ারেন্স প্রাপ্ত (On Approach)"
+                            : "Cleared (On Approach)"}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">ইমিগ্রেশন জোন:</span>
+                        <span className="text-zinc-500">{lang === "bn" ? "ইমিগ্রেশন জোন:" : "Immigration Zone:"}</span>
                         <span className="font-bold text-zinc-700 dark:text-zinc-300">
                           {selectedFlightForDetails.type === "domestic"
-                            ? "প্রযোজ্য নয় (অভ্যন্তরীণ)"
-                            : "টার্মিনাল অ্যারাইভাল ইমিগ্রেশন ডেস্কে"}
+                            ? lang === "bn"
+                              ? "প্রযোজ্য নয় (অভ্যন্তরীণ)"
+                              : "N/A (Domestic Flight)"
+                            : lang === "bn"
+                            ? "টার্মিনাল অ্যারাইভাল ইমিগ্রেশন ডেস্কে"
+                            : "Terminal Arrival Immigration Desk"}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-zinc-500">গ্রাউন্ড ট্রান্সফার:</span>
+                        <span className="text-zinc-500">{lang === "bn" ? "গ্রাউন্ড ট্রান্সফার:" : "Ground Transit:"}</span>
                         <span className="font-bold text-zinc-700 dark:text-zinc-300">
-                          প্রিপেইড ট্যাক্সি ও শাটল উপলব্ধ
+                          {lang === "bn"
+                            ? "প্রিপেইড ট্যাক্সি ও শাটল উপলব্ধ"
+                            : "Prepaid Taxi, Express Shuttle & Ride-hailing"}
                         </span>
                       </div>
                     </div>
@@ -1258,7 +1505,7 @@ export default function FlightSchedulePage() {
                   <div className="flex items-center gap-2">
                     <Building2 className="h-4 w-4 text-sky-600" />
                     <span className="text-xs font-black uppercase text-zinc-700 dark:text-zinc-200">
-                      এয়ারলাইন্স প্রোফাইল ও বুকিং পলিসি
+                      {lang === "bn" ? "এয়ারলাইন্স প্রোফাইল ও বুকিং পলিসি" : "Airline Profile & Booking Policy"}
                     </span>
                   </div>
 
@@ -1275,16 +1522,22 @@ export default function FlightSchedulePage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span className="text-zinc-400 font-bold block">বিমান বহর (Fleet):</span>
+                    <span className="text-zinc-400 font-bold block">
+                      {lang === "bn" ? "বিমান বহর (Fleet):" : "Fleet Aircraft:"}
+                    </span>
                     <span className="text-zinc-800 dark:text-zinc-200 font-semibold block mt-0.5">
-                      {selectedFlightAirlineMeta.fleetBn}
+                      {lang === "bn" ? selectedFlightAirlineMeta.fleetBn : selectedFlightAirlineMeta.fleetEn}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-zinc-400 font-bold block">ব্যাগেজ পলিসি:</span>
+                    <span className="text-zinc-400 font-bold block">
+                      {lang === "bn" ? "ব্যাগেজ পলিসি:" : "Baggage Policy:"}
+                    </span>
                     <span className="text-zinc-800 dark:text-zinc-200 font-semibold block mt-0.5">
-                      {selectedFlightAirlineMeta.baggagePolicyBn}
+                      {lang === "bn"
+                        ? selectedFlightAirlineMeta.baggagePolicyBn
+                        : selectedFlightAirlineMeta.baggagePolicyEn}
                     </span>
                   </div>
                 </div>
@@ -1292,9 +1545,13 @@ export default function FlightSchedulePage() {
                 {/* Ticket Booking CTA Banner */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-zinc-200/60 dark:border-zinc-700/60">
                   <div>
-                    <span className="text-[11px] text-zinc-500 font-bold">প্রারম্ভিক ওয়ান-ওয়ে টিকিট মূল্য:</span>
+                    <span className="text-[11px] text-zinc-500 font-bold">
+                      {lang === "bn" ? "প্রারম্ভিক ওয়ান-ওয়ে টিকিট মূল্য:" : "Starting One-Way Airfare:"}
+                    </span>
                     <p className="text-xl font-black text-amber-700 dark:text-amber-400 font-mono">
-                      {selectedFlightForDetails.ticketPriceFormatted}
+                      {lang === "bn"
+                        ? selectedFlightForDetails.ticketPriceFormatted
+                        : `BDT ${selectedFlightForDetails.ticketPriceNumeric.toLocaleString()}`}
                     </p>
                   </div>
 
@@ -1305,7 +1562,7 @@ export default function FlightSchedulePage() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 transition-colors"
                     >
-                      <span>অফিশিয়াল ওয়েবসাইট</span>
+                      <span>{lang === "bn" ? "অফিশিয়াল ওয়েবসাইট" : "Official Website"}</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
 
@@ -1316,7 +1573,7 @@ export default function FlightSchedulePage() {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 text-xs font-black shadow-md transition-all"
                     >
                       <Ticket className="h-3.5 w-3.5" />
-                      <span>অনলাইন টিকিট বুকিং</span>
+                      <span>{lang === "bn" ? "অনলাইন টিকিট বুকিং" : "Book Flight Online"}</span>
                     </a>
                   </div>
                 </div>
@@ -1326,8 +1583,9 @@ export default function FlightSchedulePage() {
               {airlineOtherFlights.length > 0 && (
                 <div className="space-y-2.5 pt-1">
                   <span className="text-xs font-black uppercase text-zinc-500 tracking-wider block">
-                    {lang === "bn" ? selectedFlightForDetails.airlineBn : selectedFlightForDetails.airline}-এর
-                    আজকের অন্যান্য ফ্লাইট ({airlineOtherFlights.length} টি):
+                    {lang === "bn"
+                      ? `${selectedFlightForDetails.airlineBn}-এর আজকের অন্যান্য ফ্লাইট (${airlineOtherFlights.length} টি):`
+                      : `Other flights by ${selectedFlightForDetails.airline} today (${airlineOtherFlights.length}):`}
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1339,15 +1597,27 @@ export default function FlightSchedulePage() {
                       >
                         <div>
                           <div className="font-mono font-bold text-sky-700 dark:text-sky-300">
-                            {other.flightNumber} • {other.direction === "departure" ? "🛫 বহির্গমন" : "🛬 আগমন"}
+                            {other.flightNumber} •{" "}
+                            {other.direction === "departure"
+                              ? lang === "bn"
+                                ? "🛫 বহির্গমন"
+                                : "🛫 Dep"
+                              : lang === "bn"
+                              ? "🛬 আগমন"
+                              : "🛬 Arr"}
                           </div>
                           <div className="font-semibold text-zinc-800 dark:text-zinc-200 mt-0.5">
-                            {other.originCityBn} ➔ {other.destinationCityBn}
+                            {lang === "bn" ? other.originCityBn : other.originCity} ➔{" "}
+                            {lang === "bn" ? other.destinationCityBn : other.destinationCity}
                           </div>
                         </div>
                         <div className="text-right">
                           <span className="font-mono font-black block">{other.scheduledTime}</span>
-                          <span className="text-[10px] text-zinc-400">{other.ticketPriceFormatted}</span>
+                          <span className="text-[10px] text-zinc-400">
+                            {lang === "bn"
+                              ? other.ticketPriceFormatted
+                              : `BDT ${other.ticketPriceNumeric.toLocaleString()}`}
+                          </span>
                         </div>
                       </button>
                     ))}
@@ -1359,13 +1629,15 @@ export default function FlightSchedulePage() {
             {/* Modal Footer */}
             <div className="border-t border-zinc-100 dark:border-zinc-800 p-4 bg-zinc-50 dark:bg-zinc-850 flex items-center justify-between">
               <span className="text-[11px] text-zinc-400">
-                উৎস: বাংলাদেশ বেসামরিক বিমান চলাচল কর্তৃপক্ষ (CAAB) ও এয়ারলাইন্স ফিড
+                {lang === "bn"
+                  ? "উৎস: বাংলাদেশ বেসামরিক বিমান চলাচল কর্তৃপক্ষ (CAAB) ও এয়ারলাইন্স ফিড"
+                  : "Source: Civil Aviation Authority of Bangladesh (CAAB) & Airline Real-Time Feeds"}
               </span>
               <button
                 onClick={() => setSelectedFlightForDetails(null)}
                 className="px-4 py-1.5 rounded-xl bg-zinc-200 dark:bg-zinc-700 hover:bg-zinc-300 text-xs font-bold text-zinc-800 dark:text-zinc-200 transition-colors"
               >
-                বন্ধ করুন
+                {lang === "bn" ? "বন্ধ করুন" : "Close"}
               </button>
             </div>
           </div>
@@ -1378,42 +1650,50 @@ export default function FlightSchedulePage() {
           <div className="flex items-center gap-2">
             <Info className="h-4 w-4 text-sky-600" />
             <h3 className="font-black text-sm text-zinc-900 dark:text-zinc-100">
-              {activeMeta.nameBn} — যাতায়াত নির্দেশিকা ও গুরুত্বপূর্ণ তথ্য
+              {lang === "bn" ? activeMeta.nameBn : activeMeta.nameEn} —{" "}
+              {lang === "bn" ? "যাতায়াত নির্দেশিকা ও গুরুত্বপূর্ণ তথ্য" : "Transit Guide & Ground Info"}
             </h3>
           </div>
-          <span className="text-xs text-sky-600 font-bold">হটলাইন: {activeMeta.helpline}</span>
+          <span className="text-xs text-sky-600 font-bold">
+            {lang === "bn" ? "হটলাইন:" : "Helpline:"} {activeMeta.helpline}
+          </span>
         </div>
 
         <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          {activeMeta.transitGuideBn}
+          {lang === "bn" ? activeMeta.transitGuideBn : activeMeta.transitGuideEn}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
           <div className="rounded-2xl bg-zinc-50 p-3.5 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800">
             <span className="font-black text-zinc-800 dark:text-zinc-200 block mb-1">
-              🛂 চেক-ইন সময়সীমা:
+              🛂 {lang === "bn" ? "চেক-ইন সময়সীমা:" : "Check-in Timelines:"}
             </span>
             <p className="text-zinc-500">
-              আন্তর্জাতিক ফ্লাইটের ক্ষেত্রে উড্ডয়নের অন্তত ৩ ঘণ্টা এবং অভ্যন্তরীণ ফ্লাইটের ক্ষেত্রে ১.৫ ঘণ্টা পূর্বে
-              টার্মিনালে উপস্থিত হওয়া বাধ্যতামূলক।
+              {lang === "bn"
+                ? "আন্তর্জাতিক ফ্লাইটের ক্ষেত্রে উড্ডয়নের অন্তত ৩ ঘণ্টা এবং অভ্যন্তরীণ ফ্লাইটের ক্ষেত্রে ১.৫ ঘণ্টা পূর্বে টার্মিনালে উপস্থিত হওয়া বাধ্যতামূলক।"
+                : "Passengers are advised to arrive at the airport terminal at least 3 hours prior to international departures and 1.5 hours prior to domestic flights."}
             </p>
           </div>
 
           <div className="rounded-2xl bg-zinc-50 p-3.5 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800">
             <span className="font-black text-zinc-800 dark:text-zinc-200 block mb-1">
-              🧳 ব্যাগেজ ও লাগেজ সুবিধা:
+              🧳 {lang === "bn" ? "ব্যাগেজ ও লাগেজ সুবিধা:" : "Baggage & Luggage Rules:"}
             </span>
             <p className="text-zinc-500">
-              কেবিন ব্যাগেজ সাধারণত ৭ কেজি এবং চেক-ইন ব্যাগেজ ২০-৩০ কেজি (এয়ারলাইন্স অনুযায়ী পরিবর্তনশীল)।
+              {lang === "bn"
+                ? "কেবিন ব্যাগেজ সাধারণত ৭ কেজি এবং চেক-ইন ব্যাগেজ ২০-৩০ কেজি (এয়ারলাইন্স ও ক্লাস অনুযায়ী পরিবর্তনশীল)।"
+                : "Standard cabin carry-on allowance is 7 kg and checked baggage is 20-30 kg (varies depending on operating airline and ticket cabin class)."}
             </p>
           </div>
 
           <div className="rounded-2xl bg-zinc-50 p-3.5 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800">
             <span className="font-black text-zinc-800 dark:text-zinc-200 block mb-1">
-              🚕 পার্কিং ও রাইড শেয়ারিং:
+              🚕 {lang === "bn" ? "পার্কিং ও রাইড শেয়ারিং:" : "Ground Transit & Parking:"}
             </span>
             <p className="text-zinc-500">
-              টার্মিনালের সামনে ২৪ ঘণ্টা নির্ধারিত প্রিপেইড ট্যাক্সি, সিএনজি অটোরিকশা এবং উবার/পাঠাও পিক-আপ জোন রয়েছে।
+              {lang === "bn"
+                ? "টার্মিনালের সামনে ২৪ ঘণ্টা নির্ধারিত প্রিপেইড ট্যাক্সি, সিএনজি অটোরিকশা এবং উবার/পাঠাও পিক-আপ জোন রয়েছে।"
+                : "24/7 designated prepaid taxi counters, CNG auto-rickshaws, and ridesharing (Uber/Pathao) pick-up zones are located directly in front of the arrival concourse."}
             </p>
           </div>
         </div>
