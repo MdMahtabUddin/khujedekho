@@ -27,14 +27,11 @@ import {
   Navigation,
   Hospital,
   ShieldAlert,
-  GraduationCap,
-  Briefcase,
-  Compass,
-  UtensilsCrossed,
   ShoppingBag,
   Landmark,
   Wrench,
   Building2,
+  Pill,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -47,9 +44,9 @@ export default function HomePage() {
   const [businesses, setBusinesses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
-    total: 215,
+    total: 750,
     openNow: 0,
-    verifications: 42,
+    verifications: 120,
   });
 
   const DIVISIONS = [
@@ -62,16 +59,14 @@ export default function HomePage() {
   ];
 
   const NEARBY_TABS = [
-    { id: "all", nameBn: "সব প্রতিষ্ঠান (২১০+)", nameEn: "All (210+)", icon: <Store className="h-3.5 w-3.5" /> },
-    { id: "heritage", nameBn: "ঘোরার স্থান ও পর্যটন", nameEn: "Tourist & Heritage", icon: <Landmark className="h-3.5 w-3.5" /> },
-    { id: "hospital", nameBn: "হাসপাতাল ও ফার্মেসি", nameEn: "Hospitals & Pharma", icon: <Hospital className="h-3.5 w-3.5" /> },
-    { id: "govt", nameBn: "সরকারি দপ্তর ও পাসপোর্ট", nameEn: "Govt & Passports", icon: <Building2 className="h-3.5 w-3.5" /> },
+    { id: "all", nameBn: "সব প্রতিষ্ঠান (৭৫০+)", nameEn: "All Places (750+)", icon: <Store className="h-3.5 w-3.5" /> },
+    { id: "hospital", nameBn: "হাসপাতাল", nameEn: "Hospitals", icon: <Hospital className="h-3.5 w-3.5" /> },
+    { id: "pharmacy", nameBn: "ফার্মেসি ও ঔষধ", nameEn: "Pharmacies", icon: <Pill className="h-3.5 w-3.5" /> },
+    { id: "shopping", nameBn: "শপিং মল ও মার্কেট", nameEn: "Malls & Shopping", icon: <ShoppingBag className="h-3.5 w-3.5" /> },
+    { id: "emergency", nameBn: "জরুরি সেবা (থানা ও ফায়ার)", nameEn: "Emergency (Police & Fire)", icon: <ShieldAlert className="h-3.5 w-3.5" /> },
+    { id: "govt", nameBn: "সরকারি দপ্তর ও জনসেবা", nameEn: "Govt & Services", icon: <Building2 className="h-3.5 w-3.5" /> },
     { id: "service", nameBn: "সার্ভিস সেন্টার ও কেয়ার", nameEn: "Service Centers", icon: <Wrench className="h-3.5 w-3.5" /> },
-    { id: "education", nameBn: "ভার্সিটি ও কলেজ", nameEn: "Varsity & College", icon: <GraduationCap className="h-3.5 w-3.5" /> },
-    { id: "corporate", nameBn: "কর্পোরেট ও ব্যাংক", nameEn: "Corporate & Banks", icon: <Briefcase className="h-3.5 w-3.5" /> },
-    { id: "emergency", nameBn: "থানা ও ফায়ার সার্ভিস", nameEn: "Police & Fire", icon: <ShieldAlert className="h-3.5 w-3.5" /> },
-    { id: "food", nameBn: "রেস্টুরেন্ট ও খাবার", nameEn: "Food & Dine", icon: <UtensilsCrossed className="h-3.5 w-3.5" /> },
-    { id: "shopping", nameBn: "মার্কেট ও শপিং মল", nameEn: "Malls & Markets", icon: <ShoppingBag className="h-3.5 w-3.5" /> },
+    { id: "heritage", nameBn: "ঘোরার স্থান ও পর্যটন", nameEn: "Tourist & Spots", icon: <Landmark className="h-3.5 w-3.5" /> },
   ];
 
   useEffect(() => {
@@ -97,7 +92,7 @@ export default function HomePage() {
           ).length;
           setStats((prev) => ({
             ...prev,
-            total: data.total || 75,
+            total: data.total || 750,
             openNow: openCount,
           }));
         }
@@ -113,42 +108,15 @@ export default function HomePage() {
 
   const getFilteredNearby = () => {
     if (nearbyTab === "all") return businesses;
-    if (nearbyTab === "heritage") {
-      return businesses.filter(
-        (b) => b.categoryId === "cat-heritage" || b.categoryId === "cat-place"
-      );
-    }
-    if (nearbyTab === "govt") {
-      return businesses.filter(
-        (b) =>
-          b.categoryId === "cat-govt" ||
-          b.categoryId === "cat-police" ||
-          b.categoryId === "cat-fire"
-      );
-    }
-    if (nearbyTab === "service") {
-      return businesses.filter(
-        (b) =>
-          b.categoryId === "cat-service" ||
-          b.categoryId === "cat-electronics"
-      );
-    }
     if (nearbyTab === "hospital") {
-      return businesses.filter(
-        (b) =>
-          b.categoryId === "cat-hospital" ||
-          b.categoryId === "cat-pharmacy" ||
-          b.categoryId === "cat-clinic"
-      );
+      return businesses.filter((b) => b.categoryId === "cat-hospital");
     }
-    if (nearbyTab === "education") {
-      return businesses.filter(
-        (b) => b.categoryId === "cat-university" || b.categoryId === "cat-school"
-      );
+    if (nearbyTab === "pharmacy") {
+      return businesses.filter((b) => b.categoryId === "cat-pharmacy");
     }
-    if (nearbyTab === "corporate") {
+    if (nearbyTab === "shopping") {
       return businesses.filter(
-        (b) => b.categoryId === "cat-corporate" || b.categoryId === "cat-bank"
+        (b) => b.categoryId === "cat-mall" || b.categoryId === "cat-market"
       );
     }
     if (nearbyTab === "emergency") {
@@ -159,17 +127,19 @@ export default function HomePage() {
           b.categoryId === "cat-hospital"
       );
     }
-    if (nearbyTab === "food") {
-      return businesses.filter((b) => b.categoryId === "cat-restaurant");
+    if (nearbyTab === "govt") {
+      return businesses.filter((b) => b.categoryId === "cat-govt");
     }
-    if (nearbyTab === "place") {
+    if (nearbyTab === "service") {
       return businesses.filter(
-        (b) => b.categoryId === "cat-place" || b.categoryId === "cat-heritage"
+        (b) =>
+          b.categoryId === "cat-service" ||
+          b.categoryId === "cat-electronics"
       );
     }
-    if (nearbyTab === "shopping") {
+    if (nearbyTab === "heritage") {
       return businesses.filter(
-        (b) => b.categoryId === "cat-mall" || b.categoryId === "cat-market"
+        (b) => b.categoryId === "cat-heritage" || b.categoryId === "cat-place"
       );
     }
     return businesses;
@@ -193,11 +163,15 @@ export default function HomePage() {
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
               <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 font-sans">
-                {userLocation ? `আপনার কাছাকাছি প্রতিষ্ঠানসমূহ (${locationName || "শহর"})` : "শহরের প্রধান প্রতিষ্ঠান ও খোলার সময়সূচি"}
+                {lang === "bn"
+                  ? (userLocation ? `আপনার কাছাকাছি নাগরিক প্রতিষ্ঠানসমূহ (${locationName || "শহর"})` : "শহরের প্রধান নাগরিক প্রতিষ্ঠান ও খোলার সময়সূচি")
+                  : (userLocation ? `Civic Places Near You (${locationName || "City"})` : "Key Civic Places & Operating Hours")}
               </h2>
             </div>
             <p className="text-xs text-zinc-500 mt-0.5">
-              হাসপাতাল, ফার্মেসি, বিশ্ববিদ্যালয়, কর্পোরেট অফিস, থানা ও জনপ্রিয় রেস্টুরেন্ট
+              {lang === "bn"
+                ? "হাসপাতাল, জরুরি সেবা, ২৪/৭ ফার্মেসি, শপিং মল ও সরকারি দপ্তর"
+                : "Hospitals, emergency services, 24/7 pharmacies, shopping malls & civic offices"}
             </p>
           </div>
 

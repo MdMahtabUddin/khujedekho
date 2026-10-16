@@ -2,6 +2,7 @@ import { Business, OpeningHourSlot, SpecialHour, BusinessVerification, BusinessR
 import { generateWeeklyHours, generate24x7Hours, generateBankHours, generateOfficeHours, generateParkHours, getTransitGuide } from "./seedData";
 import { additionalDhakaPlaces } from "./expandedPlaces";
 import { additionalDhakaPlacesPart2 } from "./expandedPlacesPart2";
+import { dhakaCtgSylhetCivic500 } from "./dhakaCtgSylhetCivic500";
 
 export interface SeedDataPayload {
   businesses: Business[];
@@ -2483,15 +2484,49 @@ export function buildSeedDatabase(): SeedDataPayload {
     },
   ];
 
+  // Excluded categories requested by user: school, college, corporate office, restaurant, university, bank
+  const excludedCategoryIds = new Set([
+    "cat-school",
+    "cat-college",
+    "cat-university",
+    "cat-corporate",
+    "cat-restaurant",
+    "cat-bank",
+  ]);
+
+  const sanitizedExisting = businesses.filter((b) => !excludedCategoryIds.has(b.categoryId));
+  const finalBusinesses = [...sanitizedExisting, ...dhakaCtgSylhetCivic500];
+
+  // Generate opening hours for the 500 civic places
+  for (const place of dhakaCtgSylhetCivic500) {
+    if (
+      place.categoryId === "cat-hospital" ||
+      place.categoryId === "cat-police" ||
+      place.categoryId === "cat-fire" ||
+      place.categoryId === "cat-pharmacy"
+    ) {
+      openingHours.push(...generate24x7Hours(place.id));
+    } else {
+      // Shopping malls (10:00 to 21:00)
+      openingHours.push(
+        ...generateWeeklyHours(place.id, {
+          weekdays: { open: "10:00", close: "21:00" },
+          friday: { open: "14:00", close: "21:30", note: "Jummah prayer break" },
+          saturday: { open: "10:00", close: "21:30" },
+        })
+      );
+    }
+  }
+
   // Attach Transit & Fare Guide to all businesses
-  for (const b of businesses) {
+  for (const b of finalBusinesses) {
     if (!b.transit) {
       b.transit = getTransitGuide(b.id, b.areaId, b.categoryId);
     }
   }
 
   return {
-    businesses,
+    businesses: finalBusinesses,
     openingHours,
     specialHours,
     verifications,

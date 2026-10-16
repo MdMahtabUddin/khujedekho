@@ -46,6 +46,7 @@ import {
   Eye,
   SlidersHorizontal,
 } from "lucide-react";
+import { AirlineLogo } from "@/components/AirlineLogo";
 
 export default function FlightSchedulePage() {
   const { lang } = useLanguage();
@@ -563,9 +564,12 @@ export default function FlightSchedulePage() {
                     : "text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/50"
                 }`}
               >
-                <Radio className="h-3.5 w-3.5 animate-pulse text-rose-500" />
-                <span>
-                  {lang === "bn" ? "🔴 LIVE (বর্তমান সময়)" : "🔴 LIVE (Current Window)"}
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
+                </span>
+                <span className="font-mono tracking-wider font-black text-rose-300 dark:text-rose-200 animate-pulse">
+                  LIVE
                 </span>
               </button>
               <button
@@ -679,12 +683,8 @@ export default function FlightSchedulePage() {
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  {/* Rich airline emblem pill to avoid Windows emoji flag fallback */}
-                  <span
-                    className={`px-1.5 py-0.2 rounded text-[10px] font-mono font-black uppercase shadow-2xs ${meta.brandBg}`}
-                  >
-                    {meta.code}
-                  </span>
+                  {/* Vector Airline Brand Logo */}
+                  <AirlineLogo size="sm" airlineCode={meta.code} airlineName={item.airline} />
                   <span>{lang === "bn" ? item.airlineBn : item.airline}</span>
                   <span className="text-[10px] opacity-70">({item.count})</span>
                 </button>
@@ -864,12 +864,8 @@ export default function FlightSchedulePage() {
                                 : "Click to view airline profile, live radar position & flight details"
                             }
                           >
-                            {/* Rich Airline Emblem Badge */}
-                            <span
-                              className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-black uppercase shrink-0 shadow-2xs ${airlineMeta.brandBg}`}
-                            >
-                              {airlineMeta.code}
-                            </span>
+                            {/* Vector Airline Brand Logo */}
+                            <AirlineLogo size="md" airlineCode={airlineMeta.code} airlineName={flight.airline} />
                             <div>
                               <div className="font-bold text-zinc-900 dark:text-zinc-100 group-hover/btn:underline flex items-center gap-1">
                                 <span>{lang === "bn" ? flight.airlineBn : flight.airline}</span>
@@ -1028,11 +1024,7 @@ export default function FlightSchedulePage() {
                         onClick={() => setSelectedFlightForDetails(flight)}
                         className="flex items-center gap-2.5 text-left hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
                       >
-                        <span
-                          className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-black uppercase shadow-2xs ${airlineMeta.brandBg}`}
-                        >
-                          {airlineMeta.code}
-                        </span>
+                        <AirlineLogo size="md" airlineCode={airlineMeta.code} airlineName={flight.airline} />
                         <div>
                           <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 group-hover:underline">
                             {lang === "bn" ? flight.airlineBn : flight.airline}
@@ -1204,11 +1196,7 @@ export default function FlightSchedulePage() {
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pr-10">
                 <div className="flex items-center gap-3">
-                  <span
-                    className={`px-3 py-1 rounded-xl text-base font-mono font-black uppercase shadow-md ${selectedFlightAirlineMeta.brandBg}`}
-                  >
-                    {selectedFlightAirlineMeta.code}
-                  </span>
+                  <AirlineLogo size="lg" airlineCode={selectedFlightAirlineMeta.code} airlineName={selectedFlightForDetails.airline} />
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-xl sm:text-2xl font-black">

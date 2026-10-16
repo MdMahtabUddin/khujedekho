@@ -104,10 +104,20 @@ export const initialAreas: Area[] = [
   { id: "area-gec", districtId: "dist-chattogram", name: "GEC Circle", banglaName: "জিইসি মোড়", slug: "gec-circle" },
   { id: "area-nasirabad", districtId: "dist-chattogram", name: "Nasirabad", banglaName: "নাসিরাবাদ", slug: "nasirabad" },
   { id: "area-chawkbazar-ctg", districtId: "dist-chattogram", name: "Chawkbazar", banglaName: "চকবাজার", slug: "chawkbazar-ctg" },
+  { id: "area-khulshi", districtId: "dist-chattogram", name: "Khulshi", banglaName: "খুলশী", slug: "khulshi" },
+  { id: "area-halishahar", districtId: "dist-chattogram", name: "Halishahar", banglaName: "হালিশহর", slug: "halishahar" },
+  { id: "area-panchlaish", districtId: "dist-chattogram", name: "Panchlaish", banglaName: "পাঁচলাইশ", slug: "panchlaish" },
+  { id: "area-patenga", districtId: "dist-chattogram", name: "Patenga", banglaName: "পতেঙ্গা", slug: "patenga" },
+  { id: "area-andarkilla", districtId: "dist-chattogram", name: "Andarkilla", banglaName: "আন্দরকিল্লা", slug: "andarkilla" },
   // Sylhet Areas
   { id: "area-zindabazar", districtId: "dist-sylhet", name: "Zindabazar", banglaName: "জিন্দাবাজার", slug: "zindabazar" },
   { id: "area-amberkhana", districtId: "dist-sylhet", name: "Amberkhana", banglaName: "আম্বারখানা", slug: "amberkhana" },
   { id: "area-subidbazar", districtId: "dist-sylhet", name: "Subidbazar", banglaName: "সুবিদবাজার", slug: "subidbazar" },
+  { id: "area-upashahar-sylhet", districtId: "dist-sylhet", name: "Shahjalal Upashahar", banglaName: "শাহজালাল উপশহর", slug: "shahjalal-upashahar" },
+  { id: "area-bandarbazar", districtId: "dist-sylhet", name: "Bandar Bazar", banglaName: "বন্দরবাজার", slug: "bandarbazar" },
+  { id: "area-shibganj-sylhet", districtId: "dist-sylhet", name: "Shibganj", banglaName: "শিবগঞ্জ", slug: "shibganj" },
+  { id: "area-kumarpara", districtId: "dist-sylhet", name: "Kumarpara", banglaName: "কুমারপাড়া", slug: "kumarpara" },
+  { id: "area-lamabazar", districtId: "dist-sylhet", name: "Lama Bazar", banglaName: "লামাবাজার", slug: "lamabazar" },
   // Rajshahi Areas
   { id: "area-shahebbazar", districtId: "dist-rajshahi", name: "Shaheb Bazar", banglaName: "সাহেব বাজার", slug: "shaheb-bazar" },
   { id: "area-motihar", districtId: "dist-rajshahi", name: "Motihar", banglaName: "মতিহার", slug: "motihar" },
@@ -123,25 +133,20 @@ export const initialAreas: Area[] = [
 ];
 
 export const initialCategories: Category[] = [
-  { id: "cat-store", name: "General Shop", banglaName: "দোকান", slug: "shop", icon: "Store", description: "Local retail and variety stores" },
-  { id: "cat-restaurant", name: "Restaurant & Food", banglaName: "রেস্টুরেন্ট", slug: "restaurant", icon: "UtensilsCrossed", description: "Food, dine-in, biryani, and cafes" },
-  { id: "cat-pharmacy", name: "Pharmacy & Medicine", banglaName: "ফার্মেসি", slug: "pharmacy", icon: "Pill", description: "Medicine stores, 24/7 pharmacies, dispensaries" },
   { id: "cat-hospital", name: "Hospital & Medical", banglaName: "হাসপাতাল", slug: "hospital", icon: "Hospital", description: "Government and private hospitals, 24/7 emergency care" },
+  { id: "cat-pharmacy", name: "Pharmacy & Medicine", banglaName: "ফার্মেসি", slug: "pharmacy", icon: "Pill", description: "Medicine stores, 24/7 pharmacies, dispensaries" },
+  { id: "cat-mall", name: "Shopping Mall", banglaName: "শপিং মল", slug: "mall", icon: "ShoppingBag", description: "Modern multi-storey shopping complexes" },
   { id: "cat-police", name: "Police Station (Thana)", banglaName: "পুলিশ ও থানা", slug: "police", icon: "ShieldAlert", description: "Police stations, thana emergency service, 999 hotline" },
   { id: "cat-fire", name: "Fire Service Station", banglaName: "ফায়ার সার্ভিস", slug: "fire-service", icon: "Flame", description: "Fire rescue stations and emergency civil defence" },
-  { id: "cat-university", name: "University", banglaName: "বিশ্ববিদ্যালয়", slug: "university", icon: "GraduationCap", description: "Public and private universities and administrative offices" },
-  { id: "cat-school", name: "College & School", banglaName: "কলেজ ও স্কুল", slug: "school", icon: "BookOpen", description: "Colleges, higher secondary institutes, and schools" },
   { id: "cat-market", name: "Market & Bazar", banglaName: "মার্কেট", slug: "market", icon: "ShoppingCart", description: "Traditional bazars and kacha bazars" },
-  { id: "cat-mall", name: "Shopping Mall", banglaName: "শপিং মল", slug: "mall", icon: "ShoppingBag", description: "Modern multi-storey shopping complexes" },
-  { id: "cat-bank", name: "Bank & Financial", banglaName: "ব্যাংক", slug: "bank", icon: "Landmark", description: "Commercial bank branches and ATM booths" },
-  { id: "cat-salon", name: "Salon & Parlour", banglaName: "সেলুন", slug: "salon", icon: "Scissors", description: "Hair cut, grooming, beauty salons" },
+  { id: "cat-govt", name: "Government Office & Public Service", banglaName: "সরকারি দপ্তর ও জনসেবা", slug: "govt", icon: "Building2", description: "Passport offices, BRTA, City Corporations, Ministries, NID wings" },
   { id: "cat-service", name: "Service & Care Center", banglaName: "সার্ভিস সেন্টার ও রিপেয়ার", slug: "service", icon: "Wrench", description: "Mobile brand service, electronics care, vehicle repairs" },
   { id: "cat-electronics", name: "Electronics & Mobile", banglaName: "ইলেকট্রনিক্স", slug: "electronics", icon: "Smartphone", description: "Mobile phone, computer, and appliance shops" },
   { id: "cat-grocery", name: "Grocery & Super Shop", banglaName: "মুদি দোকান", slug: "grocery", icon: "PackageCheck", description: "Neighborhood grocery and supershops" },
-  { id: "cat-corporate", name: "Corporate Office & MNC", banglaName: "কর্পোরেট অফিস", slug: "corporate", icon: "Briefcase", description: "Head offices, MNCs, corporate houses, and tech firms" },
   { id: "cat-place", name: "Popular Place & Spot", banglaName: "ঘোরার স্থান ও আড্ডা", slug: "place", icon: "Compass", description: "Parks, promenades, hangout spots, and heritage places" },
   { id: "cat-heritage", name: "Tourist & Heritage Spot", banglaName: "দর্শনীয় স্থান ও পর্যটন", slug: "tourist", icon: "Landmark", description: "Historic forts, palaces, museums, lakes, gardens, and sightseeing" },
-  { id: "cat-govt", name: "Government Office & Public Service", banglaName: "সরকারি দপ্তর ও জনসেবা", slug: "govt", icon: "Building2", description: "Passport offices, BRTA, City Corporations, Ministries, NID wings" },
+  { id: "cat-store", name: "General Shop", banglaName: "দোকান", slug: "shop", icon: "Store", description: "Local retail and variety stores" },
+  { id: "cat-salon", name: "Salon & Parlour", banglaName: "সেলুন", slug: "salon", icon: "Scissors", description: "Hair cut, grooming, beauty salons" },
 ];
 
 export const initialHolidays: Holiday[] = [
