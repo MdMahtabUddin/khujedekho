@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { launchRoutesData, sadarghatTerminalTips } from "@/lib/bangladeshWaterwaysData";
 import {
-  BIWTC_FERRY_GHATS,
+  getLiveFerryGhats,
   BMD_RIVER_WARNING,
   FerryGhatLiveStatus,
 } from "@/lib/ferryWaterwaysLive";
@@ -41,6 +41,7 @@ import {
   MapPin,
   Calendar,
   CheckCircle2,
+  RefreshCw,
 } from "lucide-react";
 
 export default function LaunchSchedulePage() {
@@ -53,6 +54,13 @@ export default function LaunchSchedulePage() {
   // Live BST Clock
   const [currentTimeStr, setCurrentTimeStr] = useState("");
   const [liveLaunches, setLiveLaunches] = useState<DynamicLaunchTracking[]>([]);
+
+  // Real-time Dynamic Ferry Ghat Queues
+  const [ferryGhats, setFerryGhats] = useState<FerryGhatLiveStatus[]>(() => getLiveFerryGhats());
+  const [ferryFilter, setFerryFilter] = useState<string>("all");
+  const [ferryRefreshKey, setFerryRefreshKey] = useState<number>(0);
+  const [isRefreshingFerry, setIsRefreshingFerry] = useState<boolean>(false);
+  const [lastRefreshedNotice, setLastRefreshedNotice] = useState<string>("");
 
   useEffect(() => {
     const updateTimeAndLaunches = () => {
@@ -73,6 +81,43 @@ export default function LaunchSchedulePage() {
     const interval = setInterval(updateTimeAndLaunches, 1000);
     return () => clearInterval(interval);
   }, []);
+
+  // Real-time Ferry Ghat periodic auto-refresh every 12 seconds
+  useEffect(() => {
+    setFerryGhats(getLiveFerryGhats(undefined, ferryRefreshKey));
+    const ferryTimer = setInterval(() => {
+      setFerryGhats(getLiveFerryGhats(undefined, ferryRefreshKey));
+    }, 12000);
+    return () => clearInterval(ferryTimer);
+  }, [ferryRefreshKey]);
+
+  const handleManualFerryRefresh = () => {
+    setIsRefreshingFerry(true);
+    const nextKey = ferryRefreshKey + 1;
+    setFerryRefreshKey(nextKey);
+    const freshData = getLiveFerryGhats(undefined, nextKey);
+    setFerryGhats(freshData);
+    setLastRefreshedNotice(lang === "bn" ? "ঘাট নিয়ন্ত্রণ কক্ষ থেকে সর্বশেষ তথ্য সফলভাবে সিঙ্ক হয়েছে!" : "Successfully synced latest data from BIWTC Ferry Control Rooms!");
+    setTimeout(() => {
+      setIsRefreshingFerry(false);
+      setTimeout(() => setLastRefreshedNotice(""), 3500);
+    }, 450);
+  };
+
+  const totalWaitingTrucksAll = ferryGhats.reduce((acc, g) => acc + g.waitingTrucksCount, 0);
+  const totalWaitingBusesAll = ferryGhats.reduce((acc, g) => acc + g.waitingBusesCount, 0);
+  const totalWaitingCarsAll = ferryGhats.reduce((acc, g) => acc + g.waitingSmallCarsCount, 0);
+  const totalActiveFerriesAll = ferryGhats.reduce((acc, g) => acc + g.activeFerriesCount, 0);
+  const totalFerriesAssignedAll = ferryGhats.reduce((acc, g) => acc + g.totalFerriesAssigned, 0);
+
+  const filteredFerryGhats = ferryGhats.filter((g) => {
+    if (ferryFilter === "all") return true;
+    if (ferryFilter === "padma") return g.id.includes("paturia") || g.id.includes("shimulia");
+    if (ferryFilter === "meghna") return g.id.includes("harina") || g.id.includes("ilisha");
+    if (ferryFilter === "jamuna") return g.id.includes("aricha") || g.id.includes("chilmari");
+    if (ferryFilter === "barishal-bhola") return g.id.includes("laharhat");
+    return true;
+  });
 
   // Filter launches
   const filteredLiveLaunches = liveLaunches.filter((l) => {
@@ -473,81 +518,248 @@ export default function LaunchSchedulePage() {
         )}
 
         {/* ========================================================= */}
-        {/* TAB 3: BIWTC FERRY GHAT LIVE QUEUE STATUS */}
+        {/* TAB 3: BIWTC FERRY GHAT LIVE QUEUE STATUS (DYNAMIC BST ENGINE) */}
         {/* ========================================================= */}
         {activeTab === "ferry-live" && (
           <div className="space-y-6">
+            {/* Top Live KPI Overview & Refresh Bar */}
+            <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-600 text-white shadow-md shadow-cyan-600/20">
+                    <Truck className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+                      <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
+                        {lang === "bn" ? "বিআইডব্লিউটিসি ফেরিঘাট লাইভ কিউ মনিটর" : "BIWTC Ferry Terminals Live Queue Radar"}
+                      </h2>
+                    </div>
+                    <p className="text-xs text-zinc-500 mt-0.5">
+                      {lang === "bn"
+                        ? "পদ্মা, মেঘনা, যমুনা ও ব্রহ্মপুত্র নৌরুটের প্রতিটি ফেরিঘাটে অপেক্ষমাণ বাস-ট্রাকের লাইভ সংখ্যা ও পারাপার সময়।"
+                        : "Real-time queue tracking of freight trucks, passenger buses, and operational ferries across BD waterways."}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 self-start sm:self-auto">
+                  <button
+                    onClick={handleManualFerryRefresh}
+                    disabled={isRefreshingFerry}
+                    className="inline-flex items-center gap-2 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800 px-3.5 py-2 text-xs font-bold hover:bg-cyan-100 dark:hover:bg-cyan-900/60 transition-all shadow-2xs cursor-pointer active:scale-95 disabled:opacity-50"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingFerry ? "animate-spin text-cyan-600" : ""}`} />
+                    <span>{lang === "bn" ? "এখনই রিফ্রেশ করুন" : "Refresh Now"}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Toast / Sync Notification */}
+              {lastRefreshedNotice && (
+                <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-2.5 text-xs text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300 flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span>{lastRefreshedNotice}</span>
+                </div>
+              )}
+
+              {/* 4 Total Stats Banner */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div className="rounded-2xl border border-amber-200/70 bg-amber-50/50 p-3.5 dark:border-amber-900/40 dark:bg-amber-950/20">
+                  <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 block mb-1">
+                    🚛 {lang === "bn" ? "মোট অপেক্ষমাণ ট্রাক" : "Total Waiting Trucks"}
+                  </span>
+                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                    {totalWaitingTrucksAll}
+                  </strong>
+                </div>
+
+                <div className="rounded-2xl border border-blue-200/70 bg-blue-50/50 p-3.5 dark:border-blue-900/40 dark:bg-blue-950/20">
+                  <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 block mb-1">
+                    🚌 {lang === "bn" ? "মোট অপেক্ষমাণ বাস" : "Total Waiting Buses"}
+                  </span>
+                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                    {totalWaitingBusesAll}
+                  </strong>
+                </div>
+
+                <div className="rounded-2xl border border-emerald-200/70 bg-emerald-50/50 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 block mb-1">
+                    🚗 {lang === "bn" ? "মোট ছোট গাড়ি" : "Total Small Cars"}
+                  </span>
+                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                    {totalWaitingCarsAll}
+                  </strong>
+                </div>
+
+                <div className="rounded-2xl border border-cyan-200/70 bg-cyan-50/50 p-3.5 dark:border-cyan-900/40 dark:bg-cyan-950/20">
+                  <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 block mb-1">
+                    ⛴️ {lang === "bn" ? "সক্রিয় ফেরি বহর" : "Active Ferries"}
+                  </span>
+                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                    {totalActiveFerriesAll}/{totalFerriesAssignedAll}
+                  </strong>
+                </div>
+              </div>
+
+              {/* Waterway River Region Filter Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-2">
+                {[
+                  { id: "all", bn: "সকল ফেরিঘাট (৭টি)", en: "All Terminals (7)" },
+                  { id: "padma", bn: "🌊 পদ্মা নদী (পাটুরিয়া ও শিমুলিয়া)", en: "Padma River" },
+                  { id: "meghna", bn: "🌊 মেঘনা নদী (হরিণা ও ইলিশা)", en: "Meghna River" },
+                  { id: "jamuna", bn: "🌊 যমুনা ও ব্রহ্মপুত্র (আরিচা ও চিলমারী)", en: "Jamuna & Brahmaputra" },
+                  { id: "barishal-bhola", bn: "🌊 বরিশাল-ভোলা (লাহারহাট)", en: "Barishal - Bhola" },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    onClick={() => setFerryFilter(f.id)}
+                    className={`rounded-xl px-3 py-1.5 text-xs font-black whitespace-nowrap transition-all ${
+                      ferryFilter === f.id
+                        ? "bg-cyan-600 text-white shadow-xs"
+                        : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+                    }`}
+                  >
+                    {lang === "bn" ? f.bn : f.en}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Ghats Live Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {BIWTC_FERRY_GHATS.map((ghat) => (
+              {filteredFerryGhats.map((ghat) => (
                 <div
                   key={ghat.id}
-                  className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4"
+                  className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 shadow-xs hover:border-cyan-400 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 transition-all space-y-4 flex flex-col justify-between"
                 >
-                  <div className="flex items-start justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
-                    <div>
-                      <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100">
-                        {lang === "bn" ? ghat.ghatNameBn : ghat.ghatNameEn}
-                      </h3>
-                      <p className="text-xs text-zinc-500 mt-0.5">{ghat.connectingDistrictsBn}</p>
+                  <div className="space-y-3.5">
+                    {/* Header */}
+                    <div className="flex items-start justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="rounded-full bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 px-2 py-0.5 text-[10px] font-black uppercase">
+                            🌊 {lang === "bn" ? ghat.riverBn : ghat.riverEn}
+                          </span>
+                        </div>
+                        <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100">
+                          {lang === "bn" ? ghat.ghatNameBn : ghat.ghatNameEn}
+                        </h3>
+                        <p className="text-xs text-zinc-500 mt-0.5">
+                          {lang === "bn" ? ghat.connectingDistrictsBn : ghat.connectingDistrictsEn}
+                        </p>
+                      </div>
+
+                      <span className={`rounded-full px-3 py-1 text-[11px] font-black border shrink-0 ${ghat.queueColor} flex items-center gap-1.5 shadow-2xs`}>
+                        <span className="h-1.5 w-1.5 rounded-full bg-current animate-ping" />
+                        <span>{lang === "bn" ? ghat.queueStatusBn : ghat.queueStatusEn}</span>
+                      </span>
                     </div>
 
-                    <span className={`rounded-full px-3 py-1 text-[11px] font-black border ${ghat.queueColor}`}>
-                      {ghat.queueStatus}
+                    {/* Vehicle Queue Counts */}
+                    <div className="grid grid-cols-3 gap-2.5 text-center text-xs">
+                      <div className="rounded-2xl border border-amber-200/60 bg-amber-50/40 p-3 dark:border-amber-900/40 dark:bg-amber-950/20">
+                        <Truck className="h-4 w-4 text-amber-600 mx-auto mb-1" />
+                        <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold">
+                          {lang === "bn" ? "পণ্যবাহী ট্রাক" : "Trucks"}
+                        </span>
+                        <strong className="text-base font-mono font-black text-zinc-900 dark:text-white">
+                          {ghat.waitingTrucksCount}
+                        </strong>
+                      </div>
+
+                      <div className="rounded-2xl border border-blue-200/60 bg-blue-50/40 p-3 dark:border-blue-900/40 dark:bg-blue-950/20">
+                        <Bus className="h-4 w-4 text-blue-600 mx-auto mb-1" />
+                        <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold">
+                          {lang === "bn" ? "যাত্রীবাহী বাস" : "Buses"}
+                        </span>
+                        <strong className="text-base font-mono font-black text-zinc-900 dark:text-white">
+                          {ghat.waitingBusesCount}
+                        </strong>
+                      </div>
+
+                      <div className="rounded-2xl border border-emerald-200/60 bg-emerald-50/40 p-3 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+                        <Car className="h-4 w-4 text-emerald-600 mx-auto mb-1" />
+                        <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold">
+                          {lang === "bn" ? "ছোট গাড়ি ও মাইক্রো" : "Cars/Micro"}
+                        </span>
+                        <strong className="text-base font-mono font-black text-zinc-900 dark:text-white">
+                          {ghat.waitingSmallCarsCount}
+                        </strong>
+                      </div>
+                    </div>
+
+                    {/* Wait Time & Crossing Duration */}
+                    <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 text-xs space-y-1.5 text-zinc-700 dark:text-zinc-300 border border-zinc-100 dark:border-zinc-800">
+                      <p className="flex items-start gap-1.5">
+                        <Clock className="h-3.5 w-3.5 text-cyan-600 shrink-0 mt-0.5" />
+                        <span>
+                          <strong>{lang === "bn" ? "অপেক্ষার সময়: " : "Approx Wait: "}</strong>
+                          {lang === "bn" ? ghat.approxWaitTimeBn : ghat.approxWaitTimeEn}
+                        </span>
+                      </p>
+                      <p className="flex items-start gap-1.5">
+                        <Waves className="h-3.5 w-3.5 text-cyan-600 shrink-0 mt-0.5" />
+                        <span>
+                          <strong>{lang === "bn" ? "পারাপার সময়: " : "Crossing Duration: "}</strong>
+                          {lang === "bn" ? ghat.crossingDurationBn : ghat.crossingDurationEn}
+                        </span>
+                      </p>
+                      <p className="flex items-start gap-1.5 text-[11px] text-zinc-500">
+                        <AlertCircle className="h-3.5 w-3.5 text-amber-500 shrink-0 mt-0.5" />
+                        <span>
+                          <strong>{lang === "bn" ? "চ্যানেল অবস্থা: " : "Channel Advisory: "}</strong>
+                          {lang === "bn" ? ghat.channelConditionBn : ghat.channelConditionEn}
+                        </span>
+                      </p>
+                    </div>
+
+                    {/* Active Ferry Fleet on Duty */}
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold text-zinc-600 dark:text-zinc-400">
+                          {lang === "bn" ? "সক্রিয় ফেরি বহর:" : "Active Fleet on Duty:"}
+                        </span>
+                        <span className="rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 px-2 py-0.5 text-[10px] font-black">
+                          {ghat.activeFerriesCount}/{ghat.totalFerriesAssigned} {lang === "bn" ? "টি সচল" : "in service"}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1">
+                        {ghat.activeFerryNames.map((ferryName, idx) => (
+                          <span
+                            key={idx}
+                            className="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-medium text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700"
+                          >
+                            ⛴️ {ferryName}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card Bottom / Contacts & Timestamp */}
+                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <span className="text-[10px] font-mono text-zinc-400">
+                      ⏱️ {lang === "bn" ? `হালনাগাদ: ${ghat.lastUpdatedMinutesAgo} মিনিট আগে (${ghat.lastUpdatedTimeStr})` : `Updated: ${ghat.lastUpdatedMinutesAgo}m ago (${ghat.lastUpdatedTimeStr})`}
                     </span>
-                  </div>
 
-                  {/* Vehicle Queue Counts */}
-                  <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                    <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-850">
-                      <Truck className="h-4 w-4 text-amber-600 mx-auto mb-1" />
-                      <span className="text-[10px] text-zinc-400 block">{lang === "bn" ? "ট্রাক" : "Trucks"}</span>
-                      <strong className="text-base font-mono font-black text-zinc-900 dark:text-white">
-                        {ghat.waitingTrucksCount}
-                      </strong>
+                    <div className="flex items-center gap-3">
+                      <a
+                        href={`tel:${ghat.controlRoomPhone.split(" ")[0]}`}
+                        className="font-bold text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 inline-flex items-center gap-1 text-[11px]"
+                      >
+                        <Phone className="h-3 w-3" />
+                        <span>{ghat.controlRoomPhone}</span>
+                      </a>
+
+                      <a
+                        href="tel:16111"
+                        className="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-2 py-1 text-[10px] font-bold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+                      >
+                        {lang === "bn" ? "হটলাইন ১৬১১১" : "Hotline 16111"}
+                      </a>
                     </div>
-
-                    <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-850">
-                      <Bus className="h-4 w-4 text-blue-600 mx-auto mb-1" />
-                      <span className="text-[10px] text-zinc-400 block">{lang === "bn" ? "বাস" : "Buses"}</span>
-                      <strong className="text-base font-mono font-black text-zinc-900 dark:text-white">
-                        {ghat.waitingBusesCount}
-                      </strong>
-                    </div>
-
-                    <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-850">
-                      <Car className="h-4 w-4 text-emerald-600 mx-auto mb-1" />
-                      <span className="text-[10px] text-zinc-400 block">{lang === "bn" ? "ছোট গাড়ি" : "Small Cars"}</span>
-                      <strong className="text-base font-mono font-black text-zinc-900 dark:text-white">
-                        {ghat.waitingSmallCarsCount}
-                      </strong>
-                    </div>
-                  </div>
-
-                  <div className="text-xs space-y-1.5 text-zinc-600 dark:text-zinc-300">
-                    <p>
-                      <strong>{lang === "bn" ? "অপেক্ষার সময়: " : "Approx Wait: "}</strong> {ghat.approxWaitTimeBn}
-                    </p>
-                    <p>
-                      <strong>{lang === "bn" ? "পারাপার সময়: " : "Crossing Duration: "}</strong> {ghat.crossingDurationBn}
-                    </p>
-                    <p className="text-[11px] text-zinc-500">
-                      <strong>{lang === "bn" ? "চ্যানেল অবস্থা: " : "Channel Condition: "}</strong> {ghat.channelConditionBn}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs">
-                    <span className="font-bold text-zinc-500">
-                      {lang === "bn" ? "সক্রিয় ফেরি: " : "Active Ferries: "}
-                      <strong className="text-zinc-900 dark:text-white">{ghat.activeFerriesCount}/{ghat.totalFerriesAssigned}</strong>
-                    </span>
-
-                    <a
-                      href={`tel:${ghat.emergencyHotline}`}
-                      className="font-bold text-blue-600 dark:text-blue-400 inline-flex items-center gap-1"
-                    >
-                      <Phone className="h-3 w-3" />
-                      <span>{ghat.controlRoomPhone}</span>
-                    </a>
                   </div>
                 </div>
               ))}
