@@ -1,0 +1,88 @@
+// app/flights/layout.tsx - SEO Layout for Bangladesh Flights & HSIA Airport Hub
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "হযরত শাহজালাল বিমানবন্দর লাইভ ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",
+  description:
+    "ঢাকা হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC), চট্টগ্রাম শাহ আমানত ও সিলেট ওসমানী বিমানবন্দরের লাইভ আন্তর্জাতিক ও অভ্যন্তরীণ ফ্লাইট শিডিউল, বিমান বাংলাদেশ, ইউএস-বাংলা ও এয়ার অ্যাস্ট্রা ফ্লাইট ট্র্যাকিং।",
+  keywords: [
+    "হযরত শাহজালাল বিমানবন্দর ফ্লাইট শিডিউল",
+    "Dhaka airport flight schedule live",
+    "শাহজালাল বিমানবন্দর ফ্লাইট অ্যারাইভাল",
+    "HSIA arrivals departures live",
+    "বিমান বাংলাদেশ ফ্লাইট স্ট্যাটাস",
+    "biman bangladesh flight schedule",
+    "ইউএস বাংলা এয়ারলাইন্স টিকিট",
+    "us bangla flight status",
+    "এয়ার অ্যাস্ট্রা ফ্লাইট শিডিউল",
+    "ঢাকা বিমানবন্দর হেল্পলাইন ১৩৬০০",
+    "domestic flight ticket bangladesh",
+    "চট্টগ্রাম বিমানবন্দর ফ্লাইট",
+    "সিলেট বিমানবন্দর ফ্লাইট",
+  ],
+  alternates: {
+    canonical: "https://khujedekho.com/flights",
+  },
+  openGraph: {
+    title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট স্ট্যাটাস | KhujeDekho",
+    description: "শাহজালাল বিমানবন্দর ও অভ্যন্তরীণ ফ্লাইটের রিয়েল-টাইম অ্যারাইভাল ও ডিপার্চার গাইড।",
+    url: "https://khujedekho.com/flights",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট ও টিকিট | KhujeDekho",
+    description: "লাইভ ফ্লাইট ট্র্যাকিং, এয়ারলাইন্স শিডিউল ও বিমানবন্দর তথ্য।",
+  },
+};
+
+const flightJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "হোম (Home)",
+          "item": "https://khujedekho.com",
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ফ্লাইট ও বিমানবন্দর",
+          "item": "https://khujedekho.com/flights",
+        },
+      ],
+    },
+    {
+      "@type": "CivicService",
+      "name": "বাংলাদেশ বিমানবন্দর ও ফ্লাইট ট্র্যাকিং সেবা",
+      "serviceType": "Airport Flight Information Display",
+      "provider": {
+        "@type": "Organization",
+        "name": "KhujeDekho",
+        "url": "https://khujedekho.com",
+      },
+      "areaServed": "Bangladesh",
+      "description": "হযরত শাহজালাল ও অভ্যন্তরীণ বিমানবন্দরের লাইভ ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",
+    },
+  ],
+};
+
+export default function FlightsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(flightJsonLd) }}
+      />
+      {children}
+    </>
+  );
+}

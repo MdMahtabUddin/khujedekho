@@ -1,4 +1,4 @@
-// app/robots.ts
+// app/robots.ts - Production Crawler Directive for KhujeDekho
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -7,9 +7,20 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: ["/api/", "/admin/", "/owner/dashboard"],
+      },
+      {
+        userAgent: "Googlebot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/owner/dashboard"],
+      },
+      {
+        userAgent: "Bingbot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/owner/dashboard"],
       },
     ],
-    sitemap: "https://kholaache.com/sitemap.xml",
+    sitemap: "https://khujedekho.com/sitemap.xml",
+    host: "https://khujedekho.com",
   };
 }

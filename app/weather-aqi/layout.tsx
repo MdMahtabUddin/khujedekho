@@ -1,0 +1,84 @@
+// app/weather-aqi/layout.tsx - SEO Layout for Live Weather & Air Quality Index Hub
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "ঢাকার লাইভ বায়ুমান সূচক (AQI) ও আবহাওয়া পূর্বাভাস",
+  description:
+    "ঢাকা ও বাংলাদেশের প্রধান শহরগুলোর রিয়েল-টাইম এয়ার কোয়ালিটি ইনডেক্স (AQI), বায়ু দূষণ মাত্রা (PM2.5), তাপমাত্রা, বৃষ্টির পূর্বাভাস ও স্বাস্থ্য সতর্কতা নির্দেশিকা।",
+  keywords: [
+    "ঢাকার লাইভ বায়ুমান সূচক",
+    "Dhaka AQI live today",
+    "ঢাকা এয়ার কোয়ালিটি ইনডেক্স",
+    "dhaka air pollution level",
+    "আজকের আবহাওয়া ঢাকা",
+    "Bangladesh weather forecast",
+    "ঢাকার তাপমাত্রা কত",
+    "আজ কি বৃষ্টি হবে ঢাকা",
+    "বায়ুদূষণ সতর্কতা নির্দেশিকা",
+  ],
+  alternates: {
+    canonical: "https://khujedekho.com/weather-aqi",
+  },
+  openGraph: {
+    title: "ঢাকার লাইভ বায়ুমান (AQI) ও আবহাওয়া | KhujeDekho",
+    description: "ঢাকার লাইভ বাতাস দূষণ সূচক ও আবহাওয়ার সার্বক্ষণিক আপডেট।",
+    url: "https://khujedekho.com/weather-aqi",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ঢাকার বায়ুমান সূচক ও আবহাওয়া | KhujeDekho",
+    description: "রিয়েল-টাইম AQI এবং আবহাওয়ার পূর্বাভাস।",
+  },
+};
+
+const weatherJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "হোম (Home)",
+          "item": "https://khujedekho.com",
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "আবহাওয়া ও বায়ুমান",
+          "item": "https://khujedekho.com/weather-aqi",
+        },
+      ],
+    },
+    {
+      "@type": "CivicService",
+      "name": "ঢাকা ও বাংলাদেশ আবহাওয়া ও বায়ুমান পর্যবেক্ষণ",
+      "serviceType": "Air Quality & Weather Environmental Observation",
+      "provider": {
+        "@type": "Organization",
+        "name": "KhujeDekho",
+        "url": "https://khujedekho.com",
+      },
+      "areaServed": "Bangladesh",
+      "description": "লাইভ এয়ার কোয়ালিটি ইনডেক্স (AQI) এবং তাপমাত্রা ও বৃষ্টি পূর্বাভাস",
+    },
+  ],
+};
+
+export default function WeatherAqiLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(weatherJsonLd) }}
+      />
+      {children}
+    </>
+  );
+}

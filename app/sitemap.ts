@@ -1,38 +1,164 @@
-// app/sitemap.ts
+// app/sitemap.ts - Complete Production SEO Sitemap for KhujeDekho
 import { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://kholaache.com";
-  const businesses = db.getBusinesses();
+  const baseUrl = "https://khujedekho.com";
+  const now = new Date();
 
-  const businessUrls: MetadataRoute.Sitemap = businesses.map((b) => ({
-    url: `${baseUrl}/business/${b.slug}`,
-    lastModified: new Date(b.updatedAt || Date.now()),
-    changeFrequency: "daily",
-    priority: 0.8,
-  }));
-
-  const staticUrls: MetadataRoute.Sitemap = [
+  // Core high-traffic transit and live utility pages
+  const coreHubUrls: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: "hourly",
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/buses`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.98,
+    },
+    {
+      url: `${baseUrl}/trains`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.98,
+    },
+    {
+      url: `${baseUrl}/launches`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/electricity`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.98,
+    },
+    {
+      url: `${baseUrl}/tcb-trucks`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/metro`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/flights`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/hospitals`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/ambulance`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/blood`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/bajaar`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/weather-aqi`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/market-holidays`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/forex`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/airports`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/gov-services`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/search`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/add-business`,
-      lastModified: new Date(),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/brand`,
+      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.5,
     },
   ];
 
-  return [...staticUrls, ...businessUrls];
+  // Category search queries for deep Google indexing
+  const categoryFilters = [
+    "hospital",
+    "pharmacy",
+    "market",
+    "restaurant",
+    "bank",
+    "emergency",
+  ];
+  const categoryUrls: MetadataRoute.Sitemap = categoryFilters.map((cat) => ({
+    url: `${baseUrl}/search?category=${cat}`,
+    lastModified: now,
+    changeFrequency: "daily",
+    priority: 0.85,
+  }));
+
+  // Dynamic directory businesses (Hospitals, Pharmacies, Malls, Clinics, etc.)
+  let businessUrls: MetadataRoute.Sitemap = [];
+  try {
+    const businesses = db.getBusinesses();
+    businessUrls = businesses.map((b) => ({
+      url: `${baseUrl}/business/${b.slug}`,
+      lastModified: new Date(b.updatedAt || Date.now()),
+      changeFrequency: "daily",
+      priority: b.verified ? 0.85 : 0.75,
+    }));
+  } catch (err) {
+    console.error("Error generating business URLs for sitemap:", err);
+  }
+
+  return [...coreHubUrls, ...categoryUrls, ...businessUrls];
 }

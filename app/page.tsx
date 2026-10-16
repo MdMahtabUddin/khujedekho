@@ -294,6 +294,135 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 7. HIGH-RANKING SEO FAQ & CIVIC ASSISTANCE SECTION (GOOGLE RICH SNIPPETS) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "ঢাকা বাসের রুট ও স্টপেজ তালিকা কীভাবে দেখব?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "KhujeDekho-র বাস ও টোল হাবে ঢাকার প্রতিটি লোকাল ও সিটিং বাসের পূর্ণাঙ্গ স্টপেজ, লাইভ বাস ট্র্যাকিং, বিআরটিএ সরকারি ভাড়া তালিকা এবং শিক্ষার্থীদের ৫০% হাফ পাসের নিয়মাবলী রয়েছে।"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "বাংলাদেশ ট্রেনের সময়সূচি ও টিকিট কীভাবে জানব?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "ট্রেন সার্ভিস পেইজে বাংলাদেশ রেলওয়ের ঢাকা-কক্সবাজার, চট্টগ্রাম, সিলেট, রাজশাহী রুটের সকল আন্তঃনগর ট্রেনের সময়সূচি, টিকিট প্রাপ্যতা ও লাইভ রানিং স্ট্যাটাস দেখুন।"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "আজকের লোডশেডিং শিডিউল ও বিদ্যুৎ অভিযোগ নম্বর কী?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "লাইভ বিদ্যুৎ পেইজে ডেসকো (১৬১২০), ডিপিডিসি (১৬১১৬), নেসকো ও পল্লী বিদ্যুৎ আরইবি (১৬৬১৬)-এর লাইভ লোডশেডিং শিডিউল ও সরাসরি অভিযোগ কেন্দ্র পাওয়া যায়।"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "টিসিবি ন্যায্যমূল্যের ট্রাক আজ কোথায় বসবে?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "টিসিবি ট্রাক সেল পেইজে ঢাকা ও বিভাগীয় শহরের আজকের ট্রাকের সঠিক লোকেশন এবং সয়াবিন তেল, চিনি, মসুর ডাল ও চালের সরকারি ন্যায্যমূল্য তালিকা আপডেট থাকে।"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "ঢাকা, চট্টগ্রাম ও সিলেটের জরুরি হাসপাতাল কোথায় পাব?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "জরুরি হাসপাতাল ডিরেক্টরিতে ঢাকা মেডিকেল, স্কয়ার, এভারকেয়ার সহ ৫০০+ সরকারি-বেসরকারি হাসপাতাল, আইসিইউ ও ২৪/৭ ফার্মেসির সরাসরি ফোন নম্বর রয়েছে।"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "ঢাকার কোন মার্কেট কোন দিন বন্ধ থাকে?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "মার্কেট ছুটির তালিকা পেইজে নিউ মার্কেট, গাউছিয়া, বসুন্ধরা সিটি ও যমুনা ফিউচার পার্কের সাপ্তাহিক পূর্ণ ও অর্ধদিবস ছুটির তালিকা দেওয়া রয়েছে।"
+                  }
+                }
+              ]
+            })
+          }}
+        />
+        <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-6">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-emerald-600" />
+            <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white">
+              {lang === "bn"
+                ? "সাধারণ প্রশ্নোত্তর — বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক সেবা"
+                : "Frequently Asked Questions — Bangladesh Civic & Transit"}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                🚌 ঢাকা বাসের রুট ও স্টপেজ তালিকা কীভাবে দেখব?
+              </h3>
+              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                KhujeDekho-র <Link href="/buses" className="text-emerald-600 font-bold underline">বাস ও টোল হাবে</Link> ঢাকার প্রতিটি লোকাল ও সিটিং বাসের পূর্ণাঙ্গ স্টপেজ, লাইভ বাস ট্র্যাকিং, বিআরটিএ সরকারি ভাড়া তালিকা এবং শিক্ষার্থীদের ৫০% হাফ পাসের নিয়মাবলী রয়েছে।
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                🚆 বাংলাদেশ ট্রেনের সময়সূচি ও টিকিট কীভাবে জানব?
+              </h3>
+              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                <Link href="/trains" className="text-emerald-600 font-bold underline">ট্রেন সার্ভিস পেইজে</Link> বাংলাদেশ রেলওয়ের ঢাকা-কক্সবাজার, চট্টগ্রাম, সিলেট, রাজশাহী রুটের সকল আন্তঃনগর ট্রেনের সময়সূচি, টিকিট প্রাপ্যতা ও লাইভ রানিং স্ট্যাটাস দেখুন।
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                ⚡ আজকের লোডশেডিং শিডিউল ও বিদ্যুৎ অভিযোগ নম্বর কী?
+              </h3>
+              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                <Link href="/electricity" className="text-emerald-600 font-bold underline">লাইভ বিদ্যুৎ পেইজে</Link> ডেসকো (১৬১২০), ডিপিডিসি (১৬১১৬), নেসকো ও পল্লী বিদ্যুৎ আরইবি (১৬৬১৬)-এর লাইভ লোডশেডিং শিডিউল ও সরাসরি অভিযোগ কেন্দ্র পাওয়া যায়।
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                🛒 টিসিবি ন্যায্যমূল্যের ট্রাক আজ কোথায় বসবে?
+              </h3>
+              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                <Link href="/tcb-trucks" className="text-emerald-600 font-bold underline">টিসিবি ট্রাক সেল পেইজে</Link> ঢাকা ও বিভাগীয় শহরের আজকের ট্রাকের সঠিক লোকেশন এবং সয়াবিন তেল, চিনি, মসুর ডাল ও চালের সরকারি ন্যায্যমূল্য তালিকা আপডেট থাকে।
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                🏥 ঢাকা, চট্টগ্রাম ও সিলেটের জরুরি হাসপাতাল কোথায় পাব?
+              </h3>
+              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                <Link href="/hospitals" className="text-emerald-600 font-bold underline">জরুরি হাসপাতাল ডিরেক্টরিতে</Link> ঢাকা মেডিকেল, স্কয়ার, এভারকেয়ার সহ ৫০০+ সরকারি-বেসরকারি হাসপাতাল, আইসিইউ ও ২৪/৭ ফার্মেসির সরাসরি ফোন নম্বর রয়েছে।
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                🛍️ ঢাকার কোন মার্কেট কোন দিন বন্ধ থাকে?
+              </h3>
+              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                <Link href="/market-holidays" className="text-emerald-600 font-bold underline">মার্কেট ছুটির তালিকা</Link> পেইজে নিউ মার্কেট, গাউছিয়া, বসুন্ধরা সিটি ও যমুনা ফিউচার পার্কের সাপ্তাহিক পূর্ণ ও অর্ধদিবস ছুটির তালিকা দেওয়া রয়েছে।
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -20,42 +20,111 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
+  metadataBase: new URL("https://khujedekho.com"),
+  title: {
+    default: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায় - বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক ডিরেক্টরি",
+    template: "%s | KhujeDekho (খুঁজে দেখো)",
+  },
   description:
-    "বাংলাদেশের দোকান, মার্কেট, ফার্মেসি, হাসপাতাল, বিশ্ববিদ্যালয় ও অফিসের লাইভ সময়সূচি, দূরত্ব ও বাস রুট জেনে নিন। যাওয়ার আগে দেখে নিন।",
+    "বাংলাদেশের সব বাস রুট ও লাইভ ট্র্যাকিং, ট্রেনের সময়সূচি ও টিকিট, সদরঘাট লঞ্চ, ঢাকা লাইভ লোডশেডিং ও বিদ্যুৎ বিভ্রাট, টিসিবি ট্রাক সেল আজকের লোকেশন, মেট্রোরেল সময়সূচী, জরুরি হাসপাতাল ও ২৪ ঘণ্টা ফার্মেসির রিয়েল-টাইম তথ্য। সঠিক সময়ে সঠিক ঠিকানায়।",
   keywords: [
     "KhujeDekho",
     "খুঁজে দেখো",
     "সঠিক সময়ে সঠিক ঠিকানায়",
-    "দোকান খোলার সময়",
-    "মার্কেট বন্ধের দিন",
-    "Dhaka bus fare",
-    "24/7 Pharmacy Dhaka",
+    "Dhaka bus route",
+    "ঢাকা বাস রুট",
+    "ঢাকা বাসের লাইভ ট্র্যাকিং",
+    "Dhaka bus live tracking",
+    "স্টুডেন্ট হাফ পাস বাস",
+    "BRTA bus fare chart",
+    "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল",
+    "Bangladesh railway train schedule",
+    "অনলাইন ট্রেন টিকিট",
+    "সদরঘাট লঞ্চ সময়সূচী",
+    "Sadarghat launch schedule",
+    "ফেরিঘাট লাইভ কিউ",
+    "লাইভ লোডশেডিং ঢাকা",
+    "Dhaka live loadshedding schedule",
+    "ডিপিডিসি ডেসকো বিদ্যুৎ বিভ্রাট",
+    "টিসিবি ট্রাক সেল আজকের লোকেশন",
+    "TCB truck sale location today",
+    "ঢাকা মেট্রোরেল সময়সূচী ও ভাড়া",
+    "Dhaka metro rail MRT 6 schedule",
+    "জরুরি হাসপাতাল ঢাকা",
     "Emergency hospital helpline 999",
+    "২৪ ঘণ্টা ফার্মেসি",
+    "24/7 Pharmacy Dhaka",
+    "জরুরি অ্যাম্বুলেন্স সার্ভিস",
+    "ব্লাড ব্যাংক ঢাকা",
+    "আজকের কাঁচাবাজার দরদাম",
+    "ঢাকার মার্কেট ছুটির তালিকা",
+    "Dhaka market off day",
+    "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে টোল",
+    "পদ্মা সেতু টোল প্লাজা",
+    "দোকান খোলার সময়",
   ],
-  authors: [{ name: "KhujeDekho Team" }],
+  authors: [{ name: "KhujeDekho Team", url: "https://khujedekho.com" }],
   creator: "KhujeDekho",
   publisher: "KhujeDekho",
+  applicationName: "KhujeDekho",
+  category: "Civic Transit & Local Discovery",
+  classification: "Public Transit, Utilities & Emergency Civic Services",
   manifest: "/manifest.json",
   icons: {
     icon: [
       { url: "/logo-icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico" }
+      { url: "/logo-app-icon.jpg", sizes: "512x512", type: "image/jpeg" },
+      { url: "/favicon.ico" },
     ],
-    apple: "/logo-icon.svg",
+    apple: [
+      { url: "/logo-app-icon.jpg", sizes: "180x180", type: "image/jpeg" },
+      { url: "/logo-icon.svg" },
+    ],
+    shortcut: "/logo-icon.svg",
+  },
+  alternates: {
+    canonical: "https://khujedekho.com",
+    languages: {
+      "bn-BD": "https://khujedekho.com",
+      "en-US": "https://khujedekho.com",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
-    description: "যাওয়ার আগে দেখে নিন — বাংলাদেশের সব দোকান, হাসপাতাল, প্রতিষ্ঠান ও সেবার সঠিক সময়, রুট ও রিয়েল-টাইম স্ট্যাটাস।",
+    description:
+      "যাওয়ার আগে দেখে নিন — বাংলাদেশের সব বাস রুট, ট্রেন, লঞ্চ, লাইভ লোডশেডিং, টিসিবি ট্রাক ও জরুরি সেবার সঠিক সময় ও লাইভ স্ট্যাটাস।",
     url: "https://khujedekho.com",
-    siteName: "KhujeDekho",
+    siteName: "KhujeDekho (খুঁজে দেখো)",
     locale: "bn_BD",
+    alternateLocale: ["en_US"],
     type: "website",
+    images: [
+      {
+        url: "/logo-app-icon.jpg",
+        width: 1200,
+        height: 1200,
+        alt: "KhujeDekho - সঠিক সময়ে সঠিক ঠিকানায়",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
-    description: "যাওয়ার আগে দেখে নিন — বাংলাদেশের সব প্রতিষ্ঠানের সঠিক সময় ও যাতায়াত নির্দেশিকা।",
+    description:
+      "যাওয়ার আগে দেখে নিন — বাংলাদেশের বাস রুট, ট্রেন, লঞ্চ, লোডশেডিং ও জরুরি হাসপাতালের লাইভ তথ্য।",
+    images: ["/logo-app-icon.jpg"],
   },
 };
 
@@ -66,6 +135,44 @@ export const viewport: Viewport = {
   themeColor: "#059669",
 };
 
+const jsonLdWebSite = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://khujedekho.com/#website",
+      "url": "https://khujedekho.com",
+      "name": "KhujeDekho",
+      "alternateName": ["খুঁজে দেখো", "Khuje Dekho Bangladesh"],
+      "description": "বাংলাদেশের সঠিক সময়ে সঠিক ঠিকানায় নাগরিক ও ট্রানজিট সুপার-অ্যাপ",
+      "inLanguage": ["bn-BD", "en-US"],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://khujedekho.com/search?q={search_term_string}",
+        },
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://khujedekho.com/#organization",
+      "name": "KhujeDekho",
+      "alternateName": "খুঁজে দেখো",
+      "url": "https://khujedekho.com",
+      "logo": "https://khujedekho.com/logo-app-icon.jpg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+880-999",
+        "contactType": "Emergency Civic & Support Service",
+        "areaServed": "BD",
+        "availableLanguage": ["Bengali", "English"],
+      },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -73,6 +180,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bn" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-zinc-50/50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 overflow-x-hidden w-full max-w-full">
         <LanguageProvider>
           <AuthProvider>
