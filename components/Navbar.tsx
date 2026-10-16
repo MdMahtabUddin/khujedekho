@@ -128,10 +128,10 @@ export function Navbar() {
                 <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
                   <span className="text-xs font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
                     <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>বাংলাদেশ সিটি ও ট্রানজিট ডিরেক্টরি</span>
+                    <span>{lang === "bn" ? "বাংলাদেশ সিটি ও ট্রানজিট ডিরেক্টরি" : "Bangladesh Transit & Civic Directory"}</span>
                   </span>
                   <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">
-                    এক ক্লিকেই লাইভ সেবা
+                    {lang === "bn" ? "এক ক্লিকেই লাইভ সেবা" : "Instant Live Services"}
                   </span>
                 </div>
 
@@ -146,8 +146,12 @@ export function Navbar() {
                       🔴
                     </span>
                     <div>
-                      <span className="font-black text-xs block">বাংলাদেশ লাইভ ট্র্যাকিং হাব (৯টি লাইভ সেবা)</span>
-                      <span className="text-[10px] text-emerald-100">মেট্রো, ট্রেন, ফ্লাইট, বাস, ফেরিঘাট, টোল ও গ্যাস রেশনিং</span>
+                      <span className="font-black text-xs block">
+                        {lang === "bn" ? "বাংলাদেশ লাইভ ট্র্যাকিং হাব (৯টি লাইভ সেবা)" : "Bangladesh Live Tracking Hub (9 Live Services)"}
+                      </span>
+                      <span className="text-[10px] text-emerald-100">
+                        {lang === "bn" ? "মেট্রো, ট্রেন, ফ্লাইট, বাস, ফেরিঘাট ও টোল" : "Metro, Trains, Flights, Buses, Ferries & Tolls"}
+                      </span>
                     </div>
                   </div>
                   <span className="text-[10px] bg-white text-emerald-950 font-black px-2.5 py-1 rounded-full shrink-0">
@@ -159,7 +163,7 @@ export function Navbar() {
                   {/* Column 1: Transport & Transit */}
                   <div className="space-y-2">
                     <div className="text-[11px] font-black uppercase text-sky-700 dark:text-sky-400 tracking-wider">
-                      🚗 যাতায়াত ও ট্রানজিট
+                      {lang === "bn" ? "🚗 যাতায়াত ও ট্রানজিট" : "🚗 Transit & Travel"}
                     </div>
                     <ul className="space-y-1">
                       <li>
@@ -170,8 +174,8 @@ export function Navbar() {
                         >
                           <Plane className="h-4 w-4 text-sky-600" />
                           <div>
-                            <span className="font-bold block">ঢাকা, চট্টগ্রাম ও সিলেট ফ্লাইট</span>
-                            <span className="text-[10px] text-zinc-400">লাইভ FIDS ও টিকিট ভাড়া</span>
+                            <span className="font-bold block">{lang === "bn" ? "ঢাকা, চট্টগ্রাম ও সিলেট ফ্লাইট" : "Flights (Dhaka, Ctg & Sylhet)"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "লাইভ FIDS ও এয়ারলাইন লোগো" : "Live FIDS & Airline Logos"}</span>
                           </div>
                         </Link>
                       </li>
@@ -183,8 +187,8 @@ export function Navbar() {
                         >
                           <Plane className="h-4 w-4 text-amber-600" />
                           <div>
-                            <span className="font-bold block">১৪টি বিমানবন্দর ও ভাড়া</span>
-                            <span className="text-[10px] text-zinc-400">অভ্যন্তরীণ ও আন্তর্জাতিক এয়ারলাইন্স</span>
+                            <span className="font-bold block">{lang === "bn" ? "১৪টি বিমানবন্দর ও ভাড়া" : "14 Airports & Fares"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "অভ্যন্তরীণ ও আন্তর্জাতিক এয়ারলাইন্স" : "Domestic & International"}</span>
                           </div>
                         </Link>
                       </li>
@@ -196,8 +200,8 @@ export function Navbar() {
                         >
                           <Train className="h-4 w-4 text-teal-600" />
                           <div>
-                            <span className="font-bold block">মেট্রোরেল MRT-6 গাইড</span>
-                            <span className="text-[10px] text-zinc-400">১৬ স্টেশন ভাড়া ক্যালকুলেটর</span>
+                            <span className="font-bold block">{lang === "bn" ? "মেট্রোরেল MRT-6 গাইড" : "Metro Rail MRT-6 Guide"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "১৬ স্টেশন ভাড়া ক্যালকুলেটর" : "16 Stations Fare Calculator"}</span>
                           </div>
                         </Link>
                       </li>
@@ -209,8 +213,8 @@ export function Navbar() {
                         >
                           <Bus className="h-4 w-4 text-blue-600" />
                           <div>
-                            <span className="font-bold block">ঢাকা সিটি ও দূরপাল্লার বাস</span>
-                            <span className="text-[10px] text-zinc-400">স্টপেজ ও ট্রাফিক সিগন্যাল</span>
+                            <span className="font-bold block">{lang === "bn" ? "ঢাকা সিটি ও দূরপাল্লার বাস" : "City & Highway Buses"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "লাইভ ট্র্যাকিং ও হাফ পাস গাইড" : "Live Tracking & Half-Pass"}</span>
                           </div>
                         </Link>
                       </li>
@@ -222,8 +226,8 @@ export function Navbar() {
                         >
                           <Train className="h-4 w-4 text-amber-600" />
                           <div>
-                            <span className="font-bold block">রেলওয়ে লাইভ ট্রেন ট্র্যাকার</span>
-                            <span className="text-[10px] text-zinc-400">কোন ট্রেন কোন স্টেশনে আছে</span>
+                            <span className="font-bold block">{lang === "bn" ? "রেলওয়ে লাইভ ট্রেন ট্র্যাকার" : "Railway Live Train Tracker"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "টিকিট প্রাপ্যতা ও বিলম্ব স্ট্যাটাস" : "Ticket Availability & Stoppages"}</span>
                           </div>
                         </Link>
                       </li>
@@ -235,8 +239,8 @@ export function Navbar() {
                         >
                           <Ship className="h-4 w-4 text-cyan-600" />
                           <div>
-                            <span className="font-bold block">সদরঘাট লঞ্চ ও কেবিন ভাড়া</span>
-                            <span className="text-[10px] text-zinc-400">বরিশাল, চাঁদপুর ও ভোলা নৌরুট</span>
+                            <span className="font-bold block">{lang === "bn" ? "নৌপথ লঞ্চ ও কেবিন ভাড়া" : "Launches & Cabin Fares"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "লাইভ নটিক্যাল ট্র্যাকার ও ফেরিঘাট" : "Live Nautical Tracker & Ferries"}</span>
                           </div>
                         </Link>
                       </li>
@@ -248,8 +252,8 @@ export function Navbar() {
                         >
                           <Coins className="h-4 w-4 text-amber-600" />
                           <div>
-                            <span className="font-bold block">সেতু, এক্সপ্রেসওয়ে ও টোল</span>
-                            <span className="text-[10px] text-zinc-400">পদ্মা সেতু, এলিভেটেড ও টানেল</span>
+                            <span className="font-bold block">{lang === "bn" ? "সেতু, এক্সপ্রেসওয়ে ও টোল" : "Bridges & Expressways Toll"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "পদ্মা সেতু, এলিভেটেড ও টানেল" : "Padma Bridge, Elevated & Tunnel"}</span>
                           </div>
                         </Link>
                       </li>
@@ -259,7 +263,7 @@ export function Navbar() {
                   {/* Column 2: Health, Civic & Live */}
                   <div className="space-y-2">
                     <div className="text-[11px] font-black uppercase text-rose-700 dark:text-rose-400 tracking-wider">
-                      🏥 স্বাস্থ্য ও নাগরিক সেবা
+                      {lang === "bn" ? "🏥 স্বাস্থ্য ও নাগরিক সেবা" : "🏥 Health & Civic Services"}
                     </div>
                     <ul className="space-y-1">
                       <li>
@@ -270,8 +274,8 @@ export function Navbar() {
                         >
                           <Hospital className="h-4 w-4 text-rose-600" />
                           <div>
-                            <span className="font-bold block">বিশেষায়িত সরকারি হাসপাতাল</span>
-                            <span className="text-[10px] text-zinc-400">১০-৩০ টাকায় ওপিডি টিকিট</span>
+                            <span className="font-bold block">{lang === "bn" ? "বিশেষায়িত সরকারি হাসপাতাল" : "Specialized Govt Hospitals"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "১০-৩০ টাকায় ওপিডি টিকিট" : "OPD Ticket Fares & Timings"}</span>
                           </div>
                         </Link>
                       </li>
@@ -283,8 +287,8 @@ export function Navbar() {
                         >
                           <Siren className="h-4 w-4 text-rose-600" />
                           <div>
-                            <span className="font-bold block">জরুরি অ্যাম্বুলেন্স ও আইসিইউ</span>
-                            <span className="text-[10px] text-zinc-400">২৪/৭ হটলাইন ডিরেক্টরি</span>
+                            <span className="font-bold block">{lang === "bn" ? "জরুরি অ্যাম্বুলেন্স ও আইসিইউ" : "Emergency Ambulance & ICU"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "২৪/৭ হটলাইন ডিরেক্টরি" : "24/7 Hotline Directory"}</span>
                           </div>
                         </Link>
                       </li>
@@ -296,8 +300,8 @@ export function Navbar() {
                         >
                           <Droplet className="h-4 w-4 text-rose-600" />
                           <div>
-                            <span className="font-bold block">ব্লাড ব্যাংক ও ডোনার</span>
-                            <span className="text-[10px] text-zinc-400">সন্ধানী, রেডক্রিসেন্ট ও কোয়ান্টাম</span>
+                            <span className="font-bold block">{lang === "bn" ? "ব্লাড ব্যাংক ও ডোনার" : "Blood Banks & Donors"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "সন্ধানী, রেডক্রিসেন্ট ও কোয়ান্টাম" : "Sandhani, Red Crescent & Quantum"}</span>
                           </div>
                         </Link>
                       </li>
@@ -309,8 +313,8 @@ export function Navbar() {
                         >
                           <FileText className="h-4 w-4 text-emerald-600" />
                           <div>
-                            <span className="font-bold block">পাসপোর্ট ও এনআইডি সরকারি ফি</span>
-                            <span className="text-[10px] text-zinc-400">ভোক্তা অধিকার ১৬১২১ হেল্পলাইন</span>
+                            <span className="font-bold block">{lang === "bn" ? "পাসপোর্ট ও এনআইডি সরকারি ফি" : "Passport & NID Govt Fees"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "ভোক্তা অধিকার ১৬১২১ হেল্পলাইন" : "Consumer Rights Helpline"}</span>
                           </div>
                         </Link>
                       </li>
@@ -322,8 +326,8 @@ export function Navbar() {
                         >
                           <Store className="h-4 w-4 text-indigo-600" />
                           <div>
-                            <span className="font-bold block">আজ কোন মার্কেট বন্ধ?</span>
-                            <span className="text-[10px] text-zinc-400">সাপ্তাহিক ছুটির ক্যালেন্ডার</span>
+                            <span className="font-bold block">{lang === "bn" ? "আজ কোন মার্কেট বন্ধ?" : "Which Market is Closed Today?"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "সাপ্তাহিক ছুটির ক্যালেন্ডার" : "Weekly Off-day Calendar"}</span>
                           </div>
                         </Link>
                       </li>
@@ -335,8 +339,8 @@ export function Navbar() {
                         >
                           <Flame className="h-4 w-4 text-rose-600 animate-pulse" />
                           <div>
-                            <span className="font-bold block">খেলাধুলা লাইভ স্কোর</span>
-                            <span className="text-[10px] text-zinc-400">ক্রিকেট ও ফুটবল লাইভ ম্যাচ</span>
+                            <span className="font-bold block">{lang === "bn" ? "খেলাধুলা লাইভ স্কোর" : "Sports Live Scores"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "ক্রিকেট ও ফুটবল লাইভ ম্যাচ" : "Cricket & Football Matches"}</span>
                           </div>
                         </Link>
                       </li>
@@ -348,8 +352,8 @@ export function Navbar() {
                         >
                           <ShoppingCart className="h-4 w-4 text-teal-600" />
                           <div>
-                            <span className="font-bold block">কাঁচাবাজারের দরদাম</span>
-                            <span className="text-[10px] text-zinc-400">টিসিবি বাজার দর ও পাইকারি হাট</span>
+                            <span className="font-bold block">{lang === "bn" ? "কাঁচাবাজারের দরদাম" : "Kitchen Market Prices"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "টিসিবি বাজার দর ও পাইকারি হাট" : "TCB Rates & Wholesale Market"}</span>
                           </div>
                         </Link>
                       </li>
@@ -361,8 +365,8 @@ export function Navbar() {
                         >
                           <Zap className="h-4 w-4 text-amber-500" />
                           <div>
-                            <span className="font-bold block">বিদ্যুৎ ও লোডশেডিং নোটিস</span>
-                            <span className="text-[10px] text-zinc-400">ডেসকো ও ডিপিডিসি এরিয়া শিডিউল</span>
+                            <span className="font-bold block">{lang === "bn" ? "বিদ্যুৎ ও লোডশেডিং নোটিস" : "Electricity & Outage Alerts"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "ডেসকো ও ডিপিডিসি এরিয়া শিডিউল" : "DESCO & DPDC Area Schedules"}</span>
                           </div>
                         </Link>
                       </li>
@@ -374,8 +378,8 @@ export function Navbar() {
                         >
                           <Wind className="h-4 w-4 text-sky-600" />
                           <div>
-                            <span className="font-bold block">লাইভ বায়ুমান (AQI) ও আবহাওয়া</span>
-                            <span className="text-[10px] text-zinc-400">স্বাস্থ্য পরামর্শ ও বৃষ্টি সতর্কতা</span>
+                            <span className="font-bold block">{lang === "bn" ? "লাইভ বায়ুমান (AQI) ও আবহাওয়া" : "Live Air Quality (AQI) & Weather"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "স্বাস্থ্য পরামর্শ ও বৃষ্টি সতর্কতা" : "Health Tips & Weather Alerts"}</span>
                           </div>
                         </Link>
                       </li>
@@ -387,8 +391,8 @@ export function Navbar() {
                         >
                           <Truck className="h-4 w-4 text-emerald-600" />
                           <div>
-                            <span className="font-bold block">টিসিবি ট্রাকসেল স্পট ও ওএমএস</span>
-                            <span className="text-[10px] text-zinc-400">ভর্তুকি মূল্যে তেল, ডাল ও চাল</span>
+                            <span className="font-bold block">{lang === "bn" ? "টিসিবি ট্রাকসেল স্পট ও ওএমএস" : "TCB Truck-Sale & OMS Spots"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "ভর্তুকি মূল্যে তেল, ডাল ও চাল" : "Subsidized Essential Commodities"}</span>
                           </div>
                         </Link>
                       </li>
@@ -400,8 +404,8 @@ export function Navbar() {
                         >
                           <Coins className="h-4 w-4 text-teal-600" />
                           <div>
-                            <span className="font-bold block">বৈদেশিক মুদ্রা ও রেমিট্যান্স</span>
-                            <span className="text-[10px] text-zinc-400">ডলার, রিয়াল ব্যাংক ও খোলা বাজার রেট</span>
+                            <span className="font-bold block">{lang === "bn" ? "বৈদেশিক মুদ্রা ও রেমিট্যান্স" : "Foreign Exchange & Remittance"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "ডলার, রিয়াল ব্যাংক ও খোলা বাজার রেট" : "USD, SAR Bank & Open Market Rates"}</span>
                           </div>
                         </Link>
                       </li>
@@ -545,10 +549,10 @@ export function Navbar() {
                 <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/20 text-xs">
                   🔴
                 </span>
-                <span>বাংলাদেশ লাইভ ট্র্যাকিং হাব (৯টি সেবা)</span>
+                <span>{lang === "bn" ? "বাংলাদেশ লাইভ ট্র্যাকিং হাব (৯টি সেবা)" : "Live Tracking Hub (9 Services)"}</span>
               </div>
               <span className="text-[10px] bg-white text-emerald-950 px-2 py-0.5 rounded-full font-bold">
-                লাইভ →
+                {lang === "bn" ? "লাইভ →" : "LIVE →"}
               </span>
             </Link>
 
@@ -576,7 +580,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 py-2.5 text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 font-bold"
             >
               <Plane className="h-4 w-4 text-sky-600" />
-              <span>✈️ ঢাকা, চট্টগ্রাম ও সিলেট ফ্লাইট শিডিউল</span>
+              <span>✈️ {lang === "bn" ? "ঢাকা, চট্টগ্রাম ও সিলেট ফ্লাইট শিডিউল" : "Flights (Dhaka, Ctg & Sylhet)"}</span>
             </Link>
 
             {/* 14 Airports */}
@@ -586,7 +590,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 py-2.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-bold"
             >
               <Plane className="h-4 w-4 text-amber-600" />
-              <span>🛫 ১৪টি বিমানবন্দর ও টিকিট ভাড়া গাইড</span>
+              <span>🛫 {lang === "bn" ? "১৪টি বিমানবন্দর ও টিকিট ভাড়া গাইড" : "14 Airports & Ticket Fares Guide"}</span>
             </Link>
 
             {/* Sports */}
@@ -596,7 +600,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 py-2.5 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 font-bold"
             >
               <Flame className="h-4 w-4 text-rose-600 animate-pulse" />
-              <span>🏏 খেলাধুলা লাইভ স্কোর (ক্রিকেট ও ফুটবল)</span>
+              <span>🏏 {lang === "bn" ? "খেলাধুলা লাইভ স্কোর (ক্রিকেট ও ফুটবল)" : "Live Sports Scores (Cricket & Football)"}</span>
             </Link>
 
             {/* Metro & Bajaar */}
@@ -606,7 +610,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 py-2.5 text-teal-900 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-300 font-bold"
             >
               <Train className="h-4 w-4 text-teal-600" />
-              <span>🚇 মেট্রোরেল</span>
+              <span>🚇 {lang === "bn" ? "মেট্রোরেল" : "Metro Rail"}</span>
             </Link>
             <Link
               href="/bajaar"
@@ -614,7 +618,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 py-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-850 dark:text-zinc-200 font-bold"
             >
               <ShoppingCart className="h-4 w-4 text-teal-600" />
-              <span>🛒 কাঁচাবাজার</span>
+              <span>🛒 {lang === "bn" ? "কাঁচাবাজার" : "Commodity Market"}</span>
             </Link>
 
             {/* Buses & Trains */}
@@ -624,7 +628,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 py-2.5 text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300 font-bold"
             >
               <Bus className="h-4 w-4 text-blue-600" />
-              <span>🚌 সিটি বাস</span>
+              <span>🚌 {lang === "bn" ? "সিটি ও দূরপাল্লার বাস" : "City & Highway Buses"}</span>
             </Link>
             <Link
               href="/trains"
@@ -632,7 +636,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 py-2.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-bold"
             >
               <Train className="h-4 w-4 text-amber-600" />
-              <span>🚆 ট্রেন শিডিউল</span>
+              <span>🚆 {lang === "bn" ? "ট্রেন ট্র্যাকার" : "Train Tracker"}</span>
             </Link>
 
             {/* Launches */}
@@ -642,7 +646,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-cyan-200 bg-cyan-50 py-2.5 text-cyan-900 dark:border-cyan-800 dark:bg-cyan-950/40 dark:text-cyan-300 font-bold"
             >
               <Ship className="h-4 w-4 text-cyan-600" />
-              <span>🚢 সদরঘাট লঞ্চ শিডিউল ও কেবিন ভাড়া</span>
+              <span>🚢 {lang === "bn" ? "সদরঘাট লঞ্চ ট্র্যাকার ও কেবিন ভাড়া" : "Launch Tracker & Cabin Fares"}</span>
             </Link>
 
             {/* Hospitals */}
@@ -652,7 +656,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 py-2.5 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300 font-bold"
             >
               <Hospital className="h-4 w-4 text-rose-600" />
-              <span>🏥 বিশেষায়িত সরকারি হাসপাতাল ও ওপিডি গাইড</span>
+              <span>🏥 {lang === "bn" ? "বিশেষায়িত সরকারি হাসপাতাল ও ওপিডি গাইড" : "Specialized Govt Hospitals & OPD Guide"}</span>
             </Link>
 
             {/* Tolls */}
@@ -662,7 +666,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 py-2.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-bold"
             >
               <Coins className="h-4 w-4 text-amber-600" />
-              <span>🌉 পদ্মা সেতু, এক্সপ্রেসওয়ে ও টানেল টোল চার্ট</span>
+              <span>🌉 {lang === "bn" ? "পদ্মা সেতু, এক্সপ্রেসওয়ে ও টোল চার্ট" : "Bridges & Expressways Toll Chart"}</span>
             </Link>
 
             {/* Gov Services */}
@@ -672,7 +676,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 py-2.5 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold"
             >
               <FileText className="h-4 w-4 text-emerald-600" />
-              <span>🛂 ই-পাসপোর্ট, এনআইডি ও বিআরটিএ সরকারি ফি</span>
+              <span>🛂 {lang === "bn" ? "ই-পাসপোর্ট, এনআইডি ও বিআরটিএ সরকারি ফি" : "Passport, NID & BRTA Govt Fees"}</span>
             </Link>
 
             {/* Markets Off Day */}
@@ -682,7 +686,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 py-2.5 text-indigo-900 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300 font-bold"
             >
               <Store className="h-4 w-4 text-indigo-600" />
-              <span>🏪 আজ কোন মার্কেট বন্ধ? (ছুটির তালিকা)</span>
+              <span>🏪 {lang === "bn" ? "আজ কোন মার্কেট বন্ধ? (ছুটির তালিকা)" : "Which Market is Closed Today?"}</span>
             </Link>
 
             {/* Ambulance & Blood */}
@@ -692,7 +696,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50/70 py-2.5 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300 font-bold"
             >
               <Siren className="h-4 w-4 text-rose-600" />
-              <span>🚑 অ্যাম্বুলেন্স</span>
+              <span>🚑 {lang === "bn" ? "অ্যাম্বুলেন্স" : "Ambulance"}</span>
             </Link>
             <Link
               href="/blood"
@@ -700,7 +704,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50/70 py-2.5 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300 font-bold"
             >
               <Droplet className="h-4 w-4 text-rose-600" />
-              <span>🩸 ব্লাড ব্যাংক</span>
+              <span>🩸 {lang === "bn" ? "ব্লাড ব্যাংক" : "Blood Bank"}</span>
             </Link>
 
             {/* BD APIs */}
@@ -710,7 +714,7 @@ export function Navbar() {
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 py-2.5 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
             >
               <Sparkles className="h-4 w-4 text-emerald-600" />
-              <span>🌐 বাংলাদেশ ওপেন এপিআই ও লাইভ সেবা</span>
+              <span>🌐 {lang === "bn" ? "বাংলাদেশ ওপেন এপিআই ও লাইভ সেবা" : "Bangladesh Open APIs & Services"}</span>
             </Link>
           </div>
         </div>
