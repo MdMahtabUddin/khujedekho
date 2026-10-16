@@ -2647,3 +2647,404 @@ export function getFlightStatusBadge(status: FlightInfo["status"]): {
       };
   }
 }
+
+// =========================================================================
+// AIRLINE METADATA DIRECTORY & LIVE POSITION HELPER
+// =========================================================================
+
+export interface AirlineMeta {
+  code: string;
+  nameEn: string;
+  nameBn: string;
+  flag: string;
+  countryBn: string;
+  countryEn: string;
+  hubBn: string;
+  helpline: string;
+  website: string;
+  fleetBn: string;
+  baggagePolicyBn: string;
+  counterBn: string;
+}
+
+export const airlineMetaMap: Record<string, AirlineMeta> = {
+  "biman bangladesh airlines": {
+    code: "BG",
+    nameEn: "Biman Bangladesh Airlines",
+    nameBn: "বিমান বাংলাদেশ এয়ারলাইন্স",
+    flag: "🇧🇩",
+    countryBn: "বাংলাদেশ",
+    countryEn: "Bangladesh",
+    hubBn: "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC)",
+    helpline: "13636 / +880 2-8901600",
+    website: "https://www.biman-airlines.com",
+    fleetBn: "বোয়িং ৭৮৭ ড্রিমলাইনার, ৭৭৭-৩০০ইআর, ৭৩৭-৮০০ ও ড্যাশ ৮-৪০০",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: আন্তর্জাতিক ২০-৩০ কেজি, অভ্যন্তরীণ ২০ কেজি",
+    counterBn: "টার্মিনাল ২, রো-এ ও বি (চেক-ইন কাউন্টার ১-১৬)",
+  },
+  "us-bangla airlines": {
+    code: "BS",
+    nameEn: "US-Bangla Airlines",
+    nameBn: "ইউএস-বাংলা এয়ারলাইন্স",
+    flag: "🇧🇩",
+    countryBn: "বাংলাদেশ",
+    countryEn: "Bangladesh",
+    hubBn: "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC)",
+    helpline: "13605 / +880 1777-777800",
+    website: "https://usbair.com",
+    fleetBn: "এয়ারবাস এ৩৩০-৩০০, বোয়িং ৭৩৭-৮০০ এবং এটিআর ৭২-৬০০",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: আন্তর্জাতিক ৩০ কেজি, অভ্যন্তরীণ ২০ কেজি",
+    counterBn: "টার্মিনাল ১ (আন্তর্জাতিক) ও অভ্যন্তরীণ টার্মিনাল কাউন্টার ১-৮",
+  },
+  novoair: {
+    code: "VQ",
+    nameEn: "NOVOAIR",
+    nameBn: "নভোএয়ার",
+    flag: "🇧🇩",
+    countryBn: "বাংলাদেশ",
+    countryEn: "Bangladesh",
+    hubBn: "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC)",
+    helpline: "13603 / +880 9638-013603",
+    website: "https://www.flynovoair.com",
+    fleetBn: "এটিআর ৭২-৫০০ টার্বোপ্রপ বহর",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ২০ কেজি",
+    counterBn: "অভ্যন্তরীণ টার্মিনাল কাউন্টার ১-৪",
+  },
+  "air astra": {
+    code: "2A",
+    nameEn: "Air Astra",
+    nameBn: "এয়ার অ্যাস্ট্রা",
+    flag: "🇧🇩",
+    countryBn: "বাংলাদেশ",
+    countryEn: "Bangladesh",
+    hubBn: "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC)",
+    helpline: "13607 / +880 9613-222777",
+    website: "https://airastra.com",
+    fleetBn: "আধুনিক এটিআর ৭২-৬০০ টার্বোপ্রপ",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ২০ কেজি",
+    counterBn: "অভ্যন্তরীণ টার্মিনাল কাউন্টার ৫-৭",
+  },
+  emirates: {
+    code: "EK",
+    nameEn: "Emirates",
+    nameBn: "এমিরেটস",
+    flag: "🇦🇪",
+    countryBn: "সংযুক্ত আরব আমিরাত",
+    countryEn: "United Arab Emirates",
+    hubBn: "দুবাই আন্তর্জাতিক বিমানবন্দর (DXB)",
+    helpline: "+880 2-9882200",
+    website: "https://www.emirates.com",
+    fleetBn: "বোয়িং ৭৭৭-৩০০ইআর ও এয়ারবাস এ৩৮০",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ২৫-৩৫ কেজি",
+    counterBn: "টার্মিনাল ১, রো-সি (কাউন্টার ২৫-৩২)",
+  },
+  "qatar airways": {
+    code: "QR",
+    nameEn: "Qatar Airways",
+    nameBn: "কাতার এয়ারওয়েজ",
+    flag: "🇶🇦",
+    countryBn: "কাতার",
+    countryEn: "Qatar",
+    hubBn: "হামাদ আন্তর্জাতিক বিমানবন্দর (DOH)",
+    helpline: "+880 2-9889701",
+    website: "https://www.qatarairways.com",
+    fleetBn: "এয়ারবাস এ৩৫০-১০০০ ও বোয়িং ৭৮৭-৯ ড্রিমলাইনার",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ৩০-৪০ কেজি",
+    counterBn: "টার্মিনাল ১, রো-ডি (কাউন্টার ৩৩-৪০)",
+  },
+  saudia: {
+    code: "SV",
+    nameEn: "Saudia (Saudi Arabian Airlines)",
+    nameBn: "সাউদিয়া",
+    flag: "🇸🇦",
+    countryBn: "সৌদি আরব",
+    countryEn: "Saudi Arabia",
+    hubBn: "কিং আব্দুলআজিজ আন্তর্জাতিক বিমানবন্দর (JED)",
+    helpline: "+880 2-8816821",
+    website: "https://www.saudia.com",
+    fleetBn: "বোয়িং ৭৮৭-৯, ৭৭৭-৩০০ইআর ও এয়ারবাস এ৩৩০",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ২ পিস (প্রতিটি ২৩ কেজি)",
+    counterBn: "টার্মিনাল ২, রো-এফ (কাউন্টার ৪৯-৫৬)",
+  },
+  "singapore airlines": {
+    code: "SQ",
+    nameEn: "Singapore Airlines",
+    nameBn: "সিঙ্গাপুর এয়ারলাইন্স",
+    flag: "🇸🇬",
+    countryBn: "সিঙ্গাপুর",
+    countryEn: "Singapore",
+    hubBn: "সিঙ্গাপুর চাঙ্গি বিমানবন্দর (SIN)",
+    helpline: "+880 2-9851881",
+    website: "https://www.singaporeair.com",
+    fleetBn: "এয়ারবাস এ৩৫০-৯০০ ও বোয়িং ৭৮৭-১০",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ২৫-৩৫ কেজি",
+    counterBn: "টার্মিনাল ১, রো-ই (কাউন্টার ৪১-৪৮)",
+  },
+  "kuwait airways": {
+    code: "KU",
+    nameEn: "Kuwait Airways",
+    nameBn: "কুয়েত এয়ারওয়েজ",
+    flag: "🇰🇼",
+    countryBn: "কুয়েত",
+    countryEn: "Kuwait",
+    hubBn: "কুয়েত আন্তর্জাতিক বিমানবন্দর (KWI)",
+    helpline: "+880 2-9883500",
+    website: "https://www.kuwaitairways.com",
+    fleetBn: "বোয়িং ৭৭৭-৩০০ইআর ও এয়ারবাস এ৩৩০-৮০০নিও",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ২ পিস (প্রতিটি ২৩ কেজি)",
+    counterBn: "টার্মিনাল ২, রো-জি",
+  },
+  "air arabia": {
+    code: "G9",
+    nameEn: "Air Arabia",
+    nameBn: "এয়ার অ্যারাবিয়া",
+    flag: "🇦🇪",
+    countryBn: "সংযুক্ত আরব আমিরাত",
+    countryEn: "United Arab Emirates",
+    hubBn: "শারজাহ আন্তর্জাতিক বিমানবন্দর (SHJ)",
+    helpline: "+880 2-9880011",
+    website: "https://www.airarabia.com",
+    fleetBn: "এয়ারবাস এ৩২০ ও এ৩২১ নিও এলআর",
+    baggagePolicyBn: "কেবিন: ১০ কেজি, চেক-ইন: প্রি-বুকড ২০-৩০ কেজি",
+    counterBn: "টার্মিনাল ১, রো-এইচ",
+  },
+  "malaysia airlines": {
+    code: "MH",
+    nameEn: "Malaysia Airlines",
+    nameBn: "মালয়েশিয়া এয়ারলাইন্স",
+    flag: "🇲🇾",
+    countryBn: "মালয়েশিয়া",
+    countryEn: "Malaysia",
+    hubBn: "কুয়ালালামপুর আন্তর্জাতিক বিমানবন্দর (KUL)",
+    helpline: "+880 2-9885566",
+    website: "https://www.malaysiaairlines.com",
+    fleetBn: "এয়ারবাস এ৩৫০-৯০০ ও এয়ারবাস এ৩৩০-৩০০",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ৩০ কেজি",
+    counterBn: "টার্মিনাল ১, রো-বি",
+  },
+  "gulf air": {
+    code: "GF",
+    nameEn: "Gulf Air",
+    nameBn: "গালফ এয়ার",
+    flag: "🇧🇭",
+    countryBn: "বাহরাইন",
+    countryEn: "Bahrain",
+    hubBn: "বাহরাইন আন্তর্জাতিক বিমানবন্দর (BAH)",
+    helpline: "+880 2-8831000",
+    website: "https://www.gulfair.com",
+    fleetBn: "বোয়িং ৭৮৭-৯ ড্রিমলাইনার ও এ৩২১নিও",
+    baggagePolicyBn: "কেবিন: ৬ কেজি, চেক-ইন: ৩০ কেজি",
+    counterBn: "টার্মিনাল ২, রো-সি",
+  },
+  indigo: {
+    code: "6E",
+    nameEn: "IndiGo",
+    nameBn: "ইন্ডিগো",
+    flag: "🇮🇳",
+    countryBn: "ভারত",
+    countryEn: "India",
+    hubBn: "দিল্লি / কলকাতা বিমানবন্দর",
+    helpline: "+880 2-9883344",
+    website: "https://www.goindigo.in",
+    fleetBn: "এয়ারবাস এ৩২০নিও ও এ৩২১নিও",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ২০-৩০ কেজি",
+    counterBn: "টার্মিনাল ১, কাউন্টার ১০-১৪",
+  },
+  "jazeera airways": {
+    code: "J9",
+    nameEn: "Jazeera Airways",
+    nameBn: "জাজিরা এয়ারওয়েজ",
+    flag: "🇰🇼",
+    countryBn: "কুয়েত",
+    countryEn: "Kuwait",
+    hubBn: "কুয়েত আন্তর্জাতিক বিমানবন্দর (KWI)",
+    helpline: "+880 2-9887788",
+    website: "https://www.jazeeraairways.com",
+    fleetBn: "এয়ারবাস এ৩২০নিও",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ৩০ কেজি",
+    counterBn: "টার্মিনাল ২, কাউন্টার ২০-২৪",
+  },
+  "srilankan airlines": {
+    code: "UL",
+    nameEn: "SriLankan Airlines",
+    nameBn: "শ্রীলঙ্কান এয়ারলাইন্স",
+    flag: "🇱🇰",
+    countryBn: "শ্রীলঙ্কা",
+    countryEn: "Sri Lanka",
+    hubBn: "বন্দরনায়েক আন্তর্জাতিক বিমানবন্দর, কলম্বো (CMB)",
+    helpline: "+880 2-9882345",
+    website: "https://www.srilankan.com",
+    fleetBn: "এয়ারবাস এ৩৩০-৩০০ ও এ৩২০নিও",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ৩০ কেজি",
+    counterBn: "টার্মিনাল ১, কাউন্টার ১৮-২২",
+  },
+  "thai airways": {
+    code: "TG",
+    nameEn: "Thai Airways",
+    nameBn: "থাই এয়ারওয়েজ",
+    flag: "🇹🇭",
+    countryBn: "থাইল্যান্ড",
+    countryEn: "Thailand",
+    hubBn: "সুবর্ণভূমি বিমানবন্দর, ব্যাংকক (BKK)",
+    helpline: "+880 2-8878001",
+    website: "https://www.thaiairways.com",
+    fleetBn: "বোয়িং ৭৭৭-৩০০ইআর ও এয়ারবাস এ৩৫০-৯০০",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ৩০ কেজি",
+    counterBn: "টার্মিনাল ১, কাউন্টার ৪২-৪৭",
+  },
+};
+
+export function getAirlineMeta(airlineName: string, flightNumber?: string): AirlineMeta {
+  const clean = (airlineName || "").toLowerCase().trim();
+  for (const [key, meta] of Object.entries(airlineMetaMap)) {
+    if (clean.includes(key) || key.includes(clean)) {
+      return meta;
+    }
+  }
+
+  // Derive from flight number prefix (e.g. BG 084 -> BG)
+  const codePrefix = flightNumber?.split(/[\s-]+/)?.[0]?.toUpperCase() || "FL";
+  return {
+    code: codePrefix,
+    nameEn: airlineName || "International Carrier",
+    nameBn: airlineName || "আন্তর্জাতিক এয়ারলাইন্স",
+    flag: "✈️",
+    countryBn: "আন্তর্জাতিক",
+    countryEn: "International",
+    hubBn: "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC)",
+    helpline: "+880 2-8901449 / 13600",
+    website: "https://www.caab.gov.bd",
+    fleetBn: "বোয়িং ও এয়ারবাস প্যাসেঞ্জার জেট",
+    baggagePolicyBn: "কেবিন: ৭ কেজি, চেক-ইন: ২০-৩০ কেজি",
+    counterBn: "আন্তর্জাতিক টার্মিনাল কাউন্টার জোন",
+  };
+}
+
+export interface FlightLiveLocation {
+  locationBn: string;
+  stageBn: string;
+  stageType: "ground" | "takeoff" | "climb" | "cruise" | "descent" | "landed";
+  progressPercent: number;
+  altitude: string;
+  speed: string;
+  remainingTimeBn: string;
+  aircraftModel: string;
+  routeSectorBn: string;
+}
+
+export function getFlightLiveLocation(flight: FlightInfo): FlightLiveLocation {
+  const diff = flight.diffMinutesFromNow;
+  const aircraftModel = flight.aircraft || "Boeing 787-9 Dreamliner";
+  const routeSector = `${flight.originCityBn} ➔ ${flight.destinationCityBn}`;
+
+  if (flight.status === "LANDED") {
+    return {
+      locationBn: `${flight.destinationCityBn} রানওয়েতে নিরাপদ অবতরণ সম্পন্ন • ট্যাক্সিং ও বেল্ট ডিসচার্জিং`,
+      stageBn: "অবতরণ সম্পন্ন (Landed & Taxiing)",
+      stageType: "landed",
+      progressPercent: 100,
+      altitude: "ভূমি (০ ফুট)",
+      speed: "ট্যাক্সিং (২৫ কিমি/ঘণ্টা)",
+      remainingTimeBn: "অবতরণ সমাপ্ত",
+      aircraftModel,
+      routeSectorBn: routeSector,
+    };
+  }
+
+  if (flight.status === "BOARDING") {
+    return {
+      locationBn: `${flight.originCityBn} বিমানবন্দর • ${flight.terminalBn} গেট ${flight.gate || "ঘোষিত"} এ বোর্ডিং চলমান`,
+      stageBn: "যাত্রী বোর্ডিং চলছে (Final Boarding Call)",
+      stageType: "ground",
+      progressPercent: 12,
+      altitude: "ভূমি (০ ফুট)",
+      speed: "স্থির (০ কিমি/ঘণ্টা)",
+      remainingTimeBn: "উড্ডয়নের পূর্বে প্রায় ১৫-২০ মিনিট বাকি",
+      aircraftModel,
+      routeSectorBn: routeSector,
+    };
+  }
+
+  if (flight.status === "CHECK_IN_OPEN") {
+    return {
+      locationBn: `${flight.originCityBn} বিমানবন্দর • প্যাসেঞ্জার চেক-ইন ও ব্যাগেজ ড্রপ কাউন্টারে প্রস্তুতি`,
+      stageBn: "চেক-ইন উন্মুক্ত (Check-in Open)",
+      stageType: "ground",
+      progressPercent: 5,
+      altitude: "ভূমি (০ ফুট)",
+      speed: "স্থির",
+      remainingTimeBn: "উড্ডয়ন শুরু হতে প্রায় ৪৫-৬০ মিনিট",
+      aircraftModel,
+      routeSectorBn: routeSector,
+    };
+  }
+
+  if (flight.status === "DEPARTED") {
+    const elapsedMins = Math.max(15, Math.abs(diff));
+    const isDomestic = flight.type === "domestic";
+    const totalDuration = isDomestic ? 45 : 240;
+    const progress = Math.min(92, Math.max(25, Math.round((elapsedMins / totalDuration) * 100)));
+
+    let airZone = "আন্তর্জাতিক আকাশসীমায় ক্রুজিং অ্যালটিটিউডে";
+    let alt = "৩৪,০০০ ফুট (FL340)";
+    let spd = "৮৭০ কিমি/ঘণ্টা";
+    let stage: "climb" | "cruise" | "descent" = "cruise";
+    let stageText = "আকাশে উড্ডয়নরত (En Route Cruise)";
+
+    if (progress < 30) {
+      airZone = `${flight.originCityBn} আকাশসীমা পেরিয়ে ক্লাইম্বিং জোনে`;
+      alt = "১৮,০০০ ফুট";
+      spd = "৬৫০ কিমি/ঘণ্টা";
+      stage = "climb";
+      stageText = "উড্ডয়ন পরবর্তী ক্লাইম্বিং (Climbing to FL340)";
+    } else if (progress > 80) {
+      airZone = `${flight.destinationCityBn} আকাশসীমায় এপ্রোচ ও ডিসেন্ট শুরু`;
+      alt = "১২,০০০ ফুট";
+      spd = "৫২০ কিমি/ঘণ্টা";
+      stage = "descent";
+      stageText = "অবতরণ প্রস্তুতি ও ডিসেন্ট (Descent Phase)";
+    } else {
+      airZone = isDomestic ? "বাংলাদেশের আকাশসীমায় ক্রুজিং" : "বঙ্গোপসাগর ও আন্তর্জাতিক আকাশসীমায়";
+    }
+
+    return {
+      locationBn: airZone,
+      stageBn: stageText,
+      stageType: stage,
+      progressPercent: progress,
+      altitude: alt,
+      speed: spd,
+      remainingTimeBn: `গন্তব্যে পৌঁছাতে আনুমানিক ${Math.max(10, totalDuration - elapsedMins)} মিনিট বাকি`,
+      aircraftModel,
+      routeSectorBn: routeSector,
+    };
+  }
+
+  if (flight.status === "DELAYED") {
+    return {
+      locationBn: `${flight.originCityBn} বিমানবন্দর • এপ্রোন বে-তে গ্রাউন্ড হ্যান্ডলিং ও ক্লিয়ারেন্স অপেক্ষমান`,
+      stageBn: "শিডিউল বিলম্বিত (ATC Clearance Pending)",
+      stageType: "ground",
+      progressPercent: 8,
+      altitude: "ভূমি (০ ফুট)",
+      speed: "স্থির",
+      remainingTimeBn: "নতুন সময়সূচির অপেক্ষা",
+      aircraftModel,
+      routeSectorBn: routeSector,
+    };
+  }
+
+  // ON_TIME / Default
+  return {
+    locationBn: `${flight.originCityBn} বিমানবন্দর • টার্মিনাল এপ্রোনে নির্ধারিত ফ্লাইটের জন্য প্রস্তুত হচ্ছে`,
+    stageBn: "নির্ধারিত সময়ে প্রস্তুতি চলছে (Scheduled On-Time)",
+    stageType: "ground",
+    progressPercent: 10,
+    altitude: "ভূমি (০ ফুট)",
+    speed: "০ কিমি/ঘণ্টা",
+    remainingTimeBn: `নির্ধারিত উড্ডয়ন: ${flight.scheduledTime} (BST)`,
+    aircraftModel,
+    routeSectorBn: routeSector,
+  };
+}
+

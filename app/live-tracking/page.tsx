@@ -299,7 +299,7 @@ export default function LiveTrackingHubPage() {
 
                 <div>
                   <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 transition-colors">
-                    বিমানবন্দর লাইভ FIDS ফ্লাইট শিডিউল
+                    বিমানবন্দর লাইভ (LIVE) ফ্লাইট শিডিউল
                   </h3>
                   <p className="text-xs text-zinc-500 mt-1 line-clamp-2">
                     ঢাকা, চট্টগ্রাম ও সিলেট আন্তর্জাতিক বিমানবন্দরের লাইভ উড্ডয়ন/অবতরণ, টার্মিনাল গেট ও বিমান ভাড়া।
