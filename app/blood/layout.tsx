@@ -1,4 +1,4 @@
-// app/blood/layout.tsx - SEO Layout for Blood Bank & Donor Directory Hub
+﻿// app/blood/layout.tsx - SEO Layout for Blood Bank & Donor Directory Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     "নেগেটিভ ব্লাড ডোনার ঢাকা",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/blood",
+    canonical: "https://khujedekho.vercel.app/blood",
   },
   openGraph: {
     title: "জরুরি ব্লাড ব্যাংক ও রক্তদাতা সংস্থা | KhujeDekho",
     description: "সন্ধানী, বাঁধন, কোয়ান্টাম ও রেড ক্রিসেন্ট ব্লাড ব্যাংকের হটলাইন।",
-    url: "https://khujedekho.com/blood",
+    url: "https://khujedekho.vercel.app/blood",
     type: "website",
   },
   twitter: {
@@ -41,13 +41,13 @@ const bloodJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.com",
+          "item": "https://khujedekho.vercel.app",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "ব্লাড ব্যাংক ডিরেক্টরি",
-          "item": "https://khujedekho.com/blood",
+          "item": "https://khujedekho.vercel.app/blood",
         },
       ],
     },
@@ -58,7 +58,7 @@ const bloodJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.com",
+        "url": "https://khujedekho.vercel.app",
       },
       "areaServed": "Bangladesh",
       "description": "অনুমোদিত সরকারি ও স্বেচ্ছাসেবী ব্লাড ব্যাংকের সার্বক্ষণিক হটলাইন",

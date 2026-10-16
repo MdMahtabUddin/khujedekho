@@ -1,4 +1,4 @@
-// app/electricity/layout.tsx - SEO Layout for Live Load Shedding & Power Outage Hub
+﻿// app/electricity/layout.tsx - SEO Layout for Live Load Shedding & Power Outage Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,12 +24,12 @@ export const metadata: Metadata = {
     "উত্তরা লোডশেডিং সময়",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/electricity",
+    canonical: "https://khujedekho.vercel.app/electricity",
   },
   openGraph: {
     title: "লাইভ লোডশেডিং শিডিউল ও বিদ্যুৎ বিভ্রাট মনিটর | KhujeDekho",
     description: "আপনার এলাকায় আজ কখন লোডশেডিং হবে এবং বিদ্যুৎ বিভ্রাটের লাইভ স্ট্যাটাস দেখুন।",
-    url: "https://khujedekho.com/electricity",
+    url: "https://khujedekho.vercel.app/electricity",
     type: "website",
   },
   twitter: {
@@ -49,13 +49,13 @@ const electricityJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.com",
+          "item": "https://khujedekho.vercel.app",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "বিদ্যুৎ ও লোডশেডিং মনিটর",
-          "item": "https://khujedekho.com/electricity",
+          "item": "https://khujedekho.vercel.app/electricity",
         },
       ],
     },
@@ -66,7 +66,7 @@ const electricityJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.com",
+        "url": "https://khujedekho.vercel.app",
       },
       "areaServed": "Bangladesh",
       "description": "ডেসকো, ডিপিডিসি ও আরইবি গ্রাহকদের জন্য রিয়েল-টাইম লোডশেডিং শিডিউল ও হেল্পলাইন",

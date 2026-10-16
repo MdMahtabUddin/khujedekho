@@ -1,4 +1,4 @@
-// app/search/layout.tsx - SEO Layout for Civic Directory Search
+﻿// app/search/layout.tsx - SEO Layout for Civic Directory Search
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     "pharmacy open now near me",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/search",
+    canonical: "https://khujedekho.vercel.app/search",
   },
   openGraph: {
     title: "দোকান, হাসপাতাল ও সেবা সার্চ | KhujeDekho",
     description: "যাওয়ার আগে দেখে নিন প্রতিষ্ঠানটি এখন খোলা কিনা।",
-    url: "https://khujedekho.com/search",
+    url: "https://khujedekho.vercel.app/search",
     type: "website",
   },
 };

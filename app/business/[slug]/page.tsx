@@ -185,7 +185,7 @@ export default function BusinessDetailPage({
       latitude: business.latitude,
       longitude: business.longitude,
     },
-    url: typeof window !== "undefined" ? window.location.href : `https://khujedekho.com/business/${business.slug}`,
+    url: typeof window !== "undefined" ? window.location.href : `https://khujedekho.vercel.app/business/${business.slug}`,
   };
 
   return (

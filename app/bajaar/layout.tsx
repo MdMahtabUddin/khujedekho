@@ -1,4 +1,4 @@
-// app/bajaar/layout.tsx - SEO Layout for Daily Commodity Market Prices Hub
+﻿// app/bajaar/layout.tsx - SEO Layout for Daily Commodity Market Prices Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     "নিত্যপণ্যের আজকের বাজারদর",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/bajaar",
+    canonical: "https://khujedekho.vercel.app/bajaar",
   },
   openGraph: {
     title: "আজকের কাঁচাবাজারের দরদাম তালিকা | KhujeDekho",
     description: "চাল, ডাল, তেল, পেঁয়াজ, মাংস ও শাকসবজির আজকের বাজারদর দেখে নিন।",
-    url: "https://khujedekho.com/bajaar",
+    url: "https://khujedekho.vercel.app/bajaar",
     type: "website",
   },
   twitter: {
@@ -44,13 +44,13 @@ const marketJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.com",
+          "item": "https://khujedekho.vercel.app",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "কাঁচাবাজারের দরদাম",
-          "item": "https://khujedekho.com/bajaar",
+          "item": "https://khujedekho.vercel.app/bajaar",
         },
       ],
     },
@@ -61,7 +61,7 @@ const marketJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.com",
+        "url": "https://khujedekho.vercel.app",
       },
       "areaServed": "Bangladesh",
       "description": "প্রতিদিনের চাল, তেল, সবজি, মাছ ও মাংসের পাইকারি ও খুচরা দরদাম",

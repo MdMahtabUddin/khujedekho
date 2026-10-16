@@ -1,4 +1,4 @@
-// app/gov-services/layout.tsx - SEO Layout for Government Citizen Services Hub
+﻿// app/gov-services/layout.tsx - SEO Layout for Government Citizen Services Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     "নারী ও শিশু সহায়তা হটলাইন ১০৯",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/gov-services",
+    canonical: "https://khujedekho.vercel.app/gov-services",
   },
   openGraph: {
     title: "জরুরি সরকারি হটলাইন ও সেবা | KhujeDekho",
     description: "সকল সরকারি জরুরি সেবা ও হেল্পলাইন ফোন নম্বর এক ক্লিকে।",
-    url: "https://khujedekho.com/gov-services",
+    url: "https://khujedekho.vercel.app/gov-services",
     type: "website",
   },
 };

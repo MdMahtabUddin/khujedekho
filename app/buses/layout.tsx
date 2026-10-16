@@ -1,4 +1,4 @@
-// app/buses/layout.tsx - SEO Layout for Bangladesh Buses & Tolls Hub
+﻿// app/buses/layout.tsx - SEO Layout for Bangladesh Buses & Tolls Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     "সায়েদাবাদ বাস টার্মিনাল",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/buses",
+    canonical: "https://khujedekho.vercel.app/buses",
   },
   openGraph: {
     title: "ঢাকা ও বাংলাদেশ বাস রুট, লাইভ ট্র্যাকিং ও এক্সপ্রেসওয়ে টোল | KhujeDekho",
     description:
       "ঢাকার প্রতিটি লোকাল বাস রুট, স্টপেজ, রিয়েল-টাইম ট্রাফিক জ্যাম, বিআরটিএ সরকারি বাস ভাড়া তালিকা ও এক্সপ্রেসওয়ে টোল রেট।",
-    url: "https://khujedekho.com/buses",
+    url: "https://khujedekho.vercel.app/buses",
     type: "website",
   },
   twitter: {
@@ -59,13 +59,13 @@ const busJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.com",
+          "item": "https://khujedekho.vercel.app",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "বাস ও টোল হাব",
-          "item": "https://khujedekho.com/buses",
+          "item": "https://khujedekho.vercel.app/buses",
         },
       ],
     },
@@ -76,7 +76,7 @@ const busJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.com",
+        "url": "https://khujedekho.vercel.app",
       },
       "areaServed": "Bangladesh",
       "description": "ঢাকা সিটি বাস রুট, লাইভ ট্র্যাকিং, স্টুডেন্ট হাফ পাস ও এক্সপ্রেসওয়ে টোল চার্ট",

@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/admin/", "/owner/dashboard"],
       },
     ],
-    sitemap: "https://khujedekho.com/sitemap.xml",
-    host: "https://khujedekho.com",
+    sitemap: "https://khujedekho.vercel.app/sitemap.xml",
+    host: "https://khujedekho.vercel.app",
   };
 }

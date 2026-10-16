@@ -1,138 +1,100 @@
-// app/business/[slug]/layout.tsx - Dynamic SEO Layout with JSON-LD LocalBusiness Schema
+﻿// app/buses/layout.tsx - SEO Layout for Bangladesh Buses & Tolls Hub
 import type { Metadata } from "next";
-import { db } from "@/lib/db";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const b = db.getBusinessBySlug(slug);
+export const metadata: Metadata = {
+  title: "ঢাকা ও বাংলাদেশ বাস রুট, লাইভ ট্র্যাকিং, হাফ পাস ও টোল তালিকা",
+  description:
+    "ঢাকার সকল লোকাল ও সিটিং বাসের পূর্ণাঙ্গ রুট ও স্টপেজ তালিকা। ঢাকা এলিভেটেড এক্সপ্রেসওয়ে ও পদ্মা সেতুর লাইভ টোল রেট। দূরপাল্লার আন্তঃজেলা এসি/নন-এসি বাস ট্র্যাকিং ও বিআরটিএ হাফ পাস নির্দেশিকা।",
+  keywords: [
+    "ঢাকা বাস রুট",
+    "Dhaka bus route",
+    "ঢাকা বাসের স্টপেজ তালিকা",
+    "Dhaka bus stop list",
+    "বাস লাইভ ট্র্যাকিং ঢাকা",
+    "Dhaka bus live tracking",
+    "বিআরটিএ বাস ভাড়া চার্ট ২০২৬",
+    "BRTA bus fare chart",
+    "শিক্ষার্থীদের হাফ পাস নিয়ম",
+    "student half pass dhaka",
+    "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে টোল",
+    "Dhaka elevated expressway toll",
+    "পদ্মা সেতু টোল প্লাজা লাইভ কিউ",
+    "Padma bridge toll plaza live queue",
+    "যমুনা সেতু টোল",
+    "দূরপাল্লার বাস টিকিট ও কাউন্টার",
+    "green line paribahan",
+    "shyamoli paribahan",
+    "ena paribahan",
+    "hanif enterprise",
+    "মিরপুর টু মতিঝিল বাস",
+    "উত্তরা টু মতিঝিল বাস রুট",
+    "গাবতলী বাস টার্মিনাল",
+    "মহাখালী বাস টার্মিনাল",
+    "সায়েদাবাদ বাস টার্মিনাল",
+  ],
+  alternates: {
+    canonical: "https://khujedekho.vercel.app/buses",
+  },
+  openGraph: {
+    title: "ঢাকা ও বাংলাদেশ বাস রুট, লাইভ ট্র্যাকিং ও এক্সপ্রেসওয়ে টোল | KhujeDekho",
+    description:
+      "ঢাকার প্রতিটি লোকাল বাস রুট, স্টপেজ, রিয়েল-টাইম ট্রাফিক জ্যাম, বিআরটিএ সরকারি বাস ভাড়া তালিকা ও এক্সপ্রেসওয়ে টোল রেট।",
+    url: "https://khujedekho.vercel.app/buses",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ঢাকা ও বাংলাদেশ বাস রুট, লাইভ ট্র্যাকিং ও টোল | KhujeDekho",
+    description: "ঢাকার সব লোকাল বাসের রুট, বাস ভাড়া, হাফ পাস ও এক্সপ্রেসওয়ে টোল রেট।",
+  },
+};
 
-  if (!b) {
-    return {
-      title: "প্রতিষ্ঠান পাওয়া যায়নি | KhujeDekho",
-      description: "অনুরোধকৃত প্রতিষ্ঠানটি ডাটাবেজে পাওয়া যায়নি।",
-    };
-  }
-
-  const nameBn = b.banglaName || b.name;
-  const address = b.banglaAddress || b.address || "বাংলাদেশ";
-  const title = `${nameBn} (${b.name}) - খোলার সময়, ফোন নম্বর ও রুট`;
-  const description = `${nameBn} - ${address}। রিয়েল-টাইম খোলার সময়সূচি, আজকের খোলা বা বন্ধ স্ট্যাটাস, মোবাইল নম্বর, জিপিএস লোকেশন ও বাস যাতায়াত নির্দেশিকা। যাওয়ার আগে দেখে নিন।`;
-
-  return {
-    title,
-    description,
-    keywords: [
-      b.name,
-      nameBn,
-      `${nameBn} খোলার সময়`,
-      `${nameBn} ফোন নম্বর`,
-      `${nameBn} বন্ধের দিন`,
-      `${b.name} opening hours`,
-      `${b.name} contact number`,
-      `${nameBn} ঠিকানা ও রুট`,
-      address,
-      "সঠিক সময়ে সঠিক ঠিকানায়",
-      "KhujeDekho",
-    ],
-    alternates: {
-      canonical: `https://khujedekho.com/business/${b.slug}`,
-    },
-    openGraph: {
-      title: `${title} | KhujeDekho`,
-      description,
-      url: `https://khujedekho.com/business/${b.slug}`,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${title} | KhujeDekho`,
-      description,
-    },
-  };
-}
-
-export default async function BusinessDetailLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const b = db.getBusinessBySlug(slug);
-
-  let jsonLd = null;
-  if (b) {
-    const nameBn = b.banglaName || b.name;
-    const address = b.banglaAddress || b.address || "Bangladesh";
-
-    const schemaType = b.categoryId?.includes("hospital")
-      ? "Hospital"
-      : b.categoryId?.includes("pharmacy")
-      ? "Pharmacy"
-      : "LocalBusiness";
-
-    jsonLd = {
-      "@context": "https://schema.org",
-      "@graph": [
+const busJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "হোম (Home)",
-              "item": "https://khujedekho.com",
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": b.name,
-              "item": `https://khujedekho.com/business/${b.slug}`,
-            },
-          ],
+          "@type": "ListItem",
+          "position": 1,
+          "name": "হোম (Home)",
+          "item": "https://khujedekho.vercel.app",
         },
         {
-          "@type": schemaType,
-          "name": nameBn,
-          "alternateName": b.name,
-          "description":
-            b.banglaDescription ||
-            b.description ||
-            `${nameBn} এর বিস্তারিত তথ্য ও খোলার সময়সূচী`,
-          "url": `https://khujedekho.com/business/${b.slug}`,
-          "telephone": b.phone || "+880-999",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": address,
-            "addressCountry": "BD",
-          },
-          ...(b.latitude && b.longitude
-            ? {
-                "geo": {
-                  "@type": "GeoCoordinates",
-                  "latitude": b.latitude,
-                  "longitude": b.longitude,
-                },
-              }
-            : {}),
+          "@type": "ListItem",
+          "position": 2,
+          "name": "বাস ও টোল হাব",
+          "item": "https://khujedekho.vercel.app/buses",
         },
       ],
-    };
-  }
+    },
+    {
+      "@type": "CivicService",
+      "name": "ঢাকা ও বাংলাদেশ বাস ট্রানজিট ও টোল তথ্য সেবা",
+      "serviceType": "Public Transit & Highway Toll Information",
+      "provider": {
+        "@type": "Organization",
+        "name": "KhujeDekho",
+        "url": "https://khujedekho.vercel.app",
+      },
+      "areaServed": "Bangladesh",
+      "description": "ঢাকা সিটি বাস রুট, লাইভ ট্র্যাকিং, স্টুডেন্ট হাফ পাস ও এক্সপ্রেসওয়ে টোল চার্ট",
+    },
+  ],
+};
 
+export default function BusesLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(busJsonLd) }}
+      />
       {children}
     </>
   );

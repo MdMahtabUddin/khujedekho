@@ -1,4 +1,4 @@
-// app/airports/layout.tsx - SEO Layout for Bangladesh Airports Directory Hub
+﻿// app/airports/layout.tsx - SEO Layout for Bangladesh Airports Directory Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     "কক্সবাজার বিমানবন্দর সময়সূচী",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/airports",
+    canonical: "https://khujedekho.vercel.app/airports",
   },
   openGraph: {
     title: "বাংলাদেশের বিমানবন্দর ডিরেক্টরি | KhujeDekho",
     description: "সকল অভ্যন্তরীণ ও আন্তর্জাতিক বিমানবন্দরের বিবরণ ও ফোন নম্বর।",
-    url: "https://khujedekho.com/airports",
+    url: "https://khujedekho.vercel.app/airports",
     type: "website",
   },
 };

@@ -3,7 +3,7 @@ import { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://khujedekho.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://khujedekho.vercel.app";
   const now = new Date();
 
   // Core high-traffic transit and live utility pages

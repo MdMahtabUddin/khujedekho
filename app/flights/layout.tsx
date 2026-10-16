@@ -1,4 +1,4 @@
-// app/flights/layout.tsx - SEO Layout for Bangladesh Flights & HSIA Airport Hub
+﻿// app/flights/layout.tsx - SEO Layout for Bangladesh Flights & HSIA Airport Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     "সিলেট বিমানবন্দর ফ্লাইট",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/flights",
+    canonical: "https://khujedekho.vercel.app/flights",
   },
   openGraph: {
     title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট স্ট্যাটাস | KhujeDekho",
     description: "শাহজালাল বিমানবন্দর ও অভ্যন্তরীণ ফ্লাইটের রিয়েল-টাইম অ্যারাইভাল ও ডিপার্চার গাইড।",
-    url: "https://khujedekho.com/flights",
+    url: "https://khujedekho.vercel.app/flights",
     type: "website",
   },
   twitter: {
@@ -46,13 +46,13 @@ const flightJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.com",
+          "item": "https://khujedekho.vercel.app",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "ফ্লাইট ও বিমানবন্দর",
-          "item": "https://khujedekho.com/flights",
+          "item": "https://khujedekho.vercel.app/flights",
         },
       ],
     },
@@ -63,7 +63,7 @@ const flightJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.com",
+        "url": "https://khujedekho.vercel.app",
       },
       "areaServed": "Bangladesh",
       "description": "হযরত শাহজালাল ও অভ্যন্তরীণ বিমানবন্দরের লাইভ ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",

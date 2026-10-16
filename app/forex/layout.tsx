@@ -1,4 +1,4 @@
-// app/forex/layout.tsx - SEO Layout for Live Forex Currency Rates Hub
+﻿// app/forex/layout.tsx - SEO Layout for Live Forex Currency Rates Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     "আজকের টাকার মান",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/forex",
+    canonical: "https://khujedekho.vercel.app/forex",
   },
   openGraph: {
     title: "ডলার ও বৈদেশিক মুদ্রার লাইভ রেট | KhujeDekho",
     description: "ডলার, রিয়াল, দিরহাম ও ইউরোর আজকের লাইভ কার্ব মার্কেট ও ব্যাংক রেট।",
-    url: "https://khujedekho.com/forex",
+    url: "https://khujedekho.vercel.app/forex",
     type: "website",
   },
 };

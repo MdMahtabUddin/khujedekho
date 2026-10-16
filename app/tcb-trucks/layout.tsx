@@ -1,4 +1,4 @@
-// app/tcb-trucks/layout.tsx - SEO Layout for TCB Truck Sale Locations Hub
+﻿// app/tcb-trucks/layout.tsx - SEO Layout for TCB Truck Sale Locations Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     "ট্রেডিং কর্পোরেশন অব বাংলাদেশ",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/tcb-trucks",
+    canonical: "https://khujedekho.vercel.app/tcb-trucks",
   },
   openGraph: {
     title: "টিসিবি ট্রাক সেল আজকের লোকেশন ও ন্যায্যমূল্য তালিকা | KhujeDekho",
     description: "আপনার নিকটস্থ টিসিবি ট্রাকের আজকের অবস্থান ও পণ্যের সরকারি মূল্য তালিকা জেনে নিন।",
-    url: "https://khujedekho.com/tcb-trucks",
+    url: "https://khujedekho.vercel.app/tcb-trucks",
     type: "website",
   },
   twitter: {
@@ -45,13 +45,13 @@ const tcbJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.com",
+          "item": "https://khujedekho.vercel.app",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "টিসিবি ট্রাক সেল",
-          "item": "https://khujedekho.com/tcb-trucks",
+          "item": "https://khujedekho.vercel.app/tcb-trucks",
         },
       ],
     },

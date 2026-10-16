@@ -1,4 +1,4 @@
-// app/market-holidays/layout.tsx - SEO Layout for Dhaka Market Weekly Holidays Hub
+﻿// app/market-holidays/layout.tsx - SEO Layout for Dhaka Market Weekly Holidays Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     "উত্তরা মার্কেট কোন দিন বন্ধ",
   ],
   alternates: {
-    canonical: "https://khujedekho.com/market-holidays",
+    canonical: "https://khujedekho.vercel.app/market-holidays",
   },
   openGraph: {
     title: "ঢাকার মার্কেট সাপ্তাহিক ছুটির দিন তালিকা | KhujeDekho",
     description: "যাওয়ার আগে দেখে নিন ঢাকার কোন শপিং মল ও মার্কেট আজ খোলা নাকি বন্ধ।",
-    url: "https://khujedekho.com/market-holidays",
+    url: "https://khujedekho.vercel.app/market-holidays",
     type: "website",
   },
   twitter: {
@@ -46,13 +46,13 @@ const marketHolidaysJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.com",
+          "item": "https://khujedekho.vercel.app",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "মার্কেট ছুটির দিন",
-          "item": "https://khujedekho.com/market-holidays",
+          "item": "https://khujedekho.vercel.app/market-holidays",
         },
       ],
     },
@@ -63,7 +63,7 @@ const marketHolidaysJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.com",
+        "url": "https://khujedekho.vercel.app",
       },
       "areaServed": "Dhaka, Bangladesh",
       "description": "ঢাকার সকল শপিং কমপ্লেক্স ও পাইকারি-খুচরা মার্কেটের সাপ্তাহিক ছুটির পূর্ণাঙ্গ তালিকা",

@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://khujedekho.com"),
+  metadataBase: new URL("https://khujedekho.vercel.app"),
   title: {
     default: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায় - বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক ডিরেক্টরি",
     template: "%s | KhujeDekho (খুঁজে দেখো)",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     "পদ্মা সেতু টোল প্লাজা",
     "দোকান খোলার সময়",
   ],
-  authors: [{ name: "KhujeDekho Team", url: "https://khujedekho.com" }],
+  authors: [{ name: "KhujeDekho Team", url: "https://khujedekho.vercel.app" }],
   creator: "KhujeDekho",
   publisher: "KhujeDekho",
   applicationName: "KhujeDekho",
@@ -83,10 +83,10 @@ export const metadata: Metadata = {
     shortcut: "/logo-icon.svg",
   },
   alternates: {
-    canonical: "https://khujedekho.com",
+    canonical: "https://khujedekho.vercel.app",
     languages: {
-      "bn-BD": "https://khujedekho.com",
-      "en-US": "https://khujedekho.com",
+      "bn-BD": "https://khujedekho.vercel.app",
+      "en-US": "https://khujedekho.vercel.app",
     },
   },
   robots: {
@@ -105,7 +105,7 @@ export const metadata: Metadata = {
     title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
     description:
       "যাওয়ার আগে দেখে নিন — বাংলাদেশের সব বাস রুট, ট্রেন, লঞ্চ, লাইভ লোডশেডিং, টিসিবি ট্রাক ও জরুরি সেবার সঠিক সময় ও লাইভ স্ট্যাটাস।",
-    url: "https://khujedekho.com",
+    url: "https://khujedekho.vercel.app",
     siteName: "KhujeDekho (খুঁজে দেখো)",
     locale: "bn_BD",
     alternateLocale: ["en_US"],
@@ -140,8 +140,8 @@ const jsonLdWebSite = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://khujedekho.com/#website",
-      "url": "https://khujedekho.com",
+      "@id": "https://khujedekho.vercel.app/#website",
+      "url": "https://khujedekho.vercel.app",
       "name": "KhujeDekho",
       "alternateName": ["খুঁজে দেখো", "Khuje Dekho Bangladesh"],
       "description": "বাংলাদেশের সঠিক সময়ে সঠিক ঠিকানায় নাগরিক ও ট্রানজিট সুপার-অ্যাপ",
@@ -150,18 +150,18 @@ const jsonLdWebSite = {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://khujedekho.com/search?q={search_term_string}",
+          "urlTemplate": "https://khujedekho.vercel.app/search?q={search_term_string}",
         },
         "query-input": "required name=search_term_string",
       },
     },
     {
       "@type": "Organization",
-      "@id": "https://khujedekho.com/#organization",
+      "@id": "https://khujedekho.vercel.app/#organization",
       "name": "KhujeDekho",
       "alternateName": "খুঁজে দেখো",
-      "url": "https://khujedekho.com",
-      "logo": "https://khujedekho.com/logo-app-icon.jpg",
+      "url": "https://khujedekho.vercel.app",
+      "logo": "https://khujedekho.vercel.app/logo-app-icon.jpg",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+880-999",
