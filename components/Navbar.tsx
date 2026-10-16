@@ -213,8 +213,8 @@ export function Navbar() {
                         >
                           <Bus className="h-4 w-4 text-blue-600" />
                           <div>
-                            <span className="font-bold block">{lang === "bn" ? "ঢাকা সিটি ও দূরপাল্লার বাস" : "City & Highway Buses"}</span>
-                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "লাইভ ট্র্যাকিং ও হাফ পাস গাইড" : "Live Tracking & Half-Pass"}</span>
+                            <span className="font-bold block">{lang === "bn" ? "বাস ও এক্সপ্রেসওয়ে টোল হাব" : "Buses & Expressway Tolls Hub"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "সিটি, দূরপাল্লার বাস ও লাইভ টোল কিউ" : "City, Highway Buses & Tolls"}</span>
                           </div>
                         </Link>
                       </li>
@@ -246,13 +246,13 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/tolls"
+                          href="/buses?tab=tolls"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
                         >
                           <Coins className="h-4 w-4 text-amber-600" />
                           <div>
-                            <span className="font-bold block">{lang === "bn" ? "সেতু, এক্সপ্রেসওয়ে ও টোল" : "Bridges & Expressways Toll"}</span>
+                            <span className="font-bold block">{lang === "bn" ? "সেতু ও এক্সপ্রেসওয়ে টোল প্লাজা" : "Bridges & Expressways Toll"}</span>
                             <span className="text-[10px] text-zinc-400">{lang === "bn" ? "পদ্মা সেতু, এলিভেটেড ও টানেল" : "Padma Bridge, Elevated & Tunnel"}</span>
                           </div>
                         </Link>
@@ -628,7 +628,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 py-2.5 text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300 font-bold"
             >
               <Bus className="h-4 w-4 text-blue-600" />
-              <span>🚌 {lang === "bn" ? "সিটি ও দূরপাল্লার বাস" : "City & Highway Buses"}</span>
+              <span>🚌 {lang === "bn" ? "বাস ও টোল হাব" : "Buses & Tolls Hub"}</span>
             </Link>
             <Link
               href="/trains"
@@ -661,12 +661,12 @@ export function Navbar() {
 
             {/* Tolls */}
             <Link
-              href="/tolls"
+              href="/buses?tab=tolls"
               onClick={() => setMobileMenuOpen(false)}
               className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 py-2.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-bold"
             >
               <Coins className="h-4 w-4 text-amber-600" />
-              <span>🌉 {lang === "bn" ? "পদ্মা সেতু, এক্সপ্রেসওয়ে ও টোল চার্ট" : "Bridges & Expressways Toll Chart"}</span>
+              <span>🌉 {lang === "bn" ? "পদ্মা সেতু, এক্সপ্রেসওয়ে ও টোল প্লাজা" : "Bridges & Expressways Toll"}</span>
             </Link>
 
             {/* Gov Services */}
