@@ -604,4 +604,830 @@ export const DHAKA_DETAILED_BUS_ROUTES: DhakaBusRoute[] = [
     eTicketAvailable: true,
     verified: true,
   },
+
+  // 23. Ayat Paribahan
+  {
+    id: "bus-ayat",
+    nameBn: "আয়াত পরিবহন",
+    nameEn: "Ayat Paribahan",
+    originBn: "চিটাগাং রোড / সাইনবোর্ড",
+    destinationBn: "মোহাম্মদপুর (বসিলা)",
+    routeViaBn: "চিটাগাং রোড ⇋ সাইনবোর্ড ⇋ যাত্রাবাড়ী ⇋ সায়েদাবাদ ⇋ গুলিস্তান ⇋ প্রেস ক্লাব ⇋ শাহবাগ ⇋ সায়েন্সল্যাব ⇋ ঝিগাতলা ⇋ শংকর ⇋ মোহাম্মদপুর ⇋ বসিলা",
+    stopsBn: [
+      "চিটাগাং রোড", "সাইনবোর্ড", "শনির আখড়া", "যাত্রাবাড়ী", "সায়েদাবাদ", "টিকাটুলী", 
+      "গুলিস্তান", "প্রেস ক্লাব", "শাহবাগ", "বাটা সিগন্যাল", "সায়েন্সল্যাব", "ঝিগাতলা", 
+      "ধানমন্ডি ১৫", "শংকর", "মোহাম্মদপুর বাসস্ট্যান্ড", "বসিলা"
+    ],
+    signals: [
+      { signalNameBn: "যাত্রাবাড়ী মোড়", signalNameEn: "Jatrabari Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "ফ্লাইওভারের মুখে ধীরগতি।" },
+      { signalNameBn: "ঝিগাতলা চাররাস্তা", signalNameEn: "Jhigatola Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "সীমান্ত স্কয়ার সংলগ্ন।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৫০ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-emerald-600 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 24. Akash Paribahan
+  {
+    id: "bus-akash",
+    nameBn: "আকাশ পরিবহন",
+    nameEn: "Akash Paribahan",
+    originBn: "কদমতলী / বাবুবাজার",
+    destinationBn: "গাজীপুর চৌরাস্তা",
+    routeViaBn: "বাবুবাজার ⇋ গুলিস্তান ⇋ পল্টন ⇋ কাকরাইল ⇋ মালিবাগ ⇋ মগবাজার ⇋ মহাখালী ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ টঙ্গী ⇋ গাজীপুর",
+    stopsBn: [
+      "কদমতলী", "বাবুবাজার ব্রিজ", "নয়ানবাজার", "গুলিস্তান", "পল্টন", "কাকরাইল", 
+      "মালিবাগ", "মগবাজার", "মহাখালী", "কাকলী", "বিমানবন্দর", "উত্তরা আজমপুর", "টঙ্গী স্টেশন রোড", "গাজীপুর চৌরাস্তা"
+    ],
+    signals: [
+      { signalNameBn: "বাবুবাজার ব্রিজ মুখ", signalNameEn: "Babubazar Signal", expectedWaitMin: "৫ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "বুড়িগঙ্গা ব্রিজ জ্যাম।" },
+      { signalNameBn: "টঙ্গী স্টেশন রোড", signalNameEn: "Tongi Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "গাজীপুর প্রবেশ সংযোগ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১৫ – ৭৫ ৳",
+    frequencyBn: "প্রতি ৭–১০ মিনিট",
+    colorClass: "bg-sky-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 25. Alif Paribahan (Rampura - Mirpur)
+  {
+    id: "bus-alif",
+    nameBn: "আলিফ পরিবহন",
+    nameEn: "Alif Paribahan",
+    originBn: "মিরপুর ১ / ১০",
+    destinationBn: "বনশ্রী / রামপুরা ব্রিজ",
+    routeViaBn: "মিরপুর ১ ⇋ মিরপুর ১০ ⇋ কালশী ⇋ ইসিবি ⇋ কুড়িল বিশ্বরোড ⇋ নতুন বাজার ⇋ বাড্ডা ⇋ রামপুরা ব্রিজ ⇋ বনশ্রী",
+    stopsBn: [
+      "মিরপুর ১", "মিরপুর ২", "মিরপুর ১০", "কালশী", "ইসিবি চত্বর", "কুড়িল বিশ্বরোড", 
+      "নতুন বাজার", "উত্তর বাড্ডা", "মধ্য বাড্ডা", "মেরুল বাড্ডা", "রামপুরা ব্রিজ", "বনশ্রী ফরাজি হাসপাতাল"
+    ],
+    signals: [
+      { signalNameBn: "কালশী মোড়", signalNameEn: "Kalshi Signal", expectedWaitMin: "২ – ৪ মিনিট", congestionLevel: "light", tipBn: "ফ্লাইওভার রুট।" },
+      { signalNameBn: "বাড্ডা লিংক রোড", signalNameEn: "Badda Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "হাতিরঝিল প্রবেশ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৪৫ ৳",
+    frequencyBn: "প্রতি ৫–৮ মিনিট",
+    colorClass: "bg-teal-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 26. Tanjil Paribahan
+  {
+    id: "bus-tanjil",
+    nameBn: "তানজিল পরিবহন",
+    nameEn: "Tanjil Paribahan",
+    originBn: "মিরপুর ১৪",
+    destinationBn: "আজিমপুর (ইডেন কলেজ)",
+    routeViaBn: "মিরপুর ১৪ ⇋ মিরপুর ১০ ⇋ টেকনিক্যাল ⇋ কল্যাণপুর ⇋ শ্যামলী ⇋ আসাদগেট ⇋ সায়েন্সল্যাব ⇋ নিউমার্কেট ⇋ আজিমপুর",
+    stopsBn: [
+      "মিরপুর ১৪", "মিরপুর ১০", "মিরপুর ১", "টেকনিক্যাল", "কল্যাণপুর", "শ্যামলী", 
+      "আসাদগেট", "সোবহানবাগ", "সায়েন্সল্যাব", "নিউমার্কেট", "আজিমপুর"
+    ],
+    signals: [
+      { signalNameBn: "শ্যামলী সিগন্যাল", signalNameEn: "Shyamoli Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "রিং রোড ক্রসিং।" },
+      { signalNameBn: "সায়েন্সল্যাব সিগন্যাল", signalNameEn: "Science Lab Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "নিউমার্কেট যানজট।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৩৫ ৳",
+    frequencyBn: "প্রতি ৫–৭ মিনিট",
+    colorClass: "bg-indigo-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 27. Bahon Paribahan
+  {
+    id: "bus-bahon",
+    nameBn: "বাহন পরিবহন",
+    nameEn: "Bahon Paribahan",
+    originBn: "মিরপুর ১২",
+    destinationBn: "সায়েদাবাদ / যাত্রাবাড়ী",
+    routeViaBn: "মিরপুর ১২ ⇋ মিরপুর ১০ ⇋ কাজীপাড়া ⇋ শেওড়াপাড়া ⇋ ফার্মগেট ⇋ শাহবাগ ⇋ কাকরাইল ⇋ মতিঝিল ⇋ সায়েদাবাদ",
+    stopsBn: [
+      "মিরপুর ১২", "মিরপুর ১০", "কাজীপাড়া", "শেওড়াপাড়া", "ফার্মগেট", 
+      "শাহবাগ", "কাকরাইল", "ফকিরাপুল", "মতিঝিল শাপলা চত্বর", "সায়েদাবাদ"
+    ],
+    signals: [
+      { signalNameBn: "ফার্মগেট সিগন্যাল", signalNameEn: "Farmgate Signal", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "মেট্রোরেল স্টেশন।" },
+      { signalNameBn: "কাকরাইল মোড়", signalNameEn: "Kakrail Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "রাজমণি মোড়।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৪৫ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-amber-600 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 28. Probhati Banasree Paribahan
+  {
+    id: "bus-probhati",
+    nameBn: "প্রভাতী বনশ্রী পরিবহন",
+    nameEn: "Probhati Banasree Paribahan",
+    originBn: "ডেমরা স্টাফ কোয়ার্টার",
+    destinationBn: "গাবতলী বাস টার্মিনাল",
+    routeViaBn: "ডেমরা ⇋ রামপুরা ⇋ হাতিরঝিল লিংক ⇋ ফার্মগেট ⇋ আসাদগেট ⇋ শ্যামলী ⇋ কল্যাণপুর ⇋ টেকনিক্যাল ⇋ গাবতলী",
+    stopsBn: [
+      "ডেমরা স্টাফ কোয়ার্টার", "বনশ্রী", "রামপুরা ব্রিজ", "হাতিরঝিল", "বিজয় সরণি", 
+      "ফার্মগেট", "আসাদগেট", "শ্যামলী", "কল্যাণপুর", "টেকনিক্যাল", "গাবতলী"
+    ],
+    signals: [
+      { signalNameBn: "রামপুরা ব্রিজ সিগন্যাল", signalNameEn: "Rampura Bridge", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "হাতিরঝিল মুখ।" },
+      { signalNameBn: "টেকনিক্যাল মোড়", signalNameEn: "Technical More", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "গাবতলী সংযোগ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৫০ ৳",
+    frequencyBn: "প্রতি ৭–১০ মিনিট",
+    colorClass: "bg-red-600 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 29. Midway Paribahan
+  {
+    id: "bus-midway",
+    nameBn: "মিডওয়ে পরিবহন",
+    nameEn: "Midway Paribahan",
+    originBn: "মোহাম্মদপুর বাসস্ট্যান্ড",
+    destinationBn: "মতিঝিল (শাপলা চত্বর)",
+    routeViaBn: "মোহাম্মদপুর ⇋ শংকর ⇋ ধানমন্ডি ২৭ ⇋ রাসেল স্কয়ার ⇋ পান্থপথ ⇋ বাংলামোটর ⇋ মগবাজার ⇋ কাকরাইল ⇋ মতিঝিল",
+    stopsBn: [
+      "মোহাম্মদপুর", "শংকর", "ধানমন্ডি ২৭", "রাসেল স্কয়ার", "পান্থপথ স্কয়ার হাসপাতাল", 
+      "বাংলামোটর", "মগবাজার", "কাকরাইল", "পল্টন", "মতিঝিল"
+    ],
+    signals: [
+      { signalNameBn: "পান্থপথ মোড়", signalNameEn: "Panthapath Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "বসুন্ধরা সিটি জংশন।" },
+      { signalNameBn: "বাংলামোটর মোড়", signalNameEn: "Banglamotor Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "ভিআইপি রোড মোড়।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৩৫ ৳",
+    frequencyBn: "প্রতি ৫–৮ মিনিট",
+    colorClass: "bg-purple-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 30. Ajmiri Glory Paribahan
+  {
+    id: "bus-ajmiri-glory",
+    nameBn: "আজমিরী গ্লোরি",
+    nameEn: "Ajmiri Glory Paribahan",
+    originBn: "সদরঘাট নদীবন্দর",
+    destinationBn: "চন্দ্রা (গাজীপুর)",
+    routeViaBn: "সদরঘাট ⇋ রায়সাহেব বাজার ⇋ গুলিস্তান ⇋ শাহবাগ ⇋ ফার্মগেট ⇋ মহাখালী ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ বাইপাইল ⇋ চন্দ্রা",
+    stopsBn: [
+      "সদরঘাট", "রায়সাহেব বাজার", "গুলিস্তান", "শাহবাগ", "ফার্মগেট", "মহাখালী", 
+      "বিমানবন্দর", "উত্তরা আজমপুর", "আব্দুল্লাহপুর", "আশুলিয়া", "বাইপাইল", "চন্দ্রা মোড়"
+    ],
+    signals: [
+      { signalNameBn: "রায়সাহেব বাজার সিগন্যাল", signalNameEn: "Rayshaheb Bazar", expectedWaitMin: "৫ – ৯ মিনিট", congestionLevel: "heavy", tipBn: "পুরান ঢাকা।" },
+      { signalNameBn: "আব্দুল্লাহপুর মোড়", signalNameEn: "Abdullahpur", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "আশুলিয়া সংযোগ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১৫ – ১০০ ৳",
+    frequencyBn: "প্রতি ৮–১২ মিনিট",
+    colorClass: "bg-blue-900 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 31. Rajdhani Super Paribahan
+  {
+    id: "bus-rajdhani-super",
+    nameBn: "রাজধানী সুপার পরিবহন",
+    nameEn: "Rajdhani Super Paribahan",
+    originBn: "ডেমরা স্টাফ কোয়ার্টার",
+    destinationBn: "গাবতলী বাস টার্মিনাল",
+    routeViaBn: "ডেমরা ⇋ সায়েদাবাদ ⇋ মতিঝিল ⇋ শাহবাগ ⇋ ফার্মগেট ⇋ আসাদগেট ⇋ শ্যামলী ⇋ কল্যাণপুর ⇋ গাবতলী",
+    stopsBn: [
+      "ডেমরা", "যাত্রাবাড়ী", "সায়েদাবাদ", "মতিঝিল", "শাহবাগ", "ফার্মগেট", 
+      "আসাদগেট", "শ্যামলী", "কল্যাণপুর", "গাবতলী"
+    ],
+    signals: [
+      { signalNameBn: "সায়েদাবাদ সিগন্যাল", signalNameEn: "Sayedabad Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "টার্মিনাল মুখ।" },
+      { signalNameBn: "শ্যামলী সিগন্যাল", signalNameEn: "Shyamoli Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "মিরপুর রোড।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৫০ ৳",
+    frequencyBn: "প্রতি ৭–১০ মিনিট",
+    colorClass: "bg-rose-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 32. Basumati Transport
+  {
+    id: "bus-basumati",
+    nameBn: "বসুমতি ট্রান্সপোর্ট",
+    nameEn: "Basumati Transport",
+    originBn: "গাবতলী বাস টার্মিনাল",
+    destinationBn: "গাজীপুর চৌরাস্তা",
+    routeViaBn: "গাবতলী ⇋ টেকনিক্যাল ⇋ মিরপুর ১ ⇋ মিরপুর ১০ ⇋ কালশী ⇋ কুড়িল ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ টঙ্গী ⇋ গাজীপুর",
+    stopsBn: [
+      "গাবতলী", "টেকনিক্যাল", "মিরপুর ১", "মিরপুর ১০", "কালশী", "ইসিবি চত্বর", 
+      "কুড়িল বিশ্বরোড", "বিমানবন্দর", "উত্তরা আজমপুর", "টঙ্গী", "বোর্ডবাজার", "গাজীপুর চৌরাস্তা"
+    ],
+    signals: [
+      { signalNameBn: "মিরপুর ১০ গোলচত্বর", signalNameEn: "Mirpur 10 Circle", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "মেট্রোরেল স্টেশন সংলগ্ন।" },
+      { signalNameBn: "টঙ্গী ব্রিজ মোড়", signalNameEn: "Tongi Bridge Signal", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "গাজীপুর প্রবেশ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১৫ – ৬০ ৳",
+    frequencyBn: "প্রতি ৫–৮ মিনিট",
+    colorClass: "bg-emerald-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 33. Swajan Paribahan
+  {
+    id: "bus-swajan",
+    nameBn: "স্বজন পরিবহন",
+    nameEn: "Swajan Paribahan",
+    originBn: "মোহাম্মদপুর বাসস্ট্যান্ড",
+    destinationBn: "খিলগাঁও রেলগেট",
+    routeViaBn: "মোহাম্মদপুর ⇋ আসাদগেট ⇋ ফার্মগেট ⇋ বাংলামোটর ⇋ মগবাজার ⇋ মৌচাক ⇋ মালিবাগ ⇋ খিলগাঁও",
+    stopsBn: [
+      "মোহাম্মদপুর", "আসাদগেট", "খামারবাড়ি", "ফার্মগেট", "বাংলামোটর", 
+      "মগবাজার", "মৌচাক", "মালিবাগ রেলগেট", "খিলগাঁও ফ্লাইওভার মুখ"
+    ],
+    signals: [
+      { signalNameBn: "খামারবাড়ি মোড়", signalNameEn: "Khamarbari Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "সংসদ ভবন এলাকা।" },
+      { signalNameBn: "মৌচাক ক্রসিং", signalNameEn: "Mouchak Crossing", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "ফ্লাইওভারের নিচে জটলা।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৩৫ ৳",
+    frequencyBn: "প্রতি ৫–৭ মিনিট",
+    colorClass: "bg-teal-600 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 34. Dewan Paribahan (Azimpur - Tongi)
+  {
+    id: "bus-dewan",
+    nameBn: "দেওয়ান পরিবহন",
+    nameEn: "Dewan Paribahan",
+    originBn: "আজিমপুর বাসস্ট্যান্ড",
+    destinationBn: "টঙ্গী ব্রিজ / চেরাগআলী",
+    routeViaBn: "আজিমপুর ⇋ নিউমার্কেট ⇋ সায়েন্সল্যাব ⇋ ফার্মগেট ⇋ মহাখালী ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ আব্দুল্লাহপুর ⇋ টঙ্গী",
+    stopsBn: [
+      "আজিমপুর", "নিউমার্কেট", "সায়েন্সল্যাব", "ফার্মগেট", "মহাখালী আমতলী", 
+      "কাকলী", "বিমানবন্দর", "জসিমউদ্দীন", "আজমপুর", "আব্দুল্লাহপুর", "টঙ্গী চেরাগআলী"
+    ],
+    signals: [
+      { signalNameBn: "ফার্মগেট সিগন্যাল", signalNameEn: "Farmgate Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "ভিআইপি ট্রাফিক।" },
+      { signalNameBn: "আব্দুল্লাহপুর সিগন্যাল", signalNameEn: "Abdullahpur Signal", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "টঙ্গী সীমানা।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৬০ ৳",
+    frequencyBn: "প্রতি ৫–৮ মিনিট",
+    colorClass: "bg-blue-600 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 35. Dishari Paribahan
+  {
+    id: "bus-dishari",
+    nameBn: "দিশারী পরিবহন",
+    nameEn: "Dishari Paribahan",
+    originBn: "চিটাগাং রোড / শনির আখড়া",
+    destinationBn: "গাবতলী বাস টার্মিনাল",
+    routeViaBn: "চিটাগাং রোড ⇋ সাইনবোর্ড ⇋ যাত্রাবাড়ী ⇋ গুলিস্তান ⇋ পল্টন ⇋ শাহবাগ ⇋ ফার্মগেট ⇋ শ্যামলী ⇋ গাবতলী",
+    stopsBn: [
+      "চিটাগাং রোড", "সাইনবোর্ড", "যাত্রাবাড়ী", "গুলিস্তান", "পল্টন", "শাহবাগ", 
+      "ফার্মগেট", "আসাদগেট", "শ্যামলী", "কল্যাণপুর", "টেকনিক্যাল", "গাবতলী"
+    ],
+    signals: [
+      { signalNameBn: "গুলিস্তান মোড়", signalNameEn: "Gulistan Signal", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "মেয়র হানিফ ফ্লাইওভার মুখ।" },
+      { signalNameBn: "কল্যাণপুর মোড়", signalNameEn: "Kalyanpur Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "দূরপাল্লার বাস জটলা।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৫৫ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-amber-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 36. Champion Paribahan
+  {
+    id: "bus-champion",
+    nameBn: "চ্যাম্পিয়ন পরিবহন",
+    nameEn: "Champion Paribahan",
+    originBn: "মিরপুর ১২",
+    destinationBn: "সায়েদাবাদ / পোস্তগোলা",
+    routeViaBn: "মিরপুর ১২ ⇋ মিরপুর ১০ ⇋ শেওড়াপাড়া ⇋ ফার্মগেট ⇋ শাহবাগ ⇋ প্রেস ক্লাব ⇋ মতিঝিল ⇋ সায়েদাবাদ ⇋ পোস্তগোলা",
+    stopsBn: [
+      "মিরপুর ১২", "মিরপুর ১০", "শেওড়াপাড়া", "ফার্মগেট", "শাহবাগ", 
+      "প্রেস ক্লাব", "পল্টন", "মতিঝিল", "সায়েদাবাদ", "ধোলাইপাড়", "পোস্তগোলা"
+    ],
+    signals: [
+      { signalNameBn: "ফার্মগেট মোড়", signalNameEn: "Farmgate Signal", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "মেট্রো ক্রসিং।" },
+      { signalNameBn: "সায়েদাবাদ মোড়", signalNameEn: "Sayedabad Signal", expectedWaitMin: "৩ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "যাত্রাবাড়ী ফ্লাইওভার সংযোগ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৫০ ৳",
+    frequencyBn: "প্রতি ৫–৮ মিনিট",
+    colorClass: "bg-green-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 37. Mohammadi Paribahan
+  {
+    id: "bus-mohammadi",
+    nameBn: "মোহাম্মদী পরিবহন",
+    nameEn: "Mohammadi Paribahan",
+    originBn: "মোহাম্মদপুর বাসস্ট্যান্ড",
+    destinationBn: "আব্দুল্লাহপুর (উত্তরা)",
+    routeViaBn: "মোহাম্মদপুর ⇋ শ্যামলী ⇋ টেকনিক্যাল ⇋ মিরপুর ১ ⇋ মিরপুর ১০ ⇋ কালশী ⇋ কুড়িল ⇋ বিমানবন্দর ⇋ আব্দুল্লাহপুর",
+    stopsBn: [
+      "মোহাম্মদপুর", "শ্যামলী", "টেকনিক্যাল", "মিরপুর ১", "মিরপুর ১০", 
+      "কালশী", "কুড়িল বিশ্বরোড", "বিমানবন্দর", "আজমপুর", "আব্দুল্লাহপুর"
+    ],
+    signals: [
+      { signalNameBn: "মিরপুর ১ চত্বর", signalNameEn: "Mirpur 1 Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "সনি সিনেমা হল মোড়।" },
+      { signalNameBn: "কুড়িল বিশ্বরোড", signalNameEn: "Kuril Signal", expectedWaitMin: "৩ – ৬ মিনিট", congestionLevel: "moderate", tipBn: "এয়ারপোর্ট রোড।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৪৫ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-indigo-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 38. Asmani Paribahan
+  {
+    id: "bus-asmani",
+    nameBn: "আসমনি পরিবহন",
+    nameEn: "Asmani Paribahan",
+    originBn: "মদনপুর / চিটাগাং রোড",
+    destinationBn: "গাবতলী বাস টার্মিনাল",
+    routeViaBn: "মদনপুর ⇋ কাঁচপুর ⇋ সাইনবোর্ড ⇋ যাত্রাবাড়ী ⇋ সায়েদাবাদ ⇋ গুলিস্তান ⇋ শাহবাগ ⇋ ফার্মগেট ⇋ শ্যামলী ⇋ গাবতলী",
+    stopsBn: [
+      "মদনপুর", "কাঁচপুর ব্রিজ", "সাইনবোর্ড", "যাত্রাবাড়ী", "সায়েদাবাদ", "গুলিস্তান", 
+      "শাহবাগ", "ফার্মগেট", "শ্যামলী", "কল্যাণপুর", "গাবতলী"
+    ],
+    signals: [
+      { signalNameBn: "কাঁচপুর ব্রিজ মোড়", signalNameEn: "Kanchpur Signal", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "ঢাকা-চট্টগ্রাম হাইওয়ে।" },
+      { signalNameBn: "যাত্রাবাড়ী মোড়", signalNameEn: "Jatrabari Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "ফ্লাইওভার জংশন।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১৫ – ৬০ ৳",
+    frequencyBn: "প্রতি ৮–১২ মিনিট",
+    colorClass: "bg-sky-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 39. Green Anabil Paribahan
+  {
+    id: "bus-green-anabil",
+    nameBn: "গ্রিন অনাবিল পরিবহন",
+    nameEn: "Green Anabil Paribahan",
+    originBn: "চিটাগাং রোড / সাইনবোর্ড",
+    destinationBn: "গাজীপুর চৌরাস্তা",
+    routeViaBn: "সাইনবোর্ড ⇋ রামপুরা ⇋ নতুন বাজার ⇋ কুড়িল ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ টঙ্গী ⇋ বোর্ডবাজার ⇋ গাজীপুর",
+    stopsBn: [
+      "সাইনবোর্ড", "যাত্রাবাড়ী", "রামপুরা ব্রিজ", "বাড্ডা", "নতুন বাজার", 
+      "কুড়িল", "বিমানবন্দর", "উত্তরা আজমপুর", "টঙ্গী", "বোর্ডবাজার", "গাজীপুর চৌরাস্তা"
+    ],
+    signals: [
+      { signalNameBn: "বাড্ডা ইউটার্ন", signalNameEn: "Badda U-Turn", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "প্রগতি সরণি।" },
+      { signalNameBn: "বোর্ডবাজার মোড়", signalNameEn: "Board Bazar Signal", expectedWaitMin: "৩ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "গাজীপুর মহাসড়ক।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১৫ – ৮০ ৳",
+    frequencyBn: "প্রতি ৭–১০ মিনিট",
+    colorClass: "bg-emerald-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 40. Konok Paribahan
+  {
+    id: "bus-konok",
+    nameBn: "কনক পরিবহন",
+    nameEn: "Konok Paribahan",
+    originBn: "মিরপুর ১",
+    destinationBn: "মতিঝিল (শাপলা চত্বর)",
+    routeViaBn: "মিরপুর ১ ⇋ টেকনিক্যাল ⇋ শ্যামলী ⇋ আসাদগেট ⇋ ফার্মগেট ⇋ শাহবাগ ⇋ প্রেস ক্লাব ⇋ পল্টন ⇋ মতিঝিল",
+    stopsBn: [
+      "মিরপুর ১", "টেকনিক্যাল", "শ্যামলী", "আসাদগেট", "ফার্মগেট", 
+      "শাহবাগ", "প্রেস ক্লাব", "পল্টন", "মতিঝিল"
+    ],
+    signals: [
+      { signalNameBn: "টেকনিক্যাল মোড়", signalNameEn: "Technical Signal", expectedWaitMin: "৩ – ৬ মিনিট", congestionLevel: "moderate", tipBn: "মিরপুর রোড।" },
+      { signalNameBn: "শাহবাগ মোড়", signalNameEn: "Shahbagh Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "বিশ্ববিদ্যালয় এলাকা।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৩৫ ৳",
+    frequencyBn: "প্রতি ৫–৮ মিনিট",
+    colorClass: "bg-cyan-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 41. Suprobhat Paribahan
+  {
+    id: "bus-suprobhat",
+    nameBn: "সুপ্রভাত পরিবহন",
+    nameEn: "Suprobhat Paribahan",
+    originBn: "সদরঘাট নদীবন্দর",
+    destinationBn: "উত্তরা (দিয়াবাড়ী)",
+    routeViaBn: "সদরঘাট ⇋ গুলিস্তান ⇋ মালিবাগ ⇋ রামপুরা ⇋ বাড্ডা ⇋ নতুন বাজার ⇋ কুড়িল ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ দিয়াবাড়ী",
+    stopsBn: [
+      "সদরঘাট", "নবাবপুর", "গুলিস্তান", "মালিবাগ", "রামপুরা ব্রিজ", 
+      "বাড্ডা", "নতুন বাজার", "কুড়িল", "বিমানবন্দর", "উত্তরা আজমপুর", "দিয়াবাড়ী"
+    ],
+    signals: [
+      { signalNameBn: "নবাবপুর রোড", signalNameEn: "Nawabpur Signal", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "পুরান ঢাকা পাইকারি বাজার।" },
+      { signalNameBn: "রামপুরা টিভি সেন্টার", signalNameEn: "Rampura BTV", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "প্রগতি সরণি।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৫৫ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-teal-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 42. Nur-e-Makka Paribahan
+  {
+    id: "bus-nuremakka",
+    nameBn: "নূরে মক্কা পরিবহন",
+    nameEn: "Nur-e-Makka Paribahan",
+    originBn: "বাবুবাজার ব্রিজ / কদমতলী",
+    destinationBn: "টঙ্গী চেরাগআলী",
+    routeViaBn: "বাবুবাজার ⇋ নয়াবাজার ⇋ গুলিস্তান ⇋ পল্টন ⇋ কাকরাইল ⇋ মগবাজার ⇋ সাতরাস্তা ⇋ মহাখালী ⇋ বিমানবন্দর ⇋ টঙ্গী",
+    stopsBn: [
+      "বাবুবাজার", "নয়াবাজার", "গুলিস্তান", "পল্টন", "কাকরাইল", 
+      "মগবাজার", "সাতরাস্তা", "মহাখালী", "বিমানবন্দর", "উত্তরা", "টঙ্গী চেরাগআলী"
+    ],
+    signals: [
+      { signalNameBn: "নয়াবাজার মোড়", signalNameEn: "Nayabazar Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "বুড়িগঙ্গা জংশন।" },
+      { signalNameBn: "সাতরাস্তা মোড়", signalNameEn: "Satrasta Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "তেজগাঁও শিল্পাঞ্চল।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৬৫ ৳",
+    frequencyBn: "প্রতি ৭–১০ মিনিট",
+    colorClass: "bg-blue-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 43. Welcome Paribahan
+  {
+    id: "bus-welcome",
+    nameBn: "ওয়েলকাম পরিবহন",
+    nameEn: "Welcome Paribahan",
+    originBn: "সাভার বাসস্ট্যান্ড",
+    destinationBn: "সায়েদাবাদ / যাত্রাবাড়ী",
+    routeViaBn: "সাভার ⇋ হেমায়েতপুর ⇋ গাবতলী ⇋ শ্যামলী ⇋ আসাদগেট ⇋ ফার্মগেট ⇋ শাহবাগ ⇋ পল্টন ⇋ মতিঝিল ⇋ সায়েদাবাদ",
+    stopsBn: [
+      "সাভার", "হেমায়েতপুর", "আমিনবাজার", "গাবতলী", "শ্যামলী", 
+      "আসাদগেট", "ফার্মগেট", "শাহবাগ", "পল্টন", "মতিঝিল", "সায়েদাবাদ"
+    ],
+    signals: [
+      { signalNameBn: "আমিনবাজার ব্রিজ", signalNameEn: "Aminbazar Signal", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "সাভার ঢাকা সীমানা।" },
+      { signalNameBn: "ফার্মগেট মোড়", signalNameEn: "Farmgate Signal", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "মেট্রোরেল স্টেশন।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১৫ – ৬০ ৳",
+    frequencyBn: "প্রতি ৬–৯ মিনিট",
+    colorClass: "bg-red-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 44. New Vision Paribahan
+  {
+    id: "bus-newvision",
+    nameBn: "নিউ ভিশন পরিবহন",
+    nameEn: "New Vision Paribahan",
+    originBn: "মিরপুর চিড়িয়াখানা / মিরপুর ১",
+    destinationBn: "মতিঝিল (শাপলা চত্বর)",
+    routeViaBn: "মিরপুর ১ ⇋ টেকনিক্যাল ⇋ কল্যাণপুর ⇋ শ্যামলী ⇋ আসাদগেট ⇋ ফার্মগেট ⇋ কাওরান বাজার ⇋ শাহবাগ ⇋ পল্টন ⇋ মতিঝিল",
+    stopsBn: [
+      "মিরপুর ১", "টেকনিক্যাল", "কল্যাণপুর", "শ্যামলী", "আসাদগেট", 
+      "ফার্মগেট", "কাওরান বাজার", "শাহবাগ", "মৎস্যভবন", "পল্টন", "মতিঝিল"
+    ],
+    signals: [
+      { signalNameBn: "আসাদগেট মোড়", signalNameEn: "Asad Gate Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "মানিক মিয়া এভিনিউ।" },
+      { signalNameBn: "পল্টন মোড়", signalNameEn: "Paltan Signal", expectedWaitMin: "৩ – ৬ মিনিট", congestionLevel: "moderate", tipBn: "স্টেডিয়াম সংলগ্ন।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৩৫ ৳",
+    frequencyBn: "প্রতি ৫–৭ মিনিট",
+    colorClass: "bg-indigo-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 45. Transilva Paribahan
+  {
+    id: "bus-transilva",
+    nameBn: "ট্রান্সিলভা পরিবহন",
+    nameEn: "Transilva Paribahan",
+    originBn: "মিরপুর ১",
+    destinationBn: "যাত্রাবাড়ী / চিটাগাং রোড",
+    routeViaBn: "মিরপুর ১ ⇋ টেকনিক্যাল ⇋ শ্যামলী ⇋ সায়েন্সল্যাব ⇋ শাহবাগ ⇋ পল্টন ⇋ মতিঝিল ⇋ সায়েদাবাদ ⇋ যাত্রাবাড়ী",
+    stopsBn: [
+      "মিরপুর ১", "টেকনিক্যাল", "শ্যামলী", "সায়েন্সল্যাব", "শাহবাগ", 
+      "প্রেস ক্লাব", "পল্টন", "মতিঝিল", "সায়েদাবাদ", "যাত্রাবাড়ী"
+    ],
+    signals: [
+      { signalNameBn: "সায়েন্সল্যাব সিগন্যাল", signalNameEn: "Science Lab Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "নিউমার্কেট ট্রাফিক।" },
+      { signalNameBn: "মতিঝিল শাপলা চত্বর", signalNameEn: "Shapla Chattar", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "ব্যাংক পাড়া।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৪৫ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-purple-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 46. Dreamland Paribahan
+  {
+    id: "bus-dreamland",
+    nameBn: "ড্রিমল্যান্ড পরিবহন",
+    nameEn: "Dreamland Paribahan",
+    originBn: "গাবতলী বাস টার্মিনাল",
+    destinationBn: "সায়েদাবাদ / পোস্তগোলা",
+    routeViaBn: "গাবতলী ⇋ টেকনিক্যাল ⇋ শ্যামলী ⇋ ফার্মগেট ⇋ কাওরান বাজার ⇋ বাংলামোটর ⇋ মগবাজার ⇋ মালিবাগ ⇋ কমলাপুর ⇋ সায়েদাবাদ",
+    stopsBn: [
+      "গাবতলী", "টেকনিক্যাল", "শ্যামলী", "ফার্মগেট", "কাওরান বাজার", 
+      "বাংলামোটর", "মগবাজার", "মৌচাক", "কমলাপুর রেলস্টেশন", "সায়েদাবাদ"
+    ],
+    signals: [
+      { signalNameBn: "মগবাজার ফ্লাইওভার মোড়", signalNameEn: "Mogbazar Signal", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "ইস্কাটন ক্রসিং।" },
+      { signalNameBn: "কমলাপুর রেলগেট মোড়", signalNameEn: "Kamlapur Railgate", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "ট্রেন চলাচল।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৪০ ৳",
+    frequencyBn: "প্রতি ৭–১০ মিনিট",
+    colorClass: "bg-amber-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 47. Galaxy Line
+  {
+    id: "bus-galaxy",
+    nameBn: "গ্যালাক্সি লাইন",
+    nameEn: "Galaxy Line",
+    originBn: "মোহাম্মদপুর বাসস্ট্যান্ড",
+    destinationBn: "উত্তরা (দিয়াবাড়ী)",
+    routeViaBn: "মোহাম্মদপুর ⇋ শ্যামলী ⇋ টেকনিক্যাল ⇋ মিরপুর ১ ⇋ মিরপুর ১০ ⇋ কালশী ⇋ কুড়িল ⇋ বিমানবন্দর ⇋ দিয়াবাড়ী",
+    stopsBn: [
+      "মোহাম্মদপুর", "শ্যামলী", "টেকনিক্যাল", "মিরপুর ১", "মিরপুর ১০", 
+      "কালশী", "কুড়িল বিশ্বরোড", "বিমানবন্দর", "জসিমউদ্দীন", "দিয়াবাড়ী"
+    ],
+    signals: [
+      { signalNameBn: "কালশী ফ্লাইওভার", signalNameEn: "Kalshi Signal", expectedWaitMin: "২ – ৪ মিনিট", congestionLevel: "light", tipBn: "ইসিবি সংযোগ।" },
+      { signalNameBn: "বিমানবন্দর গোলচত্বর", signalNameEn: "Airport Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "উত্তরা প্রবেশ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৫০ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-cyan-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 48. MM Travels
+  {
+    id: "bus-mm-travels",
+    nameBn: "এমএম ট্রাভেলস",
+    nameEn: "MM Travels",
+    originBn: "চিটাগাং রোড / সাইনবোর্ড",
+    destinationBn: "মিরপুর ১ / ১০",
+    routeViaBn: "চিটাগাং রোড ⇋ যাত্রাবাড়ী ⇋ রামপুরা ⇋ বাড্ডা ⇋ নতুন বাজার ⇋ কুড়িল ⇋ ইসিবি ⇋ কালশী ⇋ মিরপুর ১০ ⇋ মিরপুর ১",
+    stopsBn: [
+      "চিটাগাং রোড", "সাইনবোর্ড", "যাত্রাবাড়ী", "রামপুরা ব্রিজ", "নতুন বাজার", 
+      "কুড়িল বিশ্বরোড", "ইসিবি চত্বর", "কালশী", "মিরপুর ১০", "মিরপুর ১"
+    ],
+    signals: [
+      { signalNameBn: "নতুন বাজার সিগন্যাল", signalNameEn: "Natun Bazar", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "গুলশান ২ সংযোগ।" },
+      { signalNameBn: "মিরপুর ১০ সিগন্যাল", signalNameEn: "Mirpur 10", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "মেট্রো স্টেশন।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১৫ – ৬০ ৳",
+    frequencyBn: "প্রতি ৭–১০ মিনিট",
+    colorClass: "bg-emerald-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 49. Rupkatha Paribahan
+  {
+    id: "bus-rupkatha",
+    nameBn: "রূপকথা পরিবহন",
+    nameEn: "Rupkatha Paribahan",
+    originBn: "গাবতলী বাস টার্মিনাল",
+    destinationBn: "চিটাগাং রোড / সাইনবোর্ড",
+    routeViaBn: "গাবতলী ⇋ টেকনিক্যাল ⇋ শ্যামলী ⇋ আসাদগেট ⇋ শাহবাগ ⇋ মতিঝিল ⇋ সায়েদাবাদ ⇋ যাত্রাবাড়ী ⇋ সাইনবোর্ড ⇋ চিটাগাং রোড",
+    stopsBn: [
+      "গাবতলী", "টেকনিক্যাল", "শ্যামলী", "আসাদগেট", "শাহবাগ", 
+      "মতিঝিল", "সায়েদাবাদ", "যাত্রাবাড়ী", "শনির আখড়া", "চিটাগাং রোড"
+    ],
+    signals: [
+      { signalNameBn: "আসাদগেট মোড়", signalNameEn: "Asad Gate", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "গণভবন মোড়।" },
+      { signalNameBn: "যাত্রাবাড়ী চৌরাস্তা", signalNameEn: "Jatrabari Signal", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "চিটাগাং রোড মুখ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৫০ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-rose-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 50. Shuvajatra Paribahan
+  {
+    id: "bus-shuvajatra",
+    nameBn: "শুভযাত্রা পরিবহন",
+    nameEn: "Shuvajatra Paribahan",
+    originBn: "মোহাম্মদপুর বাসস্ট্যান্ড",
+    destinationBn: "সদরঘাট নদীবন্দর",
+    routeViaBn: "মোহাম্মদপুর ⇋ ঝিগাতলা ⇋ সায়েন্সল্যাব ⇋ নিউমার্কেট ⇋ আজিমপুর ⇋ লালবাগ ⇋ বাবুবাজার ⇋ সদরঘাট",
+    stopsBn: [
+      "মোহাম্মদপুর", "ঝিগাতলা", "সায়েন্সল্যাব", "নিউমার্কেট", "আজিমপুর", 
+      "লালবাগ কেল্লা মোড়", "নয়ানবাজার", "বাবুবাজার", "সদরঘাট লঞ্চ টার্মিনাল"
+    ],
+    signals: [
+      { signalNameBn: "আজিমপুর মোড়", signalNameEn: "Azimpur Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "ইডেন কলেজ এলাকা।" },
+      { signalNameBn: "বাবুবাজার মোড়", signalNameEn: "Babubazar Signal", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "সদরঘাট জ্যাম।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৩০ ৳",
+    frequencyBn: "প্রতি ৫–৮ মিনিট",
+    colorClass: "bg-blue-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 51. Robrob Paribahan
+  {
+    id: "bus-robrob",
+    nameBn: "রব রব পরিবহন",
+    nameEn: "Robrob Paribahan",
+    originBn: "মিরপুর ১০ / মিরপুর ১",
+    destinationBn: "যাত্রাবাড়ী (চৌরাস্তা)",
+    routeViaBn: "মিরপুর ১ ⇋ টেকনিক্যাল ⇋ শ্যামলী ⇋ ফার্মগেট ⇋ মগবাজার ⇋ মালিবাগ ⇋ সায়েদাবাদ ⇋ যাত্রাবাড়ী",
+    stopsBn: [
+      "মিরপুর ১", "টেকনিক্যাল", "শ্যামলী", "ফার্মগেট", "বাংলামোটর", 
+      "মগবাজার", "মালিবাগ", "সায়েদাবাদ", "যাত্রাবাড়ী"
+    ],
+    signals: [
+      { signalNameBn: "ফার্মগেট সিগন্যাল", signalNameEn: "Farmgate Signal", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "মেট্রোরেল জংশন।" },
+      { signalNameBn: "যাত্রাবাড়ী মোড়", signalNameEn: "Jatrabari Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "ফ্লাইওভার নামার মুখ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৪৫ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-teal-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 52. Shatabdi Paribahan
+  {
+    id: "bus-shatabdi",
+    nameBn: "শতাব্দী পরিবহন",
+    nameEn: "Shatabdi Paribahan",
+    originBn: "মিরপুর ১২ / মিরপুর ১৪",
+    destinationBn: "মতিঝিল (বাংলাদেশ ব্যাংক)",
+    routeViaBn: "মিরপুর ১২ ⇋ মিরপুর ১০ ⇋ কাজীপাড়া ⇋ শেওড়াপাড়া ⇋ বিজয় সরণি ⇋ ফার্মগেট ⇋ শাহবাগ ⇋ পল্টন ⇋ মতিঝিল",
+    stopsBn: [
+      "মিরপুর ১২", "মিরপুর ১০", "কাজীপাড়া", "শেওড়াপাড়া", "ফার্মগেট", 
+      "বাংলামোটর", "শাহবাগ", "প্রেস ক্লাব", "পল্টন", "মতিঝিল"
+    ],
+    signals: [
+      { signalNameBn: "ফার্মগেট মোড়", signalNameEn: "Farmgate Signal", expectedWaitMin: "৪ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "মেট্রো স্টেশন।" },
+      { signalNameBn: "শাহবাগ মোড়", signalNameEn: "Shahbagh Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "হাসপাতাল এলাকা।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৪০ ৳",
+    frequencyBn: "প্রতি ৫–৭ মিনিট",
+    colorClass: "bg-indigo-600 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 53. Khajababa Paribahan
+  {
+    id: "bus-khajababa",
+    nameBn: "খাজাবাবা পরিবহন",
+    nameEn: "Khajababa Paribahan",
+    originBn: "সায়েদাবাদ বাস টার্মিনাল",
+    destinationBn: "গাবতলী বাস টার্মিনাল",
+    routeViaBn: "সায়েদাবাদ ⇋ টিকাটুলী ⇋ গুলিস্তান ⇋ শাহবাগ ⇋ সায়েন্সল্যাব ⇋ আসাদগেট ⇋ শ্যামলী ⇋ কল্যাণপুর ⇋ গাবতলী",
+    stopsBn: [
+      "সায়েদাবাদ", "টিকাটুলী", "গুলিস্তান", "শাহবাগ", "সায়েন্সল্যাব", 
+      "আসাদগেট", "শ্যামলী", "কল্যাণপুর", "টেকনিক্যাল", "গাবতলী"
+    ],
+    signals: [
+      { signalNameBn: "গুলিস্তান মোড়", signalNameEn: "Gulistan Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "টার্মিনাল ট্রাফিক।" },
+      { signalNameBn: "সায়েন্সল্যাব মোড়", signalNameEn: "Science Lab Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "মিরপুর রোড।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১০ – ৪০ ৳",
+    frequencyBn: "প্রতি ৬–৮ মিনিট",
+    colorClass: "bg-orange-700 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: false,
+    verified: true,
+  },
+
+  // 54. Moumita Paribahan
+  {
+    id: "bus-moumita",
+    nameBn: "মৌমিতা পরিবহন",
+    nameEn: "Moumita Paribahan",
+    originBn: "নারায়ণগঞ্জ (চাষাড়া)",
+    destinationBn: "সাভার বাসস্ট্যান্ড",
+    routeViaBn: "চাষাড়া ⇋ সাইনবোর্ড ⇋ যাত্রাবাড়ী ⇋ সায়েদাবাদ ⇋ শাহবাগ ⇋ সায়েন্সল্যাব ⇋ আসাদগেট ⇋ শ্যামলী ⇋ গাবতলী ⇋ সাভার",
+    stopsBn: [
+      "নারায়ণগঞ্জ চাষাড়া", "সাইনবোর্ড", "যাত্রাবাড়ী", "শাহবাগ", "সায়েন্সল্যাব", 
+      "আসাদগেট", "শ্যামলী", "গাবতলী", "হেমায়েতপুর", "সাভার"
+    ],
+    signals: [
+      { signalNameBn: "চাষাড়া গোলচত্বর", signalNameEn: "Chashara Signal", expectedWaitMin: "৩ – ৫ মিনিট", congestionLevel: "moderate", tipBn: "নারায়ণগঞ্জ জংশন।" },
+      { signalNameBn: "হেমায়েতপুর মোড়", signalNameEn: "Hemayetpur Signal", expectedWaitMin: "৩ – ৬ মিনিট", congestionLevel: "heavy", tipBn: "সাভার মহাসড়ক।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "২০ – ৯০ ৳",
+    frequencyBn: "প্রতি ৮–১২ মিনিট",
+    colorClass: "bg-teal-900 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
+
+  // 55. Rajdhani Express
+  {
+    id: "bus-rajdhani-express",
+    nameBn: "রাজধানী এক্সপ্রেস",
+    nameEn: "Rajdhani Express",
+    originBn: "সদরঘাট নদীবন্দর",
+    destinationBn: "গাজীপুর চৌরাস্তা",
+    routeViaBn: "সদরঘাট ⇋ রায়সাহেব বাজার ⇋ গুলিস্তান ⇋ কাকরাইল ⇋ মগবাজার ⇋ মহাখালী ⇋ বিমানবন্দর ⇋ টঙ্গী ⇋ গাজীপুর",
+    stopsBn: [
+      "সদরঘাট", "রায়সাহেব বাজার", "গুলিস্তান", "কাকরাইল", "মগবাজার", 
+      "মহাখালী", "বিমানবন্দর", "উত্তরা আজমপুর", "টঙ্গী", "গাজীপুর চৌরাস্তা"
+    ],
+    signals: [
+      { signalNameBn: "রায়সাহেব বাজার", signalNameEn: "Rayshaheb Signal", expectedWaitMin: "৪ – ৭ মিনিট", congestionLevel: "heavy", tipBn: "লঞ্চ টার্মিনাল যাত্রী।" },
+      { signalNameBn: "টঙ্গী স্টেশন রোড", signalNameEn: "Tongi Signal", expectedWaitMin: "৪ – ৮ মিনিট", congestionLevel: "heavy", tipBn: "শিল্পাঞ্চল সংযোগ।" }
+    ],
+    serviceTypeBn: "সিটিং সার্ভিস",
+    fareMinMaxBn: "১৫ – ৭০ ৳",
+    frequencyBn: "প্রতি ৭–১০ মিনিট",
+    colorClass: "bg-blue-800 text-white",
+    studentHalfPass: true,
+    eTicketAvailable: true,
+    verified: true,
+  },
 ];

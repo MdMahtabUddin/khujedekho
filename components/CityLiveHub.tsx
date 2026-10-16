@@ -31,7 +31,20 @@ import {
   Sparkles,
   Droplets,
   CheckCircle2,
+  Coins,
+  ShoppingCart,
+  Calculator,
+  Calendar,
+  DollarSign,
+  Fuel,
+  Scale,
+  TrendingUp,
 } from "lucide-react";
+import {
+  BdLiveInfoPayload,
+  CurrencyRate,
+  FuelAndCommodityPrice,
+} from "@/lib/bdFreeApis";
 
 interface RouteTraffic {
   id: string;
@@ -69,13 +82,138 @@ interface EmergencyItem {
 export function CityLiveHub() {
   const { lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<
-    "night" | "traffic" | "gas_water" | "emergency" | "notices"
+    "night" | "traffic" | "gas_water" | "forex" | "gold" | "kitchen" | "fuel" | "holidays" | "emergency" | "notices"
   >("night");
+
+  // =========================================================================
+  // BANGLADESH CIVIC APIS STATE (FOREX, GOLD, FUEL, KITCHEN, HOLIDAYS)
+  // =========================================================================
+  const [bdData, setBdData] = useState<BdLiveInfoPayload | null>(null);
+  const [loadingBdData, setLoadingBdData] = useState(true);
+
+  // Currency Converter State
+  const [calcAmount, setCalcAmount] = useState<number>(100);
+  const [calcCurrency, setCalcCurrency] = useState<string>("USD");
+  const [includeIncentive, setIncludeIncentive] = useState<boolean>(true);
+
+  // Gold Calculator State
+  const [goldWeight, setGoldWeight] = useState<number>(1);
+  const [goldUnit, setGoldUnit] = useState<"bhori" | "gram">("bhori");
+  const [goldCarat, setGoldCarat] = useState<"22k" | "21k" | "18k" | "traditional" | "silver">("22k");
+
+  const loadBdData = async () => {
+    try {
+      setLoadingBdData(true);
+      const res = await fetch("/api/bd-apis?type=all");
+      const json = await res.json();
+      if (json.success && json.data) {
+        setBdData(json.data);
+      }
+    } catch (err) {
+      console.warn("Failed to fetch /api/bd-apis:", err);
+    } finally {
+      setLoadingBdData(false);
+    }
+  };
+
+  useEffect(() => {
+    loadBdData();
+    const interval = setInterval(loadBdData, 5 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const selectedForex: CurrencyRate | undefined =
+    bdData?.currencies.find((c) => c.currencyCode === calcCurrency) || bdData?.currencies[0];
+
+  const baseCalculatedBdt = selectedForex ? Math.round(calcAmount * selectedForex.rateInBdt) : 0;
+  const incentiveBdt = includeIncentive ? Math.round(baseCalculatedBdt * 0.025) : 0;
+  const totalCalculatedBdt = baseCalculatedBdt + incentiveBdt;
+
+  const GOLD_RATES = {
+    "22k": { perBhori: 138270, perGram: 11854, nameBn: "২২ ক্যারেট হলমার্ক সোনা", badge: "সর্বোচ্চ মান" },
+    "21k": { perBhori: 131980, perGram: 11315, nameBn: "২১ ক্যারেট সোনা", badge: "জনপ্রিয়" },
+    "18k": { perBhori: 113130, perGram: 9700, nameBn: "১৮ ক্যারেট সোনা", badge: "বাজেট ফ্রেন্ডলি" },
+    "traditional": { perBhori: 92820, perGram: 7957, nameBn: "সনাতন পদ্ধতির সোনা", badge: "ঐতিহ্যবাহী" },
+    "silver": { perBhori: 2100, perGram: 180, nameBn: "২২ ক্যারেট ক্যাডমিয়াম রূপা", badge: "রূপা" },
+  };
+
+  const calculatedGoldPrice = Math.round(
+    goldUnit === "bhori"
+      ? goldWeight * GOLD_RATES[goldCarat].perBhori
+      : goldWeight * GOLD_RATES[goldCarat].perGram
+  );
+
+  const KITCHEN_COMMODITIES = [
+    {
+      nameBn: "সয়াবিন তেল (বোতলজাত)",
+      unitBn: "লিটার",
+      tcbPrice: 100,
+      marketPrice: 170,
+      savings: 70,
+      tag: "টিসিবি ট্রাক",
+    },
+    {
+      nameBn: "মসুর ডাল (আমদানিকৃত)",
+      unitBn: "কেজি",
+      tcbPrice: 60,
+      marketPrice: 130,
+      savings: 70,
+      tag: "টিসিবি ট্রাক",
+    },
+    {
+      nameBn: "চিনি (প্যাকেটজাত)",
+      unitBn: "কেজি",
+      tcbPrice: 70,
+      marketPrice: 135,
+      savings: 65,
+      tag: "টিসিবি ট্রাক",
+    },
+    {
+      nameBn: "চাল (ওএমএস / নাজিরশাইল)",
+      unitBn: "কেজি",
+      tcbPrice: 30,
+      marketPrice: 75,
+      savings: 45,
+      tag: "ওএমএস ডিলার",
+    },
+    {
+      nameBn: "পেঁয়াজ (দেশি / ভারতীয়)",
+      unitBn: "কেজি",
+      tcbPrice: 50,
+      marketPrice: 110,
+      savings: 60,
+      tag: "টিসিবি ট্রাক",
+    },
+    {
+      nameBn: "আলু (গ্রীষ্মকালীন / ডায়মন্ড)",
+      unitBn: "কেজি",
+      tcbPrice: 30,
+      marketPrice: 55,
+      savings: 25,
+      tag: "টিসিবির ট্রাক",
+    },
+    {
+      nameBn: "ডিম (ফার্মের লাল ডিম)",
+      unitBn: "ডজন",
+      tcbPrice: 130,
+      marketPrice: 165,
+      savings: 35,
+      tag: "ন্যায্যমূল্য",
+    },
+    {
+      nameBn: "ব্রয়লার মুরগি",
+      unitBn: "কেজি",
+      tcbPrice: 170,
+      marketPrice: 200,
+      savings: 30,
+      tag: "খুচরা বাজার",
+    },
+  ];
 
   // =========================================================================
   // 2. NIGHT OWL 24/7 ESSENTIALS
   // =========================================================================
-    const [gasWaterFilter, setGasWaterFilter] = useState<"all" | "gas" | "water">("all");
+  const [gasWaterFilter, setGasWaterFilter] = useState<"all" | "gas" | "water">("all");
 
   const GAS_AND_WATER_DATA = [
     {
@@ -474,24 +612,24 @@ export function CityLiveHub() {
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-black tracking-wider uppercase text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full dark:bg-emerald-950 dark:text-emerald-300">
-                {lang === "bn" ? "লাইভ সিটি পালস ও নাগরিক লাইফলাইন" : "Live City Pulse & Essentials"}
+                {lang === "bn" ? "দৈনিক নাগরিক লাইভ হাব ও সিটি পালস" : "Daily Civic Utilities & Live City Pulse"}
               </span>
             </div>
             <h2 className="text-lg sm:text-2xl font-black text-zinc-900 dark:text-zinc-50 mt-1">
-              {lang === "bn" ? "২৪/৭ জরুরি সেবা, গ্যাস-পানি, ট্রাফিক ও নাগরিক ৯৯৯" : "24/7 Places, Gas & Water, Traffic & Emergency 999"}
+              {lang === "bn" ? "২৪/৭ নাগরিক সেবা, মুদ্রা, সোনা, গ্যাস-পানি, ট্রাফিক ও জরুরি ৯৯৯" : "24/7 Civic Places, Forex, Gold, Gas & Water, Traffic & 999"}
             </h2>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               {lang === "bn"
-                ? "তিতাস গ্যাস প্রেশার, ওয়াসা পানি ও পানির গাড়ি, রাতের ফার্মেসি-হাসপাতাল এবং লাইভ ট্রাফিক।"
-                : "Late-night spots, road conditions & essential urban lifeline."}
+                ? "মুদ্রা বিনিময় ও প্রণোদনা, বাজুস স্বর্ণদর, টিসিবি পণ্য, জ্বালানি তেল, তিতাস গ্যাস, ওয়াসা পানি ও রাতের ফার্মেসি।"
+                : "Real-time currency rates, BAJUS gold, TCB kitchen items, fuel, gas & water, night spots & emergency hotlines."}
             </p>
           </div>
 
-          {/* Clean Segmented Tab Bar (5 Distinct Tabs) */}
-          <div className="flex items-center gap-1 bg-zinc-100 p-1.5 rounded-2xl dark:bg-zinc-800 overflow-x-auto scrollbar-none self-start md:self-auto shadow-inner">
+          {/* Clean Segmented Tab Bar (Unified 10 Tabs) */}
+          <div className="flex items-center gap-1 bg-zinc-100 p-1.5 rounded-2xl dark:bg-zinc-800 overflow-x-auto scrollbar-none self-start md:self-auto shadow-inner max-w-full">
             <button
               onClick={() => setActiveTab("night")}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
                 activeTab === "night"
                   ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
                   : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
@@ -503,7 +641,7 @@ export function CityLiveHub() {
 
             <button
               onClick={() => setActiveTab("traffic")}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
                 activeTab === "traffic"
                   ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
                   : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
@@ -515,7 +653,7 @@ export function CityLiveHub() {
 
             <button
               onClick={() => setActiveTab("gas_water")}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
                 activeTab === "gas_water"
                   ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
                   : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
@@ -526,8 +664,68 @@ export function CityLiveHub() {
             </button>
 
             <button
+              onClick={() => setActiveTab("forex")}
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
+                activeTab === "forex"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
+            >
+              <DollarSign className="h-3.5 w-3.5 text-emerald-500" />
+              <span>{lang === "bn" ? "💱 মুদ্রা ও রেমিট্যান্স" : "Forex & Rates"}</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("gold")}
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
+                activeTab === "gold"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
+            >
+              <Coins className="h-3.5 w-3.5 text-yellow-500" />
+              <span>{lang === "bn" ? "🪙 সোনা ও রূপা (বাজুস)" : "Gold Rates"}</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("kitchen")}
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
+                activeTab === "kitchen"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
+            >
+              <ShoppingCart className="h-3.5 w-3.5 text-emerald-600" />
+              <span>{lang === "bn" ? "🥦 নিত্যপণ্য ও টিসিবি" : "Kitchen Market"}</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("fuel")}
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
+                activeTab === "fuel"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
+            >
+              <Fuel className="h-3.5 w-3.5 text-teal-500" />
+              <span>{lang === "bn" ? "⛽ জ্বালানি ও এলপিজি" : "Fuel & LPG"}</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("holidays")}
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
+                activeTab === "holidays"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
+            >
+              <Calendar className="h-3.5 w-3.5 text-indigo-500" />
+              <span>{lang === "bn" ? "📅 সরকারি ছুটি ২০২৬" : "Holidays"}</span>
+            </button>
+
+            <button
               onClick={() => setActiveTab("emergency")}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
                 activeTab === "emergency"
                   ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
                   : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
@@ -539,14 +737,14 @@ export function CityLiveHub() {
 
             <button
               onClick={() => setActiveTab("notices")}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
                 activeTab === "notices"
                   ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
                   : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
               }`}
             >
               <MessageSquarePlus className="h-3.5 w-3.5 text-blue-500" />
-              <span>{lang === "bn" ? "📢 নাগরিক লাইভ নোটিশ" : "Live Notices"}</span>
+              <span>{lang === "bn" ? "📢 নাগরিক নোটিশ" : "Live Notices"}</span>
             </button>
           </div>
         </div>
@@ -973,7 +1171,450 @@ export function CityLiveHub() {
         )}
 
         {/* ============================================================== */}
-        {/* TAB 4: CONSOLIDATED EMERGENCY 999 & LIFELINE HELPLINES */}
+        {/* SUB-TAB 4: FOREX CURRENCY EXCHANGE RATES & REMITTANCE */}
+        {/* ============================================================== */}
+        {activeTab === "forex" && (
+          <div className="pt-6 space-y-4 animate-fade-in">
+            {/* Quick Currency Calculator Bar */}
+            <div className="rounded-3xl bg-zinc-900 text-white p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm border border-zinc-800">
+              <div className="space-y-1 text-center md:text-left">
+                <div className="flex items-center gap-2 justify-center md:justify-start">
+                  <Calculator className="h-4 w-4 text-emerald-400" />
+                  <span className="text-xs font-black uppercase tracking-wider text-emerald-400">
+                    {lang === "bn" ? "লাইভ কারেন্সি কনভার্টার ও রেমিট্যান্স হিসাব" : "Live Currency Converter & Remittance"}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-300">
+                  {lang === "bn" ? "প্রবাসী আয় (রেমিট্যান্স) ও সরকারি ২.৫% প্রণোদনা সহ এক ক্লিকে হিসাব করুন" : "Calculate remittance with official Bangladesh 2.5% incentive bonus"}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 justify-center md:justify-end">
+                <input
+                  type="number"
+                  min="1"
+                  value={calcAmount}
+                  onChange={(e) => setCalcAmount(Math.max(1, Number(e.target.value) || 1))}
+                  className="w-24 rounded-xl border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm font-bold text-white text-center focus:outline-hidden"
+                />
+                <select
+                  value={calcCurrency}
+                  onChange={(e) => setCalcCurrency(e.target.value)}
+                  className="rounded-xl border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-bold text-white focus:outline-hidden"
+                >
+                  {(bdData?.currencies || [
+                    { currencyCode: "USD", nameBn: "মার্কিন ডলার", flag: "🇺🇸" },
+                    { currencyCode: "EUR", nameBn: "ইউরো", flag: "🇪🇺" },
+                    { currencyCode: "GBP", nameBn: "ব্রিটিশ পাউন্ড", flag: "🇬🇧" },
+                    { currencyCode: "SAR", nameBn: "সৌদি রিয়াল", flag: "🇸🇦" },
+                    { currencyCode: "AED", nameBn: "দুবাই দিরহাম", flag: "🇦🇪" },
+                    { currencyCode: "MYR", nameBn: "মালয়েশিয়ান রিঙ্গিত", flag: "🇲🇾" },
+                    { currencyCode: "SGD", nameBn: "সিঙ্গাপুর ডলার", flag: "🇸🇬" },
+                    { currencyCode: "QAR", nameBn: "কাতারি রিয়াল", flag: "🇶🇦" },
+                    { currencyCode: "KWD", nameBn: "কুয়েতি দিনার", flag: "🇰🇼" },
+                    { currencyCode: "CAD", nameBn: "কানাডিয়ান ডলার", flag: "🇨🇦" },
+                  ]).map((c: any) => (
+                    <option key={c.currencyCode} value={c.currencyCode}>
+                      {c.flag} {c.currencyCode} ({c.nameBn})
+                    </option>
+                  ))}
+                </select>
+                <span className="text-emerald-400 font-bold">=</span>
+                <div className="rounded-xl bg-emerald-600/30 border border-emerald-500/40 px-3.5 py-1.5 text-sm font-black text-emerald-300 font-mono">
+                  ৳ {totalCalculatedBdt.toLocaleString("bn-BD")} টাকা
+                </div>
+
+                <label className="flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer ml-1">
+                  <input
+                    type="checkbox"
+                    checked={includeIncentive}
+                    onChange={(e) => setIncludeIncentive(e.target.checked)}
+                    className="rounded border-zinc-700 text-emerald-600 focus:ring-0"
+                  />
+                  <span>+২.৫% সরকারি বোনাস</span>
+                </label>
+              </div>
+            </div>
+
+            {/* Currency Rates Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              {(bdData?.currencies || []).map((curr) => (
+                <div
+                  key={curr.currencyCode}
+                  className="rounded-2xl border border-zinc-200/80 bg-white p-3.5 dark:border-zinc-800 dark:bg-zinc-850 hover:border-emerald-300 transition-all shadow-2xs"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xl">{curr.flag}</span>
+                    <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-md">
+                      {curr.currencyCode}
+                    </span>
+                  </div>
+                  <h4 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 mt-2">
+                    {curr.nameBn}
+                  </h4>
+                  <p className="text-base font-black text-zinc-900 dark:text-white mt-0.5 font-mono">
+                    ৳ {curr.rateInBdt.toFixed(2)}
+                  </p>
+                  <span className="text-[10px] text-zinc-500 block mt-1">
+                    ১ {curr.currencyCode} = {curr.rateInBdt} টাকা
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs">
+              <Link
+                href="/forex"
+                className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400"
+              >
+                <span>সব ব্যাংক ও খোলা বাজারের রেমিট্যান্স রেট দেখুন</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+              <p className="text-[10px] text-zinc-500">
+                উৎস: বাংলাদেশ ব্যাংক ও ER-API (ইন্টারব্যাংক এক্সচেঞ্জ রেট)
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* SUB-TAB 5: BAJUS GOLD & SILVER LIVE RATES */}
+        {/* ============================================================== */}
+        {activeTab === "gold" && (
+          <div className="pt-6 space-y-4 animate-fade-in">
+            {/* Gold Calculator Bar */}
+            <div className="rounded-3xl bg-gradient-to-r from-amber-950 via-yellow-950 to-zinc-900 text-white p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm border border-yellow-800/40">
+              <div className="space-y-1 text-center md:text-left">
+                <div className="flex items-center gap-2 justify-center md:justify-start">
+                  <Coins className="h-4 w-4 text-yellow-400" />
+                  <span className="text-xs font-black uppercase tracking-wider text-yellow-400">
+                    {lang === "bn" ? "বাজুস সোনা ও রূপা মূল্য ক্যালকুলেটর" : "BAJUS Gold & Silver Calculator"}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-300">
+                  {lang === "bn" ? "বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (বাজুস) নির্ধারিত সর্বশেষ অফিসিয়াল হিসাব" : "Official rates approved by Bangladesh Jewellers Association (BAJUS)"}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 justify-center md:justify-end">
+                <input
+                  type="number"
+                  min="0.1"
+                  step="0.5"
+                  value={goldWeight}
+                  onChange={(e) => setGoldWeight(Math.max(0.1, Number(e.target.value) || 0.1))}
+                  className="w-20 rounded-xl border border-yellow-700/60 bg-zinc-800 px-3 py-1.5 text-sm font-bold text-white text-center focus:outline-hidden"
+                />
+                <select
+                  value={goldUnit}
+                  onChange={(e) => setGoldUnit(e.target.value as any)}
+                  className="rounded-xl border border-yellow-700/60 bg-zinc-800 px-2.5 py-1.5 text-xs font-bold text-white focus:outline-hidden"
+                >
+                  <option value="bhori">ভরি (১১.৬৬৪ গ্রাম)</option>
+                  <option value="gram">গ্রাম</option>
+                </select>
+                <select
+                  value={goldCarat}
+                  onChange={(e) => setGoldCarat(e.target.value as any)}
+                  className="rounded-xl border border-yellow-700/60 bg-zinc-800 px-2.5 py-1.5 text-xs font-bold text-white focus:outline-hidden"
+                >
+                  <option value="22k">২২ ক্যারেট (হলমার্ক)</option>
+                  <option value="21k">২১ ক্যারেট</option>
+                  <option value="18k">১৮ ক্যারেট</option>
+                  <option value="traditional">সনাতন পদ্ধতি</option>
+                  <option value="silver">২২ ক্যারেট রূপা</option>
+                </select>
+                <span className="text-yellow-400 font-bold">=</span>
+                <div className="rounded-xl bg-yellow-500/20 border border-yellow-400/50 px-3.5 py-1.5 text-sm font-black text-yellow-300 font-mono">
+                  ৳ {calculatedGoldPrice.toLocaleString("bn-BD")} টাকা
+                </div>
+              </div>
+            </div>
+
+            {/* Gold Rate Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {(Object.keys(GOLD_RATES) as Array<keyof typeof GOLD_RATES>).map((key) => {
+                const item = GOLD_RATES[key];
+                const isSelected = goldCarat === key;
+                return (
+                  <div
+                    key={key}
+                    onClick={() => setGoldCarat(key)}
+                    className={`cursor-pointer rounded-2xl border p-4 transition-all ${
+                      isSelected
+                        ? "border-yellow-500 bg-yellow-50/70 dark:bg-yellow-950/30 shadow-xs ring-2 ring-yellow-400/30"
+                        : "border-zinc-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-850 hover:border-yellow-300 shadow-2xs"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+                        {item.nameBn}
+                      </span>
+                      <span className="text-[10px] font-bold text-yellow-800 dark:text-yellow-300 bg-yellow-100/80 dark:bg-yellow-900/60 px-2 py-0.5 rounded-full">
+                        {item.badge}
+                      </span>
+                    </div>
+
+                    <p className="text-xl font-black text-yellow-900 dark:text-yellow-200 mt-2 font-mono">
+                      ৳ {item.perBhori.toLocaleString("bn-BD")}
+                    </p>
+                    <span className="text-[11px] text-zinc-500 block mt-0.5">
+                      প্রতি ভরি (১১.৬৬৪ গ্রাম)
+                    </span>
+
+                    <div className="mt-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[10px] text-zinc-600 dark:text-zinc-400 flex justify-between">
+                      <span>প্রতি গ্রাম:</span>
+                      <span className="font-mono font-bold">৳ {item.perGram.toLocaleString("bn-BD")}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs">
+              <span className="text-xs text-yellow-800 dark:text-yellow-300 font-bold flex items-center gap-1">
+                <CheckCircle2 className="h-3.5 w-3.5 text-yellow-600" />
+                <span>হলমার্কযুক্ত স্বর্ণ ক্রয় করলে বিক্রয়ের সময় সর্বোচ্চ মূল্য ফেরত নিশ্চিত হয়।</span>
+              </span>
+              <p className="text-[10px] text-zinc-500">
+                উৎস: বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (BAJUS) অফিসিয়াল প্রজ্ঞাপন
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* SUB-TAB 6: DAILY KITCHEN MARKET & TCB ESSENTIALS */}
+        {/* ============================================================== */}
+        {activeTab === "kitchen" && (
+          <div className="pt-6 space-y-4 animate-fade-in">
+            {/* TCB Truck Sale Banner */}
+            <div className="rounded-3xl bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full bg-emerald-500/30 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-200 border border-emerald-400/30">
+                    টিসিবি ভর্তুকিমূল্য
+                  </span>
+                  <span className="text-xs text-emerald-200 font-bold">সারাদেশে ৫০+ পয়েন্ট</span>
+                </div>
+                <h3 className="text-base sm:text-lg font-black text-white">
+                  টিসিবির ন্যায্যমূল্যের পণ্য ও কাঁচাবাজারের দৈনিক দর
+                </h3>
+                <p className="text-xs text-emerald-100/90 leading-relaxed max-w-xl">
+                  সাধারণ ভোক্তার সাশ্রয়ে ট্রেডিং কর্পোরেশন অব বাংলাদেশ (টিসিবি) ট্রাক সেল ও খোলা বাজারের নিত্যপণ্যের খুচরা দর।
+                </p>
+              </div>
+
+              <Link
+                href="/tcb-trucks"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-emerald-950 shadow-md hover:bg-emerald-50 active:scale-95 transition-all"
+              >
+                <span>টিসিবির ট্রাক স্পট দেখুন</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            {/* Commodities Table Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {KITCHEN_COMMODITIES.map((c, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-zinc-200/90 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-850 hover:border-emerald-300 dark:hover:border-emerald-700 transition-all flex flex-col justify-between space-y-2.5 shadow-2xs"
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h4 className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+                        {c.nameBn}
+                      </h4>
+                      <span className="text-[10px] text-zinc-500 font-medium">প্রতি {c.unitBn}</span>
+                    </div>
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md dark:text-emerald-300">
+                      {c.tag}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 bg-zinc-50 dark:bg-zinc-800/60 p-2 rounded-xl text-center">
+                    <div>
+                      <span className="text-[9px] text-zinc-400 block font-bold">টিসিবি রেট</span>
+                      <p className="text-sm font-black text-emerald-700 dark:text-emerald-400 font-mono">
+                        ৳{c.tcbPrice}
+                      </p>
+                    </div>
+                    <div className="border-l border-zinc-200 dark:border-zinc-700">
+                      <span className="text-[9px] text-zinc-400 block font-bold">খুচরা বাজার</span>
+                      <p className="text-sm font-black text-zinc-800 dark:text-zinc-200 font-mono">
+                        ৳{c.marketPrice}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] pt-1 border-t border-zinc-100 dark:border-zinc-800">
+                    <span className="text-zinc-500">টিসিবিতে সাশ্রয়:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                      ৳{c.savings} টাকা / {c.unitBn}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between pt-1 text-xs">
+              <span className="text-xs text-zinc-600 dark:text-zinc-400">
+                ডিলারের কাছে ফ্যামিলি কার্ড দেখালে নির্ধারিত কোটায় একবারে প্যাকেজ কেনা যায়।
+              </span>
+              <p className="text-[10px] text-zinc-500">
+                উৎস: কৃষি বিপণন অধিদপ্তর ও টিসিবি তথ্য কোষ
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* SUB-TAB 7: FUEL & LPG PRICES */}
+        {/* ============================================================== */}
+        {activeTab === "fuel" && (
+          <div className="pt-6 space-y-4 animate-fade-in">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {(bdData?.fuelPrices || [
+                { itemBn: "ডিজেল (Diesel)", price: "১০৫.৫০ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিপিসি", effectiveFrom: "১ জানুয়ারি ২০২৬" },
+                { itemBn: "অকটেন (Octane)", price: "১২৫.০০ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিপিসি", effectiveFrom: "১ জানুয়ারি ২০২৬" },
+                { itemBn: "পেট্রোল (Petrol)", price: "১২১.০০ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিপিসি", effectiveFrom: "১ জানুয়ারি ২০২৬" },
+                { itemBn: "কেরোসিন (Kerosene)", price: "১০৫.৫০ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিপিসি", effectiveFrom: "১ জানুয়ারি ২০২৬" },
+                { itemBn: "এলপিজি সিলিন্ডার (১২ কেজি)", price: "১,৪৫৫.০০ ৳ / বোতল", unitBn: "১২ কেজি বোতল", authorityBn: "বিইআরসি", effectiveFrom: "চলতি মাস" },
+                { itemBn: "অটোগ্যাস (সিএনজি বিকল্প)", price: "৬৬.৬৫ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিইআরসি", effectiveFrom: "চলতি মাস" },
+              ]).map((fp: any, i: number) => (
+                <div
+                  key={i}
+                  className="rounded-2xl border border-teal-200/80 bg-teal-50/40 p-4 dark:border-teal-900/50 dark:bg-teal-950/20 flex flex-col justify-between shadow-2xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-teal-900 dark:text-teal-200">
+                        {fp.itemBn}
+                      </span>
+                      <span className="text-[10px] text-teal-700 dark:text-teal-300 font-bold bg-white dark:bg-zinc-800 px-2.5 py-0.5 rounded-full border border-teal-200 dark:border-teal-800">
+                        {fp.unitBn}
+                      </span>
+                    </div>
+                    <p className="text-2xl font-black text-zinc-950 dark:text-zinc-50 mt-2 font-mono">
+                      {fp.price}
+                    </p>
+                  </div>
+                  <div className="mt-3 text-[10px] text-zinc-500 space-y-0.5 border-t border-teal-100 dark:border-teal-900/40 pt-2">
+                    <p>• {fp.effectiveFrom}</p>
+                    <p>• কর্তৃপক্ষ: {fp.authorityBn}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* CNG Rationing Alert Note */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 rounded-2xl bg-teal-50 p-3 text-xs text-teal-950 dark:bg-teal-950/30 dark:text-teal-200 border border-teal-200/80 dark:border-teal-900/40">
+              <div className="flex items-center gap-2">
+                <span className="font-black text-sm">⏱️</span>
+                <span>
+                  <strong>সিএনজি গ্যাস রেশনিং নোটিশ:</strong> প্রতিদিন বিকেল ৫:০০ টা থেকে রাত ৯:০০ টা পর্যন্ত সিএনজি পাম্পে গ্যাস সরবরাহ বন্ধ থাকে।
+                </span>
+              </div>
+              <Link
+                href="/gas-water"
+                className="text-teal-700 hover:text-teal-800 dark:text-teal-300 font-bold text-[11px] underline shrink-0"
+              >
+                লাইভ গ্যাস প্রেশার ট্র্যাকার →
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* SUB-TAB 8: PUBLIC HOLIDAYS CALENDAR & GAZETTE COUNTDOWN */}
+        {/* ============================================================== */}
+        {activeTab === "holidays" && (
+          <div className="pt-6 space-y-4 animate-fade-in">
+            {/* Top Announcement Banner */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-3xl bg-gradient-to-r from-indigo-900 to-purple-950 text-white p-4 sm:p-5 shadow-sm">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-800/80 border border-indigo-700 shadow-inner">
+                  <Calendar className="h-6 w-6 text-indigo-300" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs uppercase font-extrabold tracking-wider text-indigo-300">
+                      {lang === "bn" ? "জনপ্রশাসন মন্ত্রণালয় সরকারি গ্যাজেট" : "MoPA Official Gazette"}
+                    </span>
+                    <span className="rounded-full bg-indigo-500/30 px-2.5 py-0.5 text-[10px] font-bold text-indigo-200 border border-indigo-400/30">
+                      ২০২৬ ক্যালেন্ডার
+                    </span>
+                  </div>
+                  <p className="text-sm font-black text-white mt-0.5">
+                    {lang === "bn" ? "আসন্ন সরকারি ও জাতীয় ছুটির কাউন্টডাউন" : "Upcoming Public Holidays Countdown"}
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                href="/market-holidays"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-indigo-900 hover:bg-indigo-50 shadow-xs transition-colors self-start sm:self-auto shrink-0"
+              >
+                <span>{lang === "bn" ? "মার্কেট ও সাপ্তাহিক ছুটির দিন" : "Market Weekly Holidays"}</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {(bdData?.holidays || [
+                { nameBn: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস", nameEn: "Martyrs' Day & Mother Language Day", date: "২১ ফেব্রুয়ারি ২০২৬", isUpcoming: true, daysRemaining: 128, affectedServices: "ব্যাংক, সরকারি অফিস, শিক্ষাপ্রতিষ্ঠান ও আদালত পূর্ণ দিবস বন্ধ।" },
+                { nameBn: "পবিত্র শবে কদর", nameEn: "Shab-e-Qadr", date: "১৭ মার্চ ২০২৬", isUpcoming: true, daysRemaining: 152, affectedServices: "ব্যাংক ও সরকারি অফিস সাধারণ ছুটি।" },
+                { nameBn: "পবিত্র ঈদুল ফিতর (চাঁদ দেখা সাপেক্ষে)", nameEn: "Eid-ul-Fitr", date: "২০ – ২২ মার্চ ২০২৬", isUpcoming: true, daysRemaining: 155, affectedServices: "সারাদেশের সকল অফিস, ব্যাংক ও প্রতিষ্ঠান ৩ দিন বন্ধ।" },
+                { nameBn: "স্বাধীনতা ও জাতীয় দিবস", nameEn: "Independence Day", date: "২৬ মার্চ ২০২৬", isUpcoming: true, daysRemaining: 161, affectedServices: "জাতীয় ছুটি; ব্যাংক, বিমা ও সকল অফিস বন্ধ।" },
+                { nameBn: "পহেলা বৈশাখ (বাংলা নববর্ষ ১৪৩৩)", nameEn: "Bengali New Year", date: "১৪ এপ্রিল ২০২৬", isUpcoming: true, daysRemaining: 180, affectedServices: "সরকারি ছুটি; উৎসবমুখর উদযাপন।" },
+                { nameBn: "মে দিবস (আন্তর্জাতিক শ্রমিক দিবস)", nameEn: "May Day", date: "১ মে ২০২৬", isUpcoming: true, daysRemaining: 197, affectedServices: "সকল কলকারখানা ও বাণিজ্যিক ব্যাংক বন্ধ।" },
+              ]).map((h: any, i: number) => (
+                <div
+                  key={i}
+                  className={`rounded-2xl border p-4 transition-all flex flex-col justify-between ${
+                    h.isUpcoming
+                      ? "border-indigo-300 bg-indigo-50/50 dark:border-indigo-900 dark:bg-indigo-950/20 shadow-xs"
+                      : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-850 opacity-80"
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300 text-base font-bold">
+                          📅
+                        </span>
+                        <div>
+                          <h4 className="text-sm font-black text-zinc-900 dark:text-zinc-100 leading-snug">
+                            {lang === "bn" ? h.nameBn : h.nameEn}
+                          </h4>
+                          <span className="text-xs font-mono text-zinc-500 font-semibold">
+                            {h.date}
+                          </span>
+                        </div>
+                      </div>
+
+                      {h.daysRemaining !== undefined && h.isUpcoming && (
+                        <span className="rounded-full bg-indigo-600 text-white text-[10px] font-black px-2.5 py-1 whitespace-nowrap shadow-2xs">
+                          {h.daysRemaining === 0
+                            ? (lang === "bn" ? "আজকে ছুটি!" : "Holiday Today!")
+                            : (lang === "bn" ? `${h.daysRemaining} দিন বাকি` : `${h.daysRemaining} days left`)}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 bg-white/70 dark:bg-zinc-800/70 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-750">
+                      🏛️ <strong>{lang === "bn" ? "প্রভাব:" : "Impact:"}</strong> {h.affectedServices}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* TAB 9: CONSOLIDATED EMERGENCY 999 & LIFELINE HELPLINES */}
         {/* ============================================================== */}
         {activeTab === "emergency" && (
           <div className="pt-6 space-y-5 animate-fade-in">

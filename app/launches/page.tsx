@@ -124,9 +124,11 @@ export default function LaunchSchedulePage() {
     if (selectedRouteFilter !== "all") {
       if (selectedRouteFilter === "barishal" && !l.routeBn.includes("বরিশাল") && !l.routeEn.includes("Barishal")) return false;
       if (selectedRouteFilter === "chandpur" && !l.routeBn.includes("চাঁদপুর") && !l.routeEn.includes("Chandpur")) return false;
-      if (selectedRouteFilter === "bhola" && !l.routeBn.includes("ভোলা") && !l.routeEn.includes("Bhola")) return false;
+      if (selectedRouteFilter === "bhola" && !l.routeBn.includes("ভোলা") && !l.routeBn.includes("চরফ্যাশন") && !l.routeEn.includes("Bhola") && !l.routeEn.includes("Fasson")) return false;
       if (selectedRouteFilter === "patuakhali" && !l.routeBn.includes("পটুয়াখালী") && !l.routeEn.includes("Patuakhali")) return false;
+      if (selectedRouteFilter === "barguna_jhalakathi" && !l.routeBn.includes("বরগুনা") && !l.routeBn.includes("ঝালকাঠি") && !l.routeEn.includes("Barguna") && !l.routeEn.includes("Jhalakathi")) return false;
       if (selectedRouteFilter === "coastal" && !l.routeBn.includes("হাতিয়া") && !l.routeBn.includes("মনপুরা") && !l.routeEn.includes("Hatiya") && !l.routeEn.includes("Monpura")) return false;
+      if (selectedRouteFilter === "steamer" && l.serviceCategory !== "biwtc_steamer") return false;
     }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
@@ -285,9 +287,11 @@ export default function LaunchSchedulePage() {
                   { id: "all", bn: "সকল নৌরুট", en: "All Routes" },
                   { id: "barishal", bn: "ঢাকা ⇋ বরিশাল", en: "Dhaka - Barishal" },
                   { id: "chandpur", bn: "ঢাকা ⇋ চাঁদপুর", en: "Dhaka - Chandpur" },
-                  { id: "bhola", bn: "ঢাকা ⇋ ভোলা", en: "Dhaka - Bhola" },
+                  { id: "bhola", bn: "ঢাকা ⇋ ভোলা ও চরফ্যাশন", en: "Dhaka - Bhola" },
                   { id: "patuakhali", bn: "ঢাকা ⇋ পটুয়াখালী", en: "Dhaka - Patuakhali" },
+                  { id: "barguna_jhalakathi", bn: "বরগুনা ও ঝালকাঠি", en: "Barguna & Jhalakathi" },
                   { id: "coastal", bn: "হাতিয়া ও মনপুরা", en: "Hatiya & Monpura" },
+                  { id: "steamer", bn: "রকেট স্টিমার (বিআইডব্লিউটিসি)", en: "BIWTC Steamers" },
                 ].map((item) => (
                   <button
                     key={item.id}

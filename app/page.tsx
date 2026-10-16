@@ -9,7 +9,6 @@ import { useUserLocation } from "@/components/LocationContext";
 import { BusinessCard } from "@/components/BusinessCard";
 import { PublicReactionSection } from "@/components/PublicReactionSection";
 import { CityLiveHub } from "@/components/CityLiveHub";
-import { BdFreeLiveWidget } from "@/components/BdFreeLiveWidget";
 import { CivicDirectoryCards } from "@/components/CivicDirectoryCards";
 import { AnimatedHero } from "@/components/AnimatedHero";
 import {
@@ -250,10 +249,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. BANGLADESH FREE CIVIC APIS LIVE WIDGET */}
-      <BdFreeLiveWidget />
-
-      {/* 5. UNIFIED CITY LIVE HUB (NIGHT OWL 24/7 + LIVE TRAFFIC + EMERGENCY 999 + CITIZEN NOTICES + AIRPORT FLIGHTS) */}
+      {/* 4. UNIFIED CIVIC LIVE HUB & CITY PULSE (24/7 PLACES + FOREX + GOLD + KITCHEN + FUEL + TRAFFIC + GAS-WATER + 999 + NOTICES) */}
       <CityLiveHub />
 
       {/* 6. PUBLIC REACTION & BEST OF THE CITY SECTION (NO LOGIN REQUIRED) */}

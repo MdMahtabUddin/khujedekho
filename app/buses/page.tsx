@@ -292,7 +292,7 @@ export default function BusRoutesPage() {
                     : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"
                 }`}
               >
-                <span>🏙️ {lang === "bn" ? "ঢাকা লোকাল বাস (২২টি)" : "Dhaka Local (22)"}</span>
+                <span>🏙️ {lang === "bn" ? `ঢাকা লোকাল বাস (${DHAKA_DETAILED_BUS_ROUTES.length}টি)` : `Dhaka Local (${DHAKA_DETAILED_BUS_ROUTES.length})`}</span>
               </button>
 
               <button
@@ -340,6 +340,163 @@ export default function BusRoutesPage() {
         {/* ========================================================= */}
         {activeTab === "live_tracking" && (
           <div className="space-y-6">
+            {/* SMART ROUTE FINDER IN LIVE TRACKING (FROM/TO INPUTS ONLY) */}
+            <div className="rounded-3xl border border-blue-200/90 bg-gradient-to-br from-blue-50/80 via-white to-indigo-50/50 p-5 sm:p-6 dark:border-blue-900/50 dark:bg-zinc-900 shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-100 dark:border-zinc-800 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-600/25">
+                    <Search className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-base sm:text-lg font-black text-blue-950 dark:text-zinc-100">
+                      {lang === "bn" ? "কোন বাসে কোথায় যাবেন? (স্মার্ট রুট ফাইন্ডার)" : "Which Bus to Take? (Smart Route Finder)"}
+                    </h2>
+                    <p className="text-xs text-blue-800/80 dark:text-zinc-400">
+                      {lang === "bn"
+                        ? "আপনার ওঠার স্থান ও নামার স্থান লিখুন — সরাসরি চলমান বাসের তালিকা ও রুট দেখুন।"
+                        : "Enter origin and destination — instantly find all matching direct buses."}
+                    </p>
+                  </div>
+                </div>
+
+                {(fromQuery.trim() || toQuery.trim()) && (
+                  <span className="rounded-full bg-blue-600 text-white text-[11px] font-black px-3 py-1 self-start sm:self-auto shadow-xs">
+                    {filteredCityBuses.length} {lang === "bn" ? "টি বাস পাওয়া গেছে" : "Buses Found"}
+                  </span>
+                )}
+              </div>
+
+              {/* Input Fields: Where from & Where to */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="relative">
+                  <MapPin className="absolute left-3.5 top-3.5 h-4 w-4 text-blue-600" />
+                  <input
+                    type="text"
+                    value={fromQuery}
+                    onChange={(e) => setFromQuery(e.target.value)}
+                    placeholder={lang === "bn" ? "কোথা থেকে উঠবেন? (উদা: মিরপুর ১০, ফার্মগেট, বাড্ডা)..." : "Where are you boarding? (e.g. Mirpur 10, Farmgate)..."}
+                    className="w-full rounded-2xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500 shadow-2xs"
+                  />
+                </div>
+
+                <div className="relative">
+                  <Navigation className="absolute left-3.5 top-3.5 h-4 w-4 text-emerald-600" />
+                  <input
+                    type="text"
+                    value={toQuery}
+                    onChange={(e) => setToQuery(e.target.value)}
+                    placeholder={lang === "bn" ? "কোথায় নামবেন? (উদা: মতিঝিল, শাহবাগ, উত্তরা, সাভার)..." : "Where are you going? (e.g. Motijheel, Shahbagh, Uttara)..."}
+                    className="w-full rounded-2xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500 shadow-2xs"
+                  />
+                </div>
+              </div>
+
+              {/* Quick Stop Suggestions */}
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none text-[11px] font-bold pt-1">
+                <span className="text-zinc-500 whitespace-nowrap">{lang === "bn" ? "জনপ্রিয় স্টপ:" : "Popular Stops:"}</span>
+                {quickStops.map((st) => (
+                  <button
+                    key={st.bn}
+                    onClick={() => {
+                      if (!fromQuery) setFromQuery(lang === "bn" ? st.bn : st.en);
+                      else setToQuery(lang === "bn" ? st.bn : st.en);
+                    }}
+                    className="rounded-xl border border-zinc-200 bg-white px-2.5 py-1 text-zinc-700 hover:border-blue-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 whitespace-nowrap shadow-2xs transition-colors"
+                  >
+                    {lang === "bn" ? st.bn : st.en}
+                  </button>
+                ))}
+                {(fromQuery || toQuery) && (
+                  <button
+                    onClick={() => {
+                      setFromQuery("");
+                      setToQuery("");
+                    }}
+                    className="rounded-xl bg-zinc-200 px-2.5 py-1 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200 whitespace-nowrap font-bold hover:bg-zinc-300 transition-colors"
+                  >
+                    {lang === "bn" ? "রিসেট ✕" : "Reset ✕"}
+                  </button>
+                )}
+              </div>
+
+              {/* ONLY DISPLAY SEARCH RESULTS IF COMMUTER ENTERED AN ORIGIN OR DESTINATION */}
+              {(fromQuery.trim() || toQuery.trim()) && (
+                <div className="pt-3 border-t border-blue-100 dark:border-zinc-800 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-black text-blue-900 dark:text-blue-300">
+                      {lang === "bn" ? `খুঁজে পাওয়া সরাসরি বাস (${filteredCityBuses.length}টি):` : `Direct Matching Buses (${filteredCityBuses.length}):`}
+                    </span>
+                    <button
+                      onClick={() => setActiveTab("city")}
+                      className="text-[11px] font-bold text-blue-600 hover:underline dark:text-blue-400 inline-flex items-center gap-1"
+                    >
+                      <span>{lang === "bn" ? "ঢাকা লোকাল বাস ট্যাবে বিস্তারিত দেখুন" : "View in City Bus Tab"}</span>
+                      <ChevronRight className="h-3 w-3" />
+                    </button>
+                  </div>
+
+                  {filteredCityBuses.length > 0 ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {filteredCityBuses.map((bus) => (
+                        <div
+                          key={bus.id}
+                          className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-2xs hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-850 flex flex-col justify-between space-y-2.5 transition-all"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between">
+                              <span className={`rounded-xl px-2.5 py-0.5 text-xs font-black ${bus.colorClass}`}>
+                                🚌 {lang === "bn" ? bus.nameBn : bus.nameEn}
+                              </span>
+                              <span className="text-[10px] font-bold text-zinc-400">
+                                ৳ {bus.fareMinMaxBn}
+                              </span>
+                            </div>
+                            <div className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 mt-2 flex items-center justify-between">
+                              <span>🟢 {bus.originBn}</span>
+                              <ArrowRight className="h-3 w-3 text-zinc-400" />
+                              <span>🔴 {bus.destinationBn}</span>
+                            </div>
+                            <p className="text-[10px] text-zinc-500 mt-1 line-clamp-1">
+                              {bus.routeViaBn}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[11px]">
+                            <button
+                              onClick={() => {
+                                setSelectedFleetRouteId(bus.id);
+                                const radarElem = document.getElementById("fleet-radar-section");
+                                if (radarElem) {
+                                  radarElem.scrollIntoView({ behavior: "smooth" });
+                                }
+                              }}
+                              className="font-black text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer"
+                            >
+                              <Radio className="h-3 w-3 animate-pulse" />
+                              <span>{lang === "bn" ? "রাডারে ট্র্যাক করুন" : "Track in Radar"}</span>
+                            </button>
+
+                            <button
+                              onClick={() => setSelectedBusModal(bus)}
+                              className="font-bold text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+                            >
+                              {lang === "bn" ? "স্টপেজ তালিকা" : "Stops"}
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl border border-dashed border-zinc-300 p-6 text-center text-xs text-zinc-500 dark:border-zinc-700 dark:bg-zinc-850">
+                      {lang === "bn"
+                        ? "এই রুটে কোনো সরাসরি বাস পাওয়া যায়নি। অনুগ্রহ করে নিকটবর্তী অন্য কোনো স্টপের নাম দিয়ে চেষ্টা করুন।"
+                        : "No direct buses found for this combination. Try a nearby major stoppage."}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
             {/* Live Corridor Speed Index Banner */}
             <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
@@ -402,7 +559,7 @@ export default function BusRoutesPage() {
             {/* FEATURED: DHAKA CITY MULTI-BUS ACTIVE FLEET RADAR */}
             {/* Solves concurrent buses of same company on same route */}
             {/* ========================================================= */}
-            <div className="relative overflow-hidden rounded-3xl border border-blue-500/25 bg-gradient-to-b from-white via-blue-50/20 to-white dark:from-zinc-900 dark:via-zinc-900/95 dark:to-zinc-950 p-5 sm:p-7 shadow-xl shadow-blue-500/5 space-y-6">
+            <div id="fleet-radar-section" className="relative overflow-hidden rounded-3xl border border-blue-500/25 bg-gradient-to-b from-white via-blue-50/20 to-white dark:from-zinc-900 dark:via-zinc-900/95 dark:to-zinc-950 p-5 sm:p-7 shadow-xl shadow-blue-500/5 space-y-6">
               {/* Background Ambient Glows */}
               <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl dark:bg-blue-500/15" />
               <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl dark:bg-emerald-500/10" />
