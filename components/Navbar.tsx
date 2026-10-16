@@ -360,6 +360,19 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
+                          href="/gas-water"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
+                        >
+                          <Droplet className="h-4 w-4 text-sky-500" />
+                          <div>
+                            <span className="font-bold block">{lang === "bn" ? "গ্যাস ও ওয়াসা পানি লাইভ" : "Gas & WASA Water Live"}</span>
+                            <span className="text-[10px] text-zinc-400">{lang === "bn" ? "তিতাস প্রেশার, বাউজার ও এলপিজি" : "Titas Pressure, Bowzers & LPG"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
                           href="/weather-aqi"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-center gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
@@ -579,6 +592,16 @@ export function Navbar() {
             >
               <Plane className="h-4 w-4 text-amber-600" />
               <span>🛫 {lang === "bn" ? "১৪টি বিমানবন্দর ও টিকিট ভাড়া গাইড" : "14 Airports & Ticket Fares Guide"}</span>
+            </Link>
+
+            {/* Gas & Water */}
+            <Link
+              href="/gas-water"
+              onClick={() => setMobileMenuOpen(false)}
+              className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 py-2.5 text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300 font-bold"
+            >
+              <Droplet className="h-4 w-4 text-sky-600" />
+              <span>🚰 {lang === "bn" ? "গ্যাস ও ওয়াসা পানি লাইভ মনিটর ও বাউজার" : "Gas & WASA Water Live & Bowzer"}</span>
             </Link>
 
 

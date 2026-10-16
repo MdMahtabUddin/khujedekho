@@ -161,7 +161,7 @@ export function CivicDirectoryCards() {
       tagEn: "Titas & Water Bowzer",
       descBn: "তিতাস গ্যাস পাইপলাইন প্রেশার ও এলপিজি সিলিন্ডার দর, এবং ঢাকা ও চট্টগ্রাম ওয়াসার পানি সরবরাহ ও পানির গাড়ি।",
       descEn: "Titas gas pipeline pressure, official LPG rates, and Dhaka WASA water supply with emergency water bowzers.",
-      href: "/#city-live-hub",
+      href: "/gas-water",
       badgeColor: "bg-sky-500/10 text-sky-700 border-sky-300/60 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
       accentBg: "from-sky-500/10 to-teal-500/5",
       borderHover: "hover:border-sky-400 dark:hover:border-sky-600",

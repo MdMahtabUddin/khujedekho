@@ -39,6 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.98,
     },
     {
+      url: `${baseUrl}/gas-water`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.98,
+    },
+    {
       url: `${baseUrl}/tcb-trucks`,
       lastModified: now,
       changeFrequency: "daily",

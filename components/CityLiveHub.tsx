@@ -772,6 +772,207 @@ export function CityLiveHub() {
         )}
 
         {/* ============================================================== */}
+        {/* TAB 3.5: GAS & WATER LIVE UPDATES (TITAS & WASA) */}
+        {/* ============================================================== */}
+        {activeTab === "gas_water" && (
+          <div className="pt-6 space-y-4 animate-fade-in">
+            {/* Top Control Bar with Category Filters & Link to Full Page */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-sky-50 via-teal-50 to-orange-50 p-4 rounded-2xl border border-sky-200/80 dark:border-sky-900/40 dark:from-sky-950/30 dark:to-zinc-900">
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-600" />
+                </span>
+                <div>
+                  <h3 className="text-xs font-black uppercase tracking-wider text-sky-900 dark:text-sky-300">
+                    {lang === "bn" ? "তিতাস গ্যাস প্রেশার, এলপিজি ও ওয়াসা পানি লাইভ মনিটর" : "Titas Gas Pressure, LPG & WASA Water Monitor"}
+                  </h3>
+                  <span className="text-[10px] text-zinc-500">
+                    {lang === "bn" ? "জরুরি পানির গাড়ি ও গ্যাস লিকেজ সরাসরি হটলাইন" : "Direct hotlines for water bowzers & gas leaks"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+                <button
+                  onClick={() => setGasWaterFilter("all")}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
+                    gasWaterFilter === "all"
+                      ? "bg-sky-600 text-white shadow-2xs"
+                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  সব ({GAS_AND_WATER_DATA.length})
+                </button>
+                <button
+                  onClick={() => setGasWaterFilter("gas")}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
+                    gasWaterFilter === "gas"
+                      ? "bg-sky-600 text-white shadow-2xs"
+                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  🔥 তিতাস ও এলপিজি গ্যাস
+                </button>
+                <button
+                  onClick={() => setGasWaterFilter("water")}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
+                    gasWaterFilter === "water"
+                      ? "bg-sky-600 text-white shadow-2xs"
+                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  🚰 ওয়াসা পানি ও বাউজার
+                </button>
+              </div>
+            </div>
+
+            {/* Quick Emergency Calling Pills */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <a
+                href="tel:16162"
+                className="flex items-center gap-2 p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 hover:border-sky-400 transition-all group"
+              >
+                <div className="h-8 w-8 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <Phone className="h-4 w-4" />
+                </div>
+                <div className="truncate">
+                  <span className="text-[10px] text-zinc-500 block truncate">ওয়াসা পানির গাড়ি</span>
+                  <strong className="text-xs text-sky-900 dark:text-sky-300 font-mono font-black">১৬১৬২</strong>
+                </div>
+              </a>
+
+              <a
+                href="tel:16496"
+                className="flex items-center gap-2 p-3 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60 hover:border-orange-400 transition-all group"
+              >
+                <div className="h-8 w-8 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <Flame className="h-4 w-4" />
+                </div>
+                <div className="truncate">
+                  <span className="text-[10px] text-zinc-500 block truncate">তিতাস গ্যাস কন্ট্রোল</span>
+                  <strong className="text-xs text-orange-900 dark:text-orange-300 font-mono font-black">১৬৪৯৬</strong>
+                </div>
+              </a>
+
+              <a
+                href="tel:16575"
+                className="flex items-center gap-2 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:border-emerald-400 transition-all group"
+              >
+                <div className="h-8 w-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <Phone className="h-4 w-4" />
+                </div>
+                <div className="truncate">
+                  <span className="text-[10px] text-zinc-500 block truncate">এলপিজি ভোক্তা অধিকার</span>
+                  <strong className="text-xs text-emerald-900 dark:text-emerald-300 font-mono font-black">১৬৫৭৫</strong>
+                </div>
+              </a>
+
+              <a
+                href="tel:16161"
+                className="flex items-center gap-2 p-3 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 hover:border-teal-400 transition-all group"
+              >
+                <div className="h-8 w-8 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <Droplets className="h-4 w-4" />
+                </div>
+                <div className="truncate">
+                  <span className="text-[10px] text-zinc-500 block truncate">চট্টগ্রাম ওয়াসা</span>
+                  <strong className="text-xs text-teal-900 dark:text-teal-300 font-mono font-black">১৬১৬১</strong>
+                </div>
+              </a>
+            </div>
+
+            {/* Utility Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {GAS_AND_WATER_DATA.filter(
+                (item) => gasWaterFilter === "all" || item.category === gasWaterFilter
+              ).map((u) => (
+                <div
+                  key={u.id}
+                  className="rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-850 flex flex-col justify-between space-y-4 hover:border-sky-300 dark:hover:border-sky-800 transition-all"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
+                      <div>
+                        <span className="text-[10px] font-bold text-sky-700 bg-sky-50 dark:bg-sky-950/60 dark:text-sky-300 px-2.5 py-0.5 rounded-full">
+                          {u.serviceType}
+                        </span>
+                        <h4 className="font-black text-base text-zinc-900 dark:text-zinc-100 mt-1">
+                          {u.agencyBn}
+                        </h4>
+                      </div>
+                      <span className={`text-xs font-bold px-2.5 py-1 rounded-xl border whitespace-nowrap ${u.badgeColor}`}>
+                        {u.statusBn}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                      {u.noticeBn}
+                    </p>
+
+                    {/* Zone Breakdown Matrix */}
+                    <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 border border-zinc-100 dark:border-zinc-800 space-y-2">
+                      <span className="text-[10px] font-black uppercase text-zinc-400 tracking-wider block">
+                        এলাকাভিত্তিক লাইভ স্ট্যাটাস:
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                        {u.zones.map((z, zIdx) => (
+                          <div
+                            key={zIdx}
+                            className="flex items-center justify-between p-1.5 rounded-lg bg-white dark:bg-zinc-850/80 border border-zinc-150/60 dark:border-zinc-700/60"
+                          >
+                            <span className="font-medium text-zinc-700 dark:text-zinc-300 truncate text-[11px]">
+                              {z.name}
+                            </span>
+                            <span className="text-[10px] font-bold shrink-0 ml-1">
+                              {z.statusBn}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-amber-50/60 dark:bg-amber-950/20 p-2.5 rounded-xl border border-amber-200/50 dark:border-amber-900/40">
+                      💡 <strong>জরুরি টিপস:</strong> {u.tipsBn}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-800 text-xs">
+                    <span className="text-zinc-500 font-medium">হটলাইন: {u.hotlineLabel}</span>
+                    <a
+                      href={`tel:${u.hotline}`}
+                      className="inline-flex items-center gap-1.5 font-black text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 px-3.5 py-1.5 rounded-xl border border-sky-200 dark:border-sky-800 hover:bg-sky-100 transition-colors"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-sky-600" />
+                      <span>{u.hotline} (কল করুন)</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Direct Portal CTA */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-sky-900 text-white p-4 shadow-sm">
+              <div>
+                <p className="font-bold text-sm">
+                  {lang === "bn" ? "ঢাকা ওয়াসার ১০টি জোন, তিতাস গ্যাস ও এলপিজি ক্যালকুলেটরের বিস্তারিত দেখতে চান?" : "Want full details of 10 WASA zones, Titas gas and LPG calculator?"}
+                </p>
+                <p className="text-xs text-sky-200">
+                  {lang === "bn" ? "পানির গাড়ি বুকিং নির্দেশিকা ও বিইআরসি সরকারি সিলিন্ডার রেট এক ক্লিকে জানুন।" : "Complete booking guide and official rates."}
+                </p>
+              </div>
+              <Link
+                href="/gas-water"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-black text-sky-900 hover:bg-sky-50 transition-colors shadow-xs shrink-0"
+              >
+                <span>{lang === "bn" ? "পূর্ণাঙ্গ গ্যাস-পানি পোর্টাল খুলুন" : "Open Gas & Water Portal"}</span>
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
         {/* TAB 4: CONSOLIDATED EMERGENCY 999 & LIFELINE HELPLINES */}
         {/* ============================================================== */}
         {activeTab === "emergency" && (
