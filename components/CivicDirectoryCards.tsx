@@ -19,7 +19,8 @@ import {
   Flame,
   Clock,
   Compass,
-  Radio
+  Radio,
+  Droplets
 } from "lucide-react";
 
 export function CivicDirectoryCards() {
@@ -153,21 +154,21 @@ export function CivicDirectoryCards() {
       isLive: true,
     },
     {
-      id: "tolls",
-      titleBn: "পদ্মা সেতু ও এক্সপ্রেসওয়ে টোল",
-      titleEn: "Bridge & Expressway Tolls",
-      tagBn: "লাইভ র‍্যাম্প ট্রাফিক",
-      tagEn: "Live Ramp Traffic",
-      descBn: "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে কাওলা-ফার্মগেট র‍্যাম্প ট্রাফিক এবং পদ্মা ও যমুনা সেতু টোল প্লাজা কিউ।",
-      descEn: "Elevated Expressway ramp queues, speed limits & Padma Bridge RFID FastPass lanes.",
-      href: "/buses?tab=tolls",
-      badgeColor: "bg-indigo-500/10 text-indigo-700 border-indigo-300/60 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
-      accentBg: "from-indigo-500/10 to-purple-500/5",
-      borderHover: "hover:border-indigo-400 dark:hover:border-indigo-600",
-      iconBg: "bg-gradient-to-tr from-indigo-600 to-blue-700 text-white",
-      icon: <Coins className="h-5 w-5" />,
-      actionTextBn: "টোল কিউ ও চার্ট দেখুন",
-      actionTextEn: "View Toll Queues & Rates",
+      id: "gas-water",
+      titleBn: "গ্যাস ও ওয়াসা পানি লাইভ আপডেট",
+      titleEn: "Gas & WASA Water Live Status",
+      tagBn: "তিতাস ও ওয়াসা বাউজার",
+      tagEn: "Titas & Water Bowzer",
+      descBn: "তিতাস গ্যাস পাইপলাইন প্রেশার ও এলপিজি সিলিন্ডার দর, এবং ঢাকা ও চট্টগ্রাম ওয়াসার পানি সরবরাহ ও পানির গাড়ি।",
+      descEn: "Titas gas pipeline pressure, official LPG rates, and Dhaka WASA water supply with emergency water bowzers.",
+      href: "/#city-live-hub",
+      badgeColor: "bg-sky-500/10 text-sky-700 border-sky-300/60 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      accentBg: "from-sky-500/10 to-teal-500/5",
+      borderHover: "hover:border-sky-400 dark:hover:border-sky-600",
+      iconBg: "bg-gradient-to-tr from-sky-600 to-teal-600 text-white",
+      icon: <Droplets className="h-5 w-5" />,
+      actionTextBn: "গ্যাস ও পানির লাইভ আপডেট",
+      actionTextEn: "Live Gas & Water Update",
       isLive: true,
     },
     {

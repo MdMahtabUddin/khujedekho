@@ -25,6 +25,7 @@ import {
   Scale,
   ShieldCheck,
   CheckCircle2,
+  Calendar,
 } from "lucide-react";
 
 export function BdFreeLiveWidget() {
@@ -32,7 +33,7 @@ export function BdFreeLiveWidget() {
   const [data, setData] = useState<BdLiveInfoPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeSubTab, setActiveSubTab] = useState<
-    "forex" | "gold" | "kitchen" | "fuel"
+    "forex" | "gold" | "kitchen" | "fuel" | "holidays"
   >("forex");
 
   // Currency Converter State
@@ -168,8 +169,8 @@ export function BdFreeLiveWidget() {
             </h2>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               {lang === "bn"
-                ? "টাকার রেমিট্যান্স রেট, বাজুস সোনা ও রূপার দর, টিসিবি কাঁচাবাজার দর ও জ্বালানি তেল।"
-                : "Remittance forex, BAJUS gold & silver rates, TCB kitchen market & fuel prices."}
+                ? "সরকারি ছুটির ক্যালেন্ডার, টাকার রেমিট্যান্স রেট, বাজুস সোনা ও রূপার দর, টিসিবি কাঁচাবাজার দর ও জ্বালানি তেল।"
+                : "Public holidays calendar, remittance forex, BAJUS gold & silver rates, TCB groceries & fuel prices."}
             </p>
           </div>
 
@@ -192,7 +193,7 @@ export function BdFreeLiveWidget() {
           </div>
         </div>
 
-        {/* Tab Selection Pill Bar (Clean 4 Daily Civic Utilities) */}
+        {/* Tab Selection Pill Bar (5 Daily Civic Utilities) */}
         <div className="flex items-center gap-2 overflow-x-auto py-3.5 scrollbar-none border-b border-zinc-100 dark:border-zinc-800">
           <button
             onClick={() => setActiveSubTab("forex")}
@@ -240,6 +241,18 @@ export function BdFreeLiveWidget() {
           >
             <Fuel className="h-3.5 w-3.5" />
             <span>{lang === "bn" ? "⛽ জ্বালানি তেল ও এলপিজি" : "⛽ Fuel & LPG Rates"}</span>
+          </button>
+
+          <button
+            onClick={() => setActiveSubTab("holidays")}
+            className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              activeSubTab === "holidays"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
+                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+            }`}
+          >
+            <Calendar className="h-3.5 w-3.5" />
+            <span>{lang === "bn" ? "📅 সরকারি ছুটির ক্যালেন্ডার" : "📅 Public Holidays"}</span>
           </button>
         </div>
 
@@ -580,6 +593,86 @@ export function BdFreeLiveWidget() {
               >
                 লাইভ সিএনজি প্রেশার ট্র্যাকার →
               </Link>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================== */}
+        {/* SUB-TAB 5: PUBLIC HOLIDAYS CALENDAR & GAZETTE COUNTDOWN */}
+        {/* ============================================================== */}
+        {activeSubTab === "holidays" && data?.holidays && (
+          <div className="pt-5 space-y-4 animate-fade-in">
+            {/* Top Announcement Banner */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-indigo-900 to-purple-950 text-white p-4 sm:p-5 shadow-sm">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-800/80 border border-indigo-700 shadow-inner">
+                  <Calendar className="h-6 w-6 text-indigo-300" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs uppercase font-extrabold tracking-wider text-indigo-300">
+                      {lang === "bn" ? "জনপ্রশাসন মন্ত্রণালয় সরকারি গ্যাজেট" : "MoPA Official Gazette"}
+                    </span>
+                    <span className="rounded-full bg-indigo-500/30 px-2.5 py-0.5 text-[10px] font-bold text-indigo-200 border border-indigo-400/30">
+                      ২০২৬ ক্যালেন্ডার
+                    </span>
+                  </div>
+                  <p className="text-sm font-black text-white mt-0.5">
+                    {lang === "bn" ? "আসন্ন সরকারি ও জাতীয় ছুটির কাউন্টডাউন" : "Upcoming Public Holidays Countdown"}
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                href="/market-holidays"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-indigo-900 hover:bg-indigo-50 shadow-xs transition-colors self-start sm:self-auto shrink-0"
+              >
+                <span>{lang === "bn" ? "মার্কেট ও সাপ্তাহিক ছুটির দিন" : "Market Weekly Holidays"}</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {data.holidays.map((h, i) => (
+                <div
+                  key={i}
+                  className={`rounded-2xl border p-4 transition-all flex flex-col justify-between ${
+                    h.isUpcoming
+                      ? "border-indigo-300 bg-indigo-50/50 dark:border-indigo-900 dark:bg-indigo-950/20 shadow-xs"
+                      : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-850 opacity-80"
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300 text-base font-bold">
+                          📅
+                        </span>
+                        <div>
+                          <h4 className="text-sm font-black text-zinc-900 dark:text-zinc-100 leading-snug">
+                            {lang === "bn" ? h.nameBn : h.nameEn}
+                          </h4>
+                          <span className="text-xs font-mono text-zinc-500 font-semibold">
+                            {h.date}
+                          </span>
+                        </div>
+                      </div>
+
+                      {h.daysRemaining !== undefined && h.isUpcoming && (
+                        <span className="rounded-full bg-indigo-600 text-white text-[10px] font-black px-2.5 py-1 whitespace-nowrap shadow-2xs">
+                          {h.daysRemaining === 0
+                            ? (lang === "bn" ? "আজকে ছুটি!" : "Holiday Today!")
+                            : (lang === "bn" ? `${h.daysRemaining} দিন বাকি` : `${h.daysRemaining} days left`)}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 bg-white/70 dark:bg-zinc-800/70 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-750">
+                      🏛️ <strong>{lang === "bn" ? "প্রভাব:" : "Impact:"}</strong> {h.affectedServices}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}

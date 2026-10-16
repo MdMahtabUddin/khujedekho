@@ -29,6 +29,8 @@ import {
   HeartPulse,
   Radio,
   Sparkles,
+  Droplets,
+  CheckCircle2,
 } from "lucide-react";
 
 interface RouteTraffic {
@@ -67,12 +69,104 @@ interface EmergencyItem {
 export function CityLiveHub() {
   const { lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<
-    "night" | "traffic" | "emergency" | "notices"
+    "night" | "traffic" | "gas_water" | "emergency" | "notices"
   >("night");
 
   // =========================================================================
   // 2. NIGHT OWL 24/7 ESSENTIALS
   // =========================================================================
+    const [gasWaterFilter, setGasWaterFilter] = useState<"all" | "gas" | "water">("all");
+
+  const GAS_AND_WATER_DATA = [
+    {
+      id: "titas-gas",
+      category: "gas",
+      agencyBn: "তিতাস গ্যাস ট্রান্সমিশন (Titas Gas)",
+      agencyEn: "Titas Gas Pipeline Network",
+      serviceType: "পাইপলাইন প্রাকৃতিক গ্যাস",
+      statusBn: "🟡 পিক আওয়ারে কম প্রেশার সতর্কবার্তা",
+      statusBadge: "সতর্কবার্তা",
+      badgeColor: "border-orange-200 bg-orange-50 text-orange-800 dark:bg-orange-950/40 dark:border-orange-800 dark:text-orange-300",
+      hotline: "16496",
+      hotlineLabel: "জরুরি লিকেজ ও অভিযোগ",
+      noticeBn: "মোহাম্মদপুর, শ্যামলী ও বাড্ডা এলাকায় দুপুরের রান্নার সময়ে পাইপলাইনে প্রেশার কিছুটা কম থাকতে পারে। তবে বড় কোনো জরুরি শাটডাউন বা সঞ্চালন বিভ্রাট নেই।",
+      zones: [
+        { name: "ধানমন্ডি, কলাবাগান ও গ্রিন রোড", status: "normal", statusBn: "🟢 প্রেশার স্বাভাবিক" },
+        { name: "মোহাম্মদপুর, শ্যামলী ও আদাবর", status: "low", statusBn: "🟡 ১:০০-৩:৩০ কম প্রেশার" },
+        { name: "মিরপুর ১, ২, ১০ ও পল্লবী", status: "normal", statusBn: "🟢 স্বাভাবিক সরবরাহ" },
+        { name: "রামপুরা, বাড্ডা ও বনশ্রী", status: "low", statusBn: "🟡 বিকেল ৪টায় লো প্রেশার" },
+        { name: "উত্তরা ও গুলশান-বনানী", status: "normal", statusBn: "🟢 স্বাভাবিক সঞ্চালন" },
+        { name: "পুরান ঢাকা (লালবাগ ও ওয়ারী)", status: "normal", statusBn: "🟢 স্বাভাবিক প্রেশার" },
+      ],
+      tipsBn: "চুলা জ্বালানোর আগে ২ মিনিট রান্নাঘরের দরজা-জানালা খুলে বাতাস চলাচল স্বাভাবিক করুন। রাতে বার্নার অন রেখে রুম গরম রাখা ঝুঁকিপূর্ণ।",
+    },
+    {
+      id: "dhaka-wasa",
+      category: "water",
+      agencyBn: "ঢাকা ওয়াসা (Dhaka WASA)",
+      agencyEn: "Dhaka WASA Pipeline & Bowzers",
+      serviceType: "পাইপলাইন পানি ও ওয়াটার বাউজার",
+      statusBn: "🟢 সকল মডস পাম্প ও বাউজার সচল",
+      statusBadge: "সচল",
+      badgeColor: "border-sky-200 bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:border-sky-800 dark:text-sky-300",
+      hotline: "16162",
+      hotlineLabel: "পানির গাড়ি বুকিং ও অভিযোগ",
+      noticeBn: "ঢাকা মহানগরীর ১০টি মডস জোনে সার্বক্ষণিক পাইপলাইন পানি সরবরাহ সচল রয়েছে। কোনো এলাকায় জরুরি পানির গাড়ির প্রয়োজন হলে ১৬১৬২ নম্বরে কল করে বাউজার বুক করুন।",
+      zones: [
+        { name: "মডস জোন ১ (মতিঝিল ও গুলিস্তান)", status: "normal", statusBn: "🟢 পাইপলাইন সচল" },
+        { name: "মডস জোন ২ (ধানমন্ডি ও লালমাটিয়া)", status: "normal", statusBn: "🟢 সরবরাহ স্বাভাবিক" },
+        { name: "মডস জোন ৩ (শান্তিনগর ও কাকরাইল)", status: "normal", statusBn: "🟢 স্বাভাবিক সরবরাহ" },
+        { name: "মডস জোন ৪ (মিরপুর ও শেওড়াপাড়া)", status: "normal", statusBn: "🟢 স্বাভাবিক সঞ্চালন" },
+        { name: "মডস জোন ৫ (ফার্মগেট ও তেজগাঁও)", status: "normal", statusBn: "🟢 স্বাভাবিক সরবরাহ" },
+        { name: "মডস জোন ৬ (উত্তরা সেক্টর ১-১৮)", status: "normal", statusBn: "🟢 সচল ও স্বাভাবিক" },
+        { name: "মডস জোন ৮ (পোস্তগোলা ও জুরাইন)", status: "low", statusBn: "🟡 আংশিক রক্ষণাবেক্ষণ" },
+      ],
+      tipsBn: "পানির গাড়ির সরকারি চার্জ: ৩,০০০ লিটার আবাসিক গাড়ি ৬০০ ৳, ৫,০০০ লিটার ৯০০ ৳। সরাসরি ১৬১৬২ হটলাইনে অর্ডার দিন।",
+    },
+    {
+      id: "lpg-rates",
+      category: "gas",
+      agencyBn: "বিইআরসি নির্ধারিত এলপিজি (LPG) দর",
+      agencyEn: "Official BERC Bottled LPG Rates",
+      serviceType: "এলপিজি সিলিন্ডার সরকারি দর",
+      statusBn: "🟢 সরকারি চলতি মাসের গ্যাজেট কার্যকর",
+      statusBadge: "নির্ধারিত দর",
+      badgeColor: "border-emerald-200 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300",
+      hotline: "16575",
+      hotlineLabel: "ভোক্তা অধিকার অভিযোগ",
+      noticeBn: "বাংলাদেশ এনার্জি রেগুলেটরি কমিশন কর্তৃক গৃহস্থালি এলপিজি সিলিন্ডারের অফিশিয়াল দর নির্ধারিত। কোনো রিটেইলার বাড়তি দাম দাবি করলে ১৬৫৭৫ নম্বরে অভিযোগ জানান।",
+      zones: [
+        { name: "১২ কেজি স্ট্যান্ডার্ড সিলিন্ডার", status: "normal", statusBn: "১,৪৫৫ ৳ (অফিশিয়াল)" },
+        { name: "৫.৫ কেজি ছোট সিলিন্ডার", status: "normal", statusBn: "৬৬৭ ৳ (অফিশিয়াল)" },
+        { name: "১২.৫ কেজি সিলিন্ডার", status: "normal", statusBn: "১,৫১৫ ৳ (অফিশিয়াল)" },
+        { name: "৩৫ কেজি বাণিজ্যিক সিলিন্ডার", status: "normal", statusBn: "৪,২৪৩ ৳ (অফিশিয়াল)" },
+        { name: "৪৫ কেজি বাণিজ্যিক সিলিন্ডার", status: "normal", statusBn: "৫,৪৫৫ ৳ (অফিশিয়াল)" },
+        { name: "অটোগ্যাস (গাড়ি ও সিএনজি)", status: "normal", statusBn: "৬৬.৭৮ ৳ / লিটার" },
+      ],
+      tipsBn: "সিলিন্ডার ক্রয়ের সময় ডিলারের কাছ থেকে সরকারি ক্যাশ মেমো গ্রহণ করুন। মেয়াদোত্তীর্ণ সিলিন্ডার নেওয়া থেকে বিরত থাকুন।",
+    },
+    {
+      id: "ctg-utilities",
+      category: "water",
+      agencyBn: "চট্টগ্রাম ওয়াসা ও কর্ণফুলী গ্যাস",
+      agencyEn: "Chattogram Water & Karnaphuli Gas",
+      serviceType: "চট্টগ্রাম বিভাগীয় সরবরাহ",
+      statusBn: "🟢 মোহরা ট্রিটমেন্ট ও গ্যাস সচল",
+      statusBadge: "সচল",
+      badgeColor: "border-teal-200 bg-teal-50 text-teal-800 dark:bg-teal-950/40 dark:border-teal-800 dark:text-teal-300",
+      hotline: "16161",
+      hotlineLabel: "ওয়াসা পানির গাড়ি (চট্টগ্রাম)",
+      noticeBn: "বন্দরনগরী চট্টগ্রামে কর্ণফুলী ওয়াটার সাপ্লাই ফেইজ-১ ও মোহরা প্ল্যান্ট থেকে পানি সরবরাহ সচল রয়েছে। কর্ণফুলী গ্যাস জরুরি অভিযোগ নম্বর: ১৬৪৯৫।",
+      zones: [
+        { name: "চট্টগ্রাম ওয়াসা পানির গাড়ি", status: "normal", statusBn: "📞 ১৬১৬১ (হটলাইন)" },
+        { name: "কর্ণফুলী গ্যাস (কেজিডিসিএল)", status: "normal", statusBn: "📞 ১৬৪৯৫ (গ্যাস হেল্পলাইন)" },
+        { name: "হালিশহর ও পতেঙ্গা এলাকা", status: "normal", statusBn: "🟢 নিয়মিত সরবরাহ" },
+        { name: "জিইসি, নাসিরাবাদ ও খুলশী", status: "normal", statusBn: "🟢 প্রেশার স্বাভাবিক" },
+      ],
+      tipsBn: "পানিবাহিত রোগ প্রতিরোধে সরবরাহকৃত পানি কমপক্ষে ১০ মিনিট ফুটিয়ে পান করার পরামর্শ দেওয়া হচ্ছে।",
+    },
+  ];
+
   const [nightFilter, setNightFilter] = useState<string>("all");
 
   const NIGHT_ITEMS = [
@@ -372,7 +466,7 @@ export function CityLiveHub() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <section id="city-live-hub" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
       <div className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-7 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 transition-all">
         {/* Header & Clean Segmented Control */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-100 pb-5 dark:border-zinc-800">
@@ -384,16 +478,16 @@ export function CityLiveHub() {
               </span>
             </div>
             <h2 className="text-lg sm:text-2xl font-black text-zinc-900 dark:text-zinc-50 mt-1">
-              {lang === "bn" ? "২৪/৭ জরুরি সেবা, রোড ট্রাফিক ও নাগরিক ৯৯৯" : "24/7 Places, City Traffic & Emergency 999"}
+              {lang === "bn" ? "২৪/৭ জরুরি সেবা, গ্যাস-পানি, ট্রাফিক ও নাগরিক ৯৯৯" : "24/7 Places, Gas & Water, Traffic & Emergency 999"}
             </h2>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               {lang === "bn"
-                ? "মধ্যরাতে খোলা ফার্মেসি ও হাসপাতাল, লাইভ সড়ক পরিস্থিতি ও জরুরি নাগরিক সেবা।"
+                ? "তিতাস গ্যাস প্রেশার, ওয়াসা পানি ও পানির গাড়ি, রাতের ফার্মেসি-হাসপাতাল এবং লাইভ ট্রাফিক।"
                 : "Late-night spots, road conditions & essential urban lifeline."}
             </p>
           </div>
 
-          {/* Clean Segmented Tab Bar (4 Distinct Tabs) */}
+          {/* Clean Segmented Tab Bar (5 Distinct Tabs) */}
           <div className="flex items-center gap-1 bg-zinc-100 p-1.5 rounded-2xl dark:bg-zinc-800 overflow-x-auto scrollbar-none self-start md:self-auto shadow-inner">
             <button
               onClick={() => setActiveTab("night")}
@@ -417,6 +511,18 @@ export function CityLiveHub() {
             >
               <Car className="h-3.5 w-3.5 text-amber-500" />
               <span>{lang === "bn" ? "🚦 লাইভ রোড ট্রাফিক" : "Live Traffic"}</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("gas_water")}
+              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+                activeTab === "gas_water"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
+            >
+              <Droplets className="h-3.5 w-3.5 text-sky-500" />
+              <span>{lang === "bn" ? "🚰 গ্যাস ও পানি লাইভ" : "Gas & Water"}</span>
             </button>
 
             <button
