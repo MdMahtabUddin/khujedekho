@@ -83,8 +83,8 @@ interface EmergencyItem {
 export function CityLiveHub() {
   const { lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<
-    "night" | "utilities" | "traffic" | "gas_water" | "forex" | "gold" | "kitchen" | "fuel" | "holidays" | "emergency" | "notices"
-  >("night");
+    "night" | "utilities" | "traffic" | "gas_water" | "forex" | "gold" | "kitchen" | "fuel" | "holidays" | "emergency" | "notices" | null
+  >(null);
 
   // =========================================================================
   // BANGLADESH CIVIC APIS STATE (FOREX, GOLD, FUEL, KITCHEN, HOLIDAYS)
@@ -686,7 +686,7 @@ export function CityLiveHub() {
         {/* AT-A-GLANCE LIVE PULSE SUMMARY CARDS (ALL 10 CIVIC OPTIONS PREVIEW) */}
         <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 pt-5">
           <button
-            onClick={() => setActiveTab("forex")}
+            onClick={() => setActiveTab(activeTab === "forex" ? null : "forex")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "forex"
                 ? "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 shadow-md ring-2 ring-emerald-500/20 scale-[1.02]"
@@ -706,7 +706,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("gold")}
+            onClick={() => setActiveTab(activeTab === "gold" ? null : "gold")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "gold"
                 ? "border-yellow-500 bg-yellow-50/80 dark:bg-yellow-950/50 shadow-md ring-2 ring-yellow-500/20 scale-[1.02]"
@@ -726,7 +726,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("utilities")}
+            onClick={() => setActiveTab(activeTab === "utilities" || activeTab === "gas_water" ? null : "utilities")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "utilities" || activeTab === "gas_water"
                 ? "border-sky-500 bg-sky-50/80 dark:bg-sky-950/50 shadow-md ring-2 ring-sky-500/20 scale-[1.02]"
@@ -746,7 +746,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("traffic")}
+            onClick={() => setActiveTab(activeTab === "traffic" ? null : "traffic")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "traffic"
                 ? "border-amber-500 bg-amber-50/80 dark:bg-amber-950/50 shadow-md ring-2 ring-amber-500/20 scale-[1.02]"
@@ -766,7 +766,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("night")}
+            onClick={() => setActiveTab(activeTab === "night" ? null : "night")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "night"
                 ? "border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/50 shadow-md ring-2 ring-indigo-500/20 scale-[1.02]"
@@ -786,7 +786,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("kitchen")}
+            onClick={() => setActiveTab(activeTab === "kitchen" ? null : "kitchen")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "kitchen"
                 ? "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 shadow-md ring-2 ring-emerald-500/20 scale-[1.02]"
@@ -808,7 +808,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("fuel")}
+            onClick={() => setActiveTab(activeTab === "fuel" ? null : "fuel")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "fuel"
                 ? "border-teal-500 bg-teal-50/80 dark:bg-teal-950/50 shadow-md ring-2 ring-teal-500/20 scale-[1.02]"
@@ -830,7 +830,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("holidays")}
+            onClick={() => setActiveTab(activeTab === "holidays" ? null : "holidays")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "holidays"
                 ? "border-purple-500 bg-purple-50/80 dark:bg-purple-950/50 shadow-md ring-2 ring-purple-500/20 scale-[1.02]"
@@ -852,7 +852,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("notices")}
+            onClick={() => setActiveTab(activeTab === "notices" ? null : "notices")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "notices"
                 ? "border-blue-500 bg-blue-50/80 dark:bg-blue-950/50 shadow-md ring-2 ring-blue-500/20 scale-[1.02]"
@@ -874,7 +874,7 @@ export function CityLiveHub() {
           </button>
 
           <button
-            onClick={() => setActiveTab("emergency")}
+            onClick={() => setActiveTab(activeTab === "emergency" ? null : "emergency")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "emergency"
                 ? "border-rose-500 bg-rose-50/80 dark:bg-rose-950/50 shadow-md ring-2 ring-rose-500/20 scale-[1.02]"
@@ -893,6 +893,39 @@ export function CityLiveHub() {
             <span className="text-[10px] text-rose-600 font-bold block mt-0.5">টোল-ফ্রি ২৪ ঘণ্টা</span>
           </button>
         </div>
+
+        {/* PROMPT BANNER WHEN NO TAB IS SELECTED YET */}
+        {activeTab === null && (
+          <div className="pt-6 text-center animate-fade-in">
+            <div className="rounded-3xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-850/30 p-8 space-y-2 max-w-xl mx-auto">
+              <Sparkles className="h-6 w-6 text-emerald-600 mx-auto" />
+              <h3 className="text-sm font-black text-zinc-800 dark:text-zinc-200">
+                {lang === "bn" ? "লাইভ নাগরিক সেবা ও সিটি পালস" : "Live City Pulse & Utilities"}
+              </h3>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                {lang === "bn"
+                  ? "উপরের ১০টি নাগরিক সেবার যেকোনো মেনুতে ক্লিক করুন — সাথে সাথে রিয়েল-টাইম তথ্য, চার্ট ও হেল্পলাইন খুলে যাবে।"
+                  : "Click on any of the 10 civic service cards above to view live information, rates and helplines."}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* TOP COLLAPSE CONTROL BAR WHEN A TAB IS ACTIVE */}
+        {activeTab !== null && (
+          <div className="pt-5 flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800 pb-2">
+            <span className="text-xs font-bold text-zinc-500 flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>{lang === "bn" ? "নির্বাচিত সেবার বিস্তারিত বিবরণ প্রদর্শিত হচ্ছে" : "Displaying detailed view"}</span>
+            </span>
+            <button
+              onClick={() => setActiveTab(null)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
+            >
+              <span>{lang === "bn" ? "✕ বন্ধ করুন" : "✕ Close Details"}</span>
+            </button>
+          </div>
+        )}
 
         {/* TAB 2: NIGHT OWL & 24/7 ESSENTIALS */}
         {/* ============================================================== */}
