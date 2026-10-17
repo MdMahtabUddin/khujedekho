@@ -19,10 +19,6 @@ import {
   Flame,
   ShieldCheck,
   Building,
-  Zap,
-  DollarSign,
-  HeartPulse,
-  Truck,
   Droplet,
   Compass,
 } from "lucide-react";
@@ -199,105 +195,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       <div className="absolute top-1/4 left-1/10 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none animate-pulse-glow" />
       <div className="absolute bottom-1/4 right-1/10 w-80 h-80 rounded-full bg-teal-500/20 blur-3xl pointer-events-none animate-pulse-glow" />
 
-      {/* ========================================================= */}
-      {/* 4 FLOATING CIVIC LIFELINE PODS (DESKTOP XL+)               */}
-      {/* ========================================================= */}
 
-      {/* 1. Left Top: ⚡ বিদ্যুৎ ও লোডশেডিং রাডার */}
-      <div className="hidden xl:flex absolute left-4 2xl:left-8 top-[18%] flex-col gap-1.5 rounded-2xl bg-white/10 dark:bg-zinc-900/70 backdrop-blur-md border border-amber-400/40 p-3.5 shadow-2xl text-left animate-float z-20 max-w-[215px] hover:scale-105 transition-all group">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
-          <span className="text-[10px] font-black text-amber-300 uppercase tracking-wider flex items-center gap-1">
-            <Zap className="h-3 w-3" />
-            <span>লাইভ গ্রিড টেলিমেট্রি</span>
-          </span>
-        </div>
-        <p className="text-xs font-black text-white group-hover:text-amber-300 transition-colors">
-          বিদ্যুৎ ও লোডশেডিং
-        </p>
-        <p className="text-[10px] text-amber-100/90 leading-tight">
-          ডেসকো ও ডিপিডিসি • পিক ১৪,৮৫০ MW
-        </p>
-        <Link
-          href="/electricity"
-          className="text-[10px] font-bold text-amber-300 hover:underline inline-flex items-center gap-0.5 pt-1"
-        >
-          <span>গ্রিড স্ট্যাটাস চেক করুন</span>
-          <ArrowRight className="h-2.5 w-2.5" />
-        </Link>
-      </div>
-
-      {/* 2. Left Bottom: 💱 মুদ্রা ও সরকারি রেমিট্যান্স বোনাস */}
-      <div className="hidden xl:flex absolute left-4 2xl:left-8 top-[55%] flex-col gap-1.5 rounded-2xl bg-white/10 dark:bg-zinc-900/70 backdrop-blur-md border border-emerald-400/40 p-3.5 shadow-2xl text-left animate-float-delayed z-20 max-w-[215px] hover:scale-105 transition-all group">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[10px] font-black text-emerald-300 uppercase tracking-wider flex items-center gap-1">
-            <DollarSign className="h-3 w-3" />
-            <span>+২.৫% সরকারি প্রণোদনা</span>
-          </span>
-        </div>
-        <p className="text-xs font-black text-white group-hover:text-emerald-300 transition-colors">
-          ডলার ও রেমিট্যান্স দর
-        </p>
-        <p className="text-[10px] text-emerald-100/90 leading-tight">
-          USD ৳১২২.৫০ • রিয়াল ৳৩২.৬০
-        </p>
-        <Link
-          href="/forex"
-          className="text-[10px] font-bold text-emerald-300 hover:underline inline-flex items-center gap-0.5 pt-1"
-        >
-          <span>লাইভ ব্যাংক রেট দেখুন</span>
-          <ArrowRight className="h-2.5 w-2.5" />
-        </Link>
-      </div>
-
-      {/* 3. Right Top: 🩸 জরুরি রক্তদাতা ও আইসিইউ বেড */}
-      <div className="hidden xl:flex absolute right-4 2xl:right-8 top-[18%] flex-col gap-1.5 rounded-2xl bg-white/10 dark:bg-zinc-900/70 backdrop-blur-md border border-rose-400/40 p-3.5 shadow-2xl text-left animate-float z-20 max-w-[215px] hover:scale-105 transition-all group">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-rose-400 animate-ping" />
-          <span className="text-[10px] font-black text-rose-300 uppercase tracking-wider flex items-center gap-1">
-            <HeartPulse className="h-3 w-3" />
-            <span>জরুরি জীবনরক্ষা</span>
-          </span>
-        </div>
-        <p className="text-xs font-black text-white group-hover:text-rose-300 transition-colors">
-          রক্তদাতা ও আইসিইউ
-        </p>
-        <p className="text-[10px] text-rose-100/90 leading-tight">
-          A+, B+, O+ রক্তদাতা • আইসিইউ বেড
-        </p>
-        <Link
-          href="/blood"
-          className="text-[10px] font-bold text-rose-300 hover:underline inline-flex items-center gap-0.5 pt-1"
-        >
-          <span>নিকটস্থ রক্তদাতা খুঁজুন</span>
-          <ArrowRight className="h-2.5 w-2.5" />
-        </Link>
-      </div>
-
-      {/* 4. Right Bottom: 🚚 টিসিবি ট্রাক সেল ও সাশ্রয়ী নিত্যপণ্য */}
-      <div className="hidden xl:flex absolute right-4 2xl:right-8 top-[55%] flex-col gap-1.5 rounded-2xl bg-white/10 dark:bg-zinc-900/70 backdrop-blur-md border border-cyan-400/40 p-3.5 shadow-2xl text-left animate-float-delayed z-20 max-w-[215px] hover:scale-105 transition-all group">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-          <span className="text-[10px] font-black text-cyan-300 uppercase tracking-wider flex items-center gap-1">
-            <Truck className="h-3 w-3" />
-            <span>সাশ্রয় ২৫-৩৫৳ প্রতি কেজি</span>
-          </span>
-        </div>
-        <p className="text-xs font-black text-white group-hover:text-cyan-300 transition-colors">
-          টিসিবি ট্রাক সেল পয়েন্ট
-        </p>
-        <p className="text-[10px] text-cyan-100/90 leading-tight">
-          সয়াবিন তেল, চিনি ও মসুর ডাল
-        </p>
-        <Link
-          href="/tcb-trucks"
-          className="text-[10px] font-bold text-cyan-300 hover:underline inline-flex items-center gap-0.5 pt-1"
-        >
-          <span>ট্রাকের লাইভ পয়েন্ট দেখুন</span>
-          <ArrowRight className="h-2.5 w-2.5" />
-        </Link>
-      </div>
 
       {/* ========================================================= */}
       {/* MAIN HERO CONTENT & SEARCH BOX                           */}
