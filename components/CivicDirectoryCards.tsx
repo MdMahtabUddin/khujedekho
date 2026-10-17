@@ -1,7 +1,7 @@
 // components/CivicDirectoryCards.tsx - Modern Civic & Transit Quick Hub
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "./LanguageContext";
 import {
@@ -20,31 +20,24 @@ import {
   Clock,
   Compass,
   Radio,
-  Droplets
+  Droplets,
+  Store,
 } from "lucide-react";
 
 export function CivicDirectoryCards() {
   const { lang } = useLanguage();
+  const [todayNameBn, setTodayNameBn] = useState<string>("মঙ্গলবার");
+  const [todayNameEn, setTodayNameEn] = useState<string>("Tuesday");
+
+  useEffect(() => {
+    const daysBn = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+    const daysEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const dayIdx = new Date().getDay();
+    setTodayNameBn(daysBn[dayIdx]);
+    setTodayNameEn(daysEn[dayIdx]);
+  }, []);
 
   const DIRECTORY_SERVICES = [
-    {
-      id: "live-tracking",
-      titleBn: "বাংলাদেশ লাইভ ট্র্যাকিং হাব",
-      titleEn: "Central Live Tracking Hub",
-      tagBn: "🔴 ৯টি লাইভ সার্ভিস",
-      tagEn: "9 Live Trackers",
-      descBn: "মেট্রোরেল, ট্রেন, ফ্লাইট, বাস, পাটুরিয়া ফেরিঘাট, পদ্মা সেতু টোল ও সিএনজি গ্যাস রেশনিংয়ের একক লাইভ ড্যাশবোর্ড।",
-      descEn: "Live tracking command center for Dhaka Metro, Trains, Flights, Buses, Ferry queues & CNG rationing.",
-      href: "/live-tracking",
-      badgeColor: "bg-rose-500/10 text-rose-700 border-rose-300/60 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
-      accentBg: "from-rose-500/15 via-teal-500/10 to-emerald-500/10",
-      borderHover: "hover:border-rose-400 dark:hover:border-rose-600",
-      iconBg: "bg-gradient-to-tr from-rose-600 to-teal-700 text-white shadow-md shadow-rose-600/20",
-      icon: <Radio className="h-5 w-5 animate-pulse" />,
-      actionTextBn: "লাইভ ট্র্যাকিং হাব খুলুন",
-      actionTextEn: "Open Live Hub",
-      isLive: true,
-    },
     {
       id: "flights",
       titleBn: "ফ্লাইট শিডিউল ও টিকিট ভাড়া",
@@ -172,24 +165,6 @@ export function CivicDirectoryCards() {
       isLive: true,
     },
     {
-      id: "markets",
-      titleBn: "মার্কেট ও সাপ্তাহিক বন্ধের দিন",
-      titleEn: "Market Holidays & Hours",
-      tagBn: "সাপ্তাহিক শিডিউল",
-      tagEn: "Weekly Holidays",
-      descBn: "নিউমার্কেট, বসুন্ধরা সিটি, যমুনা ফিউচার পার্ক ও মৌচাকসহ এলাকার কাঁচাবাজার ও শপিং মলের ছুটির তালিকা।",
-      descEn: "Weekly half-day and full-day closing schedules for markets & shopping malls across Dhaka.",
-      href: "/market-holidays",
-      badgeColor: "bg-purple-500/10 text-purple-700 border-purple-300/60 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
-      accentBg: "from-purple-500/10 to-pink-500/5",
-      borderHover: "hover:border-purple-400 dark:hover:border-purple-600",
-      iconBg: "bg-gradient-to-tr from-purple-600 to-pink-600 text-white",
-      icon: <ShoppingCart className="h-5 w-5" />,
-      actionTextBn: "ছুটির দিন দেখুন",
-      actionTextEn: "Check Market Days",
-      isLive: false,
-    },
-    {
       id: "gov",
       titleBn: "ই-পাসপোর্ট ও সরকারি সেবা ফি",
       titleEn: "E-Passport & Govt Fees",
@@ -208,6 +183,100 @@ export function CivicDirectoryCards() {
       isLive: false,
     },
   ];
+
+  const FEATURED_MARKETS = [
+    {
+      id: "bashundhara",
+      nameBn: "বসুন্ধরা সিটি শপিং মল",
+      nameEn: "Bashundhara City Mall",
+      areaBn: "পান্থপথ, ঢাকা",
+      areaEn: "Panthapath, Dhaka",
+      offDay: "বুধবার পূর্ণদিবস (বৃহস্পতি অর্ধদিবস)",
+      famousForBn: "২৫০০+ দোকান, স্টার সিনেপ্লেক্স ও মোবাইল মার্কেট",
+      famousForEn: "2500+ shops, Cineplex & gadgets",
+      isOffToday: todayNameBn === "বুধবার",
+      isHalfDayToday: todayNameBn === "বৃহস্পতিবার",
+    },
+    {
+      id: "newmarket",
+      nameBn: "নিউমার্কেট ও গাউছিয়া মার্কেট",
+      nameEn: "New Market & Gawsia",
+      areaBn: "আজিমপুর ও ধানমন্ডি",
+      areaEn: "Azimpur & Dhanmondi",
+      offDay: "মঙ্গলবার পূর্ণদিবস (বুধবার অর্ধদিবস)",
+      famousForBn: "পোশাক, থান কাপড়, জুয়েলারি ও ঐতিহ্যবাহী শাড়ি",
+      famousForEn: "Clothing, fabrics, jewelry & sarees",
+      isOffToday: todayNameBn === "মঙ্গলবার",
+      isHalfDayToday: todayNameBn === "বুধবার",
+    },
+    {
+      id: "jamuna",
+      nameBn: "যমুনা ফিউচার পার্ক",
+      nameEn: "Jamuna Future Park",
+      areaBn: "প্রগতি সরণি, কুড়িল",
+      areaEn: "Progoti Sarani, Kuril",
+      offDay: "বুধবার পূর্ণদিবস",
+      famousForBn: "দেশের সর্ববৃহৎ মেগা শপিং ও থিম পার্ক",
+      famousForEn: "Largest mega shopping & theme park",
+      isOffToday: todayNameBn === "বুধবার",
+      isHalfDayToday: false,
+    },
+    {
+      id: "mouchak",
+      nameBn: "মৌচাক ও ফরচুন শপিং মল",
+      nameEn: "Mouchak & Fortune Mall",
+      areaBn: "মালিবাগ ও সিদ্ধেশ্বরী",
+      areaEn: "Malibagh & Siddheshwari",
+      offDay: "বৃহস্পতিবার পূর্ণদিবস",
+      famousForBn: "স্বর্ণালঙ্কার, বেনারসি শাড়ি ও কসমেটিকস",
+      famousForEn: "Gold jewelry, sarees & cosmetics",
+      isOffToday: todayNameBn === "বৃহস্পতিবার",
+      isHalfDayToday: false,
+    },
+    {
+      id: "eastern",
+      nameBn: "ইস্টার্ন প্লাজা ও মোতালেব প্লাজা",
+      nameEn: "Eastern & Motalib Plaza",
+      areaBn: "হাতিরপুল, ঢাকা",
+      areaEn: "Hatirpool, Dhaka",
+      offDay: "বুধবার পূর্ণদিবস (বৃহস্পতি অর্ধদিবস)",
+      famousForBn: "মোবাইল পাইকারি পার্টস ও লেডিস ফ্যাশন",
+      famousForEn: "Wholesale mobile parts & fashion",
+      isOffToday: todayNameBn === "বুধবার",
+      isHalfDayToday: todayNameBn === "বৃহস্পতিবার",
+    },
+    {
+      id: "baitul",
+      nameBn: "বায়তুল মোকাররম ও স্টেডিয়াম মার্কেট",
+      nameEn: "Baitul Mukarram & Stadium",
+      areaBn: "পল্টন ও গুলিস্তান",
+      areaEn: "Paltan & Gulistan",
+      offDay: "শুক্রবার পূর্ণদিবস",
+      famousForBn: "ঘড়ি, ইলেকট্রনিক্স, আতর ও খেলাধুলার সামগ্রী",
+      famousForEn: "Watches, electronics & sports goods",
+      isOffToday: todayNameBn === "শুক্রবার",
+      isHalfDayToday: false,
+    },
+  ];
+
+  const getMarketStatus = (m: (typeof FEATURED_MARKETS)[0]) => {
+    if (m.isOffToday) {
+      return {
+        statusText: lang === "bn" ? "🔴 আজ পূর্ণদিবস বন্ধ" : "🔴 Closed Today",
+        statusColor: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
+      };
+    }
+    if (m.isHalfDayToday) {
+      return {
+        statusText: lang === "bn" ? "🟡 আজ অর্ধদিবস বন্ধ" : "🟡 Half-Day Today",
+        statusColor: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+      };
+    }
+    return {
+      statusText: lang === "bn" ? "🟢 আজ খোলা" : "🟢 Open Today",
+      statusColor: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+    };
+  };
 
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -299,6 +368,119 @@ export function CivicDirectoryCards() {
             </div>
           </Link>
         ))}
+      </div>
+
+      {/* 2. DEDICATED PREMIER MARKET HOLIDAYS & WEEKLY OFF-DAY SHOWCASE */}
+      <div className="mt-5 rounded-3xl border border-purple-200/90 dark:border-purple-900/60 bg-gradient-to-br from-purple-50/70 via-white to-pink-50/50 dark:from-zinc-900 dark:via-zinc-900 dark:to-purple-950/30 p-5 sm:p-7 shadow-xs relative overflow-hidden">
+        {/* Glow accent */}
+        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-purple-100 dark:border-zinc-800 relative z-10">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-purple-600/20">
+              <Store className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-black uppercase tracking-wider text-purple-700 bg-purple-100 dark:bg-purple-950 dark:text-purple-300 px-2.5 py-0.5 rounded-full border border-purple-200/60 dark:border-purple-800">
+                  {lang === "bn" ? "সাপ্তাহিক বন্ধের দিন" : "Weekly Off-Days"}
+                </span>
+                <span className="flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400">
+                  <span className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
+                  {lang === "bn" ? `আজ ${todayNameBn}` : `Today is ${todayNameEn}`}
+                </span>
+              </div>
+              <h3 className="text-base sm:text-xl font-black text-zinc-900 dark:text-zinc-100 mt-1">
+                {lang === "bn" ? "ঢাকার মার্কেট ও শপিং মলের সাপ্তাহিক ছুটির লাইভ গাইড" : "Dhaka Markets & Shopping Malls Weekly Holiday Guide"}
+              </h3>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                {lang === "bn"
+                  ? "কেনাকাটা করতে বের হওয়ার আগে দেখে নিন আজ এবং সপ্তাহের কোন দিন কোন মার্কেট খোলা বা বন্ধ থাকে।"
+                  : "Check today's real-time open/closed status and weekly schedules before shopping."}
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/market-holidays"
+            className="self-start md:self-auto inline-flex items-center gap-1.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 text-xs font-black transition-all shadow-xs shrink-0"
+          >
+            <span>{lang === "bn" ? "সকল মার্কেট ছুটির তালিকা" : "Full Market Directory"}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        {/* 6 Featured Top Markets Status Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-5 relative z-10">
+          {FEATURED_MARKETS.map((m) => {
+            const status = getMarketStatus(m);
+            return (
+              <Link
+                key={m.id}
+                href="/market-holidays"
+                className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-855 p-4 hover:border-purple-300 dark:hover:border-purple-700 hover:shadow-md transition-all flex flex-col justify-between group"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                        {lang === "bn" ? m.nameBn : m.nameEn}
+                      </h4>
+                      <span className="text-[11px] text-zinc-400 block mt-0.5">
+                        📍 {lang === "bn" ? m.areaBn : m.areaEn}
+                      </span>
+                    </div>
+                    <span className={`text-[10px] font-black px-2.5 py-1 rounded-full border whitespace-nowrap shrink-0 shadow-2xs ${status.statusColor}`}>
+                      {status.statusText}
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-1">
+                    🛍️ {lang === "bn" ? m.famousForBn : m.famousForEn}
+                  </p>
+                </div>
+
+                <div className="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs">
+                  <span className="font-medium text-purple-700 dark:text-purple-300 text-[11px]">
+                    ছুটি: <strong>{m.offDay}</strong>
+                  </span>
+                  <span className="text-[11px] font-bold text-zinc-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 flex items-center gap-0.5 transition-colors">
+                    সময়সূচি <ChevronRight className="h-3 w-3" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Quick Filter Pill Footer */}
+        <div className="mt-4 pt-3.5 border-t border-purple-100/80 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs relative z-10">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-[11px] font-bold text-zinc-500 mr-1">বারভিত্তিক সরাসরি দেখুন:</span>
+            {[
+              { day: "মঙ্গলবার", label: "মঙ্গলবার (নিউমার্কেট)" },
+              { day: "বুধবার", label: "বুধবার (বসুন্ধরা ও যমুনা)" },
+              { day: "বৃহস্পতিবার", label: "বৃহস্পতিবার (মৌচাক)" },
+              { day: "শুক্রবার", label: "শুক্রবার (বায়তুল মোকাররম)" },
+              { day: "রবিবার", label: "রবিবার (স্টেডিয়াম মার্কেট)" },
+            ].map((p, idx) => (
+              <Link
+                key={idx}
+                href="/market-holidays"
+                className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 dark:hover:bg-purple-900 border border-purple-200/50 dark:border-purple-800 transition-colors"
+              >
+                {p.label}
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            href="/market-holidays"
+            className="text-[11px] font-black text-purple-700 dark:text-purple-300 hover:underline flex items-center gap-1 shrink-0"
+          >
+            <span>৫০+ মার্কেটের পূর্ণাঙ্গ শিডিউল</span>
+            <ChevronRight className="h-3 w-3" />
+          </Link>
+        </div>
       </div>
     </section>
   );
