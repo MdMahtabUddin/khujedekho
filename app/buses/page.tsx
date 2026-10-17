@@ -1,27 +1,18 @@
-// app/buses/page.tsx - Ultra-Premium Animated Bangladesh Bus Transit & Live Tracking Guide
+// app/buses/page.tsx - Bangladesh Intercity Express Bus Transit & Highway Hub
 "use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import {
-  DHAKA_DETAILED_BUS_ROUTES,
-  DhakaBusRoute,
-} from "@/lib/dhakaBusTrafficData";
-import {
   BANGLADESH_LONG_ROUTE_BUSES,
   LongRouteBus,
 } from "@/lib/longRouteBusData";
 import {
-  DHAKA_KEY_CORRIDORS,
+  BANGLADESH_HIGHWAY_CORRIDORS,
   getLiveBusStatus,
-  LiveBusTrackingState,
-  getRouteActiveFleet,
-  getNearestFleetBus,
-  ActiveFleetBusUnit,
-  RouteFleetStatus,
 } from "@/lib/busLiveTracking";
-import { bangladeshTollFacilities, TollFacility } from "@/lib/bridgeTollsData";
+import { bangladeshTollFacilities } from "@/lib/bridgeTollsData";
 import {
   TOLL_PLAZAS_LIVE,
 } from "@/lib/expresswayTollLive";
@@ -31,36 +22,25 @@ import {
   Search,
   MapPin,
   ArrowRight,
-  Sparkles,
-  Navigation,
   Clock,
   ExternalLink,
   Phone,
   Ticket,
-  ShieldCheck,
   Building,
   Radio,
   Gauge,
-  Zap,
-  CheckCircle2,
-  AlertCircle,
-  GraduationCap,
   FileText,
-  Compass,
   X,
   ChevronRight,
-  Flame,
-  RefreshCw,
-  Users,
-  SlidersHorizontal,
   Coins,
   Timer,
   ShieldAlert,
+  Sparkles,
 } from "lucide-react";
 
 export default function BusRoutesPage() {
   const { lang } = useLanguage();
-  const [activeTab, setActiveTab] = useState<"live_tracking" | "city" | "long_route" | "tolls" | "student_fares">("live_tracking");
+  const [activeTab, setActiveTab] = useState<"long_route" | "live_tracking" | "tolls" | "terminals_fares">("long_route");
 
   // Tolls & Expressway State
   const [tollSubTab, setTollSubTab] = useState<"toll-live" | "rate-chart">("toll-live");
@@ -76,12 +56,12 @@ export default function BusRoutesPage() {
       const tab = params.get("tab");
       if (tab === "tolls" || tab === "toll") {
         setActiveTab("tolls");
-      } else if (tab === "city") {
-        setActiveTab("city");
-      } else if (tab === "long_route" || tab === "highway") {
+      } else if (tab === "live_tracking" || tab === "live" || tab === "tracking") {
+        setActiveTab("live_tracking");
+      } else if (tab === "terminals" || tab === "fares" || tab === "student_fares") {
+        setActiveTab("terminals_fares");
+      } else {
         setActiveTab("long_route");
-      } else if (tab === "student_fares") {
-        setActiveTab("student_fares");
       }
     }
   }, []);
@@ -110,73 +90,12 @@ export default function BusRoutesPage() {
     return () => clearInterval(interval);
   }, [lang]);
 
-  // Multi-bus Active Fleet Tracking State (Dhaka City)
-  const [selectedFleetRouteId, setSelectedFleetRouteId] = useState<string>("bus-raida");
-  const [fleetDirectionFilter, setFleetDirectionFilter] = useState<"ALL" | "UP" | "DOWN">("ALL");
-  const [commuterTargetStop, setCommuterTargetStop] = useState<string>("");
-  const [fleetRefreshTick, setFleetRefreshTick] = useState<number>(0);
-  const [isRefreshingFleet, setIsRefreshingFleet] = useState<boolean>(false);
-
-  // Periodic Fleet Update (Simulates live GPS feed every 4 seconds)
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setFleetRefreshTick((prev) => prev + 1);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleManualFleetRefresh = () => {
-    setIsRefreshingFleet(true);
-    setFleetRefreshTick((prev) => prev + 1);
-    setTimeout(() => setIsRefreshingFleet(false), 500);
-  };
-
-  // City Bus State & Smart Route Finder
-  const [fromQuery, setFromQuery] = useState("");
-  const [toQuery, setToQuery] = useState("");
-  const [selectedBusModal, setSelectedBusModal] = useState<DhakaBusRoute | null>(null);
-
-  // Long Route State
+  // Intercity Route Filters
   const [longRouteSearch, setLongRouteSearch] = useState("");
   const [selectedDivision, setSelectedDivision] = useState("all");
+  const [selectedCoachType, setSelectedCoachType] = useState("all");
   const [selectedLongBusModal, setSelectedLongBusModal] = useState<LongRouteBus | null>(null);
 
-  // Live tracking active filter
-  const [liveFilter, setLiveFilter] = useState<"all" | "long" | "city">("all");
-
-  const quickStops = [
-    { bn: "মিরপুর ১০", en: "Mirpur 10" },
-    { bn: "ফার্মগেট", en: "Farmgate" },
-    { bn: "উত্তরা", en: "Uttara" },
-    { bn: "শাহবাগ", en: "Shahbagh" },
-    { bn: "মতিঝিল", en: "Motijheel" },
-    { bn: "ধানমন্ডি", en: "Dhanmondi" },
-    { bn: "বাড্ডা", en: "Badda" },
-    { bn: "যাত্রাবাড়ী", en: "Jatrabari" },
-    { bn: "মোহাম্মদপুর", en: "Mohammadpur" },
-    { bn: "বিমানবন্দর", en: "Airport" },
-  ];
-
-  // City Bus Filter
-  const filteredCityBuses = DHAKA_DETAILED_BUS_ROUTES.filter((bus) => {
-    const f = fromQuery.toLowerCase().trim();
-    const t = toQuery.toLowerCase().trim();
-    const allText = (
-      bus.nameBn +
-      " " +
-      bus.nameEn +
-      " " +
-      bus.routeViaBn +
-      " " +
-      bus.stopsBn.join(" ")
-    ).toLowerCase();
-
-    const hasFrom = !f || allText.includes(f);
-    const hasTo = !t || allText.includes(t);
-    return hasFrom && hasTo;
-  });
-
-  // Long Route Filter
   const longRouteDivisions = [
     { id: "all", bn: "সকল বিভাগ", en: "All Divisions" },
     { id: "চট্টগ্রাম", bn: "চট্টগ্রাম", en: "Chattogram" },
@@ -185,11 +104,29 @@ export default function BusRoutesPage() {
     { id: "খুলনা", bn: "খুলনা", en: "Khulna" },
     { id: "বরিশাল", bn: "বরিশাল", en: "Barishal" },
     { id: "রংপুর", bn: "রংপুর", en: "Rangpur" },
+    { id: "ময়মনসিংহ", bn: "ময়মনসিংহ", en: "Mymensingh" },
     { id: "ঢাকা", bn: "ঢাকা", en: "Dhaka" },
+  ];
+
+  const coachTypeFilters = [
+    { id: "all", bn: "সকল ক্যাটাগরি", en: "All Classes" },
+    { id: "sleeper", bn: "স্লিপার কোচ", en: "Sleeper Coach" },
+    { id: "multiaxle", bn: "মাল্টি-অ্যাক্সেল স্ক্যানিয়া", en: "Multi-Axle Scania" },
+    { id: "ac", bn: "এসি বিজনেস ক্লাস", en: "AC Business" },
+    { id: "nonac", bn: "নন-এসি চেয়ার কোচ", en: "Non-AC" },
   ];
 
   const filteredLongBuses = BANGLADESH_LONG_ROUTE_BUSES.filter((b) => {
     if (selectedDivision !== "all" && b.divisionBn !== selectedDivision) return false;
+
+    if (selectedCoachType !== "all") {
+      const coachText = b.coachTypes.map((c) => c.typeBn + " " + c.typeEn + " " + c.vehicleModel).join(" ").toLowerCase();
+      if (selectedCoachType === "sleeper" && !coachText.includes("স্লিপার") && !coachText.includes("sleeper")) return false;
+      if (selectedCoachType === "multiaxle" && !coachText.includes("মাল্টি-অ্যাক্সেল") && !coachText.includes("scania") && !coachText.includes("multi-axle")) return false;
+      if (selectedCoachType === "ac" && !coachText.includes("এসি") && !coachText.includes("ac")) return false;
+      if (selectedCoachType === "nonac" && !coachText.includes("নন-এসি") && !coachText.includes("non-ac") && !coachText.includes("চেয়ার")) return false;
+    }
+
     if (longRouteSearch.trim()) {
       const q = longRouteSearch.toLowerCase();
       return (
@@ -207,25 +144,6 @@ export default function BusRoutesPage() {
     return true;
   });
 
-  // Active Fleet calculations for Dhaka City multi-bus live monitoring
-  const currentFleetRoute =
-    DHAKA_DETAILED_BUS_ROUTES.find((r) => r.id === selectedFleetRouteId) ||
-    DHAKA_DETAILED_BUS_ROUTES[0];
-  const activeFleetData = getRouteActiveFleet(currentFleetRoute);
-
-  const nearestBusResult = commuterTargetStop
-    ? getNearestFleetBus(
-        activeFleetData,
-        commuterTargetStop,
-        fleetDirectionFilter === "ALL" ? undefined : fleetDirectionFilter
-      )
-    : null;
-
-  const displayedFleetUnits = activeFleetData.activeUnits.filter((u) => {
-    if (fleetDirectionFilter === "ALL") return true;
-    return u.direction === fleetDirectionFilter;
-  });
-
   return (
     <div className="min-h-screen bg-zinc-50 pb-24 dark:bg-zinc-950 font-sans">
       {/* 1. TOP HEADER & BREADCRUMB */}
@@ -240,7 +158,7 @@ export default function BusRoutesPage() {
               <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
             </Link>
 
-            {/* Live Clock & Radar Status */}
+            {/* Live Clock & Highway Telemetry Status */}
             <div className="flex items-center gap-2 self-start sm:self-auto">
               <span className="flex h-2 w-2 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -251,30 +169,41 @@ export default function BusRoutesPage() {
               </span>
               <span className="text-zinc-300 dark:text-zinc-700">•</span>
               <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-black uppercase">
-                {lang === "bn" ? "লাইভ ট্রানজিট সক্রিয়" : "Live Transit Active"}
+                {lang === "bn" ? "হাইওয়ে ট্রানজিট সক্রিয়" : "Highway Transit Active"}
               </span>
             </div>
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-500/20">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-500/20">
                 <Bus className="h-6 w-6" />
               </div>
               <div>
                 <h1 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
-                  {lang === "bn" ? "বাংলাদেশ বাস ট্রানজিট, দূরপাল্লার কোচ ও টোল হাব" : "Bangladesh Transit, Highway Buses & Tolls Hub"}
+                  {lang === "bn" ? "বাংলাদেশ দূরপাল্লার বাস ও এক্সপ্রেসওয়ে হাব" : "Bangladesh Intercity Express Bus & Toll Hub"}
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
                   {lang === "bn"
-                    ? "রিয়েল-টাইম বাস ট্র্যাকিং, ঢাকা সিটি ও দূরপাল্লার রুট এবং পদ্মা ও যমুনা সেতু টোল প্লাজা।"
-                    : "Real-time bus tracking, city & highway routes and bridge toll plazas in one unified place."}
+                    ? "সকল বিভাগের দূরপাল্লার বাস, লাইভ হাইওয়ে ট্র্যাকিং, কাউন্টার ফোন নম্বর ও পদ্মা-যমুনা সেতু টোল প্লাজা।"
+                    : "Inter-district express coaches, highway live tracking, terminal counters directory & bridge toll queues."}
                 </p>
               </div>
             </div>
 
-            {/* 5 PRIMARY NAVIGATION TABS */}
+            {/* 4 PRIMARY NAVIGATION TABS (NO LOCAL BUSES) */}
             <div className="flex items-center gap-1 rounded-2xl bg-zinc-100 dark:bg-zinc-800 p-1 overflow-x-auto scrollbar-none border border-zinc-200 dark:border-zinc-700">
+              <button
+                onClick={() => setActiveTab("long_route")}
+                className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition-all whitespace-nowrap cursor-pointer ${
+                  activeTab === "long_route"
+                    ? "bg-indigo-600 text-white shadow-sm"
+                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"
+                }`}
+              >
+                <span>🛣️ {lang === "bn" ? "দূরপাল্লার সকল বাস ও রুট" : "Intercity Buses & Routes"}</span>
+              </button>
+
               <button
                 onClick={() => setActiveTab("live_tracking")}
                 className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition-all whitespace-nowrap cursor-pointer ${
@@ -284,29 +213,7 @@ export default function BusRoutesPage() {
                 }`}
               >
                 <Radio className="h-3.5 w-3.5 animate-pulse" />
-                <span>{lang === "bn" ? "🔴 লাইভ বাস ট্র্যাকিং" : "🔴 Live Tracking"}</span>
-              </button>
-
-              <button
-                onClick={() => setActiveTab("city")}
-                className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition-all whitespace-nowrap cursor-pointer ${
-                  activeTab === "city"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"
-                }`}
-              >
-                <span>🏙️ {lang === "bn" ? `ঢাকা লোকাল বাস (${DHAKA_DETAILED_BUS_ROUTES.length}টি)` : `Dhaka Local (${DHAKA_DETAILED_BUS_ROUTES.length})`}</span>
-              </button>
-
-              <button
-                onClick={() => setActiveTab("long_route")}
-                className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition-all whitespace-nowrap cursor-pointer ${
-                  activeTab === "long_route"
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"
-                }`}
-              >
-                <span>🛣️ {lang === "bn" ? "দূরপাল্লার এক্সপ্রেস বাস" : "Inter-District Coaches"}</span>
+                <span>{lang === "bn" ? "🔴 হাইওয়ে বাস লাইভ ট্র্যাকিং" : "🔴 Highway Live Radar"}</span>
               </button>
 
               <button
@@ -318,19 +225,19 @@ export default function BusRoutesPage() {
                 }`}
               >
                 <Coins className="h-3.5 w-3.5 text-amber-300" />
-                <span>🌉 {lang === "bn" ? "সেতু ও এক্সপ্রেসওয়ে টোল" : "Bridge & Toll Plazas"}</span>
+                <span>🌉 {lang === "bn" ? "সেতু ও এক্সপ্রেসওয়ে টোল" : "Bridge & Expressway Tolls"}</span>
               </button>
 
               <button
-                onClick={() => setActiveTab("student_fares")}
+                onClick={() => setActiveTab("terminals_fares")}
                 className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition-all whitespace-nowrap cursor-pointer ${
-                  activeTab === "student_fares"
+                  activeTab === "terminals_fares"
                     ? "bg-emerald-600 text-white shadow-sm"
                     : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"
                 }`}
               >
-                <GraduationCap className="h-3.5 w-3.5" />
-                <span>{lang === "bn" ? "হাফ পাস ও বিআরটিএ চার্ট" : "Half-Pass & Fares"}</span>
+                <Building className="h-3.5 w-3.5" />
+                <span>{lang === "bn" ? "টার্মিনাল ও বিআরটিএ চার্ট" : "Terminals & BRTA Fares"}</span>
               </button>
             </div>
           </div>
@@ -339,194 +246,296 @@ export default function BusRoutesPage() {
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* ========================================================= */}
-        {/* TAB 1: LIVE BUS TRACKING RADAR & HIGHWAY CORRIDORS */}
+        {/* TAB 1: ALL INTERCITY BUSES & ROUTES DIRECTORY */}
         {/* ========================================================= */}
-        {activeTab === "live_tracking" && (
+        {activeTab === "long_route" && (
           <div className="space-y-6">
-            {/* SMART ROUTE FINDER IN LIVE TRACKING (FROM/TO INPUTS ONLY) */}
-            <div className="rounded-3xl border border-blue-200/90 bg-gradient-to-br from-blue-50/80 via-white to-indigo-50/50 p-5 sm:p-6 dark:border-blue-900/50 dark:bg-zinc-900 shadow-sm space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-100 dark:border-zinc-800 pb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-600/25">
-                    <Search className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="text-base sm:text-lg font-black text-blue-950 dark:text-zinc-100">
-                      {lang === "bn" ? "কোন বাসে কোথায় যাবেন? (স্মার্ট রুট ফাইন্ডার)" : "Which Bus to Take? (Smart Route Finder)"}
-                    </h2>
-                    <p className="text-xs text-blue-800/80 dark:text-zinc-400">
-                      {lang === "bn"
-                        ? "আপনার ওঠার স্থান ও নামার স্থান লিখুন — সরাসরি চলমান বাসের তালিকা ও রুট দেখুন।"
-                        : "Enter origin and destination — instantly find all matching direct buses."}
-                    </p>
-                  </div>
+            {/* National Intercity Bus Banner */}
+            <div className="rounded-3xl bg-linear-to-r from-indigo-950 via-slate-900 to-blue-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+              <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+              <div className="relative z-10 max-w-3xl space-y-3">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-indigo-200 backdrop-blur-md">
+                  <Sparkles className="h-4 w-4 text-indigo-300" />
+                  <span>{lang === "bn" ? "জাতীয় দূরপাল্লার হাইওয়ে নেটওয়ার্ক" : "National Highway Bus Transit Network"}</span>
                 </div>
 
-                {(fromQuery.trim() || toQuery.trim()) && (
-                  <span className="rounded-full bg-blue-600 text-white text-[11px] font-black px-3 py-1 self-start sm:self-auto shadow-xs">
-                    {filteredCityBuses.length} {lang === "bn" ? "টি বাস পাওয়া গেছে" : "Buses Found"}
-                  </span>
-                )}
-              </div>
+                <h2 className="text-xl sm:text-3xl font-black tracking-tight">
+                  {lang === "bn" ? "বাংলাদেশের সকল জেলা ও মহাসড়কের দূরপাল্লার কোচ" : "Intercity Express Coaches Across Bangladesh"}
+                </h2>
 
-              {/* Input Fields: Where from & Where to */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="relative">
-                  <MapPin className="absolute left-3.5 top-3.5 h-4 w-4 text-blue-600" />
-                  <input
-                    type="text"
-                    value={fromQuery}
-                    onChange={(e) => setFromQuery(e.target.value)}
-                    placeholder={lang === "bn" ? "কোথা থেকে উঠবেন? (উদা: মিরপুর ১০, ফার্মগেট, বাড্ডা)..." : "Where are you boarding? (e.g. Mirpur 10, Farmgate)..."}
-                    className="w-full rounded-2xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500 shadow-2xs"
-                  />
-                </div>
+                <p className="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+                  {lang === "bn"
+                    ? "গ্রিন লাইন, হানিফ, সোহাগ, শ্যামলী, সেন্টমার্টিন ও দেশ ট্রাভেলস সহ সকল অপারেটরের স্লিপার ও এসি বাস, কাউন্টারের সরাসরি নম্বর, ছাড়ার সময়সূচি এবং অনলাইন টিকিট লিংক।"
+                    : "Comprehensive directory of AC Sleeper, Scania Multi-Axle and Non-AC coaches with direct counter phone numbers, departure times and online booking."}
+                </p>
 
-                <div className="relative">
-                  <Navigation className="absolute left-3.5 top-3.5 h-4 w-4 text-emerald-600" />
-                  <input
-                    type="text"
-                    value={toQuery}
-                    onChange={(e) => setToQuery(e.target.value)}
-                    placeholder={lang === "bn" ? "কোথায় নামবেন? (উদা: মতিঝিল, শাহবাগ, উত্তরা, সাভার)..." : "Where are you going? (e.g. Motijheel, Shahbagh, Uttara)..."}
-                    className="w-full rounded-2xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500 shadow-2xs"
-                  />
+                <div className="pt-2 flex flex-wrap gap-2 text-xs font-bold text-indigo-200">
+                  <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? `✓ ${BANGLADESH_LONG_ROUTE_BUSES.length}টি প্রধান দূরপাল্লার অপারেটর` : `✓ ${BANGLADESH_LONG_ROUTE_BUSES.length} Major Operators`}</span>
+                  <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ ৮টি বিভাগের সংযোগ রুট" : "✓ 8 Divisional Routes"}</span>
+                  <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ শতভাগ সরাসরি কাউন্টার হেল্পলাইন" : "✓ 100% Direct Counter Helplines"}</span>
                 </div>
               </div>
+            </div>
 
-              {/* Quick Stop Suggestions */}
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none text-[11px] font-bold pt-1">
-                <span className="text-zinc-500 whitespace-nowrap">{lang === "bn" ? "জনপ্রিয় স্টপ:" : "Popular Stops:"}</span>
-                {quickStops.map((st) => (
+            {/* Search & Comprehensive Filters */}
+            <div className="rounded-3xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                {/* Search Field */}
+                <div className="relative w-full lg:w-96">
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+                  <input
+                    type="text"
+                    value={longRouteSearch}
+                    onChange={(e) => setLongRouteSearch(e.target.value)}
+                    placeholder={lang === "bn" ? "অপারেটর, শহর বা কাউন্টার খুঁজুন (উদা: হানিফ, কক্সবাজার, সিলেট)..." : "Search operator, city, or counter..."}
+                    className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-xs font-bold text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                  />
+                  {longRouteSearch && (
+                    <button
+                      onClick={() => setLongRouteSearch("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+
+                {/* Division Filter Buttons */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+                  <span className="text-zinc-400 shrink-0 text-[11px]">{lang === "bn" ? "বিভাগ:" : "Division:"}</span>
+                  {longRouteDivisions.map((div) => (
+                    <button
+                      key={div.id}
+                      onClick={() => setSelectedDivision(div.id)}
+                      className={`rounded-xl px-3 py-1.5 transition-all whitespace-nowrap cursor-pointer ${
+                        selectedDivision === div.id
+                          ? "bg-indigo-600 text-white shadow-xs font-black"
+                          : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+                      }`}
+                    >
+                      {lang === "bn" ? div.bn : div.en}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Coach Type Filter Chips */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-zinc-100 dark:border-zinc-800 scrollbar-none text-xs">
+                <span className="text-zinc-400 shrink-0 text-[11px] font-bold">{lang === "bn" ? "কোচের ধরন:" : "Coach Type:"}</span>
+                {coachTypeFilters.map((cType) => (
                   <button
-                    key={st.bn}
-                    onClick={() => {
-                      if (!fromQuery) setFromQuery(lang === "bn" ? st.bn : st.en);
-                      else setToQuery(lang === "bn" ? st.bn : st.en);
-                    }}
-                    className="rounded-xl border border-zinc-200 bg-white px-2.5 py-1 text-zinc-700 hover:border-blue-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 whitespace-nowrap shadow-2xs transition-colors"
+                    key={cType.id}
+                    onClick={() => setSelectedCoachType(cType.id)}
+                    className={`rounded-lg px-2.5 py-1 transition-all whitespace-nowrap cursor-pointer text-[11px] font-bold ${
+                      selectedCoachType === cType.id
+                        ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                        : "bg-zinc-50 border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-850 dark:text-zinc-400"
+                    }`}
                   >
-                    {lang === "bn" ? st.bn : st.en}
+                    {lang === "bn" ? cType.bn : cType.en}
                   </button>
                 ))}
-                {(fromQuery || toQuery) && (
+                {(selectedDivision !== "all" || selectedCoachType !== "all" || longRouteSearch) && (
                   <button
                     onClick={() => {
-                      setFromQuery("");
-                      setToQuery("");
+                      setSelectedDivision("all");
+                      setSelectedCoachType("all");
+                      setLongRouteSearch("");
                     }}
-                    className="rounded-xl bg-zinc-200 px-2.5 py-1 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200 whitespace-nowrap font-bold hover:bg-zinc-300 transition-colors"
+                    className="text-xs font-bold text-rose-600 hover:underline ml-2 whitespace-nowrap cursor-pointer"
                   >
                     {lang === "bn" ? "রিসেট ✕" : "Reset ✕"}
                   </button>
                 )}
               </div>
-
-              {/* ONLY DISPLAY SEARCH RESULTS IF COMMUTER ENTERED AN ORIGIN OR DESTINATION */}
-              {(fromQuery.trim() || toQuery.trim()) && (
-                <div className="pt-3 border-t border-blue-100 dark:border-zinc-800 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-blue-900 dark:text-blue-300">
-                      {lang === "bn" ? `খুঁজে পাওয়া সরাসরি বাস (${filteredCityBuses.length}টি):` : `Direct Matching Buses (${filteredCityBuses.length}):`}
-                    </span>
-                    <button
-                      onClick={() => setActiveTab("city")}
-                      className="text-[11px] font-bold text-blue-600 hover:underline dark:text-blue-400 inline-flex items-center gap-1"
-                    >
-                      <span>{lang === "bn" ? "ঢাকা লোকাল বাস ট্যাবে বিস্তারিত দেখুন" : "View in City Bus Tab"}</span>
-                      <ChevronRight className="h-3 w-3" />
-                    </button>
-                  </div>
-
-                  {filteredCityBuses.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {filteredCityBuses.map((bus) => (
-                        <div
-                          key={bus.id}
-                          className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-2xs hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-850 flex flex-col justify-between space-y-2.5 transition-all"
-                        >
-                          <div>
-                            <div className="flex items-center justify-between">
-                              <span className={`rounded-xl px-2.5 py-0.5 text-xs font-black ${bus.colorClass}`}>
-                                🚌 {lang === "bn" ? bus.nameBn : bus.nameEn}
-                              </span>
-                              <span className="text-[10px] font-bold text-zinc-400">
-                                ৳ {bus.fareMinMaxBn}
-                              </span>
-                            </div>
-                            <div className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 mt-2 flex items-center justify-between">
-                              <span>🟢 {bus.originBn}</span>
-                              <ArrowRight className="h-3 w-3 text-zinc-400" />
-                              <span>🔴 {bus.destinationBn}</span>
-                            </div>
-                            <p className="text-[10px] text-zinc-500 mt-1 line-clamp-1">
-                              {bus.routeViaBn}
-                            </p>
-                          </div>
-
-                          <div className="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[11px]">
-                            <button
-                              onClick={() => {
-                                setSelectedFleetRouteId(bus.id);
-                                const radarElem = document.getElementById("fleet-radar-section");
-                                if (radarElem) {
-                                  radarElem.scrollIntoView({ behavior: "smooth" });
-                                }
-                              }}
-                              className="font-black text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer"
-                            >
-                              <Radio className="h-3 w-3 animate-pulse" />
-                              <span>{lang === "bn" ? "রাডারে ট্র্যাক করুন" : "Track in Radar"}</span>
-                            </button>
-
-                            <button
-                              onClick={() => setSelectedBusModal(bus)}
-                              className="font-bold text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
-                            >
-                              {lang === "bn" ? "স্টপেজ তালিকা" : "Stops"}
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="rounded-2xl border border-dashed border-zinc-300 p-6 text-center text-xs text-zinc-500 dark:border-zinc-700 dark:bg-zinc-850">
-                      {lang === "bn"
-                        ? "এই রুটে কোনো সরাসরি বাস পাওয়া যায়নি। অনুগ্রহ করে নিকটবর্তী অন্য কোনো স্টপের নাম দিয়ে চেষ্টা করুন।"
-                        : "No direct buses found for this combination. Try a nearby major stoppage."}
-                    </div>
-                  )}
-                </div>
-              )}
             </div>
 
-            {/* Live Corridor Speed Index Banner */}
+            {/* Results Count Bar */}
+            <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
+              <span>
+                {lang === "bn"
+                  ? `মোট ${filteredLongBuses.length}টি দূরপাল্লার বাস রুট পাওয়া গেছে`
+                  : `Showing ${filteredLongBuses.length} Intercity Bus Routes`}
+              </span>
+              <span className="hidden sm:inline text-zinc-400">
+                {lang === "bn" ? "কাউন্টারের নম্বর দেখতে যেকোনো বাসের কার্ডে ক্লিক করুন" : "Click any card for full counters directory"}
+              </span>
+            </div>
+
+            {/* Long Route Buses Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredLongBuses.map((bus) => (
+                <div
+                  key={bus.id}
+                  onClick={() => setSelectedLongBusModal(bus)}
+                  className="group rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 shadow-xs hover:border-indigo-400 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between space-y-4 cursor-pointer relative overflow-hidden"
+                >
+                  <div className="space-y-3">
+                    {/* Header */}
+                    <div className="flex items-start justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className={`rounded-xl px-3 py-1 text-xs font-black shadow-xs ${bus.badgeClass}`}>
+                            🛣️ {lang === "bn" ? bus.operatorBn : bus.operatorEn}
+                          </span>
+                          <span className="text-[10px] text-zinc-400 font-bold">
+                            {lang === "bn" ? `${bus.divisionBn} বিভাগ` : `${bus.divisionEn} Division`}
+                          </span>
+                        </div>
+                        <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100 mt-1.5 leading-snug">
+                          {lang === "bn" ? bus.routeBn : bus.routeEn}
+                        </h3>
+                        <span className="text-[11px] text-zinc-500 font-semibold block mt-0.5">
+                          {lang === "bn" ? bus.tagBn : bus.tagEn}
+                        </span>
+                      </div>
+
+                      <span className="rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-black px-2.5 py-1 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                        ⏱️ {lang === "bn" ? bus.durationHoursBn : bus.durationHoursEn}
+                      </span>
+                    </div>
+
+                    {/* From / To Direction Row */}
+                    <div className="flex items-center justify-between text-xs font-black text-zinc-900 dark:text-white bg-zinc-50 dark:bg-zinc-800/60 p-2.5 rounded-2xl">
+                      <span className="text-indigo-700 dark:text-indigo-300">
+                        🟢 {bus.originCityBn}
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-zinc-400" />
+                      <span className="text-rose-700 dark:text-rose-300">
+                        🔴 {bus.destinationCityBn}
+                      </span>
+                    </div>
+
+                    {/* Highway Route */}
+                    <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 text-xs text-zinc-700 dark:text-zinc-300">
+                      <strong>{lang === "bn" ? "মহাসড়ক করিডোর: " : "Corridor: "}</strong>
+                      <span className="text-zinc-600 dark:text-zinc-400">
+                        {lang === "bn" ? bus.highwayRouteBn : bus.highwayRouteEn}
+                      </span>
+                    </div>
+
+                    {/* Coach Types & Ticket Fares */}
+                    <div className="space-y-1.5">
+                      <span className="text-[10px] font-black uppercase text-zinc-400 block">
+                        🎫 {lang === "bn" ? "কোচের ধরন ও টিকিট ভাড়া:" : "Coach Types & Fares:"}
+                      </span>
+                      <div className="grid grid-cols-2 gap-2">
+                        {bus.coachTypes.slice(0, 4).map((c, cIdx) => (
+                          <div
+                            key={cIdx}
+                            className="rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-2 text-center dark:border-zinc-800 dark:bg-zinc-800/50"
+                          >
+                            <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block truncate">
+                              {lang === "bn" ? c.typeBn : c.typeEn}
+                            </span>
+                            <span className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+                              {lang === "bn" ? c.fareBn : c.fareEn}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Counters Summary */}
+                    <div className="text-xs text-zinc-500 dark:text-zinc-400 pt-1">
+                      <p className="line-clamp-1">
+                        <strong>{lang === "bn" ? "কাউন্টার: " : "Counters: "}</strong>
+                        {bus.countersDhaka.slice(0, 3).join(", ")} ও {bus.countersDestination.slice(0, 2).join(", ")}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Card Bottom Actions */}
+                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      onClick={() => setSelectedLongBusModal(bus)}
+                      className="font-black text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>{lang === "bn" ? "সময়সূচি ও কাউন্টার" : "Schedules & Counters"}</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={`tel:${bus.hotline}`}
+                        className="rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-750 text-zinc-700 dark:text-zinc-300 px-2.5 py-1.5 text-xs font-bold transition-colors inline-flex items-center gap-1"
+                        title={lang === "bn" ? "হটলাইনে কল করুন" : "Call Hotline"}
+                      >
+                        <Phone className="h-3.5 w-3.5 text-indigo-600" />
+                        <span>{bus.hotline}</span>
+                      </a>
+
+                      <a
+                        href={bus.onlineBookingUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 text-xs font-bold text-white transition-colors shadow-2xs inline-flex items-center gap-1"
+                      >
+                        <span>{lang === "bn" ? "টিকিট" : "Book"}</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {filteredLongBuses.length === 0 && (
+              <div className="rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-700 p-12 text-center space-y-3">
+                <Bus className="h-10 w-10 text-zinc-400 mx-auto" />
+                <h3 className="text-base font-black text-zinc-700 dark:text-zinc-300">
+                  {lang === "bn" ? "কোনো দূরপাল্লার বাস পাওয়া যায়নি" : "No Intercity Buses Found"}
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  {lang === "bn" ? "অনুগ্রহ করে অন্য কোনো অপারেটর, জেলা বা ফিল্টার দিয়ে চেষ্টা করুন।" : "Try searching by another district or operator name."}
+                </p>
+                <button
+                  onClick={() => {
+                    setSelectedDivision("all");
+                    setSelectedCoachType("all");
+                    setLongRouteSearch("");
+                  }}
+                  className="rounded-xl bg-indigo-600 text-white px-4 py-2 text-xs font-bold shadow-xs hover:bg-indigo-700"
+                >
+                  {lang === "bn" ? "সকল বাস দেখুন" : "View All Buses"}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ========================================================= */}
+        {/* TAB 2: LIVE HIGHWAY BUS TRACKING RADAR & CORRIDORS */}
+        {/* ========================================================= */}
+        {activeTab === "live_tracking" && (
+          <div className="space-y-6">
+            {/* Live Highway Corridor Speed Index Banner */}
             <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-2">
                   <Gauge className="h-5 w-5 text-emerald-600" />
                   <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
-                    {lang === "bn" ? "প্রধান ট্রাফিক করিডোর লাইভ গতি ও অবস্থা" : "Key Highway & Transit Corridor Speeds"}
+                    {lang === "bn" ? "জাতীয় মহাসড়ক করিডোর লাইভ গতি ও অবস্থা" : "National Highway Corridor Speeds & Status"}
                   </h2>
                 </div>
                 <span className="text-xs text-zinc-500 font-bold">
-                  {lang === "bn" ? "প্রতি মিনিটে স্যাটেলাইট গতি পর্যবেক্ষণ" : "Updated every minute with live corridor speeds"}
+                  {lang === "bn" ? "মহাসড়ক নজরদারি ও লাইভ ট্র্যাকিং সক্রিয়" : "Live highway telemetry active"}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3">
-                {DHAKA_KEY_CORRIDORS.map((c) => (
+                {BANGLADESH_HIGHWAY_CORRIDORS.map((c) => (
                   <div
                     key={c.id}
                     className="rounded-2xl border border-zinc-150 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-850 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase">
+                        <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase truncate">
                           {lang === "bn" ? c.nameBn : c.nameEn}
                         </span>
                         <span
-                          className={`rounded-full px-2 py-0.5 text-[9px] font-black ${
+                          className={`rounded-full px-2 py-0.5 text-[9px] font-black shrink-0 ${
                             c.congestionLevel === "clear"
                               ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                               : c.congestionLevel === "moderate"
@@ -558,534 +567,45 @@ export default function BusRoutesPage() {
               </div>
             </div>
 
-            {/* ========================================================= */}
-            {/* FEATURED: DHAKA CITY MULTI-BUS ACTIVE FLEET RADAR */}
-            {/* Solves concurrent buses of same company on same route */}
-            {/* ========================================================= */}
-            <div id="fleet-radar-section" className="relative overflow-hidden rounded-3xl border border-blue-500/25 bg-gradient-to-b from-white via-blue-50/20 to-white dark:from-zinc-900 dark:via-zinc-900/95 dark:to-zinc-950 p-5 sm:p-7 shadow-xl shadow-blue-500/5 space-y-6">
-              {/* Background Ambient Glows */}
-              <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl dark:bg-blue-500/15" />
-              <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl dark:bg-emerald-500/10" />
-
-              {/* 1. Header with Live Telemetry Pulse & Quick Actions */}
-              <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200/80 dark:border-zinc-800 pb-5">
-                <div className="flex items-start sm:items-center gap-3.5">
-                  <div className="relative flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 text-white shadow-lg shadow-blue-600/25">
-                    <Bus className="h-6 w-6" />
-                    <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-zinc-900"></span>
-                    </span>
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-900 dark:bg-blue-950/80 dark:text-blue-300 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider border border-blue-200 dark:border-blue-800">
-                        <Radio className="h-3 w-3 text-blue-600 animate-pulse" />
-                        <span>{lang === "bn" ? "লাইভ রাডার ট্র্যাকিং" : "Live Radar Telemetry"}</span>
-                      </span>
-                      <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-black">
-                        {lang === "bn" ? "জিপিএস সক্রিয়" : "GPS Synchronized"}
-                      </span>
-                    </div>
-                    <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-1 tracking-tight">
-                      {lang === "bn"
-                        ? "ঢাকা সিটি বাস বহর লাইভ রাডার (একই রুটের সকল সক্রিয় বাস)"
-                        : "Dhaka City Multi-Bus Active Fleet Radar"}
-                    </h2>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 max-w-2xl leading-relaxed">
-                      {lang === "bn"
-                        ? "একই কোম্পানীর একাধিক বাস একই রুটের বিভিন্ন পয়েন্টে চলমান থাকে। পছন্দের বাস নির্বাচন করে গাড়ির নম্বর প্লেট, রিয়েল-টাইম গতি, সিগন্যাল ও নিকটবর্তী বাসের আগমনী সময় লাইভ দেখুন।"
-                        : "Track all concurrent buses belonging to the same fleet moving across the corridor with verified BRTA plates, real-time speeds, and seat occupancy."}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
-                  <button
-                    onClick={handleManualFleetRefresh}
-                    disabled={isRefreshingFleet}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-zinc-700 px-3.5 py-2 text-xs font-black shadow-xs hover:border-blue-400 hover:bg-blue-50/50 dark:hover:bg-zinc-750 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
-                  >
-                    <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingFleet ? "animate-spin text-blue-600" : ""}`} />
-                    <span>{lang === "bn" ? (isRefreshingFleet ? "সিঙ্ক হচ্ছে..." : "জিপিএস রিফ্রেশ") : (isRefreshingFleet ? "Syncing..." : "GPS Refresh")}</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* 2. Bus Route & Operator Selector with Visual Route Summary */}
-              <div className="space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-black text-zinc-700 dark:text-zinc-200">
-                    <Sparkles className="h-3.5 w-3.5 text-blue-500" />
-                    <span>{lang === "bn" ? "জনপ্রিয় বাস কোম্পানি নির্বাচন করুন:" : "Select Bus Operator:"}</span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-zinc-400 font-bold hidden sm:inline">
-                      {lang === "bn" ? "সব ২২টি রুট:" : "All 22 routes:"}
-                    </span>
-                    <select
-                      value={selectedFleetRouteId}
-                      onChange={(e) => {
-                        setSelectedFleetRouteId(e.target.value);
-                        setCommuterTargetStop("");
-                      }}
-                      className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-1.5 text-xs font-black text-zinc-800 dark:text-zinc-200 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-blue-500"
-                    >
-                      {DHAKA_DETAILED_BUS_ROUTES.map((r) => (
-                        <option key={r.id} value={r.id}>
-                          {lang === "bn" ? r.nameBn : r.nameEn} ({r.originBn} ⇋ {r.destinationBn})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Popular Quick Filter Pills */}
-                <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 pt-0.5">
-                  {[
-                    { id: "bus-raida", nameBn: "রাইদা", nameEn: "Raida", color: "from-blue-600 to-cyan-600" },
-                    { id: "bus-projapoti", nameBn: "প্রজাপতি", nameEn: "Projapoti", color: "from-emerald-600 to-teal-600" },
-                    { id: "bus-anabil", nameBn: "অনাবিল সুপার", nameEn: "Anabil", color: "from-violet-600 to-purple-600" },
-                    { id: "bus-bikolpo", nameBn: "বিকল্প অটো", nameEn: "Bikolpo", color: "from-amber-600 to-orange-600" },
-                    { id: "bus-victor", nameBn: "ভিক্টর ক্লাসিক", nameEn: "Victor", color: "from-rose-600 to-red-600" },
-                    { id: "bus-achim", nameBn: "অসীম পরিবহন", nameEn: "Achim", color: "from-indigo-600 to-blue-600" },
-                    { id: "bus-thikana", nameBn: "ঠিকানা", nameEn: "Thikana", color: "from-cyan-600 to-blue-600" },
-                    { id: "bus-shadhin", nameBn: "স্বাধীন", nameEn: "Shadhin", color: "from-green-600 to-emerald-600" },
-                    { id: "bus-labbaik", nameBn: "লাব্বাইক", nameEn: "Labbaik", color: "from-fuchsia-600 to-pink-600" },
-                    { id: "bus-akash", nameBn: "আকাশ", nameEn: "Akash", color: "from-sky-600 to-blue-600" },
-                  ].map((p) => {
-                    const isSelected = selectedFleetRouteId === p.id;
-                    return (
-                      <button
-                        key={p.id}
-                        onClick={() => {
-                          setSelectedFleetRouteId(p.id);
-                          setCommuterTargetStop("");
-                        }}
-                        className={`group relative rounded-xl px-3.5 py-2 text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                          isSelected
-                            ? "bg-gradient-to-r text-white shadow-md shadow-blue-500/20 scale-[1.02] " + p.color
-                            : "bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-blue-300 dark:hover:border-zinc-600"
-                        }`}
-                      >
-                        <span>🚌</span>
-                        <span>{lang === "bn" ? p.nameBn : p.nameEn}</span>
-                        {isSelected && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Selected Route Highlights Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-zinc-100/80 dark:bg-zinc-800/60 p-3.5 border border-zinc-200/80 dark:border-zinc-800">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="rounded-lg bg-blue-600 text-white px-2.5 py-0.5 text-xs font-black">
-                      {lang === "bn" ? currentFleetRoute.nameBn : currentFleetRoute.nameEn}
-                    </span>
-                    <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 flex items-center gap-1">
-                      <span>📍 {currentFleetRoute.originBn}</span>
-                      <ArrowRight className="h-3 w-3 text-zinc-400" />
-                      <span>📍 {currentFleetRoute.destinationBn}</span>
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2 flex-wrap text-[11px] font-bold">
-                    <span className="rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 px-2.5 py-0.5">
-                      🎟️ {currentFleetRoute.fareMinMaxBn}
-                    </span>
-                    <span className="rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-0.5">
-                      🚌 {currentFleetRoute.serviceTypeBn}
-                    </span>
-                    {currentFleetRoute.studentHalfPass && (
-                      <span className="rounded-full bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 px-2.5 py-0.5">
-                        🎓 {lang === "bn" ? "হাফ পাস কার্যকর" : "Student Half Pass"}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-
-              {/* 4. Smart Commuter Radar (Next Approaching Bus Spotlight) */}
-              <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-850/80 p-5 shadow-xs space-y-4">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-sm font-black text-zinc-900 dark:text-white flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-rose-500" />
-                      <span>{lang === "bn" ? "আমার স্টপেজের নিকটতম বাস লাইভ রাডার" : "Find Nearest Approaching Bus to My Stop"}</span>
-                    </h3>
-                    <p className="text-xs text-zinc-500 mt-0.5">
-                      {lang === "bn"
-                        ? "আপনার বোর্ডিং স্টপেজ নির্বাচন করুন — সিস্টেম তৎক্ষণাৎ আপনার দিকে আসতে থাকা বাসের লাইভ সময় গণনা করবে।"
-                        : "Select your stop to get immediate real-time ETA and plate number of the incoming bus."}
-                    </p>
-                  </div>
-
-                  {/* Stop Selector Dropdown */}
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={commuterTargetStop}
-                      onChange={(e) => setCommuterTargetStop(e.target.value)}
-                      className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-xs font-black text-zinc-900 dark:text-white shadow-2xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
-                    >
-                      <option value="">{lang === "bn" ? "📍 স্টপেজ নির্বাচন করুন..." : "📍 Select Boarding Stop..."}</option>
-                      {currentFleetRoute.stopsBn.map((stop, sIdx) => (
-                        <option key={sIdx} value={stop}>
-                          {stop}
-                        </option>
-                      ))}
-                    </select>
-                    {commuterTargetStop && (
-                      <button
-                        onClick={() => setCommuterTargetStop("")}
-                        className="rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 p-2 text-zinc-500 cursor-pointer"
-                        title={lang === "bn" ? "রিসেট করুন" : "Reset"}
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* Popular Stoppages Quick Tap Chips */}
-                <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1">
-                  <span className="text-[11px] font-bold text-zinc-400 shrink-0">
-                    {lang === "bn" ? "দ্রুত বাছাই:" : "Quick pick:"}
-                  </span>
-                  {currentFleetRoute.stopsBn.slice(0, 8).map((stop, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setCommuterTargetStop(stop)}
-                      className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                        commuterTargetStop === stop
-                          ? "bg-rose-500 text-white shadow-xs font-black"
-                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
-                      }`}
-                    >
-                      {stop}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Nearest Bus Spotlight Card */}
-                {nearestBusResult ? (
-                  <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/80 bg-gradient-to-br from-emerald-500/5 via-white to-blue-500/5 dark:from-emerald-950/30 dark:via-zinc-900 dark:to-zinc-900 p-5 shadow-lg shadow-emerald-500/5 space-y-4 animate-in fade-in zoom-in-95">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200/80 dark:border-zinc-800 pb-3">
-                      <div className="flex items-center gap-3">
-                        {/* BRTA License Plate Styled Badge */}
-                        <div className="rounded-xl bg-gradient-to-r from-emerald-800 to-green-900 px-3.5 py-1.5 text-white border-2 border-emerald-300/40 shadow-md">
-                          <span className="text-[9px] font-mono tracking-widest text-emerald-300 block uppercase font-bold text-center">
-                            BRTA REGISTERED
-                          </span>
-                          <span className="font-mono text-sm sm:text-base font-black tracking-wider block text-center">
-                            {nearestBusResult.nearestBus.regPlateNumber}
-                          </span>
-                        </div>
-
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-                            <span className="text-xs font-black text-emerald-700 dark:text-emerald-400">
-                              {lang === "bn" ? "আপনার সবচেয়ে কাছের সক্রিয় বাস" : "Nearest Incoming Active Bus"}
-                            </span>
-                          </div>
-                          <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400 block mt-0.5">
-                            {nearestBusResult.nearestBus.busModel} • {nearestBusResult.nearestBus.directionTextBn}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 self-start sm:self-auto">
-                        <div className="rounded-2xl bg-emerald-600 text-white px-3.5 py-2 text-center shadow-md shadow-emerald-600/20">
-                          <span className="text-[10px] font-bold block opacity-85">
-                            {lang === "bn" ? "পৌঁছানোর আনুমানিক সময়" : "Estimated Arrival"}
-                          </span>
-                          <span className="text-base sm:text-lg font-black font-mono">
-                            {lang === "bn" ? `${nearestBusResult.etaMinutes} মিনিট` : `${nearestBusResult.etaMinutes} mins`}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Telemetry Row */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                      <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3 border border-zinc-150 dark:border-zinc-800">
-                        <span className="text-zinc-400 text-[10px] font-black uppercase block mb-1">
-                          {lang === "bn" ? "📍 বর্তমান স্টপ ও দূরত্ব" : "📍 Current Stop & Distance"}
-                        </span>
-                        <p className="font-black text-zinc-900 dark:text-white text-sm">
-                          {nearestBusResult.nearestBus.currentStopNameBn}
-                        </p>
-                        <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
-                          {nearestBusResult.stopsAway === 0
-                            ? (lang === "bn" ? "⚡ এই স্টপেই আছে!" : "⚡ At this stop now!")
-                            : (lang === "bn" ? `${nearestBusResult.stopsAway}টি স্টপ দূরে` : `${nearestBusResult.stopsAway} stops away`)}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3 border border-zinc-150 dark:border-zinc-800">
-                        <span className="text-zinc-400 text-[10px] font-black uppercase block mb-1">
-                          {lang === "bn" ? "🚀 চলমান গতি ও আসন অবস্থা" : "🚀 Speed & Seats"}
-                        </span>
-                        <p className="font-black text-zinc-900 dark:text-white text-sm">
-                          {nearestBusResult.nearestBus.currentSpeedKmH} {lang === "bn" ? "কিমি/ঘণ্টা" : "km/h"}
-                        </p>
-                        <span className={`inline-block mt-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold border ${nearestBusResult.nearestBus.occupancyColor}`}>
-                          💺 {lang === "bn" ? nearestBusResult.nearestBus.occupancyBn : nearestBusResult.nearestBus.occupancyEn}
-                        </span>
-                      </div>
-
-                      <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3 border border-zinc-150 dark:border-zinc-800 flex flex-col justify-between">
-                        <div>
-                          <span className="text-zinc-400 text-[10px] font-black uppercase block mb-1">
-                            {lang === "bn" ? "🚦 ট্রাফিক সিগন্যাল" : "🚦 Traffic Signal"}
-                          </span>
-                          <p className="text-xs font-bold text-zinc-900 dark:text-white">
-                            {nearestBusResult.nearestBus.isAtSignal
-                              ? `🔴 ${nearestBusResult.nearestBus.signalNameBn} (${nearestBusResult.nearestBus.signalDelayMin} মিনিট জ্যাম)`
-                              : (lang === "bn" ? "🟢 ট্রাফিক মুক্ত ও গতিশীল" : "🟢 Clear corridor")}
-                          </p>
-                        </div>
-
-                        <a
-                          href={`tel:${nearestBusResult.nearestBus.driverContact}`}
-                          className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 text-xs font-black shadow-xs transition-colors"
-                        >
-                          <Phone className="h-3 w-3" />
-                          <span>{lang === "bn" ? "কন্ডাক্টরের সাথে কথা বলুন" : "Call Conductor"}</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-6 text-center">
-                    <p className="text-xs text-zinc-500 font-bold">
-                      💡 {lang === "bn"
-                        ? "উপরের তালিকা বা নিচের রুট লাইন থেকে যেকোনো স্টপেজ সিলেক্ট করুন — সবচেয়ে কাছের বাসটি আপনার কাছে কত মিনিটে আসবে তা দেখানো হবে।"
-                        : "Select any stoppage above to compute live countdown and locate your nearest approaching bus."}
-                    </p>
-                  </div>
-                )}
-              </div>
-
-
-
-              {/* 6. Active Fleet Vehicles Grid with Direction Filter Tabs */}
-              <div className="space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200/80 dark:border-zinc-800 pb-3">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-black text-zinc-900 dark:text-white">
-                      {lang === "bn" ? "চলমান বাস বহরের তালিকা" : "Active Fleet Vehicles on Road"}
-                    </h3>
-                    <span className="rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-2.5 py-0.5 text-xs font-mono font-black">
-                      {displayedFleetUnits.length} {lang === "bn" ? "টি" : "units"}
-                    </span>
-                  </div>
-
-                  {/* Segmented Filter Control */}
-                  <div className="flex items-center gap-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 p-1 text-xs font-bold border border-zinc-200 dark:border-zinc-700">
-                    <button
-                      onClick={() => setFleetDirectionFilter("ALL")}
-                      className={`rounded-lg px-3 py-1.5 transition-all cursor-pointer ${
-                        fleetDirectionFilter === "ALL"
-                          ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-700 dark:text-white font-black"
-                          : "text-zinc-500 hover:text-zinc-700"
-                      }`}
-                    >
-                      {lang === "bn" ? `সকল (${activeFleetData.totalActiveFleetCount})` : `All (${activeFleetData.totalActiveFleetCount})`}
-                    </button>
-                    <button
-                      onClick={() => setFleetDirectionFilter("UP")}
-                      className={`rounded-lg px-3 py-1.5 transition-all cursor-pointer ${
-                        fleetDirectionFilter === "UP"
-                          ? "bg-emerald-600 text-white shadow-xs font-black"
-                          : "text-zinc-500 hover:text-zinc-700"
-                      }`}
-                    >
-                      ⬆️ {lang === "bn" ? `আপ (${activeFleetData.upTripsCount})` : `Up (${activeFleetData.upTripsCount})`}
-                    </button>
-                    <button
-                      onClick={() => setFleetDirectionFilter("DOWN")}
-                      className={`rounded-lg px-3 py-1.5 transition-all cursor-pointer ${
-                        fleetDirectionFilter === "DOWN"
-                          ? "bg-indigo-600 text-white shadow-xs font-black"
-                          : "text-zinc-500 hover:text-zinc-700"
-                      }`}
-                    >
-                      ⬇️ {lang === "bn" ? `ডাউন (${activeFleetData.downTripsCount})` : `Down (${activeFleetData.downTripsCount})`}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Fleet Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {displayedFleetUnits.map((unit) => (
-                    <div
-                      key={unit.unitId}
-                      className="group rounded-2xl border border-zinc-200/90 bg-white p-4.5 shadow-xs hover:border-blue-400 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all duration-200 flex flex-col justify-between space-y-3.5"
-                    >
-                      <div className="space-y-3">
-                        {/* Header: BRTA Plate & Trip Direction */}
-                        <div className="flex items-start justify-between gap-2 border-b border-zinc-100 pb-2.5 dark:border-zinc-800">
-                          <div>
-                            {/* Realistic BRTA Plate */}
-                            <span className="inline-block rounded-md bg-emerald-800 px-2.5 py-0.5 font-mono text-xs font-black text-white shadow-2xs border border-emerald-600">
-                              🚌 {unit.regPlateNumber}
-                            </span>
-                            <span className="text-[10px] text-zinc-400 font-bold block mt-1">
-                              {unit.busModel}
-                            </span>
-                          </div>
-
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-black border ${
-                              unit.direction === "UP"
-                                ? "bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800"
-                                : "bg-indigo-50 text-indigo-800 border-indigo-300 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800"
-                            }`}
-                          >
-                            {unit.direction === "UP" ? "⬆️ আপ ট্রিপ" : "⬇️ ডাউন ট্রিপ"}
-                          </span>
-                        </div>
-
-                        {/* Speedometer Bar & Status */}
-                        <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-2.5 space-y-1.5 border border-zinc-150 dark:border-zinc-800">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
-                              <Gauge className="h-3.5 w-3.5 text-blue-600" />
-                              <span>{lang === "bn" ? "গতিবেগ:" : "Speed:"}</span>
-                              <strong className="font-mono text-zinc-900 dark:text-white">
-                                {unit.currentSpeedKmH} {lang === "bn" ? "কিমি/ঘণ্টা" : "km/h"}
-                              </strong>
-                            </span>
-
-                            <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold border ${unit.statusBadgeColor}`}>
-                              {lang === "bn" ? unit.statusBadgeBn : unit.statusBadgeEn}
-                            </span>
-                          </div>
-
-                          {/* Dynamic Speed Progress Bar */}
-                          <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-300"
-                              style={{ width: `${Math.min(100, Math.max(10, (unit.currentSpeedKmH / 50) * 100))}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        {/* Location & Next Stop Details */}
-                        <div className="text-xs space-y-1.5 text-zinc-600 dark:text-zinc-300">
-                          <div className="flex items-start gap-1.5">
-                            <MapPin className="h-3.5 w-3.5 text-blue-500 shrink-0 mt-0.5" />
-                            <div>
-                              <strong className="text-zinc-900 dark:text-zinc-100">
-                                {lang === "bn" ? "বর্তমান অবস্থান: " : "Current: "}
-                              </strong>
-                              <span>{unit.currentStopNameBn}</span>
-                            </div>
-                          </div>
-
-                          <div className="text-[11px] text-zinc-500 dark:text-zinc-400 pl-5">
-                            <strong>{lang === "bn" ? "পরবর্তী স্টপ: " : "Next: "}</strong>
-                            <span>{unit.nextStopNameBn}</span>
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold ml-1">
-                              ({unit.etaNextStopBn})
-                            </span>
-                          </div>
-
-                          {unit.isAtSignal && (
-                            <div className="text-[11px] font-bold text-rose-600 dark:text-rose-400 pl-5 flex items-center gap-1">
-                              <span>🚦 {unit.signalNameBn} ({unit.signalDelayMin} মিনিট অপেক্ষা)</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Card Bottom: Occupancy Tag & Phone */}
-                      <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs">
-                        <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${unit.occupancyColor}`}>
-                          💺 {lang === "bn" ? unit.occupancyBn : unit.occupancyEn}
-                        </span>
-
-                        <a
-                          href={`tel:${unit.driverContact}`}
-                          className="font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 inline-flex items-center gap-1.5 text-xs bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg border border-blue-200 dark:border-blue-900 transition-colors"
-                        >
-                          <Phone className="h-3 w-3" />
-                          <span>{lang === "bn" ? "হেল্পলাইন" : "Call"}</span>
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Highway Coaches & Inter-District Express Buses */}
-            <div className="pt-6 border-t border-zinc-200/80 dark:border-zinc-800 space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            {/* Highway Coaches Live Telemetry Cards */}
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200/80 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-2.5">
                   <span className="h-3 w-3 rounded-full bg-rose-500 animate-ping" />
                   <div>
                     <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                      <span>{lang === "bn" ? "মহাসড়ক ও দূরপাল্লার এক্সপ্রেস কোচ ট্র্যাকার" : "Highway & Long-Route Coach Tracker"}</span>
+                      <span>{lang === "bn" ? "মহাসড়কে চলমান দূরপাল্লার এক্সপ্রেস বাস রাডার" : "Highway Express Buses Live Telemetry"}</span>
                       <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">
-                        {BANGLADESH_LONG_ROUTE_BUSES.length}টি কোম্পানি
+                        {BANGLADESH_LONG_ROUTE_BUSES.length}টি বাস সক্রিয়
                       </span>
                     </h3>
                     <p className="text-xs text-zinc-500 mt-0.5">
                       {lang === "bn"
-                        ? "চলমান যে কোনো কোচের কার্ডে ক্লিক করুন — বাস ছাড়ার সঠিক সময়সূচি, কোচের ভাড়ার তালিকা ও ঢাকা ও জেলার সব কাউন্টারের ফোন নম্বর দেখতে পাবেন।"
-                        : "Click any running bus card to view full departure times, ticket fares by coach type, and counter contact directory."}
+                        ? "মহাসড়কে চলমান প্রতিটি কোচের বর্তমান গতি, মধ্যবর্তী বিরতি পয়েন্ট ও আনুমানিক পৌঁছানোর সময় লাইভ আপডেট।"
+                        : "Real-time highway speed, midway food village break points and destination arrival countdown."}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 px-3.5 py-1 text-xs font-black">
-                    {lang === "bn" ? `প্রদর্শিত: ${filteredLongBuses.length}টি এক্সপ্রেস কোচ` : `Showing: ${filteredLongBuses.length} Coaches`}
-                  </span>
+                {/* Division Pill filter in Radar */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+                  {longRouteDivisions.slice(0, 6).map((div) => (
+                    <button
+                      key={div.id}
+                      onClick={() => setSelectedDivision(div.id)}
+                      className={`rounded-lg px-2.5 py-1 transition-all whitespace-nowrap cursor-pointer text-xs font-bold ${
+                        selectedDivision === div.id
+                          ? "bg-rose-600 text-white shadow-xs"
+                          : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+                      }`}
+                    >
+                      {lang === "bn" ? div.bn : div.en}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* Highway Coaches Search & Division Filter Bar */}
-              <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 p-4 space-y-3 shadow-xs">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                  <div className="relative w-full md:w-80">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-                    <input
-                      type="text"
-                      value={longRouteSearch}
-                      onChange={(e) => setLongRouteSearch(e.target.value)}
-                      placeholder={lang === "bn" ? "কোম্পানি বা জেলা খুঁজুন (উদা: হানিফ, শ্যামলী, গ্রিন লাইন, কক্সবাজার, সিলেট)..." : "Search operator or city..."}
-                      className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-4 text-xs font-bold text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-rose-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                    />
-                  </div>
-
-                  {/* Division Pills */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
-                    <span className="text-zinc-400 shrink-0 text-[11px]">{lang === "bn" ? "বিভাগ:" : "Division:"}</span>
-                    {longRouteDivisions.map((div) => (
-                      <button
-                        key={div.id}
-                        onClick={() => setSelectedDivision(div.id)}
-                        className={`rounded-lg px-2.5 py-1 transition-all whitespace-nowrap cursor-pointer text-xs font-bold ${
-                          selectedDivision === div.id
-                            ? "bg-rose-600 text-white shadow-xs"
-                            : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-                        }`}
-                      >
-                        {lang === "bn" ? div.bn : div.en}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* LIVE HIGHWAY BUSES CARD GRID - ALL OPERATORS */}
+              {/* Highway Radar Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {filteredLongBuses.map((bus) => {
                   const state = getLiveBusStatus(bus.id, false);
@@ -1093,107 +613,80 @@ export default function BusRoutesPage() {
                     <div
                       key={bus.id}
                       onClick={() => setSelectedLongBusModal(bus)}
-                      className="group rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-xs hover:border-blue-400 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between space-y-4 cursor-pointer relative overflow-hidden"
+                      className="group rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-xs hover:border-rose-400 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between space-y-4 cursor-pointer relative overflow-hidden"
                     >
                       <div className="space-y-3">
                         {/* Header */}
                         <div className="flex items-start justify-between gap-2 border-b border-zinc-100 pb-2.5 dark:border-zinc-800">
                           <div>
-                            <span className={`rounded-xl px-2.5 py-0.5 text-[11px] font-black ${bus.badgeClass}`}>
-                              {lang === "bn" ? bus.operatorBn : bus.operatorEn}
+                            <span className={`rounded-xl px-2.5 py-0.5 text-xs font-black shadow-xs ${bus.badgeClass}`}>
+                              🚌 {lang === "bn" ? bus.operatorBn : bus.operatorEn}
                             </span>
-                            <h4 className="text-sm font-black text-zinc-900 dark:text-zinc-100 mt-1 group-hover:text-blue-600 transition-colors">
-                              {lang === "bn" ? bus.routeBn : bus.routeEn}
-                            </h4>
-                            <span className="text-[11px] text-zinc-500 font-semibold block mt-0.5">
-                              {lang === "bn" ? bus.tagBn : bus.tagEn}
-                            </span>
-                          </div>
-                          <div className="text-right shrink-0">
-                            <span className="font-mono text-[10px] text-zinc-400 font-bold block">
+                            <span className="text-[10px] text-zinc-400 font-bold block mt-1 font-mono">
                               {state.regNumber}
                             </span>
-                            <span className="rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold px-2 py-0.5 mt-1 inline-block">
-                              ⏱️ {lang === "bn" ? bus.durationHoursBn : bus.durationHoursEn}
-                            </span>
                           </div>
+
+                          <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-black">
+                            {lang === "bn" ? state.statusBadgeBn : state.statusBadgeEn}
+                          </span>
                         </div>
 
-                        {/* Live Speed Gauge & Progress Bar */}
-                        <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 space-y-2">
+                        {/* Origin to Destination */}
+                        <div className="flex items-center justify-between text-xs font-black text-zinc-900 dark:text-white bg-zinc-50 dark:bg-zinc-800/60 p-2.5 rounded-2xl">
+                          <span className="text-indigo-700 dark:text-indigo-300">
+                            🟢 {bus.originCityBn}
+                          </span>
+                          <ArrowRight className="h-4 w-4 text-zinc-400" />
+                          <span className="text-rose-700 dark:text-rose-300">
+                            🔴 {bus.destinationCityBn}
+                          </span>
+                        </div>
+
+                        {/* Speedometer Bar */}
+                        <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 space-y-1.5 border border-zinc-150 dark:border-zinc-800">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-zinc-600 dark:text-zinc-300 flex items-center gap-1.5">
-                              <Gauge className="h-3.5 w-3.5 text-blue-600" />
-                              <span>{lang === "bn" ? "চলমান গতি:" : "Current Speed:"}</span>
+                            <span className="font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                              <Gauge className="h-3.5 w-3.5 text-rose-600" />
+                              <span>{lang === "bn" ? "মহাসড়ক গতি:" : "Highway Speed:"}</span>
                               <strong className="font-mono text-zinc-900 dark:text-white">
                                 {state.currentSpeedKmH} {lang === "bn" ? "কিমি/ঘণ্টা" : "km/h"}
                               </strong>
                             </span>
 
-                            <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold px-2 py-0.5">
-                              {lang === "bn" ? state.statusBadgeBn : state.statusBadgeEn}
+                            <span className="font-mono text-[10px] font-black text-rose-700 dark:text-rose-400">
+                              {state.progressPercent}% সম্পন্ন
                             </span>
                           </div>
 
-                          {/* Progress bar */}
-                          <div className="space-y-1">
-                            <div className="flex items-center justify-between text-[10px] text-zinc-400 font-bold">
-                              <span>{lang === "bn" ? bus.originCityBn : bus.originCityEn}</span>
-                              <span>{state.progressPercent}% {lang === "bn" ? "সম্পন্ন" : "Done"}</span>
-                              <span>{lang === "bn" ? bus.destinationCityBn : bus.destinationCityEn}</span>
-                            </div>
-                            <div className="h-2 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden relative">
-                              <div
-                                className="h-full rounded-full bg-linear-to-r from-blue-500 to-emerald-500 transition-all duration-500"
-                                style={{ width: `${state.progressPercent}%` }}
-                              />
-                            </div>
+                          {/* Progress Bar */}
+                          <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-rose-500 to-emerald-500 transition-all duration-300"
+                              style={{ width: `${state.progressPercent}%` }}
+                            />
                           </div>
                         </div>
 
-                        {/* Departure Timing & Fare Quick Highlights */}
-                        <div className="rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 p-2.5 text-xs space-y-1.5 border border-blue-100/60 dark:border-blue-900/40">
-                          <div className="flex items-start gap-1.5 text-zinc-700 dark:text-zinc-300">
-                            <Clock className="h-3.5 w-3.5 text-blue-600 mt-0.5 shrink-0" />
+                        {/* Current Location & Next Rest Stop */}
+                        <div className="text-xs space-y-1.5 text-zinc-600 dark:text-zinc-300">
+                          <div className="flex items-start gap-1.5">
+                            <MapPin className="h-3.5 w-3.5 text-rose-500 shrink-0 mt-0.5" />
                             <div>
-                              <strong className="text-zinc-900 dark:text-zinc-100 text-[11px] block">
-                                {lang === "bn" ? "বাস ছাড়ার সময়সূচি:" : "Departure Times:"}
+                              <strong className="text-zinc-900 dark:text-zinc-100">
+                                {lang === "bn" ? "বর্তমান অবস্থান: " : "Current Location: "}
                               </strong>
-                              <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                                {lang === "bn" ? bus.departureScheduleBn : bus.departureScheduleEn}
-                              </span>
+                              <span>{lang === "bn" ? state.currentLocationBn : state.currentLocationEn}</span>
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between pt-1 border-t border-blue-100 dark:border-blue-900/50 text-[11px]">
-                            <span className="font-bold text-zinc-600 dark:text-zinc-300 flex items-center gap-1">
-                              <Ticket className="h-3 w-3 text-emerald-600" />
-                              <span>{lang === "bn" ? "ভাড়ার পরিসর:" : "Fare Range:"}</span>
-                            </span>
-                            <span className="font-mono font-black text-emerald-700 dark:text-emerald-400">
-                              {bus.coachTypes[bus.coachTypes.length - 1]?.fareBn} – {bus.coachTypes[0]?.fareBn}
+                          <div className="text-[11px] text-zinc-500 dark:text-zinc-400 pl-5">
+                            <strong>{lang === "bn" ? "পরবর্তী বিরতি / পয়েন্ট: " : "Next Stop: "}</strong>
+                            <span>{lang === "bn" ? state.nextStopBn : state.nextStopEn}</span>
+                            <span className="text-emerald-600 dark:text-emerald-400 font-bold ml-1">
+                              ({lang === "bn" ? state.etaNextStopBn : state.etaNextStopEn})
                             </span>
                           </div>
-                        </div>
-
-                        {/* Location Details */}
-                        <div className="text-xs space-y-1 text-zinc-600 dark:text-zinc-300">
-                          <p>
-                            <strong className="text-zinc-900 dark:text-zinc-100">
-                              {lang === "bn" ? "📍 বর্তমান অবস্থান: " : "📍 Current Spot: "}
-                            </strong>
-                            {lang === "bn" ? state.currentLocationBn : state.currentLocationEn}
-                          </p>
-                          <p className="text-[11px] text-zinc-500">
-                            <strong>{lang === "bn" ? "পরবর্তী স্টপ: " : "Next Stop: "}</strong>
-                            {lang === "bn" ? state.nextStopBn : state.nextStopEn} (
-                            {lang === "bn" ? state.etaNextStopBn : state.etaNextStopEn})
-                          </p>
-                        </div>
-
-                        {/* Click Hint Bar */}
-                        <div className="rounded-xl bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1.5 text-center text-[10px] font-bold text-zinc-600 dark:text-zinc-300 group-hover:bg-blue-100 group-hover:text-blue-800 dark:group-hover:bg-blue-950 dark:group-hover:text-blue-300 transition-colors">
-                          👆 {lang === "bn" ? "ক্লিক করে সময়সূচি, ভাড়ার তালিকা ও কাউন্টার ফোন নম্বর দেখুন" : "Click to view schedule, fare list & counter phones"}
                         </div>
                       </div>
 
@@ -1201,9 +694,9 @@ export default function BusRoutesPage() {
                       <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs" onClick={(e) => e.stopPropagation()}>
                         <button
                           onClick={() => setSelectedLongBusModal(bus)}
-                          className="font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 cursor-pointer"
+                          className="font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 inline-flex items-center gap-1 cursor-pointer"
                         >
-                          <span>{lang === "bn" ? "সময়সূচি ও কাউন্টার ফোন" : "Schedule & Counters"}</span>
+                          <span>{lang === "bn" ? "সময়সূচি ও কাউন্টার" : "Schedule & Counters"}</span>
                           <ChevronRight className="h-3.5 w-3.5" />
                         </button>
 
@@ -1211,7 +704,7 @@ export default function BusRoutesPage() {
                           href={bus.onlineBookingUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-700 transition-colors shadow-2xs inline-flex items-center gap-1"
+                          className="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-700 transition-colors shadow-2xs inline-flex items-center gap-1"
                         >
                           <span>{lang === "bn" ? "টিকিট" : "Book"}</span>
                           <ExternalLink className="h-3 w-3" />
@@ -1226,520 +719,12 @@ export default function BusRoutesPage() {
         )}
 
         {/* ========================================================= */}
-        {/* TAB 2: DHAKA CITY BUSES & SMART ROUTE FINDER */}
-        {/* ========================================================= */}
-        {activeTab === "city" && (
-          <div className="space-y-6">
-            {/* SMART ROUTE FINDER ("কোন বাসে যাব?") */}
-            <div className="rounded-3xl border border-blue-200 bg-linear-to-br from-blue-50/70 to-indigo-50/40 p-5 sm:p-6 dark:border-blue-900/50 dark:bg-blue-950/20 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-100 dark:border-blue-900/60 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">🔍</span>
-                  <div>
-                    <h2 className="text-base sm:text-lg font-black text-blue-950 dark:text-blue-100">
-                      {lang === "bn" ? "কোন বাসে কোথায় যাবেন? (স্মার্ট রুট ফাইন্ডার)" : "Which Bus to Take? (Smart Route Finder)"}
-                    </h2>
-                    <p className="text-xs text-blue-800/80 dark:text-blue-300">
-                      {lang === "bn"
-                        ? "আপনার ওঠার স্থান ও নামার স্থান লিখুন — সরাসরি চালু থাকা সব বাসের তালিকা পাবেন।"
-                        : "Enter origin and destination — instantly see all matching direct buses."}
-                    </p>
-                  </div>
-                </div>
-
-                <span className="rounded-full bg-blue-600 text-white text-[11px] font-black px-3 py-1 self-start sm:self-auto">
-                  {filteredCityBuses.length} {lang === "bn" ? "টি বাস পাওয়া গেছে" : "Buses Found"}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="relative">
-                  <MapPin className="absolute left-3.5 top-3.5 h-4 w-4 text-blue-600" />
-                  <input
-                    type="text"
-                    value={fromQuery}
-                    onChange={(e) => setFromQuery(e.target.value)}
-                    placeholder={lang === "bn" ? "কোথা থেকে উঠবেন? (উদা: মিরপুর ১০, ফার্মগেট, বাড্ডা)..." : "Where are you boarding? (e.g. Mirpur 10, Farmgate)..."}
-                    className="w-full rounded-2xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500 shadow-2xs"
-                  />
-                </div>
-
-                <div className="relative">
-                  <Navigation className="absolute left-3.5 top-3.5 h-4 w-4 text-emerald-600" />
-                  <input
-                    type="text"
-                    value={toQuery}
-                    onChange={(e) => setToQuery(e.target.value)}
-                    placeholder={lang === "bn" ? "কোথায় নামবেন? (উদা: মতিঝিল, শাহবাগ, উত্তরা, সাভার)..." : "Where are you going? (e.g. Motijheel, Shahbagh, Uttara)..."}
-                    className="w-full rounded-2xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500 shadow-2xs"
-                  />
-                </div>
-              </div>
-
-              {/* Quick Stop Suggestions */}
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none text-[11px] font-bold pt-1">
-                <span className="text-zinc-500 whitespace-nowrap">{lang === "bn" ? "জনপ্রিয় স্টপেজ:" : "Quick Spots:"}</span>
-                {quickStops.map((st) => (
-                  <button
-                    key={st.bn}
-                    onClick={() => {
-                      if (!fromQuery) setFromQuery(lang === "bn" ? st.bn : st.en);
-                      else setToQuery(lang === "bn" ? st.bn : st.en);
-                    }}
-                    className="rounded-xl border border-zinc-200 bg-white px-2.5 py-1 text-zinc-700 hover:border-blue-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 whitespace-nowrap shadow-2xs"
-                  >
-                    {lang === "bn" ? st.bn : st.en}
-                  </button>
-                ))}
-                {(fromQuery || toQuery) && (
-                  <button
-                    onClick={() => {
-                      setFromQuery("");
-                      setToQuery("");
-                    }}
-                    className="rounded-xl bg-zinc-200 px-2.5 py-1 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200 whitespace-nowrap font-bold"
-                  >
-                    {lang === "bn" ? "রিসেট ✕" : "Reset ✕"}
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* City Bus Results Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {filteredCityBuses.map((bus) => (
-                <div
-                  key={bus.id}
-                  className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 shadow-xs hover:border-blue-400 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-3">
-                    {/* Top Bus Name & Service */}
-                    <div className="flex items-center justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
-                      <div className="flex items-center gap-2.5">
-                        <span className={`rounded-xl px-3 py-1 text-xs font-black shadow-xs ${bus.colorClass}`}>
-                          🚌 {lang === "bn" ? bus.nameBn : bus.nameEn}
-                        </span>
-                        <span className="text-[11px] text-zinc-400 font-bold hidden sm:inline">
-                          {bus.nameEn}
-                        </span>
-                      </div>
-                      <span className="rounded-full bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-300 text-[10px] font-black px-2.5 py-0.5 border border-blue-200/60 dark:border-blue-800/60">
-                        {bus.serviceTypeBn}
-                      </span>
-                    </div>
-
-                    {/* Origin & Destination */}
-                    <div className="flex items-center justify-between text-xs font-black text-zinc-900 dark:text-white bg-zinc-50 dark:bg-zinc-800/60 p-2.5 rounded-2xl">
-                      <span className="text-blue-700 dark:text-blue-300">
-                        🟢 {bus.originBn}
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-zinc-400" />
-                      <span className="text-rose-700 dark:text-rose-300">
-                        🔴 {bus.destinationBn}
-                      </span>
-                    </div>
-
-                    {/* Route Text */}
-                    <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                      <strong>{lang === "bn" ? "মূল রুট:" : "Via Route:"}</strong> {bus.routeViaBn}
-                    </p>
-
-                    {/* All Stops Pills */}
-                    <div>
-                      <span className="text-[10px] font-black uppercase text-zinc-400 block mb-1.5">
-                        📍 {lang === "bn" ? `স্টপেজ তালিকা (${bus.stopsBn.length} টি স্টপ):` : `Stops List (${bus.stopsBn.length} stops):`}
-                      </span>
-                      <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto pr-1">
-                        {bus.stopsBn.map((st, idx) => (
-                          <span
-                            key={idx}
-                            className="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-750"
-                          >
-                            {st}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* TRAFFIC SIGNALS ON THE ROUTE */}
-                    <div className="rounded-2xl border border-rose-200/70 bg-rose-50/50 p-3.5 dark:border-rose-900/40 dark:bg-rose-950/20 space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-black text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
-                          <span>🚦 {lang === "bn" ? `রুটের প্রধান ট্রাফিক সিগন্যাল পয়েন্টসমূহ (${bus.signals.length} টি)` : `Traffic Signal Points (${bus.signals.length})`}</span>
-                        </span>
-                        <span className="text-[10px] text-zinc-400 font-bold">{lang === "bn" ? "আনুমানিক জ্যামের সময়" : "Expected delay"}</span>
-                      </div>
-
-                      <div className="space-y-1.5 pt-1">
-                        {bus.signals.map((sig, sIdx) => (
-                          <div
-                            key={sIdx}
-                            className="flex items-start justify-between gap-2 text-[11px] bg-white dark:bg-zinc-900 p-2 rounded-xl border border-rose-100 dark:border-zinc-800"
-                          >
-                            <div>
-                              <span className="font-black text-zinc-800 dark:text-zinc-200 block">
-                                🛑 {lang === "bn" ? sig.signalNameBn : sig.signalNameEn}
-                              </span>
-                              <span className="text-[10px] text-zinc-500">
-                                {sig.tipBn}
-                              </span>
-                            </div>
-                            <span className="shrink-0 font-bold text-rose-700 dark:text-rose-400 font-mono text-[10px] bg-rose-100 dark:bg-rose-950/80 px-2 py-0.5 rounded-md">
-                              ⏱️ {sig.expectedWaitMin}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Bottom: Fare, Student Half Pass & Frequency */}
-                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs">
-                    <div>
-                      <span className="text-[10px] text-zinc-400 block font-bold">
-                        {lang === "bn" ? "ভাড়া (বিআরটিএ চার্ট):" : "Fare (BRTA Chart):"}
-                      </span>
-                      <span className="font-black text-zinc-900 dark:text-white font-mono text-sm">
-                        {bus.fareMinMaxBn}
-                      </span>
-                    </div>
-
-                    <div className="text-center">
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                          bus.studentHalfPass
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                            : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
-                        }`}
-                      >
-                        {bus.studentHalfPass ? (lang === "bn" ? "✓ হাফ পাস প্রযোজ্য" : "✓ Half-Pass Eligible") : (lang === "bn" ? "হাফ পাস নেই" : "No Half-Pass")}
-                      </span>
-                    </div>
-
-                    <div className="text-right">
-                      <span className="text-[10px] text-zinc-400 block font-bold">
-                        {lang === "bn" ? "ছাড়ার ব্যবধান:" : "Interval:"}
-                      </span>
-                      <span className="font-bold text-emerald-700 dark:text-emerald-400">
-                        {bus.frequencyBn}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* TAB 3: LONG ROUTE INTER-DISTRICT COACHES */}
-        {/* ========================================================= */}
-        {activeTab === "long_route" && (
-          <div className="space-y-6">
-            {/* Search & Division Filter */}
-            <div className="rounded-3xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div className="relative w-full md:w-80">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-                  <input
-                    type="text"
-                    value={longRouteSearch}
-                    onChange={(e) => setLongRouteSearch(e.target.value)}
-                    placeholder={lang === "bn" ? "অপারেটর, শহর বা কাউন্টার খুঁজুন (উদা: গ্রিন লাইন, কক্সবাজার, আরামবাগ)..." : "Search operator, city or counter..."}
-                    className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-xs font-bold text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                  />
-                </div>
-
-                {/* Division Filter */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
-                  <span className="text-zinc-400 shrink-0 text-[11px]">{lang === "bn" ? "বিভাগ:" : "Division:"}</span>
-                  {longRouteDivisions.map((div) => (
-                    <button
-                      key={div.id}
-                      onClick={() => setSelectedDivision(div.id)}
-                      className={`rounded-xl px-3 py-1.5 transition-all whitespace-nowrap ${
-                        selectedDivision === div.id
-                          ? "bg-blue-600 text-white shadow-xs"
-                          : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-                      }`}
-                    >
-                      {lang === "bn" ? div.bn : div.en}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Long Route Buses Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {filteredLongBuses.map((bus) => (
-                <div
-                  key={bus.id}
-                  className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 shadow-xs hover:border-blue-400 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-3">
-                    {/* Header */}
-                    <div className="flex items-start justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className={`rounded-xl px-3 py-1 text-xs font-black shadow-xs ${bus.badgeClass}`}>
-                            🛣️ {lang === "bn" ? bus.operatorBn : bus.operatorEn}
-                          </span>
-                          <span className="text-[10px] text-zinc-400 font-bold">
-                            {lang === "bn" ? `${bus.divisionBn} বিভাগ` : `${bus.divisionEn} Division`}
-                          </span>
-                        </div>
-                        <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100 mt-1">
-                          {lang === "bn" ? bus.routeBn : bus.routeEn}
-                        </h3>
-                        <span className="text-[11px] text-zinc-500 font-semibold">
-                          {lang === "bn" ? bus.tagBn : bus.tagEn}
-                        </span>
-                      </div>
-
-                      <span className="rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-black px-2.5 py-1 border border-emerald-200 dark:border-emerald-800 shrink-0">
-                        ⏱️ {lang === "bn" ? bus.durationHoursBn : bus.durationHoursEn}
-                      </span>
-                    </div>
-
-                    {/* Highway Route */}
-                    <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 text-xs text-zinc-700 dark:text-zinc-300">
-                      <strong>{lang === "bn" ? "হাইওয়ে রুট: " : "Highway Route: "}</strong>
-                      {lang === "bn" ? bus.highwayRouteBn : bus.highwayRouteEn}
-                    </div>
-
-                    {/* Coach Types & Ticket Fares */}
-                    <div className="space-y-1.5">
-                      <span className="text-[10px] font-black uppercase text-zinc-400 block">
-                        🎫 {lang === "bn" ? "বাসের ধরন ও টিকিট ভাড়া:" : "Coach Types & Fares:"}
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {bus.coachTypes.map((c, cIdx) => (
-                          <div
-                            key={cIdx}
-                            className="rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-2 text-center dark:border-zinc-800 dark:bg-zinc-800/50"
-                          >
-                            <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block truncate">
-                              {lang === "bn" ? c.typeBn : c.typeEn}
-                            </span>
-                            <span className="text-xs font-black text-zinc-900 dark:text-zinc-100">
-                              {lang === "bn" ? c.fareBn : c.fareEn}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Counters in Dhaka & Destination */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
-                      <div className="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-2.5 dark:border-zinc-800 dark:bg-zinc-850">
-                        <span className="text-[10px] font-black text-zinc-400 block uppercase">
-                          📍 {lang === "bn" ? "ঢাকার প্রধান কাউন্টার:" : "Dhaka Counters:"}
-                        </span>
-                        <p className="font-semibold text-zinc-800 dark:text-zinc-200 text-[11px] mt-0.5">
-                          {bus.countersDhaka.join(", ")}
-                        </p>
-                      </div>
-
-                      <div className="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-2.5 dark:border-zinc-800 dark:bg-zinc-850">
-                        <span className="text-[10px] font-black text-zinc-400 block uppercase">
-                          📍 {lang === "bn" ? "গন্তব্যের কাউন্টার:" : "Destination Counters:"}
-                        </span>
-                        <p className="font-semibold text-zinc-800 dark:text-zinc-200 text-[11px] mt-0.5">
-                          {bus.countersDestination.join(", ")}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Departure Timing */}
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                      <strong>{lang === "bn" ? "ছাড়ার শিডিউল: " : "Schedule: "}</strong>
-                      {lang === "bn" ? bus.departureScheduleBn : bus.departureScheduleEn}
-                    </p>
-                  </div>
-
-                  {/* Bottom Footer: Call Hotline, View Counters & Book Online */}
-                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <button
-                      onClick={() => setSelectedLongBusModal(bus)}
-                      className="font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 cursor-pointer bg-blue-50 dark:bg-blue-950/60 px-3 py-1.5 rounded-xl border border-blue-200 dark:border-blue-900 transition-colors"
-                    >
-                      <span>{lang === "bn" ? "সময়সূচি ও কাউন্টার ফোন" : "Schedules & Counters"}</span>
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      <a
-                        href={`tel:${bus.hotline}`}
-                        className="inline-flex items-center gap-1.5 font-bold text-zinc-700 hover:text-blue-600 dark:text-zinc-300 px-2 py-1"
-                      >
-                        <Phone className="h-3.5 w-3.5 text-blue-600" />
-                        <span>{bus.hotline}</span>
-                      </a>
-
-                      <a
-                        href={bus.onlineBookingUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-blue-700 transition-colors"
-                      >
-                        <span>{lang === "bn" ? "টিকিট" : "Book"}</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* TAB 4: STUDENT HALF-PASS & BRTA OFFICIAL RULES */}
-        {/* ========================================================= */}
-        {activeTab === "student_fares" && (
-          <div className="space-y-6 max-w-4xl mx-auto">
-            {/* Student Half-Pass Banner */}
-            <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-6 dark:border-amber-900/60 dark:bg-amber-950/20 space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500 text-white shadow-md">
-                  <GraduationCap className="h-6 w-6" />
-                </div>
-                <div>
-                  <h2 className="text-lg sm:text-xl font-black text-amber-950 dark:text-amber-100">
-                    {lang === "bn" ? "শিক্ষার্থীদের ৫০% হাফ পাস নীতিমালা ও নির্দেশিকা" : "Student 50% Half-Pass Policy & Guidelines"}
-                  </h2>
-                  <p className="text-xs text-amber-800/90 dark:text-amber-300 mt-0.5">
-                    {lang === "bn"
-                      ? "সরকারি প্রজ্ঞাপন অনুযায়ী ঢাকা মেট্রোপলিটন এলাকার সকল সিটিং ও লোকাল বাসে শিক্ষার্থীদের জন্য হাফ ভাড়া বাধ্যতামূলক।"
-                      : "Official government directive for 50% bus fare discount for students with valid institutional ID."}
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-                <div className="rounded-2xl bg-white dark:bg-zinc-900 p-4 border border-amber-100 dark:border-zinc-800 space-y-2">
-                  <h4 className="font-black text-zinc-900 dark:text-white flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                    <span>{lang === "bn" ? "যেসব শর্তে হাফ পাস প্রযোজ্য:" : "Eligibility Requirements:"}</span>
-                  </h4>
-                  <ul className="space-y-1 text-zinc-600 dark:text-zinc-400 text-[11px] list-disc list-inside">
-                    <li>{lang === "bn" ? "বৈধ স্টুডেন্ট আইডি কার্ড (শিক্ষা প্রতিষ্ঠানের ছবিযুক্ত আইডি) প্রদর্শন করতে হবে।" : "Valid student ID card must be presented."}</li>
-                    <li>{lang === "bn" ? "সকাল ৬:০০ থেকে রাত ৮:০০ পর্যন্ত হাফ ভাড়া প্রযোজ্য।" : "Applicable between 6:00 AM and 8:00 PM."}</li>
-                    <li>{lang === "bn" ? "ছুটির দিন ও পরীক্ষা বন্ধকালীন সময়েও হাফ ভাড়া বজায় থাকে।" : "Valid during academic session & exam periods."}</li>
-                    <li>{lang === "bn" ? "ঢাকা মহানগরীর সব সিটিং ও লোকাল বাসে এটি প্রযোজ্য।" : "Valid in all Dhaka metropolitan local and sitting buses."}</li>
-                  </ul>
-                </div>
-
-                <div className="rounded-2xl bg-white dark:bg-zinc-900 p-4 border border-amber-100 dark:border-zinc-800 space-y-2">
-                  <h4 className="font-black text-zinc-900 dark:text-white flex items-center gap-1.5">
-                    <AlertCircle className="h-4 w-4 text-rose-600" />
-                    <span>{lang === "bn" ? "বিআরটিএ অভিযোগ ও হেল্পলাইন:" : "BRTA Complaint Helplines:"}</span>
-                  </h4>
-                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                    {lang === "bn"
-                      ? "কোনো বাস যদি হাফ পাস নিতে অস্বীকৃতি জানায় বা অতিরিক্ত ভাড়া দাবি করে, তবে তাৎক্ষণিক বাসের নম্বর সহ অভিযোগ জানান:"
-                      : "If any bus refuses half-pass or overcharges, file immediate complaint with bus registration number:"}
-                  </p>
-                  <div className="space-y-1 pt-1 font-mono font-bold text-xs">
-                    <p className="text-emerald-700 dark:text-emerald-400">📞 {lang === "bn" ? "বিআরটিএ হটলাইন: ১৬১০৭" : "BRTA Hotline: 16107"}</p>
-                    <p className="text-blue-700 dark:text-blue-400">📞 {lang === "bn" ? "ঢাকা ট্রাফিক কন্ট্রোল: ০২-৫৫৪০০৭১৬" : "Dhaka Traffic: 02-55040716"}</p>
-                    <p className="text-rose-700 dark:text-rose-400">🚨 {lang === "bn" ? "জাতীয় জরুরি হেল্পলাইন: ৯৯৯" : "National Emergency: 999"}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* BRTA Official Per KM Fare Chart */}
-            <div className="rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
-              <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                <FileText className="h-5 w-5 text-blue-600" />
-                <span>{lang === "bn" ? "বিআরটিএ সরকারি বাস ভাড়া তালিকা (ঢাকা ও দূরপাল্লা)" : "Official BRTA Bus Fare Structure"}</span>
-              </h3>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-300">
-                      <th className="p-3 font-bold">{lang === "bn" ? "সেবার ধরন" : "Service Type"}</th>
-                      <th className="p-3 font-bold">{lang === "bn" ? "প্রতি কিমি ভাড়া" : "Per KM Rate"}</th>
-                      <th className="p-3 font-bold">{lang === "bn" ? "সর্বনিম্ন ভাড়া" : "Minimum Fare"}</th>
-                      <th className="p-3 font-bold">{lang === "bn" ? "নোট" : "Notes"}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 text-zinc-700 dark:text-zinc-300">
-                    <tr>
-                      <td className="p-3 font-bold">{lang === "bn" ? "ঢাকা সিটি লোকাল বাস" : "Dhaka City Local Buses"}</td>
-                      <td className="p-3 font-mono font-bold text-emerald-600">২.১৫ ৳ / কিমি</td>
-                      <td className="p-3 font-mono font-bold">১০ ৳</td>
-                      <td className="p-3 text-[11px] text-zinc-500">{lang === "bn" ? "শিক্ষার্থীদের জন্য ৫০% ছাড়" : "50% discount for students"}</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-bold">{lang === "bn" ? "দূরপাল্লার নন-এসি চেয়ার কোচ" : "Inter-District Non-AC"}</td>
-                      <td className="p-3 font-mono font-bold text-emerald-600">২.১৫ ৳ / কিমি</td>
-                      <td className="p-3 font-mono font-bold">৫০ ৳</td>
-                      <td className="p-3 text-[11px] text-zinc-500">{lang === "bn" ? "সেতু ও এক্সপ্রেসওয়ে টোল অন্তর্ভুক্ত" : "Includes highway/bridge tolls"}</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-bold">{lang === "bn" ? "দূরপাল্লার এসি বিজনেস ক্লাস" : "Inter-District AC Business"}</td>
-                      <td className="p-3 font-mono font-bold text-blue-600">৩.৫০ – ৪.৫০ ৳ / কিমি</td>
-                      <td className="p-3 font-mono font-bold">৫০০ ৳</td>
-                      <td className="p-3 text-[11px] text-zinc-500">{lang === "bn" ? "হুন্দাই ও স্ক্যানিয়া মাল্টি-অ্যাক্সেল" : "Hyundai & Scania Multi-Axle"}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Central Terminal Directory */}
-            <div className="rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
-              <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                <Building className="h-5 w-5 text-indigo-600" />
-                <span>{lang === "bn" ? "ঢাকার কেন্দ্রীয় বাস টার্মিনাল ডিরেক্টরি" : "Central Bus Terminals in Dhaka"}</span>
-              </h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-zinc-150 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-                  <span className="font-black text-zinc-900 dark:text-white block text-sm">
-                    {lang === "bn" ? "১. গাবতলী বাস টার্মিনাল" : "1. Gabtoli Bus Terminal"}
-                  </span>
-                  <p className="text-[11px] text-zinc-500">
-                    {lang === "bn" ? "উত্তরবঙ্গ ও দক্ষিণবঙ্গমুখী বাস (রাজশাহী, রংপুর, যশোর, কুষ্টিয়া)।" : "North and South-West routes."}
-                  </p>
-                  <p className="text-xs font-mono font-bold text-blue-600 pt-1">📞 02-9002220</p>
-                </div>
-
-                <div className="rounded-2xl border border-zinc-150 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-                  <span className="font-black text-zinc-900 dark:text-white block text-sm">
-                    {lang === "bn" ? "২. সায়েদাবাদ বাস টার্মিনাল" : "2. Sayedabad Bus Terminal"}
-                  </span>
-                  <p className="text-[11px] text-zinc-500">
-                    {lang === "bn" ? "চট্টগ্রাম, কক্সবাজার, সিলেট ও পদ্মা সেতু হয়ে দক্ষিণাঞ্চলের বাস।" : "Chattogram, Sylhet and Southern routes."}
-                  </p>
-                  <p className="text-xs font-mono font-bold text-blue-600 pt-1">📞 02-7541221</p>
-                </div>
-
-                <div className="rounded-2xl border border-zinc-150 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-                  <span className="font-black text-zinc-900 dark:text-white block text-sm">
-                    {lang === "bn" ? "৩. মহাখালী বাস টার্মিনাল" : "3. Mohakhali Bus Terminal"}
-                  </span>
-                  <p className="text-[11px] text-zinc-500">
-                    {lang === "bn" ? "ময়মনসিংহ, টাঙ্গাইল, নেত্রকোণা ও সিলেট রুটের বাস।" : "Mymensingh, Tangail and Sylhet routes."}
-                  </p>
-                  <p className="text-xs font-mono font-bold text-blue-600 pt-1">📞 02-9883526</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* TAB 4: BRIDGE & EXPRESSWAY TOLL PLAZAS LIVE QUEUES & RATES */}
+        {/* TAB 3: BRIDGE & EXPRESSWAY TOLL PLAZAS LIVE QUEUES & RATES */}
         {/* ========================================================= */}
         {activeTab === "tolls" && (
           <div className="space-y-8 animate-in fade-in duration-200">
             {/* Toll Hero Banner */}
-            <div className="rounded-3xl bg-gradient-to-r from-amber-950 via-zinc-900 to-indigo-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div className="rounded-3xl bg-linear-to-r from-amber-950 via-zinc-900 to-indigo-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
               <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl" />
               <div className="relative z-10 max-w-3xl space-y-3">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-200 backdrop-blur-md">
@@ -1753,14 +738,14 @@ export default function BusRoutesPage() {
 
                 <p className="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
                   {lang === "bn"
-                    ? "পদ্মা সেতু ও যমুনা সেতু টোল প্লাজায় ইটিসি (ETC FastPass) ও নগদ লেনের লাইভ অপেক্ষার সময় এবং টোল রেট।"
+                    ? "পদ্মা সেতু ও যমুনা সেতু টোল প্লাজায় ইটিসি (ETC FastPass) ও নগদ লেনের লাইভ অপেক্ষার সময় এবং অফিশিয়াল দূরপাল্লার টোল রেট।"
                     : "Live wait times for Padma & Jamuna Bridge toll plazas with ETC FastPass vs Cash lane comparison."}
                 </p>
 
                 <div className="pt-2 flex flex-wrap gap-2 text-xs font-bold text-amber-200">
                   <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ পদ্মা ও যমুনা টোল প্লাজা কিউ" : "✓ Padma & Jamuna Toll Queue"}</span>
                   <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ ইটিসি ফাস্টপাস আরএফআইডি লেন" : "✓ ETC FastPass RFID Lanes"}</span>
-                  <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ অফিশিয়াল যানবাহনভিত্তিক টোল চার্ট" : "✓ Official Vehicle Toll Rates"}</span>
+                  <span className="bg-white/10 px-3 py-1 rounded-full">{lang === "bn" ? "✓ দূরপাল্লার বাস ও যানবাহনের টোল চার্ট" : "✓ Bus & Vehicle Toll Rates"}</span>
                 </div>
               </div>
             </div>
@@ -1795,7 +780,6 @@ export default function BusRoutesPage() {
             {/* Sub-Tab 1: Live Bridge Toll Queues */}
             {tollSubTab === "toll-live" && (
               <div className="space-y-8 animate-in fade-in duration-200">
-                {/* Bridge Toll Plazas Live Queues */}
                 <div className="space-y-4">
                   <div>
                     <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -1880,7 +864,6 @@ export default function BusRoutesPage() {
             {/* Sub-Tab 2: Official Toll Rate Chart */}
             {tollSubTab === "rate-chart" && (
               <div className="space-y-6 animate-in fade-in duration-200">
-                {/* Facility Selector Chips */}
                 <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
                   {bangladeshTollFacilities.map((facility) => {
                     const isSelected = facility.id === activeFacility.id;
@@ -1900,7 +883,6 @@ export default function BusRoutesPage() {
                   })}
                 </div>
 
-                {/* Active Facility Card */}
                 <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-6">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-5">
                     <div>
@@ -1968,93 +950,162 @@ export default function BusRoutesPage() {
             )}
           </div>
         )}
-      </main>
 
-      {/* ========================================================= */}
-      {/* INTERACTIVE CITY BUS DETAIL MODAL */}
-      {/* ========================================================= */}
-      {selectedBusModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl dark:bg-zinc-900 dark:border dark:border-zinc-800 space-y-4">
-            <div className="flex items-start justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
-              <div>
-                <span className={`rounded-xl px-3 py-1 text-xs font-black shadow-xs ${selectedBusModal.colorClass}`}>
-                  🚌 {selectedBusModal.nameBn}
+        {/* ========================================================= */}
+        {/* TAB 4: CENTRAL TERMINALS & INTERCITY BRTA FARE DIRECTORY */}
+        {/* ========================================================= */}
+        {activeTab === "terminals_fares" && (
+          <div className="space-y-6 max-w-5xl mx-auto">
+            {/* Central Terminal Directory */}
+            <div className="rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
+              <div className="flex items-center gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md">
+                  <Building className="h-6 w-6" />
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
+                    {lang === "bn" ? "ঢাকার কেন্দ্রীয় দূরপাল্লার বাস টার্মিনাল ডিরেক্টরি" : "Central Intercity Bus Terminals in Dhaka"}
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-0.5">
+                    {lang === "bn"
+                      ? "যেখান থেকে দেশের বিভিন্ন জেলা ও বিভাগে দূরপাল্লার বাস ছেড়ে যায়।"
+                      : "Major gateways connecting Dhaka with all 64 districts."}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="rounded-2xl border border-zinc-150 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-2">
+                  <span className="font-black text-zinc-900 dark:text-white block text-sm">
+                    {lang === "bn" ? "১. গাবতলী কেন্দ্রীয় বাস টার্মিনাল" : "1. Gabtoli Central Terminal"}
+                  </span>
+                  <p className="text-[11px] text-zinc-500 leading-relaxed">
+                    {lang === "bn"
+                      ? "উত্তরবঙ্গ ও দক্ষিণবঙ্গমুখী বাস (রাজশাহী, বগুড়া, রংপুর, দিনাজপুর, যশোর, কুষ্টিয়া, ফরিদপুর)।"
+                      : "North Bengal and South-West routes."}
+                  </p>
+                  <a
+                    href="tel:02-9002220"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 pt-1"
+                  >
+                    <Phone className="h-3 w-3" />
+                    <span>02-9002220</span>
+                  </a>
+                </div>
+
+                <div className="rounded-2xl border border-zinc-150 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-2">
+                  <span className="font-black text-zinc-900 dark:text-white block text-sm">
+                    {lang === "bn" ? "২. সায়েদাবাদ কেন্দ্রীয় বাস টার্মিনাল" : "2. Sayedabad Central Terminal"}
+                  </span>
+                  <p className="text-[11px] text-zinc-500 leading-relaxed">
+                    {lang === "bn"
+                      ? "চট্টগ্রাম, কক্সবাজার, সিলেট ও পদ্মা সেতু হয়ে দক্ষিণাঞ্চলের (বরিশাল, খুলনা, পটুয়াখালী) বাস।"
+                      : "Chattogram, Sylhet and Southern routes via Padma Bridge."}
+                  </p>
+                  <a
+                    href="tel:02-7541221"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 pt-1"
+                  >
+                    <Phone className="h-3 w-3" />
+                    <span>02-7541221</span>
+                  </a>
+                </div>
+
+                <div className="rounded-2xl border border-zinc-150 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-2">
+                  <span className="font-black text-zinc-900 dark:text-white block text-sm">
+                    {lang === "bn" ? "৩. মহাখালী কেন্দ্রীয় বাস টার্মিনাল" : "3. Mohakhali Central Terminal"}
+                  </span>
+                  <p className="text-[11px] text-zinc-500 leading-relaxed">
+                    {lang === "bn"
+                      ? "ময়মনসিংহ, টাঙ্গাইল, নেত্রকোণা, জামালপুর, শেরপুর ও সিলেট রুটের বাস।"
+                      : "Mymensingh, Tangail, Netrokona, Jamalpur and Sylhet routes."}
+                  </p>
+                  <a
+                    href="tel:02-9883526"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 pt-1"
+                  >
+                    <Phone className="h-3 w-3" />
+                    <span>02-9883526</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Private AC Coach Hubs */}
+              <div className="rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 p-4 border border-indigo-100 dark:border-indigo-900/50 space-y-2">
+                <span className="font-black text-indigo-950 dark:text-indigo-200 text-xs block">
+                  🏢 {lang === "bn" ? "ব্যক্তিগত এসি ও বিজনেস ক্লাস কোচের কেন্দ্রীয় জোন:" : "Private AC & Business Class Coach Hubs:"}
                 </span>
-                <h3 className="text-lg font-black text-zinc-900 dark:text-white mt-1">
-                  {selectedBusModal.originBn} ⇋ {selectedBusModal.destinationBn}
-                </h3>
-              </div>
-              <button
-                onClick={() => setSelectedBusModal(null)}
-                className="rounded-full bg-zinc-100 p-2 text-zinc-500 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="text-xs text-zinc-600 dark:text-zinc-300">
-              <strong>{lang === "bn" ? "সম্পূর্ণ রুট:" : "Full Route:"}</strong> {selectedBusModal.routeViaBn}
-            </p>
-
-            {/* Stoppages list */}
-            <div>
-              <h4 className="text-xs font-black uppercase text-zinc-400 mb-2">
-                📍 {lang === "bn" ? `সবগুলো স্টপেজ (${selectedBusModal.stopsBn.length} টি):` : `All Stops (${selectedBusModal.stopsBn.length}):`}
-              </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
-                {selectedBusModal.stopsBn.map((stop, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-zinc-100 bg-zinc-50 p-2 text-[11px] font-bold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-850 dark:text-zinc-200 flex items-center gap-1.5"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-500 shrink-0" />
-                    <span className="truncate">{stop}</span>
-                  </div>
-                ))}
+                <p className="text-xs text-indigo-800/80 dark:text-indigo-300 leading-relaxed">
+                  {lang === "bn"
+                    ? "গ্রিন লাইন, সোহাগ, দেশ ট্রাভেলস, শ্যামলী ও সেন্টমার্টিনের প্রিমিয়াম স্লিপার ও স্ক্যানিয়া বাসগুলোর কেন্দ্রীয় কাউন্টার পান্থপথ, আরামবাগ ও রাজারবাগে অবস্থিত।"
+                    : "Premium AC sleeper and Scania coaches major head offices are located at Panthapath, Arambagh and Rajarbagh."}
+                </p>
               </div>
             </div>
 
-            {/* Signals */}
-            <div>
-              <h4 className="text-xs font-black uppercase text-rose-500 mb-2">
-                🚦 {lang === "bn" ? "ট্রাফিক সিগন্যাল পয়েন্ট ও জ্যামের সময়:" : "Traffic Signals & Delay Time:"}
-              </h4>
-              <div className="space-y-1.5">
-                {selectedBusModal.signals.map((sig, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-rose-100 bg-rose-50/40 dark:border-zinc-800 dark:bg-zinc-850 text-xs"
-                  >
-                    <div>
-                      <span className="font-black text-zinc-900 dark:text-white block">
-                        🛑 {lang === "bn" ? sig.signalNameBn : sig.signalNameEn}
-                      </span>
-                      <span className="text-[10px] text-zinc-500">{sig.tipBn}</span>
-                    </div>
-                    <span className="font-mono font-bold text-rose-700 dark:text-rose-400 text-xs shrink-0">
-                      ⏱️ {sig.expectedWaitMin}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* BRTA Official Per KM Fare Chart for Intercity */}
+            <div className="rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
+              <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                <FileText className="h-5 w-5 text-indigo-600" />
+                <span>{lang === "bn" ? "বিআরটিএ দূরপাল্লার বাস ভাড়া ও নীতিমালা" : "BRTA Official Intercity Fare Chart"}</span>
+              </h3>
 
-            <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-              <span className="text-xs text-zinc-500">
-                {lang === "bn" ? "ভাড়া: " : "Fare: "}
-                <strong className="text-zinc-900 dark:text-white font-mono text-sm">{selectedBusModal.fareMinMaxBn}</strong>
-              </span>
-              <button
-                onClick={() => setSelectedBusModal(null)}
-                className="rounded-xl bg-zinc-900 px-4 py-2 text-xs font-bold text-white dark:bg-zinc-100 dark:text-zinc-900"
-              >
-                {lang === "bn" ? "বন্ধ করুন" : "Close"}
-              </button>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-300">
+                      <th className="p-3 font-bold">{lang === "bn" ? "কোচের ধরন" : "Service Type"}</th>
+                      <th className="p-3 font-bold">{lang === "bn" ? "প্রতি কিমি সরকারি ভাড়া" : "Per KM Official Rate"}</th>
+                      <th className="p-3 font-bold">{lang === "bn" ? "সর্বনিম্ন ভাড়া" : "Min Fare"}</th>
+                      <th className="p-3 font-bold">{lang === "bn" ? "টোল ও অতিরিক্ত সুবিধা" : "Tolls & Amenities"}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 text-zinc-700 dark:text-zinc-300">
+                    <tr>
+                      <td className="p-3 font-bold">{lang === "bn" ? "দূরপাল্লার নন-এসি চেয়ার কোচ" : "Inter-District Non-AC"}</td>
+                      <td className="p-3 font-mono font-bold text-emerald-600">২.১৫ ৳ / কিমি</td>
+                      <td className="p-3 font-mono font-bold">৫০ ৳</td>
+                      <td className="p-3 text-[11px] text-zinc-500">{lang === "bn" ? "মহাসড়ক ও সেতু টোল অন্তর্ভুক্ত" : "Highway and bridge tolls included"}</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-bold">{lang === "bn" ? "দূরপাল্লার এসি ইকোনমি / বিজনেস" : "Inter-District AC Business"}</td>
+                      <td className="p-3 font-mono font-bold text-indigo-600">৩.৫০ – ৪.৫০ ৳ / কিমি</td>
+                      <td className="p-3 font-mono font-bold">৫০০ ৳</td>
+                      <td className="p-3 text-[11px] text-zinc-500">{lang === "bn" ? "হুন্দাই ও স্ক্যানিয়া মাল্টি-অ্যাক্সেল" : "Hyundai & Scania Multi-Axle"}</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-bold">{lang === "bn" ? "লাক্সারি এসি স্লিপার ক্লাস (ডাবল ডেকার)" : "Luxury AC Sleeper Class"}</td>
+                      <td className="p-3 font-mono font-bold text-purple-600">৫.০০ – ৬.৫০ ৳ / কিমি</td>
+                      <td className="p-3 font-mono font-bold">১,২০০ ৳</td>
+                      <td className="p-3 text-[11px] text-zinc-500">{lang === "bn" ? "পূর্ণাঙ্গ বেড, চার্জিং পোর্ট ও ওয়াইফাই" : "Full sleeper bed, USB charging & WiFi"}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Helplines */}
+              <div className="rounded-2xl border border-zinc-150 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-850 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div>
+                  <span className="font-bold text-zinc-800 dark:text-zinc-200 block">
+                    {lang === "bn" ? "অতিরিক্ত ভাড়া বা অনিয়ম সংক্রান্ত বিআরটিএ অভিযোগ হেল্পলাইন:" : "BRTA Fare Discrepancy & Complaint Line:"}
+                  </span>
+                  <span className="text-[11px] text-zinc-500">
+                    {lang === "bn" ? "টিকিট ও বাসের নম্বর সহ সরাসরি ফোন দিন" : "Provide ticket & bus registration number"}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 font-mono font-bold">
+                  <a href="tel:16107" className="text-emerald-700 dark:text-emerald-400 hover:underline">
+                    📞 বিআরটিএ: ১৬১০৭
+                  </a>
+                  <a href="tel:999" className="text-rose-700 dark:text-rose-400 hover:underline">
+                    🚨 জরুরি: ৯৯৯
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </main>
 
       {/* ========================================================= */}
       {/* INTERACTIVE LONG ROUTE DETAIL MODAL */}
@@ -2069,7 +1120,7 @@ export default function BusRoutesPage() {
                   <span className={`rounded-xl px-3 py-1 text-xs font-black shadow-xs ${selectedLongBusModal.badgeClass}`}>
                     🛣️ {lang === "bn" ? selectedLongBusModal.operatorBn : selectedLongBusModal.operatorEn}
                   </span>
-                  <span className="rounded-full bg-blue-50 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 text-[11px] font-black px-2.5 py-0.5 border border-blue-200 dark:border-blue-900">
+                  <span className="rounded-full bg-indigo-50 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300 text-[11px] font-black px-2.5 py-0.5 border border-indigo-200 dark:border-indigo-900">
                     {lang === "bn" ? `${selectedLongBusModal.divisionBn} বিভাগ` : `${selectedLongBusModal.divisionEn} Division`}
                   </span>
                 </div>
@@ -2094,7 +1145,7 @@ export default function BusRoutesPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-850 p-3.5 border border-zinc-200/60 dark:border-zinc-800 space-y-1">
                 <span className="text-[10px] font-black text-zinc-400 uppercase tracking-wider block">
-                  🛣️ {lang === "bn" ? "হাইওয়ে রুট ও করিডোর:" : "Highway Route Corridor:"}
+                  🛣️ {lang === "bn" ? "মহাসড়ক রুট ও করিডোর:" : "Highway Route Corridor:"}
                 </span>
                 <p className="font-bold text-zinc-800 dark:text-zinc-200 text-xs">
                   {lang === "bn" ? selectedLongBusModal.highwayRouteBn : selectedLongBusModal.highwayRouteEn}
@@ -2116,7 +1167,7 @@ export default function BusRoutesPage() {
                   </span>
                   <a
                     href={`tel:${selectedLongBusModal.hotline}`}
-                    className="font-mono font-black text-blue-600 hover:text-blue-700 dark:text-blue-400 text-sm mt-0.5 block"
+                    className="font-mono font-black text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 text-sm mt-0.5 block"
                   >
                     {selectedLongBusModal.hotline}
                   </a>
@@ -2125,15 +1176,15 @@ export default function BusRoutesPage() {
             </div>
 
             {/* 1. DEPARTURE TIMING & SCHEDULE */}
-            <div className="rounded-2xl border border-blue-200/80 bg-linear-to-br from-blue-50/70 to-indigo-50/50 p-4 sm:p-5 dark:border-blue-900/60 dark:bg-blue-950/20 space-y-3">
+            <div className="rounded-2xl border border-indigo-200/80 bg-linear-to-br from-indigo-50/70 to-blue-50/50 p-4 sm:p-5 dark:border-indigo-900/60 dark:bg-indigo-950/20 space-y-3">
               <div className="flex items-center gap-2">
-                <Clock className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                <h4 className="text-sm font-black text-blue-950 dark:text-blue-100">
-                  {lang === "bn" ? "🕒 বাস ছাড়ার সময়সূচি (প্রতিদিনের রেগুলার ট্রিপ)" : "🕒 Departure Times & Regular Schedule"}
+                <Clock className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+                <h4 className="text-sm font-black text-indigo-950 dark:text-indigo-100">
+                  {lang === "bn" ? "🕒 বাস ছাড়ার সময়সূচি (প্রতিদিনের নিয়মিত ট্রিপ)" : "🕒 Departure Times & Regular Schedule"}
                 </h4>
               </div>
 
-              <div className="rounded-xl bg-white/90 dark:bg-zinc-850/90 p-3.5 border border-blue-100 dark:border-blue-900/50 shadow-2xs">
+              <div className="rounded-xl bg-white/90 dark:bg-zinc-850/90 p-3.5 border border-indigo-100 dark:border-indigo-900/50 shadow-2xs">
                 <p className="text-sm font-black text-zinc-900 dark:text-white leading-relaxed">
                   {lang === "bn" ? selectedLongBusModal.departureScheduleBn : selectedLongBusModal.departureScheduleEn}
                 </p>
@@ -2141,8 +1192,8 @@ export default function BusRoutesPage() {
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                   <span>
                     {lang === "bn"
-                      ? "কাউন্টার ও জ্যামের কারণে শিডিউল সামান্য পরিবর্তিত হতে পারে। যাত্রার পূর্বে সংশ্লিষ্ট কাউন্টারে ফোন দেওয়ার পরামর্শ দেওয়া হচ্ছে।"
-                      : "Schedules may slightly vary based on traffic conditions. Commuters are advised to contact counters prior to departure."}
+                      ? "কাউন্টার ও মহাসড়কের যানজটের কারণে শিডিউল সামান্য পরিবর্তিত হতে পারে। যাত্রার পূর্বে সংশ্লিষ্ট কাউন্টারে ফোন দেওয়ার পরামর্শ দেওয়া হচ্ছে।"
+                      : "Schedules may slightly vary based on highway conditions. Commuters are advised to contact counters prior to departure."}
                   </span>
                 </p>
               </div>
@@ -2200,7 +1251,7 @@ export default function BusRoutesPage() {
               <div className="rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-850 p-4 space-y-2.5">
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-2 dark:border-zinc-800">
                   <span className="text-xs font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-blue-600" />
+                    <MapPin className="h-3.5 w-3.5 text-indigo-600" />
                     <span>{lang === "bn" ? "ঢাকার প্রধান কাউন্টারসমূহ:" : "Dhaka City Counters:"}</span>
                   </span>
                   <span className="text-[10px] text-zinc-400 font-bold">
@@ -2329,7 +1380,7 @@ export default function BusRoutesPage() {
                   href={selectedLongBusModal.onlineBookingUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-xs font-bold text-white transition-colors shadow-md inline-flex items-center gap-1.5"
+                  className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 text-xs font-bold text-white transition-colors shadow-md inline-flex items-center gap-1.5"
                 >
                   <span>{lang === "bn" ? "অনলাইনে টিকিট কাটুন" : "Book Online"}</span>
                   <ExternalLink className="h-3.5 w-3.5" />

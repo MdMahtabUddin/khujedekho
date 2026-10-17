@@ -144,6 +144,66 @@ export const DHAKA_KEY_CORRIDORS: DhakaCorridorTraffic[] = [
   },
 ];
 
+// National Highway Intercity Corridors
+export const BANGLADESH_HIGHWAY_CORRIDORS: DhakaCorridorTraffic[] = [
+  {
+    id: "corridor-padma-expressway",
+    nameBn: "বঙ্গবন্ধু এক্সপ্রেসওয়ে (পদ্মা সেতু করিডোর)",
+    nameEn: "Padma Bridge Expressway",
+    fromBn: "ধোলাইপাড় / যাত্রাবাড়ী",
+    toBn: "পদ্মা সেতু টোল প্লাজা ➔ ভাঙ্গা ➔ বরিশাল / খুলনা",
+    averageSpeedKmH: 85,
+    congestionLevel: "clear",
+    waitDelayMin: 0,
+    updateTextBn: "সম্পূর্ণ এক্সপ্রেসওয়ে উন্মুক্ত, সর্বোচ্চ গতিতে দূরপাল্লার বাস চলাচল করছে।",
+  },
+  {
+    id: "corridor-ctg-highway",
+    nameBn: "ঢাকা-চট্টগ্রাম চারলেন জাতীয় মহাসড়ক",
+    nameEn: "Dhaka-Chattogram 4-Lane Highway",
+    fromBn: "কাঁচপুর ইন্টারচেঞ্জ",
+    toBn: "কুমিল্লা ➔ ফেনী ➔ চট্টগ্রাম ➔ কক্সবাজার",
+    averageSpeedKmH: 72,
+    congestionLevel: "clear",
+    waitDelayMin: 5,
+    updateTextBn: "মেঘনা ও গোমতী সেতু দিয়ে যান চলাচল মসৃণ, মহাসড়কে অন-টাইম ট্রাফিক।",
+  },
+  {
+    id: "corridor-jamuna-highway",
+    nameBn: "ঢাকা-টাঙ্গাইল-যমুনা সেতু মহাসড়ক (উত্তরবঙ্গ করিডোর)",
+    nameEn: "Dhaka-Tangail-Jamuna Bridge Highway",
+    fromBn: "গাবতলী / চন্দ্রা মোড়",
+    toBn: "টাঙ্গাইল ➔ যমুনা সেতু ➔ বগুড়া / রাজশাহী / রংপুর",
+    averageSpeedKmH: 65,
+    congestionLevel: "moderate",
+    waitDelayMin: 8,
+    updateTextBn: "চন্দ্রা মোড়ে কিছুটা যানবাহনের চাপ, যমুনা সেতু টোল প্লাজায় স্বাভাবিক গতি।",
+  },
+  {
+    id: "corridor-sylhet-highway",
+    nameBn: "ঢাকা-সিলেট জাতীয় মহাসড়ক (এন২ করিডোর)",
+    nameEn: "Dhaka-Sylhet Highway (N2 Corridor)",
+    fromBn: "কাঁচপুর / ভুলতা ফ্লাইওভার",
+    toBn: "নরসিংদী ➔ ভৈরব ব্রিজ ➔ ব্রাহ্মণবাড়িয়া ➔ সিলেট",
+    averageSpeedKmH: 60,
+    congestionLevel: "clear",
+    waitDelayMin: 5,
+    updateTextBn: "ভৈরব সেতু ও শায়েস্তাগঞ্জে যান চলাচল স্বাভাবিক, বাস সময়মতো চলছে।",
+  },
+  {
+    id: "corridor-mymensingh-highway",
+    nameBn: "ঢাকা-ময়মনসিংহ ফোরলেন মহাসড়ক",
+    nameEn: "Dhaka-Mymensingh 4-Lane Highway",
+    fromBn: "মহাখালী / জয়দেবপুর চৌরাস্তা",
+    toBn: "গাজীপুর ➔ ভালুকা ➔ ত্রিশাল ➔ ময়মনসিংহ",
+    averageSpeedKmH: 68,
+    congestionLevel: "clear",
+    waitDelayMin: 4,
+    updateTextBn: "জয়দেবপুর চৌরাস্তা পার হওয়ার পর চারলেনে স্বাভাবিক দ্রুতিতে বাস চলাচল করছে।",
+  },
+];
+
+
 // Helper to get Bangladesh Standard Time (BST = UTC+6)
 export function getBstDate(inputDate?: Date): Date {
   const d = inputDate || new Date();

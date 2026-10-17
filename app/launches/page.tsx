@@ -50,6 +50,7 @@ export default function LaunchSchedulePage() {
   const [selectedRouteFilter, setSelectedRouteFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedLaunchModal, setSelectedLaunchModal] = useState<DynamicLaunchTracking | null>(null);
+  const [launchDirection, setLaunchDirection] = useState<"up" | "down">("up");
 
   // Live BST Clock
   const [currentTimeStr, setCurrentTimeStr] = useState("");
@@ -74,13 +75,13 @@ export default function LaunchSchedulePage() {
       const h12 = hours % 12 || 12;
       const pad = (n: number) => (n < 10 ? "0" + n : n);
       setCurrentTimeStr(`${h12}:${pad(mins)}:${pad(secs)} ${ampm} (BST)`);
-      setLiveLaunches(getAllLiveLaunches());
+      setLiveLaunches(getAllLiveLaunches(launchDirection));
     };
 
     updateTimeAndLaunches();
     const interval = setInterval(updateTimeAndLaunches, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [launchDirection]);
 
   // Real-time Ferry Ghat periodic auto-refresh every 12 seconds
   useEffect(() => {
@@ -280,6 +281,49 @@ export default function LaunchSchedulePage() {
               </div>
             </div>
 
+            {/* UP & DOWN LINE SCHEDULE SELECTOR */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-2.5 sm:p-3 rounded-2xl shadow-xs">
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <button
+                  onClick={() => setLaunchDirection("up")}
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${
+                    launchDirection === "up"
+                      ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md scale-102"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200"
+                  }`}
+                >
+                  <Ship className="h-4 w-4" />
+                  <span>{lang === "bn" ? "🚢 আপ-লাইন (ঢাকা সদরঘাট ➔ দক্ষিণাঞ্চল)" : "🚢 Up-Line (Dhaka ➔ South)"}</span>
+                </button>
+
+                <button
+                  onClick={() => setLaunchDirection("down")}
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${
+                    launchDirection === "down"
+                      ? "bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md scale-102"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200"
+                  }`}
+                >
+                  <Anchor className="h-4 w-4" />
+                  <span>{lang === "bn" ? "⚓ ডাউন-লাইন (দক্ষিণাঞ্চল ➔ ঢাকা সদরঘাট)" : "⚓ Down-Line (South ➔ Dhaka)"}</span>
+                </button>
+              </div>
+
+              <div className="text-[11px] font-bold px-1">
+                {launchDirection === "up" ? (
+                  <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>{lang === "bn" ? "সদরঘাট থেকে বরিশাল, চাঁদপুর, ভোলা ও পটুয়াখালীমুখী" : "Outbound from Sadarghat to South"}</span>
+                  </span>
+                ) : (
+                  <span className="text-cyan-700 dark:text-cyan-400 font-bold flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
+                    <span>{lang === "bn" ? "বরিশাল, চাঁদপুর, ভোলা ও দক্ষিণাঞ্চল থেকে ঢাকামুখী" : "Inbound from South towards Dhaka"}</span>
+                  </span>
+                )}
+              </div>
+            </div>
+
             {/* Quick Route Filter Pills & Search */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none text-xs font-bold">
@@ -330,17 +374,33 @@ export default function LaunchSchedulePage() {
                     {/* Header */}
                     <div className="flex items-start justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <span className="rounded-xl bg-cyan-600 px-3 py-1 text-xs font-black text-white shadow-xs">
                             🚢 {lang === "bn" ? launch.vesselNameBn : launch.vesselNameEn}
                           </span>
+                          <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${
+                            launch.direction === "up" ? "bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300" : "bg-cyan-50 text-cyan-800 border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300"
+                          }`}>
+                            {launch.direction === "up" ? (lang === "bn" ? "আপ-লাইন" : "Up-Line") : (lang === "bn" ? "ডাউন-লাইন" : "Down-Line")}
+                          </span>
                         </div>
-                        <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100 mt-1.5">
+                        <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100 mt-2">
                           {lang === "bn" ? launch.routeBn : launch.routeEn}
                         </h3>
-                        <span className="text-[11px] text-zinc-500 font-semibold">
-                          {lang === "bn" ? `${launch.departurePointBn} থেকে ছাড়া` : `Departing from ${launch.departurePointEn}`}
-                        </span>
+
+                        {/* From and To Badges */}
+                        <div className="mt-2 space-y-1 text-xs">
+                          <div className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300">
+                            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+                            <span className="font-semibold text-zinc-500">{lang === "bn" ? "কোথা থেকে:" : "From:"}</span>
+                            <strong className="text-zinc-900 dark:text-zinc-100">{launch.departurePointBn}</strong>
+                          </div>
+                          <div className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300">
+                            <span className="h-2 w-2 rounded-full bg-rose-500 shrink-0" />
+                            <span className="font-semibold text-zinc-500">{lang === "bn" ? "কোথায় যাচ্ছে:" : "To:"}</span>
+                            <strong className="text-zinc-900 dark:text-zinc-100">{launch.destinationBn}</strong>
+                          </div>
+                        </div>
                       </div>
 
                       <span className={`rounded-full px-2.5 py-1 text-[10px] font-black border shrink-0 ${launch.liveStatusColor}`}>

@@ -49,6 +49,9 @@ export interface DynamicLaunchTracking {
   cabins: LaunchCabinInfo[];
   onlineBookingUrl: string;
   serviceCategory: "night_luxury" | "day_highspeed" | "biwtc_steamer";
+  direction: "up" | "down";
+  directionNameBn: string;
+  directionNameEn: string;
 }
 
 // Master list of all major Bangladesh Passenger Launches
@@ -1393,9 +1396,10 @@ export const BANGLADESH_LAUNCH_DATABASE = [
   },
 ];
 
-// Calculate dynamic real-time tracking for any launch based on BST
-export function getLiveLaunchStatus(launchId: string): DynamicLaunchTracking {
-  const launch = BANGLADESH_LAUNCH_DATABASE.find((l) => l.id === launchId) || BANGLADESH_LAUNCH_DATABASE[0];
+// Calculate dynamic real-time tracking for any launch based on BST & Direction
+export function getLiveLaunchStatus(launchId: string, direction: "up" | "down" = "up"): DynamicLaunchTracking {
+  const baseId = launchId.replace(/-up$|-down$/, "");
+  const launch = BANGLADESH_LAUNCH_DATABASE.find((l) => l.id === baseId) || BANGLADESH_LAUNCH_DATABASE[0];
   
   const now = new Date();
   // BST is UTC + 6 hours
@@ -1403,8 +1407,11 @@ export function getLiveLaunchStatus(launchId: string): DynamicLaunchTracking {
   const currentHourFloat = bstTime.getUTCHours() + bstTime.getUTCMinutes() / 60;
   const currentSec = bstTime.getUTCSeconds();
 
+  // For down-line, slight offset in departure hour (e.g. 8:00 PM - 9:30 PM from Barishal/Chandpur)
+  const baseDepHour = direction === "down" ? (launch.baseDepartureHour + 0.5) % 24 : launch.baseDepartureHour;
+
   // Calculate hours elapsed since departure
-  let hoursSinceDeparture = currentHourFloat - launch.baseDepartureHour;
+  let hoursSinceDeparture = currentHourFloat - baseDepHour;
   if (hoursSinceDeparture < 0) {
     hoursSinceDeparture += 24; // Cycle through 24-hour day
   }
@@ -1423,6 +1430,15 @@ export function getLiveLaunchStatus(launchId: string): DynamicLaunchTracking {
   let etaNextStopEn = "";
   let riverDepthWarning: "safe" | "caution" | "hazard" = "safe";
 
+  const departurePointBn = direction === "up" ? launch.departurePointBn : `${launch.destinationBn} ১ নং ঘাট`;
+  const departurePointEn = direction === "up" ? launch.departurePointEn : `${launch.destinationEn} Ghat 1`;
+  const destinationBn = direction === "up" ? launch.destinationBn : "ঢাকা সদরঘাট লঞ্চ টার্মিনাল";
+  const destinationEn = direction === "up" ? launch.destinationEn : "Dhaka Sadarghat Launch Terminal";
+  const routeBn = direction === "up" ? `ঢাকা সদরঘাট ➔ ${launch.destinationBn}` : `${launch.destinationBn} ➔ ঢাকা সদরঘাট`;
+  const routeEn = direction === "up" ? `Dhaka Sadarghat ➔ ${launch.destinationEn}` : `${launch.destinationEn} ➔ Dhaka Sadarghat`;
+  const directionNameBn = direction === "up" ? "আপ-লাইন (ঢাকা সদরঘাট ➔ দক্ষিণাঞ্চল)" : "ডাউন-লাইন (দক্ষিণাঞ্চল ➔ ঢাকা সদরঘাট)";
+  const directionNameEn = direction === "up" ? "Up-Line (Dhaka ➔ South)" : "Down-Line (South ➔ Dhaka)";
+
   // Check if within voyage duration
   if (hoursSinceDeparture <= launch.durationHours) {
     progressPercent = Math.min(98, Math.max(2, Math.round((hoursSinceDeparture / launch.durationHours) * 100)));
@@ -1432,48 +1448,95 @@ export function getLiveLaunchStatus(launchId: string): DynamicLaunchTracking {
     const knotVar = ((currentSec % 10) - 5) * 0.2;
     speedKnots = parseFloat((baseKnot + knotVar).toFixed(1));
 
-    if (progressPercent < 15) {
-      statusBn = "ঘাট ছাড়ার প্রস্তুতি";
-      statusEn = "Boarding at Terminal";
-      statusColor = "bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-800";
-      locationBn = `বুড়িগঙ্গা নদী (${launch.departurePointBn} অতিক্রম করছে)`;
-      locationEn = `Buriganga River (Navigating past ${launch.departurePointEn})`;
-      nextStopBn = launch.routeStops[1]?.nameBn || "ধলেশ্বরী সংযোগ";
-      nextStopEn = launch.routeStops[1]?.nameEn || "Dhaleshwari Junction";
-      etaNextStopBn = "২৫ মিনিটে";
-      etaNextStopEn = "In 25 mins";
-    } else if (progressPercent < 45) {
-      statusBn = "নদীতে দ্রুতগতিতে চলমান";
-      statusEn = "Cruising River Channel";
-      statusColor = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800";
-      locationBn = "মেঘনা নদী (চাঁদপুর তিন নদীর মোহনা ও ষাটনল সংলগ্ন)";
-      locationEn = "Meghna River (Near Chandpur 3-River Estuary & Shatnol)";
-      nextStopBn = "চাঁদপুর সংকেত বয়া";
-      nextStopEn = "Chandpur Navigational Buoy";
-      etaNextStopBn = "৩৫ মিনিটে";
-      etaNextStopEn = "In 35 mins";
-      riverDepthWarning = "caution";
-    } else if (progressPercent < 80) {
-      statusBn = "নদীতে দ্রুতগতিতে চলমান";
-      statusEn = "Cruising River Channel";
-      statusColor = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800";
-      locationBn = "পদ্মা-মেঘনা-কীর্তনখোলা সংযোগ চ্যানেল অতিক্রম করছে";
-      locationEn = "Cruising Padma-Meghna-Kirtankhola confluence channel";
-      nextStopBn = launch.routeStops[launch.routeStops.length - 2]?.nameBn || "হিজলা মোহনা";
-      nextStopEn = launch.routeStops[launch.routeStops.length - 2]?.nameEn || "Hijla Estuary";
-      etaNextStopBn = "৪০ মিনিটে";
-      etaNextStopEn = "In 40 mins";
+    if (direction === "up") {
+      if (progressPercent < 15) {
+        statusBn = "ঘাট ছাড়ার প্রস্তুতি";
+        statusEn = "Boarding at Terminal";
+        statusColor = "bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-800";
+        locationBn = `বুড়িগঙ্গা নদী (${launch.departurePointBn} ছেড়েছে)`;
+        locationEn = `Buriganga River (Navigating past ${launch.departurePointEn})`;
+        nextStopBn = launch.routeStops[1]?.nameBn || "ধলেশ্বরী সংযোগ";
+        nextStopEn = launch.routeStops[1]?.nameEn || "Dhaleshwari Junction";
+        etaNextStopBn = "২৫ মিনিটে";
+        etaNextStopEn = "In 25 mins";
+      } else if (progressPercent < 45) {
+        statusBn = "নদীতে দ্রুতগতিতে চলমান";
+        statusEn = "Cruising River Channel";
+        statusColor = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800";
+        locationBn = "মেঘনা নদী (চাঁদপুর তিন নদীর মোহনা ও ষাটনল সংলগ্ন)";
+        locationEn = "Meghna River (Near Chandpur 3-River Estuary & Shatnol)";
+        nextStopBn = "চাঁদপুর সংকেত বয়া";
+        nextStopEn = "Chandpur Navigational Buoy";
+        etaNextStopBn = "৩৫ মিনিটে";
+        etaNextStopEn = "In 35 mins";
+        riverDepthWarning = "caution";
+      } else if (progressPercent < 80) {
+        statusBn = "নদীতে দ্রুতগতিতে চলমান";
+        statusEn = "Cruising River Channel";
+        statusColor = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800";
+        locationBn = "পদ্মা-মেঘনা-কীর্তনখোলা সংযোগ চ্যানেল অতিক্রম করছে";
+        locationEn = "Cruising Padma-Meghna-Kirtankhola confluence channel";
+        nextStopBn = launch.routeStops[launch.routeStops.length - 2]?.nameBn || "হিজলা মোহনা";
+        nextStopEn = launch.routeStops[launch.routeStops.length - 2]?.nameEn || "Hijla Estuary";
+        etaNextStopBn = "৪০ মিনিটে";
+        etaNextStopEn = "In 40 mins";
+      } else {
+        statusBn = "গন্তব্যে পৌঁছার প্রস্তুতি";
+        statusEn = "Arriving Destination";
+        statusColor = "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-300 dark:border-cyan-800";
+        locationBn = `${launch.destinationBn} সংলগ্ন চ্যানেলে নোঙরের প্রস্তুতি নিচ্ছে`;
+        locationEn = `Approaching berthing channel near ${launch.destinationEn}`;
+        nextStopBn = launch.destinationBn;
+        nextStopEn = launch.destinationEn;
+        etaNextStopBn = "১৫ মিনিটে";
+        etaNextStopEn = "In 15 mins";
+        speedKnots = Math.max(5.5, speedKnots - 6);
+      }
     } else {
-      statusBn = "গন্তব্যে পৌঁছার প্রস্তুতি";
-      statusEn = "Arriving Destination";
-      statusColor = "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-300 dark:border-cyan-800";
-      locationBn = `${launch.destinationBn} সংলগ্ন চ্যানেলে নোঙরের প্রস্তুতি নিচ্ছে`;
-      locationEn = `Approaching berthing channel near ${launch.destinationEn}`;
-      nextStopBn = launch.destinationBn;
-      nextStopEn = launch.destinationEn;
-      etaNextStopBn = "১৫ মিনিটে";
-      etaNextStopEn = "In 15 mins";
-      speedKnots = Math.max(5.5, speedKnots - 6);
+      // Down direction (South to Dhaka)
+      if (progressPercent < 15) {
+        statusBn = "ঘাট ছাড়ার প্রস্তুতি";
+        statusEn = "Boarding at Terminal";
+        statusColor = "bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-800";
+        locationBn = `${departurePointBn} ছেড়ে ঢাকার উদ্দেশ্যে যাত্রা শুরু করেছে`;
+        locationEn = `Departing ${departurePointEn} heading towards Dhaka`;
+        nextStopBn = launch.routeStops[launch.routeStops.length - 2]?.nameBn || "হিজলা চ্যানেল";
+        nextStopEn = launch.routeStops[launch.routeStops.length - 2]?.nameEn || "Hijla Channel";
+        etaNextStopBn = "৩০ মিনিটে";
+        etaNextStopEn = "In 30 mins";
+      } else if (progressPercent < 45) {
+        statusBn = "নদীতে দ্রুতগতিতে চলমান";
+        statusEn = "Cruising River Channel";
+        statusColor = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800";
+        locationBn = "কীর্তনখোলা ও মেঘনা মোহনা পাড় হয়ে চাঁদপুর অভিমুখে ধাবমান";
+        locationEn = "Cruising Meghna channel towards Chandpur estuary";
+        nextStopBn = "চাঁদপুর তিন নদীর মোহনা";
+        nextStopEn = "Chandpur 3-River Estuary";
+        etaNextStopBn = "৪৫ মিনিটে";
+        etaNextStopEn = "In 45 mins";
+        riverDepthWarning = "caution";
+      } else if (progressPercent < 80) {
+        statusBn = "নদীতে দ্রুতগতিতে চলমান";
+        statusEn = "Cruising River Channel";
+        statusColor = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800";
+        locationBn = "মুন্সীগঞ্জ ধলেশ্বরী মোহনা অতিক্রম করে ঢাকার দিকে অগ্রসরমান";
+        locationEn = "Passing Munshiganj Dhaleshwari junction towards Dhaka";
+        nextStopBn = "বুড়িগঙ্গা নদী প্রবেশদ্বার";
+        nextStopEn = "Buriganga River Gateway";
+        etaNextStopBn = "৩৫ মিনিটে";
+        etaNextStopEn = "In 35 mins";
+      } else {
+        statusBn = "গন্তব্যে পৌঁছার প্রস্তুতি";
+        statusEn = "Arriving Destination";
+        statusColor = "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-300 dark:border-cyan-800";
+        locationBn = "বুড়িগঙ্গা নদী সদরঘাট ১-৬ নং পন্টুনে নোঙরের প্রস্তুতি নিচ্ছে";
+        locationEn = "Buriganga River approaching Sadarghat Pontoons 1-6";
+        nextStopBn = "ঢাকা সদরঘাট লঞ্চ টার্মিনাল";
+        nextStopEn = "Dhaka Sadarghat Launch Terminal";
+        etaNextStopBn = "১০ মিনিটে";
+        etaNextStopEn = "In 10 mins";
+        speedKnots = Math.max(5.5, speedKnots - 6);
+      }
     }
   } else {
     // Docked or preparing for next turnaround
@@ -1481,8 +1544,8 @@ export function getLiveLaunchStatus(launchId: string): DynamicLaunchTracking {
     statusBn = "মধ্যবর্তী ঘাটে নোঙর";
     statusEn = "At Transit Ghat";
     statusColor = "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-800";
-    locationBn = `${launch.destinationBn} ঘাটে যাত্রাবিরতি ও পরবর্তী ট্রিপের প্রস্তুতি`;
-    locationEn = `Docked at ${launch.destinationEn}, preparing for next departure`;
+    locationBn = `${destinationBn} ঘাটে যাত্রাবিরতি ও পরবর্তী ট্রিপের প্রস্তুতি`;
+    locationEn = `Docked at ${destinationEn}, preparing for next departure`;
     speedKnots = 0;
     nextStopBn = "পরবর্তী নির্ধারিত ট্রিপ";
     nextStopEn = "Next Scheduled Trip";
@@ -1492,9 +1555,10 @@ export function getLiveLaunchStatus(launchId: string): DynamicLaunchTracking {
 
   const liveSpeedKmH = Math.round(speedKnots * 1.852);
 
-  // Generate dynamic stoppage progression
-  const stoppages: LaunchLiveStop[] = launch.routeStops.map((stop, idx) => {
-    const totalStops = launch.routeStops.length;
+  // Generate dynamic stoppage progression (reversed for down-line)
+  const stopsSource = direction === "up" ? launch.routeStops : [...launch.routeStops].reverse();
+  const stoppages: LaunchLiveStop[] = stopsSource.map((stop, idx) => {
+    const totalStops = stopsSource.length;
     const stopProgressThreshold = (idx / (totalStops - 1)) * 100;
     const isPassed = progressPercent > stopProgressThreshold;
     const isCurrent = !isPassed && (idx === 0 || progressPercent >= ((idx - 1) / (totalStops - 1)) * 100);
@@ -1503,34 +1567,34 @@ export function getLiveLaunchStatus(launchId: string): DynamicLaunchTracking {
       stopNameBn: stop.nameBn,
       stopNameEn: stop.nameEn,
       distanceKm: stop.km,
-      scheduledTimeStr: `${(Math.floor(launch.baseDepartureHour + (idx * 1.5)) % 12 || 12)}:${idx % 2 === 0 ? "০০" : "৩০"} ${launch.baseDepartureHour + idx * 1.5 >= 12 && launch.baseDepartureHour + idx * 1.5 < 24 ? "PM" : "AM"}`,
+      scheduledTimeStr: `${(Math.floor(baseDepHour + (idx * 1.5)) % 12 || 12)}:${idx % 2 === 0 ? "০০" : "৩০"} ${baseDepHour + idx * 1.5 >= 12 && baseDepHour + idx * 1.5 < 24 ? "PM" : "AM"}`,
       isPassed,
       isCurrent,
     };
   });
 
-  const depHour = Math.floor(launch.baseDepartureHour);
-  const depMin = Math.round((launch.baseDepartureHour - depHour) * 60);
+  const depHour = Math.floor(baseDepHour);
+  const depMin = Math.round((baseDepHour - depHour) * 60);
   const depAmPm = depHour >= 12 ? "PM" : "AM";
   const depHour12 = depHour % 12 || 12;
   const departureTimeStr = `${depHour12}:${depMin < 10 ? "0" : ""}${depMin} ${depAmPm}`;
 
-  const arrHour = Math.floor((launch.baseDepartureHour + launch.durationHours) % 24);
-  const arrMin = Math.round(((launch.baseDepartureHour + launch.durationHours) % 1) * 60);
+  const arrHour = Math.floor((baseDepHour + launch.durationHours) % 24);
+  const arrMin = Math.round(((baseDepHour + launch.durationHours) % 1) * 60);
   const arrAmPm = arrHour >= 12 ? "PM" : "AM";
   const arrHour12 = arrHour % 12 || 12;
   const expectedArrivalTimeStr = `${arrHour12}:${arrMin < 10 ? "0" : ""}${arrMin} ${arrAmPm}`;
 
   return {
-    id: launch.id,
+    id: `${launch.id}-${direction}`,
     vesselNameBn: launch.vesselNameBn,
     vesselNameEn: launch.vesselNameEn,
-    routeBn: launch.routeBn,
-    routeEn: launch.routeEn,
-    departurePointBn: launch.departurePointBn,
-    departurePointEn: launch.departurePointEn,
-    destinationBn: launch.destinationBn,
-    destinationEn: launch.destinationEn,
+    routeBn,
+    routeEn,
+    departurePointBn,
+    departurePointEn,
+    destinationBn,
+    destinationEn,
     departureTimeStr,
     expectedArrivalTimeStr,
     currentRiverLocationBn: locationBn,
@@ -1552,9 +1616,12 @@ export function getLiveLaunchStatus(launchId: string): DynamicLaunchTracking {
     cabins: launch.cabins,
     onlineBookingUrl: launch.onlineBookingUrl,
     serviceCategory: launch.serviceCategory,
+    direction,
+    directionNameBn,
+    directionNameEn,
   };
 }
 
-export function getAllLiveLaunches(): DynamicLaunchTracking[] {
-  return BANGLADESH_LAUNCH_DATABASE.map((l) => getLiveLaunchStatus(l.id));
+export function getAllLiveLaunches(direction: "up" | "down" = "up"): DynamicLaunchTracking[] {
+  return BANGLADESH_LAUNCH_DATABASE.map((l) => getLiveLaunchStatus(l.id, direction));
 }
