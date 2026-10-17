@@ -40,10 +40,11 @@ export default function HomePage() {
 
   const [selectedDivision, setSelectedDivision] = useState("");
   const [nearbyTab, setNearbyTab] = useState<string>("all");
+  const [visibleCount, setVisibleCount] = useState<number>(12);
   const [businesses, setBusinesses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
-    total: 750,
+    total: 1425,
     openNow: 0,
     verifications: 120,
   });
@@ -82,7 +83,7 @@ export default function HomePage() {
           queryParams.set("lng", userLocation.longitude.toString());
           queryParams.set("sort", "distance");
         }
-        queryParams.set("limit", "50");
+        queryParams.set("limit", "2000");
 
         const res = await fetch(`/api/businesses?${queryParams.toString()}`);
         if (res.ok) {
@@ -185,7 +186,10 @@ export default function HomePage() {
             {DIVISIONS.map((div) => (
               <button
                 key={div.id}
-                onClick={() => setSelectedDivision(div.id)}
+                onClick={() => {
+                  setSelectedDivision(div.id);
+                  setVisibleCount(12);
+                }}
                 className={`rounded-full px-3 py-1 text-xs font-bold transition-all shrink-0 ${
                   selectedDivision === div.id
                     ? "bg-emerald-600 text-white shadow-xs"
@@ -205,7 +209,10 @@ export default function HomePage() {
             return (
               <button
                 key={tab.id}
-                onClick={() => setNearbyTab(tab.id)}
+                onClick={() => {
+                  setNearbyTab(tab.id);
+                  setVisibleCount(12);
+                }}
                 className={`flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
                   isActive
                     ? "bg-emerald-600 text-white shadow-xs scale-102"
@@ -230,11 +237,32 @@ export default function HomePage() {
             ))}
           </div>
         ) : filteredNearby.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredNearby.slice(0, 9).map((biz) => (
-              <BusinessCard key={biz.id} business={biz} />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredNearby.slice(0, visibleCount).map((biz) => (
+                <BusinessCard key={biz.id} business={biz} />
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              {visibleCount < filteredNearby.length && (
+                <button
+                  onClick={() => setVisibleCount((prev) => Math.min(prev + 12, filteredNearby.length))}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-emerald-700 active:scale-95 transition-all"
+                >
+                  <span>{lang === "bn" ? `আরও ১২টি প্রতিষ্ঠান দেখুন (+১২)` : "Load More Places (+12)"}</span>
+                </button>
+              )}
+
+              <Link
+                href={`/search${selectedDivision ? `?division=${selectedDivision}` : ""}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors"
+              >
+                <span>{lang === "bn" ? `সবগুলো প্রতিষ্ঠান ও তালিকা দেখুন (${stats.total}+ টি)` : `View All Places (${stats.total}+)`}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </>
         ) : (
           <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
             <Clock className="h-10 w-10 text-zinc-400 mx-auto mb-3" />
@@ -243,16 +271,6 @@ export default function HomePage() {
             </p>
           </div>
         )}
-
-        <div className="mt-6 text-center">
-          <Link
-            href="/search"
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors"
-          >
-            <span>সবগুলো প্রতিষ্ঠান ও তালিকা দেখুন ({stats.total}+ টি)</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
       </section>
 
       {/* 5. PUBLIC REACTION & BEST OF THE CITY SECTION (NO LOGIN REQUIRED) */}

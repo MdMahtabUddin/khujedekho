@@ -17,7 +17,8 @@ export async function GET(req: Request) {
     const openStatusFilter = searchParams.get("openStatus") || ""; // "open" | "closed"
     const verifiedOnly = searchParams.get("verified") === "true";
     const sort = searchParams.get("sort") || "relevance";
-    const limit = parseInt(searchParams.get("limit") || "50", 10);
+    const limitParam = searchParams.get("limit");
+    const limit = limitParam === "all" ? 5000 : parseInt(limitParam || "2000", 10);
     const userLat = parseFloat(searchParams.get("lat") || "");
     const userLng = parseFloat(searchParams.get("lng") || "");
 

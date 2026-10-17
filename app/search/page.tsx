@@ -1,4 +1,4 @@
-// app/search/page.tsx
+// app/search/page.tsx - Complete Search & Explorer for All 1,425+ Places Across Bangladesh
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
@@ -17,7 +17,21 @@ import {
   Sparkles,
   ArrowUpDown,
   Navigation,
+  Building,
+  ArrowRight
 } from "lucide-react";
+
+const DIVISIONS = [
+  { id: "", nameBn: "সকল বিভাগ", nameEn: "All Divisions" },
+  { id: "div-dhaka", nameBn: "ঢাকা", nameEn: "Dhaka" },
+  { id: "div-chattogram", nameBn: "চট্টগ্রাম", nameEn: "Chattogram" },
+  { id: "div-rajshahi", nameBn: "রাজশাহী", nameEn: "Rajshahi" },
+  { id: "div-khulna", nameBn: "খুলনা", nameEn: "Khulna" },
+  { id: "div-barishal", nameBn: "বরিশাল", nameEn: "Barishal" },
+  { id: "div-sylhet", nameBn: "সিলেট", nameEn: "Sylhet" },
+  { id: "div-rangpur", nameBn: "রংপুর", nameEn: "Rangpur" },
+  { id: "div-mymensingh", nameBn: "ময়মনসিংহ", nameEn: "Mymensingh" },
+];
 
 function SearchPageContent() {
   const searchParams = useSearchParams();
@@ -26,6 +40,7 @@ function SearchPageContent() {
   const { userLocation, locationName, detectLocation, detecting } = useUserLocation();
 
   const [q, setQ] = useState(searchParams.get("q") || "");
+  const [division, setDivision] = useState(searchParams.get("division") || "");
   const [category, setCategory] = useState(searchParams.get("category") || "");
   const [openStatus, setOpenStatus] = useState(searchParams.get("openStatus") || "");
   const [district, setDistrict] = useState(searchParams.get("district") || "");
@@ -38,6 +53,7 @@ function SearchPageContent() {
   const [districts, setDistricts] = useState<any[]>([]);
   const [areas, setAreas] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [visibleCount, setVisibleCount] = useState<number>(24);
   const [showFiltersMobile, setShowFiltersMobile] = useState(false);
 
   // Load categories and locations on mount
@@ -70,12 +86,14 @@ function SearchPageContent() {
       setLoading(true);
       const params = new URLSearchParams();
       if (q) params.set("q", q);
+      if (division) params.set("division", division);
       if (category) params.set("category", category);
       if (openStatus) params.set("openStatus", openStatus);
       if (district) params.set("district", district);
       if (area) params.set("area", area);
       if (verifiedOnly) params.set("verified", "true");
       if (sort) params.set("sort", sort);
+      params.set("limit", "2000"); // Load all 1425+ places
       if (userLocation) {
         params.set("lat", userLocation.latitude.toString());
         params.set("lng", userLocation.longitude.toString());
@@ -86,6 +104,7 @@ function SearchPageContent() {
         if (res.ok) {
           const data = await res.json();
           setBusinesses(data.businesses || []);
+          setVisibleCount(24); // Reset view count on filter/search change
         }
       } catch (err) {
         console.error(err);
@@ -95,12 +114,13 @@ function SearchPageContent() {
     }
 
     fetchResults();
-  }, [q, category, openStatus, district, area, verifiedOnly, sort, userLocation]);
+  }, [q, division, category, openStatus, district, area, verifiedOnly, sort, userLocation]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
     if (q) params.set("q", q);
+    if (division) params.set("division", division);
     if (category) params.set("category", category);
     if (openStatus) params.set("openStatus", openStatus);
     if (district) params.set("district", district);
@@ -111,15 +131,18 @@ function SearchPageContent() {
   };
 
   const clearFilters = () => {
+    setDivision("");
     setCategory("");
     setOpenStatus("");
     setDistrict("");
     setArea("");
     setVerifiedOnly(false);
     setSort("relevance");
+    setVisibleCount(24);
   };
 
   const activeFilterCount = [
+    division,
     category,
     openStatus,
     district,
@@ -130,32 +153,32 @@ function SearchPageContent() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Top Search & Filter Bar */}
-      <div className="mb-6 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="mb-6 rounded-3xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <form onSubmit={handleSearchSubmit} className="flex gap-2">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-400" />
+            <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
             <input
               type="text"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={
                 lang === "bn"
-                  ? "দোকান, মার্কেট, ফার্মেসি বা এলাকার নাম লিখুন..."
-                  : "Search business, category, district or area..."
+                  ? "দোকান, হাসপাতাল, মার্কেট, ফার্মেসি বা এলাকার নাম লিখুন..."
+                  : "Search business, hospital, mall, pharmacy or location..."
               }
-              className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+              className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-3 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
             />
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95 transition-all"
+            className="rounded-2xl bg-emerald-600 px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-emerald-700 active:scale-95 transition-all"
           >
             {t.search}
           </button>
           <button
             type="button"
             onClick={() => setShowFiltersMobile(!showFiltersMobile)}
-            className="md:hidden flex items-center gap-1.5 rounded-xl border border-zinc-200 px-3.5 py-2.5 text-xs font-bold text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
+            className="md:hidden flex items-center gap-1.5 rounded-2xl border border-zinc-200 px-3.5 py-3 text-xs font-bold text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
           >
             <SlidersHorizontal className="h-4 w-4" />
             {activeFilterCount > 0 && (
@@ -166,8 +189,32 @@ function SearchPageContent() {
           </button>
         </form>
 
-        {/* Quick Filter Badges Row */}
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3 text-xs dark:border-zinc-800">
+        {/* Division Quick Filter Bar */}
+        <div className="mt-3.5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+          <span className="font-bold text-zinc-500 dark:text-zinc-400 shrink-0 mr-1">
+            {lang === "bn" ? "বিভাগ:" : "Division:"}
+          </span>
+          {DIVISIONS.map((div) => (
+            <button
+              key={div.id}
+              onClick={() => {
+                setDivision(div.id);
+                setDistrict("");
+                setArea("");
+              }}
+              className={`rounded-full px-3 py-1 font-bold whitespace-nowrap transition-all shrink-0 ${
+                division === div.id
+                  ? "bg-emerald-600 text-white shadow-xs"
+                  : "bg-zinc-100 text-zinc-700 hover:bg-emerald-50 hover:text-emerald-800 dark:bg-zinc-800 dark:text-zinc-300"
+              }`}
+            >
+              {lang === "bn" ? div.nameBn : div.nameEn}
+            </button>
+          ))}
+        </div>
+
+        {/* Status Badges Row */}
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3 text-xs dark:border-zinc-800">
           <span className="font-semibold text-zinc-500 mr-1">
             {lang === "bn" ? "স্ট্যাটাস:" : "Status:"}
           </span>
@@ -199,7 +246,7 @@ function SearchPageContent() {
                 : "bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300"
             }`}
           >
-            ✓ {lang === "bn" ? "ভেরিফায়েড দোকান" : "Verified Only"}
+            ✓ {lang === "bn" ? "ভেরিফায়েড প্রতিষ্ঠান" : "Verified Only"}
           </button>
 
           {activeFilterCount > 0 && (
@@ -219,7 +266,7 @@ function SearchPageContent() {
         <aside
           className={`${
             showFiltersMobile ? "block" : "hidden"
-          } md:block md:col-span-1 space-y-5 rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 h-fit`}
+          } md:block md:col-span-1 space-y-5 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 h-fit`}
         >
           <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
             <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -229,11 +276,34 @@ function SearchPageContent() {
             {activeFilterCount > 0 && (
               <button
                 onClick={clearFilters}
-                className="text-xs text-rose-600 hover:underline"
+                className="text-xs text-rose-600 hover:underline font-bold"
               >
                 {lang === "bn" ? "রিসেট" : "Reset"}
               </button>
             )}
+          </div>
+
+          {/* Division Filter in Sidebar */}
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5 flex items-center gap-1">
+              <Building className="h-3.5 w-3.5 text-zinc-500" />
+              <span>{lang === "bn" ? "বিভাগ (Division)" : "Division"}</span>
+            </label>
+            <select
+              value={division}
+              onChange={(e) => {
+                setDivision(e.target.value);
+                setDistrict("");
+                setArea("");
+              }}
+              className="w-full rounded-xl border border-zinc-200 p-2 text-xs text-zinc-900 focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+            >
+              {DIVISIONS.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {lang === "bn" ? d.nameBn : d.nameEn}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* Sort By */}
@@ -343,22 +413,31 @@ function SearchPageContent() {
 
         {/* Results Column */}
         <main className="md:col-span-3">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-bold text-zinc-700 dark:text-zinc-300">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-2 border-b border-zinc-100 dark:border-zinc-800">
+            <h2 className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
               {loading ? (
                 <span>{lang === "bn" ? "অনুসন্ধান চলছে..." : "Searching..."}</span>
               ) : (
                 <span>
                   {lang === "bn"
-                    ? `${businesses.length} টি দোকান পাওয়া গেছে`
-                    : `Found ${businesses.length} places`}
+                    ? `মোট ${businesses.length} টি প্রতিষ্ঠানের মধ্যে ${Math.min(visibleCount, businesses.length)} টি প্রদর্শিত হচ্ছে`
+                    : `Showing ${Math.min(visibleCount, businesses.length)} of ${businesses.length} places`}
                 </span>
               )}
             </h2>
+
+            {!loading && businesses.length > visibleCount && (
+              <button
+                onClick={() => setVisibleCount(businesses.length)}
+                className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline self-start sm:self-auto"
+              >
+                {lang === "bn" ? `সবগুলো (${businesses.length}টি) একসাথে দেখুন` : `Show All (${businesses.length})`}
+              </button>
+            )}
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
@@ -367,16 +446,37 @@ function SearchPageContent() {
               ))}
             </div>
           ) : businesses.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {businesses.map((biz) => (
-                <BusinessCard key={biz.id} business={biz} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {businesses.slice(0, visibleCount).map((biz) => (
+                  <BusinessCard key={biz.id} business={biz} />
+                ))}
+              </div>
+
+              {/* Load More & Show All Controls */}
+              {visibleCount < businesses.length && (
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button
+                    onClick={() => setVisibleCount((prev) => Math.min(prev + 24, businesses.length))}
+                    className="w-full sm:w-auto rounded-2xl bg-emerald-600 px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-emerald-700 active:scale-95 transition-all flex items-center justify-center gap-2"
+                  >
+                    <span>{lang === "bn" ? "আরও ২৪টি প্রতিষ্ঠান লোড করুন (+২৪)" : "Load More 24 Places"}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <button
+                    onClick={() => setVisibleCount(businesses.length)}
+                    className="w-full sm:w-auto rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-5 py-3 text-xs sm:text-sm font-bold text-zinc-700 dark:text-zinc-200 hover:border-emerald-500 hover:text-emerald-600 active:scale-95 transition-all"
+                  >
+                    <span>{lang === "bn" ? `একসাথে সব (${businesses.length}টি) দেখুন` : `Show All (${businesses.length}) Places`}</span>
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="rounded-3xl border border-dashed border-zinc-300 bg-white p-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
               <Search className="h-10 w-10 text-zinc-400 mx-auto mb-3" />
               <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-                {lang === "bn" ? "কোনো ফলাফল পাওয়া যায়নি" : "No businesses found"}
+                {lang === "bn" ? "কোনো প্রতিষ্ঠান পাওয়া যায়নি" : "No places found"}
               </h3>
               <p className="mt-1 text-xs text-zinc-500">
                 {lang === "bn"
@@ -399,7 +499,7 @@ function SearchPageContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="p-10 text-center">Loading search...</div>}>
+    <Suspense fallback={<div className="p-10 text-center font-bold text-zinc-500">Loading search...</div>}>
       <SearchPageContent />
     </Suspense>
   );
