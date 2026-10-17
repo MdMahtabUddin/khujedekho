@@ -388,62 +388,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           ))}
         </div>
 
-        {/* ========================================================= */}
-        {/* MOBILE & TABLET 4 ESSENTIAL CIVIC TELEMETRY QUICK-BAR    */}
-        {/* ========================================================= */}
-        <div className="mt-5 xl:hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
-          <Link
-            href="/electricity"
-            className="rounded-2xl bg-white/10 backdrop-blur-md border border-amber-400/30 p-2.5 flex items-center gap-2 hover:bg-white/20 transition-all shadow-xs"
-          >
-            <div className="h-8 w-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
-              <Zap className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[10px] text-amber-300 font-bold block truncate">⚡ বিদ্যুৎ গ্রিড</span>
-              <strong className="text-xs text-white block truncate">লোডশেডিং রাডার</strong>
-            </div>
-          </Link>
 
-          <Link
-            href="/forex"
-            className="rounded-2xl bg-white/10 backdrop-blur-md border border-emerald-400/30 p-2.5 flex items-center gap-2 hover:bg-white/20 transition-all shadow-xs"
-          >
-            <div className="h-8 w-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
-              <DollarSign className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[10px] text-emerald-300 font-bold block truncate">💱 মুদ্রা ও বোনাস</span>
-              <strong className="text-xs text-white block truncate">USD ৳১২২.৫০</strong>
-            </div>
-          </Link>
-
-          <Link
-            href="/blood"
-            className="rounded-2xl bg-white/10 backdrop-blur-md border border-rose-400/30 p-2.5 flex items-center gap-2 hover:bg-white/20 transition-all shadow-xs"
-          >
-            <div className="h-8 w-8 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0">
-              <HeartPulse className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[10px] text-rose-300 font-bold block truncate">🩸 রক্তদাতা</span>
-              <strong className="text-xs text-white block truncate">জরুরি আইসিইউ</strong>
-            </div>
-          </Link>
-
-          <Link
-            href="/tcb-trucks"
-            className="rounded-2xl bg-white/10 backdrop-blur-md border border-cyan-400/30 p-2.5 flex items-center gap-2 hover:bg-white/20 transition-all shadow-xs"
-          >
-            <div className="h-8 w-8 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
-              <Truck className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[10px] text-cyan-300 font-bold block truncate">🚚 টিসিবি পণ্য</span>
-              <strong className="text-xs text-white block truncate">সাশ্রয়ী ট্রাক সেল</strong>
-            </div>
-          </Link>
-        </div>
 
         {/* Quick Category Icons Grid */}
         <div className="mt-8 pt-6 border-t border-emerald-700/50 max-w-3xl mx-auto">
