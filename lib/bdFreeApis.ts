@@ -66,6 +66,8 @@ export interface PublicHoliday {
   affectedServices: string;
   typeBn?: string;
   dayOfWeekBn?: string;
+  isLongWeekend?: boolean;
+  year?: number;
 }
 
 export interface EmergencyHelpline {
@@ -449,23 +451,185 @@ export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = [
     isUpcoming: true,
     affectedServices: "সাধারণ ছুটি, ব্যাংক ও শিক্ষাপ্রতিষ্ঠান বন্ধ",
   },
+  // ==========================================
+  // ২০২৭ সালের সরকারি ছুটি (সম্পূর্ণ গ্যাজেট)
+  // ==========================================
   {
     date: "2027-02-21",
     nameBn: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
-    nameEn: "Shaheed Day & Mother Language Day 2027",
+    nameEn: "Shaheed Day & International Mother Language Day",
     typeBn: "সাধারণ ছুটি",
     dayOfWeekBn: "রবিবার",
+    isLongWeekend: true,
     isUpcoming: true,
-    affectedServices: "সকল সরকারি অফিস, ব্যাংক ও শিক্ষা প্রতিষ্ঠান সাধারণ ছুটি",
+    affectedServices: "সকল সরকারি অফিস, ব্যাংক ও শিক্ষা প্রতিষ্ঠান সাধারণ ছুটি (টানা ৩ দিনের ছুটি: শুক্র-শনি-রবি)",
+  },
+  {
+    date: "2027-03-08",
+    nameBn: "পবিত্র শবে কদর (চাঁদ দেখা সাপেক্ষে)",
+    nameEn: "Shab-e-Qadr",
+    typeBn: "নির্বাহী আদেশে ছুটি",
+    dayOfWeekBn: "সোমবার",
+    isUpcoming: true,
+    affectedServices: "ব্যাংক ও সরকারি অফিস সাধারণ ছুটি",
+  },
+  {
+    date: "2027-03-10",
+    nameBn: "পবিত্র ঈদুল ফিতর (চাঁদ সাপেক্ষে - ১ম দিন)",
+    nameEn: "Eid-ul-Fitr (Day 1)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বুধবার",
+    isUpcoming: true,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি, সারাদেশে আনন্দ উদযাপন",
+  },
+  {
+    date: "2027-03-11",
+    nameBn: "পবিত্র ঈদুল ফিতর (২য় দিন)",
+    nameEn: "Eid-ul-Fitr (Day 2)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বৃহস্পতিবার",
+    isUpcoming: true,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
+  },
+  {
+    date: "2027-03-12",
+    nameBn: "পবিত্র ঈদুল ফিতর (৩য় দিন)",
+    nameEn: "Eid-ul-Fitr (Day 3)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শুক্রবার",
+    isLongWeekend: true,
+    isUpcoming: true,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
+  },
+  {
+    date: "2027-03-17",
+    nameBn: "জাতির পিতার জন্মবার্ষিকী ও জাতীয় শিশু দিবস",
+    nameEn: "Bangabandhu's Birthday & Children's Day",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বুধবার",
+    isUpcoming: true,
+    affectedServices: "সকল সরকারি-বেসরকারি অফিস ও ব্যাংক বন্ধ থাকবে",
   },
   {
     date: "2027-03-26",
     nameBn: "স্বাধীনতা ও জাতীয় দিবস",
-    nameEn: "Independence and National Day 2027",
+    nameEn: "Independence and National Day",
     typeBn: "জাতীয় দিবস ও সাধারণ ছুটি",
     dayOfWeekBn: "শুক্রবার",
     isUpcoming: true,
     affectedServices: "জাতীয় সাধারণ ছুটি, ব্যাংক ও সরকারি সেবা বন্ধ",
+  },
+  {
+    date: "2027-04-14",
+    nameBn: "পহেলা বৈশাখ (বাংলা নববর্ষ ১৪৩৪)",
+    nameEn: "Bengali New Year",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বুধবার",
+    isUpcoming: true,
+    affectedServices: "সাধারণ ছুটি, ব্যাংক ও বাণিজ্যিক প্রতিষ্ঠান বন্ধ",
+  },
+  {
+    date: "2027-05-01",
+    nameBn: "আন্তর্জাতিক মে দিবস",
+    nameEn: "Labour Day",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শনিবার",
+    isUpcoming: true,
+    affectedServices: "শ্রমিক ও সাধারণ ছুটি, ব্যাংক ও অফিস বন্ধ",
+  },
+  {
+    date: "2027-05-16",
+    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ - ১ম দিন)",
+    nameEn: "Eid-ul-Adha (Day 1)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "রবিবার",
+    isLongWeekend: true,
+    isUpcoming: true,
+    affectedServices: "টানা ৪ দিন সরকারি ও ব্যাংক ছুটি (টানা ছুটি)",
+  },
+  {
+    date: "2027-05-17",
+    nameBn: "পবিত্র ঈদুল আজহা (২য় দিন)",
+    nameEn: "Eid-ul-Adha (Day 2)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "সোমবার",
+    isUpcoming: true,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
+  },
+  {
+    date: "2027-05-18",
+    nameBn: "পবিত্র ঈদুল আজহা (৩য় দিন)",
+    nameEn: "Eid-ul-Adha (Day 3)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "মঙ্গলবার",
+    isUpcoming: true,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
+  },
+  {
+    date: "2027-05-20",
+    nameBn: "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)",
+    nameEn: "Buddha Purnima",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বৃহস্পতিবার",
+    isLongWeekend: true,
+    isUpcoming: true,
+    affectedServices: "সাধারণ ছুটি (টানা ৩ দিনের ছুটি: বৃহস্পতি-শুক্র-শনি)",
+  },
+  {
+    date: "2027-07-16",
+    nameBn: "পবিত্র আশুরা (১০ মহররম)",
+    nameEn: "Ashura",
+    typeBn: "নির্বাহী আদেশে ছুটি",
+    dayOfWeekBn: "শুক্রবার",
+    isUpcoming: true,
+    affectedServices: "সরকারি নির্বাহী আদেশে ছুটি",
+  },
+  {
+    date: "2027-08-14",
+    nameBn: "শুভ জন্মাষ্টমী",
+    nameEn: "Janmashtami",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শনিবার",
+    isUpcoming: true,
+    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শেয়ারবাজার বন্ধ",
+  },
+  {
+    date: "2027-08-25",
+    nameBn: "পবিত্র ঈদে মিলাদুন্নবী (সা.)",
+    nameEn: "Eid-e-Miladunnabi",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বুধবার",
+    isUpcoming: true,
+    affectedServices: "সাধারণ ছুটি, ব্যাংক ও আর্থিক প্রতিষ্ঠান বন্ধ",
+  },
+  {
+    date: "2027-10-10",
+    nameBn: "দুর্গাপূজা (বিজয়া দশমী)",
+    nameEn: "Durga Puja (Bijoya Dashami)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "রবিবার",
+    isLongWeekend: true,
+    isUpcoming: true,
+    affectedServices: "সাধারণ ছুটি (টানা ৩ দিনের ছুটি: শুক্র-শনি-রবি)",
+  },
+  {
+    date: "2027-12-16",
+    nameBn: "মহান বিজয় দিবস",
+    nameEn: "Victory Day",
+    typeBn: "জাতীয় দিবস ও সাধারণ ছুটি",
+    dayOfWeekBn: "বৃহস্পতিবার",
+    isLongWeekend: true,
+    isUpcoming: true,
+    affectedServices: "জাতীয় সাধারণ ছুটি (টানা ৩ দিনের ছুটি: বৃহস্পতি-শুক্র-শনি)",
+  },
+  {
+    date: "2027-12-25",
+    nameBn: "শুভ বড়দিন (যিশু খ্রিস্টের জন্মদিন)",
+    nameEn: "Christmas Day",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শনিবার",
+    isUpcoming: true,
+    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শিক্ষাপ্রতিষ্ঠান বন্ধ",
   },
 ];
 
@@ -838,12 +1002,20 @@ function calculateDaysRemaining(holidays: PublicHoliday[]): PublicHoliday[] {
     const diffMs = holidayDate.getTime() - today.getTime();
     const days = Math.round(diffMs / (1000 * 60 * 60 * 24));
     const dayOfWeekBn = daysOfWeek[holidayDate.getDay()];
+    const year = holidayDate.getFullYear();
+    const dayIdx = holidayDate.getDay();
+    const isLongWeekend =
+      h.isLongWeekend !== undefined
+        ? h.isLongWeekend
+        : dayIdx === 4 || dayIdx === 0 || h.nameBn.includes("ঈদুল");
 
     return {
       ...h,
+      year: h.year || year,
       dayOfWeekBn: h.dayOfWeekBn || dayOfWeekBn,
       daysRemaining: days >= 0 ? days : undefined,
       isUpcoming: days >= 0,
+      isLongWeekend,
     };
   });
 

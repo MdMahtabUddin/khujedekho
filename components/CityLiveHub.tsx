@@ -85,7 +85,7 @@ interface EmergencyItem {
 export function CityLiveHub() {
   const { lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<
-    "night" | "utilities" | "traffic" | "gas_water" | "forex" | "gold" | "kitchen" | "fuel" | "holidays" | "emergency" | "notices" | null
+    "night" | "holidays" | "kitchen" | "gold" | "forex" | "traffic" | "fuel" | "emergency" | "notices" | null
   >(null);
 
   // =========================================================================
@@ -105,7 +105,9 @@ export function CityLiveHub() {
   const [goldCarat, setGoldCarat] = useState<"22k" | "21k" | "18k" | "traditional" | "silver">("22k");
 
   // Holiday Tab & Search State
-  const [holidayTab, setHolidayTab] = useState<"upcoming" | "all">("upcoming");
+  const currentSystemYear = typeof window !== "undefined" ? new Date().getFullYear() : 2026;
+  const [holidayViewTab, setHolidayViewTab] = useState<"year2026" | "year2027" | "upcoming">("year2026");
+  const [holidayTypeFilter, setHolidayTypeFilter] = useState<"all" | "general" | "long_weekend">("all");
   const [holidaySearch, setHolidaySearch] = useState<string>("");
 
   const toBnDigit = (n: number | string) =>
@@ -142,6 +144,26 @@ export function CityLiveHub() {
     return dateStr;
   };
 
+  const getDayAndMonthBn = (dateStr: string) => {
+    if (!dateStr) return { day: "", month: "", year: "" };
+    const parts = dateStr.split("-");
+    if (parts.length === 3) {
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      const d = parseInt(parts[2], 10);
+      const monthsBn = [
+        "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+        "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+      ];
+      return {
+        day: toBnDigit(d),
+        month: monthsBn[m - 1],
+        year: toBnDigit(y),
+      };
+    }
+    return { day: "", month: "", year: "" };
+  };
+
   // Live Holiday Engine with real date comparison
   const holidaysList: PublicHoliday[] = React.useMemo(() => {
     const rawList =
@@ -158,12 +180,20 @@ export function CityLiveHub() {
       const diffMs = hDate.getTime() - today.getTime();
       const days = Math.round(diffMs / (1000 * 60 * 60 * 24));
       const dayOfWeekBn = daysOfWeek[hDate.getDay()];
+      const year = h.year || hDate.getFullYear();
+      const dayIdx = hDate.getDay();
+      const isLongWeekend =
+        h.isLongWeekend !== undefined
+          ? h.isLongWeekend
+          : dayIdx === 4 || dayIdx === 0 || h.nameBn.includes("ঈদ");
 
       return {
         ...h,
+        year,
         dayOfWeekBn: h.dayOfWeekBn || dayOfWeekBn,
         daysRemaining: days >= 0 ? days : undefined,
         isUpcoming: days >= 0,
+        isLongWeekend,
       };
     });
 
@@ -182,7 +212,75 @@ export function CityLiveHub() {
     [holidaysList]
   );
 
+  const holidays2026 = React.useMemo(
+    () =>
+      holidaysList
+        .filter((h) => h.year === 2026)
+        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()),
+    [holidaysList]
+  );
+
+  const holidays2027 = React.useMemo(
+    () =>
+      holidaysList
+        .filter((h) => h.year === 2027)
+        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()),
+    [holidaysList]
+  );
+
+  const upcoming2026Count = React.useMemo(
+    () => holidays2026.filter((h) => h.isUpcoming).length,
+    [holidays2026]
+  );
+
+  // If 2026 has finished (upcoming2026Count === 0 or year >= 2027), 2027 automatically becomes the primary year
+  const is2026Ended = currentSystemYear >= 2027 || upcoming2026Count === 0;
+
+  // Auto-switch to 2027 once 2026 ends
+  useEffect(() => {
+    if (is2026Ended && holidayViewTab === "year2026") {
+      setHolidayViewTab("year2027");
+    }
+  }, [is2026Ended, holidayViewTab]);
+
   const nextHoliday = upcomingHolidays[0] || null;
+
+  const filteredHolidays = React.useMemo(() => {
+    let list: PublicHoliday[] = [];
+    if (holidayViewTab === "year2026") {
+      list = holidays2026;
+    } else if (holidayViewTab === "year2027") {
+      list = holidays2027;
+    } else {
+      list = upcomingHolidays;
+    }
+
+    if (holidayTypeFilter === "general") {
+      list = list.filter((h) => h.typeBn?.includes("সাধারণ"));
+    } else if (holidayTypeFilter === "long_weekend") {
+      list = list.filter((h) => h.isLongWeekend);
+    }
+
+    if (holidaySearch.trim()) {
+      const q = holidaySearch.trim().toLowerCase();
+      list = list.filter(
+        (h) =>
+          h.nameBn.toLowerCase().includes(q) ||
+          h.nameEn.toLowerCase().includes(q) ||
+          h.date.toLowerCase().includes(q) ||
+          (h.dayOfWeekBn && h.dayOfWeekBn.toLowerCase().includes(q))
+      );
+    }
+
+    return list;
+  }, [
+    holidayViewTab,
+    holidays2026,
+    holidays2027,
+    upcomingHolidays,
+    holidayTypeFilter,
+    holidaySearch,
+  ]);
 
   const loadBdData = async () => {
     try {
@@ -290,141 +388,6 @@ export function CityLiveHub() {
       marketPrice: 200,
       savings: 30,
       tag: "খুচরা বাজার",
-    },
-  ];
-
-  // =========================================================================
-  // 2. NIGHT OWL 24/7 ESSENTIALS
-  // =========================================================================
-  const [gasWaterFilter, setGasWaterFilter] = useState<"all" | "electricity" | "gas" | "water">("all");
-
-  const GAS_AND_WATER_DATA = [
-    {
-      id: "desco-grid",
-      category: "electricity",
-      agencyBn: "ডেসকো (DESCO) বিদ্যুৎ গ্রিড",
-      agencyEn: "Dhaka Electric Supply Company",
-      serviceType: "বিদ্যুৎ সরবরাহ (মিরপুর, উত্তরা, গুলশান)",
-      statusBn: "🟢 স্বাভাবিক গ্রিড সঞ্চালন",
-      statusBadge: "স্বাভাবিক",
-      badgeColor: "border-emerald-200 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300",
-      hotline: "16120",
-      hotlineLabel: "ডেসকো অভিযোগ ও কন্ট্রোল রুম",
-      noticeBn: "মিরপুর, উত্তরা, বনানী, গুলশান ও বারিধারা ফিডারে কোনো জরুরি লোডশেডিং শিডিউল নেই। গ্রিড ভোল্টেজ স্বাভাবিক রয়েছে।",
-      zones: [
-        { name: "মিরপুর ১, ২, ১০, ১২ ও পল্লবী", status: "normal", statusBn: "🟢 নিরবচ্ছিন্ন বিদ্যুৎ" },
-        { name: "উত্তরা ১-১৮ নম্বর সেক্টর", status: "normal", statusBn: "🟢 স্বাভাবিক সরবরাহ" },
-        { name: "গুলশান, বনানী ও বারিধারা", status: "normal", statusBn: "🟢 স্বাভাবিক সঞ্চালন" },
-        { name: "বাড্ডা, শাহজাদপুর ও কুড়িল", status: "normal", statusBn: "🟢 বিদ্যুৎ সরবরাহ সচল" },
-      ],
-      tipsBn: "বৈদ্যুতিক তার ছেঁড়া বা ট্রান্সফরমার স্পার্ক দেখলে সাথে সাথে ডেসকো ১৬১২০ নম্বরে অবহিত করুন।",
-    },
-    {
-      id: "dpdc-grid",
-      category: "electricity",
-      agencyBn: "ডিপিডিসি (DPDC) বিদ্যুৎ গ্রিড",
-      agencyEn: "Dhaka Power Distribution Company",
-      serviceType: "বিদ্যুৎ সরবরাহ (ধানমন্ডি, মতিঝিল, পুরান ঢাকা)",
-      statusBn: "🟡 আংশিক মেইনটেন্যান্স ফিডার",
-      statusBadge: "সতর্কবার্তা",
-      badgeColor: "border-amber-200 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-300",
-      hotline: "16116",
-      hotlineLabel: "ডিপিডিসি কেন্দ্রীয় কলসেন্টার",
-      noticeBn: "ধানমন্ডি ৮/এ ও নিউমার্কেট সাবস্টেশনে নিয়মিত রক্ষণাবেক্ষণ কাজ চলছে। অন্য সকল ফিডারে গ্রিড সঞ্চালন স্বাভাবিক।",
-      zones: [
-        { name: "ধানমন্ডি, কলাবাগান ও শুক্রাবাদ", status: "low", statusBn: "🟡 সাবস্টেশন সার্ভিসিং" },
-        { name: "মতিঝিল, পল্টন ও দিলকুশা", status: "normal", statusBn: "🟢 স্বাভাবিক গ্রিড" },
-        { name: "পুরান ঢাকা (লালবাগ, চকবাজার, ওয়ারী)", status: "normal", statusBn: "🟢 বিদ্যুৎ সরবরাহ স্বাভাবিক" },
-        { name: "মোহাম্মদপুর, আদাবর ও শ্যামলী", status: "normal", statusBn: "🟢 নিরবচ্ছিন্ন বিদ্যুৎ" },
-      ],
-      tipsBn: "বিদ্যুৎ বিল বা মিটারের যেকোনো তথ্যের জন্য ডিপিডিসি অ্যাপ অথবা ১৬১১৬ এ যোগাযোগ করুন।",
-    },
-    {
-      id: "titas-gas",
-      category: "gas",
-      agencyBn: "তিতাস গ্যাস ট্রান্সমিশন (Titas Gas)",
-      agencyEn: "Titas Gas Pipeline Network",
-      serviceType: "পাইপলাইন প্রাকৃতিক গ্যাস",
-      statusBn: "🟡 পিক আওয়ারে কম প্রেশার সতর্কবার্তা",
-      statusBadge: "সতর্কবার্তা",
-      badgeColor: "border-orange-200 bg-orange-50 text-orange-800 dark:bg-orange-950/40 dark:border-orange-800 dark:text-orange-300",
-      hotline: "16496",
-      hotlineLabel: "জরুরি লিকেজ ও অভিযোগ",
-      noticeBn: "মোহাম্মদপুর, শ্যামলী ও বাড্ডা এলাকায় দুপুরের রান্নার সময়ে পাইপলাইনে প্রেশার কিছুটা কম থাকতে পারে। তবে বড় কোনো জরুরি শাটডাউন বা সঞ্চালন বিভ্রাট নেই।",
-      zones: [
-        { name: "ধানমন্ডি, কলাবাগান ও গ্রিন রোড", status: "normal", statusBn: "🟢 প্রেশার স্বাভাবিক" },
-        { name: "মোহাম্মদপুর, শ্যামলী ও আদাবর", status: "low", statusBn: "🟡 ১:০০-৩:৩০ কম প্রেশার" },
-        { name: "মিরপুর ১, ২, ১০ ও পল্লবী", status: "normal", statusBn: "🟢 স্বাভাবিক সরবরাহ" },
-        { name: "রামপুরা, বাড্ডা ও বনশ্রী", status: "low", statusBn: "🟡 বিকেল ৪টায় লো প্রেশার" },
-        { name: "উত্তরা ও গুলশান-বনানী", status: "normal", statusBn: "🟢 স্বাভাবিক সঞ্চালন" },
-        { name: "পুরান ঢাকা (লালবাগ ও ওয়ারী)", status: "normal", statusBn: "🟢 স্বাভাবিক প্রেশার" },
-      ],
-      tipsBn: "চুলা জ্বালানোর আগে ২ মিনিট রান্নাঘরের দরজা-জানালা খুলে বাতাস চলাচল স্বাভাবিক করুন। রাতে বার্নার অন রেখে রুম গরম রাখা ঝুঁকিপূর্ণ।",
-    },
-    {
-      id: "dhaka-wasa",
-      category: "water",
-      agencyBn: "ঢাকা ওয়াসা (Dhaka WASA)",
-      agencyEn: "Dhaka WASA Pipeline & Bowzers",
-      serviceType: "পাইপলাইন পানি ও ওয়াটার বাউজার",
-      statusBn: "🟢 সকল মডস পাম্প ও বাউজার সচল",
-      statusBadge: "সচল",
-      badgeColor: "border-sky-200 bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:border-sky-800 dark:text-sky-300",
-      hotline: "16162",
-      hotlineLabel: "পানির গাড়ি বুকিং ও অভিযোগ",
-      noticeBn: "ঢাকা মহানগরীর ১০টি মডস জোনে সার্বক্ষণিক পাইপলাইন পানি সরবরাহ সচল রয়েছে। কোনো এলাকায় জরুরি পানির গাড়ির প্রয়োজন হলে ১৬১৬২ নম্বরে কল করে বাউজার বুক করুন।",
-      zones: [
-        { name: "মডস জোন ১ (মতিঝিল ও গুলিস্তান)", status: "normal", statusBn: "🟢 পাইপলাইন সচল" },
-        { name: "মডস জোন ২ (ধানমন্ডি ও লালমাটিয়া)", status: "normal", statusBn: "🟢 সরবরাহ স্বাভাবিক" },
-        { name: "মডস জোন ৩ (শান্তিনগর ও কাকরাইল)", status: "normal", statusBn: "🟢 স্বাভাবিক সরবরাহ" },
-        { name: "মডস জোন ৪ (মিরপুর ও শেওড়াপাড়া)", status: "normal", statusBn: "🟢 স্বাভাবিক সঞ্চালন" },
-        { name: "মডস জোন ৫ (ফার্মগেট ও তেজগাঁও)", status: "normal", statusBn: "🟢 স্বাভাবিক সরবরাহ" },
-        { name: "মডস জোন ৬ (উত্তরা সেক্টর ১-১৮)", status: "normal", statusBn: "🟢 সচল ও স্বাভাবিক" },
-        { name: "মডস জোন ৮ (পোস্তগোলা ও জুরাইন)", status: "low", statusBn: "🟡 আংশিক রক্ষণাবেক্ষণ" },
-      ],
-      tipsBn: "পানির গাড়ির সরকারি চার্জ: ৩,০০০ লিটার আবাসিক গাড়ি ৬০০ ৳, ৫,০০০ লিটার ৯০০ ৳। সরাসরি ১৬১৬২ হটলাইনে অর্ডার দিন।",
-    },
-    {
-      id: "lpg-rates",
-      category: "gas",
-      agencyBn: "বিইআরসি নির্ধারিত এলপিজি (LPG) দর",
-      agencyEn: "Official BERC Bottled LPG Rates",
-      serviceType: "এলপিজি সিলিন্ডার সরকারি দর",
-      statusBn: "🟢 সরকারি চলতি মাসের গ্যাজেট কার্যকর",
-      statusBadge: "নির্ধারিত দর",
-      badgeColor: "border-emerald-200 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300",
-      hotline: "16575",
-      hotlineLabel: "ভোক্তা অধিকার অভিযোগ",
-      noticeBn: "বাংলাদেশ এনার্জি রেগুলেটরি কমিশন কর্তৃক গৃহস্থালি এলপিজি সিলিন্ডারের অফিশিয়াল দর নির্ধারিত। কোনো রিটেইলার বাড়তি দাম দাবি করলে ১৬৫৭৫ নম্বরে অভিযোগ জানান।",
-      zones: [
-        { name: "১২ কেজি স্ট্যান্ডার্ড সিলিন্ডার", status: "normal", statusBn: "১,৪৫৫ ৳ (অফিশিয়াল)" },
-        { name: "৫.৫ কেজি ছোট সিলিন্ডার", status: "normal", statusBn: "৬৬৭ ৳ (অফিশিয়াল)" },
-        { name: "১২.৫ কেজি সিলিন্ডার", status: "normal", statusBn: "১,৫১৫ ৳ (অফিশিয়াল)" },
-        { name: "৩৫ কেজি বাণিজ্যিক সিলিন্ডার", status: "normal", statusBn: "৪,২৪৩ ৳ (অফিশিয়াল)" },
-        { name: "৪৫ কেজি বাণিজ্যিক সিলিন্ডার", status: "normal", statusBn: "৫,৪৫৫ ৳ (অফিশিয়াল)" },
-        { name: "অটোগ্যাস (গাড়ি ও সিএনজি)", status: "normal", statusBn: "৬৬.৭৮ ৳ / লিটার" },
-      ],
-      tipsBn: "সিলিন্ডার ক্রয়ের সময় ডিলারের কাছ থেকে সরকারি ক্যাশ মেমো গ্রহণ করুন। মেয়াদোত্তীর্ণ সিলিন্ডার নেওয়া থেকে বিরত থাকুন।",
-    },
-    {
-      id: "ctg-utilities",
-      category: "water",
-      agencyBn: "চট্টগ্রাম ওয়াসা ও কর্ণফুলী গ্যাস",
-      agencyEn: "Chattogram Water & Karnaphuli Gas",
-      serviceType: "চট্টগ্রাম বিভাগীয় সরবরাহ",
-      statusBn: "🟢 মোহরা ট্রিটমেন্ট ও গ্যাস সচল",
-      statusBadge: "সচল",
-      badgeColor: "border-teal-200 bg-teal-50 text-teal-800 dark:bg-teal-950/40 dark:border-teal-800 dark:text-teal-300",
-      hotline: "16161",
-      hotlineLabel: "ওয়াসা পানির গাড়ি (চট্টগ্রাম)",
-      noticeBn: "বন্দরনগরী চট্টগ্রামে কর্ণফুলী ওয়াটার সাপ্লাই ফেইজ-১ ও মোহরা প্ল্যান্ট থেকে পানি সরবরাহ সচল রয়েছে। কর্ণফুলী গ্যাস জরুরি অভিযোগ নম্বর: ১৬৪৯৫।",
-      zones: [
-        { name: "চট্টগ্রাম ওয়াসা পানির গাড়ি", status: "normal", statusBn: "📞 ১৬১৬১ (হটলাইন)" },
-        { name: "কর্ণফুলী গ্যাস (কেজিডিসিএল)", status: "normal", statusBn: "📞 ১৬৪৯৫ (গ্যাস হেল্পলাইন)" },
-        { name: "হালিশহর ও পতেঙ্গা এলাকা", status: "normal", statusBn: "🟢 নিয়মিত সরবরাহ" },
-        { name: "জিইসি, নাসিরাবাদ ও খুলশী", status: "normal", statusBn: "🟢 প্রেশার স্বাভাবিক" },
-      ],
-      tipsBn: "পানিবাহিত রোগ প্রতিরোধে সরবরাহকৃত পানি কমপক্ষে ১০ মিনিট ফুটিয়ে পান করার পরামর্শ দেওয়া হচ্ছে।",
     },
   ];
 
@@ -760,13 +723,13 @@ export function CityLiveHub() {
 
           <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
             <span className="rounded-full bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-800 px-3.5 py-1 text-xs font-black shadow-2xs">
-              {lang === "bn" ? "মোট ১০টি লাইভ নাগরিক সেবা" : "10 Live Civic Hubs"}
+              {lang === "bn" ? "মোট ৯টি লাইভ নাগরিক সেবা" : "9 Live Civic Hubs"}
             </span>
           </div>
         </div>
 
-        {/* AT-A-GLANCE LIVE PULSE SUMMARY CARDS (ALL 10 CIVIC OPTIONS PREVIEW) */}
-        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 pt-5">
+        {/* AT-A-GLANCE LIVE PULSE SUMMARY CARDS (ALL 9 CIVIC OPTIONS PREVIEW) */}
+        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 pt-5">
           {/* 1. রাত জাগা ঢাকা (Night Owl) */}
           <button
             onClick={() => setActiveTab(activeTab === "night" ? null : "night")}
@@ -804,7 +767,7 @@ export function CityLiveHub() {
               <span className="font-black">সরকারি ছুটি</span>
             </span>
             <p className="font-bold text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
-              {nextHoliday ? getHolidayShortDateBn(nextHoliday.date) : "আসন্ন ছুটি"}
+              {nextHoliday ? `${getHolidayShortDateBn(nextHoliday.date)} (${toBnDigit(nextHoliday.year || 2026)})` : "আসন্ন ছুটি"}
             </p>
             <span className="text-[10px] text-purple-600 dark:text-purple-400 font-bold block mt-0.5 truncate">
               {nextHoliday
@@ -882,25 +845,25 @@ export function CityLiveHub() {
             <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">+২.৫% সরকারি বোনাস</span>
           </button>
 
-          {/* 6. বিদ্যুৎ, গ্যাস ও পানি (Civic Utilities) */}
+          {/* 6. লাইভ ট্রাফিক (Live Road Traffic) */}
           <button
-            onClick={() => setActiveTab(activeTab === "utilities" || activeTab === "gas_water" ? null : "utilities")}
+            onClick={() => setActiveTab(activeTab === "traffic" ? null : "traffic")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
-              activeTab === "utilities" || activeTab === "gas_water"
-                ? "border-sky-500 bg-sky-50/80 dark:bg-sky-950/50 shadow-md ring-2 ring-sky-500/20 scale-[1.02]"
-                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-sky-400 hover:bg-sky-50/30"
+              activeTab === "traffic"
+                ? "border-amber-500 bg-amber-50/80 dark:bg-amber-950/50 shadow-md ring-2 ring-amber-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-amber-400 hover:bg-amber-50/30"
             }`}
           >
             <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-              <span className="h-5 w-5 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
-                <Zap className="h-3.5 w-3.5" />
+              <span className="h-5 w-5 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center">
+                <Car className="h-3.5 w-3.5" />
               </span>
-              <span className="font-black">বিদ্যুৎ, গ্যাস ও পানি</span>
+              <span className="font-black">লাইভ ট্রাফিক</span>
             </span>
             <p className="font-bold text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
-              ৩-ইন-১ লাইভ রাডার
+              ৫টি রোড করিডোর
             </p>
-            <span className="text-[10px] text-sky-600 dark:text-sky-400 font-bold block mt-0.5 truncate">ডেসকো • তিতাস • ওয়াসা</span>
+            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">মিনিটে হালনাগাদ</span>
           </button>
 
           {/* 7. জ্বালানি ও এলপিজি (Fuel & Gas) */}
@@ -926,28 +889,7 @@ export function CityLiveHub() {
             </span>
           </button>
 
-          {/* 8. লাইভ ট্রাফিক (Live Road Traffic) */}
-          <button
-            onClick={() => setActiveTab(activeTab === "traffic" ? null : "traffic")}
-            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
-              activeTab === "traffic"
-                ? "border-amber-500 bg-amber-50/80 dark:bg-amber-950/50 shadow-md ring-2 ring-amber-500/20 scale-[1.02]"
-                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-amber-400 hover:bg-amber-50/30"
-            }`}
-          >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-              <span className="h-5 w-5 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center">
-                <Car className="h-3.5 w-3.5" />
-              </span>
-              <span className="font-black">লাইভ ট্রাফিক</span>
-            </span>
-            <p className="font-bold text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
-              ৫টি রোড করিডোর
-            </p>
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">মিনিটে হালনাগাদ</span>
-          </button>
-
-          {/* 9. জাতীয় হেল্পলাইন ৯৯৯ (National Emergency) */}
+          {/* 8. জাতীয় হেল্পলাইন ৯৯৯ (National Emergency) */}
           <button
             onClick={() => setActiveTab(activeTab === "emergency" ? null : "emergency")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
@@ -968,7 +910,7 @@ export function CityLiveHub() {
             <span className="text-[10px] text-rose-600 font-bold block mt-0.5">টোল-ফ্রি ২৪ ঘণ্টা</span>
           </button>
 
-          {/* 10. নাগরিক নোটিশ (Citizen Notices) */}
+          {/* 9. নাগরিক নোটিশ (Citizen Notices) */}
           <button
             onClick={() => setActiveTab(activeTab === "notices" ? null : "notices")}
             className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
@@ -1002,8 +944,8 @@ export function CityLiveHub() {
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 {lang === "bn"
-                  ? "উপরের ১০টি নাগরিক সেবার যেকোনো মেনুতে ক্লিক করুন — সাথে সাথে রিয়েল-টাইম তথ্য, চার্ট ও হেল্পলাইন খুলে যাবে।"
-                  : "Click on any of the 10 civic service cards above to view live information, rates and helplines."}
+                  ? "উপরের ৯টি নাগরিক সেবার যেকোনো মেনুতে ক্লিক করুন — সাথে সাথে রিয়েল-টাইম তথ্য, চার্ট ও হেল্পলাইন খুলে যাবে।"
+                  : "Click on any of the 9 civic service cards above to view live information, rates and helplines."}
               </p>
             </div>
           </div>
@@ -1242,243 +1184,6 @@ export function CityLiveHub() {
                 ✓ ট্রাফিক তথ্য সফলভাবে আপডেট হয়েছে! ধন্যবাদ।
               </div>
             )}
-          </div>
-        )}
-
-        {/* ============================================================== */}
-        {/* TAB 2: CIVIC UTILITIES (ELECTRICITY, GAS & WATER) */}
-        {/* ============================================================== */}
-        {(activeTab === "utilities" || activeTab === "gas_water") && (
-          <div className="pt-6 space-y-4 animate-fade-in">
-            {/* Top Control Bar with Category Filters & Link to Full Page */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-amber-50 via-sky-50 to-emerald-50 p-4 rounded-2xl border border-amber-200/80 dark:border-amber-900/40 dark:from-amber-950/20 dark:to-zinc-900">
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-600" />
-                </span>
-                <div>
-                  <h3 className="text-xs font-black uppercase tracking-wider text-amber-950 dark:text-amber-300">
-                    {lang === "bn" ? "বিদ্যুৎ গ্রিড, তিতাস গ্যাস প্রেশার, এলপিজি ও ওয়াসা পানি মনিটর" : "Electricity Grid, Gas Pressure, LPG & WASA Water Monitor"}
-                  </h3>
-                  <span className="text-[10px] text-zinc-500">
-                    {lang === "bn" ? "ডেসকো, ডিপিডিসি, তিতাস ও ওয়াসা সার্বক্ষণিক জরুরি সেবা ও জোনভিত্তিক স্ট্যাটাস" : "DESCO, DPDC, Titas & WASA 24/7 emergency hotlines & live zones"}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-                <button
-                  onClick={() => setGasWaterFilter("all")}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
-                    gasWaterFilter === "all"
-                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-2xs"
-                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  সব ইউটিলিটি ({GAS_AND_WATER_DATA.length})
-                </button>
-                <button
-                  onClick={() => setGasWaterFilter("electricity")}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
-                    gasWaterFilter === "electricity"
-                      ? "bg-amber-600 text-white shadow-2xs"
-                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  ⚡ বিদ্যুৎ গ্রিড
-                </button>
-                <button
-                  onClick={() => setGasWaterFilter("gas")}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
-                    gasWaterFilter === "gas"
-                      ? "bg-orange-600 text-white shadow-2xs"
-                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  🔥 তিতাস ও এলপিজি
-                </button>
-                <button
-                  onClick={() => setGasWaterFilter("water")}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all ${
-                    gasWaterFilter === "water"
-                      ? "bg-sky-600 text-white shadow-2xs"
-                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  🚰 ওয়াসা পানি
-                </button>
-              </div>
-            </div>
-
-            {/* Quick Emergency Calling Pills */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-              <a
-                href="tel:16120"
-                className="flex items-center gap-2 p-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 hover:border-amber-400 transition-all group"
-              >
-                <div className="h-7 w-7 rounded-lg bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Zap className="h-3.5 w-3.5" />
-                </div>
-                <div className="truncate">
-                  <span className="text-[10px] text-zinc-500 block truncate">ডেসকো বিদ্যুৎ</span>
-                  <strong className="text-xs text-amber-900 dark:text-amber-300 font-mono font-black">১৬১২০</strong>
-                </div>
-              </a>
-
-              <a
-                href="tel:16116"
-                className="flex items-center gap-2 p-2.5 rounded-2xl bg-yellow-50 dark:bg-yellow-950/40 border border-yellow-200 dark:border-yellow-800/60 hover:border-yellow-400 transition-all group"
-              >
-                <div className="h-7 w-7 rounded-lg bg-yellow-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Zap className="h-3.5 w-3.5" />
-                </div>
-                <div className="truncate">
-                  <span className="text-[10px] text-zinc-500 block truncate">ডিপিডিসি বিদ্যুৎ</span>
-                  <strong className="text-xs text-yellow-900 dark:text-yellow-300 font-mono font-black">১৬১১৬</strong>
-                </div>
-              </a>
-
-              <a
-                href="tel:16162"
-                className="flex items-center gap-2 p-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 hover:border-sky-400 transition-all group"
-              >
-                <div className="h-7 w-7 rounded-lg bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Phone className="h-3.5 w-3.5" />
-                </div>
-                <div className="truncate">
-                  <span className="text-[10px] text-zinc-500 block truncate">ঢাকা ওয়াসা বাউজার</span>
-                  <strong className="text-xs text-sky-900 dark:text-sky-300 font-mono font-black">১৬১৬২</strong>
-                </div>
-              </a>
-
-              <a
-                href="tel:16496"
-                className="flex items-center gap-2 p-2.5 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60 hover:border-orange-400 transition-all group"
-              >
-                <div className="h-7 w-7 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Flame className="h-3.5 w-3.5" />
-                </div>
-                <div className="truncate">
-                  <span className="text-[10px] text-zinc-500 block truncate">তিতাস গ্যাস কন্ট্রোল</span>
-                  <strong className="text-xs text-orange-900 dark:text-orange-300 font-mono font-black">১৬৪৯৬</strong>
-                </div>
-              </a>
-
-              <a
-                href="tel:16575"
-                className="flex items-center gap-2 p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:border-emerald-400 transition-all group"
-              >
-                <div className="h-7 w-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Phone className="h-3.5 w-3.5" />
-                </div>
-                <div className="truncate">
-                  <span className="text-[10px] text-zinc-500 block truncate">এলপিজি ভোক্তা অধিকার</span>
-                  <strong className="text-xs text-emerald-900 dark:text-emerald-300 font-mono font-black">১৬৫৭৫</strong>
-                </div>
-              </a>
-
-              <a
-                href="tel:16161"
-                className="flex items-center gap-2 p-2.5 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 hover:border-teal-400 transition-all group"
-              >
-                <div className="h-7 w-7 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Droplets className="h-3.5 w-3.5" />
-                </div>
-                <div className="truncate">
-                  <span className="text-[10px] text-zinc-500 block truncate">চট্টগ্রাম ওয়াসা</span>
-                  <strong className="text-xs text-teal-900 dark:text-teal-300 font-mono font-black">১৬১৬১</strong>
-                </div>
-              </a>
-            </div>
-
-            {/* Utility Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {GAS_AND_WATER_DATA.filter(
-                (item) => gasWaterFilter === "all" || item.category === gasWaterFilter
-              ).map((u) => (
-                <div
-                  key={u.id}
-                  className="rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-850 flex flex-col justify-between space-y-4 hover:border-sky-300 dark:hover:border-sky-800 transition-all"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
-                      <div>
-                        <span className="text-[10px] font-bold text-sky-700 bg-sky-50 dark:bg-sky-950/60 dark:text-sky-300 px-2.5 py-0.5 rounded-full">
-                          {u.serviceType}
-                        </span>
-                        <h4 className="font-black text-base text-zinc-900 dark:text-zinc-100 mt-1">
-                          {u.agencyBn}
-                        </h4>
-                      </div>
-                      <span className={`text-xs font-bold px-2.5 py-1 rounded-xl border whitespace-nowrap ${u.badgeColor}`}>
-                        {u.statusBn}
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                      {u.noticeBn}
-                    </p>
-
-                    {/* Zone Breakdown Matrix */}
-                    <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 border border-zinc-100 dark:border-zinc-800 space-y-2">
-                      <span className="text-[10px] font-black uppercase text-zinc-400 tracking-wider block">
-                        এলাকাভিত্তিক লাইভ স্ট্যাটাস:
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
-                        {u.zones.map((z, zIdx) => (
-                          <div
-                            key={zIdx}
-                            className="flex items-center justify-between p-1.5 rounded-lg bg-white dark:bg-zinc-850/80 border border-zinc-150/60 dark:border-zinc-700/60"
-                          >
-                            <span className="font-medium text-zinc-700 dark:text-zinc-300 truncate text-[11px]">
-                              {z.name}
-                            </span>
-                            <span className="text-[10px] font-bold shrink-0 ml-1">
-                              {z.statusBn}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-amber-50/60 dark:bg-amber-950/20 p-2.5 rounded-xl border border-amber-200/50 dark:border-amber-900/40">
-                      💡 <strong>জরুরি টিপস:</strong> {u.tipsBn}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-800 text-xs">
-                    <span className="text-zinc-500 font-medium">হটলাইন: {u.hotlineLabel}</span>
-                    <a
-                      href={`tel:${u.hotline}`}
-                      className="inline-flex items-center gap-1.5 font-black text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 px-3.5 py-1.5 rounded-xl border border-sky-200 dark:border-sky-800 hover:bg-sky-100 transition-colors"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-sky-600" />
-                      <span>{u.hotline} (কল করুন)</span>
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Direct Portal CTA */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-sky-900 text-white p-4 shadow-sm">
-              <div>
-                <p className="font-bold text-sm">
-                  {lang === "bn" ? "ঢাকা ওয়াসার ১০টি জোন, তিতাস গ্যাস ও এলপিজি ক্যালকুলেটরের বিস্তারিত দেখতে চান?" : "Want full details of 10 WASA zones, Titas gas and LPG calculator?"}
-                </p>
-                <p className="text-xs text-sky-200">
-                  {lang === "bn" ? "পানির গাড়ি বুকিং নির্দেশিকা ও বিইআরসি সরকারি সিলিন্ডার রেট এক ক্লিকে জানুন।" : "Complete booking guide and official rates."}
-                </p>
-              </div>
-              <Link
-                href="/gas-water"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-black text-sky-900 hover:bg-sky-50 transition-colors shadow-xs shrink-0"
-              >
-                <span>{lang === "bn" ? "পূর্ণাঙ্গ গ্যাস-পানি পোর্টাল খুলুন" : "Open Gas & Water Portal"}</span>
-                <ChevronRight className="h-4 w-4" />
-              </Link>
-            </div>
           </div>
         )}
 
@@ -1839,27 +1544,27 @@ export function CityLiveHub() {
         )}
 
         {/* ============================================================== */}
-        {/* SUB-TAB 8: PUBLIC HOLIDAYS CALENDAR & GAZETTE COUNTDOWN */}
+        {/* SUB-TAB 8: PUBLIC HOLIDAYS CALENDAR (2026 & 2027 AUTO-ROLLOVER) */}
         {/* ============================================================== */}
         {activeTab === "holidays" && (
           <div className="pt-6 space-y-5 animate-fade-in">
             {/* Top Announcement Banner */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-3xl bg-linear-to-r from-purple-900 via-indigo-900 to-purple-950 text-white p-4 sm:p-5 shadow-sm">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-800/80 border border-purple-700 shadow-inner">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-800/80 border border-purple-700 shadow-inner shrink-0">
                   <Calendar className="h-6 w-6 text-purple-200" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs uppercase font-extrabold tracking-wider text-purple-300">
                       {lang === "bn" ? "জনপ্রশাসন মন্ত্রণালয় সরকারি গ্যাজেট" : "MoPA Official Gazette"}
                     </span>
                     <span className="rounded-full bg-purple-500/30 px-2.5 py-0.5 text-[10px] font-bold text-purple-200 border border-purple-400/30">
-                      লাইভ কাউন্টডাউন
+                      ২০২৬ ও ২০২৭ ক্যালেন্ডার
                     </span>
                   </div>
                   <p className="text-sm sm:text-base font-black text-white mt-0.5">
-                    {lang === "bn" ? "বাংলাদেশ সরকারি ও জাতীয় ছুটির তালিকা" : "Bangladesh Public Holidays & Gazette"}
+                    {lang === "bn" ? "বাংলাদেশ সরকারি, জাতীয় ও ধর্মীয় ছুটির তালিকা" : "Bangladesh Public & National Holidays Gazette"}
                   </p>
                 </div>
               </div>
@@ -1891,25 +1596,31 @@ export function CityLiveHub() {
                           • {nextHoliday.dayOfWeekBn}
                         </span>
                       )}
+                      {nextHoliday.isLongWeekend && (
+                        <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 px-2.5 py-0.5 text-xs font-bold flex items-center gap-1">
+                          🌴 টানা ছুটি (লং উইকএন্ড)
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-zinc-900 dark:text-zinc-100">
                       {nextHoliday.nameBn}
                     </h3>
 
-                    <div className="flex items-center gap-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-bold">
+                    <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-bold">
                       <Calendar className="h-4 w-4 text-purple-600" />
                       <span>{formatHolidayDateBn(nextHoliday.date)}</span>
+                      {nextHoliday.dayOfWeekBn && <span>({nextHoliday.dayOfWeekBn})</span>}
                       <span className="text-zinc-400 dark:text-zinc-500 font-normal">({nextHoliday.nameEn})</span>
                     </div>
 
                     <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 bg-white/80 dark:bg-zinc-800/80 p-3 rounded-2xl border border-purple-100 dark:border-purple-900/40">
-                      🏛️ <strong>প্রভাব ও সেবা:</strong> {nextHoliday.affectedServices}
+                      🏛️ <strong>প্রভাব ও নাগরিক সেবা:</strong> {nextHoliday.affectedServices}
                     </p>
                   </div>
 
                   {/* Countdown Card */}
-                  <div className="shrink-0 flex md:flex-col items-center justify-center bg-purple-600 text-white rounded-3xl p-5 sm:p-6 shadow-lg min-w-[170px] text-center">
+                  <div className="shrink-0 flex md:flex-col items-center justify-center bg-linear-to-br from-purple-600 to-indigo-700 text-white rounded-3xl p-5 sm:p-6 shadow-lg min-w-[170px] text-center">
                     {nextHoliday.daysRemaining === 0 ? (
                       <div>
                         <span className="text-4xl">🎉</span>
@@ -1938,116 +1649,238 @@ export function CityLiveHub() {
               </div>
             )}
 
-            {/* Filter and Search Navigation */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-              <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto scrollbar-none pb-1">
-                <button
-                  onClick={() => setHolidayTab("upcoming")}
-                  className={`rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                    holidayTab === "upcoming"
-                      ? "bg-purple-600 text-white shadow-xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  ✨ আসন্ন ছুটি ({toBnDigit(upcomingHolidays.length)}টি)
-                </button>
-                <button
-                  onClick={() => setHolidayTab("all")}
-                  className={`rounded-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                    holidayTab === "all"
-                      ? "bg-purple-600 text-white shadow-xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  📅 সম্পূর্ণ ক্যালেন্ডার ({toBnDigit(holidaysList.length)}টি)
-                </button>
+            {/* Year Selector Tabs & Search */}
+            <div className="space-y-3 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-purple-50/50 dark:bg-zinc-900/70 p-3.5 rounded-2xl border border-purple-200/70 dark:border-purple-900/40">
+                <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 sm:pb-0">
+                  <button
+                    onClick={() => setHolidayViewTab("year2026")}
+                    className={`rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                      holidayViewTab === "year2026"
+                        ? "bg-purple-600 text-white shadow-xs"
+                        : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+                    }`}
+                  >
+                    <span>📅 ২০২৬ ক্যালেন্ডার</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
+                      holidayViewTab === "year2026" ? "bg-purple-800 text-white" : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
+                    }`}>
+                      {toBnDigit(holidays2026.length)}টি
+                    </span>
+                    {!is2026Ended && (
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" title="চলতি বছর সক্রিয়" />
+                    )}
+                  </button>
+
+                  <button
+                    onClick={() => setHolidayViewTab("year2027")}
+                    className={`rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                      holidayViewTab === "year2027"
+                        ? "bg-purple-600 text-white shadow-xs"
+                        : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+                    }`}
+                  >
+                    <span>🗓️ ২০২৭ ক্যালেন্ডার</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
+                      holidayViewTab === "year2027" ? "bg-purple-800 text-white" : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
+                    }`}>
+                      {toBnDigit(holidays2027.length)}টি
+                    </span>
+                    {is2026Ended ? (
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" title="সক্রিয় বছর" />
+                    ) : (
+                      <span className="text-[9px] bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 px-1 rounded-sm font-bold">
+                        অগ্রিম
+                      </span>
+                    )}
+                  </button>
+
+                  <button
+                    onClick={() => setHolidayViewTab("upcoming")}
+                    className={`rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                      holidayViewTab === "upcoming"
+                        ? "bg-purple-600 text-white shadow-xs"
+                        : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300"
+                    }`}
+                  >
+                    <span>✨ সকল আসন্ন ছুটি</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
+                      holidayViewTab === "upcoming" ? "bg-purple-800 text-white" : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
+                    }`}>
+                      {toBnDigit(upcomingHolidays.length)}টি
+                    </span>
+                  </button>
+                </div>
+
+                {/* Search Input */}
+                <div className="relative w-full sm:w-60 shrink-0">
+                  <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-zinc-400" />
+                  <input
+                    type="text"
+                    value={holidaySearch}
+                    onChange={(e) => setHolidaySearch(e.target.value)}
+                    placeholder="ছুটির নাম বা মাস খুঁজুন..."
+                    className="w-full rounded-xl border border-zinc-200 bg-white py-1.5 pl-8 pr-3 text-xs font-bold text-zinc-900 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden"
+                  />
+                </div>
               </div>
 
-              <div className="relative w-full sm:w-64">
-                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-zinc-400" />
-                <input
-                  type="text"
-                  value={holidaySearch}
-                  onChange={(e) => setHolidaySearch(e.target.value)}
-                  placeholder="ছুটির নাম খুঁজুন..."
-                  className="w-full rounded-2xl border border-zinc-200 bg-white py-1.5 pl-8 pr-3 text-xs font-bold text-zinc-900 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden"
-                />
+              {/* Informative Auto-Roll Banner */}
+              <div className="p-3 rounded-2xl bg-purple-100/60 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900/50 text-xs text-purple-900 dark:text-purple-200 flex items-start gap-2.5">
+                <span className="text-base shrink-0">
+                  {is2026Ended ? "🔄" : "📌"}
+                </span>
+                <div className="space-y-0.5">
+                  <p className="font-bold">
+                    {is2026Ended
+                      ? "২০২৬ সালের সকল ছুটি অতিক্রান্ত হওয়ায় ২০২৭ সালের ক্যালেন্ডার স্বয়ংক্রিয়ভাবে মূল তালিকায় যুক্ত হয়ে প্রদর্শিত হচ্ছে।"
+                      : "বর্তমানে ২০২৬ সালের সরকারি ছুটির ক্যালেন্ডার সক্রিয় রয়েছে। ২০২৬ সালের সকল ছুটি শেষ হলে স্বয়ংক্রিয়ভাবে ২০২৭ সালের ছুটির তালিকা প্রধান তালিকায় যুক্ত হবে। আপনি চাইলে এখনই ২০২৭ ট্যাবে ক্লিক করে অগ্রিম দেখতে পারেন।"}
+                  </p>
+                  <p className="text-[11px] text-purple-700 dark:text-purple-300">
+                    * জনপ্রশাসন মন্ত্রণালয়ের অনুমোদিত সরকারি ছুটির গ্যাজেট ও চাঁদ দেখার ভিত্তিতে চূড়ান্ত নির্ধারিত।
+                  </p>
+                </div>
+              </div>
+
+              {/* Sub-filter chips */}
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-xs font-bold text-zinc-500 mr-1">ফিল্টার:</span>
+                <button
+                  onClick={() => setHolidayTypeFilter("all")}
+                  className={`rounded-xl px-3 py-1 text-xs font-bold transition-all cursor-pointer ${
+                    holidayTypeFilter === "all"
+                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-2xs"
+                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                  }`}
+                >
+                  সব ({toBnDigit(filteredHolidays.length)}টি)
+                </button>
+                <button
+                  onClick={() => setHolidayTypeFilter("general")}
+                  className={`rounded-xl px-3 py-1 text-xs font-bold transition-all cursor-pointer ${
+                    holidayTypeFilter === "general"
+                      ? "bg-purple-600 text-white shadow-2xs"
+                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                  }`}
+                >
+                  🏛️ সাধারণ ছুটি
+                </button>
+                <button
+                  onClick={() => setHolidayTypeFilter("long_weekend")}
+                  className={`rounded-xl px-3 py-1 text-xs font-bold transition-all cursor-pointer ${
+                    holidayTypeFilter === "long_weekend"
+                      ? "bg-emerald-600 text-white shadow-2xs"
+                      : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                  }`}
+                >
+                  🌴 টানা ছুটি (লং উইকএন্ড)
+                </button>
               </div>
             </div>
 
             {/* Holidays Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              {holidaysList
-                .filter((h) => {
-                  if (holidayTab === "upcoming" && !h.isUpcoming) return false;
-                  if (holidaySearch.trim()) {
-                    const q = holidaySearch.toLowerCase();
-                    return (
-                      h.nameBn.toLowerCase().includes(q) ||
-                      h.nameEn.toLowerCase().includes(q) ||
-                      h.date.toLowerCase().includes(q)
-                    );
-                  }
-                  return true;
-                })
-                .map((h, i) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+              {filteredHolidays.map((h, i) => {
+                const dateParts = getDayAndMonthBn(h.date);
+                return (
                   <div
                     key={i}
                     className={`rounded-2xl border p-4 transition-all flex flex-col justify-between ${
                       h.isUpcoming
-                        ? "border-purple-300 bg-purple-50/40 dark:border-purple-900/60 dark:bg-purple-950/20 shadow-xs"
-                        : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-850 opacity-75"
+                        ? "border-purple-300/80 bg-purple-50/30 dark:border-purple-900/60 dark:bg-purple-950/20 shadow-xs hover:border-purple-400"
+                        : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-850 opacity-80 hover:opacity-100"
                     }`}
                   >
-                    <div className="space-y-2.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
-                          <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold ${
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          {/* Left Date Block */}
+                          <div className={`flex flex-col items-center justify-center rounded-2xl p-2 min-w-[54px] border ${
                             h.isUpcoming
-                              ? "bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300"
-                              : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
+                              ? "bg-purple-100 border-purple-200 text-purple-900 dark:bg-purple-900/60 dark:border-purple-800 dark:text-purple-200"
+                              : "bg-zinc-100 border-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-400"
                           }`}>
-                            📅
-                          </span>
+                            <span className="text-lg font-black font-mono leading-none">
+                              {dateParts.day}
+                            </span>
+                            <span className="text-[10px] font-bold leading-tight mt-0.5">
+                              {dateParts.month}
+                            </span>
+                            <span className="text-[9px] font-mono text-zinc-500 dark:text-zinc-400">
+                              {dateParts.year}
+                            </span>
+                          </div>
+
+                          {/* Holiday Title & Subtitle */}
                           <div>
-                            <h4 className="text-sm font-black text-zinc-900 dark:text-zinc-100 leading-snug">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300">
+                                {h.typeBn || "সাধারণ ছুটি"}
+                              </span>
+                              {h.isLongWeekend && (
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                  🌴 টানা ছুটি
+                                </span>
+                              )}
+                            </div>
+                            <h4 className="text-sm font-black text-zinc-900 dark:text-zinc-100 mt-1 leading-snug">
                               {lang === "bn" ? h.nameBn : h.nameEn}
                             </h4>
                             <div className="flex items-center gap-1.5 mt-0.5">
-                              <span className="text-xs font-bold text-purple-700 dark:text-purple-400">
-                                {formatHolidayDateBn(h.date)}
-                              </span>
                               {h.dayOfWeekBn && (
-                                <span className="text-[11px] text-zinc-500 font-semibold">
-                                  ({h.dayOfWeekBn})
+                                <span className="text-xs font-bold text-purple-700 dark:text-purple-400">
+                                  {h.dayOfWeekBn}
                                 </span>
                               )}
+                              <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
+                                • {h.nameEn}
+                              </span>
                             </div>
                           </div>
                         </div>
 
+                        {/* Status / Countdown */}
                         {h.isUpcoming ? (
-                          <span className="rounded-full bg-purple-600 text-white text-[10px] font-black px-2.5 py-1 whitespace-nowrap shadow-2xs">
+                          <span className="rounded-full bg-purple-600 text-white text-[10px] font-black px-2.5 py-1 whitespace-nowrap shadow-2xs shrink-0">
                             {h.daysRemaining === 0
-                              ? "আজকে ছুটি!"
+                              ? "আজ ছুটি!"
                               : h.daysRemaining === 1
                               ? "আগামীকাল"
                               : `${toBnDigit(h.daysRemaining || 0)} দিন বাকি`}
                           </span>
                         ) : (
-                          <span className="rounded-full bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 text-[10px] font-bold px-2 py-0.5 whitespace-nowrap">
+                          <span className="rounded-full bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 text-[10px] font-bold px-2 py-0.5 whitespace-nowrap shrink-0">
                             ✓ সম্পন্ন
                           </span>
                         )}
                       </div>
 
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 bg-white/70 dark:bg-zinc-800/70 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-750">
+                      {/* Civic Impact */}
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 bg-white/80 dark:bg-zinc-800/80 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-750">
                         🏛️ <strong>{lang === "bn" ? "প্রভাব:" : "Impact:"}</strong> {h.affectedServices}
                       </p>
                     </div>
                   </div>
-                ))}
+                );
+              })}
             </div>
+
+            {filteredHolidays.length === 0 && (
+              <div className="text-center py-8 rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 p-6">
+                <p className="text-sm font-bold text-zinc-600 dark:text-zinc-400">
+                  কোনো ছুটির তথ্য খুঁজে পাওয়া যায়নি।
+                </p>
+                <button
+                  onClick={() => {
+                    setHolidaySearch("");
+                    setHolidayTypeFilter("all");
+                  }}
+                  className="mt-2 text-xs text-purple-600 hover:underline font-bold"
+                >
+                  ফিল্টার রিসেট করুন
+                </button>
+              </div>
+            )}
           </div>
         )}
 
