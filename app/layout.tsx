@@ -195,50 +195,102 @@ export default function RootLayout({
               <MobileNav />
             </LocationProvider>
 
-            {/* Desktop Footer */}
-            <footer className="hidden md:block border-t border-zinc-200/80 bg-white py-10 dark:border-zinc-800 dark:bg-zinc-950">
+            {/* Desktop Elevated Directory Footer */}
+            <footer className="hidden md:block border-t border-zinc-200/80 bg-white py-12 dark:border-zinc-800 dark:bg-zinc-950">
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                  <div className="md:col-span-2 space-y-2">
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+                  {/* Col 1: Brand & Identity */}
+                  <div className="space-y-3">
                     <Logo size="lg" />
-                    <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400 max-w-sm">
-                      বাংলাদেশের মানুষের সময় বাঁচাতে স্থানীয় দোকান, মার্কেট, ফার্মেসি ও সেবাদাতাদের রিয়েল-টাইম খোলার সময় ও ছুটির তথ্য এক ক্লিকেই।
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      বাংলাদেশের মানুষের সময় বাঁচাতে গণপরিবহন, জরুরি সেবা, ইউটিলিটি ও স্থানীয় প্রতিষ্ঠানের রিয়েল-টাইম তথ্য এক ক্লিকেই।
                     </p>
-                    <p className="mt-4 text-xs font-semibold text-emerald-600">
-                      “যাওয়ার আগে দেখে নিন।”
+                    <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                      “সঠিক সময়ে সঠিক ঠিকানায় — যাওয়ার আগে দেখে নিন।”
                     </p>
+                    <div className="pt-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
+                        <span>🇧🇩</span>
+                        <span>৮টি বিভাগ • ৬৪ জেলা কভারেজ</span>
+                      </span>
+                    </div>
                   </div>
 
+                  {/* Col 2: 8 Divisions */}
                   <div>
-                    <h4 className="text-xs font-bold uppercase text-zinc-900 dark:text-zinc-100 tracking-wider">
-                      বিভাগসমূহ
+                    <h4 className="text-xs font-black uppercase text-zinc-900 dark:text-zinc-100 tracking-wider">
+                      ৮টি বিভাগীয় শহর
                     </h4>
                     <ul className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                      <li><a href="/search?district=dist-dhaka" className="hover:text-emerald-600">ঢাকা (Dhaka)</a></li>
-                      <li><a href="/search?district=dist-chattogram" className="hover:text-emerald-600">চট্টগ্রাম (Chattogram)</a></li>
-                      <li><a href="/search?district=dist-sylhet" className="hover:text-emerald-600">সিলেট (Sylhet)</a></li>
-                      <li><a href="/search?district=dist-rajshahi" className="hover:text-emerald-600">রাজশাহী (Rajshahi)</a></li>
-                      <li><a href="/search?district=dist-khulna" className="hover:text-emerald-600">খুলনা (Khulna)</a></li>
+                      <li><a href="/search?district=dist-dhaka" className="hover:text-emerald-600 dark:hover:text-emerald-400">ঢাকা (Dhaka)</a></li>
+                      <li><a href="/search?district=dist-chattogram" className="hover:text-emerald-600 dark:hover:text-emerald-400">চট্টগ্রাম (Chattogram)</a></li>
+                      <li><a href="/search?district=dist-rajshahi" className="hover:text-emerald-600 dark:hover:text-emerald-400">রাজশাহী (Rajshahi)</a></li>
+                      <li><a href="/search?district=dist-khulna" className="hover:text-emerald-600 dark:hover:text-emerald-400">খুলনা (Khulna)</a></li>
+                      <li><a href="/search?district=dist-barishal" className="hover:text-emerald-600 dark:hover:text-emerald-400">বরিশাল (Barishal)</a></li>
+                      <li><a href="/search?district=dist-sylhet" className="hover:text-emerald-600 dark:hover:text-emerald-400">সিলেট (Sylhet)</a></li>
+                      <li><a href="/search?district=dist-rangpur" className="hover:text-emerald-600 dark:hover:text-emerald-400">রংপুর (Rangpur)</a></li>
+                      <li><a href="/search?district=dist-mymensingh" className="hover:text-emerald-600 dark:hover:text-emerald-400">ময়মনসিংহ (Mymensingh)</a></li>
                     </ul>
                   </div>
 
+                  {/* Col 3: Transit & Commute */}
                   <div>
-                    <h4 className="text-xs font-bold uppercase text-zinc-900 dark:text-zinc-100 tracking-wider">
-                      দ্রুত লিংক
+                    <h4 className="text-xs font-black uppercase text-sky-700 dark:text-sky-400 tracking-wider">
+                      যাতায়াত ও ট্রানজিট
                     </h4>
                     <ul className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                      <li><a href="/search?openStatus=open" className="hover:text-emerald-600">এখন খোলা দোকানসমূহ</a></li>
-                      <li><a href="/search?category=pharmacy" className="hover:text-emerald-600">২৪ ঘণ্টা ফার্মেসি</a></li>
-                      <li><a href="/add-business" className="hover:text-emerald-600">নতুন দোকান যোগ করুন</a></li>
-                      <li><a href="/owner/dashboard" className="hover:text-emerald-600">দোকান মালিক পোর্টাল</a></li>
-                      <li><a href="/admin" className="hover:text-emerald-600">অ্যাডমিন ড্যাশবোর্ড</a></li>
-                      <li><a href="/brand" className="hover:text-emerald-600 font-bold text-emerald-700 dark:text-emerald-400">লোগো ও ব্র্যান্ড কিট 🎨</a></li>
+                      <li><a href="/metro" className="hover:text-sky-600 dark:hover:text-sky-400">🚇 মেট্রোরেল MRT-6 গাইড</a></li>
+                      <li><a href="/buses" className="hover:text-sky-600 dark:hover:text-sky-400">🚌 বাস ও রুট হাব</a></li>
+                      <li><a href="/trains" className="hover:text-sky-600 dark:hover:text-sky-400">🚆 বাংলাদেশ রেলওয়ে ট্র্যাকার</a></li>
+                      <li><a href="/flights" className="hover:text-sky-600 dark:hover:text-sky-400">✈️ ফ্লাইট শিডিউল ও FIDS</a></li>
+                      <li><a href="/airports" className="hover:text-sky-600 dark:hover:text-sky-400">🛫 ১৪টি বিমানবন্দর গাইড</a></li>
+                      <li><a href="/launches" className="hover:text-sky-600 dark:hover:text-sky-400">🚢 সদরঘাট লঞ্চ ও কেবিন</a></li>
+                      <li><a href="/buses?tab=tolls" className="hover:text-sky-600 dark:hover:text-sky-400">🌉 সেতু ও এক্সপ্রেসওয়ে টোল</a></li>
+                    </ul>
+                  </div>
+
+                  {/* Col 4: Emergency & Health */}
+                  <div>
+                    <h4 className="text-xs font-black uppercase text-rose-700 dark:text-rose-400 tracking-wider">
+                      জরুরি ও স্বাস্থ্যসেবা
+                    </h4>
+                    <ul className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
+                      <li><a href="/hospitals" className="hover:text-rose-600 dark:hover:text-rose-400">🏥 সরকারি বিশেষায়িত হাসপাতাল</a></li>
+                      <li><a href="/blood" className="hover:text-rose-600 dark:hover:text-rose-400">🩸 রক্তদাতা ও আইসিইউ ফাইন্ডার</a></li>
+                      <li><a href="/ambulance" className="hover:text-rose-600 dark:hover:text-rose-400">🚑 জরুরি অ্যাম্বুলেন্স ডিরেক্টরি</a></li>
+                      <li><a href="/gov-services" className="hover:text-rose-600 dark:hover:text-rose-400">🛂 পাসপোর্ট, এনআইডি ও বিআরটিএ</a></li>
+                      <li><a href="/search?openNow=true" className="hover:text-rose-600 dark:hover:text-rose-400">🌙 রাত জাগা ঢাকা (২৪ ঘণ্টা খোলা)</a></li>
+                      <li><a href="/search?category=pharmacy" className="hover:text-rose-600 dark:hover:text-rose-400">💊 ২৪/৭ ফার্মেসি অনুসন্ধান</a></li>
+                      <li><a href="tel:999" className="hover:text-rose-600 dark:hover:text-rose-400 font-bold text-rose-700">🚨 জাতীয় জরুরি হেল্পলাইন ৯৯৯</a></li>
+                    </ul>
+                  </div>
+
+                  {/* Col 5: Utilities & Portal Links */}
+                  <div>
+                    <h4 className="text-xs font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
+                      ইউটিলিটি ও পোর্টাল
+                    </h4>
+                    <ul className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
+                      <li><a href="/electricity" className="hover:text-amber-600 dark:hover:text-amber-400">⚡ বিদ্যুৎ ও লোডশেডিং ৩-ইন-১</a></li>
+                      <li><a href="/gas-water" className="hover:text-amber-600 dark:hover:text-amber-400">🚰 গ্যাস ও ওয়াসা পানি মনিটর</a></li>
+                      <li><a href="/tcb-trucks" className="hover:text-amber-600 dark:hover:text-amber-400">🚚 টিসিবি সাশ্রয়ী ট্রাক সেল</a></li>
+                      <li><a href="/forex" className="hover:text-amber-600 dark:hover:text-amber-400">💱 ডলার ও প্রবাসী রেমিট্যান্স</a></li>
+                      <li><a href="/bajaar" className="hover:text-amber-600 dark:hover:text-amber-400">🛒 আজকের কাঁচাবাজার দরদাম</a></li>
+                      <li><a href="/market-holidays" className="hover:text-amber-600 dark:hover:text-amber-400">🏪 আজ কোন মার্কেট বন্ধ?</a></li>
+                      <li><a href="/weather-aqi" className="hover:text-amber-600 dark:hover:text-amber-400">🌬️ লাইভ বায়ুমান (AQI) স্কোর</a></li>
                     </ul>
                   </div>
                 </div>
 
-                <div className="mt-8 border-t border-zinc-100 pt-6 text-center text-xs text-zinc-400 dark:border-zinc-800">
-                  © 2026 KhujeDekho. All rights reserved. Made with ❤️ for Bangladesh.
+                {/* Sub-footer Bar */}
+                <div className="mt-10 border-t border-zinc-100 dark:border-zinc-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+                  <p>© 2026 KhujeDekho (খুঁজে দেখো). All rights reserved. Made with ❤️ for Bangladesh.</p>
+                  <div className="flex items-center gap-4">
+                    <a href="/add-business" className="hover:text-emerald-600 dark:hover:text-emerald-400">দোকান যোগ করুন</a>
+                    <a href="/owner/dashboard" className="hover:text-emerald-600 dark:hover:text-emerald-400">মালিক পোর্টাল</a>
+                    <a href="/bd-apis" className="hover:text-emerald-600 dark:hover:text-emerald-400">ওপেন এপিআই</a>
+                    <a href="/brand" className="hover:text-emerald-600 dark:hover:text-emerald-400 font-bold text-emerald-700">ব্র্যান্ড কিট 🎨</a>
+                  </div>
                 </div>
               </div>
             </footer>

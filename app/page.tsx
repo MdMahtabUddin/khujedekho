@@ -52,13 +52,16 @@ export default function HomePage() {
     { id: "", nameBn: "পুরো বাংলাদেশ", nameEn: "All Bangladesh" },
     { id: "div-dhaka", nameBn: "ঢাকা", nameEn: "Dhaka" },
     { id: "div-chattogram", nameBn: "চট্টগ্রাম", nameEn: "Chattogram" },
-    { id: "div-sylhet", nameBn: "সিলেট", nameEn: "Sylhet" },
     { id: "div-rajshahi", nameBn: "রাজশাহী", nameEn: "Rajshahi" },
     { id: "div-khulna", nameBn: "খুলনা", nameEn: "Khulna" },
+    { id: "div-barishal", nameBn: "বরিশাল", nameEn: "Barishal" },
+    { id: "div-sylhet", nameBn: "সিলেট", nameEn: "Sylhet" },
+    { id: "div-rangpur", nameBn: "রংপুর", nameEn: "Rangpur" },
+    { id: "div-mymensingh", nameBn: "ময়মনসিংহ", nameEn: "Mymensingh" },
   ];
 
   const NEARBY_TABS = [
-    { id: "all", nameBn: "সব প্রতিষ্ঠান (৭৫০+)", nameEn: "All Places (750+)", icon: <Store className="h-3.5 w-3.5" /> },
+    { id: "all", nameBn: "সব প্রতিষ্ঠান (৮০০+)", nameEn: "All Places (800+)", icon: <Store className="h-3.5 w-3.5" /> },
     { id: "hospital", nameBn: "হাসপাতাল", nameEn: "Hospitals", icon: <Hospital className="h-3.5 w-3.5" /> },
     { id: "pharmacy", nameBn: "ফার্মেসি ও ঔষধ", nameEn: "Pharmacies", icon: <Pill className="h-3.5 w-3.5" /> },
     { id: "shopping", nameBn: "শপিং মল ও মার্কেট", nameEn: "Malls & Shopping", icon: <ShoppingBag className="h-3.5 w-3.5" /> },
@@ -178,12 +181,12 @@ export default function HomePage() {
           </div>
 
           {/* Division Filter */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none self-start sm:self-auto">
-            {DIVISIONS.slice(0, 4).map((div) => (
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none self-start sm:self-auto max-w-full">
+            {DIVISIONS.map((div) => (
               <button
                 key={div.id}
                 onClick={() => setSelectedDivision(div.id)}
-                className={`rounded-full px-3 py-1 text-xs font-bold transition-all ${
+                className={`rounded-full px-3 py-1 text-xs font-bold transition-all shrink-0 ${
                   selectedDivision === div.id
                     ? "bg-emerald-600 text-white shadow-xs"
                     : "bg-white border border-zinc-200 text-zinc-700 hover:border-emerald-300 dark:bg-zinc-800 dark:border-zinc-750 dark:text-zinc-300"
