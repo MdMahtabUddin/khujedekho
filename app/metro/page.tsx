@@ -76,15 +76,13 @@ function MetroTrainShape({
 
   return (
     <div
-      className={`inline-flex items-center gap-1 relative ${
+      className={`inline-flex items-center gap-1 relative select-none ${
         direction === "left" ? "-scale-x-100" : ""
       } ${className}`}
     >
       <div
-        className={`relative inline-block transition-transform duration-300 ${
-          isMoving ? "animate-pulse" : ""
-        }`}
-        style={{ filter: `drop-shadow(0 0 6px ${glowColor})` }}
+        className="relative inline-block transition-transform duration-300"
+        style={{ filter: `drop-shadow(0 1px 4px ${glowColor})` }}
       >
         <svg
           width={dimensions.w}
@@ -143,9 +141,16 @@ function MetroTrainShape({
           {/* High-speed White Livery Body Stripe */}
           <path d="M4 16 L43 16" stroke="#ffffff" strokeWidth="1.2" opacity="0.9" />
 
-          {/* Dual High-Intensity LED Headlights */}
+          {/* Dual High-Intensity LED Headlights with soft forward beam */}
           <circle cx="50" cy="16.5" r="1.8" fill="#ffffff" />
           <circle cx="50" cy="16.5" r="1" fill="#fef08a" />
+          {isMoving && (
+            <polygon
+              points="51,15.5 54,14 54,19 51,17.5"
+              fill="#fef08a"
+              opacity="0.75"
+            />
+          )}
 
           {/* Running Bogies / Undercarriage Wheels */}
           <rect x="8" y="22" width="7" height="2" rx="0.8" fill="#334155" />
@@ -159,9 +164,9 @@ function MetroTrainShape({
 
         {/* Speed streak lines when moving */}
         {isMoving && (
-          <div className="absolute -left-2 top-2 flex flex-col gap-0.5 opacity-70 pointer-events-none">
-            <span className="h-0.5 w-2 rounded-full bg-white/80 animate-pulse" />
-            <span className="h-0.5 w-3 rounded-full bg-white/60 animate-pulse" />
+          <div className="absolute -left-1.5 top-2 flex flex-col gap-0.5 opacity-60 pointer-events-none">
+            <span className="h-0.5 w-1.5 rounded-full bg-white/70" />
+            <span className="h-0.5 w-2.5 rounded-full bg-white/50" />
           </div>
         )}
       </div>
@@ -544,9 +549,9 @@ export default function MetroPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 pb-4 dark:border-zinc-800">
             <div>
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
                 <h3 className="font-black text-lg text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                  <span>১৬টি স্টেশনের লাইভ ভায়াডাক্ট ও রানিং ট্রেন ট্র্যাক</span>
+                  <span>১৬টি স্টেশনের লাইভ প্ল্যাটফর্ম ও ট্রেন অবস্থান</span>
                 </h3>
               </div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -554,7 +559,7 @@ export default function MetroPage() {
               </p>
             </div>
 
-            {/* Custom Metroshape Legend (Replaced red & green circle dots!) */}
+            {/* Custom Metroshape Legend */}
             <div className="flex items-center gap-2 flex-wrap">
               <MetroShapeBadge
                 color="red"
@@ -568,99 +573,6 @@ export default function MetroPage() {
                 label="মতিঝিল অভিমুখী"
                 subLabel="ডাউন-লাইন (প্ল্যাটফর্ম ২)"
               />
-            </div>
-          </div>
-
-          {/* Interactive Dual-Track Continuous Elevated Rail Visualizer */}
-          <div className="rounded-2xl bg-zinc-950 p-4 sm:p-5 border border-zinc-800 shadow-inner overflow-x-auto scrollbar-none relative space-y-4">
-            <div className="min-w-[850px] space-y-3">
-              {/* Top Track: Red Line (Towards Uttara North, UP line) */}
-              <div className="flex items-center gap-2 bg-rose-950/30 p-2.5 rounded-xl border border-rose-900/40 relative">
-                <span className="text-[10px] font-black uppercase text-rose-300 w-28 shrink-0 flex items-center gap-1.5">
-                  <MetroTrainShape color="red" size="xs" direction="left" isMoving={true} />
-                  <span>আপ-ট্র্যাক</span>
-                </span>
-                
-                {/* 16 Station Points along the top track */}
-                <div className="flex-1 flex items-center justify-between relative">
-                  {/* Glowing Rail Line */}
-                  <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-rose-600 via-rose-500 to-rose-600 rounded-full opacity-80" />
-                  
-                  {METRO_STATIONS.map((st) => {
-                    const hasUpTrain = upTrains.some((t) => t.currentStationId === st.id);
-                    const isSelected = st.id === trackedStationId;
-                    return (
-                      <button
-                        key={`up-${st.id}`}
-                        onClick={() => setTrackedStationId(st.id)}
-                        title={`${st.nameBn} - আপ লাইন`}
-                        className="relative z-10 flex flex-col items-center group cursor-pointer focus:outline-hidden"
-                      >
-                        {hasUpTrain ? (
-                          <div className="animate-bounce">
-                            <MetroTrainShape color="red" size="xs" direction="left" isMoving={true} />
-                          </div>
-                        ) : (
-                          <span
-                            className={`h-3 w-3 rounded-full border transition-all ${
-                              isSelected
-                                ? "bg-rose-400 border-white ring-2 ring-rose-500 scale-125"
-                                : "bg-zinc-800 border-rose-700/60 group-hover:bg-rose-600"
-                            }`}
-                          />
-                        )}
-                        <span className="text-[9px] text-zinc-400 mt-1 truncate max-w-[50px] text-center font-bold group-hover:text-rose-300">
-                          {st.nameBn.replace(" উত্তর", "").replace(" সেন্টার", "").replace(" দক্ষিণ", "")}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Bottom Track: Green Line (Towards Motijheel, DOWN line) */}
-              <div className="flex items-center gap-2 bg-emerald-950/30 p-2.5 rounded-xl border border-emerald-900/40 relative">
-                <span className="text-[10px] font-black uppercase text-emerald-300 w-28 shrink-0 flex items-center gap-1.5">
-                  <MetroTrainShape color="green" size="xs" direction="right" isMoving={true} />
-                  <span>ডাউন-ট্র্যাক</span>
-                </span>
-
-                {/* 16 Station Points along the bottom track */}
-                <div className="flex-1 flex items-center justify-between relative">
-                  {/* Glowing Rail Line */}
-                  <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 rounded-full opacity-80" />
-
-                  {METRO_STATIONS.map((st) => {
-                    const hasDownTrain = downTrains.some((t) => t.currentStationId === st.id);
-                    const isSelected = st.id === trackedStationId;
-                    return (
-                      <button
-                        key={`down-${st.id}`}
-                        onClick={() => setTrackedStationId(st.id)}
-                        title={`${st.nameBn} - ডাউন লাইন`}
-                        className="relative z-10 flex flex-col items-center group cursor-pointer focus:outline-hidden"
-                      >
-                        {hasDownTrain ? (
-                          <div className="animate-bounce">
-                            <MetroTrainShape color="green" size="xs" direction="right" isMoving={true} />
-                          </div>
-                        ) : (
-                          <span
-                            className={`h-3 w-3 rounded-full border transition-all ${
-                              isSelected
-                                ? "bg-emerald-400 border-white ring-2 ring-emerald-500 scale-125"
-                                : "bg-zinc-800 border-emerald-700/60 group-hover:bg-emerald-600"
-                            }`}
-                          />
-                        )}
-                        <span className="text-[9px] text-zinc-400 mt-1 truncate max-w-[50px] text-center font-bold group-hover:text-emerald-300">
-                          {st.nameBn.replace(" উত্তর", "").replace(" সেন্টার", "").replace(" দক্ষিণ", "")}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
             </div>
           </div>
 
@@ -698,15 +610,15 @@ export default function MetroPage() {
                       {st.order}
                     </span>
 
-                    {/* Live Metro Shape Train Badges */}
+                    {/* Live Metro Shape Train Badges (Realistic, Steady, No Bouncing) */}
                     <div className="flex items-center gap-1">
                       {hasUpTrain && (
-                        <div title="উত্তরা অভিমুখী আপ-ট্রেন অবস্থান করছে" className="animate-bounce">
+                        <div title="উত্তরা অভিমুখী আপ-ট্রেন অবস্থান করছে" className="relative group/train hover:scale-105 transition-transform">
                           <MetroTrainShape color="red" size="xs" direction="left" isMoving={true} />
                         </div>
                       )}
                       {hasDownTrain && (
-                        <div title="মতিঝিল অভিমুখী ডাউন-ট্রেন অবস্থান করছে" className="animate-bounce">
+                        <div title="মতিঝিল অভিমুখী ডাউন-ট্রেন অবস্থান করছে" className="relative group/train hover:scale-105 transition-transform">
                           <MetroTrainShape color="green" size="xs" direction="right" isMoving={true} />
                         </div>
                       )}
@@ -730,8 +642,8 @@ export default function MetroPage() {
 
                   {hasAnyTrain && (
                     <div className="mt-1 pt-1 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-1 text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
-                      <span>ট্রেন সচল</span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span>ট্রেন অবস্থান করছে</span>
                     </div>
                   )}
                 </button>
