@@ -155,6 +155,9 @@ export default function HomePage() {
       {/* 2. NATIONAL CIVIC & TRANSIT DIRECTORY QUICK HUB */}
       <CivicDirectoryCards />
 
+      {/* 3. UNIFIED CIVIC LIVE HUB & CITY PULSE (24/7 PLACES + FOREX + GOLD + KITCHEN + FUEL + TRAFFIC + GAS-WATER + 999 + NOTICES) */}
+      <CityLiveHub />
+
       {/* 4. MAIN EXPLORER: NEARBY BUSINESSES WITH CLEAN CATEGORY TABS */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -249,10 +252,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. UNIFIED CIVIC LIVE HUB & CITY PULSE (24/7 PLACES + FOREX + GOLD + KITCHEN + FUEL + TRAFFIC + GAS-WATER + 999 + NOTICES) */}
-      <CityLiveHub />
-
-      {/* 6. PUBLIC REACTION & BEST OF THE CITY SECTION (NO LOGIN REQUIRED) */}
+      {/* 5. PUBLIC REACTION & BEST OF THE CITY SECTION (NO LOGIN REQUIRED) */}
       <PublicReactionSection />
 
       {/* 6. COMMUNITY CALLOUT BANNER */}
