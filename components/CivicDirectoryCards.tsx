@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import {
   Plane,
@@ -22,10 +23,12 @@ import {
   Radio,
   Droplets,
   Store,
+  Hospital,
 } from "lucide-react";
 
 export function CivicDirectoryCards() {
   const { lang } = useLanguage();
+  const router = useRouter();
   const [todayNameBn, setTodayNameBn] = useState<string>("মঙ্গলবার");
   const [todayNameEn, setTodayNameEn] = useState<string>("Tuesday");
 
@@ -129,39 +132,43 @@ export function CivicDirectoryCards() {
       isLive: true,
     },
     {
-      id: "electricity",
-      titleBn: "জাতীয় বিদ্যুৎ গ্রিড ও লোডশেডিং",
-      titleEn: "Power Outages & Grid Schedule",
-      tagBn: "ডেসকো ও ডিপিডিসি",
-      tagEn: "DESCO & DPDC Live",
-      descBn: "ডেসকো, ডিপিডিসি ও নেসকো ফিডারভিত্তিক শিডিউলড লোডশেডিং, গ্রিড রক্ষণাবেক্ষণ ও অভিযোগ হটলাইন।",
-      descEn: "Area-wise scheduled power cuts, substation maintenance alerts & distributor complaint numbers.",
+      id: "utilities",
+      titleBn: "বিদ্যুৎ, গ্যাস ও ওয়াসা পানি লাইভ",
+      titleEn: "Power, Gas & WASA Water Hub",
+      tagBn: "ডেসকো, তিতাস ও ওয়াসা",
+      tagEn: "DESCO, Titas & WASA",
+      descBn: "ডেসকো-ডিপিডিসি লোডশেডিং শিডিউল, তিতাস গ্যাস পাইপলাইন প্রেশার ও এলপিজি দর, এবং ঢাকা-চট্টগ্রাম ওয়াসার পানি সরবরাহ ও বাউজার গাড়ি।",
+      descEn: "DESCO/DPDC power outage schedule, Titas gas pressure & LPG rates, and WASA drinking water supply with emergency bowzers.",
       href: "/electricity",
-      badgeColor: "bg-yellow-500/10 text-yellow-800 border-yellow-300/60 dark:bg-yellow-950/50 dark:text-yellow-300 dark:border-yellow-800",
-      accentBg: "from-yellow-500/10 to-amber-500/5",
-      borderHover: "hover:border-yellow-400 dark:hover:border-yellow-600",
-      iconBg: "bg-gradient-to-tr from-amber-500 to-yellow-600 text-white",
+      badgeColor: "bg-amber-500/10 text-amber-800 border-amber-300/60 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
+      accentBg: "from-amber-500/10 via-sky-500/10 to-teal-500/5",
+      borderHover: "hover:border-amber-400 dark:hover:border-amber-600",
+      iconBg: "bg-gradient-to-tr from-amber-500 via-orange-500 to-sky-600 text-white",
       icon: <Zap className="h-5 w-5" />,
-      actionTextBn: "বিদ্যুৎ শিডিউল দেখুন",
-      actionTextEn: "Check Power Outage",
+      actionTextBn: "বিদ্যুৎ, গ্যাস ও পানি হাব",
+      actionTextEn: "Live Utilities Hub",
       isLive: true,
+      quickPills: [
+        { label: "⚡ বিদ্যুৎ", href: "/electricity" },
+        { label: "🔥 গ্যাস ও 💧 পানি", href: "/gas-water" },
+      ],
     },
     {
-      id: "gas-water",
-      titleBn: "গ্যাস ও ওয়াসা পানি লাইভ আপডেট",
-      titleEn: "Gas & WASA Water Live Status",
-      tagBn: "তিতাস ও ওয়াসা বাউজার",
-      tagEn: "Titas & Water Bowzer",
-      descBn: "তিতাস গ্যাস পাইপলাইন প্রেশার ও এলপিজি সিলিন্ডার দর, এবং ঢাকা ও চট্টগ্রাম ওয়াসার পানি সরবরাহ ও পানির গাড়ি।",
-      descEn: "Titas gas pipeline pressure, official LPG rates, and Dhaka WASA water supply with emergency water bowzers.",
-      href: "/gas-water",
-      badgeColor: "bg-sky-500/10 text-sky-700 border-sky-300/60 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
-      accentBg: "from-sky-500/10 to-teal-500/5",
-      borderHover: "hover:border-sky-400 dark:hover:border-sky-600",
-      iconBg: "bg-gradient-to-tr from-sky-600 to-teal-600 text-white",
-      icon: <Droplets className="h-5 w-5" />,
-      actionTextBn: "গ্যাস ও পানির লাইভ আপডেট",
-      actionTextEn: "Live Gas & Water Update",
+      id: "hospitals",
+      titleBn: "জরুরি হাসপাতাল, আইসিইউ ও অ্যাম্বুলেন্স",
+      titleEn: "Specialized Hospitals & Emergency ICU",
+      tagBn: "২৪/৭ জরুরি স্বাস্থ্যসেবা",
+      tagEn: "24/7 Emergency Care",
+      descBn: "ঢাকা ও সারাদেশের সরকারি-বেসরকারি বিশেষায়িত হাসপাতালের জরুরি ওপিডি, আইসিইউ বেড এবং দ্রুত অ্যাম্বুলেন্স কল।",
+      descEn: "Specialized hospital OPD hours, real-time emergency ICU bed availability & fast ambulance dispatch.",
+      href: "/hospitals",
+      badgeColor: "bg-rose-500/10 text-rose-700 border-rose-300/60 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+      accentBg: "from-rose-500/10 to-red-500/5",
+      borderHover: "hover:border-rose-400 dark:hover:border-rose-600",
+      iconBg: "bg-gradient-to-tr from-rose-600 to-red-600 text-white",
+      icon: <Hospital className="h-5 w-5" />,
+      actionTextBn: "জরুরি হাসপাতাল গাইড",
+      actionTextEn: "Hospital Directory",
       isLive: true,
     },
     {
@@ -314,10 +321,10 @@ export function CivicDirectoryCards() {
       {/* Modern 8-Card Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {DIRECTORY_SERVICES.map((serv) => (
-          <Link
+          <div
             key={serv.id}
-            href={serv.href}
-            className={`group relative rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 flex flex-col justify-between shadow-xs transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${serv.borderHover} overflow-hidden`}
+            onClick={() => router.push(serv.href)}
+            className={`group relative rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 flex flex-col justify-between shadow-xs transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${serv.borderHover} overflow-hidden cursor-pointer`}
           >
             {/* Subtle Gradient Backdrop on Hover */}
             <div
@@ -333,7 +340,7 @@ export function CivicDirectoryCards() {
                   {serv.icon}
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 flex-wrap justify-end">
                   {serv.isLive && (
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -357,6 +364,24 @@ export function CivicDirectoryCards() {
                   {lang === "bn" ? serv.descBn : serv.descEn}
                 </p>
               </div>
+
+              {/* Direct Quick Pills for Merged Utilities */}
+              {serv.quickPills && (
+                <div className="flex items-center gap-1.5 pt-1 flex-wrap">
+                  {serv.quickPills.map((qp, idx) => (
+                    <button
+                      key={idx}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        router.push(qp.href);
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-1 rounded-xl bg-zinc-100 hover:bg-amber-100 hover:text-amber-900 dark:bg-zinc-800 dark:hover:bg-amber-950 dark:hover:text-amber-200 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700 transition-colors cursor-pointer"
+                    >
+                      <span>{qp.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Bottom Action Footer */}
@@ -366,7 +391,7 @@ export function CivicDirectoryCards() {
                 <ChevronRight className="h-3.5 w-3.5" />
               </div>
             </div>
-          </Link>
+          </div>
         ))}
       </div>
 
