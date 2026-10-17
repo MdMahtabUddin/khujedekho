@@ -109,6 +109,10 @@ export const initialAreas: Area[] = [
   { id: "area-panchlaish", districtId: "dist-chattogram", name: "Panchlaish", banglaName: "পাঁচলাইশ", slug: "panchlaish" },
   { id: "area-patenga", districtId: "dist-chattogram", name: "Patenga", banglaName: "পতেঙ্গা", slug: "patenga" },
   { id: "area-andarkilla", districtId: "dist-chattogram", name: "Andarkilla", banglaName: "আন্দরকিল্লা", slug: "andarkilla" },
+  { id: "area-kotwali-ctg", districtId: "dist-chattogram", name: "Kotwali", banglaName: "কোতোয়ালী", slug: "kotwali-ctg" },
+  { id: "area-bahaddarhat", districtId: "dist-chattogram", name: "Bahaddarhat", banglaName: "বহদ্দারহাট", slug: "bahaddarhat" },
+  { id: "area-muradpur", districtId: "dist-chattogram", name: "Muradpur", banglaName: "মুরাদপুর", slug: "muradpur" },
+  { id: "area-coxsbazar-sea", districtId: "dist-coxsbazar", name: "Cox's Bazar Beach", banglaName: "কক্সবাজার সমুদ্র সৈকত", slug: "coxsbazar-beach" },
   // Sylhet Areas
   { id: "area-zindabazar", districtId: "dist-sylhet", name: "Zindabazar", banglaName: "জিন্দাবাজার", slug: "zindabazar" },
   { id: "area-amberkhana", districtId: "dist-sylhet", name: "Amberkhana", banglaName: "আম্বারখানা", slug: "amberkhana" },
@@ -118,18 +122,46 @@ export const initialAreas: Area[] = [
   { id: "area-shibganj-sylhet", districtId: "dist-sylhet", name: "Shibganj", banglaName: "শিবগঞ্জ", slug: "shibganj" },
   { id: "area-kumarpara", districtId: "dist-sylhet", name: "Kumarpara", banglaName: "কুমারপাড়া", slug: "kumarpara" },
   { id: "area-lamabazar", districtId: "dist-sylhet", name: "Lama Bazar", banglaName: "লামাবাজার", slug: "lamabazar" },
+  { id: "area-kadamtoli", districtId: "dist-sylhet", name: "Kadamtoli", banglaName: "কদমতলী", slug: "kadamtoli" },
+  { id: "area-chowhatta", districtId: "dist-sylhet", name: "Chowhatta", banglaName: "চৌহাট্টা", slug: "chowhatta" },
+  { id: "area-tilagarh", districtId: "dist-sylhet", name: "Tilagarh", banglaName: "টিলাগড়", slug: "tilagarh" },
   // Rajshahi Areas
   { id: "area-shahebbazar", districtId: "dist-rajshahi", name: "Shaheb Bazar", banglaName: "সাহেব বাজার", slug: "shaheb-bazar" },
   { id: "area-motihar", districtId: "dist-rajshahi", name: "Motihar", banglaName: "মতিহার", slug: "motihar" },
+  { id: "area-boalia", districtId: "dist-rajshahi", name: "Boalia", banglaName: "বোয়ালিয়া", slug: "boalia" },
+  { id: "area-rajpara", districtId: "dist-rajshahi", name: "Rajpara", banglaName: "রাজপাড়া", slug: "rajpara" },
+  { id: "area-kazla", districtId: "dist-rajshahi", name: "Kazla", banglaName: "কাজলা", slug: "kazla" },
+  { id: "area-upashahar-rajshahi", districtId: "dist-rajshahi", name: "Upashahar", banglaName: "উপশহর", slug: "upashahar-rajshahi" },
+  { id: "area-laxmipur", districtId: "dist-rajshahi", name: "Laxmipur Medical More", banglaName: "লক্ষ্মীপুর মেডিকেল মোড়", slug: "laxmipur" },
   // Khulna Areas
   { id: "area-shibbari", districtId: "dist-khulna", name: "Shibbari", banglaName: "শিববাড়ি", slug: "shibbari" },
   { id: "area-daulatpur", districtId: "dist-khulna", name: "Daulatpur", banglaName: "দৌলতপুর", slug: "daulatpur" },
+  { id: "area-khalishpur", districtId: "dist-khulna", name: "Khalishpur", banglaName: "খালিশপুর", slug: "khalishpur" },
+  { id: "area-sonadanga", districtId: "dist-khulna", name: "Sonadanga", banglaName: "সোনাডাঙ্গা", slug: "sonadanga" },
+  { id: "area-boyra", districtId: "dist-khulna", name: "Boyra", banglaName: "বয়রা", slug: "boyra" },
+  { id: "area-kda-avenue", districtId: "dist-khulna", name: "KDA Avenue", banglaName: "কেডিএ এভিনিউ", slug: "kda-avenue" },
+  { id: "area-dakbangla", districtId: "dist-khulna", name: "Dakbangla More", banglaName: "ডাকবাংলা মোড়", slug: "dakbangla-more" },
   // Barishal Areas
   { id: "area-sadar-barishal", districtId: "dist-barishal", name: "Sadar Road", banglaName: "সদর রোড", slug: "sadar-road-barishal" },
+  { id: "area-nathullabad", districtId: "dist-barishal", name: "Nathullabad", banglaName: "নথুল্লাবাদ", slug: "nathullabad" },
+  { id: "area-rupatoli", districtId: "dist-barishal", name: "Rupatoli", banglaName: "রূপাতলী", slug: "rupatoli" },
+  { id: "area-chandmari", districtId: "dist-barishal", name: "Chandmari", banglaName: "চাঁদমারী", slug: "chandmari" },
+  { id: "area-c-and-b-road", districtId: "dist-barishal", name: "C&B Road", banglaName: "সিঅ্যান্ডবি রোড", slug: "c-and-b-road" },
+  { id: "area-band-road", districtId: "dist-barishal", name: "Band Road", banglaName: "বান্দ রোড", slug: "band-road" },
   // Rangpur Areas
   { id: "area-jahajcompany", districtId: "dist-rangpur", name: "Jahaj Company More", banglaName: "জাহাজ কোম্পানি মোড়", slug: "jahaj-company-more" },
+  { id: "area-dhap", districtId: "dist-rangpur", name: "Dhap Medical More", banglaName: "ধাপ মেডিকেল মোড়", slug: "dhap" },
+  { id: "area-payra-chottor", districtId: "dist-rangpur", name: "Payra Chottor", banglaName: "পায়রা চত্বর", slug: "payra-chottor" },
+  { id: "area-kamarpara", districtId: "dist-rangpur", name: "Kamarpara", banglaName: "কামারপাড়া", slug: "kamarpara" },
+  { id: "area-radhaballav", districtId: "dist-rangpur", name: "Radhaballav", banglaName: "রাধা বল্লভ", slug: "radhaballav" },
+  { id: "area-lalbagh-rangpur", districtId: "dist-rangpur", name: "Lalbagh Rangpur", banglaName: "লালবাগ রংপুর", slug: "lalbagh-rangpur" },
   // Mymensingh Areas
   { id: "area-ganginarpar", districtId: "dist-mymensingh", name: "Ganginarpar", banglaName: "গাঙ্গিনারপাড়", slug: "ganginarpar" },
+  { id: "area-charpara", districtId: "dist-mymensingh", name: "Charpara Medical More", banglaName: "চরপাড়া মেডিকেল মোড়", slug: "charpara" },
+  { id: "area-notunbazar-mym", districtId: "dist-mymensingh", name: "Notun Bazar", banglaName: "নতুন বাজার", slug: "notunbazar-mym" },
+  { id: "area-townhall-mym", districtId: "dist-mymensingh", name: "Town Hall", banglaName: "টাউন হল", slug: "townhall-mym" },
+  { id: "area-shombhuganj", districtId: "dist-mymensingh", name: "Shombhuganj", banglaName: "শম্ভুগঞ্জ", slug: "shombhuganj" },
+  { id: "area-bridge-more", districtId: "dist-mymensingh", name: "Bridge More", banglaName: "ব্রিজ মোড়", slug: "bridge-more" },
 ];
 
 export const initialCategories: Category[] = [

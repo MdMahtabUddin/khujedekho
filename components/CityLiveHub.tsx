@@ -646,120 +646,140 @@ export function CityLiveHub() {
 
   return (
     <section id="city-live-hub" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-      <div className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-7 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 transition-all">
+      <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-gradient-to-b from-white via-zinc-50/40 to-white dark:from-zinc-900 dark:via-zinc-900/90 dark:to-zinc-900 p-5 sm:p-7 shadow-xs transition-all relative overflow-hidden">
+        {/* Subtle decorative glow */}
+        <div className="absolute top-0 right-1/4 -mt-16 w-80 h-80 bg-emerald-500/8 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 -mb-16 w-80 h-80 bg-amber-500/8 rounded-full blur-3xl pointer-events-none" />
+
         {/* Header & Title */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-800">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200/70 pb-5 dark:border-zinc-800">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-black tracking-wider uppercase text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full dark:bg-emerald-950 dark:text-emerald-300">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="flex h-2.5 w-2.5 relative">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span className="text-xs font-black tracking-wider uppercase text-emerald-800 bg-emerald-500/10 px-3 py-0.5 rounded-full border border-emerald-500/20 dark:bg-emerald-950/60 dark:text-emerald-300">
                 {lang === "bn" ? "দৈনিক নাগরিক লাইভ হাব ও সিটি পালস" : "Daily Civic Utilities & Live City Pulse"}
               </span>
+              <span className="text-[10px] bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-bold px-2 py-0.5 rounded-md font-mono">
+                REAL-TIME TELEMETRY
+              </span>
             </div>
-            <h2 className="text-lg sm:text-2xl font-black text-zinc-900 dark:text-zinc-50 mt-1">
+            <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-50 mt-1.5 tracking-tight">
               {lang === "bn" ? "২৪/৭ নাগরিক সেবা, বিদ্যুৎ, গ্যাস-পানি, মুদ্রা, সোনা, ট্রাফিক ও জরুরি ৯৯৯" : "24/7 Civic Places, Electricity, Gas & Water, Forex, Gold, Traffic & 999"}
             </h2>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1 max-w-3xl leading-relaxed">
               {lang === "bn"
                 ? "মুদ্রা বিনিময় ও প্রণোদনা, বাজুস স্বর্ণদর, টিসিবি পণ্য, জ্বালানি তেল, বিদ্যুৎ গ্রিড, তিতাস গ্যাস, ওয়াসা পানি ও রাতের ফার্মেসি।"
                 : "Real-time currency rates, BAJUS gold, TCB items, fuel, power grid, gas & water, night spots & emergency hotlines."}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-3 py-1 text-xs font-black">
+          <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
+            <span className="rounded-full bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-800 px-3.5 py-1 text-xs font-black shadow-2xs">
               {lang === "bn" ? "মোট ১০টি লাইভ নাগরিক সেবা" : "10 Live Civic Hubs"}
             </span>
           </div>
         </div>
 
         {/* AT-A-GLANCE LIVE PULSE SUMMARY CARDS (ALL 10 CIVIC OPTIONS PREVIEW) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-2.5 pt-4">
+        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 pt-5">
           <button
             onClick={() => setActiveTab("forex")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "forex"
-                ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-emerald-400"
+                ? "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 shadow-md ring-2 ring-emerald-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-400 hover:bg-emerald-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <DollarSign className="h-3 w-3 text-emerald-600" />
-              <span>মুদ্রা ও রেমিট্যান্স</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+                <DollarSign className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">মুদ্রা ও রেমিট্যান্স</span>
             </span>
-            <p className="font-mono font-black text-xs sm:text-sm text-zinc-900 dark:text-white mt-1">
+            <p className="font-mono font-black text-sm text-zinc-900 dark:text-white mt-1.5">
               USD ৳১২২.৫০
             </p>
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">+২.৫% বোনাস</span>
+            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">+২.৫% সরকারি বোনাস</span>
           </button>
 
           <button
             onClick={() => setActiveTab("gold")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "gold"
-                ? "border-yellow-500 bg-yellow-50/70 dark:bg-yellow-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-yellow-400"
+                ? "border-yellow-500 bg-yellow-50/80 dark:bg-yellow-950/50 shadow-md ring-2 ring-yellow-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-yellow-400 hover:bg-yellow-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <Coins className="h-3 w-3 text-yellow-600" />
-              <span>২২ ক্যারেট সোনা</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-yellow-500/10 text-yellow-600 flex items-center justify-center">
+                <Coins className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">২২ ক্যারেট সোনা</span>
             </span>
-            <p className="font-mono font-black text-xs sm:text-sm text-zinc-900 dark:text-white mt-1">
+            <p className="font-mono font-black text-sm text-zinc-900 dark:text-white mt-1.5">
               ৳১,৩৮,২৭০
             </p>
-            <span className="text-[10px] text-zinc-400 font-bold block mt-0.5">বাজুস অফিশিয়াল/ভরি</span>
+            <span className="text-[10px] text-amber-700 dark:text-amber-400 font-bold block mt-0.5">বাজুস অফিশিয়াল/ভরি</span>
           </button>
 
           <button
             onClick={() => setActiveTab("utilities")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "utilities" || activeTab === "gas_water"
-                ? "border-sky-500 bg-sky-50/70 dark:bg-sky-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-sky-400"
+                ? "border-sky-500 bg-sky-50/80 dark:bg-sky-950/50 shadow-md ring-2 ring-sky-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-sky-400 hover:bg-sky-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <Zap className="h-3 w-3 text-amber-500" />
-              <span>বিদ্যুৎ, গ্যাস ও পানি</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
+                <Zap className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">বিদ্যুৎ, গ্যাস ও পানি</span>
             </span>
-            <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
-              🟢 গ্রিড ও প্রেশার
+            <p className="font-bold text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
+              ৩-ইন-১ লাইভ রাডার
             </p>
             <span className="text-[10px] text-sky-600 dark:text-sky-400 font-bold block mt-0.5 truncate">ডেসকো • তিতাস • ওয়াসা</span>
           </button>
 
           <button
             onClick={() => setActiveTab("traffic")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "traffic"
-                ? "border-amber-500 bg-amber-50/70 dark:bg-amber-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-amber-400"
+                ? "border-amber-500 bg-amber-50/80 dark:bg-amber-950/50 shadow-md ring-2 ring-amber-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-amber-400 hover:bg-amber-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <Car className="h-3 w-3 text-amber-500" />
-              <span>লাইভ ট্রাফিক</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center">
+                <Car className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">লাইভ ট্রাফিক</span>
             </span>
-            <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+            <p className="font-bold text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
               ৫টি রোড করিডোর
             </p>
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">মিনিটে আপডেট</span>
+            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">মিনিটে হালনাগাদ</span>
           </button>
 
           <button
             onClick={() => setActiveTab("night")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "night"
-                ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-indigo-400"
+                ? "border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/50 shadow-md ring-2 ring-indigo-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-indigo-400 hover:bg-indigo-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <Moon className="h-3 w-3 text-indigo-500" />
-              <span>রাত জাগা ঢাকা</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-indigo-500/10 text-indigo-600 flex items-center justify-center">
+                <Moon className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">রাত জাগা ঢাকা</span>
             </span>
-            <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+            <p className="font-bold text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
               ২৪/৭ ফার্মেসি ও ফুড
             </p>
             <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold block mt-0.5">জরুরি হাসপাতাল সচল</span>
@@ -767,17 +787,19 @@ export function CityLiveHub() {
 
           <button
             onClick={() => setActiveTab("kitchen")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "kitchen"
-                ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-emerald-400"
+                ? "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 shadow-md ring-2 ring-emerald-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-400 hover:bg-emerald-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <ShoppingCart className="h-3 w-3 text-emerald-600" />
-              <span>নিত্যপণ্য ও টিসিবি</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+                <ShoppingCart className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">নিত্যপণ্য ও টিসিবি</span>
             </span>
-            <p className="font-mono font-black text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+            <p className="font-mono font-black text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
               সয়াবিন ১৮৭ ৳ • পেঁয়াজ ৫৫ ৳
             </p>
             <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5 truncate">
@@ -787,17 +809,19 @@ export function CityLiveHub() {
 
           <button
             onClick={() => setActiveTab("fuel")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "fuel"
-                ? "border-teal-500 bg-teal-50/70 dark:bg-teal-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-teal-400"
+                ? "border-teal-500 bg-teal-50/80 dark:bg-teal-950/50 shadow-md ring-2 ring-teal-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-teal-400 hover:bg-teal-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <Fuel className="h-3 w-3 text-teal-600" />
-              <span>জ্বালানি ও এলপিজি</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-teal-500/10 text-teal-600 flex items-center justify-center">
+                <Fuel className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">জ্বালানি ও এলপিজি</span>
             </span>
-            <p className="font-mono font-black text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+            <p className="font-mono font-black text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
               অকটেন ১২৫ ৳ • গ্যাস ১,৪৫৫ ৳
             </p>
             <span className="text-[10px] text-teal-600 dark:text-teal-400 font-bold block mt-0.5 truncate">
@@ -807,18 +831,20 @@ export function CityLiveHub() {
 
           <button
             onClick={() => setActiveTab("holidays")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "holidays"
-                ? "border-purple-500 bg-purple-50/70 dark:bg-purple-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-purple-400"
+                ? "border-purple-500 bg-purple-50/80 dark:bg-purple-950/50 shadow-md ring-2 ring-purple-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-purple-400 hover:bg-purple-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <Calendar className="h-3 w-3 text-purple-600" />
-              <span>সরকারি ছুটি ২০২৬</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                <Calendar className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">সরকারি ছুটি ২০২৬</span>
             </span>
-            <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
-              পরবর্তী ছুটি: ২১ ফেব্রুয়ারি
+            <p className="font-bold text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
+              ২১ ফেব্রুয়ারি
             </p>
             <span className="text-[10px] text-purple-600 dark:text-purple-400 font-bold block mt-0.5 truncate">
               মাতৃভাষা দিবস (সাধারণ ছুটি)
@@ -827,37 +853,41 @@ export function CityLiveHub() {
 
           <button
             onClick={() => setActiveTab("notices")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "notices"
-                ? "border-blue-500 bg-blue-50/70 dark:bg-blue-950/40 shadow-xs"
-                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-blue-400"
+                ? "border-blue-500 bg-blue-50/80 dark:bg-blue-950/50 shadow-md ring-2 ring-blue-500/20 scale-[1.02]"
+                : "bg-white/80 dark:bg-zinc-850/80 border-zinc-200/80 dark:border-zinc-800 hover:border-blue-400 hover:bg-blue-50/30"
             }`}
           >
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-              <MessageSquarePlus className="h-3 w-3 text-blue-600" />
-              <span>নাগরিক নোটিশ</span>
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center">
+                <MessageSquarePlus className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">নাগরিক নোটিশ</span>
             </span>
-            <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+            <p className="font-bold text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
               লাইভ সিটি বুলেটিন
             </p>
             <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold block mt-0.5 truncate">
-              নাগরিকদের সরাসরি আপডেট
+              নাগরিকদের সরাসরি পোস্ট
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab("emergency")}
-            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group ${
               activeTab === "emergency"
-                ? "border-rose-500 bg-rose-50/70 dark:bg-rose-950/40 shadow-xs"
-                : "bg-rose-50/50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900 hover:border-rose-400"
+                ? "border-rose-500 bg-rose-50/80 dark:bg-rose-950/50 shadow-md ring-2 ring-rose-500/20 scale-[1.02]"
+                : "bg-rose-50/40 dark:bg-rose-950/20 border-rose-200/80 dark:border-rose-900/60 hover:border-rose-400 hover:bg-rose-50/60"
             }`}
           >
-            <span className="text-[10px] font-bold text-rose-600 flex items-center gap-1">
-              <Siren className="h-3 w-3 text-rose-600" />
-              <span>জাতীয় হেল্পলাইন</span>
+            <span className="text-[10px] font-bold text-rose-600 flex items-center gap-1.5">
+              <span className="h-5 w-5 rounded-lg bg-rose-500/10 text-rose-600 flex items-center justify-center">
+                <Siren className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-black">জাতীয় হেল্পলাইন</span>
             </span>
-            <p className="font-mono font-black text-xs sm:text-sm text-rose-700 dark:text-rose-400 mt-1">
+            <p className="font-mono font-black text-sm text-rose-700 dark:text-rose-400 mt-1.5">
               কল ৯৯৯
             </p>
             <span className="text-[10px] text-rose-600 font-bold block mt-0.5">টোল-ফ্রি ২৪ ঘণ্টা</span>
