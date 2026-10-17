@@ -673,8 +673,8 @@ export function CityLiveHub() {
           </div>
         </div>
 
-        {/* AT-A-GLANCE LIVE PULSE SUMMARY CARDS (ALL OPTIONS PREVIEW) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4">
+        {/* AT-A-GLANCE LIVE PULSE SUMMARY CARDS (ALL 10 CIVIC OPTIONS PREVIEW) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-2.5 pt-4">
           <button
             onClick={() => setActiveTab("forex")}
             className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
@@ -763,6 +763,86 @@ export function CityLiveHub() {
               ২৪/৭ ফার্মেসি ও ফুড
             </p>
             <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold block mt-0.5">জরুরি হাসপাতাল সচল</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("kitchen")}
+            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+              activeTab === "kitchen"
+                ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-xs"
+                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-emerald-400"
+            }`}
+          >
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+              <ShoppingCart className="h-3 w-3 text-emerald-600" />
+              <span>নিত্যপণ্য ও টিসিবি</span>
+            </span>
+            <p className="font-mono font-black text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+              সয়াবিন ১৮৭ ৳ • পেঁয়াজ ৫৫ ৳
+            </p>
+            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5 truncate">
+              টিসিবি ট্রাক সাশ্রয় ২৫-৩৫৳
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("fuel")}
+            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+              activeTab === "fuel"
+                ? "border-teal-500 bg-teal-50/70 dark:bg-teal-950/40 shadow-xs"
+                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-teal-400"
+            }`}
+          >
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+              <Fuel className="h-3 w-3 text-teal-600" />
+              <span>জ্বালানি ও এলপিজি</span>
+            </span>
+            <p className="font-mono font-black text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+              অকটেন ১২৫ ৳ • গ্যাস ১,৪৫৫ ৳
+            </p>
+            <span className="text-[10px] text-teal-600 dark:text-teal-400 font-bold block mt-0.5 truncate">
+              ১২ কেজি সিলিন্ডার ও বিপিসি
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("holidays")}
+            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+              activeTab === "holidays"
+                ? "border-purple-500 bg-purple-50/70 dark:bg-purple-950/40 shadow-xs"
+                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-purple-400"
+            }`}
+          >
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+              <Calendar className="h-3 w-3 text-purple-600" />
+              <span>সরকারি ছুটি ২০২৬</span>
+            </span>
+            <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+              পরবর্তী ছুটি: ২১ ফেব্রুয়ারি
+            </p>
+            <span className="text-[10px] text-purple-600 dark:text-purple-400 font-bold block mt-0.5 truncate">
+              মাতৃভাষা দিবস (সাধারণ ছুটি)
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("notices")}
+            className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+              activeTab === "notices"
+                ? "border-blue-500 bg-blue-50/70 dark:bg-blue-950/40 shadow-xs"
+                : "bg-zinc-50 dark:bg-zinc-850 border-zinc-200/70 dark:border-zinc-800 hover:border-blue-400"
+            }`}
+          >
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+              <MessageSquarePlus className="h-3 w-3 text-blue-600" />
+              <span>নাগরিক নোটিশ</span>
+            </span>
+            <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white mt-1 truncate">
+              লাইভ সিটি বুলেটিন
+            </p>
+            <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold block mt-0.5 truncate">
+              নাগরিকদের সরাসরি আপডেট
+            </span>
           </button>
 
           <button
