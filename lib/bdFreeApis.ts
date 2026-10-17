@@ -64,6 +64,8 @@ export interface PublicHoliday {
   daysRemaining?: number;
   isUpcoming: boolean;
   affectedServices: string;
+  typeBn?: string;
+  dayOfWeekBn?: string;
 }
 
 export interface EmergencyHelpline {
@@ -280,6 +282,8 @@ export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = [
     date: "2026-02-21",
     nameBn: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
     nameEn: "Shaheed Day & International Mother Language Day",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শনিবার",
     isUpcoming: false,
     affectedServices: "সকল সরকারি অফিস, ব্যাংক ও শিক্ষা প্রতিষ্ঠান সাধারণ ছুটি",
   },
@@ -287,20 +291,53 @@ export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = [
     date: "2026-03-17",
     nameBn: "জাতির পিতার জন্মবার্ষিকী ও জাতীয় শিশু দিবস",
     nameEn: "Bangabandhu's Birthday & Children's Day",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "মঙ্গলবার",
     isUpcoming: false,
     affectedServices: "সকল সরকারি-বেসরকারি অফিস ও ব্যাংক বন্ধ থাকবে",
   },
   {
-    date: "2026-03-21",
-    nameBn: "পবিত্র ঈদুল ফিতর (চাঁদ দেখা সাপেক্ষে)",
-    nameEn: "Eid-ul-Fitr",
+    date: "2026-03-19",
+    nameBn: "পবিত্র শবে কদর (চাঁদ দেখা সাপেক্ষে)",
+    nameEn: "Shab-e-Qadr",
+    typeBn: "সরকারি ছুটি",
+    dayOfWeekBn: "বৃহস্পতিবার",
+    isUpcoming: false,
+    affectedServices: "ব্যাংক ও সরকারি অফিস ছুটি",
+  },
+  {
+    date: "2026-03-20",
+    nameBn: "পবিত্র ঈদুল ফিতর (চাঁদ দেখা সাপেক্ষে - ১ম দিন)",
+    nameEn: "Eid-ul-Fitr (Day 1)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শুক্রবার",
     isUpcoming: false,
     affectedServices: "টানা সরকারি ও ব্যাংক ছুটি, অধিকাংশ বাজার সীমিত",
+  },
+  {
+    date: "2026-03-21",
+    nameBn: "পবিত্র ঈদুল ফিতর (২য় দিন)",
+    nameEn: "Eid-ul-Fitr (Day 2)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শনিবার",
+    isUpcoming: false,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
+  },
+  {
+    date: "2026-03-22",
+    nameBn: "পবিত্র ঈদুল ফিতর (৩য় দিন)",
+    nameEn: "Eid-ul-Fitr (Day 3)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "রবিবার",
+    isUpcoming: false,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
   },
   {
     date: "2026-03-26",
     nameBn: "স্বাধীনতা ও জাতীয় দিবস",
     nameEn: "Independence and National Day",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বৃহস্পতিবার",
     isUpcoming: false,
     affectedServices: "জাতীয় সাধারণ ছুটি, ব্যাংক ও সরকারি সেবা বন্ধ",
   },
@@ -308,27 +345,62 @@ export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = [
     date: "2026-04-14",
     nameBn: "পহেলা বৈশাখ (বাংলা নববর্ষ ১৪৩৩)",
     nameEn: "Bengali New Year",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "মঙ্গলবার",
     isUpcoming: false,
     affectedServices: "সাধারণ ছুটি, ব্যাংক ও বাণিজ্যিক প্রতিষ্ঠান বন্ধ",
   },
   {
     date: "2026-05-01",
     nameBn: "আন্তর্জাতিক মে দিবস",
-    nameEn: "May Day",
+    nameEn: "Labour Day",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শুক্রবার",
     isUpcoming: false,
     affectedServices: "শ্রমিক ও সাধারণ ছুটি, ব্যাংক ও অফিস বন্ধ",
   },
   {
-    date: "2026-05-28",
-    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ)",
-    nameEn: "Eid-ul-Adha",
+    date: "2026-05-03",
+    nameBn: "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)",
+    nameEn: "Buddha Purnima",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "রবিবার",
+    isUpcoming: false,
+    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শেয়ারবাজার বন্ধ",
+  },
+  {
+    date: "2026-05-27",
+    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ ১ম দিন)",
+    nameEn: "Eid-ul-Adha (Day 1)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বুধবার",
     isUpcoming: false,
     affectedServices: "টানা ৪ দিন সরকারি ও ব্যাংক ছুটি",
   },
   {
+    date: "2026-05-28",
+    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ ২য় দিন)",
+    nameEn: "Eid-ul-Adha (Day 2)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "বৃহস্পতিবার",
+    isUpcoming: false,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
+  },
+  {
+    date: "2026-05-29",
+    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ ৩য় দিন)",
+    nameEn: "Eid-ul-Adha (Day 3)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শুক্রবার",
+    isUpcoming: false,
+    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
+  },
+  {
     date: "2026-07-27",
-    nameBn: "পবিত্র আশুরা",
+    nameBn: "পবিত্র আশুরা (১০ মহররম)",
     nameEn: "Ashura",
+    typeBn: "নির্বাহী আদেশে ছুটি",
+    dayOfWeekBn: "সোমবার",
     isUpcoming: false,
     affectedServices: "সরকারি নির্বাহী আদেশে ছুটি",
   },
@@ -336,6 +408,8 @@ export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = [
     date: "2026-08-25",
     nameBn: "শুভ জন্মাষ্টমী",
     nameEn: "Janmashtami",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "মঙ্গলবার",
     isUpcoming: false,
     affectedServices: "সাধারণ ছুটি, ব্যাংক ও শেয়ারবাজার বন্ধ",
   },
@@ -343,29 +417,55 @@ export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = [
     date: "2026-09-05",
     nameBn: "পবিত্র ঈদে মিলাদুন্নবী (সা.)",
     nameEn: "Eid-e-Miladunnabi",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শনিবার",
     isUpcoming: false,
-    affectedServices: "সাধারণ ছুটি",
+    affectedServices: "সাধারণ ছুটি, ব্যাংক ও আর্থিক প্রতিষ্ঠান বন্ধ",
   },
   {
     date: "2026-10-20",
     nameBn: "দুর্গাপূজা (বিজয়া দশমী)",
     nameEn: "Durga Puja (Bijoya Dashami)",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "মঙ্গলবার",
     isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও আর্থিক প্রতিষ্ঠান বন্ধ",
+    affectedServices: "সাধারণ ছুটি, সকল সরকারি-বেসরকারি অফিস, ব্যাংক ও আর্থিক প্রতিষ্ঠান বন্ধ",
   },
   {
     date: "2026-12-16",
     nameBn: "মহান বিজয় দিবস",
     nameEn: "Victory Day",
+    typeBn: "জাতীয় দিবস ও সাধারণ ছুটি",
+    dayOfWeekBn: "বুধবার",
     isUpcoming: true,
     affectedServices: "জাতীয় সাধারণ ছুটি, সরকারি ও বেসরকারি সব প্রতিষ্ঠান বন্ধ",
   },
   {
     date: "2026-12-25",
-    nameBn: "বড়দিন (যিশু খ্রিস্টের জন্মদিন)",
+    nameBn: "শুভ বড়দিন (যিশু খ্রিস্টের জন্মদিন)",
     nameEn: "Christmas Day",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "শুক্রবার",
     isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি",
+    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শিক্ষাপ্রতিষ্ঠান বন্ধ",
+  },
+  {
+    date: "2027-02-21",
+    nameBn: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+    nameEn: "Shaheed Day & Mother Language Day 2027",
+    typeBn: "সাধারণ ছুটি",
+    dayOfWeekBn: "রবিবার",
+    isUpcoming: true,
+    affectedServices: "সকল সরকারি অফিস, ব্যাংক ও শিক্ষা প্রতিষ্ঠান সাধারণ ছুটি",
+  },
+  {
+    date: "2027-03-26",
+    nameBn: "স্বাধীনতা ও জাতীয় দিবস",
+    nameEn: "Independence and National Day 2027",
+    typeBn: "জাতীয় দিবস ও সাধারণ ছুটি",
+    dayOfWeekBn: "শুক্রবার",
+    isUpcoming: true,
+    affectedServices: "জাতীয় সাধারণ ছুটি, ব্যাংক ও সরকারি সেবা বন্ধ",
   },
 ];
 
@@ -730,17 +830,31 @@ async function fetchPublicHolidays(): Promise<PublicHoliday[]> {
 
 function calculateDaysRemaining(holidays: PublicHoliday[]): PublicHoliday[] {
   const now = new Date();
-  const todayStr = now.toISOString().split("T")[0];
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const daysOfWeek = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
 
-  return holidays.map((h) => {
-    const diffMs = new Date(h.date).getTime() - new Date(todayStr).getTime();
-    const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  const enriched = holidays.map((h) => {
+    const holidayDate = new Date(h.date + "T00:00:00");
+    const diffMs = holidayDate.getTime() - today.getTime();
+    const days = Math.round(diffMs / (1000 * 60 * 60 * 24));
+    const dayOfWeekBn = daysOfWeek[holidayDate.getDay()];
+
     return {
       ...h,
+      dayOfWeekBn: h.dayOfWeekBn || dayOfWeekBn,
       daysRemaining: days >= 0 ? days : undefined,
       isUpcoming: days >= 0,
     };
   });
+
+  const upcoming = enriched
+    .filter((h) => h.isUpcoming)
+    .sort((a, b) => (a.daysRemaining ?? 0) - (b.daysRemaining ?? 0));
+  const past = enriched
+    .filter((h) => !h.isUpcoming)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  return [...upcoming, ...past];
 }
 
 // Main Aggregator function
