@@ -647,6 +647,347 @@ export default function BusRoutesPage() {
         </div>
       </div>
 
+      {/* 3.5. ULTRA-PREMIUM BUS JOURNEY ROUTE PLANNER (DIRECTLY BELOW TODAY'S BUS SCHEDULES) */}
+      <div className="mx-auto max-w-7xl rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl shadow-emerald-950/5 dark:shadow-black/50 p-6 sm:p-8 relative overflow-hidden backdrop-blur-md space-y-6">
+        {/* Top Decorative Gradient Accent Bar */}
+        <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-500" />
+
+        {/* Header with Title & Badge */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-150 dark:border-zinc-800 pb-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-3 py-1 text-xs font-black text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+              <span>{lang === "bn" ? "🚌 এক্সপ্রেস বাস রুট সার্চ ও লাইভ শিডিউল" : "🚌 Highway Express Route Planner"}</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
+              {lang === "bn" ? "কোথা থেকে কোথায় যাবেন?" : "Where are you traveling to?"}
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+              {lang === "bn"
+                ? "যাত্রার শুরু ও গন্তব্য লিখুন বা সিলেক্ট করুন — সাথে সাথে সংশ্লিষ্ট সব বাস কোম্পানি, ভাড়া ও ছাড়ার সময় পেয়ে যাবেন"
+                : "Select origin and destination to discover verified operators, counter helplines, live highway telemetry & schedules"}
+            </p>
+          </div>
+
+          {(fromCity || toCity) && (
+            <button
+              onClick={() => {
+                setFromCity("");
+                setToCity("");
+              }}
+              className="self-start sm:self-auto text-xs font-bold text-rose-600 dark:text-rose-400 hover:text-rose-700 hover:underline flex items-center gap-1.5 cursor-pointer bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-3.5 py-2 rounded-xl transition-all shadow-2xs"
+            >
+              <X className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "রুট রিসেট (সব বাস দেখুন)" : "Reset Route Filter"}</span>
+            </button>
+          )}
+        </div>
+
+        {/* CONNECTED SEARCH INPUT BOXES WITH ELEGANT SWAP */}
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 relative z-30">
+          {/* 1. FROM (কোথা থেকে) */}
+          <div className="relative">
+            <div className="rounded-2xl border-2 border-zinc-200/90 dark:border-zinc-750 bg-zinc-50 hover:bg-emerald-50/20 focus-within:bg-white dark:bg-zinc-950/70 dark:hover:bg-zinc-950 dark:focus-within:bg-zinc-900 focus-within:border-emerald-500 dark:focus-within:border-emerald-400 transition-all p-3 shadow-inner">
+              <label className="block text-[11px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center justify-between mb-1 cursor-pointer">
+                <span className="flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>{lang === "bn" ? "যাত্রার শুরু (কোথা থেকে):" : "Origin (From):"}</span>
+                </span>
+                {fromCity && (
+                  <button
+                    type="button"
+                    onClick={() => setFromCity("")}
+                    className="text-[10px] text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
+                  >
+                    মুছুন
+                  </button>
+                )}
+              </label>
+
+              <div className="relative flex items-center">
+                <input
+                  type="text"
+                  value={fromCity}
+                  onChange={(e) => {
+                    setFromCity(e.target.value);
+                    setIsFromOpen(true);
+                  }}
+                  onFocus={() => {
+                    setIsFromOpen(true);
+                    setIsToOpen(false);
+                  }}
+                  placeholder={
+                    lang === "bn"
+                      ? "জেলা বা টার্মিনালের নাম লিখুন (উদা: ঢাকা, সায়েদাবাদ, চট্টগ্রাম...)"
+                      : "Type district or terminal name (e.g. Dhaka, Sayedabad...)"
+                  }
+                  className="w-full text-zinc-900 dark:text-zinc-100 font-black text-sm sm:text-base placeholder:text-zinc-400 dark:placeholder:text-zinc-500 placeholder:font-normal bg-transparent focus:outline-hidden pr-6"
+                />
+                {fromCity && (
+                  <button
+                    type="button"
+                    onClick={() => setFromCity("")}
+                    className="absolute right-0 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer p-1"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* AUTO-SUGGESTION POPUP FOR FROM */}
+            {isFromOpen && (
+              <div className="absolute left-0 right-0 top-full mt-2 bg-white/98 dark:bg-zinc-900/98 backdrop-blur-2xl border-2 border-emerald-400/40 dark:border-emerald-500/40 rounded-2xl shadow-2xl p-4 z-50 max-h-84 overflow-y-auto space-y-3 animate-fade-in">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-zinc-400 border-b border-zinc-150 dark:border-zinc-800 pb-2">
+                  <span>{fromCity.trim() ? "🔍 অনুসন্ধান ফলাফল" : "🔥 জনপ্রিয় বাস হাব ও জেলাসমূহ (১-ক্লিক নির্বাচন)"}</span>
+                  <button
+                    type="button"
+                    onClick={() => setIsFromOpen(false)}
+                    className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer text-xs"
+                  >
+                    বন্ধ করুন ✕
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {filteredFromDistricts.slice(0, 18).map((d) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => {
+                        setFromCity(d.nameBn);
+                        setIsFromOpen(false);
+                        setActiveTab("live_tracking");
+                      }}
+                      className={`p-2.5 rounded-xl text-left transition-all cursor-pointer border ${
+                        fromCity === d.nameBn
+                          ? "bg-emerald-600 text-white border-emerald-500 shadow-md shadow-emerald-600/20"
+                          : "bg-zinc-50 hover:bg-emerald-50/70 border-zinc-200 hover:border-emerald-400 dark:bg-zinc-950 dark:border-zinc-800 dark:hover:bg-emerald-950/40 text-zinc-800 dark:text-zinc-200"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-xs font-black">
+                        <span>📍 {d.nameBn}</span>
+                        <span className="text-[9px] opacity-70 font-normal">{d.divisionBn}</span>
+                      </div>
+                      {d.terminalsBn && d.terminalsBn.length > 0 && (
+                        <p className="text-[10px] text-zinc-400 dark:text-zinc-500 truncate mt-0.5">
+                          {d.terminalsBn[0]}
+                        </p>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* SWAP BUTTON (⇄) */}
+          <div className="flex justify-center -my-1 md:my-0">
+            <button
+              type="button"
+              onClick={handleSwapRoute}
+              title="যাত্রা ও গন্তব্য অদল-বদল করুন"
+              className="h-12 w-12 rounded-full bg-white dark:bg-zinc-800 border-2 border-emerald-500 text-emerald-600 dark:text-emerald-400 shadow-md hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-zinc-950 transition-all flex items-center justify-center cursor-pointer group active:scale-95"
+            >
+              <ArrowLeftRight className="h-4 w-4 transition-transform group-hover:rotate-180 duration-300" />
+            </button>
+          </div>
+
+          {/* 2. TO (কোথায় যাবেন) */}
+          <div className="relative">
+            <div className="rounded-2xl border-2 border-zinc-200/90 dark:border-zinc-750 bg-zinc-50 hover:bg-rose-50/20 focus-within:bg-white dark:bg-zinc-950/70 dark:hover:bg-zinc-950 dark:focus-within:bg-zinc-900 focus-within:border-rose-500 dark:focus-within:border-rose-400 transition-all p-3 shadow-inner">
+              <label className="block text-[11px] font-black uppercase tracking-wider text-rose-700 dark:text-rose-400 flex items-center justify-between mb-1 cursor-pointer">
+                <span className="flex items-center gap-1.5">
+                  <Milestone className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+                  <span>{lang === "bn" ? "গন্তব্য জেলা (কোথায় যাবেন):" : "Destination (To):"}</span>
+                </span>
+                {toCity && (
+                  <button
+                    type="button"
+                    onClick={() => setToCity("")}
+                    className="text-[10px] text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
+                  >
+                    মুছুন
+                  </button>
+                )}
+              </label>
+
+              <div className="relative flex items-center">
+                <input
+                  type="text"
+                  value={toCity}
+                  onChange={(e) => {
+                    setToCity(e.target.value);
+                    setIsToOpen(true);
+                  }}
+                  onFocus={() => {
+                    setIsToOpen(true);
+                    setIsFromOpen(false);
+                  }}
+                  placeholder={
+                    lang === "bn"
+                      ? "গন্তব্যের নাম লিখুন (উদা: কক্সবাজার, সিলেট, রংপুর, খুলনা...)"
+                      : "Type destination city (e.g. Cox's Bazar, Sylhet...)"
+                  }
+                  className="w-full text-zinc-900 dark:text-zinc-100 font-black text-sm sm:text-base placeholder:text-zinc-400 dark:placeholder:text-zinc-500 placeholder:font-normal bg-transparent focus:outline-hidden pr-6"
+                />
+                {toCity && (
+                  <button
+                    type="button"
+                    onClick={() => setToCity("")}
+                    className="absolute right-0 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer p-1"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* AUTO-SUGGESTION POPUP FOR TO */}
+            {isToOpen && (
+              <div className="absolute left-0 right-0 top-full mt-2 bg-white/98 dark:bg-zinc-900/98 backdrop-blur-2xl border-2 border-rose-400/40 dark:border-rose-500/40 rounded-2xl shadow-2xl p-4 z-50 max-h-84 overflow-y-auto space-y-3 animate-fade-in">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-zinc-400 border-b border-zinc-150 dark:border-zinc-800 pb-2">
+                  <span>{toCity.trim() ? "🔍 অনুসন্ধান ফলাফল" : "🔥 জনপ্রিয় গন্তব্যসমূহ (১-ক্লিক নির্বাচন)"}</span>
+                  <button
+                    type="button"
+                    onClick={() => setIsToOpen(false)}
+                    className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer text-xs"
+                  >
+                    বন্ধ করুন ✕
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {filteredToDistricts.slice(0, 18).map((d) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => {
+                        setToCity(d.nameBn);
+                        setIsToOpen(false);
+                        setActiveTab("live_tracking");
+                      }}
+                      className={`p-2.5 rounded-xl text-left transition-all cursor-pointer border ${
+                        toCity === d.nameBn
+                          ? "bg-rose-600 text-white border-rose-500 shadow-md shadow-rose-600/20"
+                          : "bg-zinc-50 hover:bg-rose-50/70 border-zinc-200 hover:border-rose-400 dark:bg-zinc-950 dark:border-zinc-800 dark:hover:bg-rose-950/40 text-zinc-800 dark:text-zinc-200"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-xs font-black">
+                        <span>🏁 {d.nameBn}</span>
+                        <span className="text-[9px] opacity-70 font-normal">{d.divisionBn}</span>
+                      </div>
+                      {d.terminalsBn && d.terminalsBn.length > 0 && (
+                        <p className="text-[10px] text-zinc-400 dark:text-zinc-500 truncate mt-0.5">
+                          {d.terminalsBn[0]}
+                        </p>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* POPULAR ONE-CLICK DIRECT ROUTE PILLS */}
+        <div className="space-y-2 pt-1">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+            <span className="text-zinc-400 dark:text-zinc-500 shrink-0 text-[11px] flex items-center gap-1">
+              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+              <span>{lang === "bn" ? "জনপ্রিয় সরাসরি রুট:" : "Popular Direct Routes:"}</span>
+            </span>
+            {[
+              { from: "ঢাকা", to: "কক্সবাজার" },
+              { from: "ঢাকা", to: "সিলেট" },
+              { from: "ঢাকা", to: "চট্টগ্রাম" },
+              { from: "ঢাকা", to: "রাজশাহী" },
+              { from: "ঢাকা", to: "বরিশাল" },
+              { from: "ঢাকা", to: "রংপুর" },
+              { from: "ঢাকা", to: "বগুড়া" },
+              { from: "ঢাকা", to: "খুলনা" },
+              { from: "ঢাকা", to: "কুয়াকাটা" },
+              { from: "ঢাকা", to: "বেনাপোল" },
+              { from: "ঢাকা", to: "কুষ্টিয়া" },
+              { from: "ঢাকা", to: "দিনাজপুর" },
+              { from: "কক্সবাজার", to: "ঢাকা" },
+              { from: "সিলেট", to: "ঢাকা" },
+            ].map((r, idx) => {
+              const isActive = fromCity === r.from && toCity === r.to;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => {
+                    setFromCity(r.from);
+                    setToCity(r.to);
+                    setIsFromOpen(false);
+                    setIsToOpen(false);
+                    setActiveTab("live_tracking");
+                  }}
+                  className={`rounded-xl px-3.5 py-1.5 transition-all whitespace-nowrap cursor-pointer text-xs flex items-center gap-1.5 border ${
+                    isActive
+                      ? "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20 font-black"
+                      : "bg-zinc-100 hover:bg-emerald-50 hover:text-emerald-700 text-zinc-700 border-zinc-200/90 dark:bg-zinc-800 dark:hover:bg-emerald-950/40 dark:text-zinc-300 dark:border-zinc-700"
+                  }`}
+                >
+                  <span>{r.from}</span>
+                  <span className="text-emerald-500 font-black">➔</span>
+                  <span>{r.to}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ACTIVE ROUTE SUMMARY BADGE WITH DIRECT ACTION */}
+        {(fromCity || toCity) && (
+          <div className="rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/50 dark:via-zinc-900 dark:to-emerald-950/50 border border-emerald-300 dark:border-emerald-800 p-4 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div className="flex items-center gap-2.5">
+              <span className="h-3 w-3 rounded-full bg-emerald-500 animate-ping" />
+              <div className="space-y-0.5">
+                <div className="text-zinc-900 dark:text-zinc-100 font-black text-sm flex items-center gap-2">
+                  <span>
+                    {fromCity && toCity
+                      ? `🚌 ${fromCity} ➔ ${toCity} এক্সপ্রেস বাস`
+                      : fromCity
+                      ? `🚌 ${fromCity} থেকে ছাড়ার বাসসমূহ`
+                      : `🚌 ${toCity} পৌঁছানোর বাসসমূহ`}
+                  </span>
+                  <span className="bg-emerald-600 text-white font-mono px-2 py-0.5 rounded-full text-xs">
+                    {sortedTrips.length} টি বাস
+                  </span>
+                </div>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  নিচে এই রুটের প্রতিটি বাসের কাউন্টার, ভাড়ার তালিকা ও লাইভ হাইওয়ে রাডার দেখানো হচ্ছে
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab("live_tracking")}
+                className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-bold transition-all shadow-xs cursor-pointer"
+              >
+                লাইভ বাস দেখুন ↓
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFromCity("");
+                  setToCity("");
+                }}
+                className="rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 px-2.5 py-1.5 text-xs font-bold cursor-pointer"
+              >
+                রিসেট
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+
       {/* 4. PRIMARY NAVIGATION TABS (LIVE TRACKING, TOLLS, TERMINALS) */}
       <div className="mx-auto max-w-7xl flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 gap-3 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-1.5">
@@ -703,309 +1044,6 @@ export default function BusRoutesPage() {
       {/* 5. TAB 1: LIVE BUS TRACKING & BIDIRECTIONAL DEPARTURES */}
       {activeTab === "live_tracking" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-fade-in">
-          {/* 0. INTERACTIVE ROUTE PLANNER / JOURNEY SEARCH BOX (কোথা থেকে ➔ কোথায় যাবেন) */}
-          <div className="rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-emerald-950/20 via-zinc-900/60 to-zinc-900/90 p-5 sm:p-6 shadow-xl relative backdrop-blur-md space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
-                  <Navigation className="h-4 w-4" />
-                </div>
-                <div>
-                  <h2 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                    <span>{lang === "bn" ? "বাস রুট ও জার্নি প্ল্যানার" : "Bus Journey Route Planner"}</span>
-                    <span className="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                      {lang === "bn" ? "অটো-সাজেশন সক্রিয়" : "Auto-suggestions Active"}
-                    </span>
-                  </h2>
-                  <p className="text-xs text-zinc-400">
-                    {lang === "bn"
-                      ? "যাত্রা শুরুর জেলা ও গন্তব্য লিখুন বা সিলেক্ট করুন — সাথে সাথে সংশ্লিষ্ট সব বাস ও সময়সূচি চলে আসবে"
-                      : "Select origin and destination to see all running coaches and schedules instantly"}
-                  </p>
-                </div>
-              </div>
-
-              {(fromCity || toCity) && (
-                <button
-                  onClick={() => {
-                    setFromCity("");
-                    setToCity("");
-                  }}
-                  className="self-start sm:self-auto text-xs font-bold text-rose-400 hover:text-rose-300 hover:underline flex items-center gap-1 cursor-pointer bg-rose-950/40 border border-rose-800/60 px-3 py-1.5 rounded-xl transition-all"
-                >
-                  <X className="h-3.5 w-3.5" />
-                  <span>{lang === "bn" ? "রুট ফিল্টার ক্লিয়ার" : "Clear Route"}</span>
-                </button>
-              )}
-            </div>
-
-            {/* FROM, SWAP & TO INPUTS */}
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 relative z-30">
-              {/* 1. FROM (কোথা থেকে) */}
-              <div className="relative">
-                <label className="block text-[11px] font-black uppercase tracking-wider text-emerald-400 mb-1 flex items-center justify-between">
-                  <span className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-emerald-400" />
-                    <span>{lang === "bn" ? "যাত্রার শুরু (কোথা থেকে):" : "Origin (From):"}</span>
-                  </span>
-                  {fromCity && (
-                    <button
-                      onClick={() => setFromCity("")}
-                      className="text-[10px] text-zinc-400 hover:text-white cursor-pointer"
-                    >
-                      মুছুন
-                    </button>
-                  )}
-                </label>
-                <div className="relative">
-                  <input
-                    type="text"
-                    value={fromCity}
-                    onChange={(e) => {
-                      setFromCity(e.target.value);
-                      setIsFromOpen(true);
-                    }}
-                    onFocus={() => {
-                      setIsFromOpen(true);
-                      setIsToOpen(false);
-                    }}
-                    placeholder={lang === "bn" ? "জেলা বা কাউন্টার নাম (উদা: ঢাকা, সায়েদাবাদ, চট্টগ্রাম...)" : "Enter origin district or terminal..."}
-                    className="w-full rounded-2xl bg-zinc-950 border border-emerald-500/40 text-white placeholder:text-zinc-500 px-4 py-3 text-sm font-bold focus:outline-hidden focus:ring-2 focus:ring-emerald-400 transition-all shadow-inner"
-                  />
-                  {fromCity && (
-                    <button
-                      onClick={() => setFromCity("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer p-1"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  )}
-                </div>
-
-                {/* AUTO-SUGGESTION DROPDOWN FOR FROM */}
-                {isFromOpen && (
-                  <div className="absolute left-0 right-0 top-full mt-2 bg-zinc-900 border border-emerald-500/40 rounded-2xl shadow-2xl p-3 z-50 max-h-80 overflow-y-auto space-y-2 backdrop-blur-xl">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-zinc-400 border-b border-zinc-800 pb-1.5">
-                      <span>{fromCity.trim() ? "🔍 অনুসন্ধান ফলাফল" : "🔥 জনপ্রিয় বাস হাব ও জেলাসমূহ (ক্লিক করুন)"}</span>
-                      <button
-                        onClick={() => setIsFromOpen(false)}
-                        className="text-zinc-500 hover:text-white cursor-pointer text-xs"
-                      >
-                        বন্ধ করুন ✕
-                      </button>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 pt-1">
-                      {filteredFromDistricts.slice(0, 18).map((d) => (
-                        <button
-                          key={d.id}
-                          type="button"
-                          onClick={() => {
-                            setFromCity(d.nameBn);
-                            setIsFromOpen(false);
-                          }}
-                          className={`p-2 rounded-xl text-left transition-all cursor-pointer border ${
-                            fromCity === d.nameBn
-                              ? "bg-emerald-600 text-white border-emerald-500"
-                              : "bg-zinc-950/80 hover:bg-emerald-950/60 border-zinc-800 hover:border-emerald-500/50 text-zinc-200"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between text-xs font-black">
-                            <span>📍 {d.nameBn}</span>
-                            <span className="text-[9px] text-zinc-400 font-normal">{d.divisionBn}</span>
-                          </div>
-                          {d.terminalsBn && d.terminalsBn.length > 0 && (
-                            <p className="text-[10px] text-zinc-400 truncate mt-0.5">
-                              {d.terminalsBn[0]}
-                            </p>
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* SWAP BUTTON (⇄) */}
-              <div className="flex justify-center -my-1 md:my-0">
-                <button
-                  type="button"
-                  onClick={handleSwapRoute}
-                  title="যাত্রা ও গন্তব্য অদল-বদল করুন"
-                  className="h-10 w-10 rounded-full bg-zinc-800 hover:bg-emerald-600 text-zinc-200 hover:text-white border border-zinc-700 hover:border-emerald-400 flex items-center justify-center transition-all shadow-md cursor-pointer group mt-4 md:mt-5"
-                >
-                  <ArrowLeftRight className="h-4 w-4 transition-transform group-hover:rotate-180 duration-300" />
-                </button>
-              </div>
-
-              {/* 2. TO (কোথায় যাবেন) */}
-              <div className="relative">
-                <label className="block text-[11px] font-black uppercase tracking-wider text-rose-400 mb-1 flex items-center justify-between">
-                  <span className="flex items-center gap-1.5">
-                    <Milestone className="h-3.5 w-3.5 text-rose-400" />
-                    <span>{lang === "bn" ? "গন্তব্য জেলা (কোথায় যাবেন):" : "Destination (To):"}</span>
-                  </span>
-                  {toCity && (
-                    <button
-                      onClick={() => setToCity("")}
-                      className="text-[10px] text-zinc-400 hover:text-white cursor-pointer"
-                    >
-                      মুছুন
-                    </button>
-                  )}
-                </label>
-                <div className="relative">
-                  <input
-                    type="text"
-                    value={toCity}
-                    onChange={(e) => {
-                      setToCity(e.target.value);
-                      setIsToOpen(true);
-                    }}
-                    onFocus={() => {
-                      setIsToOpen(true);
-                      setIsFromOpen(false);
-                    }}
-                    placeholder={lang === "bn" ? "গন্তব্যের নাম (উদা: কক্সবাজার, সিলেট, রংপুর, খুলনা...)" : "Enter destination city or terminal..."}
-                    className="w-full rounded-2xl bg-zinc-950 border border-rose-500/40 text-white placeholder:text-zinc-500 px-4 py-3 text-sm font-bold focus:outline-hidden focus:ring-2 focus:ring-rose-400 transition-all shadow-inner"
-                  />
-                  {toCity && (
-                    <button
-                      onClick={() => setToCity("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer p-1"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  )}
-                </div>
-
-                {/* AUTO-SUGGESTION DROPDOWN FOR TO */}
-                {isToOpen && (
-                  <div className="absolute left-0 right-0 top-full mt-2 bg-zinc-900 border border-rose-500/40 rounded-2xl shadow-2xl p-3 z-50 max-h-80 overflow-y-auto space-y-2 backdrop-blur-xl">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-zinc-400 border-b border-zinc-800 pb-1.5">
-                      <span>{toCity.trim() ? "🔍 অনুসন্ধান ফলাফল" : "🔥 জনপ্রিয় গন্তব্যসমূহ (ক্লিক করুন)"}</span>
-                      <button
-                        onClick={() => setIsToOpen(false)}
-                        className="text-zinc-500 hover:text-white cursor-pointer text-xs"
-                      >
-                        বন্ধ করুন ✕
-                      </button>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 pt-1">
-                      {filteredToDistricts.slice(0, 18).map((d) => (
-                        <button
-                          key={d.id}
-                          type="button"
-                          onClick={() => {
-                            setToCity(d.nameBn);
-                            setIsToOpen(false);
-                          }}
-                          className={`p-2 rounded-xl text-left transition-all cursor-pointer border ${
-                            toCity === d.nameBn
-                              ? "bg-rose-600 text-white border-rose-500"
-                              : "bg-zinc-950/80 hover:bg-rose-950/60 border-zinc-800 hover:border-rose-500/50 text-zinc-200"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between text-xs font-black">
-                            <span>🏁 {d.nameBn}</span>
-                            <span className="text-[9px] text-zinc-400 font-normal">{d.divisionBn}</span>
-                          </div>
-                          {d.terminalsBn && d.terminalsBn.length > 0 && (
-                            <p className="text-[10px] text-zinc-400 truncate mt-0.5">
-                              {d.terminalsBn[0]}
-                            </p>
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* POPULAR ONE-CLICK ROUTE PILLS */}
-            <div className="space-y-1.5 pt-1">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
-                <span className="text-zinc-400 shrink-0 text-[11px] flex items-center gap-1">
-                  <Sparkles className="h-3 w-3 text-amber-400" />
-                  <span>{lang === "bn" ? "জনপ্রিয় সরাসরি রুট:" : "Popular Direct Routes:"}</span>
-                </span>
-                {[
-                  { from: "ঢাকা", to: "কক্সবাজার" },
-                  { from: "ঢাকা", to: "সিলেট" },
-                  { from: "ঢাকা", to: "চট্টগ্রাম" },
-                  { from: "ঢাকা", to: "রাজশাহী" },
-                  { from: "ঢাকা", to: "বরিশাল" },
-                  { from: "ঢাকা", to: "রংপুর" },
-                  { from: "ঢাকা", to: "বগুড়া" },
-                  { from: "ঢাকা", to: "খুলনা" },
-                  { from: "ঢাকা", to: "কুয়াকাটা" },
-                  { from: "ঢাকা", to: "বেনাপোল" },
-                  { from: "ঢাকা", to: "কুষ্টিয়া" },
-                  { from: "ঢাকা", to: "দিনাজপুর" },
-                  { from: "কক্সবাজার", to: "ঢাকা" },
-                  { from: "সিলেট", to: "ঢাকা" },
-                ].map((r, idx) => {
-                  const isActive = fromCity === r.from && toCity === r.to;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => {
-                        setFromCity(r.from);
-                        setToCity(r.to);
-                        setIsFromOpen(false);
-                        setIsToOpen(false);
-                      }}
-                      className={`rounded-xl px-3 py-1 transition-all whitespace-nowrap cursor-pointer text-xs flex items-center gap-1 border ${
-                        isActive
-                          ? "bg-emerald-500 text-white border-emerald-400 shadow-sm"
-                          : "bg-zinc-850 hover:bg-zinc-800 text-zinc-300 border-zinc-700/80 hover:border-emerald-500/40"
-                      }`}
-                    >
-                      <span>{r.from}</span>
-                      <span className="text-emerald-400">➔</span>
-                      <span>{r.to}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ACTIVE ROUTE SUMMARY BADGE */}
-            {(fromCity || toCity) && (
-              <div className="rounded-2xl bg-emerald-950/60 border border-emerald-500/40 p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="text-white font-bold">
-                    {fromCity && toCity ? (
-                      <>
-                        🚌 <strong>{fromCity}</strong> থেকে <strong>{toCity}</strong> রুটের বাস তালিকা: মোট{" "}
-                        <span className="text-emerald-300 font-black font-mono text-sm">{sortedTrips.length}</span> টি বাস সার্ভিস পাওয়া গেছে
-                      </>
-                    ) : fromCity ? (
-                      <>
-                        🚌 <strong>{fromCity}</strong> থেকে ছাড়ার সকল বাস: মোট{" "}
-                        <span className="text-emerald-300 font-black font-mono text-sm">{sortedTrips.length}</span> টি বাস উপলব্ধ
-                      </>
-                    ) : (
-                      <>
-                        🚌 <strong>{toCity}</strong> পৌঁছানোর সকল বাস: মোট{" "}
-                        <span className="text-emerald-300 font-black font-mono text-sm">{sortedTrips.length}</span> টি বাস উপলব্ধ
-                      </>
-                    )}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-300">
-                  <span>ভাড়া শুরু: ৳ ৬৮০+</span>
-                  <span>•</span>
-                  <span>এসি ও নন-এসি</span>
-                </div>
-              </div>
-            )}
-          </div>
-
           {/* DIRECTION SWITCHER, SCHEDULE MODE & VIEW CONTROLS */}
           <div className="rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
