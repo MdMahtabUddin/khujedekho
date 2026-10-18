@@ -112,7 +112,7 @@ export const metadata: Metadata = {
     address: true,
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google-site-verification-khujedekho",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "googlef72a5cfacf6143ad",
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
   },
   openGraph: {
