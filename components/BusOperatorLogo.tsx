@@ -183,11 +183,250 @@ export const BusOperatorLogo: React.FC<BusOperatorLogoProps> = ({
     );
   }
 
-  // Default Fallback Logo
+  // 11. Sakura Paribahan (SK) - Barishal, Kuakata, Patuakhali
+  if (code === "SK" || name.includes("sakura") || name.includes("সাকুরা")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-pink-800 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-pink-600 ${className}`}
+        title="Sakura Paribahan"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#9D174D" />
+          <circle cx="16" cy="14" r="5" fill="#F472B6" />
+          <path d="M16 6 C17 10, 22 13, 26 14 C22 15, 17 18, 16 22 C15 18, 10 15, 6 14 C10 13, 15 10, 16 6 Z" fill="#FDE047" />
+          <circle cx="16" cy="14" r="2.5" fill="#FFFFFF" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 12. SR Travels (SR) - Bogura, Rangpur, Dinajpur, Panchagarh
+  if (code === "SR" || name.includes("sr travels") || name.includes("এসআর")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-slate-900 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-amber-500 ${className}`}
+        title="SR Travels"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#0F172A" />
+          <path d="M7 10 C7 8, 14 8, 14 11 C14 14, 7 14, 7 18 C7 21, 14 21, 14 19 M18 10 L18 21 M22 10 C25 10, 26 12, 26 15 C26 17, 24 18, 22 18 L25 21" stroke="#F59E0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 13. Soudia Coach Service (SD) - Chattogram, Cox's Bazar, Bandarban, Rangamati
+  if (code === "SD" || name.includes("soudia") || name.includes("সৌদিয়া") || name.includes("সৌদিয়া")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-emerald-900 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-emerald-600 ${className}`}
+        title="Soudia Coach Service"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#064E3B" />
+          <path d="M16 6 L20 14 L28 15 L22 21 L24 29 L16 24 L8 29 L10 21 L4 15 L12 14 Z" fill="#FBBF24" />
+          <circle cx="16" cy="17" r="3" fill="#064E3B" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 14. Akota Paribahan (AK) - North Bengal, Bogura, Naogaon
+  if (code === "AK" || name.includes("akota") || name.includes("একতা")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-blue-900 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-blue-500 ${className}`}
+        title="Akota Paribahan"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#1E3A8A" />
+          <path d="M6 16 L26 16 M18 8 L26 16 L18 24" stroke="#EF4444" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="11" cy="16" r="3" fill="#FDE047" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 15. Unique Service (UQ) - Chattogram, Cox's Bazar, Cumilla
+  if (code === "UQ" || name.includes("unique") || name.includes("ইউনিক")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-red-900 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-red-600 ${className}`}
+        title="Unique Service"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#7F1D1D" />
+          <path d="M8 8 L8 18 C8 22, 12 25, 16 25 C20 25, 24 22, 24 18 L24 8" stroke="#FDE047" strokeWidth="3" strokeLinecap="round" fill="none" />
+          <circle cx="16" cy="14" r="2.5" fill="#FFFFFF" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 16. Tungipara Express (TE) - Khulna, Gopalganj, Bagerhat, Mongla
+  if (code === "TE" || name.includes("tungipara") || name.includes("টুঙ্গিপাড়া") || name.includes("টুঙ্গিপাড়া")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-teal-900 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-teal-600 ${className}`}
+        title="Tungipara Express"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#134E4A" />
+          <path d="M7 9 L25 9 L25 13 L18 13 L18 23 L14 23 L14 13 L7 13 Z" fill="#2DD4BF" />
+          <circle cx="21" cy="19" r="2.5" fill="#FACC15" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 17. Royal Coach (RC) - Cox's Bazar, Sylhet, Noakhali
+  if (code === "RC" || name.includes("royal") || name.includes("রয়েল") || name.includes("রয়েল")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-purple-950 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-amber-400 ${className}`}
+        title="Royal Coach"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#3B0764" />
+          <path d="M6 21 L8 12 L13 16 L16 10 L19 16 L24 12 L26 21 Z" fill="#F59E0B" />
+          <circle cx="16" cy="9" r="1.5" fill="#FFFFFF" />
+          <rect x="7" y="22" width="18" height="2" rx="1" fill="#FEF08A" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 18. Eagle Paribahan (EG) - Jashore, Benapole, Satkhira, Kushtia
+  if (code === "EG" || name.includes("eagle") || name.includes("ঈগল")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-sky-950 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-sky-500 ${className}`}
+        title="Eagle Paribahan"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#082F49" />
+          <path d="M6 14 C12 8, 20 8, 26 14 C21 16, 17 20, 16 26 C15 20, 11 16, 6 14 Z" fill="#F59E0B" />
+          <circle cx="16" cy="14" r="2.5" fill="#FFFFFF" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 19. Star Line Special (SL) - Feni, Noakhali, Maijdee, Sonapur
+  if (code === "SL" || name.includes("star line") || name.includes("স্টার লাইন")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-blue-950 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-amber-400 ${className}`}
+        title="Star Line Special"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#172554" />
+          <path d="M16 6 L19 13 L26 13 L21 18 L23 25 L16 21 L9 25 L11 18 L6 13 L13 13 Z" fill="#FACC15" />
+          <circle cx="16" cy="16" r="2" fill="#172554" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 20. BRTC Intercity AC (BR) - Bangladesh Road Transport Corporation
+  if (code === "BR" || code === "BRTC" || name.includes("brtc") || name.includes("বিআরটিসি")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-emerald-800 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-red-500 ${className}`}
+        title="BRTC Intercity"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#065F46" />
+          <circle cx="16" cy="16" r="10" fill="#DC2626" />
+          <path d="M16 8 L18 14 L24 14 L19 18 L21 24 L16 20 L11 24 L13 18 L8 14 L14 14 Z" fill="#FEF08A" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 21. Dolphin Line (DL) - Kuakata, Barishal, Patuakhali
+  if (code === "DL" || name.includes("dolphin") || name.includes("ডলফিন")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-cyan-900 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-cyan-500 ${className}`}
+        title="Dolphin Line"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#164E63" />
+          <path d="M6 18 C12 11, 20 11, 26 17 C21 17, 16 21, 10 23 Z" fill="#22D3EE" />
+          <circle cx="10" cy="16" r="1.5" fill="#FFFFFF" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 22. SB Super Deluxe (SB) - Kushtia, Meherpur, Chuadanga, Jashore
+  if (code === "SB" || name.includes("sb super") || name.includes("এসবি")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-red-950 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-red-500 ${className}`}
+        title="SB Super Deluxe"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#450A0A" />
+          <path d="M8 10 C8 8, 14 8, 14 11 C14 14, 8 14, 8 18 C8 21, 14 21, 14 19 M17 10 L23 10 C25 10, 26 12, 26 14 C26 16, 24 17, 21 17 C24 17, 26 18, 26 20 C26 22, 24 23, 21 23 L17 23 Z" stroke="#FDE047" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 23. Grameen Travels (GM) - Rajshahi, Chapainawabganj, Natore
+  if (code === "GM" || name.includes("grameen") || name.includes("গ্রামীণ") || name.includes("গ্রামীন")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-green-900 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-green-500 ${className}`}
+        title="Grameen Travels"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#14532D" />
+          <circle cx="16" cy="14" r="5" fill="#FACC15" />
+          <path d="M6 24 C10 19, 22 19, 26 24 Z" fill="#22C55E" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 24. Al-Hamra Paribahan (AH) - Sylhet, Sreemangal, Sunamganj
+  if (code === "AH" || name.includes("al-hamra") || name.includes("আল হামরা") || name.includes("আল-হামরা")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-emerald-950 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-amber-500 ${className}`}
+        title="Al-Hamra Paribahan"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#022C22" />
+          <path d="M16 7 C18 10, 18 15, 14 19 C10 23, 14 26, 17 26 C12 26, 8 21, 10 15 C11 11, 13 8, 16 7 Z" fill="#F59E0B" />
+          <circle cx="21" cy="13" r="2" fill="#FEF08A" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 25. Chaklader Paribahan (CK) - Barishal, Pirojpur, Swarupkathi
+  if (code === "CK" || name.includes("chaklader") || name.includes("চাকলাদার")) {
+    return (
+      <div
+        className={`${sizeClasses} rounded-xl bg-teal-950 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-teal-500 ${className}`}
+        title="Chaklader Paribahan"
+      >
+        <svg viewBox="0 0 32 32" className="w-5/6 h-5/6">
+          <rect width="32" height="32" rx="8" fill="#042F2E" />
+          <path d="M22 11 C20 8, 14 8, 10 12 C6 16, 8 22, 13 24 C17 25, 21 23, 23 20" stroke="#2DD4BF" strokeWidth="3" strokeLinecap="round" fill="none" />
+        </svg>
+      </div>
+    );
+  }
+
+  // Default Fallback Logo (Highway Emerald)
   const initial = (operatorName || operatorCode || "B").substring(0, 2).toUpperCase();
   return (
     <div
-      className={`${sizeClasses} rounded-xl bg-indigo-700 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-indigo-500 font-mono ${className}`}
+      className={`${sizeClasses} rounded-xl bg-emerald-800 text-white flex items-center justify-center font-black shadow-xs shrink-0 relative overflow-hidden border border-emerald-600 font-mono ${className}`}
     >
       <span>{initial}</span>
     </div>
