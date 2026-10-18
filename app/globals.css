@@ -152,3 +152,30 @@ body {
   animation: planeFlyPulse 2.5s ease-in-out infinite;
 }
 
+@keyframes highwayBusCruise {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes roadStripeMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 0;
+  }
+}
+
+.animate-bus-cruise {
+  animation: highwayBusCruise 3s ease-in-out infinite;
+}
+
+.animate-road-stripe {
+  background-image: repeating-linear-gradient(90deg, #f59e0b 0, #f59e0b 16px, transparent 16px, transparent 28px);
+  animation: roadStripeMove 1.2s linear infinite;
+}
+
