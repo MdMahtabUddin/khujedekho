@@ -1002,7 +1002,7 @@ export default function BusRoutesPage() {
             <Bus className="h-3.5 w-3.5 text-white" />
             <span>
               {lang === "bn"
-                ? "🚌 এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও শিডিউল"
+                ? "এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও শিডিউল"
                 : "🚌 Highway Live Radar & Schedule"}
             </span>
           </button>
@@ -1018,7 +1018,7 @@ export default function BusRoutesPage() {
             <Coins className="h-3.5 w-3.5 text-amber-300" />
             <span>
               {lang === "bn"
-                ? "🌉 সেতু ও এক্সপ্রেসওয়ে টোল"
+                ? "সেতু ও এক্সপ্রেসওয়ে টোল"
                 : "Bridge & Expressway Tolls"}
             </span>
           </button>
@@ -1034,7 +1034,7 @@ export default function BusRoutesPage() {
             <Building className="h-3.5 w-3.5" />
             <span>
               {lang === "bn"
-                ? "🏢 বাস টার্মিনাল ও বিআরটিএ চার্ট"
+                ? "বাস টার্মিনাল ও বিআরটিএ চার্ট"
                 : "Terminals & BRTA Fares"}
             </span>
           </button>
@@ -1044,47 +1044,48 @@ export default function BusRoutesPage() {
       {/* 5. TAB 1: LIVE BUS TRACKING & BIDIRECTIONAL DEPARTURES */}
       {activeTab === "live_tracking" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-fade-in">
-          {/* DIRECTION SWITCHER, SCHEDULE MODE & VIEW CONTROLS */}
-          <div className="rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              {/* Direction Switcher (UP & DOWN with Highway styling) */}
-              <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800 p-1.5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
+          {/* DIRECTION SWITCHER, SCHEDULE MODE & VIEW CONTROLS (ORGANIZED & TIDY) */}
+          <div className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-sm space-y-4">
+            {/* ROW 1: DIRECTION & VIEW MODE HEADER */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-150 dark:border-zinc-800 pb-3.5">
+              {/* Direction Segmented Control */}
+              <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200/80 dark:border-zinc-700">
                 <button
                   onClick={() => setDirectionFilter("all")}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-black transition-all cursor-pointer ${
+                  className={`rounded-xl px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer ${
                     directionFilter === "all"
                       ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-2xs"
                       : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"
                   }`}
                 >
-                  {lang === "bn" ? "🔄 সকল বাস ট্রিপ" : "All Trips"}
+                  {lang === "bn" ? "সকল বাস ট্রিপ" : "All Trips"}
                 </button>
                 <button
                   onClick={() => setDirectionFilter("UP")}
-                  className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer ${
                     directionFilter === "UP"
                       ? "bg-emerald-600 text-white shadow-xs"
                       : "text-zinc-600 hover:text-emerald-700 dark:text-zinc-300"
                   }`}
                 >
                   <span>⬆️</span>
-                  <span>{lang === "bn" ? "ঢাকা ছাড়ার ট্রিপ (আপ - আউটবাউন্ড)" : "Up (Dhaka ➔ Districts)"}</span>
+                  <span>{lang === "bn" ? "ঢাকা থেকে (আপ ট্রিপ)" : "Up (From Dhaka)"}</span>
                 </button>
                 <button
                   onClick={() => setDirectionFilter("DOWN")}
-                  className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer ${
                     directionFilter === "DOWN"
                       ? "bg-amber-600 text-white shadow-xs"
                       : "text-zinc-600 hover:text-amber-700 dark:text-zinc-300"
                   }`}
                 >
                   <span>⬇️</span>
-                  <span>{lang === "bn" ? "ঢাকা ফেরার ট্রিপ (ডাউন - ইনবাউন্ড)" : "Down (Districts ➔ Dhaka)"}</span>
+                  <span>{lang === "bn" ? "ঢাকায় ফেরা (ডাউন ট্রিপ)" : "Down (To Dhaka)"}</span>
                 </button>
               </div>
 
-              {/* Mode Switch & View Mode */}
-              <div className="flex flex-wrap items-center gap-2.5">
+              {/* Schedule Mode & View Mode */}
+              <div className="flex items-center gap-2 self-end sm:self-auto">
                 <div className="flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/60 p-1 rounded-2xl border border-emerald-200 dark:border-emerald-800">
                   <button
                     onClick={() => setScheduleMode("window")}
@@ -1110,15 +1111,15 @@ export default function BusRoutesPage() {
                     }`}
                   >
                     <Calendar className="h-3.5 w-3.5" />
-                    <span>{lang === "bn" ? "📅 সম্পূর্ণ ২৪ ঘণ্টার মাস্টার শিডিউল" : "📅 24H Master Timetable"}</span>
+                    <span>{lang === "bn" ? "২৪ ঘণ্টার মাস্টার শিডিউল" : "24H Master Schedule"}</span>
                   </button>
                 </div>
 
-                {/* View Mode Toggle: Grid Cards (default) vs Table */}
+                {/* View Toggle */}
                 <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl">
                   <button
                     onClick={() => setViewMode("grid")}
-                    title="গ্রিড কার্ড ও টিকিট ভিউ"
+                    title="গ্রিড কার্ড ভিউ"
                     className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                       viewMode === "grid"
                         ? "bg-white text-emerald-600 shadow-2xs dark:bg-zinc-900 dark:text-emerald-400 font-bold"
@@ -1129,7 +1130,7 @@ export default function BusRoutesPage() {
                   </button>
                   <button
                     onClick={() => setViewMode("table")}
-                    title="মহাসড়ক ডিসপ্যাচ টেবিল ভিউ"
+                    title="টেবিল ভিউ"
                     className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                       viewMode === "table"
                         ? "bg-white text-emerald-600 shadow-2xs dark:bg-zinc-900 dark:text-emerald-400 font-bold"
@@ -1142,89 +1143,90 @@ export default function BusRoutesPage() {
               </div>
             </div>
 
-            {/* OPERATOR / COMPANY FILTER CHIPS */}
-            <div className="space-y-1.5 pt-1 border-t border-zinc-100 dark:border-zinc-800">
-              <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none text-xs">
-                <span className="text-[11px] font-bold text-zinc-400 shrink-0 uppercase tracking-wider flex items-center gap-1">
-                  <SlidersHorizontal className="h-3 w-3" />
-                  <span>{lang === "bn" ? "বাস কোম্পানি:" : "Operators:"}</span>
-                </span>
+            {/* ROW 2: CLEAN FILTER DROPDOWNS & QUICK SEARCH IN ONE TIDY ROW */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {/* 1. Bus Operator Filter Dropdown */}
+              <div className="space-y-1">
+                <label className="text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+                  <Bus className="h-3.5 w-3.5 text-emerald-600" />
+                  <span>{lang === "bn" ? "বাস অপারেটর / কোম্পানি:" : "Bus Operator:"}</span>
+                </label>
+                <div className="relative">
+                  <select
+                    value={selectedOperatorFilter}
+                    onChange={(e) => setSelectedOperatorFilter(e.target.value)}
+                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/90 text-zinc-900 dark:text-zinc-100 text-xs sm:text-sm font-bold py-2.5 px-3 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer appearance-none shadow-xs"
+                  >
+                    <option value="all">
+                      {lang === "bn" ? `সব অপারেটর (${busTripsWithLiveState.length} টি ট্রিপ)` : `All Operators (${busTripsWithLiveState.length} Trips)`}
+                    </option>
+                    {operatorList.map((op) => (
+                      <option key={op.operatorCode} value={op.operatorCode}>
+                        {op.operatorBn} ({op.operatorEn}) — {op.count}টি ট্রিপ
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronRight className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 rotate-90 pointer-events-none" />
+                </div>
+              </div>
 
-                <button
-                  onClick={() => setSelectedOperatorFilter("all")}
-                  className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all border cursor-pointer ${
-                    selectedOperatorFilter === "all"
-                      ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
-                  }`}
-                >
-                  {lang === "bn"
-                    ? `সব অপারেটর (${busTripsWithLiveState.length})`
-                    : `All Operators (${busTripsWithLiveState.length})`}
-                </button>
+              {/* 2. Destination District Quick Filter Dropdown */}
+              <div className="space-y-1">
+                <label className="text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5 text-rose-500" />
+                  <span>{lang === "bn" ? "গন্তব্য জেলা ফিল্টার:" : "Destination District:"}</span>
+                </label>
+                <div className="relative">
+                  <select
+                    value={selectedCityFilter}
+                    onChange={(e) => setSelectedCityFilter(e.target.value)}
+                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/90 text-zinc-900 dark:text-zinc-100 text-xs sm:text-sm font-bold py-2.5 px-3 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer appearance-none shadow-xs"
+                  >
+                    <option value="all">
+                      {lang === "bn" ? "সকল জেলা ও শহর" : "All Districts & Cities"}
+                    </option>
+                    {destinationList.map((city) => (
+                      <option key={city} value={city}>
+                        📍 {city}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronRight className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 rotate-90 pointer-events-none" />
+                </div>
+              </div>
 
-                {operatorList.map((op) => {
-                  const isSelected = selectedOperatorFilter === op.operatorCode;
-                  return (
+              {/* 3. Search Box */}
+              <div className="space-y-1 sm:col-span-2 lg:col-span-1">
+                <label className="text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+                  <Search className="h-3.5 w-3.5 text-zinc-400" />
+                  <span>{lang === "bn" ? "কীওয়ার্ড দিয়ে খুঁজুন:" : "Quick Search:"}</span>
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder={lang === "bn" ? "কোচ নং, কাউন্টার, ভাড়া..." : "Search coach, counter..."}
+                    className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/90 text-zinc-900 dark:text-zinc-100 text-xs sm:text-sm font-bold py-2.5 pl-3 pr-8 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 shadow-xs"
+                  />
+                  {search && (
                     <button
-                      key={op.operatorCode}
-                      onClick={() => setSelectedOperatorFilter(op.operatorCode)}
-                      className={`px-3 py-1 rounded-xl font-bold whitespace-nowrap transition-all border flex items-center gap-2 cursor-pointer ${
-                        isSelected
-                          ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                          : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
-                      }`}
+                      onClick={() => setSearch("")}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 cursor-pointer"
                     >
-                      <BusOperatorLogo
-                        size="sm"
-                        operatorCode={op.operatorCode}
-                        operatorName={op.operatorBn}
-                      />
-                      <span>{lang === "bn" ? op.operatorBn : op.operatorEn}</span>
-                      <span className="text-[10px] opacity-70">({op.count})</span>
+                      <X className="h-3.5 w-3.5" />
                     </button>
-                  );
-                })}
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* DESTINATION / CITY QUICK FILTER PILLS */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
-              <span className="text-zinc-400 shrink-0 text-[11px]">
-                {lang === "bn" ? "গন্তব্য জেলা:" : "Destinations:"}
-              </span>
-              <button
-                onClick={() => setSelectedCityFilter("all")}
-                className={`rounded-xl px-3 py-1 transition-all whitespace-nowrap cursor-pointer ${
-                  selectedCityFilter === "all"
-                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-2xs"
-                    : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-                }`}
-              >
-                {lang === "bn" ? "সকল জেলা" : "All Districts"}
-              </button>
-              {destinationList.map((city) => (
-                <button
-                  key={city}
-                  onClick={() => setSelectedCityFilter(city)}
-                  className={`rounded-xl px-3 py-1 transition-all whitespace-nowrap cursor-pointer ${
-                    selectedCityFilter === city
-                      ? "bg-emerald-600 text-white shadow-2xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  📍 {city}
-                </button>
-              ))}
-            </div>
-
-            
-            {/* HOURLY SCHEDULE & HIGHWAY LIVE RADAR SELECTOR */}
-            <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+            {/* ROW 3: TIMELY DEPARTURE RADAR PILLS (সুসজ্জিত ও পরিচ্ছন্ন টাইমলাইন) */}
+            <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[11px] font-bold text-zinc-400 shrink-0 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5 text-amber-500" />
-                  <span>{lang === "bn" ? "ঘণ্টা অনুযায়ী সময়সূচি ও লাইভ রাডার:" : "Hourly Departure & Live Radar:"}</span>
+                  <span>{lang === "bn" ? "ঘণ্টা অনুযায়ী শিডিউল ও লাইভ রাডার:" : "Hourly Radar & Schedule:"}</span>
                 </span>
 
                 {hourlyFilter !== "all" && (
@@ -1232,13 +1234,13 @@ export default function BusRoutesPage() {
                     onClick={() => setHourlyFilter("all")}
                     className="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline font-bold cursor-pointer"
                   >
-                    {lang === "bn" ? "সব সময় দেখুন (রিসেট)" : "View All Hours"}
+                    {lang === "bn" ? "সব সময় দেখুন (রিসেট)" : "Reset to All"}
                   </button>
                 )}
               </div>
 
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none text-xs font-bold">
-                {/* All Hours */}
+              {/* Clean, perfectly spaced time selector */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
                 <button
                   onClick={() => setHourlyFilter("all")}
                   className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-all border cursor-pointer ${
@@ -1247,10 +1249,9 @@ export default function BusRoutesPage() {
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  {lang === "bn" ? "সারাদিন (সব বাস)" : "All Day"}
+                  {lang === "bn" ? "সারাদিন (সব)" : "All Day"}
                 </button>
 
-                {/* LIVE NOW */}
                 <button
                   onClick={() => setHourlyFilter("live_now")}
                   className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-all border flex items-center gap-1.5 cursor-pointer ${
@@ -1260,19 +1261,7 @@ export default function BusRoutesPage() {
                   }`}
                 >
                   <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
-                  <span>{lang === "bn" ? "🔴 লাইভ চলমান (এখন যা চলছে)" : "🔴 Live Cruising Now"}</span>
-                </button>
-
-                {/* Morning Hours */}
-                <button
-                  onClick={() => setHourlyFilter("7")}
-                  className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-all border cursor-pointer ${
-                    hourlyFilter === "7"
-                      ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
-                  }`}
-                >
-                  ☀️ সকাল ০৭:০০
+                  <span>{lang === "bn" ? "🔴 লাইভ চলমান" : "🔴 Live Cruising"}</span>
                 </button>
 
                 <button
@@ -1283,7 +1272,7 @@ export default function BusRoutesPage() {
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  ☀️ সকাল ০৮:০০ (১৩টি বাস)
+                  ☀️ সকাল ০৮:০০ (১৩)
                 </button>
 
                 <button
@@ -1294,18 +1283,7 @@ export default function BusRoutesPage() {
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  ☀️ সকাল ০৯:০০ (১০টি বাস)
-                </button>
-
-                <button
-                  onClick={() => setHourlyFilter("10")}
-                  className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-all border cursor-pointer ${
-                    hourlyFilter === "10"
-                      ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
-                  }`}
-                >
-                  সকাল ১০:০০
+                  ☀️ সকাল ০৯:০০ (১০)
                 </button>
 
                 <button
@@ -1316,21 +1294,21 @@ export default function BusRoutesPage() {
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  দুপুর ০২:০০
+                  দুপুর ০২:০০ (৫)
                 </button>
 
-                {/* PRIME NIGHT COACHES: 8 PM & 9 PM SPECIFICALLY HIGHLIGHTED */}
+                {/* HIGHLIGHTED PRIME 8 PM & 9 PM COACHES */}
                 <button
                   onClick={() => setHourlyFilter("20")}
                   className={`px-3.5 py-1.5 rounded-xl whitespace-nowrap transition-all border flex items-center gap-1.5 cursor-pointer font-black ${
                     hourlyFilter === "20"
-                      ? "bg-amber-500 text-stone-950 border-amber-400 shadow-lg shadow-amber-500/25 ring-2 ring-amber-400/50"
+                      ? "bg-amber-500 text-stone-950 border-amber-400 shadow-md shadow-amber-500/25 ring-2 ring-amber-400/50"
                       : "bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-400/30"
                   }`}
                 >
                   <span>🌙 রাত ০৮:০০ টার বাস</span>
                   <span className="text-[10px] bg-amber-400/30 text-amber-900 dark:text-amber-200 px-1.5 py-0.2 rounded-full font-mono">
-                    ১৯টি বাস
+                    ১৯টি
                   </span>
                 </button>
 
@@ -1338,13 +1316,13 @@ export default function BusRoutesPage() {
                   onClick={() => setHourlyFilter("21")}
                   className={`px-3.5 py-1.5 rounded-xl whitespace-nowrap transition-all border flex items-center gap-1.5 cursor-pointer font-black ${
                     hourlyFilter === "21"
-                      ? "bg-amber-500 text-stone-950 border-amber-400 shadow-lg shadow-amber-500/25 ring-2 ring-amber-400/50"
+                      ? "bg-amber-500 text-stone-950 border-amber-400 shadow-md shadow-amber-500/25 ring-2 ring-amber-400/50"
                       : "bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-400/30"
                   }`}
                 >
                   <span>🌙 রাত ০৯:০০ টার বাস</span>
                   <span className="text-[10px] bg-amber-400/30 text-amber-900 dark:text-amber-200 px-1.5 py-0.2 rounded-full font-mono">
-                    ১৫টি বাস
+                    ১৫টি
                   </span>
                 </button>
 
@@ -1356,7 +1334,7 @@ export default function BusRoutesPage() {
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  🌙 রাত ১০:০০
+                  🌙 রাত ১০:০০ (৫)
                 </button>
 
                 <button
@@ -1367,16 +1345,16 @@ export default function BusRoutesPage() {
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  🌙 রাত ১১:০০
+                  🌙 রাত ১১:০০ (৪)
                 </button>
               </div>
 
-              {/* Active Hour Explanation Banner */}
+              {/* Hourly Explanation Notice */}
               {hourlyFilter === "20" && (
                 <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 p-2.5 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2">
                   <span className="text-sm">🌙</span>
                   <span>
-                    <strong>রাত ০৮:০০ টার নাইট কোচ শিডিউল:</strong> ঢাকা ও বিভাগীয় শহর থেকে মোট ১৯টি প্রিমিয়াম স্লিপার ও এসি চেয়ার কোচ রাত ৮:০০ - ৮:৪৫ এর মধ্যে টার্মিনাল ত্যাগ করে মহাসড়কে রওনা হচ্ছে।
+                    <strong>রাত ০৮:০০ টার নাইট কোচ শিডিউল:</strong> এই সময়ে ১৯টি প্রিমিয়াম স্লিপার ও এসি চেয়ার কোচ ঢাকা ও বিভাগীয় শহরগুলো থেকে ছেড়ে যাচ্ছে।
                   </span>
                 </div>
               )}
@@ -1385,62 +1363,60 @@ export default function BusRoutesPage() {
                 <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 p-2.5 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2">
                   <span className="text-sm">🌙</span>
                   <span>
-                    <strong>রাত ০৯:০০ টার নাইট কোচ শিডিউল:</strong> ঢাকা, চট্টগ্রাম, সিলেট, রংপুর ও রাজশাহী রুটের মোট ১৫টি লং রুট এক্সপ্রেস কোচ রাত ৯:০০ - ৯:৪৫ এর মধ্যে যাত্রা শুরু করছে।
+                    <strong>রাত ০৯:০০ টার নাইট কোচ শিডিউল:</strong> এই সময়ে ১৫টি দূরপাল্লার এক্সপ্রেস কোচ টার্মিনাল ত্যাগ করছে।
                   </span>
                 </div>
               )}
             </div>
 
-{/* TIME SLOT FILTER (SHOWN IN 24H MODE) */}
-            {scheduleMode === "24h" && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pt-1 border-t border-zinc-100 dark:border-zinc-800 scrollbar-none text-xs font-bold">
-                <span className="text-zinc-400 shrink-0 text-[11px]">
-                  {lang === "bn" ? "সময় অনুযায়ী:" : "Time Slot:"}
-                </span>
-                {[
-                  { id: "all", labelBn: "সারাদিন (২৪ ঘণ্টা)" },
-                  { id: "morning", labelBn: "সকাল (০৬:০০ - ১২:০০)" },
-                  { id: "afternoon", labelBn: "দুপুর ও বিকাল (১২:০০ - ১৮:০০)" },
-                  { id: "evening", labelBn: "সন্ধ্যা ও রাত (১৮:০০ - ২৪:০০)" },
-                  { id: "night", labelBn: "গভীর রাত (০০:০০ - ০৬:০০)" },
-                ].map((slot) => (
-                  <button
-                    key={slot.id}
-                    onClick={() => setTimeSlot(slot.id as any)}
-                    className={`rounded-lg px-2.5 py-1 transition-all whitespace-nowrap cursor-pointer text-[11px] ${
-                      timeSlot === slot.id
-                        ? "bg-emerald-600 text-white shadow-2xs"
-                        : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400"
-                    }`}
-                  >
-                    {slot.labelBn}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+            {/* ROW 4: ACTIVE FILTER CHIPS (IF ANY FILTER IS ACTIVE) */}
+            {(selectedOperatorFilter !== "all" || selectedCityFilter !== "all" || hourlyFilter !== "all" || directionFilter !== "all" || search) && (
+              <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-zinc-400 font-bold text-[11px]">সক্রিয় ফিল্টার:</span>
+                {directionFilter !== "all" && (
+                  <span className="inline-flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-full text-zinc-700 dark:text-zinc-300 font-bold">
+                    {directionFilter === "UP" ? "⬆️ ঢাকা থেকে (আপ)" : "⬇️ ঢাকায় ফেরা (ডাউন)"}
+                    <button onClick={() => setDirectionFilter("all")} className="hover:text-rose-500 cursor-pointer">✕</button>
+                  </span>
+                )}
+                {selectedOperatorFilter !== "all" && (
+                  <span className="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full text-emerald-800 dark:text-emerald-300 font-bold">
+                    অপারেটর: {operatorList.find(o => o.operatorCode === selectedOperatorFilter)?.operatorBn || selectedOperatorFilter}
+                    <button onClick={() => setSelectedOperatorFilter("all")} className="hover:text-rose-500 cursor-pointer">✕</button>
+                  </span>
+                )}
+                {selectedCityFilter !== "all" && (
+                  <span className="inline-flex items-center gap-1 bg-rose-100 dark:bg-rose-950 px-2.5 py-0.5 rounded-full text-rose-800 dark:text-rose-300 font-bold">
+                    গন্তব্য: {selectedCityFilter}
+                    <button onClick={() => setSelectedCityFilter("all")} className="hover:text-rose-500 cursor-pointer">✕</button>
+                  </span>
+                )}
+                {hourlyFilter !== "all" && (
+                  <span className="inline-flex items-center gap-1 bg-amber-100 dark:bg-amber-950 px-2.5 py-0.5 rounded-full text-amber-800 dark:text-amber-300 font-bold">
+                    সময়: {hourlyFilter === "live_now" ? "🔴 লাইভ চলমান" : hourlyFilter === "20" ? "🌙 রাত ৮টা" : hourlyFilter === "21" ? "🌙 রাত ৯টা" : `${hourlyFilter}:০০`}
+                    <button onClick={() => setHourlyFilter("all")} className="hover:text-rose-500 cursor-pointer">✕</button>
+                  </span>
+                )}
+                {search && (
+                  <span className="inline-flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-full text-zinc-700 dark:text-zinc-300 font-bold">
+                    সার্চ: &quot;{search}&quot;
+                    <button onClick={() => setSearch("")} className="hover:text-rose-500 cursor-pointer">✕</button>
+                  </span>
+                )}
 
-          {/* SEARCH BAR */}
-          <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                lang === "bn"
-                  ? "কোচ নম্বর, বাস কোম্পানি (গ্রিন লাইন, হানিফ, সোহাগ), গন্তব্য বা বর্তমান অবস্থান খুঁজুন... (উদা: GL-101, কক্সবাজার, ১,৫০০ ৳, কুমিল্লা)"
-                  : "Search coach no, operator, destination city, fare or current location..."
-              }
-              className="w-full rounded-2xl border border-zinc-200 pl-10 pr-10 py-3 text-xs sm:text-sm bg-zinc-50 dark:bg-zinc-800/80 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
-            />
-            {search && (
-              <button
-                onClick={() => setSearch("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
+                <button
+                  onClick={() => {
+                    setDirectionFilter("all");
+                    setSelectedOperatorFilter("all");
+                    setSelectedCityFilter("all");
+                    setHourlyFilter("all");
+                    setSearch("");
+                  }}
+                  className="text-[11px] font-bold text-rose-500 hover:underline cursor-pointer ml-auto"
+                >
+                  সকল ফিল্টার মুছুন
+                </button>
+              </div>
             )}
           </div>
 
