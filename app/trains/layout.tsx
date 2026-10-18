@@ -1,4 +1,4 @@
-﻿// app/trains/layout.tsx - SEO Layout for Bangladesh Railway Train Hub
+// app/trains/layout.tsx - SEO Layout for Bangladesh Railway Train Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -73,6 +73,35 @@ const trainJsonLd = {
       },
       "areaServed": "Bangladesh",
       "description": "সকল আন্তঃনগর ট্রেনের রিয়েল-টাইম সময়সূচি, ভাড়ার তালিকা ও টিকিট প্রাপ্যতা",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "বাংলাদেশ রেলওয়ের অনলাইন ট্রেনের টিকিট কীভাবে কাটব?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "বাংলাদেশ রেলওয়ের অফিশিয়াল পোর্টাল eticket.railway.gov.bd অথবা 'Rail Sheba' মোবাইল অ্যাপের মাধ্যমে জাতীয় পরিচয়পত্র (NID) দিয়ে রেজিস্ট্রেশন করে সহজেই ট্রেনের টিকিট বুক করা যায়।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "ঢাকা টু কক্সবাজার এক্সপ্রেস ও পর্যটক এক্সপ্রেস ট্রেনের সময়সূচী কী?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "কক্সবাজার এক্সপ্রেস (৮১৩/৮১৪) এবং পর্যটক এক্সপ্রেস (৮১৫/৮১৬) ঢাকা কমলাপুর থেকে নিয়মিত ছেড়ে যায়। ভ্রমণ সময় প্রায় ৮ ঘণ্টা ১০ মিনিট। শোভন চেয়ার ভাড়া ৬৯৫ টাকা ও স্নিগ্ধা এসি চেয়ার ভাড়া ১৩২৫ টাকা।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "বাংলাদেশ রেলওয়ে কাস্টমার কেয়ার ও টিকিট হেল্পলাইন নম্বর কত?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "যেকোনো মোবাইল অপারেটর থেকে বাংলাদেশ রেলওয়ের কেন্দ্রীয় হটলাইন ১৩১ (131) ডায়াল করে ট্রেনের শিডিউল ও টিকিট সম্পর্কিত সহায়তা পাওয়া যায়।",
+          },
+        },
+      ],
     },
   ],
 };

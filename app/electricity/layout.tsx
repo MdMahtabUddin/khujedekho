@@ -1,4 +1,4 @@
-﻿// app/electricity/layout.tsx - SEO Layout for Live Load Shedding & Power Outage Hub
+// app/electricity/layout.tsx - SEO Layout for Live Load Shedding & Power Outage Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -70,6 +70,35 @@ const electricityJsonLd = {
       },
       "areaServed": "Bangladesh",
       "description": "ডেসকো, ডিপিডিসি ও আরইবি গ্রাহকদের জন্য রিয়েল-টাইম লোডশেডিং শিডিউল ও হেল্পলাইন",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "আমার এলাকায় আজ কখন লোডশেডিং হবে তা কীভাবে জানব?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KhujeDekho-এর বিদ্যুৎ পেজে ডিপিডিসি (DPDC), ডেসকো (DESCO), নেসকো (NESCO) ও ওজোপাডিকো-র এলাকাভিত্তিক ফিডার ও সাবস্টেশনের আজকের শিডিউল এবং সম্ভাব্য লোডশেডিং সময়সূচি সরাসরি দেখা যায়।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "ডিপিডিসি (DPDC) ও ডেসকো (DESCO) বিদ্যুৎ জরুরি অভিযোগ নম্বর কত?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ডেসকো গ্রাহকরা জরুরি প্রয়োজনে ১৬১২০ (16120) এবং ডিপিডিসি গ্রাহকরা ১৬১১৬ (16116) নম্বরে কল করে তাৎক্ষণিক বিদ্যুৎ বিভ্রাটের অভিযোগ জানাতে পারেন।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) অভিযোগ হটলাইন কত?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "গ্রাম ও শহরতলির পল্লী বিদ্যুৎ সমিতির গ্রাহকরা সরাসরি ১৬৬১৬ (16616) ডায়াল করে ট্রান্সফরমার বিকল, তার ছিঁড়ে যাওয়া বা বিদ্যুৎ বিভ্রাটের জরুরি সেবা পেতে পারেন।",
+          },
+        },
+      ],
     },
   ],
 };

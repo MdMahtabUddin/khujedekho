@@ -1,4 +1,4 @@
-﻿// app/hospitals/layout.tsx - SEO Layout for Hospitals & Emergency Directory
+// app/hospitals/layout.tsx - SEO Layout for Hospitals & Emergency Directory
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -60,6 +60,27 @@ const hospitalJsonLd = {
       "name": "বাংলাদেশ জরুরি হাসপাতাল ও স্বাস্থ্যসেবা ডিরেক্টরি",
       "description": "ঢাকা, চট্টগ্রাম ও সিলেট বিভাগের সরকারি ও বেসরকারি হাসপাতালের জরুরি ফোন নম্বর",
       "specialty": "Emergency Medicine",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ঢাকার প্রধান ২৪ ঘণ্টা জরুরি হাসপাতাল কোনগুলো?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ঢাকা মেডিকেল কলেজ হাসপাতাল (DMCH), স্কয়ার হাসপাতাল, এভারকেয়ার হাসপাতাল, ইউনাইটেড হাসপাতাল, ল্যাবএইড কার্ডিয়াক হাসপাতাল, বারডেম এবং জাতীয় হৃদরোগ ইনস্টিটিউট ২৪ ঘণ্টা জরুরি ও ট্রমা সেবা প্রদান করে।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "জরুরি অ্যাম্বুলেন্স সেবা পেতে কোন নম্বরে কল করব?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "জরুরি প্রয়োজনে বাংলাদেশ সরকারের জাতীয় জরুরি হেল্পলাইন ৯৯৯ (999)-এ কল করে তাৎক্ষণিক অ্যাম্বুলেন্স সহায়তা পাওয়া যায়। এছাড়া KhujeDekho-এর অ্যাম্বুলেন্স ডিরেক্টরি থেকে সরাসরি এলাকাভিত্তিক প্রাইভেট অ্যাম্বুলেন্সে যোগাযোগ করা যায়।",
+          },
+        },
+      ],
     },
   ],
 };

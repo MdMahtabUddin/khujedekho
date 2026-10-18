@@ -1,4 +1,4 @@
-﻿// app/market-holidays/layout.tsx - SEO Layout for Dhaka Market Weekly Holidays Hub
+// app/market-holidays/layout.tsx - SEO Layout for Dhaka Market Weekly Holidays Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -67,6 +67,43 @@ const marketHolidaysJsonLd = {
       },
       "areaServed": "Dhaka, Bangladesh",
       "description": "ঢাকার সকল শপিং কমপ্লেক্স ও পাইকারি-খুচরা মার্কেটের সাপ্তাহিক ছুটির পূর্ণাঙ্গ তালিকা",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "বসুন্ধরা সিটি শপিং মল কোন দিন বন্ধ থাকে?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "পান্থপথের বসুন্ধরা সিটি শপিং মল প্রতি মঙ্গলবার পূর্ণদিবস এবং বুধবার দুপুর ২টা পর্যন্ত অর্ধদিবস বন্ধ থাকে। বাকি দিনগুলোতে সকাল ১০টা থেকে রাত ৮টা পর্যন্ত খোলা থাকে।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "যমুনা ফিউচার পার্ক কোন দিন বন্ধ থাকে?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "কুড়িল প্রগতি সরণির যমুনা ফিউচার পার্ক প্রতি বুধবার পূর্ণদিবস বন্ধ থাকে এবং বৃহস্পতিবার দুপুর পর্যন্ত অর্ধদিবস বন্ধ থাকে।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "ঢাকা নিউ মার্কেট, গাউছিয়া ও চন্দ্রিমা সুপার মার্কেট কোন দিন বন্ধ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "নিউ মার্কেট, গাউছিয়া, চাঁদনী চক, ধানমন্ডি হকার্স ও চন্দ্রিমা সুপার মার্কেট প্রতি মঙ্গলবার পূর্ণদিবস বন্ধ থাকে।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "মিরপুর ও উত্তরার মার্কেটগুলো কোন দিন বন্ধ থাকে?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "মিরপুর ১, ২, ১০ ও ১১ নম্বর এলাকার মার্কেটগুলো প্রতি রবিবার পূর্ণদিবস ও সোমবার অর্ধদিবস বন্ধ থাকে। উত্তরার মার্কেট ও রাজলক্ষ্মী কমপ্লেক্স প্রতি শুক্রবার অর্ধদিবস বন্ধ থাকে।",
+          },
+        },
+      ],
     },
   ],
 };

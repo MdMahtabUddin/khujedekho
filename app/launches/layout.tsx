@@ -1,4 +1,4 @@
-﻿// app/launches/layout.tsx - SEO Layout for Sadarghat Launch & Ferry Hub
+// app/launches/layout.tsx - SEO Layout for Sadarghat Launch & Ferry Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -69,6 +69,35 @@ const launchJsonLd = {
       },
       "areaServed": "Bangladesh",
       "description": "সদরঘাট ও দক্ষিণাঞ্চলের লঞ্চের রিয়েল-টাইম শিডিউল এবং ফেরিঘাট অপেক্ষার সময়",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ঢাকা সদরঘাট থেকে বরিশাল ও ভোলার লঞ্চ কখন ছাড়ে?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ঢাকা সদরঘাট টার্মিনাল থেকে প্রতিদিন সন্ধ্যা ৬টা থেকে রাত ৯টা পর্যন্ত বরিশাল, পটুয়াখালী, ভোলা ও বরগুনাগামী বিলাসবহুল লঞ্চগুলো (যেমন মানামী, পারাবত, সুন্দরবন, সুরভী, সুরেশ্বরী ইত্যাদি) ছেড়ে যায়।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "লঞ্চের ডেক ও এসি কেবিনের ভাড়া কত?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ঢাকা-বরিশাল রুটে সাধারণ ডেক ভাড়া ৩৫০-৪০০ টাকা, সিঙ্গেল এসি কেবিন ১২০০-১৫০০ টাকা, ডাবল এসি কেবিন ২৪০০-২৮০০ টাকা এবং ভিআইপি ফ্যামিলি স্যুট ৫০০০-৮০০০ টাকা।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "পাটুরিয়া-দৌলতদিয়া ও আরিচা ফেরিঘাটের গাড়ির লাইন লাইভ কীভাবে দেখব?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KhujeDekho-এর লঞ্চ ও ফেরি পেজে সরাসরি বিআইডব্লিউটিসি-এর ফেরিঘাট কিউ, যানবাহনের অপেক্ষার সময় এবং আবহাওয়া ও নদী সংকেত লাইভ মনিটর করা যায়। বিআইডব্লিউটিএ হেল্পলাইন ১৬১১৮।",
+          },
+        },
+      ],
     },
   ],
 };

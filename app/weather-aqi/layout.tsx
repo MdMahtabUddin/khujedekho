@@ -1,4 +1,4 @@
-﻿// app/weather-aqi/layout.tsx - SEO Layout for Live Weather & Air Quality Index Hub
+// app/weather-aqi/layout.tsx - SEO Layout for Live Weather & Air Quality Index Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -63,6 +63,27 @@ const weatherJsonLd = {
       },
       "areaServed": "Bangladesh",
       "description": "লাইভ এয়ার কোয়ালিটি ইনডেক্স (AQI) এবং তাপমাত্রা ও বৃষ্টি পূর্বাভাস",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ঢাকার আজকের বাতাসের মান (AQI) কত এবং তা কি স্বাস্থ্যকর?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KhujeDekho-এর আবহাওয়া ও বায়ুমান পেজে প্রতি ঘণ্টায় ঢাকা শহরের লাইভ এয়ার কোয়ালিটি ইনডেক্স (AQI), পিএম ২.৫ (PM2.5) ঘনত্ব এবং স্বাস্থ্যঝুঁকির স্তর সরাসরি দেখানো হয়।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "বাতাসের মান 'অস্বাস্থ্যকর' বা 'ঝুঁকিপূর্ণ' হলে কী সতর্কতা নেওয়া উচিত?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AQI ১৫০ বা তার বেশি হলে বাইরে বের হওয়ার সময় এন৯৫ (N95) মাস্ক পরিধান করা, বয়োবৃদ্ধ ও শিশুদের দীর্ঘক্ষণ খোলা বাতাসে না রাখা এবং ঘরের জানালা বন্ধ রাখার পরামর্শ দেওয়া হয়।",
+          },
+        },
+      ],
     },
   ],
 };

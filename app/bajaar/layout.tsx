@@ -1,4 +1,4 @@
-﻿// app/bajaar/layout.tsx - SEO Layout for Daily Commodity Market Prices Hub
+// app/bajaar/layout.tsx - SEO Layout for Daily Commodity Market Prices Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -65,6 +65,35 @@ const marketJsonLd = {
       },
       "areaServed": "Bangladesh",
       "description": "প্রতিদিনের চাল, তেল, সবজি, মাছ ও মাংসের পাইকারি ও খুচরা দরদাম",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "আজকের কাঁচাবাজারের নিত্যপণ্যের সরকারি ও খুচরা দরদাম কীভাবে জানব?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KhujeDekho-এর কাঁচাবাজার পেজে প্রতিদিন সকালে কৃষি বিপণন অধিদপ্তর ও কাওরান বাজারের পাইকারি ও খুচরা বাজারদরের ভিত্তিতে চাল, সয়াবিন তেল, মসুর ডাল, পেঁয়াজ, আলু ও শাকসবজির দরদাম নিয়মিত আপডেট করা হয়।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "আজকের ফার্মের ডিম ও ব্রয়লার মুরগির দরদাম কত?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ঢাকার খুচরা বাজারে লাল ডিম প্রতি ডজন ১৪৫-১৫৫ টাকা (হালি ৫০-৫২ টাকা) এবং ব্রয়লার মুরগি প্রতি কেজি ১৮০-১৯৫ টাকার মধ্যে বেচাকেনা হয়।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "আজকের সয়াবিন তেল ও প্যাকেট চিনির বাজারদর কত?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "বোতলজাত সয়াবিন তেল প্রতি লিটার ১৬৫-১৭৫ টাকা এবং প্যাকেট চিনি প্রতি কেজি ১৩৫-১৪৫ টাকা। তবে টিসিবি ট্রাকে সয়াবিন তেল প্রতি লিটার ১০০ টাকা ও চিনি ৭০ টাকায় পাওয়া যায়।",
+          },
+        },
+      ],
     },
   ],
 };

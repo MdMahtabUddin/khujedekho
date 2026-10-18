@@ -111,6 +111,10 @@ export const metadata: Metadata = {
     email: true,
     address: true,
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google-site-verification-khujedekho",
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
+  },
   openGraph: {
     title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
     description:

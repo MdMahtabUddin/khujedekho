@@ -1,4 +1,4 @@
-﻿// app/ambulance/layout.tsx - SEO Layout for Emergency Ambulance Services Hub
+// app/ambulance/layout.tsx - SEO Layout for Emergency Ambulance Services Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -64,6 +64,27 @@ const ambulanceJsonLd = {
       "telephone": "+880-999",
       "areaServed": "Bangladesh",
       "description": "সারাদেশে আইসিইউ ও জরুরি অ্যাম্বুলেন্সের হটলাইন ডিরেক্টরি",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ঢাকায় তাৎক্ষণিক জরুরি অ্যাম্বুলেন্স পেতে কোন নম্বরে যোগাযোগ করব?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "জাতীয় জরুরি হেল্পলাইন ৯৯৯ (999)-এ কল করে সরকারি অ্যাম্বুলেন্স পাওয়া যায়। এছাড়াও KhujeDekho ডিরেক্টরিতে প্রতিটি জোনভিত্তিক (ধানমন্ডি, মিরপুর, উত্তরা, গুলশান) ২৪ ঘণ্টা প্রাইভেট অ্যাম্বুলেন্সের ভেরিফায়েড নম্বর রয়েছে।",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "আইসিইউ ও ভেন্টিলেটরযুক্ত অ্যাম্বুলেন্সের ভাড়া কেমন হয়?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ঢাকা শহরের ভেতর লাইফ সাপোর্ট আইসিইউ অ্যাম্বুলেন্সের ভাড়া সাধারণত ৫০০০-৮০০০ টাকা এবং সাধারণ এসি অ্যাম্বুলেন্স ১৫০০-২৫০০ টাকার মধ্যে হয়ে থাকে।",
+          },
+        },
+      ],
     },
   ],
 };
