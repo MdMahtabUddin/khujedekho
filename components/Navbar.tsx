@@ -37,7 +37,12 @@ import {
   HeartPulse,
   Moon,
   ArrowRight,
-  ShieldAlert
+  ShieldAlert,
+  Briefcase,
+  GraduationCap,
+  Syringe,
+  Receipt,
+  TrendingUp
 } from "lucide-react";
 
 export function Navbar() {
@@ -263,14 +268,53 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/gov-services"
+                          href="/gov-services?tab=jobs"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
+                        >
+                          <Briefcase className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "সরকারি চাকরি ও ডেডলাইন" : "Govt Jobs & Deadlines"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "বিসিএস, শিক্ষক ও ব্যাংক কাউন্টডাউন" : "BCS, Primary & Bank Jobs"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/gov-services?tab=health_vaccine"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
+                        >
+                          <Syringe className="h-4 w-4 text-rose-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "ইপিআই টিকাদান ও স্বাস্থ্য" : "EPI Vaccines & Health"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "শিশু টিকা শিডিউল ও এইচপিভি কার্ড" : "Vaccination Schedule & HPV"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/gov-services?tab=education"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
+                        >
+                          <GraduationCap className="h-4 w-4 text-sky-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "এসএসসি ও এইচএসসি রেজাল্ট" : "SSC & HSC Exam Updates"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "বোর্ড রুটিন ও SMS রেজাল্ট নিয়ম" : "Board Routine & SMS Results"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/gov-services?tab=citizen_fees"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
                         >
                           <FileText className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "সরকারি ফি ও সেবা" : "Govt Fees & Services"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "পাসপোর্ট, এনআইডি ও বিআরটিএ" : "Passport, NID & BRTA Fees"}</span>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "পাসপোর্ট ও সরকারি ফি" : "Passport & Govt Fees"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "ই-পাসপোর্ট, এনআইডি ও বিআরটিএ" : "Passport, NID & BRTA Fees"}</span>
                           </div>
                         </Link>
                       </li>
@@ -385,6 +429,32 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "বায়ুমান ও আবহাওয়া" : "Air Quality (AQI)"}</span>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "লাইভ AQI ও বৃষ্টির সতর্কতা" : "Live AQI & Weather Alerts"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/gov-services?tab=share_market"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
+                        >
+                          <TrendingUp className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "ডিএসই শেয়ার বাজার লাইভ" : "DSE Share Market Live"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "DSEX ইনডেক্স, লেনদেন ও গেইনার" : "DSEX Index & Market Telemetry"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/gov-services?tab=tax_bills"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
+                        >
+                          <Receipt className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "আয়কর ও সরকারি বিল গাইড" : "Income Tax & Utility Bills"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "e-Return দাখিল ও প্রিপেইড কার্ড" : "e-Return, DPDC & Titas Gas"}</span>
                           </div>
                         </Link>
                       </li>
@@ -711,6 +781,63 @@ export function Navbar() {
               >
                 <Wind className="h-4 w-4 text-sky-600 shrink-0" />
                 <span className="truncate">{lang === "bn" ? "লাইভ বায়ুমান (AQI) ও আবহাওয়া সতর্কতা" : "Live AQI & Weather Alerts"}</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Category Group 4: 🏛️ ক্যারিয়ার, স্বাস্থ্য ও শেয়ার বাজার */}
+          <div className="space-y-1.5 pt-1">
+            <p className="text-[11px] font-black uppercase text-emerald-700 dark:text-emerald-400 tracking-wider">
+              {lang === "bn" ? "🏛️ ক্যারিয়ার, স্বাস্থ্য ও শেয়ার বাজার" : "🏛️ Career, Health & Market"}
+            </p>
+            <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
+              <Link
+                href="/gov-services?tab=jobs"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
+              >
+                <Briefcase className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "সরকারি চাকরি সার্কুলার" : "Govt Jobs Live"}</span>
+              </Link>
+              <Link
+                href="/gov-services?tab=share_market"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
+              >
+                <TrendingUp className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "ডিএসই শেয়ার বাজার" : "DSE Stocks Live"}</span>
+              </Link>
+              <Link
+                href="/gov-services?tab=health_vaccine"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50/50 p-2.5 text-rose-950 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
+              >
+                <Syringe className="h-4 w-4 text-rose-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "ইপিআই ও এইচপিভি টিকা" : "Vaccination Schedule"}</span>
+              </Link>
+              <Link
+                href="/gov-services?tab=education"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50/50 p-2.5 text-sky-950 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-200"
+              >
+                <GraduationCap className="h-4 w-4 text-sky-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "এসএসসি ও এইচএসসি" : "SSC & HSC Results"}</span>
+              </Link>
+              <Link
+                href="/gov-services?tab=tax_bills"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/50 p-2.5 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200"
+              >
+                <Receipt className="h-4 w-4 text-amber-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "আয়কর ও ইউটিলিটি বিল" : "Income Tax & Bills"}</span>
+              </Link>
+              <Link
+                href="/gov-services?tab=citizen_fees"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+              >
+                <FileText className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "পাসপোর্ট ও লাইসেন্স ফি" : "Passport & NID Fees"}</span>
               </Link>
             </div>
           </div>

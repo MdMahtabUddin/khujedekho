@@ -40,6 +40,10 @@ import {
   Scale,
   TrendingUp,
   Zap,
+  Briefcase,
+  GraduationCap,
+  Syringe,
+  Receipt,
 } from "lucide-react";
 import {
   BdLiveInfoPayload,
@@ -728,8 +732,59 @@ export function CityLiveHub() {
           </div>
         </div>
 
+        {/* QUICK NATIONAL CIVIC & CAREER PULSE PILLS */}
+        <div className="relative z-10 pt-4 pb-1">
+          <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 p-2.5 sm:p-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2">
+                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span className="text-xs font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                  <span>{lang === "bn" ? "🏛️ জাতীয় নাগরিক পালস ও লাইভ ট্র্যাকার:" : "🏛️ National Civic Pulse & Trackers:"}</span>
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 text-xs font-bold">
+                <Link
+                  href="/gov-services?tab=jobs"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-300 dark:border-emerald-700/60 px-2.5 py-1 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors shrink-0 shadow-2xs"
+                >
+                  <Briefcase className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                  <span>{lang === "bn" ? "চাকরি সার্কুলার ও ডেডলাইন" : "Govt Jobs Live"}</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=share_market"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-teal-300 dark:border-teal-700/60 px-2.5 py-1 text-teal-800 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40 transition-colors shrink-0 shadow-2xs"
+                >
+                  <TrendingUp className="h-3.5 w-3.5 text-teal-600 shrink-0" />
+                  <span>{lang === "bn" ? "শেয়ার বাজার DSE লাইভ" : "DSE Stocks Live"}</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=health_vaccine"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-rose-300 dark:border-rose-700/60 px-2.5 py-1 text-rose-800 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0 shadow-2xs"
+                >
+                  <Syringe className="h-3.5 w-3.5 text-rose-600 shrink-0" />
+                  <span>{lang === "bn" ? "ইপিআই ও এইচপিভি টিকা" : "EPI Vaccines"}</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=education"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-sky-300 dark:border-sky-700/60 px-2.5 py-1 text-sky-800 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors shrink-0 shadow-2xs"
+                >
+                  <GraduationCap className="h-3.5 w-3.5 text-sky-600 shrink-0" />
+                  <span>{lang === "bn" ? "এসএসসি ও এইচএসসি" : "SSC & HSC Exam"}</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=tax_bills"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-amber-300 dark:border-amber-700/60 px-2.5 py-1 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors shrink-0 shadow-2xs"
+                >
+                  <Receipt className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                  <span>{lang === "bn" ? "আয়কর ও ইউটিলিটি বিল" : "Income Tax & Bills"}</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* AT-A-GLANCE LIVE PULSE SUMMARY CARDS (ALL 9 CIVIC OPTIONS PREVIEW) */}
-        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 pt-5">
+        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 pt-4">
           {/* 1. রাত জাগা ঢাকা (Night Owl) */}
           <button
             onClick={() => setActiveTab(activeTab === "night" ? null : "night")}
