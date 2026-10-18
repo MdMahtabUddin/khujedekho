@@ -1,100 +1,138 @@
-﻿// app/buses/layout.tsx - SEO Layout for Bangladesh Buses & Tolls Hub
+// app/business/[slug]/layout.tsx - Dynamic SEO Layout & Schema.org for Businesses
 import type { Metadata } from "next";
+import { db } from "@/lib/db";
 
-export const metadata: Metadata = {
-  title: "ঢাকা ও বাংলাদেশ বাস রুট, লাইভ ট্র্যাকিং, হাফ পাস ও টোল তালিকা",
-  description:
-    "ঢাকার সকল লোকাল ও সিটিং বাসের পূর্ণাঙ্গ রুট ও স্টপেজ তালিকা। ঢাকা এলিভেটেড এক্সপ্রেসওয়ে ও পদ্মা সেতুর লাইভ টোল রেট। দূরপাল্লার আন্তঃজেলা এসি/নন-এসি বাস ট্র্যাকিং ও বিআরটিএ হাফ পাস নির্দেশিকা।",
-  keywords: [
-    "ঢাকা বাস রুট",
-    "Dhaka bus route",
-    "ঢাকা বাসের স্টপেজ তালিকা",
-    "Dhaka bus stop list",
-    "বাস লাইভ ট্র্যাকিং ঢাকা",
-    "Dhaka bus live tracking",
-    "বিআরটিএ বাস ভাড়া চার্ট ২০২৬",
-    "BRTA bus fare chart",
-    "শিক্ষার্থীদের হাফ পাস নিয়ম",
-    "student half pass dhaka",
-    "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে টোল",
-    "Dhaka elevated expressway toll",
-    "পদ্মা সেতু টোল প্লাজা লাইভ কিউ",
-    "Padma bridge toll plaza live queue",
-    "যমুনা সেতু টোল",
-    "দূরপাল্লার বাস টিকিট ও কাউন্টার",
-    "green line paribahan",
-    "shyamoli paribahan",
-    "ena paribahan",
-    "hanif enterprise",
-    "মিরপুর টু মতিঝিল বাস",
-    "উত্তরা টু মতিঝিল বাস রুট",
-    "গাবতলী বাস টার্মিনাল",
-    "মহাখালী বাস টার্মিনাল",
-    "সায়েদাবাদ বাস টার্মিনাল",
-  ],
-  alternates: {
-    canonical: "https://khujedekho.vercel.app/buses",
-  },
-  openGraph: {
-    title: "ঢাকা ও বাংলাদেশ বাস রুট, লাইভ ট্র্যাকিং ও এক্সপ্রেসওয়ে টোল | KhujeDekho",
-    description:
-      "ঢাকার প্রতিটি লোকাল বাস রুট, স্টপেজ, রিয়েল-টাইম ট্রাফিক জ্যাম, বিআরটিএ সরকারি বাস ভাড়া তালিকা ও এক্সপ্রেসওয়ে টোল রেট।",
-    url: "https://khujedekho.vercel.app/buses",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "ঢাকা ও বাংলাদেশ বাস রুট, লাইভ ট্র্যাকিং ও টোল | KhujeDekho",
-    description: "ঢাকার সব লোকাল বাসের রুট, বাস ভাড়া, হাফ পাস ও এক্সপ্রেসওয়ে টোল রেট।",
-  },
-};
+interface Props {
+  params: Promise<{ slug: string }>;
+  children: React.ReactNode;
+}
 
-const busJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const business = db.getBusinessBySlug(slug);
+
+  if (!business) {
+    return {
+      title: "প্রতিষ্ঠান বিবরণী | KhujeDekho (খুঁজে দেখো)",
+      description: "বাংলাদেশের নির্ভরযোগ্য প্রতিষ্ঠান, হাসপাতাল, ফার্মেসি ও নাগরিক ডিরেক্টরি।",
+      robots: { index: false, follow: true },
+    };
+  }
+
+  const nameBn = business.banglaName || business.name;
+  const nameEn = business.name;
+  const address = business.banglaAddress || business.address;
+  const desc = business.banglaDescription || business.description || "বাংলাদেশের সেরা প্রতিষ্ঠান ও জরুরি নাগরিক সেবা।";
+  const url = `https://khujedekho.vercel.app/business/${business.slug}`;
+
+  return {
+    title: `${nameBn} (${nameEn}) - সময়সূচি, সঠিক ঠিকানা ও হেল্পলাইন`,
+    description: `${desc} ঠিকানা: ${address}। জরুরি ফোন: ${business.phone || "উপলব্ধ নয়"}। KhujeDekho তে লাইভ খোলা/বন্ধ স্ট্যাটাস ও ট্রানজিট রুট দেখুন।`,
+    keywords: [
+      nameBn,
+      nameEn,
+      address,
+      "খোলা আছে কি না",
+      "দোকান খোলার সময়",
+      "জরুরি ফোন নম্বর",
+      "KhujeDekho",
+      "খুঁজে দেখো",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title: `${nameBn} | KhujeDekho (খুঁজে দেখো)`,
+      description: `${desc} ঠিকানা: ${address}`,
+      url: url,
+      type: "website",
+      images: [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "বাস ও টোল হাব",
-          "item": "https://khujedekho.vercel.app/buses",
+          url: "/logo-app-icon.jpg",
+          width: 1200,
+          height: 1200,
+          alt: `${nameBn} - KhujeDekho`,
         },
       ],
     },
-    {
-      "@type": "CivicService",
-      "name": "ঢাকা ও বাংলাদেশ বাস ট্রানজিট ও টোল তথ্য সেবা",
-      "serviceType": "Public Transit & Highway Toll Information",
-      "provider": {
-        "@type": "Organization",
-        "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
-      },
-      "areaServed": "Bangladesh",
-      "description": "ঢাকা সিটি বাস রুট, লাইভ ট্র্যাকিং, স্টুডেন্ট হাফ পাস ও এক্সপ্রেসওয়ে টোল চার্ট",
+    twitter: {
+      card: "summary_large_image",
+      title: `${nameBn} | KhujeDekho`,
+      description: `${desc} ঠিকানা: ${address}`,
+      images: ["/logo-app-icon.jpg"],
     },
-  ],
-};
+  };
+}
 
-export default function BusesLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function BusinessLayout({ params, children }: Props) {
+  const { slug } = await params;
+  const business = db.getBusinessBySlug(slug);
+
+  let jsonLd = null;
+  if (business) {
+    const name = business.banglaName || business.name;
+    const url = `https://khujedekho.vercel.app/business/${business.slug}`;
+
+    jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "হোম (Home)",
+              "item": "https://khujedekho.vercel.app",
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "ডিরেক্টরি",
+              "item": "https://khujedekho.vercel.app/search",
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": name,
+              "item": url,
+            },
+          ],
+        },
+        {
+          "@type": "LocalBusiness",
+          "name": business.name,
+          "alternateName": business.banglaName,
+          "url": url,
+          "description": business.banglaDescription || business.description,
+          "telephone": business.phone,
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": business.address,
+            "addressCountry": "BD",
+          },
+          ...(business.latitude && business.longitude
+            ? {
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": business.latitude,
+                  "longitude": business.longitude,
+                },
+              }
+            : {}),
+        },
+      ],
+    };
+  }
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(busJsonLd) }}
-      />
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
       {children}
     </>
   );

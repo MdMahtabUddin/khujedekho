@@ -1,0 +1,32 @@
+// app/add-business/layout.tsx - SEO Layout for Add Business Directory Listing
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "আপনার দোকান বা প্রতিষ্ঠান যুক্ত করুন | KhujeDekho",
+  description:
+    "আপনার দোকান, ফার্মেসি, ক্লিনিক, রেস্টুরেন্ট বা জরুরি সেবাকে KhujeDekho ডিরেক্টরিতে সম্পূর্ণ বিনামূল্যে যুক্ত করুন। ক্রেতাদের কাছে সঠিক সময়ে আপনার সঠিক ঠিকানা পৌঁছে দিন।",
+  keywords: [
+    "দোকান যুক্ত করুন",
+    "ফ্রি বিজনেস লিস্টিং বাংলাদেশ",
+    "Add business Dhaka",
+    "ব্যবসা রেজিস্ট্রেশন",
+    "KhujeDekho directory listing",
+  ],
+  alternates: {
+    canonical: "https://khujedekho.vercel.app/add-business",
+  },
+  openGraph: {
+    title: "আপনার প্রতিষ্ঠান যুক্ত করুন | KhujeDekho",
+    description: "KhujeDekho প্ল্যাটফর্মে বিনামূল্যে আপনার ব্যবসা বা সেবা তালিকাভুক্ত করুন।",
+    url: "https://khujedekho.vercel.app/add-business",
+    type: "website",
+  },
+};
+
+export default function AddBusinessLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
+}

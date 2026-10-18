@@ -101,6 +101,16 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "KhujeDekho",
+  },
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
   openGraph: {
     title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
     description:
@@ -169,6 +179,73 @@ const jsonLdWebSite = {
         "areaServed": "BD",
         "availableLanguage": ["Bengali", "English"],
       },
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://khujedekho.vercel.app/#sitenavigation",
+      "name": "KhujeDekho Core Services Navigation",
+      "itemListElement": [
+        {
+          "@type": "SiteNavigationElement",
+          "position": 1,
+          "name": "বাস লাইভ ট্র্যাকিং ও এক্সপ্রেস শিডিউল",
+          "url": "https://khujedekho.vercel.app/buses",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 2,
+          "name": "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও টিকিট",
+          "url": "https://khujedekho.vercel.app/trains",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 3,
+          "name": "সদরঘাট লঞ্চ ও ফেরি ট্র্যাকার",
+          "url": "https://khujedekho.vercel.app/launches",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 4,
+          "name": "লাইভ লোডশেডিং ট্র্যাকার",
+          "url": "https://khujedekho.vercel.app/electricity",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 5,
+          "name": "ঢাকা ওয়াসা পানি ও তিতাস গ্যাস",
+          "url": "https://khujedekho.vercel.app/gas-water",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 6,
+          "name": "টিসিবি ট্রাক সেল লোকেশন ও মূল্য",
+          "url": "https://khujedekho.vercel.app/tcb-trucks",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 7,
+          "name": "ঢাকা মেট্রোরেল MRT-6 শিডিউল ও ভাড়া",
+          "url": "https://khujedekho.vercel.app/metro",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 8,
+          "name": "সেন্ট্রাল লাইভ ট্রানজিট রাডার",
+          "url": "https://khujedekho.vercel.app/live-tracking",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 9,
+          "name": "জরুরি হাসপাতাল ও ২৪ ঘণ্টা ফার্মেসি",
+          "url": "https://khujedekho.vercel.app/hospitals",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 10,
+          "name": "আজকের কাঁচাবাজার দরদাম",
+          "url": "https://khujedekho.vercel.app/bajaar",
+        },
+      ],
     },
   ],
 };

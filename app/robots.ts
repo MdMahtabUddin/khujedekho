@@ -7,17 +7,42 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard"],
+        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
       },
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard"],
+        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Googlebot-Image",
+        allow: ["/", "/logo-app-icon.jpg", "/logo-icon.svg"],
+        disallow: ["/api/"],
       },
       {
         userAgent: "Bingbot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard"],
+        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Applebot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "DuckDuckBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "YandexBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "GPTBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
       },
     ],
     sitemap: "https://khujedekho.vercel.app/sitemap.xml",
