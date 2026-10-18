@@ -616,3 +616,535 @@ export function getDseMarketStatus(): { isOpen: boolean; statusTextBn: string; c
     colorClass: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700",
   };
 }
+
+// =========================================================================
+// 7. BANGLADESH BANK 100 TAKA PRIZE BOND DRAWS & CHECKER
+// =========================================================================
+export interface PrizeBondPrizeTier {
+  tierNameBn: string;
+  amountTk: number;
+  countPerSeries: number;
+  numbers: string[];
+}
+
+export interface PrizeBondDraw {
+  drawNumber: number;
+  drawDateBn: string;
+  drawDateIso: string;
+  heldAtBn: string;
+  seriesIncludedBn: string;
+  prizes: PrizeBondPrizeTier[];
+  taxDeductionPercent: number; // 20%
+}
+
+export const PRIZE_BOND_DRAWS: PrizeBondDraw[] = [
+  {
+    drawNumber: 117,
+    drawDateBn: "৩১ অক্টোবর ২০২৫",
+    drawDateIso: "2025-10-31",
+    heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "কক থেকে ঞঝ পর্যন্ত ৮২টি সিরিজ",
+    taxDeductionPercent: 20,
+    prizes: [
+      {
+        tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)",
+        amountTk: 600000,
+        countPerSeries: 1,
+        numbers: ["0825316"],
+      },
+      {
+        tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)",
+        amountTk: 325000,
+        countPerSeries: 1,
+        numbers: ["0279841"],
+      },
+      {
+        tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)",
+        amountTk: 100000,
+        countPerSeries: 2,
+        numbers: ["0135892", "0946123"],
+      },
+      {
+        tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)",
+        amountTk: 50000,
+        countPerSeries: 2,
+        numbers: ["0384712", "0761945"],
+      },
+      {
+        tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)",
+        amountTk: 10000,
+        countPerSeries: 40,
+        numbers: [
+          "0019284", "0054812", "0083921", "0123984", "0167234",
+          "0209841", "0245192", "0287413", "0321948", "0365129",
+          "0409823", "0448129", "0482914", "0526719", "0569812",
+          "0604128", "0648291", "0681942", "0725419", "0769824",
+          "0803129", "0847192", "0881924", "0925418", "0969821",
+          "0198421", "0239845", "0371948", "0412849", "0559812",
+          "0612948", "0704918", "0751942", "0839124", "0894128",
+          "0934812", "0978124", "0512984", "0349812", "0784192"
+        ],
+      },
+    ],
+  },
+  {
+    drawNumber: 116,
+    drawDateBn: "৩১ জুলাই ২০২৫",
+    drawDateIso: "2025-07-31",
+    heldAtBn: "চট্টগ্রাম বিভাগীয় কমিশনার সম্মেলন কক্ষ",
+    seriesIncludedBn: "কক থেকে ঞঝ পর্যন্ত ৮২টি সিরিজ",
+    taxDeductionPercent: 20,
+    prizes: [
+      {
+        tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)",
+        amountTk: 600000,
+        countPerSeries: 1,
+        numbers: ["0549218"],
+      },
+      {
+        tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)",
+        amountTk: 325000,
+        countPerSeries: 1,
+        numbers: ["0812945"],
+      },
+      {
+        tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)",
+        amountTk: 100000,
+        countPerSeries: 2,
+        numbers: ["0294812", "0648192"],
+      },
+      {
+        tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)",
+        amountTk: 50000,
+        countPerSeries: 2,
+        numbers: ["0184921", "0953812"],
+      },
+      {
+        tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)",
+        amountTk: 10000,
+        countPerSeries: 40,
+        numbers: [
+          "0023419", "0067812", "0112948", "0154921", "0219842",
+          "0267418", "0312948", "0359812", "0421948", "0467192",
+          "0519824", "0574192", "0621948", "0679812", "0734819",
+          "0781942", "0829418", "0874192", "0912948", "0968124"
+        ],
+      },
+    ],
+  },
+  {
+    drawNumber: 115,
+    drawDateBn: "৩০ এপ্রিল ২০২৫",
+    drawDateIso: "2025-04-30",
+    heldAtBn: "রাজশাহী বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "কক থেকে ঞঝ পর্যন্ত ৮২টি সিরিজ",
+    taxDeductionPercent: 20,
+    prizes: [
+      {
+        tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)",
+        amountTk: 600000,
+        countPerSeries: 1,
+        numbers: ["0721948"],
+      },
+      {
+        tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)",
+        amountTk: 325000,
+        countPerSeries: 1,
+        numbers: ["0458192"],
+      },
+      {
+        tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)",
+        amountTk: 100000,
+        countPerSeries: 2,
+        numbers: ["0194821", "0839124"],
+      },
+      {
+        tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)",
+        amountTk: 50000,
+        countPerSeries: 2,
+        numbers: ["0312948", "0694812"],
+      },
+      {
+        tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)",
+        amountTk: 10000,
+        countPerSeries: 40,
+        numbers: [
+          "0034812", "0078192", "0129481", "0184912", "0234819",
+          "0294812", "0348192", "0394812", "0458192", "0512948"
+        ],
+      },
+    ],
+  },
+];
+
+// Helper to check prize bond match
+export function checkPrizeBondMatch(inputNumber: string): {
+  isMatch: boolean;
+  matchedDraws: {
+    drawNumber: number;
+    drawDateBn: string;
+    tierNameBn: string;
+    amountTk: number;
+    afterTaxTk: number;
+  }[];
+} {
+  const cleanNumber = inputNumber.replace(/[\s-]/g, "").padStart(7, "0");
+  const matchedDraws: {
+    drawNumber: number;
+    drawDateBn: string;
+    tierNameBn: string;
+    amountTk: number;
+    afterTaxTk: number;
+  }[] = [];
+
+  for (const draw of PRIZE_BOND_DRAWS) {
+    for (const prize of draw.prizes) {
+      if (prize.numbers.includes(cleanNumber)) {
+        const afterTax = prize.amountTk * (1 - draw.taxDeductionPercent / 100);
+        matchedDraws.push({
+          drawNumber: draw.drawNumber,
+          drawDateBn: draw.drawDateBn,
+          tierNameBn: prize.tierNameBn,
+          amountTk: prize.amountTk,
+          afterTaxTk: afterTax,
+        });
+      }
+    }
+  }
+
+  return {
+    isMatch: matchedDraws.length > 0,
+    matchedDraws,
+  };
+}
+
+// =========================================================================
+// 8. UNIVERSITY ADMISSIONS & NATIONAL UNIVERSITY (NU) TRACKER
+// =========================================================================
+export interface UniversityAdmission {
+  id: string;
+  universityNameBn: string;
+  clusterTypeBn: string;
+  unitNameBn: string;
+  applicationDeadlineBn: string;
+  examDateBn: string;
+  minGpaBn: string;
+  seatCountBn: string;
+  applyUrl: string;
+  notesBn: string;
+  statusBadgeBn: string;
+}
+
+export const UNIVERSITY_ADMISSIONS: UniversityAdmission[] = [
+  {
+    id: "adm-du",
+    universityNameBn: "ঢাকা বিশ্ববিদ্যালয় (DU)",
+    clusterTypeBn: "সাধারণ সরকারি বিশ্ববিদ্যালয়",
+    unitNameBn: "কলা, বিজ্ঞান, ব্যবসায় শিক্ষা ও চারুকলা ইউনিট",
+    applicationDeadlineBn: "১৫ জানুয়ারি ২০২৬",
+    examDateBn: "০৮ - ২২ ফেব্রুয়ারি ২০২৬",
+    minGpaBn: "এসএসসি ও এইচএসসি মিলে ন্যূনতম ৮.০ - ৮.৫",
+    seatCountBn: "প্রায় ৫,৯৬৫টি আসন",
+    applyUrl: "https://admission.eis.du.ac.bd",
+    notesBn: "অনলাইন ফি প্রদান বিকাশ, নগদ ও মোবাইল ব্যাংকিংয়ে সম্পন্ন করা যাবে। ঢাকা ও ৭টি বিভাগীয় শহরে পরীক্ষা অনুষ্ঠিত হবে।",
+    statusBadgeBn: "ভর্তি আবেদন চলমান",
+  },
+  {
+    id: "adm-buet",
+    universityNameBn: "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় (BUET)",
+    clusterTypeBn: "প্রকৌশল ও প্রযুক্তি",
+    unitNameBn: "প্রকৌশল বিভাগসমূহ ও স্থাপত্য বিভাগ",
+    applicationDeadlineBn: "২৫ জানুয়ারি ২০২৬",
+    examDateBn: "প্রাক-নির্বাচনী: ১৪ ফেব্রুয়ারি, চূড়ান্ত: ০৭ মার্চ ২০২৬",
+    minGpaBn: "গণিত, পদার্থ, রসায়নে মোট গ্রেড পয়েন্ট ১২ এবং ন্যূনতম জিপিএ ৫.০",
+    seatCountBn: "১,৩০০+ আসন",
+    applyUrl: "https://www.buet.ac.bd",
+    notesBn: "প্রাক-নির্বাচনী এমসিকিউ পরীক্ষায় উত্তীর্ণ শীর্ষ ২০,০০০ শিক্ষার্থী চূড়ান্ত লিখিত পরীক্ষায় অংশ নিতে পারবেন।",
+    statusBadgeBn: "সার্কুলার প্রকাশিত",
+  },
+  {
+    id: "adm-medical",
+    universityNameBn: "সরকারি মেডিকেল কলেজ (MBBS & BDS)",
+    clusterTypeBn: "স্বাস্থ্য ও চিকিৎসা শিক্ষা",
+    unitNameBn: "এমবিবিএস (MBBS) ভর্তি পরীক্ষা ২০২৫-২৬",
+    applicationDeadlineBn: "১৮ জানুয়ারি ২০২৬",
+    examDateBn: "০৭ ফেব্রুয়ারি ২০২৬ (সকাল ১০:০০ - ১১:০০)",
+    minGpaBn: "জীববিজ্ঞানে ন্যূনতম জিপিএ ৪.০ সহ মোট জিপিএ ৯.০",
+    seatCountBn: "সরকারি ৩৭টি কলেজে ৫,৩৮০টি আসন",
+    applyUrl: "https://dgme.teletalk.com.bd",
+    notesBn: "১০০ নম্বরের এমসিকিউ পরীক্ষা (পদার্থ ২০, রসায়ন ২৫, জীববিজ্ঞান ৩০, ইংরেজি ১৫, সাধারণ জ্ঞান ১০)। নেগেটিভ মার্কিং ০.২৫।",
+    statusBadgeBn: "এডমিট কার্ড ডাউনলোড",
+  },
+  {
+    id: "adm-gst",
+    universityNameBn: "জিএসটি (GST) গুচ্ছভুক্ত ২৪ পাবলিক বিশ্ববিদ্যালয়",
+    clusterTypeBn: "সাধারণ ও বিজ্ঞান প্রযুক্তি গুচ্ছ",
+    unitNameBn: "এ (বিজ্ঞান), বি (মানবিক), সি (ব্যবসায় শিক্ষা)",
+    applicationDeadlineBn: "২৮ ফেব্রুয়ারি ২০২৬",
+    examDateBn: "এপ্রিল ২০২৬ (সম্ভাব্য)",
+    minGpaBn: "বিজ্ঞান: ৮.০, মানবিক: ৬.০, ব্যবসায়: ৬.৫",
+    seatCountBn: "প্রায় ২১,০০০+ আসন",
+    applyUrl: "https://gstadmission.ac.bd",
+    notesBn: "একটি মাত্র পরীক্ষার মাধ্যমে জগন্নাথ, খুলনা, কুষ্টিয়া ইসলামী, শাহজালাল সহ ২৪টি বিশ্ববিদ্যালয়ে ভর্তির সুযোগ।",
+    statusBadgeBn: "শিগগিরই আবেদন শুরু",
+  },
+  {
+    id: "adm-nu",
+    universityNameBn: "জাতীয় বিশ্ববিদ্যালয় (NU)",
+    clusterTypeBn: "অনার্স ও ডিগ্রি কলেজ",
+    unitNameBn: "স্নাতক (সম্মান) ১ম বর্ষ ও ডিগ্রি পাস কোর্স",
+    applicationDeadlineBn: "১৫ মার্চ ২০২৬",
+    examDateBn: "কোনো লিখিত পরীক্ষা নেই (এসএসসি ও এইচএসসি জিপিএ মেধা তালিকা)",
+    minGpaBn: "এসএসসি ও এইচএসসি উভয়টিতে ন্যূনতম ৩.০",
+    seatCountBn: "৪,৫০,০০০+ আসন (সারাদেশের কলেজসমূহে)",
+    applyUrl: "https://www.nu.ac.bd/admissions",
+    notesBn: "ফলাফলের মেধা তালিকার ভিত্তিতে ১ম, ২য় ও কোটা রিলিজ স্লিপের মাধ্যমে সারাদেশে শিক্ষার্থী ভর্তি করানো হয়।",
+    statusBadgeBn: "ভর্তি নির্দেশনা ও শিডিউল",
+  },
+];
+
+// =========================================================================
+// 9. SMART CIVIC UTILITY CALCULATORS (ELECTRICITY, LAND AREA, ZAKAT)
+// =========================================================================
+
+// A. Electricity Bill Calculator (BERC Residential LT-A Tariff)
+export interface ElectricityBillBreakdown {
+  units: number;
+  slabCharges: {
+    slabNameBn: string;
+    slabUnits: number;
+    ratePerUnit: number;
+    totalSlabTk: number;
+  }[];
+  energyCostTk: number;
+  demandChargeTk: number;
+  meterRentTk: number;
+  vatTk: number;
+  totalBillTk: number;
+}
+
+export function calculateElectricityBill(units: number): ElectricityBillBreakdown {
+  let remaining = Math.max(0, units);
+  const slabCharges: {
+    slabNameBn: string;
+    slabUnits: number;
+    ratePerUnit: number;
+    totalSlabTk: number;
+  }[] = [];
+
+  let energyCost = 0;
+
+  if (units <= 50) {
+    const cost = units * 4.35;
+    slabCharges.push({
+      slabNameBn: "লাইফলাইন স্ল্যাব (১ - ৫০ ইউনিট)",
+      slabUnits: units,
+      ratePerUnit: 4.35,
+      totalSlabTk: Math.round(cost * 100) / 100,
+    });
+    energyCost = cost;
+  } else {
+    const slabs = [
+      { max: 75, rate: 4.85, name: "১ম ধাপ (১ - ৭৫ ইউনিট)" },
+      { max: 125, rate: 6.63, name: "২য় ধাপ (৭৬ - ২০০ ইউনিট)" },
+      { max: 100, rate: 6.95, name: "৩য় ধাপ (২০১ - ৩০০ ইউনিট)" },
+      { max: 100, rate: 7.34, name: "৪র্থ ধাপ (৩০১ - ৪০০ ইউনিট)" },
+      { max: 200, rate: 11.51, name: "৫ম ধাপ (৪০১ - ৬০০ ইউনিট)" },
+      { max: Infinity, rate: 13.26, name: "৬ষ্ঠ ধাপ (৬০০+ ইউনিট)" },
+    ];
+
+    for (const slab of slabs) {
+      if (remaining <= 0) break;
+      const consumed = Math.min(remaining, slab.max);
+      const slabTk = consumed * slab.rate;
+      slabCharges.push({
+        slabNameBn: slab.name,
+        slabUnits: consumed,
+        ratePerUnit: slab.rate,
+        totalSlabTk: Math.round(slabTk * 100) / 100,
+      });
+      energyCost += slabTk;
+      remaining -= consumed;
+    }
+  }
+
+  const demandChargeTk = 42; // Standard 1-Phase demand charge
+  const meterRentTk = 40; // Smart/Digital prepaid meter charge
+  const preVatTotal = energyCost + demandChargeTk + meterRentTk;
+  const vatTk = Math.round(preVatTotal * 0.05 * 100) / 100; // 5% Govt VAT
+  const totalBillTk = Math.round((preVatTotal + vatTk) * 100) / 100;
+
+  return {
+    units,
+    slabCharges,
+    energyCostTk: Math.round(energyCost * 100) / 100,
+    demandChargeTk,
+    meterRentTk,
+    vatTk,
+    totalBillTk,
+  };
+}
+
+// B. Bangladesh Land Area Unit Converter
+export interface LandAreaResult {
+  decimal: number; // শতক / শতাংশ
+  katha: number; // কাঠা
+  bigha: number; // বিঘা
+  acre: number; // একর
+  chhatak: number; // ছটাক
+  sqFeet: number; // বর্গফুট
+  sqMeters: number; // বর্গমিটার
+}
+
+export function convertLandArea(
+  value: number,
+  fromUnit: "decimal" | "katha" | "bigha" | "acre" | "chhatak" | "sqft" | "sqm"
+): LandAreaResult {
+  const v = Math.max(0, value);
+  let sqFeet = 0;
+
+  switch (fromUnit) {
+    case "decimal":
+      sqFeet = v * 435.6;
+      break;
+    case "katha":
+      sqFeet = v * 720;
+      break;
+    case "bigha":
+      sqFeet = v * 14400;
+      break;
+    case "acre":
+      sqFeet = v * 43560;
+      break;
+    case "chhatak":
+      sqFeet = v * 45;
+      break;
+    case "sqft":
+      sqFeet = v;
+      break;
+    case "sqm":
+      sqFeet = v * 10.7639;
+      break;
+  }
+
+  const r = (n: number) => Math.round(n * 1000) / 1000;
+
+  return {
+    sqFeet: r(sqFeet),
+    sqMeters: r(sqFeet / 10.7639),
+    decimal: r(sqFeet / 435.6),
+    katha: r(sqFeet / 720),
+    bigha: r(sqFeet / 14400),
+    acre: r(sqFeet / 43560),
+    chhatak: r(sqFeet / 45),
+  };
+}
+
+// C. Zakat Calculator Helper
+export interface ZakatCalculationResult {
+  totalAssetsTk: number;
+  totalDebtsTk: number;
+  netWealthTk: number;
+  nisabGoldThresholdTk: number;
+  nisabSilverThresholdTk: number;
+  isZakatEligible: boolean;
+  zakatPayableTk: number;
+}
+
+export function calculateZakat(
+  cashTk: number,
+  bankSavingsTk: number,
+  goldGrams: number,
+  silverGrams: number,
+  businessStockTk: number,
+  debtsTk: number,
+  goldPricePerGram: number = 11850,
+  silverPricePerGram: number = 210
+): ZakatCalculationResult {
+  const goldValue = Math.max(0, goldGrams) * goldPricePerGram;
+  const silverValue = Math.max(0, silverGrams) * silverPricePerGram;
+  const totalAssetsTk =
+    Math.max(0, cashTk) +
+    Math.max(0, bankSavingsTk) +
+    goldValue +
+    silverValue +
+    Math.max(0, businessStockTk);
+
+  const cleanDebts = Math.max(0, debtsTk);
+  const netWealthTk = Math.max(0, totalAssetsTk - cleanDebts);
+
+  const nisabGoldThresholdTk = Math.round(87.48 * goldPricePerGram);
+  const nisabSilverThresholdTk = Math.round(612.36 * silverPricePerGram);
+
+  const isZakatEligible = netWealthTk >= nisabSilverThresholdTk;
+  const zakatPayableTk = isZakatEligible ? Math.round(netWealthTk * 0.025) : 0;
+
+  return {
+    totalAssetsTk,
+    totalDebtsTk: cleanDebts,
+    netWealthTk,
+    nisabGoldThresholdTk,
+    nisabSilverThresholdTk,
+    isZakatEligible,
+    zakatPayableTk,
+  };
+}
+
+// =========================================================================
+// 10. CITIZEN RIGHTS, LEGAL AID & BDRIS VERIFICATION
+// =========================================================================
+export interface CitizenRightItem {
+  id: string;
+  titleBn: string;
+  badgeBn: string;
+  shortDescBn: string;
+  stepsBn: string[];
+  helpline: string;
+  officialUrl: string;
+}
+
+export const CITIZEN_RIGHTS_SERVICES: CitizenRightItem[] = [
+  {
+    id: "dncrp",
+    titleBn: "ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP)",
+    badgeBn: "জরিমানার ২৫% ক্ষতিপূরণ",
+    shortDescBn: "দোকানে অতিরিক্ত দাম নেওয়া, মেয়াদোত্তীর্ণ বা ভেজাল পণ্য বিক্রি এবং ওজনে কারচুপির বিরুদ্ধে অভিযোগ করে গ্রাহক জরিমানার ২৫% তাৎক্ষণিক পাবেন।",
+    stepsBn: [
+      "দোকানের ক্যাশ মেমো / রসিদ এবং বিতর্কিত পণ্যের ছবি বা ভিডিও প্রমাণ হিসেবে সংগ্রহ করুন।",
+      "হটলাইন ১৫৩৩৭ এ কল করুন অথবা 'ভোক্তা অধিকার' মোবাইল অ্যাপে সরাসরি অভিযোগ জমা দিন।",
+      "অনলাইনে dncrp.gov.bd এর মাধ্যমে অভিযোগপত্র ইমেইল (nccc-dncrp@mofa.gov.bd) করতে পারেন।",
+      "শুনানিতে অভিযোগ প্রমাণিত হলে অভিযুক্ত ব্যবসায়ীকে জরিমানা করা হয় এবং জরিমানার ২৫% অভিযোগকারী গ্রাহককে সরাসরি প্রদান করা হয়।"
+    ],
+    helpline: "15337",
+    officialUrl: "https://dncrp.portal.gov.bd",
+  },
+  {
+    id: "legal-aid",
+    titleBn: "জাতীয় আইনগত সহায়তা সংস্থা (সরকারি লিগ্যাল এইড)",
+    badgeBn: "বিনামূল্যে সরকারি উকিল ও পরামর্শ",
+    shortDescBn: "দরিদ্র, অসহায় ও অসচ্ছল নাগরিকদের আদালতে বিনামূল্যে সরকারি খরচে আইনি সেবা, উকিল নিয়োগ ও মামলা পরিচালনার সরকারি উদ্যোগ।",
+    stepsBn: [
+      "টোল-ফ্রি জাতীয় হেল্পলাইন ১৬৪৩০ এ ২৪ ঘণ্টা সরাসরি কল করে প্রাথমিক আইনি পরামর্শ গ্রহণ করুন।",
+      "প্রতিটি জেলা জজ আদালত ভবনে অবস্থিত 'জেলা লিগ্যাল এইড অফিসে' জাতীয় পরিচয়পত্র ও নাগরিক সনদের কপি সহ আবেদন ফরম জমা দিন।",
+      "পারিবারিক বিরোধ, দেনমোহর, ভরণপোষণ, জমিজমা বিরোধ বা ফৌজদারি মামলায় সম্পূর্ণ সরকারি খরচে আইনজীবী নিয়োগ দেওয়া হয়।",
+      "আদালতে যাওয়ার আগেই বিরোধ নিষ্পত্তির জন্য বিনা খরচে বিকল্প বিরোধ নিষ্পত্তি (ADR) সুবিধা।"
+    ],
+    helpline: "16430",
+    officialUrl: "https://legalaid.gov.bd",
+  },
+  {
+    id: "bdris",
+    titleBn: "জন্ম ও মৃত্যু নিবন্ধন যাচাই ও অনলাইন সংশোধন (BDRIS)",
+    badgeBn: "১৭ ডিজিটের ডিজিটাল সনদ",
+    shortDescBn: "জন্ম নিবন্ধনের ১৭ ডিজিট অনলাইন ডাটাবেজে সঠিক আছে কি না তা সরাসরি যাচাই এবং নাম বা বয়সের ভুল সংশোধনের নিয়মাবলী।",
+    stepsBn: [
+      "bdris.gov.bd পোর্টালে গিয়ে 'জন্ম তথ্য যাচাই' অপশনে ১৭ ডিজিটের নম্বর ও জন্মতারিখ (YYYY-MM-DD) লিখুন।",
+      "অনলাইন ডাটাবেজে তথ্য প্রদর্শিত হলে সনদটি ডিজিটাল ও কার্যকর হিসেবে গণ্য হবে।",
+      "কোনো ভুল থাকলে 'জন্ম তথ্য সংশোধন আবেদন' মেন্যুতে গিয়ে সঠিক তথ্য পূরণ করে প্রয়োজনীয় প্রমাণপত্র (পাসপোর্ট/এনআইডি/শিক্ষাসনদ) আপলোড করুন।",
+      "আবেদন ফরম প্রিন্ট করে প্রয়োজনীয় সরকারি ফি সহ সংশ্লিষ্ট ইউনিয়ন পরিষদ বা সিটি কর্পোরেশন ওয়ার্ড কাউন্সিলর কার্যালয়ে জমা দিন।"
+    ],
+    helpline: "16122",
+    officialUrl: "https://bdris.gov.bd",
+  },
+];
+

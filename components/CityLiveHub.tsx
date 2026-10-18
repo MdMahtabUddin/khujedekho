@@ -44,6 +44,7 @@ import {
   GraduationCap,
   Syringe,
   Receipt,
+  Award,
 } from "lucide-react";
 import {
   BdLiveInfoPayload,
@@ -777,6 +778,20 @@ export function CityLiveHub() {
                 >
                   <Receipt className="h-3.5 w-3.5 text-amber-600 shrink-0" />
                   <span>{lang === "bn" ? "আয়কর ও ইউটিলিটি বিল" : "Income Tax & Bills"}</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=prizebond"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-yellow-300 dark:border-yellow-700/60 px-2.5 py-1 text-amber-900 dark:text-amber-300 hover:bg-yellow-50 dark:hover:bg-yellow-950/40 transition-colors shrink-0 shadow-2xs"
+                >
+                  <Award className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                  <span>{lang === "bn" ? "১০০ টাকা প্রাইজবন্ড চেকার" : "Prize Bond Match"}</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=smart_tools"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-300 dark:border-emerald-700/60 px-2.5 py-1 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors shrink-0 shadow-2xs"
+                >
+                  <Calculator className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                  <span>{lang === "bn" ? "বিদ্যুৎ ও জমির মাপ ক্যালকুলেটর" : "Smart Calculators"}</span>
                 </Link>
               </div>
             </div>

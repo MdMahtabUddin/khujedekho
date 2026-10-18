@@ -15,6 +15,13 @@ import {
   SHARE_MARKET_DATA,
   getDseMarketStatus,
   GovtJobCircular,
+  PRIZE_BOND_DRAWS,
+  checkPrizeBondMatch,
+  UNIVERSITY_ADMISSIONS,
+  calculateElectricityBill,
+  convertLandArea,
+  calculateZakat,
+  CITIZEN_RIGHTS_SERVICES,
 } from "@/lib/citizenGovPulseData";
 import {
   ePassportFeeList,
@@ -29,6 +36,7 @@ import {
   Receipt,
   TrendingUp,
   ShieldCheck,
+  Calculator,
   Search,
   Clock,
   Calendar,
@@ -61,7 +69,15 @@ function GovServicesContent() {
   const searchParams = useSearchParams();
 
   // Tab state
-  type TabKey = "jobs" | "education" | "health_vaccine" | "tax_bills" | "share_market" | "citizen_fees";
+  type TabKey =
+    | "jobs"
+    | "education"
+    | "prizebond"
+    | "smart_tools"
+    | "share_market"
+    | "tax_bills"
+    | "health_vaccine"
+    | "citizen_fees";
   const requestedTab = (searchParams?.get("tab") as TabKey) || "jobs";
   const [activeTab, setActiveTab] = useState<TabKey>(requestedTab);
 
@@ -97,7 +113,20 @@ function GovServicesContent() {
     });
   }, [jobCategoryFilter, jobSearchQuery]);
 
-  // 2. EDUCATION COPY SMS TO CLIPBOARD
+  // 2. EDUCATION: BOARD + UNIVERSITY SUB-TAB
+  const [eduSubTab, setEduSubTab] = useState<"board" | "university">("board");
+  const [univSearchQuery, setUnivSearchQuery] = useState("");
+  const filteredUniversities = useMemo(() => {
+    const q = univSearchQuery.toLowerCase().trim();
+    if (!q) return UNIVERSITY_ADMISSIONS;
+    return UNIVERSITY_ADMISSIONS.filter(
+      (u) =>
+        u.universityNameBn.toLowerCase().includes(q) ||
+        u.unitNameBn.toLowerCase().includes(q) ||
+        u.clusterTypeBn.toLowerCase().includes(q)
+    );
+  }, [univSearchQuery]);
+
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const handleCopy = (id: string, text: string) => {
     navigator.clipboard.writeText(text);
@@ -105,7 +134,67 @@ function GovServicesContent() {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
-  // 3. VACCINE FILTER
+  // 3. PRIZE BOND CHECKER STATE
+  const [bondInput, setBondInput] = useState("");
+  const [selectedDrawNumber, setSelectedDrawNumber] = useState<number>(117);
+  const [bondCheckResult, setBondCheckResult] = useState<{
+    hasChecked: boolean;
+    inputNumber: string;
+    isMatch: boolean;
+    matchedDraws: {
+      drawNumber: number;
+      drawDateBn: string;
+      tierNameBn: string;
+      amountTk: number;
+      afterTaxTk: number;
+    }[];
+  } | null>(null);
+
+  const handleCheckPrizeBond = (overrideNumber?: string) => {
+    const target = overrideNumber !== undefined ? overrideNumber : bondInput;
+    if (!target.trim()) return;
+    const res = checkPrizeBondMatch(target.trim());
+    setBondCheckResult({
+      hasChecked: true,
+      inputNumber: target.trim(),
+      isMatch: res.isMatch,
+      matchedDraws: res.matchedDraws,
+    });
+  };
+
+  // 4. SMART CIVIC TOOLS (ELECTRICITY, LAND AREA, ZAKAT)
+  const [smartToolTab, setSmartToolTab] = useState<"electricity" | "land" | "zakat">("electricity");
+
+  // Electricity state
+  const [electricUnits, setElectricUnits] = useState<number>(160);
+  const electricityCalculation = useMemo(
+    () => calculateElectricityBill(electricUnits),
+    [electricUnits]
+  );
+
+  // Land converter state
+  const [landValue, setLandValue] = useState<number>(1);
+  const [landFromUnit, setLandFromUnit] = useState<
+    "decimal" | "katha" | "bigha" | "acre" | "chhatak" | "sqft" | "sqm"
+  >("katha");
+  const landCalculation = useMemo(
+    () => convertLandArea(landValue, landFromUnit),
+    [landValue, landFromUnit]
+  );
+
+  // Zakat state
+  const [zCash, setZCash] = useState<number>(120000);
+  const [zBank, setZBank] = useState<number>(80000);
+  const [zGoldGrams, setZGoldGrams] = useState<number>(0);
+  const [zSilverGrams, setZSilverGrams] = useState<number>(0);
+  const [zStock, setZStock] = useState<number>(0);
+  const [zDebts, setZDebts] = useState<number>(25000);
+  const zakatCalculation = useMemo(
+    () => calculateZakat(zCash, zBank, zGoldGrams, zSilverGrams, zStock, zDebts),
+    [zCash, zBank, zGoldGrams, zSilverGrams, zStock, zDebts]
+  );
+
+  // 5. VACCINE FILTER
   const [vaccineAgeFilter, setVaccineAgeFilter] = useState<string>("all");
   const filteredVaccines = useMemo(() => {
     if (vaccineAgeFilter === "all") return VACCINATION_SCHEDULE;
@@ -114,7 +203,7 @@ function GovServicesContent() {
     );
   }, [vaccineAgeFilter]);
 
-  // 4. TAX CALCULATOR
+  // 6. TAX CALCULATOR
   const [annualIncome, setAnnualIncome] = useState<number>(600000);
   const [isFemaleOrSenior, setIsFemaleOrSenior] = useState(false);
 
@@ -124,33 +213,28 @@ function GovServicesContent() {
     if (taxable === 0) return 0;
 
     let totalTax = 0;
-    // Next 100,000 @ 5%
     const slab1 = Math.min(taxable, 100000);
     totalTax += slab1 * 0.05;
     taxable -= slab1;
 
-    // Next 400,000 @ 10%
     if (taxable > 0) {
       const slab2 = Math.min(taxable, 400000);
       totalTax += slab2 * 0.1;
       taxable -= slab2;
     }
 
-    // Next 500,000 @ 15%
     if (taxable > 0) {
       const slab3 = Math.min(taxable, 500000);
       totalTax += slab3 * 0.15;
       taxable -= slab3;
     }
 
-    // Next 500,000 @ 20%
     if (taxable > 0) {
       const slab4 = Math.min(taxable, 500000);
       totalTax += slab4 * 0.2;
       taxable -= slab4;
     }
 
-    // Remaining @ 25%
     if (taxable > 0) {
       totalTax += taxable * 0.25;
     }
@@ -158,12 +242,12 @@ function GovServicesContent() {
     return Math.round(totalTax);
   }, [annualIncome, isFemaleOrSenior]);
 
-  // 5. SHARE MARKET STATUS
+  // 7. SHARE MARKET STATUS
   const marketStatus = useMemo(() => getDseMarketStatus(), [ticker]);
   const [shareTab, setShareTab] = useState<"gainers" | "losers" | "most_active">("gainers");
 
-  // 6. CITIZEN FEES SUB-TAB
-  const [feeSubTab, setFeeSubTab] = useState<"passport" | "nid" | "brta" | "dncrp">("passport");
+  // 8. CITIZEN FEES & RIGHTS SUB-TAB
+  const [feeSubTab, setFeeSubTab] = useState<"passport" | "nid" | "brta" | "dncrp" | "legalaid" | "bdris">("passport");
 
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-6 sm:py-10 px-4 sm:px-6 lg:px-8 space-y-8">
@@ -213,11 +297,13 @@ function GovServicesContent() {
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-zinc-200 dark:border-zinc-800">
           {[
             { id: "jobs", labelBn: "সরকারি চাকরির সার্কুলার ও ডেডলাইন", icon: Briefcase, count: GOVT_JOB_CIRCULARS.length },
-            { id: "education", labelBn: "এসএসসি ও এইচএসসি লাইভ", icon: GraduationCap },
+            { id: "education", labelBn: "এসএসসি, এইচএসসি ও ভর্তি", icon: GraduationCap },
+            { id: "prizebond", labelBn: "১০০ টাকা প্রাইজবন্ড ড্র ও চেকার", icon: Award },
+            { id: "smart_tools", labelBn: "স্মার্ট নাগরিক ক্যালকুলেটর", icon: Calculator },
+            { id: "share_market", labelBn: "ডিএসই শেয়ার বাজার লাইভ", icon: TrendingUp },
+            { id: "tax_bills", labelBn: "আয়কর ও ইউটিলিটি বিল", icon: Receipt },
             { id: "health_vaccine", labelBn: "স্বাস্থ্য ও ইপিআই টিকাদান", icon: HeartPulse, count: VACCINATION_SCHEDULE.length },
-            { id: "tax_bills", labelBn: "আয়কর রিটার্ন ও সরকারি বিল", icon: Receipt },
-            { id: "share_market", labelBn: "শেয়ার বাজার লাইভ (DSE/CSE)", icon: TrendingUp },
-            { id: "citizen_fees", labelBn: "ই-পাসপোর্ট, এনআইডি ও বিআরটিএ", icon: ShieldCheck },
+            { id: "citizen_fees", labelBn: "পাসপোর্ট ও নাগরিক অধিকার", icon: ShieldCheck },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -384,100 +470,744 @@ function GovServicesContent() {
         </div>
       )}
 
-      {/* TAB CONTENT 2: EDUCATION BOARD SSC & HSC */}
+      {/* TAB CONTENT 2: EDUCATION BOARD SSC & HSC + UNIVERSITY ADMISSIONS */}
       {activeTab === "education" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {EDUCATION_BOARD_UPDATES.map((edu) => (
-              <div
-                key={edu.id}
-                className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-6"
+          {/* Sub-tab Navigation */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setEduSubTab("board")}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  eduSubTab === "board"
+                    ? "bg-blue-600 text-white shadow-sm"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                }`}
               >
-                <div className="border-b border-zinc-100 dark:border-zinc-800 pb-4">
-                  <span className="rounded-full bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 px-3 py-1 text-xs font-black">
-                    {edu.statusBadgeBn}
-                  </span>
-                  <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 mt-2">
-                    {edu.titleBn}
-                  </h3>
-                  <span className="text-xs text-zinc-400 block mt-1">
-                    হালনাগাদ: {edu.announcementDateBn} • ঢাকা শিক্ষা বোর্ড কন্ট্রোল রুম
-                  </span>
-                </div>
+                এসএসসি ও এইচএসসি বোর্ড আপডেট ({EDUCATION_BOARD_UPDATES.length})
+              </button>
+              <button
+                onClick={() => setEduSubTab("university")}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  eduSubTab === "university"
+                    ? "bg-blue-600 text-white shadow-sm"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                }`}
+              >
+                পাবলিক ও জাতীয় বিশ্ববিদ্যালয় ভর্তি ২০২৬ ({UNIVERSITY_ADMISSIONS.length})
+              </button>
+            </div>
 
-                {/* Timeline progression */}
-                <div className="space-y-3">
-                  <h4 className="text-xs font-black text-zinc-500 uppercase tracking-wider">পরীক্ষা ও ফলাফলের ধাপসমূহ:</h4>
-                  <div className="space-y-2.5">
-                    {edu.timeline.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className={`flex items-start gap-3 p-3 rounded-2xl text-xs ${
-                          item.isCompleted
-                            ? "bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80"
-                            : "bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800"
-                        }`}
-                      >
-                        <div className="mt-0.5">
-                          {item.isCompleted ? (
-                            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                          ) : (
-                            <Clock className="h-4 w-4 text-zinc-400" />
-                          )}
+            {eduSubTab === "university" && (
+              <div className="relative w-full sm:w-72">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                <input
+                  type="text"
+                  value={univSearchQuery}
+                  onChange={(e) => setUnivSearchQuery(e.target.value)}
+                  placeholder="বিশ্ববিদ্যালয় বা গুচ্ছ খুঁজুন..."
+                  className="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Sub-view A: Board Exams */}
+          {eduSubTab === "board" && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {EDUCATION_BOARD_UPDATES.map((edu) => (
+                <div
+                  key={edu.id}
+                  className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-6"
+                >
+                  <div className="border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                    <span className="rounded-full bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 px-3 py-1 text-xs font-black">
+                      {edu.statusBadgeBn}
+                    </span>
+                    <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 mt-2">
+                      {edu.titleBn}
+                    </h3>
+                    <span className="text-xs text-zinc-400 block mt-1">
+                      হালনাগাদ: {edu.announcementDateBn} • ঢাকা শিক্ষা বোর্ড কন্ট্রোল রুম
+                    </span>
+                  </div>
+
+                  {/* Timeline progression */}
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-black text-zinc-500 uppercase tracking-wider">পরীক্ষা ও ফলাফলের ধাপসমূহ:</h4>
+                    <div className="space-y-2.5">
+                      {edu.timeline.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className={`flex items-start gap-3 p-3 rounded-2xl text-xs ${
+                            item.isCompleted
+                              ? "bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80"
+                              : "bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800"
+                          }`}
+                        >
+                          <div className="mt-0.5">
+                            {item.isCompleted ? (
+                              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                            ) : (
+                              <Clock className="h-4 w-4 text-zinc-400" />
+                            )}
+                          </div>
+                          <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <span className={`font-bold ${item.isCompleted ? "text-emerald-950 dark:text-emerald-200" : "text-zinc-700 dark:text-zinc-300"}`}>
+                              {item.eventBn}
+                            </span>
+                            <span className="text-[11px] font-mono text-zinc-500 font-semibold">{item.dateBn}</span>
+                          </div>
                         </div>
-                        <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                          <span className={`font-bold ${item.isCompleted ? "text-emerald-950 dark:text-emerald-200" : "text-zinc-700 dark:text-zinc-300"}`}>
-                            {item.eventBn}
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* SMS Result Checking Rule */}
+                  <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+                        <Phone className="h-3.5 w-3.5" />
+                        এসএমএসে ফল ও খাতা পুনর্নিরীক্ষণ ফরম্যাট:
+                      </span>
+                      <button
+                        onClick={() => handleCopy(edu.id, edu.smsRuleBn)}
+                        className="inline-flex items-center gap-1 text-[11px] font-black text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
+                      >
+                        {copiedId === edu.id ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                        <span>{copiedId === edu.id ? "কপি হয়েছে!" : "কপি করুন"}</span>
+                      </button>
+                    </div>
+                    <p className="font-mono text-xs font-bold text-zinc-800 dark:text-zinc-200 bg-white/80 dark:bg-zinc-900/80 p-2 rounded-xl border border-amber-100 dark:border-amber-900">
+                      {edu.smsRuleBn}
+                    </p>
+                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                      খাতা পুনর্নিরীক্ষণের ফি প্রতি বিষয়: ৳ {edu.reScrutinyFeePerSubject} টাকা।
+                    </p>
+                  </div>
+
+                  {/* Direct Action Link */}
+                  <div className="flex items-center gap-3 pt-2">
+                    <a
+                      href={edu.resultPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold py-3 px-4 text-xs transition-colors shadow-xs"
+                    >
+                      <span>অফিশিয়াল রেজাল্ট পোর্টালে যান</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Sub-view B: University Admissions */}
+          {eduSubTab === "university" && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredUniversities.map((uni) => (
+                <div
+                  key={uni.id}
+                  className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs flex flex-col justify-between space-y-4 hover:border-blue-300 dark:hover:border-blue-700 transition-all"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 bg-blue-50 dark:bg-blue-950/80 px-2.5 py-1 rounded-full border border-blue-200 dark:border-blue-800">
+                        {uni.clusterTypeBn}
+                      </span>
+                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">
+                        {uni.statusBadgeBn}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h4 className="text-base font-black text-zinc-900 dark:text-white leading-tight">
+                        {uni.universityNameBn}
+                      </h4>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-medium">
+                        {uni.unitNameBn}
+                      </p>
+                    </div>
+
+                    <div className="space-y-2 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+                      <div className="flex items-center justify-between">
+                        <span className="text-zinc-500">আবেদনের শেষ তারিখ:</span>
+                        <span className="font-bold text-rose-600 dark:text-rose-400">{uni.applicationDeadlineBn}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-zinc-500">পরীক্ষার সময়সূচি:</span>
+                        <span className="font-bold text-zinc-800 dark:text-zinc-200">{uni.examDateBn}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-zinc-500">ন্যূনতম জিপিএ:</span>
+                        <span className="font-bold text-zinc-800 dark:text-zinc-200">{uni.minGpaBn}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-zinc-500">মোট আসন সংখ্যা:</span>
+                        <span className="font-mono font-bold text-emerald-600">{uni.seatCountBn}</span>
+                      </div>
+                    </div>
+
+                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      💡 {uni.notesBn}
+                    </p>
+                  </div>
+
+                  <a
+                    href={uni.applyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 text-xs transition-colors shadow-xs"
+                  >
+                    <span>অনলাইন ভর্তি পোর্টালে যান</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB CONTENT 3: BANGLADESH BANK 100 TAKA PRIZE BOND CHECKER */}
+      {activeTab === "prizebond" && (
+        <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
+          {/* Header & Instant Checker Form */}
+          <div className="bg-gradient-to-r from-amber-500/10 via-yellow-500/5 to-emerald-500/10 dark:from-amber-950/30 dark:to-zinc-900 p-6 sm:p-8 rounded-3xl border border-amber-200 dark:border-amber-800/60 shadow-xs space-y-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <span className="text-xs font-black uppercase tracking-wider text-amber-800 bg-amber-100 dark:bg-amber-950 dark:text-amber-300 px-3 py-1 rounded-full border border-amber-300 dark:border-amber-800">
+                  বাংলাদেশ ব্যাংক জাতীয় প্রাইজবন্ড
+                </span>
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white mt-1.5">
+                  ১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও ইনস্ট্যান্ট চেকার
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                  আপনার প্রাইজবন্ডের ৭ ডিজিটের নম্বরটি লিখে সাথে সাথে মিলিয়ে নিন কোনো ড্র-তে পুরস্কার জিতেছেন কি না।
+                </p>
+              </div>
+
+              <div className="text-right">
+                <span className="text-[11px] font-bold text-zinc-500 block">সর্বোচ্চ পুরস্কার</span>
+                <span className="text-xl font-black font-mono text-emerald-600">৳ ৬,০০,০০০</span>
+              </div>
+            </div>
+
+            {/* Checker Input Box */}
+            <div className="bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-3">
+              <label className="text-xs font-black text-zinc-800 dark:text-zinc-200 block">
+                আপনার প্রাইজবন্ড নম্বর লিখুন (৭ ডিজিট):
+              </label>
+              <div className="flex flex-col sm:flex-row items-center gap-3">
+                <div className="relative flex-1 w-full">
+                  <Award className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-amber-600" />
+                  <input
+                    type="text"
+                    maxLength={7}
+                    value={bondInput}
+                    onChange={(e) => setBondInput(e.target.value.replace(/\D/g, ""))}
+                    placeholder="যেমন: 0825316 বা 0279841"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl font-mono text-base font-bold border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 tracking-wider"
+                  />
+                </div>
+                <button
+                  onClick={() => handleCheckPrizeBond()}
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                >
+                  <Search className="h-4 w-4" />
+                  <span>যাচাই করুন</span>
+                </button>
+              </div>
+
+              {/* Demo Test Pills */}
+              <div className="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
+                <span className="text-zinc-400 font-bold">ডেমো টেস্ট নম্বর:</span>
+                {[
+                  { num: "0825316", label: "১ম পুরস্কার (৬ লাখ)" },
+                  { num: "0279841", label: "২য় পুরস্কার (৩.২৫ লাখ)" },
+                  { num: "0135892", label: "৩য় পুরস্কার (১ লাখ)" },
+                  { num: "0384712", label: "৪র্থ পুরস্কার (৫০ হাজার)" },
+                ].map((demo, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      setBondInput(demo.num);
+                      handleCheckPrizeBond(demo.num);
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-amber-100 hover:text-amber-800 dark:hover:bg-amber-950/60 dark:hover:text-amber-300 font-mono font-bold text-zinc-600 dark:text-zinc-300 transition-colors border border-zinc-200 dark:border-zinc-700"
+                  >
+                    {demo.num} ({demo.label})
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Checker Output Alert */}
+            {bondCheckResult && bondCheckResult.hasChecked && (
+              <div className="animate-in fade-in duration-200">
+                {bondCheckResult.isMatch ? (
+                  <div className="p-5 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 border-2 border-emerald-500 text-emerald-950 dark:text-emerald-200 space-y-3 shadow-md">
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <Award className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <h4 className="text-base font-black">
+                          🎉 অভিনন্দন! আপনার প্রাইজবন্ড নম্বর {bondCheckResult.inputNumber} পুরস্কার বিজয়ী হয়েছে!
+                        </h4>
+                        <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
+                          নিচের তালিকায় আপনার বিজয়ী ড্র এবং পুরস্কারের বিবরণ দেওয়া হলো:
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                      {bondCheckResult.matchedDraws.map((m, idx) => (
+                        <div key={idx} className="p-3.5 rounded-xl bg-white/90 dark:bg-zinc-900/90 border border-emerald-300 dark:border-emerald-800 text-xs space-y-1.5">
+                          <div className="flex items-center justify-between">
+                            <span className="font-bold text-zinc-500">{m.drawNumber}তম ড্র ({m.drawDateBn})</span>
+                            <span className="font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded">
+                              {m.tierNameBn}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between font-mono pt-1">
+                            <span className="text-zinc-500">মোট পুরস্কার:</span>
+                            <span className="font-black text-sm text-zinc-900 dark:text-white">৳ {m.amountTk.toLocaleString("bn-BD")}</span>
+                          </div>
+                          <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500 border-t border-zinc-100 dark:border-zinc-800 pt-1">
+                            <span>২০% উৎসে কর কর্তন পর প্রদেয়:</span>
+                            <span className="font-bold text-emerald-600">৳ {m.afterTaxTk.toLocaleString("bn-BD")}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-start gap-3">
+                    <Info className="h-5 w-5 text-zinc-500 shrink-0 mt-0.5" />
+                    <div className="text-xs space-y-1">
+                      <p className="font-bold">
+                        দুঃখিত, আপনার প্রাইজবন্ড নম্বর {bondCheckResult.inputNumber} সর্বশেষ ড্র-সমূহে বিজয়ী হয়নি।
+                      </p>
+                      <p className="text-zinc-500 text-[11px]">
+                        প্রাইজবন্ডের ড্র প্রতি বছর ৪ বার (৩১ জানুয়ারি, ৩০ এপ্রিল, ৩১ জুলাই ও ৩১ অক্টোবর) অনুষ্ঠিত হয়। আপনার বন্ডটি ড্র হওয়ার দিন থেকে ২ বছর পর্যন্ত পরবর্তী যেকোনো ড্রতে অংশ নিতে পারবে, তাই বন্ডটি যত্ন করে সংরক্ষণ করুন।
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Historical Draw Tables */}
+          <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+              <div>
+                <h4 className="font-black text-base text-zinc-900 dark:text-white">
+                  বাংলাদেশ ব্যাংক অফিশিয়াল প্রাইজবন্ড ড্র ফলাফল
+                </h4>
+                <span className="text-xs text-zinc-500">
+                  নিচের ড্র সিলেক্ট করে সম্পূর্ণ বিজয়ী নম্বর তালিকা দেখুন
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {PRIZE_BOND_DRAWS.map((draw) => (
+                  <button
+                    key={draw.drawNumber}
+                    onClick={() => setSelectedDrawNumber(draw.drawNumber)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      selectedDrawNumber === draw.drawNumber
+                        ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-sm"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200"
+                    }`}
+                  >
+                    {draw.drawNumber}তম ড্র ({draw.drawDateBn.split(" ")[1]})
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {(() => {
+              const currentDraw = PRIZE_BOND_DRAWS.find((d) => d.drawNumber === selectedDrawNumber) || PRIZE_BOND_DRAWS[0];
+              return (
+                <div className="space-y-5">
+                  <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div>
+                      <span className="font-bold text-zinc-800 dark:text-zinc-200">{currentDraw.drawNumber}তম ১০০ টাকা প্রাইজবন্ড ড্র</span>
+                      <span className="text-zinc-500 block text-[11px]">অনুষ্ঠানের স্থান: {currentDraw.heldAtBn}</span>
+                    </div>
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 rounded-xl">
+                      {currentDraw.seriesIncludedBn}
+                    </span>
+                  </div>
+
+                  <div className="space-y-4">
+                    {currentDraw.prizes.map((p, idx) => (
+                      <div key={idx} className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-2">
+                        <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                          <span className="font-black text-xs sm:text-sm text-zinc-900 dark:text-white flex items-center gap-1.5">
+                            <Award className="h-4 w-4 text-amber-600" />
+                            {p.tierNameBn}
                           </span>
-                          <span className="text-[11px] font-mono text-zinc-500 font-semibold">{item.dateBn}</span>
+                          <span className="text-xs font-mono font-bold text-emerald-600">
+                            প্রতি সিরিজে ৳ {p.amountTk.toLocaleString("bn-BD")}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                          {p.numbers.map((num, nIdx) => (
+                            <span
+                              key={nIdx}
+                              className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 font-bold text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700"
+                            >
+                              {num}
+                            </span>
+                          ))}
                         </div>
                       </div>
                     ))}
                   </div>
-                </div>
 
-                {/* SMS Result Checking Rule */}
-                <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                      <Phone className="h-3.5 w-3.5" />
-                      এসএমএসে ফল ও খাতা পুনর্নিরীক্ষণ ফরম্যাট:
-                    </span>
-                    <button
-                      onClick={() => handleCopy(edu.id, edu.smsRuleBn)}
-                      className="inline-flex items-center gap-1 text-[11px] font-black text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
-                    >
-                      {copiedId === edu.id ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
-                      <span>{copiedId === edu.id ? "কপি হয়েছে!" : "কপি করুন"}</span>
-                    </button>
+                  <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
+                    💡 <strong>পুরস্কার দাবি করার নিয়ম:</strong> ড্র অনুষ্ঠানের তারিখ থেকে ২ (দুই) বছরের মধ্যে বাংলাদেশ ব্যাংকের যেকোনো অফিস বা যেকোনো বাণিজ্যিক ব্যাংকের শাখায় মূল প্রাইজবন্ড, জাতীয় পরিচয়পত্র (NID) এবং নির্দিষ্ট আবেদন ফরম পূরণ করে জমা দিতে হবে। আয়কর আইনানুযায়ী প্রাইজবন্ড পুরস্কারের ওপর ২০% উৎসে কর কর্তন করা হয়।
                   </div>
-                  <p className="font-mono text-xs font-bold text-zinc-800 dark:text-zinc-200 bg-white/80 dark:bg-zinc-900/80 p-2 rounded-xl border border-amber-100 dark:border-amber-900">
-                    {edu.smsRuleBn}
-                  </p>
-                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                    খাতা পুনর্নিরীক্ষণের ফি প্রতি বিষয়: ৳ {edu.reScrutinyFeePerSubject} টাকা।
-                  </p>
                 </div>
-
-                {/* Direct Action Link */}
-                <div className="flex items-center gap-3 pt-2">
-                  <a
-                    href={edu.resultPortalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold py-3 px-4 text-xs transition-colors shadow-xs"
-                  >
-                    <span>অফিশিয়াল রেজাল্ট পোর্টালে যান</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
-            ))}
+              );
+            })()}
           </div>
         </div>
       )}
 
-      {/* TAB CONTENT 3: HEALTH, HOSPITALS & VACCINES */}
+      {/* TAB CONTENT 4: SMART CIVIC UTILITY CALCULATORS */}
+      {activeTab === "smart_tools" && (
+        <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
+          {/* Sub-tools Navigation */}
+          <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+            {[
+              { id: "electricity", label: "⚡ বিদ্যুৎ বিল স্ল্যাব ক্যালকুলেটর" },
+              { id: "land", label: "📐 জমির মাপ ও শতক-কাঠা কনভার্টার" },
+              { id: "zakat", label: "🪙 যাকাত হিসাব ক্যালকুলেটর" },
+            ].map((st) => (
+              <button
+                key={st.id}
+                onClick={() => setSmartToolTab(st.id as any)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+                  smartToolTab === st.id
+                    ? "bg-emerald-600 text-white shadow-xs"
+                    : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
+                }`}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Sub-tool 1: Electricity Bill Calculator */}
+          {smartToolTab === "electricity" && (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-1 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-5">
+                <div>
+                  <span className="text-xs font-black uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950 px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-800">
+                    বিইআরসি (BERC) অফিশিয়াল ট্যারিফ
+                  </span>
+                  <h3 className="text-base font-black text-zinc-900 dark:text-white mt-2">
+                    মাসিক বিদ্যুৎ খরচ (ইউনিট)
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-1">
+                    ডেসকো, ডিপিডিসি, নেসকো, ওজোপাডিকো ও পল্লী বিদ্যুৎ আবাসিক গ্রাহকদের জন্য।
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                    ব্যবহৃত ইউনিট সংখ্যা (kWh):
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={2000}
+                    value={electricUnits}
+                    onChange={(e) => setElectricUnits(Math.max(0, parseInt(e.target.value, 10) || 0))}
+                    className="w-full font-mono text-xl font-black p-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  />
+                  <input
+                    type="range"
+                    min={0}
+                    max={600}
+                    value={electricUnits}
+                    onChange={(e) => setElectricUnits(parseInt(e.target.value, 10) || 0)}
+                    className="w-full accent-amber-600"
+                  />
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {[50, 100, 150, 250, 350, 500].map((u) => (
+                      <button
+                        key={u}
+                        onClick={() => setElectricUnits(u)}
+                        className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-zinc-100 dark:bg-zinc-800 hover:bg-amber-100 text-zinc-700 dark:text-zinc-300 transition-colors"
+                      >
+                        {u} ইউনিট
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Total Bill Card */}
+                <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-200 dark:border-amber-800 text-center space-y-1">
+                  <span className="text-xs font-bold text-amber-900 dark:text-amber-300">ভ্যাটসহ আনুমানিক প্রদেয় বিল</span>
+                  <p className="text-2xl font-black font-mono text-amber-700 dark:text-amber-400">
+                    ৳ {electricityCalculation.totalBillTk.toLocaleString("bn-BD")}
+                  </p>
+                  <span className="text-[10px] text-zinc-500 block">৫% সরকারি ভ্যাট ও ডিমান্ড চার্জ অন্তর্ভুক্ত</span>
+                </div>
+              </div>
+
+              {/* Breakdown Details */}
+              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+                <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                  ট্যারিফ স্ল্যাব অনুযায়ী খরচের হিসাব বিবরণী:
+                </h4>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 font-bold">
+                      <tr>
+                        <th className="py-2 px-3">ট্যারিফ স্ল্যাব</th>
+                        <th className="py-2 px-3 text-center">ইউনিট</th>
+                        <th className="py-2 px-3 text-right">প্রতি ইউনিট দর</th>
+                        <th className="py-2 px-3 text-right">মোট টাকা</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                      {electricityCalculation.slabCharges.map((sc, idx) => (
+                        <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                          <td className="py-2 px-3 font-semibold text-zinc-800 dark:text-zinc-200">{sc.slabNameBn}</td>
+                          <td className="py-2 px-3 font-mono font-bold text-center text-zinc-600">{sc.slabUnits}</td>
+                          <td className="py-2 px-3 font-mono text-right text-zinc-500">৳ {sc.ratePerUnit.toFixed(2)}</td>
+                          <td className="py-2 px-3 font-mono font-black text-right text-zinc-900 dark:text-white">৳ {sc.totalSlabTk.toFixed(2)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="space-y-2 pt-3 border-t border-zinc-100 dark:border-zinc-800 text-xs">
+                  <div className="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
+                    <span>মোট এনার্জি চার্জ:</span>
+                    <span className="font-mono font-bold">৳ {electricityCalculation.energyCostTk.toFixed(2)}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
+                    <span>ডিমান্ড চার্জ (সিঙ্গেল ফেজ):</span>
+                    <span className="font-mono font-bold">৳ {electricityCalculation.demandChargeTk.toFixed(2)}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
+                    <span>মিটার ভাড়া / সার্ভিস চার্জ:</span>
+                    <span className="font-mono font-bold">৳ {electricityCalculation.meterRentTk.toFixed(2)}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
+                    <span>সরকারি ভ্যাট (৫%):</span>
+                    <span className="font-mono font-bold">৳ {electricityCalculation.vatTk.toFixed(2)}</span>
+                  </div>
+                  <div className="flex items-center justify-between font-black text-sm text-zinc-900 dark:text-white pt-2 border-t border-zinc-200 dark:border-zinc-700">
+                    <span>সর্বমোট বিদ্যুৎ বিল:</span>
+                    <span className="font-mono text-emerald-600">৳ {electricityCalculation.totalBillTk.toFixed(2)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Sub-tool 2: Land Area Converter */}
+          {smartToolTab === "land" && (
+            <div className="bg-white dark:bg-zinc-900 p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-6">
+              <div className="max-w-xl space-y-4">
+                <div>
+                  <h3 className="text-lg font-black text-zinc-900 dark:text-white">
+                    বাংলাদেশি ভূমির পরিমাপ ও শতক-কাঠা-বিঘা রূপান্তরক
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-0.5">
+                    যেকোনো একটি এককে জমির পরিমাণ লিখুন, বাকি সবগুলো এককে স্বয়ংক্রিয়ভাবে হিসাব হয়ে যাবে।
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300 block mb-1">
+                      জমির পরিমাণ লিখুন:
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      step="any"
+                      value={landValue}
+                      onChange={(e) => setLandValue(parseFloat(e.target.value) || 0)}
+                      className="w-full font-mono text-lg font-black p-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300 block mb-1">
+                      একক নির্বাচন করুন:
+                    </label>
+                    <select
+                      value={landFromUnit}
+                      onChange={(e) => setLandFromUnit(e.target.value as any)}
+                      className="w-full text-xs font-bold p-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    >
+                      <option value="katha">কাঠা (Katha)</option>
+                      <option value="decimal">শতক / শতাংশ (Decimal)</option>
+                      <option value="bigha">বিঘা (Bigha)</option>
+                      <option value="acre">একর (Acre)</option>
+                      <option value="chhatak">ছটাক (Chhatak)</option>
+                      <option value="sqft">বর্গফুট (Sq. Feet)</option>
+                      <option value="sqm">বর্গমিটার (Sq. Meter)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {/* Converted Output Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pt-2">
+                {[
+                  { nameBn: "কাঠা (Katha)", val: landCalculation.katha, note: "১ কাঠা = ৭২০ বর্গফুট" },
+                  { nameBn: "শতক / শতাংশ (Decimal)", val: landCalculation.decimal, note: "১ শতক = ৪৩৫.৬ বর্গফুট" },
+                  { nameBn: "বিঘা (Bigha)", val: landCalculation.bigha, note: "১ বিঘা = ২০ কাঠা = ৩৩ শতক" },
+                  { nameBn: "একর (Acre)", val: landCalculation.acre, note: "১ একর = ১০০ শতক = ৩.০৩ বিঘা" },
+                  { nameBn: "ছটাক (Chhatak)", val: landCalculation.chhatak, note: "১ কাঠা = ১৬ ছটাক = ৪৫ বর্গফুট" },
+                  { nameBn: "বর্গফুট (Sq. Feet)", val: landCalculation.sqFeet, note: "মোট বর্গফুট" },
+                  { nameBn: "বর্গমিটার (Sq. Meters)", val: landCalculation.sqMeters, note: "১ বর্গমিটার = ১০.৭৬ বর্গফুট" },
+                ].map((item, idx) => (
+                  <div key={idx} className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 space-y-1">
+                    <span className="text-xs font-bold text-zinc-500 block truncate">{item.nameBn}</span>
+                    <p className="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">
+                      {item.val.toLocaleString("bn-BD")}
+                    </p>
+                    <span className="text-[10px] text-zinc-400 block">{item.note}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-950 dark:text-emerald-200">
+                💡 <strong>বাংলাদেশে প্রচলিত ভূমির হিসাব সূত্র:</strong> ১ কাঠা = ১.৬৫ শতক = ৭২০ বর্গফুট • ১ বিঘা = ২০ কাঠা = ৩৩ শতক = ১৪,৪০০ বর্গফুট • ১ একর = ১০০ শতক = ৩ বিঘা ৮ ছটাক = ৪৩,৫৬০ বর্গফুট।
+              </div>
+            </div>
+          )}
+
+          {/* Sub-tool 3: Zakat Calculator */}
+          {smartToolTab === "zakat" && (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+                <h3 className="text-base font-black text-zinc-900 dark:text-white">
+                  যাকাতযোগ্য সম্পদ ও দেনার বিবরণী লিখুন
+                </h3>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">
+                      হাতে থাকা নগদ ক্যাশ (৳):
+                    </label>
+                    <input
+                      type="number"
+                      value={zCash}
+                      onChange={(e) => setZCash(parseFloat(e.target.value) || 0)}
+                      className="w-full font-mono font-bold p-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">
+                      ব্যাংক ব্যালেন্স ও সেভিংস (৳):
+                    </label>
+                    <input
+                      type="number"
+                      value={zBank}
+                      onChange={(e) => setZBank(parseFloat(e.target.value) || 0)}
+                      className="w-full font-mono font-bold p-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">
+                      স্বর্ণের পরিমাণ (গ্রাম):
+                    </label>
+                    <input
+                      type="number"
+                      value={zGoldGrams}
+                      onChange={(e) => setZGoldGrams(parseFloat(e.target.value) || 0)}
+                      placeholder="১ ভরি = ১১.৬৬৪ গ্রাম"
+                      className="w-full font-mono font-bold p-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">
+                      রৌপ্যের পরিমাণ (গ্রাম):
+                    </label>
+                    <input
+                      type="number"
+                      value={zSilverGrams}
+                      onChange={(e) => setZSilverGrams(parseFloat(e.target.value) || 0)}
+                      className="w-full font-mono font-bold p-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">
+                      বিক্রয়যোগ্য ব্যবসায়িক পণ্যের মূল্য (৳):
+                    </label>
+                    <input
+                      type="number"
+                      value={zStock}
+                      onChange={(e) => setZStock(parseFloat(e.target.value) || 0)}
+                      className="w-full font-mono font-bold p-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-rose-600 block mb-1">
+                      তাৎক্ষণিক প্রদেয় দেনা / ঋণ (বাদ যাবে) (৳):
+                    </label>
+                    <input
+                      type="number"
+                      value={zDebts}
+                      onChange={(e) => setZDebts(parseFloat(e.target.value) || 0)}
+                      className="w-full font-mono font-bold p-2.5 rounded-xl border border-rose-300 dark:border-rose-700 bg-rose-50/50 dark:bg-rose-950/20 text-rose-900 dark:text-rose-200"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Zakat Result Summary */}
+              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs flex flex-col justify-between space-y-4">
+                <div className="space-y-3 text-xs">
+                  <span className={`px-3 py-1 rounded-full font-black text-xs inline-block ${
+                    zakatCalculation.isZakatEligible
+                      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                      : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                  }`}>
+                    {zakatCalculation.isZakatEligible ? "✅ আপনার ওপর যাকাত ফরজ" : "ℹ️ নিসাব পূর্ণ হয়নি"}
+                  </span>
+
+                  <div className="space-y-1.5 pt-2">
+                    <div className="flex justify-between">
+                      <span className="text-zinc-500">মোট নীট সম্পদ:</span>
+                      <span className="font-mono font-bold">৳ {zakatCalculation.netWealthTk.toLocaleString("bn-BD")}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-500">বর্তমান রূপার নিসাব:</span>
+                      <span className="font-mono text-zinc-600">৳ {zakatCalculation.nisabSilverThresholdTk.toLocaleString("bn-BD")}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-center space-y-1">
+                  <span className="text-xs font-bold text-emerald-900 dark:text-emerald-300">প্রদেয় যাকাত (২.৫%)</span>
+                  <p className="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">
+                    ৳ {zakatCalculation.zakatPayableTk.toLocaleString("bn-BD")}
+                  </p>
+                  <span className="text-[10px] text-zinc-500 block">সম্পদ নিসাব অতিক্রম করলে বছরে ১ বার প্রদেয়</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB CONTENT 5: HEALTH, HOSPITALS & VACCINES */}
       {activeTab === "health_vaccine" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
           {/* Header & Filter */}
@@ -917,23 +1647,25 @@ function GovServicesContent() {
         </div>
       )}
 
-      {/* TAB CONTENT 6: PASSPORT, NID & BRTA OFFICIAL FEES */}
+      {/* TAB CONTENT 8: PASSPORT, NID, BRTA & CITIZEN RIGHTS */}
       {activeTab === "citizen_fees" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-zinc-200 dark:border-zinc-800">
             {[
               { id: "passport", label: "ই-পাসপোর্ট সরকারি ফি তালিকা" },
               { id: "nid", label: "জাতীয় পরিচয়পত্র (NID) ফি ও সংশোধন" },
               { id: "brta", label: "বিআরটিএ ড্রাইভিং লাইসেন্স ও ফি" },
-              { id: "dncrp", label: "ভোক্তা অধিকার সংরক্ষণ অভিযোগ" },
+              { id: "dncrp", label: "ভোক্তা অধিকার (জরিমানার ২৫% ক্ষতিপূরণ)" },
+              { id: "legalaid", label: "জাতীয় লিগ্যাল এইড (১৬৪৩০)" },
+              { id: "bdris", label: "জন্ম ও মৃত্যু নিবন্ধন (BDRIS)" },
             ].map((sub) => (
               <button
                 key={sub.id}
                 onClick={() => setFeeSubTab(sub.id as any)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                   feeSubTab === sub.id
-                    ? "bg-emerald-600 text-white"
-                    : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300"
+                    ? "bg-emerald-600 text-white shadow-xs"
+                    : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
                 }`}
               >
                 {sub.label}
@@ -1042,21 +1774,120 @@ function GovServicesContent() {
 
           {/* Sub-tab 4: DNCRP */}
           {feeSubTab === "dncrp" && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4">
-              <h4 className="font-black text-sm text-zinc-900 dark:text-white">জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP) অভিযোগ নির্দেশিকা</h4>
-              <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                কোনো দোকান বা ব্যবসায়ী যদি পণ্যের গায়ে লেখা মূল্যের চেয়ে বেশি দাম রাখে, মেয়াদোত্তীর্ণ পণ্য বিক্রি করে, ওজনে কম দেয় বা প্রতারণা করে—তাহলে ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ অনুযায়ী অভিযোগ করে আরোপিত জরিমানার ২৫% নগদ পুরস্কার পাওয়া যায়।
-              </p>
-              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-950 dark:text-emerald-200 flex items-center justify-between">
-                <span>ভোক্তা বাতায়ন হটলাইন (টোল-ফ্রি): <strong>১৬১২১</strong></span>
-                <a
-                  href="https://dncrp.portal.gov.bd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold underline"
-                >
-                  অনলাইনে অভিযোগ পোর্টাল ↗
-                </a>
+            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-5">
+              <div>
+                <span className="text-xs font-black uppercase text-emerald-700 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
+                  ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯
+                </span>
+                <h4 className="font-black text-base text-zinc-900 dark:text-white mt-1.5">
+                  ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP) অভিযোগ ও জরিমানার ২৫% প্রাপ্তি
+                </h4>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
+                  কোনো ব্যবসায়ী পণ্যের গায়ের অতিরিক্ত মূল্য নিলে, মেয়াদোত্তীর্ণ বা ভেজাল পণ্য দিলে, ওজনে কম দিলে অভিযোগ করুন—অভিযোগ প্রমাণিত হলে জরিমানার ২৫% অভিযোগকারীকে সরাসরি প্রদান করা হয়।
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                {CITIZEN_RIGHTS_SERVICES.filter((c) => c.id === "dncrp").map((item) => (
+                  <div key={item.id} className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 space-y-3 col-span-2">
+                    <h5 className="font-black text-zinc-900 dark:text-white">অভিযোগ করার প্রয়োজনীয় ধাপসমূহ:</h5>
+                    <ol className="space-y-2 list-decimal list-inside text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                      {item.stepsBn.map((st, i) => (
+                        <li key={i}>{st}</li>
+                      ))}
+                    </ol>
+                    <div className="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-700">
+                      <span>টোল-ফ্রি জাতীয় হটলাইন: <strong>{item.helpline}</strong></span>
+                      <a
+                        href={item.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                      >
+                        <span>ডিএনসিআরপি অফিশিয়াল পোর্টাল</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Sub-tab 5: Legal Aid */}
+          {feeSubTab === "legalaid" && (
+            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-5">
+              <div>
+                <span className="text-xs font-black uppercase text-blue-700 bg-blue-100 dark:bg-blue-950 px-2.5 py-0.5 rounded-full border border-blue-300 dark:border-blue-800">
+                  আইন ও বিচার বিভাগ • গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
+                </span>
+                <h4 className="font-black text-base text-zinc-900 dark:text-white mt-1.5">
+                  জাতীয় আইনগত সহায়তা সংস্থা (সরকারি খরচে বিনামূল্যে আইনি সেবা)
+                </h4>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
+                  দরিদ্র, অস্বচ্ছল, সহায়-সম্বলহীন নাগরিক এবং নির্যাতিত নারী ও শিশুদের জন্য সরকারি খরচে আদালতে আইনজীবী নিয়োগ ও মামলা পরিচালনার সম্পূর্ণ সেবা।
+                </p>
+              </div>
+
+              <div className="space-y-3 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
+                <h5 className="font-black text-zinc-900 dark:text-white">সরকারি লিগ্যাল এইড পাওয়ার নিয়মাবলী:</h5>
+                <ol className="space-y-2 list-decimal list-inside text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                  <li>টোল-ফ্রি জাতীয় হেল্পলাইন <strong>১৬৪৩০</strong> এ ২৪ ঘণ্টা সরাসরি কল করে প্রাথমিক আইনি পরামর্শ গ্রহণ করুন।</li>
+                  <li>প্রতিটি জেলা জজ আদালত ভবনে অবস্থিত 'জেলা লিগ্যাল এইড অফিসে' জাতীয় পরিচয়পত্র ও নাগরিক সনদের কপি সহ আবেদন ফরম জমা দিন।</li>
+                  <li>পারিবারিক বিরোধ, দেনমোহর, ভরণপোষণ, জমিজমা বিরোধ বা ফৌজদারি মামলায় সম্পূর্ণ সরকারি খরচে আইনজীবী নিয়োগ দেওয়া হয়।</li>
+                  <li>আদালতে যাওয়ার আগেই বিরোধ নিষ্পত্তির জন্য বিনা খরচে বিকল্প বিরোধ নিষ্পত্তি (ADR) সুবিধা।</li>
+                </ol>
+                <div className="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-700">
+                  <span>জাতীয় টোল-ফ্রি হেল্পলাইন: <strong>১৬৪৩০</strong></span>
+                  <a
+                    href="https://legalaid.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                  >
+                    <span>লিগ্যাল এইড ওয়েবসাইট</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Sub-tab 6: BDRIS Birth Registration */}
+          {feeSubTab === "bdris" && (
+            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-5">
+              <div>
+                <span className="text-xs font-black uppercase text-teal-700 bg-teal-100 dark:bg-teal-950 px-2.5 py-0.5 rounded-full border border-teal-300 dark:border-teal-800">
+                  স্থানীয় সরকার বিভাগ (LGD)
+                </span>
+                <h4 className="font-black text-base text-zinc-900 dark:text-white mt-1.5">
+                  জন্ম ও মৃত্যু নিবন্ধন ১৭ ডিজিট যাচাই ও অনলাইন সংশোধন গাইড (BDRIS)
+                </h4>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
+                  অনলাইন ডাটাবেজে আপনার জন্ম সনদ ডিজিটাল আছে কি না ১৭ ডিজিটের নম্বর দিয়ে সরাসরি যাচাই করুন এবং ভুল সংশোধনের নিয়ম জেনে নিন।
+                </p>
+              </div>
+
+              <div className="space-y-3 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
+                <h5 className="font-black text-zinc-900 dark:text-white">অনলাইনে যাচাই ও সংশোধনের ধাপসমূহ:</h5>
+                <ol className="space-y-2 list-decimal list-inside text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                  <li><strong>bdris.gov.bd</strong> পোর্টালে গিয়ে 'জন্ম তথ্য যাচাই' অপশনে ১৭ ডিজিটের নম্বর ও জন্মতারিখ (YYYY-MM-DD) লিখুন।</li>
+                  <li>অনলাইন ডাটাবেজে তথ্য প্রদর্শিত হলে সনদটি কার্যকর ও ডিজিটাল হিসেবে গণ্য হবে।</li>
+                  <li>কোনো ভুল থাকলে 'জন্ম তথ্য সংশোধন আবেদন' মেন্যুতে গিয়ে সঠিক তথ্য পূরণ করে প্রয়োজনীয় প্রমাণপত্র আপলোড করুন।</li>
+                  <li>আবেদন ফরম প্রিন্ট করে সংশ্লিষ্ট ইউনিয়ন পরিষদ বা ওয়ার্ড কাউন্সিলর কার্যালয়ে জমা দিন।</li>
+                </ol>
+                <div className="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-700">
+                  <span>সরকারি হেল্পলাইন: <strong>১৬১২২</strong></span>
+                  <a
+                    href="https://bdris.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1"
+                  >
+                    <span>BDRIS অফিশিয়াল পোর্টাল</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
               </div>
             </div>
           )}

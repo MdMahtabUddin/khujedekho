@@ -42,7 +42,9 @@ import {
   GraduationCap,
   Syringe,
   Receipt,
-  TrendingUp
+  TrendingUp,
+  Award,
+  Calculator
 } from "lucide-react";
 
 export function Navbar() {
@@ -458,6 +460,32 @@ export function Navbar() {
                           </div>
                         </Link>
                       </li>
+                      <li>
+                        <Link
+                          href="/gov-services?tab=prizebond"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-yellow-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-yellow-700 transition-colors"
+                        >
+                          <Award className="h-4 w-4 text-yellow-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "১০০ টাকা প্রাইজবন্ড চেকার" : "100 Tk Prize Bond Checker"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "ড্র ফলাফল ও ইনস্ট্যান্ট যাচাই" : "Draw Results & Instant Match"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/gov-services?tab=smart_tools"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
+                        >
+                          <Calculator className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "স্মার্ট নাগরিক ক্যালকুলেটর" : "Smart Civic Calculators"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "বিদ্যুৎ বিল, জমির মাপ ও যাকাত" : "Electricity, Land & Zakat"}</span>
+                          </div>
+                        </Link>
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -837,7 +865,23 @@ export function Navbar() {
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >
                 <FileText className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "পাসপোর্ট ও লাইসেন্স ফি" : "Passport & NID Fees"}</span>
+                <span className="truncate">{lang === "bn" ? "পাসপোর্ট ও অধিকার" : "Passport & Rights"}</span>
+              </Link>
+              <Link
+                href="/gov-services?tab=prizebond"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-yellow-200 bg-yellow-50/50 p-2.5 text-amber-950 dark:border-yellow-900 dark:bg-yellow-950/30 dark:text-amber-200"
+              >
+                <Award className="h-4 w-4 text-yellow-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "১০০ টাকা প্রাইজবন্ড" : "Prize Bond"}</span>
+              </Link>
+              <Link
+                href="/gov-services?tab=smart_tools"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200 col-span-2"
+              >
+                <Calculator className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "স্মার্ট ক্যালকুলেটর (বিদ্যুৎ, জমি ও যাকাত)" : "Smart Civic Calculators"}</span>
               </Link>
             </div>
           </div>
