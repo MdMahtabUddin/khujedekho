@@ -125,8 +125,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/gov-services`,
       lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.85,
+      changeFrequency: "daily",
+      priority: 0.98,
     },
     {
       url: `${baseUrl}/bd-apis`,
@@ -143,8 +143,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/tolls`,
       lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.7,
+      changeFrequency: "daily",
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/add-business`,
