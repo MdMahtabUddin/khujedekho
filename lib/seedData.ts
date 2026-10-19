@@ -61,12 +61,41 @@ export const initialDivisions: Division[] = [
 ];
 
 export const initialDistricts: District[] = [
+  // Dhaka Division (13 Districts)
   { id: "dist-dhaka", divisionId: "div-dhaka", name: "Dhaka", banglaName: "ঢাকা", slug: "dhaka" },
   { id: "dist-gazipur", divisionId: "div-dhaka", name: "Gazipur", banglaName: "গাজীপুর", slug: "gazipur" },
   { id: "dist-narayanganj", divisionId: "div-dhaka", name: "Narayanganj", banglaName: "নারায়ণগঞ্জ", slug: "narayanganj" },
+  { id: "dist-manikganj", divisionId: "div-dhaka", name: "Manikganj", banglaName: "মানিকগঞ্জ", slug: "manikganj" },
+  { id: "dist-munshiganj", divisionId: "div-dhaka", name: "Munshiganj", banglaName: "মুন্সিগঞ্জ", slug: "munshiganj" },
+  { id: "dist-narsingdi", divisionId: "div-dhaka", name: "Narsingdi", banglaName: "নরসিংদী", slug: "narsingdi" },
+  { id: "dist-tangail", divisionId: "div-dhaka", name: "Tangail", banglaName: "টাঙ্গাইল", slug: "tangail" },
+  { id: "dist-kishoreganj", divisionId: "div-dhaka", name: "Kishoreganj", banglaName: "কিশোরগঞ্জ", slug: "kishoreganj" },
+  { id: "dist-faridpur", divisionId: "div-dhaka", name: "Faridpur", banglaName: "ফরিদপুর", slug: "faridpur" },
+  { id: "dist-gopalganj", divisionId: "div-dhaka", name: "Gopalganj", banglaName: "গোপালগঞ্জ", slug: "gopalganj" },
+  { id: "dist-madaripur", divisionId: "div-dhaka", name: "Madaripur", banglaName: "মাদারীপুর", slug: "madaripur" },
+  { id: "dist-rajbari", divisionId: "div-dhaka", name: "Rajbari", banglaName: "রাজবাড়ী", slug: "rajbari" },
+  { id: "dist-shariatpur", divisionId: "div-dhaka", name: "Shariatpur", banglaName: "শরীয়তপুর", slug: "shariatpur" },
+
+  // Chattogram Division (11 Districts)
   { id: "dist-chattogram", divisionId: "div-chattogram", name: "Chattogram", banglaName: "চট্টগ্রাম", slug: "chattogram" },
   { id: "dist-coxsbazar", divisionId: "div-chattogram", name: "Cox's Bazar", banglaName: "কক্সবাজার", slug: "coxs-bazar" },
+  { id: "dist-cumilla", divisionId: "div-chattogram", name: "Cumilla", banglaName: "কুমিল্লা", slug: "cumilla" },
+  { id: "dist-feni", divisionId: "div-chattogram", name: "Feni", banglaName: "ফেনী", slug: "feni" },
+  { id: "dist-brahmanbaria", divisionId: "div-chattogram", name: "Brahmanbaria", banglaName: "ব্রাহ্মণবাড়িয়া", slug: "brahmanbaria" },
+  { id: "dist-noakhali", divisionId: "div-chattogram", name: "Noakhali", banglaName: "নোয়াখালী", slug: "noakhali" },
+  { id: "dist-lakshmipur", divisionId: "div-chattogram", name: "Lakshmipur", banglaName: "লক্ষ্মীপুর", slug: "lakshmipur" },
+  { id: "dist-chandpur", divisionId: "div-chattogram", name: "Chandpur", banglaName: "চাঁদপুর", slug: "chandpur" },
+  { id: "dist-rangamati", divisionId: "div-chattogram", name: "Rangamati", banglaName: "রাঙ্গামাটি", slug: "rangamati" },
+  { id: "dist-khagrachhari", divisionId: "div-chattogram", name: "Khagrachhari", banglaName: "খাগড়াছড়ি", slug: "khagrachhari" },
+  { id: "dist-bandarban", divisionId: "div-chattogram", name: "Bandarban", banglaName: "বান্দরবান", slug: "bandarban" },
+
+  // Sylhet Division (4 Districts)
   { id: "dist-sylhet", divisionId: "div-sylhet", name: "Sylhet", banglaName: "সিলেট", slug: "sylhet" },
+  { id: "dist-moulvibazar", divisionId: "div-sylhet", name: "Moulvibazar", banglaName: "মৌলভীবাজার", slug: "moulvibazar" },
+  { id: "dist-habiganj", divisionId: "div-sylhet", name: "Habiganj", banglaName: "হবিগঞ্জ", slug: "habiganj" },
+  { id: "dist-sunamganj", divisionId: "div-sylhet", name: "Sunamganj", banglaName: "সুনামগঞ্জ", slug: "sunamganj" },
+
+  // Other Divisions
   { id: "dist-rajshahi", divisionId: "div-rajshahi", name: "Rajshahi", banglaName: "রাজশাহী", slug: "rajshahi" },
   { id: "dist-khulna", divisionId: "div-khulna", name: "Khulna", banglaName: "খুলনা", slug: "khulna" },
   { id: "dist-barishal", divisionId: "div-barishal", name: "Barishal", banglaName: "বরিশাল", slug: "barishal" },
@@ -99,6 +128,87 @@ export const initialAreas: Area[] = [
   { id: "area-khilgaon", districtId: "dist-dhaka", name: "Khilgaon / Malibagh", banglaName: "খিলগাঁও / মালিবাগ", slug: "khilgaon" },
   { id: "area-savar", districtId: "dist-dhaka", name: "Savar", banglaName: "সাভার", slug: "savar" },
   { id: "area-keraniganj", districtId: "dist-dhaka", name: "Keraniganj", banglaName: "কেরানীগঞ্জ", slug: "keraniganj" },
+
+  // Gazipur Areas
+  { id: "area-joydebpur", districtId: "dist-gazipur", name: "Joydebpur (Sadar)", banglaName: "জয়দেবপুর (সদর)", slug: "joydebpur" },
+  { id: "area-chandana", districtId: "dist-gazipur", name: "Chandana Chowrasta", banglaName: "চান্দনা চৌরাস্তা", slug: "chandana-chowrasta" },
+  { id: "area-tongi", districtId: "dist-gazipur", name: "Tongi", banglaName: "টঙ্গী", slug: "tongi" },
+  { id: "area-konabari", districtId: "dist-gazipur", name: "Konabari", banglaName: "কোনাবাড়ী", slug: "konabari" },
+  { id: "area-sreepur", districtId: "dist-gazipur", name: "Sreepur", banglaName: "শ্রীপুর", slug: "sreepur" },
+  { id: "area-kaliakair", districtId: "dist-gazipur", name: "Kaliakair", banglaName: "কালিয়াকৈর", slug: "kaliakair" },
+  { id: "area-kapasia", districtId: "dist-gazipur", name: "Kapasia", banglaName: "কাপাসিয়া", slug: "kapasia" },
+
+  // Narayanganj Areas
+  { id: "area-chasara", districtId: "dist-narayanganj", name: "Chashara", banglaName: "চাষাঢ়া", slug: "chasara" },
+  { id: "area-khanpur", districtId: "dist-narayanganj", name: "Khanpur", banglaName: "খানপুর", slug: "khanpur" },
+  { id: "area-signboard-ng", districtId: "dist-narayanganj", name: "Signboard", banglaName: "সাইনবোর্ড", slug: "signboard-ng" },
+  { id: "area-siddhirganj", districtId: "dist-narayanganj", name: "Siddhirganj", banglaName: "সিদ্ধিরগঞ্জ", slug: "siddhirganj" },
+  { id: "area-rupganj", districtId: "dist-narayanganj", name: "Rupganj", banglaName: "রূপগঞ্জ", slug: "rupganj" },
+  { id: "area-sonargaon", districtId: "dist-narayanganj", name: "Sonargaon", banglaName: "সোনারগাঁও", slug: "sonargaon" },
+  { id: "area-fatullah", districtId: "dist-narayanganj", name: "Fatullah", banglaName: "ফতুল্লা", slug: "fatullah" },
+
+  // Manikganj Areas
+  { id: "area-manikganj-sadar", districtId: "dist-manikganj", name: "Manikganj Sadar", banglaName: "মানিকগঞ্জ সদর", slug: "manikganj-sadar" },
+  { id: "area-paturia", districtId: "dist-manikganj", name: "Paturia Ghat", banglaName: "পাটুরিয়া ঘাট", slug: "paturia-ghat" },
+  { id: "area-singair", districtId: "dist-manikganj", name: "Singair", banglaName: "সিংগাইর", slug: "singair" },
+  { id: "area-shibalaya", districtId: "dist-manikganj", name: "Shibalaya", banglaName: "শিবালয়", slug: "shibalaya" },
+
+  // Munshiganj Areas
+  { id: "area-munshiganj-sadar", districtId: "dist-munshiganj", name: "Munshiganj Sadar", banglaName: "মুন্সিগঞ্জ সদর", slug: "munshiganj-sadar" },
+  { id: "area-mawa", districtId: "dist-munshiganj", name: "Mawa (Padma Bridge)", banglaName: "মাওয়া ঘাট (পদ্মা সেতু)", slug: "mawa-padma-bridge" },
+  { id: "area-sreenagar", districtId: "dist-munshiganj", name: "Sreenagar", banglaName: "শ্রীনগর", slug: "sreenagar" },
+  { id: "area-gajaria", districtId: "dist-munshiganj", name: "Gajaria", banglaName: "গজারিয়া", slug: "gajaria" },
+
+  // Narsingdi Areas
+  { id: "area-velanagar", districtId: "dist-narsingdi", name: "Velanagar (Sadar)", banglaName: "ভেলানগর (সদর)", slug: "velanagar" },
+  { id: "area-madhabdi", districtId: "dist-narsingdi", name: "Madhabdi", banglaName: "মাধবদী", slug: "madhabdi" },
+  { id: "area-ghorashal", districtId: "dist-narsingdi", name: "Ghorashal", banglaName: "ঘোড়াশাল", slug: "ghorashal" },
+  { id: "area-belabo", districtId: "dist-narsingdi", name: "Belabo", banglaName: "বেলাবো", slug: "belabo" },
+  { id: "area-shibpur-narsingdi", districtId: "dist-narsingdi", name: "Shibpur", banglaName: "শিবপুর", slug: "shibpur-narsingdi" },
+
+  // Tangail Areas
+  { id: "area-tangail-sadar", districtId: "dist-tangail", name: "Tangail Sadar", banglaName: "টাঙ্গাইল সদর", slug: "tangail-sadar" },
+  { id: "area-mirzapur", districtId: "dist-tangail", name: "Mirzapur", banglaName: "মির্জাপুর", slug: "mirzapur" },
+  { id: "area-elenga", districtId: "dist-tangail", name: "Elenga", banglaName: "এলেঙ্গা", slug: "elenga" },
+  { id: "area-madhupur", districtId: "dist-tangail", name: "Madhupur", banglaName: "মধুপুর", slug: "madhupur" },
+  { id: "area-ghatail", districtId: "dist-tangail", name: "Ghatail", banglaName: "ঘাটাইল", slug: "ghatail" },
+
+  // Kishoreganj Areas
+  { id: "area-kishoreganj-sadar", districtId: "dist-kishoreganj", name: "Kishoreganj Sadar", banglaName: "কিশোরগঞ্জ সদর", slug: "kishoreganj-sadar" },
+  { id: "area-bhairab", districtId: "dist-kishoreganj", name: "Bhairab Bazar", banglaName: "ভৈরব বাজার", slug: "bhairab" },
+  { id: "area-nikli", districtId: "dist-kishoreganj", name: "Nikli Haor", banglaName: "নিকলী হাওর", slug: "nikli-haor" },
+  { id: "area-bajitpur", districtId: "dist-kishoreganj", name: "Bajitpur", banglaName: "বাজিতপুর", slug: "bajitpur" },
+
+  // Faridpur Areas
+  { id: "area-faridpur-sadar", districtId: "dist-faridpur", name: "Faridpur Sadar", banglaName: "ফরিদপুর সদর", slug: "faridpur-sadar" },
+  { id: "area-bhanga", districtId: "dist-faridpur", name: "Bhanga Junction", banglaName: "ভাঙ্গা জংশন", slug: "bhanga" },
+  { id: "area-goalchamot", districtId: "dist-faridpur", name: "Goalchamot", banglaName: "গোয়ালচামট", slug: "goalchamot" },
+  { id: "area-boalmari", districtId: "dist-faridpur", name: "Boalmari", banglaName: "বোয়ালমারী", slug: "boalmari" },
+
+  // Gopalganj Areas
+  { id: "area-gopalganj-sadar", districtId: "dist-gopalganj", name: "Gopalganj Sadar", banglaName: "গোপালগঞ্জ সদর", slug: "gopalganj-sadar" },
+  { id: "area-tungipara", districtId: "dist-gopalganj", name: "Tungipara", banglaName: "টুঙ্গিপাড়া", slug: "tungipara" },
+  { id: "area-kotalipara", districtId: "dist-gopalganj", name: "Kotalipara", banglaName: "কোটালীপাড়া", slug: "kotalipara" },
+  { id: "area-kashiani", districtId: "dist-gopalganj", name: "Kashiani", banglaName: "কাশিয়ানী", slug: "kashiani" },
+
+  // Madaripur Areas
+  { id: "area-madaripur-sadar", districtId: "dist-madaripur", name: "Madaripur Sadar", banglaName: "মাদারীপুর সদর", slug: "madaripur-sadar" },
+  { id: "area-shibchar", districtId: "dist-madaripur", name: "Shibchar (Padma Bridge)", banglaName: "শিবচর (পদ্মা সেতু)", slug: "shibchar" },
+  { id: "area-kalkini", districtId: "dist-madaripur", name: "Kalkini", banglaName: "কালকিনি", slug: "kalkini" },
+  { id: "area-tekerhat", districtId: "dist-madaripur", name: "Tekerhat", banglaName: "টেকেরহাট", slug: "tekerhat" },
+
+  // Rajbari Areas
+  { id: "area-rajbari-sadar", districtId: "dist-rajbari", name: "Rajbari Sadar", banglaName: "রাজবাড়ী সদর", slug: "rajbari-sadar" },
+  { id: "area-daulatdia", districtId: "dist-rajbari", name: "Daulatdia Ghat", banglaName: "দৌলতদিয়া ঘাট", slug: "daulatdia" },
+  { id: "area-goalanda", districtId: "dist-rajbari", name: "Goalanda", banglaName: "গোয়ালন্দ", slug: "goalanda" },
+  { id: "area-pangsha", districtId: "dist-rajbari", name: "Pangsha", banglaName: "পাংশা", slug: "pangsha" },
+
+  // Shariatpur Areas
+  { id: "area-shariatpur-sadar", districtId: "dist-shariatpur", name: "Shariatpur Sadar", banglaName: "শরীয়তপুর সদর", slug: "shariatpur-sadar" },
+  { id: "area-janjira", districtId: "dist-shariatpur", name: "Janjira (Padma Bridge)", banglaName: "জাজিরা (পদ্মা সেতু)", slug: "janjira" },
+  { id: "area-naria", districtId: "dist-shariatpur", name: "Naria", banglaName: "নড়িয়া", slug: "naria" },
+  { id: "area-damudya", districtId: "dist-shariatpur", name: "Damudya", banglaName: "ডামুড্যা", slug: "damudya" },
+
   // Chattogram Areas
   { id: "area-agrabad", districtId: "dist-chattogram", name: "Agrabad", banglaName: "আগ্রাবাদ", slug: "agrabad" },
   { id: "area-gec", districtId: "dist-chattogram", name: "GEC Circle", banglaName: "জিইসি মোড়", slug: "gec-circle" },
@@ -112,7 +222,70 @@ export const initialAreas: Area[] = [
   { id: "area-kotwali-ctg", districtId: "dist-chattogram", name: "Kotwali", banglaName: "কোতোয়ালী", slug: "kotwali-ctg" },
   { id: "area-bahaddarhat", districtId: "dist-chattogram", name: "Bahaddarhat", banglaName: "বহদ্দারহাট", slug: "bahaddarhat" },
   { id: "area-muradpur", districtId: "dist-chattogram", name: "Muradpur", banglaName: "মুরাদপুর", slug: "muradpur" },
+
+  // Cox's Bazar Areas
   { id: "area-coxsbazar-sea", districtId: "dist-coxsbazar", name: "Cox's Bazar Beach", banglaName: "কক্সবাজার সমুদ্র সৈকত", slug: "coxsbazar-beach" },
+  { id: "area-coxsbazar-sadar", districtId: "dist-coxsbazar", name: "Cox's Bazar Sadar", banglaName: "কক্সবাজার সদর (ঝাউতলা)", slug: "coxsbazar-sadar" },
+  { id: "area-laboni", districtId: "dist-coxsbazar", name: "Laboni Point", banglaName: "লাবণী পয়েন্ট", slug: "laboni-point" },
+  { id: "area-inani", districtId: "dist-coxsbazar", name: "Inani Marine Drive", banglaName: "ইনানী মেরিন ড্রাইভ", slug: "inani-marine-drive" },
+  { id: "area-teknaf", districtId: "dist-coxsbazar", name: "Teknaf", banglaName: "টেকনাফ", slug: "teknaf" },
+
+  // Cumilla Areas
+  { id: "area-kandirpar", districtId: "dist-cumilla", name: "Kandirpar", banglaName: "কান্দিরপাড়", slug: "kandirpar" },
+  { id: "area-shasongacha", districtId: "dist-cumilla", name: "Shasongacha", banglaName: "শাসনগাছা", slug: "shasongacha" },
+  { id: "area-paduar-bazar", districtId: "dist-cumilla", name: "Paduar Bazar Biswa Road", banglaName: "পদুয়ার বাজার বিশ্বরোড", slug: "paduar-bazar" },
+  { id: "area-kotbari", districtId: "dist-cumilla", name: "Kotbari / Shalban Vihara", banglaName: "কোটবাড়ি / শালবন বিহার", slug: "kotbari" },
+  { id: "area-laksam", districtId: "dist-cumilla", name: "Laksam Junction", banglaName: "লাকসাম জংশন", slug: "laksam" },
+  { id: "area-daudkandi", districtId: "dist-cumilla", name: "Daudkandi", banglaName: "দাউদকান্দি", slug: "daudkandi" },
+
+  // Feni Areas
+  { id: "area-mohipal", districtId: "dist-feni", name: "Mohipal Flyover", banglaName: "মহিপাল ফ্লাইওভার মোড়", slug: "mohipal" },
+  { id: "area-trunk-road", districtId: "dist-feni", name: "Trunk Road", banglaName: "ট্রাঙ্ক রোড", slug: "trunk-road-feni" },
+  { id: "area-feni-sadar", districtId: "dist-feni", name: "Feni Sadar", banglaName: "ফেনী সদর", slug: "feni-sadar" },
+  { id: "area-chhagalnaiya", districtId: "dist-feni", name: "Chhagalnaiya", banglaName: "ছাগলনাইয়া", slug: "chhagalnaiya" },
+
+  // Brahmanbaria Areas
+  { id: "area-bb-sadar", districtId: "dist-brahmanbaria", name: "Brahmanbaria Sadar", banglaName: "ব্রাহ্মণবাড়িয়া সদর", slug: "bb-sadar" },
+  { id: "area-kautoli", districtId: "dist-brahmanbaria", name: "Kautoli", banglaName: "কাউতলী", slug: "kautoli" },
+  { id: "area-sarail", districtId: "dist-brahmanbaria", name: "Sarail Biswa Road", banglaName: "সরাইল বিশ্বরোড", slug: "sarail" },
+  { id: "area-akhaura", districtId: "dist-brahmanbaria", name: "Akhaura", banglaName: "আখাউড়া", slug: "akhaura" },
+
+  // Noakhali Areas
+  { id: "area-maijdee", districtId: "dist-noakhali", name: "Maijdee Court", banglaName: "মাইজদী কোর্ট", slug: "maijdee" },
+  { id: "area-sonapur", districtId: "dist-noakhali", name: "Sonapur Zero Point", banglaName: "সোনাপুর জিরো পয়েন্ট", slug: "sonapur" },
+  { id: "area-chowmuhani", districtId: "dist-noakhali", name: "Chowmuhani", banglaName: "চৌমুহনী", slug: "chowmuhani" },
+  { id: "area-begumganj", districtId: "dist-noakhali", name: "Begumganj", banglaName: "বেগমগঞ্জ", slug: "begumganj" },
+
+  // Lakshmipur Areas
+  { id: "area-lakshmipur-sadar", districtId: "dist-lakshmipur", name: "Lakshmipur Sadar", banglaName: "লক্ষ্মীপুর সদর", slug: "lakshmipur-sadar" },
+  { id: "area-uttar-temuhani", districtId: "dist-lakshmipur", name: "Uttar Temuhani", banglaName: "উত্তর তেমুহনী", slug: "uttar-temuhani" },
+  { id: "area-ramganj", districtId: "dist-lakshmipur", name: "Ramganj", banglaName: "রামগঞ্জ", slug: "ramganj" },
+  { id: "area-raypur", districtId: "dist-lakshmipur", name: "Raypur", banglaName: "রায়পুর", slug: "raypur" },
+
+  // Chandpur Areas
+  { id: "area-chandpur-ghat", districtId: "dist-chandpur", name: "Chandpur Launch Ghat", banglaName: "চাঁদপুর সদর লঞ্চঘাট", slug: "chandpur-launch-ghat" },
+  { id: "area-nazirpara", districtId: "dist-chandpur", name: "Nazirpara", banglaName: "নাজিরপাড়া", slug: "nazirpara" },
+  { id: "area-babuhat", districtId: "dist-chandpur", name: "Babuhat", banglaName: "বাবুরহাট", slug: "babuhat" },
+  { id: "area-hajiganj", districtId: "dist-chandpur", name: "Hajiganj", banglaName: "হাজীগঞ্জ", slug: "hajiganj" },
+
+  // Rangamati Areas
+  { id: "area-tabalchhari", districtId: "dist-rangamati", name: "Tabalchhari", banglaName: "তবলছড়ি", slug: "tabalchhari" },
+  { id: "area-reserve-bazar", districtId: "dist-rangamati", name: "Reserve Bazar", banglaName: "রিজার্ভ বাজার", slug: "reserve-bazar" },
+  { id: "area-banarupa", districtId: "dist-rangamati", name: "Banarupa", banglaName: "বনরূপা", slug: "banarupa" },
+  { id: "area-kaptai", districtId: "dist-rangamati", name: "Kaptai", banglaName: "কাপ্তাই", slug: "kaptai" },
+
+  // Khagrachhari Areas
+  { id: "area-pankhaiyapara", districtId: "dist-khagrachhari", name: "Pankhaiyapara", banglaName: "পানখাইয়া পাড়া", slug: "pankhaiyapara" },
+  { id: "area-shapla-chottor-khag", districtId: "dist-khagrachhari", name: "Shapla Chottor", banglaName: "শাপলা চত্বর", slug: "shapla-chottor-khag" },
+  { id: "area-khagrachhari-sadar", districtId: "dist-khagrachhari", name: "Khagrachhari Sadar", banglaName: "খাগড়াছড়ি সদর", slug: "khagrachhari-sadar" },
+  { id: "area-sajek-valley", districtId: "dist-khagrachhari", name: "Sajek Valley", banglaName: "সাজেক ভ্যালি", slug: "sajek-valley" },
+
+  // Bandarban Areas
+  { id: "area-bandarban-sadar", districtId: "dist-bandarban", name: "Bandarban Sadar", banglaName: "বান্দরবান সদর", slug: "bandarban-sadar" },
+  { id: "area-member-para", districtId: "dist-bandarban", name: "Member Para", banglaName: "মেম্বার পাড়া", slug: "member-para" },
+  { id: "area-balaghata", districtId: "dist-bandarban", name: "Balaghata", banglaName: "বালাঘাটা", slug: "balaghata" },
+  { id: "area-ruma", districtId: "dist-bandarban", name: "Ruma", banglaName: "রুমা", slug: "ruma" },
+
   // Sylhet Areas
   { id: "area-zindabazar", districtId: "dist-sylhet", name: "Zindabazar", banglaName: "জিন্দাবাজার", slug: "zindabazar" },
   { id: "area-amberkhana", districtId: "dist-sylhet", name: "Amberkhana", banglaName: "আম্বারখানা", slug: "amberkhana" },
@@ -125,6 +298,27 @@ export const initialAreas: Area[] = [
   { id: "area-kadamtoli", districtId: "dist-sylhet", name: "Kadamtoli", banglaName: "কদমতলী", slug: "kadamtoli" },
   { id: "area-chowhatta", districtId: "dist-sylhet", name: "Chowhatta", banglaName: "চৌহাট্টা", slug: "chowhatta" },
   { id: "area-tilagarh", districtId: "dist-sylhet", name: "Tilagarh", banglaName: "টিলাগড়", slug: "tilagarh" },
+
+  // Moulvibazar Areas
+  { id: "area-kusumbag", districtId: "dist-moulvibazar", name: "Kusumbag More", banglaName: "কুসুমবাগ মোড়", slug: "kusumbag" },
+  { id: "area-sreemangal", districtId: "dist-moulvibazar", name: "Sreemangal (Tea Zone)", banglaName: "শ্রীমঙ্গল (চা বাগান)", slug: "sreemangal" },
+  { id: "area-moulvibazar-sadar", districtId: "dist-moulvibazar", name: "Moulvibazar Sadar", banglaName: "মৌলভীবাজার সদর", slug: "moulvibazar-sadar" },
+  { id: "area-kamalganj", districtId: "dist-moulvibazar", name: "Kamalganj", banglaName: "কমলগঞ্জ", slug: "kamalganj" },
+  { id: "area-kulaura", districtId: "dist-moulvibazar", name: "Kulaura Junction", banglaName: "কুলাউড়া জংশন", slug: "kulaura" },
+
+  // Habiganj Areas
+  { id: "area-habiganj-sadar", districtId: "dist-habiganj", name: "Habiganj Sadar", banglaName: "হবিগঞ্জ সদর", slug: "habiganj-sadar" },
+  { id: "area-court-station", districtId: "dist-habiganj", name: "Court Station Road", banglaName: "কোর্ট স্টেশন রোড", slug: "court-station" },
+  { id: "area-shaistaganj", districtId: "dist-habiganj", name: "Shaistaganj Junction", banglaName: "শায়েস্তাগঞ্জ জংশন", slug: "shaistaganj" },
+  { id: "area-madhabpur", districtId: "dist-habiganj", name: "Madhabpur", banglaName: "মাধবপুর", slug: "madhabpur" },
+  { id: "area-chunarughat", districtId: "dist-habiganj", name: "Chunarughat", banglaName: "চুনারুঘাট", slug: "chunarughat" },
+
+  // Sunamganj Areas
+  { id: "area-sunamganj-sadar", districtId: "dist-sunamganj", name: "Sunamganj Sadar", banglaName: "সুনামগঞ্জ সদর", slug: "sunamganj-sadar" },
+  { id: "area-hasannagar", districtId: "dist-sunamganj", name: "Hasannagar", banglaName: "হাসননগর", slug: "hasannagar" },
+  { id: "area-puran-busstand", districtId: "dist-sunamganj", name: "Puran Bus Stand", banglaName: "পুরান বাসস্ট্যান্ড", slug: "puran-bus-stand" },
+  { id: "area-tanguar", districtId: "dist-sunamganj", name: "Tanguar Haor Road", banglaName: "টাঙ্গুয়ার হাওর রোড", slug: "tanguar-haor" },
+  { id: "area-chhatak", districtId: "dist-sunamganj", name: "Chhatak", banglaName: "ছাতক", slug: "chhatak" },
   // Rajshahi Areas
   { id: "area-shahebbazar", districtId: "dist-rajshahi", name: "Shaheb Bazar", banglaName: "সাহেব বাজার", slug: "shaheb-bazar" },
   { id: "area-motihar", districtId: "dist-rajshahi", name: "Motihar", banglaName: "মতিহার", slug: "motihar" },

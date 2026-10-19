@@ -4,6 +4,7 @@ import { additionalDhakaPlaces } from "./expandedPlaces";
 import { additionalDhakaPlacesPart2 } from "./expandedPlacesPart2";
 import { dhakaCtgSylhetCivic500 } from "./dhakaCtgSylhetCivic500";
 import { allDivisionsCivic800 } from "./allDivisionsCivic800";
+import { dhakaCtgSylhetDistrictsPlaces } from "./dhakaCtgSylhetDistrictsPlaces";
 
 export interface SeedDataPayload {
   businesses: Business[];
@@ -2496,7 +2497,12 @@ export function buildSeedDatabase(): SeedDataPayload {
   ]);
 
   const sanitizedExisting = businesses.filter((b) => !excludedCategoryIds.has(b.categoryId));
-  const finalBusinesses = [...sanitizedExisting, ...dhakaCtgSylhetCivic500, ...allDivisionsCivic800];
+  const finalBusinesses = [
+    ...sanitizedExisting,
+    ...dhakaCtgSylhetCivic500,
+    ...allDivisionsCivic800,
+    ...dhakaCtgSylhetDistrictsPlaces,
+  ];
 
   // Generate opening hours for the 500 civic places
   for (const place of dhakaCtgSylhetCivic500) {
@@ -2534,6 +2540,30 @@ export function buildSeedDatabase(): SeedDataPayload {
       openingHours.push(...generateOfficeHours(place.id));
     } else {
       // Shopping malls and markets (10:00 to 21:00)
+      openingHours.push(
+        ...generateWeeklyHours(place.id, {
+          weekdays: { open: "10:00", close: "21:00" },
+          friday: { open: "14:00", close: "21:30", note: "Jummah prayer break" },
+          saturday: { open: "10:00", close: "21:30" },
+        })
+      );
+    }
+  }
+
+  // Generate opening hours for the 24 new districts civic places
+  for (const place of dhakaCtgSylhetDistrictsPlaces) {
+    if (
+      place.categoryId === "cat-hospital" ||
+      place.categoryId === "cat-police" ||
+      place.categoryId === "cat-fire" ||
+      place.categoryId === "cat-pharmacy"
+    ) {
+      openingHours.push(...generate24x7Hours(place.id));
+    } else if (place.categoryId === "cat-heritage" || place.categoryId === "cat-place") {
+      openingHours.push(...generateParkHours(place.id));
+    } else if (place.categoryId === "cat-govt") {
+      openingHours.push(...generateOfficeHours(place.id));
+    } else {
       openingHours.push(
         ...generateWeeklyHours(place.id, {
           weekdays: { open: "10:00", close: "21:00" },

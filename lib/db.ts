@@ -288,6 +288,10 @@ function initStore(): DatabaseStore {
       loaded.categories = (loaded.categories || []).filter((c) => !excludedCategoryIds.has(c.id));
       loaded.businesses = (loaded.businesses || []).filter((b) => !excludedCategoryIds.has(b.categoryId));
 
+      // Ensure latest divisions and districts are always synced
+      loaded.divisions = initialDivisions;
+      loaded.districts = initialDistricts;
+
       // Ensure latest categories are present
       for (const cat of initialCategories) {
         if (!loaded.categories.some((c) => c.id === cat.id)) {

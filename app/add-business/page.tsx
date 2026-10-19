@@ -238,8 +238,11 @@ export default function AddBusinessPage() {
                   required
                   value={districtId}
                   onChange={(e) => {
-                    setDistrictId(e.target.value);
-                    const matchingAreas = areas.filter((a) => a.districtId === e.target.value);
+                    const selDistId = e.target.value;
+                    setDistrictId(selDistId);
+                    const matchingDist = districts.find((d) => d.id === selDistId);
+                    if (matchingDist?.divisionId) setDivisionId(matchingDist.divisionId);
+                    const matchingAreas = areas.filter((a) => a.districtId === selDistId);
                     if (matchingAreas.length > 0) setAreaId(matchingAreas[0].id);
                   }}
                   className="w-full rounded-xl border border-zinc-200 p-2.5 text-xs text-zinc-900 focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"

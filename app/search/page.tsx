@@ -381,11 +381,13 @@ function SearchPageContent() {
               className="w-full rounded-xl border border-zinc-200 p-2 text-xs text-zinc-900 focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
             >
               <option value="">{lang === "bn" ? "সকল জেলা" : "All Districts"}</option>
-              {districts.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {lang === "bn" ? d.banglaName : d.name}
-                </option>
-              ))}
+              {districts
+                .filter((d) => !division || d.divisionId === division)
+                .map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {lang === "bn" ? d.banglaName : d.name}
+                  </option>
+                ))}
             </select>
           </div>
 
@@ -401,7 +403,14 @@ function SearchPageContent() {
             >
               <option value="">{lang === "bn" ? "সকল এলাকা" : "All Areas"}</option>
               {areas
-                .filter((a) => !district || a.districtId === district)
+                .filter((a) => {
+                  if (district) return a.districtId === district;
+                  if (division) {
+                    const matchDist = districts.find((d) => d.id === a.districtId);
+                    return matchDist?.divisionId === division;
+                  }
+                  return true;
+                })
                 .map((a) => (
                   <option key={a.id} value={a.id}>
                     {lang === "bn" ? a.banglaName : a.name}
