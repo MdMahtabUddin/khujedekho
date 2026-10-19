@@ -195,9 +195,12 @@ export default function HomePage() {
             </div>
             <p className="text-xs text-zinc-500 mt-0.5">
               {lang === "bn"
-                ? "হাসপাতাল, জরুরি সেবা, ২৪/৭ ফার্মেসি, শপিং মল ও সরকারি দপ্তর"
-                : "Hospitals, emergency services, 24/7 pharmacies, shopping malls & civic offices"}
+                ? "জরুরি হাসপাতাল, বিদ্যুৎ, ২৪/৭ ফার্মেসি, শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে জানুন"
+                : "Emergency hospitals, power utilities, 24/7 pharmacies, shopping malls & civic offices"}
             </p>
+            <h3 className="sr-only">
+              দোকানপাট, বাজার ও শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে এবং লাইভ নাগরিক জনমত ভোট
+            </h3>
           </div>
 
           {/* Division Filter */}

@@ -266,8 +266,15 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
             {lang === "bn" ? "সঠিক সময়ে সঠিক ঠিকানায়" : "Right Time, Right Place"}
           </h1>
 
+          {/* SEO Optimized Heading Tag for 100% Keyword Consistency */}
+          <h2 className="text-xs sm:text-sm md:text-base font-bold text-emerald-200/95 max-w-3xl mx-auto leading-relaxed">
+            {lang === "bn"
+              ? "লাইভ জরুরি হাসপাতাল, বিদ্যুৎ, শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে জানুন ও ভোট"
+              : "Live Emergency Hospitals, Power Utilities, Shopping Malls — Check Opening Hours & Closing Times"}
+          </h2>
+
           {/* Fixed Descriptive Subtitle */}
-          <p className="text-sm sm:text-base text-emerald-100/95 max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-emerald-100/90 max-w-2xl mx-auto font-normal leading-relaxed">
             {lang === "bn"
               ? "বাংলাদেশের যেকোনো বাস, ট্রেন, লঞ্চ, বিদ্যুৎ লোডশেডিং, টিসিবি ট্রাক ও জরুরি সেবার রিয়েল-টাইম তথ্য এক ক্লিকেই। যাওয়ার আগে দেখে নিন।"
               : "Live intercity transit, load shedding telemetry, TCB truck sales & emergency care across Bangladesh — all verified in real-time."}
