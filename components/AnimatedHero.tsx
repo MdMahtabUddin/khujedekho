@@ -131,13 +131,14 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   ];
 
   const SEARCH_EXAMPLES = [
+    { labelBn: "🚌 ঢাকা-কক্সবাজার বাস", query: "কক্সবাজার বাস" },
+    { labelBn: "🚆 ঢাকা-চট্টগ্রাম ট্রেন", query: "চট্টগ্রাম ট্রেন" },
     { labelBn: "⚡ বিদ্যুৎ লোডশেডিং", query: "বিদ্যুৎ" },
     { labelBn: "🩸 জরুরি রক্তদাতা", query: "রক্ত" },
+    { labelBn: "🚇 মেট্রোরেল সময় ও ভাড়া", query: "মেট্রোরেল" },
     { labelBn: "🚚 টিসিবি ট্রাক সেল", query: "TCB" },
     { labelBn: "💱 ডলার রেট", query: "Forex" },
     { labelBn: "🏥 জরুরি হাসপাতাল", query: "Hospital" },
-    { labelBn: "💊 ২৪/৭ ফার্মেসি", query: "Pharmacy" },
-    { labelBn: "🛒 কাঁচাবাজার ও মার্কেট", query: "Market" },
   ];
 
   // 1. Rotating Headline Timer
