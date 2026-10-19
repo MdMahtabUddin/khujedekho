@@ -25,20 +25,29 @@ import {
 export default function AmbulancePage() {
   const { lang } = useLanguage();
   const [search, setSearch] = useState("");
+  const [selectedDivision, setSelectedDivision] = useState<string>("ALL");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
 
   const filtered = LIVE_AMBULANCE_FLEET.filter((a) => {
+    const matchesDiv =
+      selectedDivision === "ALL" ||
+      a.cityDivisionBn.includes(selectedDivision) ||
+      (selectedDivision === "সারাদেশ" && a.cityDivisionBn === "সারাদেশ");
+
     const matchesCat =
       selectedCategory === "ALL" || a.category === selectedCategory;
+
     const q = search.toLowerCase().trim();
     const matchesQuery =
       !q ||
       a.nameBn.toLowerCase().includes(q) ||
       a.categoryBn.toLowerCase().includes(q) ||
       a.baseHospitalOrAreaBn.toLowerCase().includes(q) ||
-      a.driverOrDoctorNameBn.toLowerCase().includes(q);
+      a.driverOrDoctorNameBn.toLowerCase().includes(q) ||
+      a.districtBn.toLowerCase().includes(q) ||
+      a.cityDivisionBn.toLowerCase().includes(q);
 
-    return matchesCat && matchesQuery;
+    return matchesDiv && matchesCat && matchesQuery;
   });
 
   return (
@@ -77,7 +86,7 @@ export default function AmbulancePage() {
                   </span>
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                  আইসিইউ ভেন্টিলেটর, কার্ডিয়াক এসি, ফ্রিজিং ও এয়ার অ্যাম্বুলেন্স — সরাসরি চালক/ডাক্তারকে এক-ক্লিকে ফোন করুন।
+                  ঢাকা, চট্টগ্রাম ও সিলেট বিভাগ সহ সকল জেলার আইসিইউ ভেন্টিলেটর, কার্ডিয়াক এসি, ফ্রিজিং ও এয়ার অ্যাম্বুলেন্স।
                 </p>
               </div>
             </div>
@@ -92,22 +101,48 @@ export default function AmbulancePage() {
             </a>
           </div>
 
+          {/* Division Selector */}
+          <div className="mt-5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            <span className="text-[11px] font-black text-zinc-400 uppercase tracking-wider shrink-0 mr-1">
+              বিভাগ:
+            </span>
+            {[
+              { id: "ALL", label: "সব অঞ্চল" },
+              { id: "ঢাকা", label: "🏛️ ঢাকা বিভাগ" },
+              { id: "চট্টগ্রাম", label: "🌊 চট্টগ্রাম বিভাগ" },
+              { id: "সিলেট", label: "🍃 সিলেট বিভাগ" },
+              { id: "সারাদেশ", label: "🚁 সারাদেশ (এয়ার/ফ্রিজিং)" },
+            ].map((div) => (
+              <button
+                key={div.id}
+                onClick={() => setSelectedDivision(div.id)}
+                className={`whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                  selectedDivision === div.id
+                    ? "bg-rose-600 text-white shadow-xs"
+                    : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                }`}
+              >
+                {div.label}
+              </button>
+            ))}
+          </div>
+
           {/* Search & Category Filter */}
-          <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
+          <div className="mt-3 flex flex-col sm:flex-row items-center gap-3">
             <div className="relative w-full sm:w-80">
               <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-zinc-400" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="এলাকা বা হাসপাতাল দিয়ে খুঁজুন..."
+                placeholder="জেলা, এলাকা বা হাসপাতাল দিয়ে খুঁজুন..."
                 className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden shadow-xs"
               />
             </div>
 
             <div className="flex items-center gap-1.5 overflow-x-auto w-full pb-1 scrollbar-none">
               {[
-                { id: "ALL", label: "সব অ্যাম্বুলেন্স" },
+                { id: "ALL", label: "সব ধরন" },
                 { id: "ICU_VENTILATOR", label: "আইসিইউ ভেন্টিলেটর" },
                 { id: "CARDIAC_AC", label: "কার্ডিয়াক এসি" },
                 { id: "FREEZING", label: "মৃতদেহ ফ্রিজিং" },
@@ -118,7 +153,7 @@ export default function AmbulancePage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                     selectedCategory === cat.id
-                      ? "bg-rose-600 text-white shadow-xs"
+                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
                       : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
@@ -141,7 +176,7 @@ export default function AmbulancePage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((amb) => (
             <div
               key={amb.id}
@@ -150,10 +185,15 @@ export default function AmbulancePage() {
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
                   <div>
-                    <span className="text-[10px] font-black uppercase text-rose-600 tracking-wider">
-                      {amb.categoryBn}
-                    </span>
-                    <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 mt-0.5">
+                    <div className="flex items-center gap-1 mb-1">
+                      <span className="text-[10px] font-black uppercase text-rose-600 tracking-wider">
+                        {amb.categoryBn}
+                      </span>
+                      <span className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-600 dark:text-zinc-400 font-bold">
+                        {amb.districtBn}
+                      </span>
+                    </div>
+                    <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 leading-snug">
                       {amb.nameBn}
                     </h3>
                   </div>
@@ -202,28 +242,28 @@ export default function AmbulancePage() {
                   )}
                 </div>
 
-                <div className="text-[11px] text-zinc-500 bg-zinc-50 dark:bg-zinc-800/40 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-800">
-                  ভাড়া: <strong className="text-zinc-800 dark:text-zinc-200">{amb.fareEstimateBn}</strong>
+                {/* Fare info */}
+                <div className="text-[11px] text-zinc-500 bg-zinc-50 dark:bg-zinc-800/60 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-800">
+                  ভাড়া প্রাক্কলন: <span className="font-semibold text-zinc-700 dark:text-zinc-300">{amb.fareEstimateBn}</span>
                 </div>
               </div>
 
-              {/* Bottom Direct Call Actions */}
-              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2">
+              {/* Action Call Buttons */}
+              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
                 <a
                   href={`tel:${amb.primaryPhone}`}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 py-2.5 text-xs font-black text-white hover:bg-rose-700 active:scale-95 transition-all shadow-md shadow-rose-600/20"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-black text-white hover:bg-rose-700 active:scale-95 transition-all shadow-xs"
                 >
-                  <PhoneCall className="h-3.5 w-3.5 animate-pulse" />
-                  <span>কল করুন: {amb.primaryPhone}</span>
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>সরাসরি কল: {amb.primaryPhone}</span>
                 </a>
 
-                {amb.hotlineEmergency !== amb.primaryPhone && (
+                {amb.hotlineEmergency && (
                   <a
                     href={`tel:${amb.hotlineEmergency}`}
-                    title="বিকল্প হেল্পলাইন"
-                    className="p-2.5 rounded-2xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-700 px-3 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                   >
-                    <Phone className="h-4 w-4" />
+                    <span>হটলাইন</span>
                   </a>
                 )}
               </div>
