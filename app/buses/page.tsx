@@ -17,6 +17,12 @@ import { BusOperatorLogo } from "@/components/BusOperatorLogo";
 import { bangladeshTollFacilities } from "@/lib/bridgeTollsData";
 import { TOLL_PLAZAS_LIVE } from "@/lib/expresswayTollLive";
 import {
+  ALL_DISTRICTS_BUS_SERVICES,
+  findDistrictBusService,
+  DistrictBusScheduleInfo,
+  DistrictBusCompany,
+} from "@/lib/districtBusCompaniesData";
+import {
   ArrowLeft,
   ArrowLeftRight,
   Bus,
@@ -50,6 +56,35 @@ import {
   Milestone,
 } from "lucide-react";
 
+const POPULAR_DISTRICT_CHIPS = [
+  { id: "coxs-bazar", nameBn: "কক্সবাজার", nameEn: "Cox's Bazar" },
+  { id: "sylhet", nameBn: "সিলেট", nameEn: "Sylhet" },
+  { id: "chattogram", nameBn: "চট্টগ্রাম", nameEn: "Chattogram" },
+  { id: "rajshahi", nameBn: "রাজশাহী", nameEn: "Rajshahi" },
+  { id: "rangpur", nameBn: "রংপুর", nameEn: "Rangpur" },
+  { id: "khulna", nameBn: "খুলনা", nameEn: "Khulna" },
+  { id: "barishal", nameBn: "বরিশাল", nameEn: "Barishal" },
+  { id: "bogura", nameBn: "বগুড়া", nameEn: "Bogura" },
+  { id: "dinajpur", nameBn: "দিনাজপুর", nameEn: "Dinajpur" },
+  { id: "kushtia", nameBn: "কুষ্টিয়া", nameEn: "Kushtia" },
+  { id: "cumilla", nameBn: "কুমিল্লা", nameEn: "Cumilla" },
+  { id: "feni", nameBn: "ফেনী", nameEn: "Feni" },
+  { id: "tangail", nameBn: "টাঙ্গাইল", nameEn: "Tangail" },
+  { id: "mymensingh", nameBn: "ময়মনসিংহ", nameEn: "Mymensingh" },
+  { id: "panchagarh", nameBn: "পঞ্চগড়", nameEn: "Panchagarh" },
+  { id: "sunamganj", nameBn: "সুনামগঞ্জ", nameEn: "Sunamganj" },
+  { id: "gopalganj", nameBn: "গোপালগঞ্জ", nameEn: "Gopalganj" },
+  { id: "bandarban", nameBn: "বান্দরবান", nameEn: "Bandarban" },
+  { id: "rangamati", nameBn: "রাঙ্গামাটি", nameEn: "Rangamati" },
+  { id: "khagrachhari", nameBn: "খাগড়াছড়ি", nameEn: "Khagrachhari" },
+  { id: "faridpur", nameBn: "ফরিদপুর", nameEn: "Faridpur" },
+  { id: "gazipur", nameBn: "গাজীপুর", nameEn: "Gazipur" },
+  { id: "moulvibazar", nameBn: "মৌলভীবাজার", nameEn: "Moulvibazar" },
+  { id: "habiganj", nameBn: "হবিগঞ্জ", nameEn: "Habiganj" },
+  { id: "benapole", nameBn: "বেনাপোল", nameEn: "Benapole" },
+  { id: "kuakata", nameBn: "কুয়াকাটা", nameEn: "Kuakata" },
+];
+
 export default function BusRoutesPage() {
   const { lang } = useLanguage();
 
@@ -82,6 +117,34 @@ export default function BusRoutesPage() {
   const [toCity, setToCity] = useState<string>("");
   const [isFromOpen, setIsFromOpen] = useState<boolean>(false);
   const [isToOpen, setIsToOpen] = useState<boolean>(false);
+
+  // Dedicated District Bus Schedule Search State (for instant 4-bus company & timetable below search box)
+  const [selectedDistrictSchedule, setSelectedDistrictSchedule] = useState<string>("");
+
+  // Matched District Bus Service Info (4 companies with Morning, Afternoon, Evening, Night schedules)
+  const activeDistrictScheduleInfo = useMemo(() => {
+    if (selectedDistrictSchedule) {
+      const match = findDistrictBusService(selectedDistrictSchedule);
+      if (match) return match;
+    }
+    if (search.trim()) {
+      const match = findDistrictBusService(search.trim());
+      if (match) return match;
+    }
+    if (selectedCityFilter && selectedCityFilter !== "all") {
+      const match = findDistrictBusService(selectedCityFilter);
+      if (match) return match;
+    }
+    if (toCity.trim()) {
+      const match = findDistrictBusService(toCity.trim());
+      if (match) return match;
+    }
+    if (fromCity.trim()) {
+      const match = findDistrictBusService(fromCity.trim());
+      if (match) return match;
+    }
+    return undefined;
+  }, [selectedDistrictSchedule, search, selectedCityFilter, toCity, fromCity]);
 
   // Hourly Departure & Highway Live Radar Filter
   const [hourlyFilter, setHourlyFilter] = useState<string>("all");
@@ -1197,21 +1260,32 @@ export default function BusRoutesPage() {
 
               {/* 3. Search Box */}
               <div className="space-y-1 sm:col-span-2 lg:col-span-1">
-                <label className="text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-                  <Search className="h-3.5 w-3.5 text-zinc-400" />
-                  <span>{lang === "bn" ? "কীওয়ার্ড দিয়ে খুঁজুন:" : "Quick Search:"}</span>
+                <label className="text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center justify-between">
+                  <span className="flex items-center gap-1">
+                    <Search className="h-3.5 w-3.5 text-zinc-400" />
+                    <span>{lang === "bn" ? "জেলা বা বাসের নাম দিয়ে খুঁজুন:" : "Quick Search by District or Bus:"}</span>
+                  </span>
+                  {activeDistrictScheduleInfo && (
+                    <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
+                      <span>{activeDistrictScheduleInfo.districtNameBn} এর ৪টি বাস রেডি</span>
+                    </span>
+                  )}
                 </label>
                 <div className="relative">
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder={lang === "bn" ? "কোচ নং, কাউন্টার, ভাড়া..." : "Search coach, counter..."}
+                    placeholder={lang === "bn" ? "জেলার নাম (যেমন: কক্সবাজার, সিলেট, রংপুর), কোচ..." : "Type district (e.g. Cox's Bazar, Sylhet), coach..."}
                     className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/90 text-zinc-900 dark:text-zinc-100 text-xs sm:text-sm font-bold py-2.5 pl-3 pr-8 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 shadow-xs"
                   />
                   {search && (
                     <button
-                      onClick={() => setSearch("")}
+                      onClick={() => {
+                        setSearch("");
+                        setSelectedDistrictSchedule("");
+                      }}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 cursor-pointer"
                     >
                       <X className="h-3.5 w-3.5" />
@@ -1220,6 +1294,247 @@ export default function BusRoutesPage() {
                 </div>
               </div>
             </div>
+
+            {/* 🔥 QUICK DISTRICT CHIPS CAROUSEL (১-ক্লিক জেলা নির্বাচন) */}
+            <div className="space-y-1.5 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+                  <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                  <span>{lang === "bn" ? "সরাসরি যেকোনো জেলার বাস ও শিডিউল দেখতে ক্লিক করুন:" : "Select District for 4 Bus Companies & Timetable:"}</span>
+                </span>
+                {activeDistrictScheduleInfo && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedDistrictSchedule("");
+                      if (findDistrictBusService(search)) setSearch("");
+                    }}
+                    className="text-[10px] font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer flex items-center gap-1"
+                  >
+                    <span>শিডিউল বন্ধ করুন ✕</span>
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+                {POPULAR_DISTRICT_CHIPS.map((dist) => {
+                  const isSelected = activeDistrictScheduleInfo?.districtId === dist.id;
+                  return (
+                    <button
+                      key={dist.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedDistrictSchedule(dist.nameBn);
+                        setSearch(dist.nameBn);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-all border cursor-pointer text-xs flex items-center gap-1 ${
+                        isSelected
+                          ? "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20 font-black scale-105"
+                          : "bg-zinc-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-zinc-800 dark:hover:bg-emerald-950/40 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700"
+                      }`}
+                    >
+                      <span>📍 {dist.nameBn}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 🚌 INSTANT DISTRICT 4-BUS COMPANIES & DEPARTURE SCHEDULE CONTAINER (SEARCH BOX ER NICHE) */}
+            {activeDistrictScheduleInfo ? (
+              <div className="rounded-3xl border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-50/60 via-white to-teal-50/40 dark:from-zinc-900 dark:via-zinc-900/95 dark:to-emerald-950/30 p-5 sm:p-6 shadow-xl space-y-5 animate-fade-in relative overflow-hidden">
+                {/* Top Accent Strip */}
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-500" />
+
+                {/* District Header & Meta */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-100 dark:border-zinc-800 pb-4">
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white px-3 py-0.5 text-xs font-black shadow-xs">
+                      <Bus className="h-3.5 w-3.5" />
+                      <span>{lang === "bn" ? "৪টি শীর্ষ বাস কোম্পানি ও পূর্ণাঙ্গ ছাড়ার সময়সূচি" : "4 Top Bus Operators & Full Departure Timetable"}</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                      <span>📍 {activeDistrictScheduleInfo.districtNameBn} ({activeDistrictScheduleInfo.districtNameEn})</span>
+                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/80 px-2 py-0.5 rounded-lg border border-emerald-200 dark:border-emerald-800 font-mono">
+                        {activeDistrictScheduleInfo.divisionBn} বিভাগ
+                      </span>
+                    </h3>
+                    <div className="text-xs text-zinc-600 dark:text-zinc-400 flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5">
+                      <span>🛣️ দূরত্ব: <strong className="text-emerald-700 dark:text-emerald-400 font-mono">{activeDistrictScheduleInfo.distanceKm} কিমি</strong></span>
+                      <span>⏱️ আনুমানিক যাত্রা সময়: <strong className="text-emerald-700 dark:text-emerald-400">{activeDistrictScheduleInfo.estTravelTimeBn}</strong></span>
+                      <span>🏢 ঢাকার প্রধান কাউন্টার হাব: <strong className="text-zinc-800 dark:text-zinc-200">{activeDistrictScheduleInfo.popularBoardingDhaka}</strong></span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedDistrictSchedule("");
+                      if (search === activeDistrictScheduleInfo.districtNameBn || search === activeDistrictScheduleInfo.districtNameEn) {
+                        setSearch("");
+                      }
+                    }}
+                    className="self-start sm:self-auto text-xs font-bold text-zinc-500 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all cursor-pointer shadow-2xs"
+                  >
+                    <X className="h-4 w-4" />
+                    <span>বন্ধ করুন</span>
+                  </button>
+                </div>
+
+                {/* The 4 Bus Companies Responsive Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {activeDistrictScheduleInfo.companies.map((comp, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-sm hover:shadow-lg transition-all p-4 flex flex-col justify-between space-y-4 relative overflow-hidden group"
+                    >
+                      {/* Top operator color accent */}
+                      <div className={`absolute top-0 inset-x-0 h-1.5 ${comp.badgeColor}`} />
+
+                      <div className="space-y-3">
+                        {/* Company Badge & Title */}
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="space-y-0.5">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                              অপারেটর #{idx + 1}
+                            </span>
+                            <h4 className="text-base font-black text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                              {comp.nameBn}
+                            </h4>
+                            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block font-mono">
+                              {comp.nameEn}
+                            </span>
+                          </div>
+                          <span className="text-xs font-black font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-lg shrink-0">
+                            {comp.fareRangeBn}
+                          </span>
+                        </div>
+
+                        {/* Coach Type Badge */}
+                        <div className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5">
+                          <span>🚌</span>
+                          <span className="truncate">{comp.busTypeBn}</span>
+                        </div>
+
+                        {/* Departure Schedules (Morning, Afternoon, Evening, Night) */}
+                        <div className="space-y-2 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+                          <span className="text-[10px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+                            <Clock className="h-3 w-3 text-emerald-600" />
+                            <span>ছাড়ার সময়সূচি (Departure Times):</span>
+                          </span>
+
+                          {/* 🌅 Morning */}
+                          <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40 p-2 space-y-1">
+                            <div className="text-[10px] font-black text-amber-800 dark:text-amber-300 flex items-center justify-between">
+                              <span>🌅 সকাল (Morning)</span>
+                              <span className="text-[9px] opacity-70 font-normal">৪টি ট্রিপ</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1 font-mono font-bold text-[11px] text-zinc-800 dark:text-zinc-200">
+                              {comp.schedules.morning.map((t, tIdx) => (
+                                <span key={tIdx} className="bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shadow-2xs border border-amber-200/60 dark:border-zinc-700">
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* ☀️ Afternoon */}
+                          <div className="rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/60 dark:border-sky-900/40 p-2 space-y-1">
+                            <div className="text-[10px] font-black text-sky-800 dark:text-sky-300 flex items-center justify-between">
+                              <span>☀️ দুপুর (Afternoon)</span>
+                              <span className="text-[9px] opacity-70 font-normal">৪টি ট্রিপ</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1 font-mono font-bold text-[11px] text-zinc-800 dark:text-zinc-200">
+                              {comp.schedules.afternoon.map((t, tIdx) => (
+                                <span key={tIdx} className="bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shadow-2xs border border-sky-200/60 dark:border-zinc-700">
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* 🌇 Evening */}
+                          <div className="rounded-xl bg-orange-50/70 dark:bg-orange-950/30 border border-orange-200/60 dark:border-orange-900/40 p-2 space-y-1">
+                            <div className="text-[10px] font-black text-orange-800 dark:text-orange-300 flex items-center justify-between">
+                              <span>🌇 সন্ধ্যা (Evening)</span>
+                              <span className="text-[9px] opacity-70 font-normal">৪টি ট্রিপ</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1 font-mono font-bold text-[11px] text-zinc-800 dark:text-zinc-200">
+                              {comp.schedules.evening.map((t, tIdx) => (
+                                <span key={tIdx} className="bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shadow-2xs border border-orange-200/60 dark:border-zinc-700">
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* 🌙 Night */}
+                          <div className="rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/60 dark:border-purple-900/40 p-2 space-y-1">
+                            <div className="text-[10px] font-black text-purple-800 dark:text-purple-300 flex items-center justify-between">
+                              <span>🌙 রাত (Night)</span>
+                              <span className="text-[9px] opacity-70 font-normal">৪টি ট্রিপ</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1 font-mono font-bold text-[11px] text-zinc-800 dark:text-zinc-200">
+                              {comp.schedules.night.map((t, tIdx) => (
+                                <span key={tIdx} className="bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shadow-2xs border border-purple-200/60 dark:border-zinc-700">
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Boarding Counter Location */}
+                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 space-y-0.5">
+                          <span className="font-bold text-zinc-700 dark:text-zinc-300 block">কাউন্টার হাব:</span>
+                          <p className="truncate text-xs font-semibold text-zinc-800 dark:text-zinc-200">{comp.counterAddressBn}</p>
+                        </div>
+                      </div>
+
+                      {/* Action Helpline & Live Radar Button */}
+                      <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+                        <a
+                          href={`tel:${comp.counterHelpline}`}
+                          className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2 transition-all shadow-xs cursor-pointer"
+                        >
+                          <Phone className="h-3.5 w-3.5" />
+                          <span>কাউন্টারে কল: {comp.counterHelpline}</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedOperatorFilter(comp.operatorCode);
+                            setSelectedCityFilter(activeDistrictScheduleInfo.districtNameBn);
+                          }}
+                          className="w-full text-center text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer py-1"
+                        >
+                          এই বাসের হাইওয়ে লাইভ ট্র্যাকিং দেখুন ↓
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-emerald-300/80 dark:border-emerald-800/60 bg-emerald-50/30 dark:bg-emerald-950/20 p-3 text-xs text-zinc-600 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-base">💡</span>
+                  <span>
+                    <strong>টিপস:</strong> সার্চ বক্সে যেকোনো জেলার নাম লিখুন (যেমন: <span className="text-emerald-600 dark:text-emerald-400 font-bold underline cursor-pointer" onClick={() => setSearch("কক্সবাজার")}>কক্সবাজার</span>, <span className="text-emerald-600 dark:text-emerald-400 font-bold underline cursor-pointer" onClick={() => setSearch("সিলেট")}>সিলেট</span>, <span className="text-emerald-600 dark:text-emerald-400 font-bold underline cursor-pointer" onClick={() => setSearch("রংপুর")}>রংপুর</span>, <span className="text-emerald-600 dark:text-emerald-400 font-bold underline cursor-pointer" onClick={() => setSearch("বগুড়া")}>বগুড়া</span>, <span className="text-emerald-600 dark:text-emerald-400 font-bold underline cursor-pointer" onClick={() => setSearch("খুলনা")}>খুলনা</span>) — সাথে সাথে ৪টি বাস কোম্পানি ও ছাড়ার পূর্ণাঙ্গ শিডিউল চলে আসবে।
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedDistrictSchedule("কক্সবাজার");
+                    setSearch("কক্সবাজার");
+                  }}
+                  className="shrink-0 text-emerald-700 dark:text-emerald-300 font-bold hover:underline cursor-pointer text-xs"
+                >
+                  কক্সবাজার শিডিউল দেখুন ➔
+                </button>
+              </div>
+            )}
 
             {/* ROW 3: TIMELY DEPARTURE RADAR PILLS (সুসজ্জিত ও পরিচ্ছন্ন টাইমলাইন) */}
             <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-2">

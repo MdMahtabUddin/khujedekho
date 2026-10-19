@@ -5,6 +5,7 @@ import { additionalDhakaPlacesPart2 } from "./expandedPlacesPart2";
 import { dhakaCtgSylhetCivic500 } from "./dhakaCtgSylhetCivic500";
 import { allDivisionsCivic800 } from "./allDivisionsCivic800";
 import { dhakaCtgSylhetDistrictsPlaces } from "./dhakaCtgSylhetDistrictsPlaces";
+import { twentyEightDistricts50Places } from "./twentyEightDistricts50Places";
 
 export interface SeedDataPayload {
   businesses: Business[];
@@ -2502,6 +2503,7 @@ export function buildSeedDatabase(): SeedDataPayload {
     ...dhakaCtgSylhetCivic500,
     ...allDivisionsCivic800,
     ...dhakaCtgSylhetDistrictsPlaces,
+    ...twentyEightDistricts50Places,
   ];
 
   // Generate opening hours for the 500 civic places
@@ -2552,6 +2554,30 @@ export function buildSeedDatabase(): SeedDataPayload {
 
   // Generate opening hours for the 24 new districts civic places
   for (const place of dhakaCtgSylhetDistrictsPlaces) {
+    if (
+      place.categoryId === "cat-hospital" ||
+      place.categoryId === "cat-police" ||
+      place.categoryId === "cat-fire" ||
+      place.categoryId === "cat-pharmacy"
+    ) {
+      openingHours.push(...generate24x7Hours(place.id));
+    } else if (place.categoryId === "cat-heritage" || place.categoryId === "cat-place") {
+      openingHours.push(...generateParkHours(place.id));
+    } else if (place.categoryId === "cat-govt") {
+      openingHours.push(...generateOfficeHours(place.id));
+    } else {
+      openingHours.push(
+        ...generateWeeklyHours(place.id, {
+          weekdays: { open: "10:00", close: "21:00" },
+          friday: { open: "14:00", close: "21:30", note: "Jummah prayer break" },
+          saturday: { open: "10:00", close: "21:30" },
+        })
+      );
+    }
+  }
+
+  // Generate opening hours for twentyEightDistricts50Places (50+ places per district)
+  for (const place of twentyEightDistricts50Places) {
     if (
       place.categoryId === "cat-hospital" ||
       place.categoryId === "cat-police" ||
