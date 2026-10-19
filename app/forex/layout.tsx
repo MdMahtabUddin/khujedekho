@@ -61,7 +61,7 @@ const forexJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "বাংলাদেশ বৈদেশিক মুদ্রা লাইভ রেট মনিটর",
       "serviceType": "Foreign Exchange Currency Rate Tracking",
       "provider": {

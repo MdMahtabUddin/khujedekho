@@ -68,7 +68,7 @@ const gasWaterJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "ঢাকা ওয়াসা ও তিতাস গ্যাস নাগরিক সেবা ট্র্যাকার",
       "serviceType": "Public Utility Services (Water & Gas)",
       "provider": {

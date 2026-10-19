@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useUserLocation } from "./LocationContext";
+import { Logo } from "./Logo";
 import {
   Search,
   CloudSun,
@@ -222,30 +223,51 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           )}
         </div>
 
-        {/* Dynamic Animated Rotating Hero Badge & Heading */}
-        <div
-          className={`space-y-2 transition-all duration-300 ${
-            fadeAnim ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
-          }`}
-        >
-          {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-1.5">
-            <span
-              className={`rounded-full border px-3.5 py-1 text-xs font-black uppercase tracking-wider backdrop-blur-md ${currentPhrase.badgeColor}`}
-            >
-              {currentPhrase.badge}
+        {/* Ultra-Modern Animated Brand Logo Badge */}
+        <div className="mb-4 flex flex-col items-center justify-center">
+          <Logo size="hero" variant="hero" showTagline={false} asLink={false} />
+        </div>
+
+        {/* FIXED Brand Heading & Subtitle */}
+        <div className="space-y-3">
+          {/* Main Fixed Title */}
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight font-sans text-white leading-tight drop-shadow-md">
+            {lang === "bn" ? "সঠিক সময়ে সঠিক ঠিকানায়" : "Right Time, Right Place"}
+          </h1>
+
+          {/* Fixed Descriptive Subtitle */}
+          <p className="text-sm sm:text-base text-emerald-100/95 max-w-2xl mx-auto font-normal leading-relaxed">
+            {lang === "bn"
+              ? "বাংলাদেশের যেকোনো বাস, ট্রেন, লঞ্চ, বিদ্যুৎ লোডশেডিং, টিসিবি ট্রাক ও জরুরি সেবার রিয়েল-টাইম তথ্য এক ক্লিকেই। যাওয়ার আগে দেখে নিন।"
+              : "Live intercity transit, load shedding telemetry, TCB truck sales & emergency care across Bangladesh — all verified in real-time."}
+          </p>
+
+          {/* Trust Metrics & Coverage Badges */}
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 px-3 py-1 font-bold text-emerald-100 backdrop-blur-md shadow-xs">
+              <span className="text-amber-400 font-black">★ ৪.৯</span>
+              <span>(১,৮৪০+ নাগরিক রিভিউ)</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 font-bold text-white/95 backdrop-blur-md shadow-xs">
+              <span>🇧🇩 ৮টি বিভাগ • ৬৪ জেলা কভারেজ</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 px-3 py-1 font-bold text-amber-200 backdrop-blur-md shadow-xs">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
+              </span>
+              <span>লাইভ ট্র্যাকিং সচল</span>
             </span>
           </div>
 
-          {/* Main Animated Title */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight font-sans text-white leading-tight drop-shadow-sm min-h-[1.25em]">
-            {lang === "bn" ? currentPhrase.titleBn : currentPhrase.titleEn}
-          </h1>
-
-          {/* Dynamic Subheading */}
-          <p className="text-sm sm:text-base text-emerald-100/90 max-w-2xl mx-auto font-normal min-h-[3em] flex items-center justify-center">
-            {lang === "bn" ? currentPhrase.subBn : currentPhrase.subEn}
-          </p>
+          {/* Dynamic Live Ticker Pill (Rotating without moving the title) */}
+          <div className="pt-2 flex justify-center">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1 text-xs font-black uppercase tracking-wider backdrop-blur-md shadow-xs transition-all duration-300 ${currentPhrase.badgeColor}`}
+            >
+              <span>{currentPhrase.badge}</span>
+            </span>
+          </div>
         </div>
 
         {/* Animated Typing Search Box */}

@@ -68,7 +68,7 @@ const tollsJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "বাংলাদেশ জাতীয় সেতু ও এক্সপ্রেসওয়ে টোল তথ্য সেবা",
       "serviceType": "Highway Toll Infrastructure & Rate Index",
       "provider": {

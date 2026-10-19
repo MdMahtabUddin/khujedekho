@@ -57,7 +57,7 @@ const marketHolidaysJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "ঢাকা শপিং মল ও মার্কেট সাপ্তাহিক ছুটি নির্দেশিকা",
       "serviceType": "Shopping Mall Operating Schedule & Weekly Closures",
       "provider": {

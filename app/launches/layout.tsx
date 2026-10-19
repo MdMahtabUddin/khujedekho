@@ -59,7 +59,7 @@ const launchJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "নৌপথ লঞ্চ সার্ভিস ও ফেরিঘাট ট্র্যাকিং",
       "serviceType": "Waterway Transit & Ferry Queue Information",
       "provider": {

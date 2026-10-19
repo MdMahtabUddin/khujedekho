@@ -57,7 +57,7 @@ const metroJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "ঢাকা মেট্রোরেল এমআরটি লাইন-৬ সেবা",
       "serviceType": "Mass Rapid Transit Subway Information",
       "provider": {

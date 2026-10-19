@@ -63,7 +63,7 @@ const liveTrackingJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "বাংলাদেশ সেন্ট্রাল লাইভ ট্রানজিট ও ট্রাফিক মনিটরিং নেটওয়ার্ক",
       "serviceType": "Public Live Transit Information Network",
       "provider": {

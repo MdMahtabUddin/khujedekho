@@ -55,7 +55,7 @@ const marketJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "দৈনিক নিত্যপ্রয়োজনীয় কাঁচাবাজার দরদাম সেবা",
       "serviceType": "Daily Commodity Retail Price Index",
       "provider": {

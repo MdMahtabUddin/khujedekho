@@ -52,7 +52,7 @@ const bloodJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "বাংলাদেশ জরুরি ব্লাড ব্যাংক ও রক্তদাতা নেটওয়ার্ক",
       "serviceType": "Blood Donation & Bank Coordination Directory",
       "provider": {

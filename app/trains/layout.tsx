@@ -63,7 +63,7 @@ const trainJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "বাংলাদেশ রেলওয়ে সেবা ও ট্রেন ট্র্যাকিং",
       "serviceType": "Public Railway Transit Information",
       "provider": {

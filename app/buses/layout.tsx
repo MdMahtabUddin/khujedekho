@@ -77,18 +77,6 @@ const busJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
-      "name": "বাংলাদেশ এক্সপ্রেস বাস ট্রানজিট, হাইওয়ে ট্র্যাকিং ও টোল তথ্য সেবা",
-      "serviceType": "Public Transit & Highway Toll Information",
-      "provider": {
-        "@type": "Organization",
-        "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
-      },
-      "areaServed": "Bangladesh",
-      "description": "গ্রিন লাইন, হানিফ, সোহাগ, শ্যামলী সহ সকল দূরপাল্লার বাসের লাইভ শিডিউল, আপ ও ডাউন ট্র্যাকিং এবং টোল প্লাজা কিউ।",
-    },
-    {
       "@type": "FAQPage",
       "mainEntity": [
         {

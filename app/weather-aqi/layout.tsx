@@ -53,7 +53,7 @@ const weatherJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "ঢাকা ও বাংলাদেশ আবহাওয়া ও বায়ুমান পর্যবেক্ষণ",
       "serviceType": "Air Quality & Weather Environmental Observation",
       "provider": {

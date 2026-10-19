@@ -57,7 +57,7 @@ const flightJsonLd = {
       ],
     },
     {
-      "@type": "CivicService",
+      "@type": "Service",
       "name": "বাংলাদেশ বিমানবন্দর ও ফ্লাইট ট্র্যাকিং সেবা",
       "serviceType": "Airport Flight Information Display",
       "provider": {
