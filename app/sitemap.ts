@@ -180,12 +180,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   let businessUrls: MetadataRoute.Sitemap = [];
   try {
     const businesses = db.getBusinesses();
-    businessUrls = businesses.map((b) => ({
-      url: `${baseUrl}/business/${b.slug}`,
-      lastModified: new Date(b.updatedAt || Date.now()),
-      changeFrequency: "daily",
-      priority: b.verified ? 0.85 : 0.75,
-    }));
+    businessUrls = businesses
+      .filter((b) => Boolean(b && b.slug))
+      .map((b) => {
+        const cleanSlug = encodeURIComponent(
+          String(b.slug).trim().toLowerCase().replace(/\s+/g, "-")
+        );
+        return {
+          url: `${baseUrl}/business/${cleanSlug}`,
+          lastModified: new Date(b.updatedAt || Date.now()),
+          changeFrequency: "daily",
+          priority: b.verified ? 0.85 : 0.75,
+        };
+      });
   } catch (err) {
     console.error("Error generating business URLs for sitemap:", err);
   }
