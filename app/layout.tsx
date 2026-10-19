@@ -8,6 +8,8 @@ import { LocationProvider } from "@/components/LocationContext";
 import { Navbar } from "@/components/Navbar";
 import { MobileNav } from "@/components/MobileNav";
 import { Logo } from "@/components/Logo";
+import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
+import { ViralShareWidget } from "@/components/ViralShareWidget";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -212,9 +214,11 @@ export default function RootLayout({
         <LanguageProvider>
           <AuthProvider>
             <LocationProvider>
+              <PwaInstallPrompt />
               <Navbar />
               <main className="flex-1 pb-20 md:pb-12">{children}</main>
               <MobileNav />
+              <ViralShareWidget />
             </LocationProvider>
 
             {/* Desktop Elevated Directory Footer */}

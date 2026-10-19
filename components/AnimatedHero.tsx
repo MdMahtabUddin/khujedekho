@@ -38,6 +38,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [activePhraseIndex, setActivePhraseIndex] = useState(0);
   const [fadeAnim, setFadeAnim] = useState(true);
 
@@ -139,6 +140,17 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
     { labelBn: "🚚 টিসিবি ট্রাক সেল", query: "TCB" },
     { labelBn: "💱 ডলার রেট", query: "Forex" },
     { labelBn: "🏥 জরুরি হাসপাতাল", query: "Hospital" },
+  ];
+
+  const TRENDING_CORRIDORS = [
+    { label: "🚌 ঢাকা ➔ কক্সবাজার বাস শিডিউল ও ভাড়া", href: "/buses" },
+    { label: "🚆 ঢাকা ➔ চট্টগ্রাম ট্রেন টিকিট ও শিডিউল", href: "/trains" },
+    { label: "⚡ আজকের লোডশেডিং শিডিউল (ডেসকো/ডিপিডিসি)", href: "/electricity" },
+    { label: "🏥 ঢাকা, চট্টগ্রাম ও সিলেট জেলা হাসপাতাল", href: "/hospitals" },
+    { label: "🚇 মেট্রোরেল সময় ও ভাড়া চার্ট", href: "/metro" },
+    { label: "🚚 টিসিবি ট্রাক সেল আজকের লোকেশন", href: "/tcb-trucks" },
+    { label: "🩸 জরুরি রক্তদাতা ও ব্লাড ব্যাংক", href: "/blood" },
+    { label: "🚑 জরুরি অ্যাম্বুলেন্স ডিসপ্যাচ হাব", href: "/ambulance" },
   ];
 
   // 1. Rotating Headline Timer
@@ -271,8 +283,8 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           </div>
         </div>
 
-        {/* Animated Typing Search Box */}
-        <form onSubmit={handleSearch} className="mt-5 max-w-2xl mx-auto">
+        {/* Animated Typing Search Box with Auto-Suggestions */}
+        <form onSubmit={handleSearch} className="mt-5 max-w-2xl mx-auto relative">
           <div className="relative flex items-center shadow-2xl rounded-2xl bg-white p-1.5 focus-within:ring-4 focus-within:ring-emerald-400/50 transition-all border border-emerald-300/40">
             <div className="pl-3.5 text-zinc-400">
               <Search className="h-5 w-5 text-emerald-600 animate-pulse" />
@@ -280,6 +292,8 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
             <input
               type="text"
               value={searchQuery}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={searchQuery ? "" : `${placeholderText}|`}
               className="w-full bg-transparent px-3 py-3 text-sm sm:text-base text-zinc-900 placeholder-zinc-400 focus:outline-hidden font-medium"
@@ -291,6 +305,41 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               <span>{t.search}</span>
             </button>
           </div>
+
+          {/* Dynamic Auto-Suggestions Dropdown */}
+          {isSearchFocused && (
+            <div className="absolute top-full left-0 right-0 mt-2 z-40 rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl border border-zinc-200 dark:border-zinc-800 p-3 text-left animate-in fade-in duration-150">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-100 dark:border-zinc-800">
+                <span className="text-[11px] font-black uppercase text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                  <Sparkles className="h-3 w-3" />
+                  <span>জনপ্রিয় ও ট্রেন্ডিং সার্ভিস (এক ক্লিকে তথ্য)</span>
+                </span>
+                <span className="text-[10px] text-zinc-400 font-semibold">
+                  ক্লিক করলেই সরাসরি পেজে যান
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {TRENDING_CORRIDORS.filter(
+                  (c) =>
+                    !searchQuery ||
+                    c.label.toLowerCase().includes(searchQuery.toLowerCase())
+                ).map((item, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      router.push(item.href);
+                    }}
+                    className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 transition-colors text-left"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-zinc-400 shrink-0 ml-1" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </form>
 
         {/* Quick Search Suggestions */}
