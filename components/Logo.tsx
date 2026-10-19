@@ -1,4 +1,4 @@
-// components/Logo.tsx - International Standard Monogram & Vector Brand Identity for KhujeDekho
+// components/Logo.tsx - Modern Animated Brand Identity for KhujeDekho (No 'K', Pure Discovery Beacon)
 "use client";
 
 import React from "react";
@@ -50,22 +50,22 @@ export function Logo({
   const isWhite = variant === "white";
 
   const content = (
-    <div className={`group flex items-center gap-2.5 sm:gap-3 ${className}`}>
+    <div className={`group flex items-center gap-2.5 sm:gap-3.5 ${className}`}>
       {/* ========================================================================= */}
-      {/* 1. DYNAMIC MONOGRAM EMBLEM (STYLED ENGLISH LETTER 'K' + RADAR & BEACON) */}
+      {/* 1. MODERN ANIMATED DISCOVERY BEACON EMBLEM (NO 'K' - PURE GEO OPTICS)    */}
       {/* ========================================================================= */}
       <div
-        className={`relative flex ${iconSizes[size]} shrink-0 items-center justify-center p-[2px] bg-gradient-to-tr from-emerald-500 via-teal-400 to-amber-300 shadow-lg shadow-emerald-600/25 group-hover:scale-105 group-hover:shadow-emerald-500/40 transition-all duration-300`}
+        className={`relative flex ${iconSizes[size]} shrink-0 items-center justify-center p-[2px] bg-gradient-to-tr from-emerald-500 via-teal-400 to-cyan-400 shadow-lg shadow-emerald-600/25 group-hover:scale-105 group-hover:shadow-emerald-500/40 transition-all duration-300`}
       >
         {/* Ambient Ring Glow */}
-        <div className="absolute -inset-0.5 rounded-[inherit] bg-gradient-to-tr from-emerald-500 via-cyan-400 to-amber-300 opacity-40 group-hover:opacity-85 blur-xs transition-opacity animate-pulse" />
+        <div className="absolute -inset-0.5 rounded-[inherit] bg-gradient-to-tr from-emerald-500 via-cyan-400 to-amber-300 opacity-40 group-hover:opacity-90 blur-xs transition-opacity animate-pulse" />
 
         {/* Inner Glassmorphic Frame */}
         <div className="relative z-10 flex h-full w-full items-center justify-center rounded-[inherit] bg-gradient-to-br from-emerald-950 via-teal-950 to-zinc-950 overflow-hidden">
-          {/* Subtle Radar Sweep Rotation Beam */}
-          <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_0_300deg,rgba(52,211,153,0.35)_360deg)] animate-[spin_4s_linear_infinite] pointer-events-none" />
+          {/* Rotating Conic Radar Sweep */}
+          <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_0_280deg,rgba(52,211,153,0.45)_360deg)] animate-[spin_3.5s_linear_infinite] pointer-events-none" />
 
-          {/* Precision SVG Monogram Mark based on English letter 'K' */}
+          {/* Precision SVG Vector Mark (Compass Navigation Star + Real-time Radar Pulse) */}
           <svg
             viewBox="0 0 48 48"
             fill="none"
@@ -73,75 +73,109 @@ export function Logo({
             className="h-full w-full relative z-10 p-1"
           >
             <defs>
-              {/* Vertical Pillar Gradient */}
-              <linearGradient id="k-stem-grad" x1="10" y1="8" x2="16" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="60%" stopColor="#A7F3D0" />
-                <stop offset="100%" stopColor="#34D399" />
-              </linearGradient>
-
-              {/* Upper Compass Arrow Arm Gradient */}
-              <linearGradient id="k-arm-grad" x1="16" y1="22" x2="36" y2="9" gradientUnits="userSpaceOnUse">
+              {/* Outer Optics Ring Gradient */}
+              <linearGradient id="lens-ring-grad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#34D399" />
+                <stop offset="50%" stopColor="#22D3EE" />
                 <stop offset="100%" stopColor="#38BDF8" />
               </linearGradient>
 
-              {/* Lower Transit Route Leg Gradient */}
-              <linearGradient id="k-leg-grad" x1="16" y1="24" x2="36" y2="39" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#10B981" />
-                <stop offset="100%" stopColor="#06B6D4" />
+              {/* Upper Prism Facet Gradient */}
+              <linearGradient id="prism-up-grad" x1="24" y1="8" x2="34" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="40%" stopColor="#6EE7B7" />
+                <stop offset="100%" stopColor="#10B981" />
               </linearGradient>
 
-              {/* Center Radar Beacon Glow */}
-              <radialGradient id="k-glow-core" cx="20" cy="24" r="10" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.8" />
+              {/* Lower Prism Facet Gradient */}
+              <linearGradient id="prism-down-grad" x1="14" y1="20" x2="24" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#059669" />
+                <stop offset="60%" stopColor="#0891B2" />
+                <stop offset="100%" stopColor="#0284C7" />
+              </linearGradient>
+
+              {/* Center Radar Beacon Core Glow */}
+              <radialGradient id="core-glow" cx="24" cy="24" r="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.9" />
+                <stop offset="60%" stopColor="#F59E0B" stopOpacity="0.25" />
                 <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
               </radialGradient>
             </defs>
 
-            {/* Ambient Beacon Radar Wave */}
-            <circle cx="20" cy="24" r="12" fill="url(#k-glow-core)" />
+            {/* 1. Concentric Background Radar Wave */}
+            <circle cx="24" cy="24" r="14" fill="url(#core-glow)" />
 
-            {/* 1. Letter 'K' Vertical Stem (Precision Pillar) */}
-            <rect x="10" y="9" width="6" height="30" rx="3" fill="url(#k-stem-grad)" />
-
-            {/* Map Pin Locator Dot on top of stem */}
-            <circle cx="13" cy="12" r="1.5" fill="#FFFFFF" />
-
-            {/* 2. Letter 'K' Upper Arrow Arm (Upward Compass Arrow toward Discovery) */}
-            <path
-              d="M16 23L30 10C31.5 8.7 34 9.7 34 11.7V16.5C34 17.5 33.5 18.4 32.7 19L22.5 27L16 23Z"
-              fill="url(#k-arm-grad)"
-              className="drop-shadow-sm"
-            />
-
-            {/* 3. Letter 'K' Lower Leg (Transit Route Anchor) */}
-            <path
-              d="M17 25L30.5 37.2C31.8 38.3 34 37.4 34 35.7V31C34 30 33.5 29.1 32.7 28.5L23.5 21L17 25Z"
-              fill="url(#k-leg-grad)"
-              className="drop-shadow-sm"
-            />
-
-            {/* 4. Center Junction Live Radar Beacon */}
-            <circle cx="20" cy="24" r="4.2" fill="#042F2E" stroke="#34D399" strokeWidth="1.2" />
-            <circle cx="20" cy="24" r="2.4" fill="#F59E0B" />
-            <circle cx="20" cy="24" r="3.4" stroke="#FBBF24" strokeWidth="0.6" strokeDasharray="1.5 1" />
-
-            {/* 5. Discovery Sparkle Star */}
+            {/* 2. Outer Precision Ring with Dashed Measurement Track */}
             <circle
-              cx="34"
-              cy="10"
-              r="1.8"
+              cx="24"
+              cy="24"
+              r="17"
+              stroke="url(#lens-ring-grad)"
+              strokeWidth="1.2"
+              strokeDasharray="2 2"
+              className="opacity-70 animate-[spin_20s_linear_infinite]"
+            />
+
+            {/* 3. Cardinal Precision Navigation Markers (N, S, E, W) */}
+            <circle cx="24" cy="5" r="1.5" fill="#34D399" />
+            <circle cx="43" cy="24" r="1.5" fill="#22D3EE" />
+            <circle cx="24" cy="43" r="1.5" fill="#38BDF8" />
+            <circle cx="5" cy="24" r="1.5" fill="#34D399" />
+
+            {/* 4. Modern Geometric Compass Diamond (North-South Discovery Beacon) */}
+            {/* North Prism Blade */}
+            <path
+              d="M24 9L31 23L24 25L17 23Z"
+              fill="url(#prism-up-grad)"
+              className="drop-shadow-sm"
+            />
+            {/* South Prism Blade */}
+            <path
+              d="M24 39L17 25L24 23L31 25Z"
+              fill="url(#prism-down-grad)"
+              className="drop-shadow-sm"
+            />
+
+            {/* East-West Horizontal Wings */}
+            <path
+              d="M9 24L23 18L24 24L23 30Z"
+              fill="#0D9488"
+              className="opacity-80"
+            />
+            <path
+              d="M39 24L25 18L24 24L25 30Z"
+              fill="#0284C7"
+              className="opacity-80"
+            />
+
+            {/* 5. Center Real-time Live Beacon Pulse Core */}
+            <circle cx="24" cy="24" r="5" fill="#042F2E" stroke="#34D399" strokeWidth="1.2" />
+            <circle cx="24" cy="24" r="2.8" fill="#F59E0B" />
+            <circle
+              cx="24"
+              cy="24"
+              r="7"
+              stroke="#FBBF24"
+              strokeWidth="0.8"
+              strokeDasharray="2 1.5"
+              className="animate-[spin_6s_linear_infinite]"
+            />
+
+            {/* 6. Dynamic Discovery Sparkle */}
+            <circle
+              cx="35"
+              cy="11"
+              r="2"
               fill="#FEF08A"
               className="animate-ping"
-              style={{ animationDuration: "3s" }}
+              style={{ animationDuration: "2.5s" }}
             />
           </svg>
         </div>
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. UNIFIED FIXED BRAND WORDMARK: "KhujeDekho" (ENGLISH LETTERING)         */}
+      {/* 2. MODERN BRAND WORDMARK: "KhujeDekho" (CRISP MODERN GEOMETRIC TYPOGRAPHY)*/}
       {/* ========================================================================= */}
       {!iconOnly && (
         <div className="flex flex-col text-left">
@@ -158,7 +192,7 @@ export function Logo({
               Khuje
             </span>
 
-            {/* "Dekho" with Radiant Modern Gradient */}
+            {/* "Dekho" with Radiant Modern Cyan-Emerald Gradient */}
             <span
               className={
                 isHero
@@ -187,11 +221,11 @@ export function Logo({
           </div>
 
           {/* ========================================================================= */}
-          {/* 3. FIXED UNIFIED TAGLINE: "Right Time, Right Place • সঠিক সময়ে সঠিক ঠিকানায়" */}
+          {/* 3. UNIFIED TAGLINE: "Right Time, Right Place • সঠিক সময়ে সঠিক ঠিকানায়"   */}
           {/* ========================================================================= */}
           {showTagline && (
             <div
-              className={`flex items-center gap-1.5 pt-1 ${taglineSizes[size]} font-semibold leading-none ${
+              className={`hidden sm:flex items-center gap-1.5 pt-1 ${taglineSizes[size]} font-semibold leading-none ${
                 isHero || isWhite
                   ? "text-emerald-200/90"
                   : "text-emerald-700 dark:text-emerald-400"

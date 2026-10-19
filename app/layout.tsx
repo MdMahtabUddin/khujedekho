@@ -237,7 +237,7 @@ export default function RootLayout({
                     <div className="pt-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
                         <span>🇧🇩</span>
-                        <span>৮টি বিভাগ • ৬৪ জেলা কভারেজ</span>
+                        <span>২৮টি জেলা লাইভ • বাকি জেলাগুলো আসছে</span>
                       </span>
                     </div>
                   </div>

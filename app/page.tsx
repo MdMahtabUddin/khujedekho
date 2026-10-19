@@ -39,6 +39,8 @@ export default function HomePage() {
   const router = useRouter();
 
   const [selectedDivision, setSelectedDivision] = useState("");
+  const [selectedDistrict, setSelectedDistrict] = useState("");
+  const [allDistricts, setAllDistricts] = useState<any[]>([]);
   const [nearbyTab, setNearbyTab] = useState<string>("all");
   const [visibleCount, setVisibleCount] = useState<number>(12);
   const [businesses, setBusinesses] = useState<any[]>([]);
@@ -72,12 +74,29 @@ export default function HomePage() {
     { id: "heritage", nameBn: "ঘোরার স্থান ও পর্যটন", nameEn: "Tourist & Spots", icon: <Landmark className="h-3.5 w-3.5" /> },
   ];
 
+  // Load districts metadata for instant quick chips
+  useEffect(() => {
+    async function loadLocations() {
+      try {
+        const res = await fetch("/api/locations");
+        if (res.ok) {
+          const d = await res.json();
+          setAllDistricts(d.districts || []);
+        }
+      } catch (err) {
+        console.error("Failed to load locations", err);
+      }
+    }
+    loadLocations();
+  }, []);
+
   useEffect(() => {
     async function loadBusinesses() {
       setLoading(true);
       try {
         const queryParams = new URLSearchParams();
         if (selectedDivision) queryParams.set("division", selectedDivision);
+        if (selectedDistrict) queryParams.set("district", selectedDistrict);
         if (userLocation) {
           queryParams.set("lat", userLocation.latitude.toString());
           queryParams.set("lng", userLocation.longitude.toString());
@@ -107,7 +126,7 @@ export default function HomePage() {
     }
 
     loadBusinesses();
-  }, [selectedDivision, userLocation]);
+  }, [selectedDivision, selectedDistrict, userLocation]);
 
   const getFilteredNearby = () => {
     if (nearbyTab === "all") return businesses;
@@ -188,6 +207,7 @@ export default function HomePage() {
                 key={div.id}
                 onClick={() => {
                   setSelectedDivision(div.id);
+                  setSelectedDistrict("");
                   setVisibleCount(12);
                 }}
                 className={`rounded-full px-3 py-1 text-xs font-bold transition-all shrink-0 ${
@@ -201,6 +221,46 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+
+        {/* Dynamic District Sub-Filters (When Division is selected) */}
+        {selectedDivision && (
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-2.5 mb-3 scrollbar-none text-xs">
+            <span className="font-bold text-zinc-500 dark:text-zinc-400 shrink-0 text-[11px] mr-1">
+              {lang === "bn" ? "জেলা নির্বাচন:" : "Select District:"}
+            </span>
+            <button
+              onClick={() => {
+                setSelectedDistrict("");
+                setVisibleCount(12);
+              }}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all shrink-0 ${
+                selectedDistrict === ""
+                  ? "bg-emerald-600 text-white shadow-2xs"
+                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+              }`}
+            >
+              {lang === "bn" ? "সকল জেলা" : "All Districts"}
+            </button>
+            {allDistricts
+              .filter((d) => d.divisionId === selectedDivision)
+              .map((dist) => (
+                <button
+                  key={dist.id}
+                  onClick={() => {
+                    setSelectedDistrict(dist.id);
+                    setVisibleCount(12);
+                  }}
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all shrink-0 ${
+                    selectedDistrict === dist.id
+                      ? "bg-emerald-600 text-white shadow-xs"
+                      : "bg-emerald-50/70 text-emerald-800 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300"
+                  }`}
+                >
+                  {lang === "bn" ? dist.banglaName : dist.name}
+                </button>
+              ))}
+          </div>
+        )}
 
         {/* Clean Segmented Category Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none mb-6">
@@ -255,7 +315,13 @@ export default function HomePage() {
               )}
 
               <Link
-                href={`/search${selectedDivision ? `?division=${selectedDivision}` : ""}`}
+                href={`/search${
+                  selectedDivision
+                    ? `?division=${selectedDivision}${selectedDistrict ? `&district=${selectedDistrict}` : ""}`
+                    : selectedDistrict
+                    ? `?district=${selectedDistrict}`
+                    : ""
+                }`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors"
               >
                 <span>{lang === "bn" ? `সবগুলো প্রতিষ্ঠান ও তালিকা দেখুন (${stats.total}+ টি)` : `View All Places (${stats.total}+)`}</span>

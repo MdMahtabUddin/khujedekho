@@ -236,6 +236,24 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           )}
         </div>
 
+        {/* Modern Animated Beta Version Notice Banner */}
+        <div className="mb-3.5 flex justify-center">
+          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-950/80 border border-emerald-400/40 px-3.5 sm:px-4 py-1.5 text-xs text-white backdrop-blur-md shadow-lg shadow-emerald-950/30 hover:border-amber-300/60 transition-all">
+            <span className="flex h-2 w-2 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+            </span>
+            <span className="font-black uppercase tracking-wider text-amber-300 text-[10px] sm:text-xs bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-300/40">
+              BETA VERSION
+            </span>
+            <span className="text-emerald-100 text-[11px] sm:text-xs font-semibold">
+              {lang === "bn"
+                ? "ঢাকা, চট্টগ্রাম ও সিলেট বিভাগের ২৮টি জেলা লাইভ • বাকি জেলাগুলো খুব শীঘ্রই যুক্ত হচ্ছে"
+                : "Dhaka, Chattogram & Sylhet (28 districts live) • All remaining districts rolling out soon"}
+            </span>
+          </div>
+        </div>
+
         {/* Ultra-Modern Animated Brand Logo Badge */}
         <div className="mb-4 flex flex-col items-center justify-center">
           <Logo size="hero" variant="hero" showTagline={false} asLink={false} />
@@ -262,7 +280,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               <span>(১,৮৪০+ নাগরিক রিভিউ)</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 font-bold text-white/95 backdrop-blur-md shadow-xs">
-              <span>🇧🇩 ৮টি বিভাগ • ৬৪ জেলা কভারেজ</span>
+              <span>🇧🇩 ২৮টি জেলা লাইভ • বাকি জেলাগুলো আসছে</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 px-3 py-1 font-bold text-amber-200 backdrop-blur-md shadow-xs">
               <span className="relative flex h-2 w-2">
