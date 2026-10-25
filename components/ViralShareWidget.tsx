@@ -76,14 +76,14 @@ export function ViralShareWidget() {
       <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40">
         <button
           onClick={() => {
-            if (typeof navigator !== "undefined" && "share" in navigator && window.innerWidth < 640) {
+            if (typeof navigator !== "undefined" && "share" in navigator) {
               shareNative();
             } else {
               setIsOpen(true);
             }
           }}
-          className="group relative flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-4 py-2.5 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all border border-emerald-400/40 backdrop-blur-md"
-          aria-label="শেয়ার করুন"
+          className="group relative flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-4 py-2.5 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all border border-emerald-400/40 backdrop-blur-md cursor-pointer"
+          aria-label="জনস্বার্থে শেয়ার করুন"
         >
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75" />
@@ -92,10 +92,7 @@ export function ViralShareWidget() {
 
           <Share2 className="h-4 w-4 text-emerald-100 group-hover:rotate-12 transition-transform" />
           <span className="text-xs font-black tracking-tight whitespace-nowrap">
-            বন্ধুদের শেয়ার করুন
-          </span>
-          <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full font-bold">
-            🚀 ভাইরাল
+            📢 জনস্বার্থে শেয়ার করুন
           </span>
         </button>
       </div>

@@ -10,6 +10,7 @@ import { MobileNav } from "@/components/MobileNav";
 import { Logo } from "@/components/Logo";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { ViralShareWidget } from "@/components/ViralShareWidget";
+import { PwaRegister } from "@/components/PwaRegister";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -203,6 +204,40 @@ const jsonLdWebSite = {
         "availableLanguage": ["Bengali", "English"],
       },
     },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://khujedekho.vercel.app/#localbusiness",
+      "name": "KhujeDekho (খুঁজে দেখো) - বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক ডিরেক্টরি",
+      "url": "https://khujedekho.vercel.app/",
+      "telephone": "+880-999",
+      "priceRange": "Free",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dhaka",
+        "addressCountry": "BD"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 23.8103,
+        "longitude": 90.4125
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ]
+    },
   ],
 };
 
@@ -220,6 +255,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-zinc-50/50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 overflow-x-hidden w-full max-w-full">
+        <PwaRegister />
         <LanguageProvider>
           <AuthProvider>
             <LocationProvider>
@@ -317,8 +353,15 @@ export default function RootLayout({
                   </div>
                 </div>
 
+                {/* Legal & Civic Information Disclaimer */}
+                <div className="mt-8 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 p-4 border border-zinc-200/70 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  <p>
+                    <strong className="text-zinc-900 dark:text-zinc-200">⚖️ নাগরিক সতর্কতা ও তথ্য বিষয়ক দায়মুক্তি (Legal Disclaimer):</strong> KhujeDekho (খুঁজে দেখো) একটি উন্মুক্ত নাগরিক সেবা ও তথ্য নির্দেশিকা প্ল্যাটফর্ম। এখানে প্রদর্শিত জরুরি টেলিফোন নম্বর, অ্যাম্বুলেন্স, হাসপাতাল ও আইসিইউ বেড সংক্রান্ত তথ্য, ডাক্তার তালিকা, বিদ্যুৎ লোডশেডিং শিডিউল, গণপরিবহনের ভাড়া ও সরকারি ফি বিভিন্ন সরকারি গেজেট, ওপেন ডাটা ও কমিউনিটি সূত্রে সংগৃহীত। অত্যন্ত জরুরি বা জীবনরক্ষাকারী পরিস্থিতিতে সংশ্লিষ্ট হাসপাতাল, থানা বা <strong>জাতীয় জরুরি হেল্পলাইন ৯৯৯ (999)</strong>-এ সরাসরি ফোন করে যাচাই করার জন্য বিশেষভাবে অনুরোধ করা হচ্ছে।
+                  </p>
+                </div>
+
                 {/* Sub-footer Bar */}
-                <div className="mt-10 border-t border-zinc-100 dark:border-zinc-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+                <div className="mt-8 border-t border-zinc-100 dark:border-zinc-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
                   <p>© 2026 KhujeDekho (খুঁজে দেখো). All rights reserved. Made with ❤️ for Bangladesh.</p>
                   <div className="flex items-center gap-4">
                     <a href="/add-business" className="hover:text-emerald-600 dark:hover:text-emerald-400">দোকান যোগ করুন</a>

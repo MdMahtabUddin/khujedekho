@@ -1,11 +1,15 @@
 {
   "name": "KhujeDekho (খুঁজে দেখো) - সঠিক সময়ে সঠিক ঠিকানায়",
   "short_name": "KhujeDekho",
-  "description": "সঠিক সময়ে সঠিক ঠিকানায় — বাংলাদেশের দোকান, প্রতিষ্ঠান ও জরুরি সেবার লাইভ সময়সূচি।",
+  "id": "khujedekho-app-bd",
+  "description": "সঠিক সময়ে সঠিক ঠিকানায় — বাংলাদেশের দোকান, প্রতিষ্ঠান ও জরুরি সেবার লাইভ সময়সূচি ও অফলাইন হেল্পলাইন।",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#059669",
+  "categories": ["utilities", "travel", "navigation", "lifestyle"],
   "icons": [
     {
       "src": "/logo-icon.svg",
@@ -16,7 +20,31 @@
     {
       "src": "/logo-app-icon.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "জরুরি হাসপাতাল ও আইসিইউ",
+      "short_name": "হাসপাতাল",
+      "description": "কাছের ২৪/৭ হাসপাতাল ও জরুরি হেল্পলাইন",
+      "url": "/hospitals",
+      "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "বাস ও মেট্রোরেল রুট",
+      "short_name": "বাস রুট",
+      "description": "ঢাকার বাসের রুট ও মেট্রোরেল শিডিউল",
+      "url": "/buses",
+      "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "আজ কোন মার্কেট বন্ধ?",
+      "short_name": "মার্কেট ছুটি",
+      "description": "ঢাকার মার্কেটের সাপ্তাহিক ছুটির দিন",
+      "url": "/market-holidays",
+      "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
     }
   ]
 }

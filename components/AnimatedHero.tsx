@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useUserLocation } from "./LocationContext";
 import { Logo } from "./Logo";
+import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
   Search,
   CloudSun,
@@ -36,6 +37,39 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   const { lang, t } = useLanguage();
   const { userLocation, locationName } = useUserLocation();
   const router = useRouter();
+
+  // Dynamic Live Telemetry state (Weather & Prayer Times via Open-Meteo & Aladhan API)
+  const [telemetry, setTelemetry] = useState<{
+    weatherText: string;
+    prayerText: string;
+    weatherSource?: string;
+    prayerSource?: string;
+  }>({
+    weatherText: "ঢাকা: ৩৩°C রৌদ্রোজ্জ্বল",
+    prayerText: "🕌 আসর: ৩:০০ PM • মাগরিব: ৫:২৪ PM",
+  });
+
+  useEffect(() => {
+    async function loadTelemetry() {
+      try {
+        const res = await fetch("/api/live-header-telemetry");
+        if (res.ok) {
+          const d = await res.json();
+          if (d?.weather && d?.prayer) {
+            setTelemetry({
+              weatherText: `ঢাকা: ${d.weather.tempBn} ${d.weather.conditionBn}`,
+              prayerText: d.prayer.displaySummaryBn,
+              weatherSource: d.weather.source,
+              prayerSource: d.prayer.source,
+            });
+          }
+        }
+      } catch (err) {
+        // Fallback gracefully
+      }
+    }
+    loadTelemetry();
+  }, []);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -217,13 +251,19 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       <div className="relative mx-auto max-w-4xl text-center z-10">
         {/* Top Integrated Status Strip */}
         <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs text-emerald-100 backdrop-blur-md mb-5 shadow-xs">
-          <span className="inline-flex items-center gap-1 font-semibold">
+          <span
+            className="inline-flex items-center gap-1 font-semibold cursor-default"
+            title={telemetry.weatherSource || "Open-Meteo লাইভ আবহাওয়া"}
+          >
             <CloudSun className="h-3.5 w-3.5 text-amber-300 animate-pulse" />
-            <span>ঢাকা: ২৯°C রৌদ্রোজ্জ্বল</span>
+            <span>{telemetry.weatherText}</span>
           </span>
           <span className="text-white/40">•</span>
-          <span className="font-semibold text-emerald-200">
-            🕌 আসর: ৪:১৫ PM • মাগরিব: ৫:৩৫ PM
+          <span
+            className="font-semibold text-emerald-200 cursor-default"
+            title={telemetry.prayerSource || "Aladhan ইসলামিক একাডেমি করাচি মেথড"}
+          >
+            {telemetry.prayerText}
           </span>
           {userLocation && (
             <>
@@ -411,12 +451,12 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         {/* Metrics Counter Bar */}
         <div className="mt-6 grid grid-cols-3 gap-2 border-t border-emerald-700/50 pt-5 text-center max-w-md mx-auto">
           <div>
-            <p className="text-lg sm:text-2xl font-black text-white">{stats.total}+</p>
+            <p className="text-lg sm:text-2xl font-black text-white">{toBnDigit(stats.total || 2700)}+</p>
             <p className="text-[10px] sm:text-xs text-emerald-200">প্রতিষ্ঠান তালিকাভুক্ত</p>
           </div>
           <div>
             <p className="text-lg sm:text-2xl font-black text-emerald-300 animate-pulse">
-              {stats.openNow || 48}+
+              {toBnDigit(stats.openNow || 48)}+
             </p>
             <p className="text-[10px] sm:text-xs text-emerald-200">এখন খোলা রয়েছে</p>
           </div>

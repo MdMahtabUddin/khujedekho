@@ -216,8 +216,23 @@ function SearchPageContent() {
         {/* Status Badges Row */}
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3 text-xs dark:border-zinc-800">
           <span className="font-semibold text-zinc-500 mr-1">
-            {lang === "bn" ? "স্ট্যাটাস:" : "Status:"}
+            {lang === "bn" ? "ফিল্টার:" : "Filter:"}
           </span>
+          <button
+            type="button"
+            onClick={() => {
+              if (!userLocation) detectLocation();
+              setSort(sort === "distance" ? "relevance" : "distance");
+            }}
+            className={`rounded-full px-3 py-1 font-bold transition-all flex items-center gap-1 cursor-pointer ${
+              sort === "distance"
+                ? "bg-emerald-600 text-white shadow-xs scale-102"
+                : "bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:border-emerald-700 dark:text-emerald-300"
+            }`}
+          >
+            <Navigation className="h-3 w-3" />
+            <span>{lang === "bn" ? "📍 কাছাকাছি প্রতিষ্ঠান (GPS)" : "📍 Nearby Places"}</span>
+          </button>
           <button
             onClick={() => setOpenStatus(openStatus === "open" ? "" : "open")}
             className={`rounded-full px-3 py-1 font-semibold transition-colors ${

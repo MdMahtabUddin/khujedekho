@@ -265,6 +265,32 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const DB_FILE = path.join(DATA_DIR, "kholaache.json");
 
 let memoryStore: DatabaseStore | null = null;
+let openingHoursIndex: Map<string, OpeningHourSlot[]> | null = null;
+let specialHoursIndex: Map<string, SpecialHour[]> | null = null;
+
+function rebuildIndices(store: DatabaseStore) {
+  const ohMap = new Map<string, OpeningHourSlot[]>();
+  for (const slot of store.openingHours) {
+    let list = ohMap.get(slot.businessId);
+    if (!list) {
+      list = [];
+      ohMap.set(slot.businessId, list);
+    }
+    list.push(slot);
+  }
+  openingHoursIndex = ohMap;
+
+  const shMap = new Map<string, SpecialHour[]>();
+  for (const sh of store.specialHours) {
+    let list = shMap.get(sh.businessId);
+    if (!list) {
+      list = [];
+      shMap.set(sh.businessId, list);
+    }
+    list.push(sh);
+  }
+  specialHoursIndex = shMap;
+}
 
 function initStore(): DatabaseStore {
   if (memoryStore) return memoryStore;
@@ -327,6 +353,7 @@ function initStore(): DatabaseStore {
         loaded.guestVotes = [];
       }
       memoryStore = loaded;
+      rebuildIndices(memoryStore);
       saveStore();
       return memoryStore;
     }
@@ -355,6 +382,7 @@ function initStore(): DatabaseStore {
     guestVotes: [],
   };
 
+  rebuildIndices(memoryStore);
   saveStore();
   return memoryStore;
 }
@@ -454,12 +482,16 @@ export const db = {
 
   // --- OPENING HOURS ---
   getOpeningHours: (businessId: string): OpeningHourSlot[] => {
-    return initStore().openingHours.filter((oh) => oh.businessId === businessId);
+    initStore();
+    return openingHoursIndex?.get(businessId) || [];
   },
   saveOpeningHours: (businessId: string, slots: OpeningHourSlot[]): OpeningHourSlot[] => {
     const store = initStore();
     store.openingHours = store.openingHours.filter((oh) => oh.businessId !== businessId);
     store.openingHours.push(...slots);
+    if (openingHoursIndex) {
+      openingHoursIndex.set(businessId, slots);
+    }
     db.updateBusiness(businessId, { updatedAt: new Date().toISOString() });
     saveStore();
     return slots;
@@ -467,11 +499,17 @@ export const db = {
 
   // --- SPECIAL HOURS ---
   getSpecialHours: (businessId: string): SpecialHour[] => {
-    return initStore().specialHours.filter((sh) => sh.businessId === businessId);
+    initStore();
+    return specialHoursIndex?.get(businessId) || [];
   },
   addSpecialHour: (special: SpecialHour): SpecialHour => {
     const store = initStore();
     store.specialHours.push(special);
+    if (specialHoursIndex) {
+      const list = specialHoursIndex.get(special.businessId) || [];
+      list.push(special);
+      specialHoursIndex.set(special.businessId, list);
+    }
     saveStore();
     return special;
   },
@@ -479,6 +517,9 @@ export const db = {
     const store = initStore();
     const before = store.specialHours.length;
     store.specialHours = store.specialHours.filter((sh) => sh.id !== id);
+    if (specialHoursIndex) {
+      rebuildIndices(store);
+    }
     saveStore();
     return store.specialHours.length < before;
   },

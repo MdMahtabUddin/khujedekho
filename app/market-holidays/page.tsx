@@ -17,24 +17,27 @@ import {
   Search,
   Sparkles,
   AlertCircle,
+  CheckCircle2,
 } from "lucide-react";
+import { getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
 
 export default function MarketHolidaysPage() {
   const { lang } = useLanguage();
   const [selectedDay, setSelectedDay] = useState<string>("all");
   const [search, setSearch] = useState("");
-  const [todayNameBn, setTodayNameBn] = useState("মঙ্গলবার");
-
-  const banglaDays = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+  const [todayNameBn, setTodayNameBn] = useState<string>("রবিবার");
+  const [formattedDateBn, setFormattedDateBn] = useState<string>("");
 
   useEffect(() => {
-    const dayIdx = new Date().getDay(); // 0 is Sunday
-    setTodayNameBn(banglaDays[dayIdx]);
+    const info = getDhakaDayInfo();
+    setTodayNameBn(info.dayBn);
+    setFormattedDateBn(info.formattedDateBn);
   }, []);
 
   const filteredMarkets = DHAKA_MARKET_HOLIDAYS.filter((m) => {
     if (selectedDay === "today" && m.offDayBn !== todayNameBn) return false;
-    if (selectedDay !== "all" && selectedDay !== "today" && m.offDayBn !== selectedDay) return false;
+    if (selectedDay === "today_open" && m.offDayBn === todayNameBn) return false;
+    if (selectedDay !== "all" && selectedDay !== "today" && selectedDay !== "today_open" && m.offDayBn !== selectedDay) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
       return (
@@ -73,10 +76,15 @@ export default function MarketHolidaysPage() {
           </div>
 
           {/* Today Banner */}
-          <div className="mt-5 flex items-center gap-2 rounded-2xl bg-indigo-50 border border-indigo-200/80 p-3 text-xs text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-900">
-            <span className="font-black text-sm">📅</span>
-            <span>
-              আজ <strong>{todayNameBn}</strong>। নিচে আজকের বন্ধ মার্কেটগুলো দেখতে <strong>"আজকে বন্ধ"</strong> বাটনে ক্লিক করুন।
+          <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl bg-indigo-50 border border-indigo-200/80 p-3 text-xs text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-900">
+            <div className="flex items-center gap-2">
+              <span className="font-black text-sm">📅</span>
+              <span>
+                <strong>{formattedDateBn || `আজ ${todayNameBn}`}</strong>। নিচে আজকের বন্ধ বা খোলা মার্কেটগুলো এক ক্লিকে ফিল্টার করুন।
+              </span>
+            </div>
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-indigo-200/70 dark:bg-indigo-900 text-indigo-950 dark:text-indigo-100 px-2.5 py-0.5 text-[11px] font-bold">
+              ঢাকা সময় (Asia/Dhaka) লাইভ
             </span>
           </div>
 
@@ -97,11 +105,14 @@ export default function MarketHolidaysPage() {
               {[
                 { id: "all", label: "সকল মার্কেট" },
                 { id: "today", label: `🔴 আজকে বন্ধ (${todayNameBn})` },
+                { id: "today_open", label: `🟢 আজকে খোলা` },
+                { id: "রবিবার", label: "রবিবার বন্ধ" },
+                { id: "সোমবার", label: "সোমবার বন্ধ" },
                 { id: "মঙ্গলবার", label: "মঙ্গলবার বন্ধ" },
                 { id: "বুধবার", label: "বুধবার বন্ধ" },
                 { id: "বৃহস্পতিবার", label: "বৃহস্পতিবার বন্ধ" },
-                { id: "রবিবার", label: "রবিবার বন্ধ" },
                 { id: "শুক্রবার", label: "শুক্রবার বন্ধ" },
+                { id: "শনিবার", label: "শনিবার বন্ধ" },
               ].map((btn) => (
                 <button
                   key={btn.id}

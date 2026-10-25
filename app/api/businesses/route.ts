@@ -5,11 +5,13 @@ import { getBusinessStatus } from "@/lib/openingHours";
 import { getCurrentUser } from "@/lib/auth";
 import { Business, OpeningHourSlot } from "@/lib/types";
 import { calculateDistanceKm } from "@/lib/geo";
+import { parseMultiScriptQuery, matchesMultiScript } from "@/lib/searchHelper";
 
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const q = (searchParams.get("q") || "").trim().toLowerCase();
+    const searchIntent = q ? parseMultiScriptQuery(q) : null;
     const category = searchParams.get("category") || "";
     const division = searchParams.get("division") || "";
     const district = searchParams.get("district") || "";
@@ -65,8 +67,8 @@ export async function GET(req: Request) {
         return false;
       }
 
-      // Keyword query
-      if (q) {
+      // Multi-script Fuzzy Query (Bangla + English + Banglish)
+      if (searchIntent && searchIntent.cleanQuery) {
         const cat = catMap.get(b.categoryId);
         const ar = areaMap.get(b.areaId);
         const dist = distMap.get(b.districtId);
@@ -84,13 +86,11 @@ export async function GET(req: Request) {
           ar?.banglaName || "",
           dist?.name || "",
           dist?.banglaName || "",
-        ]
-          .join(" ")
-          .toLowerCase();
+        ].join(" ");
 
-        const words = q.split(/\s+/);
-        const matchesAll = words.every((w) => textToSearch.includes(w));
-        if (!matchesAll) return false;
+        if (!matchesMultiScript(textToSearch, searchIntent)) {
+          return false;
+        }
       }
 
       return true;
@@ -120,11 +120,12 @@ export async function GET(req: Request) {
       };
     });
 
-    // Filter by open/closed if requested
+    // Filter by open/closed if requested or detected in search intent
     let finalResults = resultsWithStatus;
-    if (openStatusFilter === "open") {
+    const effectiveOpenFilter = openStatusFilter || (searchIntent?.wantsOpen ? "open" : searchIntent?.wantsClosed ? "closed" : "");
+    if (effectiveOpenFilter === "open") {
       finalResults = finalResults.filter((item) => item.liveStatus.isOpen);
-    } else if (openStatusFilter === "closed") {
+    } else if (effectiveOpenFilter === "closed") {
       finalResults = finalResults.filter((item) => !item.liveStatus.isOpen);
     }
 
