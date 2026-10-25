@@ -372,13 +372,32 @@ export interface MarketStatusSummary {
   areaBn: string;
   offDayBn: string;
   halfDayOffBn?: string;
+  famousForBn?: string;
+  specialtyBn?: string;
+  popularReasonBn?: string;
+  categoryTagBn?: string;
+  parkingInfoBn: string;
+  rickshawFareBn: string;
+  smartAlternativeBn: string;
+  openTimeBn?: string;
+  closeTimeBn?: string;
   isClosedToday: boolean;
   isHalfDayToday: boolean;
   statusBadge: string;
   statusColor: string;
+  googleMapsQuery?: string;
 }
 
 import { DHAKA_MARKET_HOLIDAYS } from "./bangladeshTransitData";
+
+export function isFridayJummahBreakNow(): boolean {
+  const dhakaNow = getDhakaNow();
+  if (dhakaNow.getDay() !== 5) return false;
+  const hour = dhakaNow.getHours();
+  const min = dhakaNow.getMinutes();
+  const totalMin = hour * 60 + min;
+  return totalMin >= 12 * 60 + 30 && totalMin <= 14 * 60 + 30; // 12:30 PM to 2:30 PM
+}
 
 export const DHAKA_MARKETS_MASTER: Array<{
   nameBn: string;
@@ -390,44 +409,80 @@ export const DHAKA_MARKETS_MASTER: Array<{
   specialtyBn?: string;
   popularReasonBn?: string;
   categoryTagBn?: string;
-}> = DHAKA_MARKET_HOLIDAYS.map((m) => ({
-  nameBn: m.marketNameBn,
-  nameEn: m.marketNameEn,
-  areaBn: m.areaBn,
-  offDayBn: m.offDayBn,
-  halfDayOffBn: m.halfDayBn || "",
-  famousForBn: m.famousForBn,
-  specialtyBn: m.specialtyBn || "",
-  popularReasonBn: m.popularReasonBn || "",
-  categoryTagBn: m.categoryTagBn || "",
-}));
+  parkingInfoBn: string;
+  rickshawFareBn: string;
+  smartAlternativeBn: string;
+  openTimeBn: string;
+  closeTimeBn: string;
+  googleMapsQuery: string;
+}> = DHAKA_MARKET_HOLIDAYS.map((m) => {
+  const isMall = m.marketNameBn.includes("বসুন্ধরা") || m.marketNameBn.includes("যমুনা") || m.marketNameBn.includes("সীমান্ত");
+  const hasParking = isMall || m.marketNameBn.includes("মাল্টিপ্ল্যান") || m.marketNameBn.includes("ইস্টার্ন");
+
+  const parkingInfoBn = hasParking
+    ? "🅿️ আন্ডারগ্রাউন্ড কার ও বাইক পার্কিং আছে"
+    : "⚠️ পার্কিং সুবিধা সীমিত / রাস্তায় পে-পার্কিং";
+
+  let rickshawFareBn = "রিকশা ভাড়া: নিকটস্থ মোড় থেকে ১৫ – ২৫ ৳";
+  if (m.areaBn.includes("পান্থপথ")) rickshawFareBn = "রিকশা ভাড়া: কারওয়ান বাজার মেট্রো থেকে ২০-২৫ ৳";
+  else if (m.areaBn.includes("কুড়িল")) rickshawFareBn = "রিকশা ভাড়া: কুড়িল বিশ্বরোড বাসস্ট্যান্ড থেকে ২০-৩০ ৳";
+  else if (m.areaBn.includes("নিউমার্কেট") || m.areaBn.includes("এলিফ্যান্ট")) rickshawFareBn = "রিকশা ভাড়া: সায়েন্সল্যাব মোড় থেকে ১৫-২০ ৳";
+  else if (m.areaBn.includes("ধানমন্ডি")) rickshawFareBn = "রিকশা ভাড়া: জিগাতলা বা ২৭ নম্বর থেকে ২০ ৳";
+  else if (m.areaBn.includes("মিরপুর")) rickshawFareBn = "রিকশা ভাড়া: মিরপুর ১০ মেট্রো স্টেশন থেকে ২০-২৫ ৳";
+  else if (m.areaBn.includes("উত্তরা")) rickshawFareBn = "রিকশা ভাড়া: উত্তরা সেন্টার মেট্রো থেকে ২০-৩০ ৳";
+
+  const smartAlternativeBn = m.marketNameBn.includes("বসুন্ধরা")
+    ? "💡 বিকল্প: আজ এটি বন্ধ থাকলে যমুনা ফিউচার পার্ক অথবা সীমান্ত সম্ভার খোলা আছে।"
+    : "💡 বিকল্প: আজ এটি বন্ধ থাকলেও এখন বসুন্ধরা সিটি / যমুনা ফিউচার পার্ক খোলা আছে।";
+
+  return {
+    nameBn: m.marketNameBn,
+    nameEn: m.marketNameEn,
+    areaBn: m.areaBn,
+    offDayBn: m.offDayBn,
+    halfDayOffBn: m.halfDayBn || "",
+    famousForBn: m.famousForBn,
+    specialtyBn: m.specialtyBn || "",
+    popularReasonBn: m.popularReasonBn || "",
+    categoryTagBn: m.categoryTagBn || "",
+    parkingInfoBn,
+    rickshawFareBn,
+    smartAlternativeBn,
+    openTimeBn: m.openTimeBn || "সকাল ১০:০০",
+    closeTimeBn: m.closeTimeBn || "রাত ৮:৩০",
+    googleMapsQuery: m.googleMapsQuery || m.marketNameBn,
+  };
+});
 
 /**
- * Returns dynamic market open/closed status for today
+ * Returns dynamic market open/closed status for today (Reliable substring day matching)
  */
 export function getDhakaMarketsToday(customDayBn?: string): {
   closedMarkets: MarketStatusSummary[];
   halfDayMarkets: MarketStatusSummary[];
   openMarkets: MarketStatusSummary[];
   todayDayBn: string;
+  isJummahBreak: boolean;
 } {
   const dayInfo = getDhakaDayInfo();
   const todayDayBn = customDayBn || dayInfo.dayBn;
+  const isJummahBreak = isFridayJummahBreakNow();
 
   const closedMarkets: MarketStatusSummary[] = [];
   const halfDayMarkets: MarketStatusSummary[] = [];
   const openMarkets: MarketStatusSummary[] = [];
 
   for (const m of DHAKA_MARKETS_MASTER) {
-    const isClosed = m.offDayBn === todayDayBn;
-    const isHalfDay = m.halfDayOffBn === todayDayBn;
+    // Robust substring match for days so "রবিবার" matches "রবিবার (পূর্ণদিবস)" or "রবিবার ও সোমবার"
+    const isClosed = m.offDayBn.includes(todayDayBn);
+    const isHalfDay = !!(m.halfDayOffBn && m.halfDayOffBn.includes(todayDayBn));
 
-    let statusBadge = "🟢 খোলা আছে";
-    let statusColor = "bg-emerald-100 text-emerald-800 border-emerald-300";
+    let statusBadge = "🟢 আজ খোলা";
+    let statusColor = "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
 
     if (isClosed) {
-      statusBadge = "🔴 আজ সাপ্তাহিক বন্ধ";
-      statusColor = "bg-rose-100 text-rose-800 border-rose-300";
+      statusBadge = "🔴 আজ পূর্ণদিবস বন্ধ";
+      statusColor = "bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800";
       closedMarkets.push({
         ...m,
         isClosedToday: true,
@@ -436,8 +491,8 @@ export function getDhakaMarketsToday(customDayBn?: string): {
         statusColor,
       });
     } else if (isHalfDay) {
-      statusBadge = "🟡 দুপুর ২টা পর্যন্ত খোলা";
-      statusColor = "bg-amber-100 text-amber-800 border-amber-300";
+      statusBadge = "🟡 আজ অর্ধদিবস খোলা";
+      statusColor = "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800";
       halfDayMarkets.push({
         ...m,
         isClosedToday: false,
@@ -450,8 +505,10 @@ export function getDhakaMarketsToday(customDayBn?: string): {
         ...m,
         isClosedToday: false,
         isHalfDayToday: false,
-        statusBadge,
-        statusColor,
+        statusBadge: isJummahBreak ? "🕌 জুমার বিরতি" : statusBadge,
+        statusColor: isJummahBreak
+          ? "bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800"
+          : statusColor,
       });
     }
   }
@@ -461,5 +518,6 @@ export function getDhakaMarketsToday(customDayBn?: string): {
     halfDayMarkets,
     openMarkets,
     todayDayBn,
+    isJummahBreak,
   };
 }

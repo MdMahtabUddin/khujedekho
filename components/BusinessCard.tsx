@@ -26,6 +26,7 @@ import {
   ThumbsDown,
   PhoneCall,
   Map,
+  MessageCircle,
 } from "lucide-react";
 
 interface BusinessCardProps {
@@ -243,19 +244,19 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
           </div>
         </div>
 
-        {/* One-Tap Emergency / Quick Action Buttons */}
-        <div className="mt-3.5 flex items-center gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+        {/* 3 Quick Action Buttons: Call, Map, WhatsApp Share */}
+        <div className="mt-3.5 flex items-center gap-1.5 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           {(business.phone || isEmergency) && (
             <a
               href={`tel:${business.phone || "999"}`}
-              className={`inline-flex items-center justify-center gap-1.5 flex-1 rounded-xl py-2 px-3 text-xs font-bold transition-all shadow-xs active:scale-95 ${
+              className={`inline-flex items-center justify-center gap-1 flex-1 rounded-xl py-2 px-2 text-[11px] font-bold transition-all shadow-xs active:scale-95 ${
                 isEmergency
                   ? "bg-rose-600 hover:bg-rose-700 text-white"
                   : "bg-emerald-600 hover:bg-emerald-700 text-white"
               }`}
             >
-              <PhoneCall className="h-3.5 w-3.5" />
-              <span>{lang === "bn" ? "📞 কল করুন" : "Call Now"}</span>
+              <PhoneCall className="h-3 w-3" />
+              <span>{lang === "bn" ? "কল" : "Call"}</span>
             </a>
           )}
 
@@ -270,10 +271,23 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
             }
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 flex-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 py-2 px-3 text-xs font-bold transition-all active:scale-95"
+            className="inline-flex items-center justify-center gap-1 flex-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 py-2 px-2 text-[11px] font-bold transition-all active:scale-95"
           >
-            <Map className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{lang === "bn" ? "🗺️ ম্যাপস" : "Maps"}</span>
+            <Map className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+            <span>{lang === "bn" ? "ম্যাপ" : "Map"}</span>
+          </a>
+
+          <a
+            href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+              `📍 ${displayName} (${displayAddress || ""})\n🕒 খোলার সময়সূচি ও লাইভ স্ট্যাটাস দেখুন:\n👉 https://khujedekho.vercel.app/business/${business.slug}`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1 flex-1 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 py-2 px-2 text-[11px] font-bold transition-all active:scale-95"
+            title="হোয়াটসঅ্যাপে শেয়ার করুন"
+          >
+            <MessageCircle className="h-3 w-3 text-emerald-600" />
+            <span>{lang === "bn" ? "হোয়াটসঅ্যাপ" : "WhatsApp"}</span>
           </a>
         </div>
 

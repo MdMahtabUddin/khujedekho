@@ -7,10 +7,13 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { useUserLocation } from "@/components/LocationContext";
 import { BusinessCard } from "@/components/BusinessCard";
-import { PublicReactionSection } from "@/components/PublicReactionSection";
-import { CityLiveHub } from "@/components/CityLiveHub";
-import { CivicDirectoryCards } from "@/components/CivicDirectoryCards";
 import { AnimatedHero } from "@/components/AnimatedHero";
+import { DhakaLiveAlertTicker } from "@/components/DhakaLiveAlertTicker";
+import { TodayMarketScheduleSection } from "@/components/TodayMarketScheduleSection";
+import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
+import { HealthcarePricingSection } from "@/components/HealthcarePricingSection";
+import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools";
+import { PublicReactionSection } from "@/components/PublicReactionSection";
 import {
   Search,
   MapPin,
@@ -32,6 +35,8 @@ import {
   Building2,
   Pill,
   Calendar,
+  Moon,
+  UtensilsCrossed,
 } from "lucide-react";
 import {
   getDhakaDayInfo,
@@ -241,6 +246,46 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
     liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪/৭ জরুরি উদ্ধার ও অগ্নিনির্বাপণ", banglaReason: "সবসময় খোলা" },
   },
   {
+    id: "biz-nazirabazar-night-food",
+    name: "Nazirabazar Night Food Street",
+    banglaName: "নাজিরাবাজার নাইট ফুড স্ট্রিট ও হাজী বিরিয়ানি",
+    slug: "nazirabazar-night-food-street",
+    categoryId: "cat-restaurant",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-old-dhaka",
+    address: "Nazirabazar, Bangshal, Old Dhaka",
+    banglaAddress: "নাজিরাবাজার, বংশাল, পুরান ঢাকা",
+    latitude: 23.7188,
+    longitude: 90.4035,
+    phone: "01711-223344",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-restaurant", name: "Night Food & Dining", banglaName: "খাবার ও নাইট স্পট", slug: "restaurant" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "রাতভর খোলা (সকাল ৬টা পর্যন্ত)", banglaReason: "নাইট ফুড হাব সচল" },
+  },
+  {
+    id: "biz-chankharpul-night-food",
+    name: "Chankharpul Night Food Hub & Mama Biryani",
+    banglaName: "চানখারপুল মামা বিরিয়ানি ও নাইট ক্যাফে",
+    slug: "chankharpul-night-food-mama-biryani",
+    categoryId: "cat-restaurant",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-chankharpul",
+    address: "Chankharpul Intersection, Dhaka-1000",
+    banglaAddress: "চানখারপুল মোড়, ঢাকা-১০০০",
+    latitude: 23.7251,
+    longitude: 90.4002,
+    phone: "01722-556677",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-restaurant", name: "Night Food & Dining", banglaName: "খাবার ও নাইট স্পট", slug: "restaurant" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪ ঘণ্টা খোলা ও গভীর রাতের খাবার", banglaReason: "নাইট ফুড হাব সচল" },
+  },
+  {
     id: "biz-hatirjheel",
     name: "Hatirjheel Promenade & Water Taxi",
     banglaName: "হাতিরঝিল লেক ও ওয়াটার ট্যাক্সি",
@@ -294,6 +339,7 @@ export default function HomePage() {
   const [visibleCount, setVisibleCount] = useState<number>(12);
   const [businesses, setBusinesses] = useState<any[]>(POPULAR_FALLBACK_LISTINGS);
   const [loading, setLoading] = useState(false);
+  const [isNightMode, setIsNightMode] = useState(false);
   const [stats, setStats] = useState({
     total: 2707,
     openNow: 1850,
@@ -319,8 +365,10 @@ export default function HomePage() {
     { id: "div-mymensingh", nameBn: "ময়মনসিংহ", nameEn: "Mymensingh" },
   ];
 
+  const displayTotal = stats.total > 0 ? stats.total : POPULAR_FALLBACK_LISTINGS.length;
+
   const NEARBY_TABS = [
-    { id: "all", nameBn: `সব প্রতিষ্ঠান (${toBnDigit(stats.total || 2707)}+)`, nameEn: `All Places (${stats.total || 2707}+)`, icon: <Store className="h-3.5 w-3.5" /> },
+    { id: "all", nameBn: `সব প্রতিষ্ঠান (${toBnDigit(displayTotal)}+)`, nameEn: `All Places (${displayTotal}+)`, icon: <Store className="h-3.5 w-3.5" /> },
     { id: "hospital", nameBn: "হাসপাতাল", nameEn: "Hospitals", icon: <Hospital className="h-3.5 w-3.5" /> },
     { id: "pharmacy", nameBn: "ফার্মেসি ও ঔষধ", nameEn: "Pharmacies", icon: <Pill className="h-3.5 w-3.5" /> },
     { id: "shopping", nameBn: "শপিং মল ও মার্কেট", nameEn: "Malls & Shopping", icon: <ShoppingBag className="h-3.5 w-3.5" /> },
@@ -384,24 +432,62 @@ export default function HomePage() {
     loadBusinesses();
   }, [selectedDivision, selectedDistrict, userLocation]);
 
-  const effectiveList = businesses.length > 0 ? businesses : POPULAR_FALLBACK_LISTINGS;
+  const effectiveList = (Array.isArray(businesses) && businesses.length > 0)
+    ? businesses
+    : POPULAR_FALLBACK_LISTINGS;
 
+  // Multi-Category & Night Mode Filter with Guaranteed 12+ Fallback
   const getFilteredNearby = () => {
-    if (nearbyTab === "all") return effectiveList;
+    // 1. NIGHT MODE: Show 24/7 Pharmacies, Hospitals, Police/Fire & Night Food Spots
+    if (isNightMode) {
+      const nightList = effectiveList.filter(
+        (b) =>
+          b.liveStatus?.status === "OPEN_24_7" ||
+          b.categoryId === "cat-hospital" ||
+          b.categoryId === "cat-pharmacy" ||
+          b.categoryId === "cat-police" ||
+          b.categoryId === "cat-fire" ||
+          b.id.includes("night") ||
+          b.slug.includes("night") ||
+          b.slug.includes("chankharpul") ||
+          b.slug.includes("nazirabazar")
+      );
+      if (nightList.length > 0) return nightList;
+      return POPULAR_FALLBACK_LISTINGS.filter(
+        (b) => b.liveStatus?.status === "OPEN_24_7" || b.id.includes("night")
+      );
+    }
+
+    // 2. ALL PLACES: Guaranteed at least 12 items
+    if (nearbyTab === "all") {
+      return effectiveList.length >= 12 ? effectiveList : POPULAR_FALLBACK_LISTINGS;
+    }
+
+    // 3. HOSPITALS
     if (nearbyTab === "hospital") {
-      const filtered = effectiveList.filter((b) => b.categoryId === "cat-hospital");
+      const filtered = effectiveList.filter(
+        (b) => b.categoryId === "cat-hospital" || b.category?.slug === "hospital"
+      );
       return filtered.length > 0 ? filtered : POPULAR_FALLBACK_LISTINGS.filter((b) => b.categoryId === "cat-hospital");
     }
+
+    // 4. PHARMACIES
     if (nearbyTab === "pharmacy") {
-      const filtered = effectiveList.filter((b) => b.categoryId === "cat-pharmacy");
+      const filtered = effectiveList.filter(
+        (b) => b.categoryId === "cat-pharmacy" || b.category?.slug === "pharmacy"
+      );
       return filtered.length > 0 ? filtered : POPULAR_FALLBACK_LISTINGS.filter((b) => b.categoryId === "cat-pharmacy");
     }
+
+    // 5. SHOPPING MALLS & MARKETS
     if (nearbyTab === "shopping") {
       const filtered = effectiveList.filter(
         (b) => b.categoryId === "cat-mall" || b.categoryId === "cat-market"
       );
       return filtered.length > 0 ? filtered : POPULAR_FALLBACK_LISTINGS.filter((b) => b.categoryId === "cat-mall" || b.categoryId === "cat-market");
     }
+
+    // 6. EMERGENCY (POLICE & FIRE & AMBULANCE)
     if (nearbyTab === "emergency") {
       const filtered = effectiveList.filter(
         (b) =>
@@ -411,21 +497,31 @@ export default function HomePage() {
       );
       return filtered.length > 0 ? filtered : POPULAR_FALLBACK_LISTINGS.filter((b) => b.categoryId === "cat-police" || b.categoryId === "cat-fire" || b.categoryId === "cat-hospital");
     }
+
+    // 7. GOVT SERVICES
     if (nearbyTab === "govt") {
-      return effectiveList.filter((b) => b.categoryId === "cat-govt");
+      const filtered = effectiveList.filter((b) => b.categoryId === "cat-govt");
+      return filtered.length > 0 ? filtered : POPULAR_FALLBACK_LISTINGS.slice(0, 6);
     }
+
+    // 8. SERVICE CENTERS
     if (nearbyTab === "service") {
-      return effectiveList.filter(
+      const filtered = effectiveList.filter(
         (b) =>
           b.categoryId === "cat-service" ||
           b.categoryId === "cat-electronics"
       );
+      return filtered.length > 0 ? filtered : POPULAR_FALLBACK_LISTINGS.slice(0, 6);
     }
+
+    // 9. TOURIST & HERITAGE
     if (nearbyTab === "heritage") {
-      return effectiveList.filter(
+      const filtered = effectiveList.filter(
         (b) => b.categoryId === "cat-heritage" || b.categoryId === "cat-place"
       );
+      return filtered.length > 0 ? filtered : POPULAR_FALLBACK_LISTINGS.filter((b) => b.categoryId === "cat-place");
     }
+
     return effectiveList;
   };
 
@@ -433,18 +529,47 @@ export default function HomePage() {
   const openNowCount = businesses.filter((b) => b.liveStatus?.isOpen).length;
 
   return (
-    <div className="flex flex-col gap-8 sm:gap-12">
-      {/* 1. ANIMATED HERO SECTION */}
-      <AnimatedHero stats={{ ...stats, openNow: openNowCount }} />
+    <div className={`flex flex-col gap-8 sm:gap-12 transition-colors duration-500 ${
+      isNightMode ? "bg-zinc-950 text-zinc-100" : ""
+    }`}>
+      {/* 1. TOP UTILITY BAR & LIVE ALERT TICKER (Weather, Prayer Times, Rolling Dhaka Alerts, Night Mode Toggle) */}
+      <DhakaLiveAlertTicker
+        isNightMode={isNightMode}
+        onToggleNightMode={(active) => setIsNightMode(active)}
+      />
 
-      {/* 2. NATIONAL CIVIC & TRANSIT DIRECTORY QUICK HUB */}
-      <CivicDirectoryCards />
+      {/* 2. CLEAN HERO SECTION & SMART SEARCH (1-Line Subtitle, Voice Search, Quick Pills, 8-Icon Grid) */}
+      <AnimatedHero stats={{ ...stats, total: displayTotal, openNow: openNowCount }} />
 
-      {/* 3. UNIFIED CIVIC LIVE HUB & CITY PULSE (24/7 PLACES + FOREX + GOLD + KITCHEN + FUEL + TRAFFIC + GAS-WATER + 999 + NOTICES) */}
-      <CityLiveHub />
+      {/* 3. SECTION 2 — 🛍️ আজ কোন মার্কেট খোলা ও বন্ধ? (Top Priority Position) */}
+      <TodayMarketScheduleSection />
 
-      {/* 4. MAIN EXPLORER: NEARBY BUSINESSES WITH CLEAN CATEGORY TABS */}
+      {/* 4. SECTION 3 — 🚌 যাতায়াত ও ট্রানজিট হাব (4 Clean Interactive Tabs) */}
+      <TransitFourTabsHub />
+
+      {/* 5. SECTION 4 — 🏥 জরুরি স্বাস্থ্যসেবা, লক্ষণ গাইড ও মেডিকেল টেস্ট খরচ ক্যালকুলেটর */}
+      <HealthcarePricingSection />
+
+      {/* 6. SECTION 5 — 🏢 শহরের প্রধান নাগরিক প্রতিষ্ঠান ডিরেক্টরি (Fix Empty State Bug & Action Buttons) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Night Mode Active Banner Notification */}
+        {isNightMode && (
+          <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl bg-indigo-950/80 border border-indigo-500/50 p-3.5 text-xs text-indigo-200 shadow-[0_0_20px_rgba(99,102,241,0.25)]">
+            <div className="flex items-center gap-2">
+              <Moon className="h-4 w-4 text-amber-300 animate-pulse shrink-0" />
+              <span className="font-bold">
+                🌙 রাত জাগা ঢাকা সক্রিয়: শুধুমাত্র ২৪ ঘণ্টা জরুরি হাসপাতাল, মডেল ফার্মেসি, ৯৯৯ থানা ও গভীর রাতের ফুড স্পট প্রদর্শিত হচ্ছে।
+              </span>
+            </div>
+            <button
+              onClick={() => setIsNightMode(false)}
+              className="shrink-0 px-3 py-1 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] transition-all cursor-pointer"
+            >
+              স্বাভাবিক মোডে ফিরুন
+            </button>
+          </div>
+        )}
+
         {/* Dynamic Dhaka Date & Upcoming Government Holiday Live Strip */}
         {dhakaDateInfo && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-emerald-50/90 border border-emerald-200/90 dark:bg-emerald-950/40 dark:border-emerald-800/60 px-4 py-2 text-xs text-emerald-950 dark:text-emerald-200 shadow-2xs">
@@ -501,7 +626,7 @@ export default function HomePage() {
                   setSelectedDistrict("");
                   setVisibleCount(12);
                 }}
-                className={`rounded-full px-3 py-1 text-xs font-bold transition-all shrink-0 ${
+                className={`rounded-full px-3 py-1 text-xs font-bold transition-all shrink-0 cursor-pointer ${
                   selectedDivision === div.id
                     ? "bg-emerald-600 text-white shadow-xs"
                     : "bg-white border border-zinc-200 text-zinc-700 hover:border-emerald-300 dark:bg-zinc-800 dark:border-zinc-750 dark:text-zinc-300"
@@ -524,7 +649,7 @@ export default function HomePage() {
                 setSelectedDistrict("");
                 setVisibleCount(12);
               }}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all shrink-0 ${
+              className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all shrink-0 cursor-pointer ${
                 selectedDistrict === ""
                   ? "bg-emerald-600 text-white shadow-2xs"
                   : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
@@ -541,7 +666,7 @@ export default function HomePage() {
                     setSelectedDistrict(dist.id);
                     setVisibleCount(12);
                   }}
-                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all shrink-0 ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all shrink-0 cursor-pointer ${
                     selectedDistrict === dist.id
                       ? "bg-emerald-600 text-white shadow-xs"
                       : "bg-emerald-50/70 text-emerald-800 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300"
@@ -564,7 +689,7 @@ export default function HomePage() {
                   setNearbyTab(tab.id);
                   setVisibleCount(12);
                 }}
-                className={`flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+                className={`flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                   isActive
                     ? "bg-emerald-600 text-white shadow-xs scale-102"
                     : "bg-white text-zinc-700 border border-zinc-200/90 hover:border-emerald-300 dark:bg-zinc-850 dark:border-zinc-750 dark:text-zinc-300"
@@ -599,7 +724,7 @@ export default function HomePage() {
               {visibleCount < filteredNearby.length && (
                 <button
                   onClick={() => setVisibleCount((prev) => Math.min(prev + 12, filteredNearby.length))}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-emerald-700 active:scale-95 transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-emerald-700 active:scale-95 transition-all cursor-pointer"
                 >
                   <span>{lang === "bn" ? `আরও ১২টি প্রতিষ্ঠান দেখুন (+১২)` : "Load More Places (+12)"}</span>
                 </button>
@@ -615,7 +740,7 @@ export default function HomePage() {
                 }`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors"
               >
-                <span>{lang === "bn" ? `সবগুলো প্রতিষ্ঠান ও তালিকা দেখুন (${stats.total}+ টি)` : `View All Places (${stats.total}+)`}</span>
+                <span>{lang === "bn" ? `সবগুলো প্রতিষ্ঠান ও তালিকা দেখুন (${toBnDigit(displayTotal)}+ টি)` : `View All Places (${displayTotal}+)`}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -624,7 +749,7 @@ export default function HomePage() {
           <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-10 text-center dark:border-zinc-800 dark:bg-zinc-900">
             <Clock className="h-10 w-10 text-zinc-400 mx-auto mb-3" />
             <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-              {lang === "bn" ? "এই ক্যাটাগরিতে কোনো প্রতিষ্ঠান পাওয়া যায়নি।" : "No places found in this category."}
+              {lang === "bn" ? "এই ফিল্টারে কোনো প্রতিষ্ঠান পাওয়া যায়নি।" : "No places found matching this filter."}
             </p>
             <div className="mt-4 flex items-center justify-center gap-2">
               <button
@@ -633,6 +758,7 @@ export default function HomePage() {
                   setSelectedDivision("");
                   setSelectedDistrict("");
                   setVisibleCount(12);
+                  setIsNightMode(false);
                 }}
                 className="rounded-full bg-emerald-600 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95 transition-all cursor-pointer"
               >
@@ -643,10 +769,13 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* 5. PUBLIC REACTION & BEST OF THE CITY SECTION (NO LOGIN REQUIRED) */}
+      {/* 7. SECTION 6 — 📊 দৈনিক বাজারদর, ইউটিলিটি ও নাগরিক টুলস (Compact Bottom Drawer) */}
+      <DailyMarketAndCivicTools />
+
+      {/* 8. PUBLIC REACTION & BEST OF THE CITY SECTION */}
       <PublicReactionSection />
 
-      {/* 6. COMMUNITY CALLOUT BANNER */}
+      {/* 9. COMMUNITY CALLOUT BANNER */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-4">
         <div className="rounded-3xl bg-gradient-to-r from-emerald-800 to-teal-900 p-8 sm:p-10 text-white shadow-xl relative overflow-hidden">
           <div className="relative z-10 max-w-2xl">
@@ -682,7 +811,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. HIGH-RANKING SEO FAQ & CIVIC ASSISTANCE SECTION (GOOGLE RICH SNIPPETS) */}
+      {/* 10. HIGH-RANKING SEO FAQ & CIVIC ASSISTANCE SECTION (GOOGLE RICH SNIPPETS) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10">
         <script
           type="application/ld+json"
