@@ -62,6 +62,9 @@ import {
   Info,
   Scale,
   Award,
+  Share2,
+  Download,
+  MapPin,
 } from "lucide-react";
 
 function GovServicesContent() {
@@ -95,23 +98,69 @@ function GovServicesContent() {
     return () => clearInterval(timer);
   }, []);
 
-  // 1. JOBS FILTERS
+  // 1. JOBS FILTERS, COUNTERS & STATE
   const [jobCategoryFilter, setJobCategoryFilter] = useState<string>("all");
+  const [jobStatusFilter, setJobStatusFilter] = useState<"all" | "active" | "urgent">("all");
   const [jobSearchQuery, setJobSearchQuery] = useState("");
+  const [showSmsGuide, setShowSmsGuide] = useState(false);
+  const [jobCopiedId, setJobCopiedId] = useState<string | null>(null);
+
+  const totalVacanciesCount = useMemo(() => {
+    return GOVT_JOB_CIRCULARS.reduce((sum, j) => sum + j.totalVacancies, 0);
+  }, []);
+
+  const urgentJobsCount = useMemo(() => {
+    return GOVT_JOB_CIRCULARS.filter((j) => {
+      const cd = getJobDeadlineCountdown(j.deadlineDate);
+      return !cd.isExpired && (cd.days <= 3 || !!j.isUrgent);
+    }).length;
+  }, [ticker]);
 
   const filteredJobs = useMemo(() => {
     return GOVT_JOB_CIRCULARS.filter((job) => {
       const matchCat = jobCategoryFilter === "all" || job.category === jobCategoryFilter;
+      const cd = getJobDeadlineCountdown(job.deadlineDate);
+      let matchStatus = true;
+      if (jobStatusFilter === "active") {
+        matchStatus = !cd.isExpired;
+      } else if (jobStatusFilter === "urgent") {
+        matchStatus = !cd.isExpired && (cd.days <= 3 || !!job.isUrgent);
+      }
       const q = jobSearchQuery.toLowerCase().trim();
       const matchQ =
         !q ||
         job.postTitleBn.toLowerCase().includes(q) ||
         job.organizationBn.toLowerCase().includes(q) ||
         job.organizationEn.toLowerCase().includes(q) ||
-        job.educationQualificationBn.toLowerCase().includes(q);
-      return matchCat && matchQ;
+        job.educationQualificationBn.toLowerCase().includes(q) ||
+        (job.circularNoticeNo && job.circularNoticeNo.toLowerCase().includes(q)) ||
+        (job.postingAreaBn && job.postingAreaBn.toLowerCase().includes(q));
+      return matchCat && matchStatus && matchQ;
     });
-  }, [jobCategoryFilter, jobSearchQuery]);
+  }, [jobCategoryFilter, jobStatusFilter, jobSearchQuery, ticker]);
+
+  const handleShareJob = async (job: GovtJobCircular) => {
+    const cd = getJobDeadlineCountdown(job.deadlineDate);
+    const shareText = `📌 সরকারি চাকরি সার্কুলার: ${job.postTitleBn}\n🏢 প্রতিষ্ঠান: ${job.organizationBn}\n👥 শূন্যপদ: ${job.totalVacancies.toLocaleString("bn-BD")} টি | বেতন: ${job.salaryGradeBn}\n⏰ ডেডলাইন: ${cd.textBn}\n🔗 অনলাইন আবেদন: ${job.applyUrl}\n\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.vercel.app/gov-services?tab=jobs`;
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: job.postTitleBn,
+          text: shareText,
+          url: job.applyUrl,
+        });
+        return;
+      } catch (e) {
+        // Fallback to clipboard
+      }
+    }
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(shareText);
+      setJobCopiedId(job.id);
+      setTimeout(() => setJobCopiedId(null), 2500);
+    }
+  };
 
   // 2. EDUCATION: BOARD + UNIVERSITY SUB-TAB
   const [eduSubTab, setEduSubTab] = useState<"board" | "university">("board");
@@ -337,24 +386,193 @@ function GovServicesContent() {
       {/* TAB CONTENT 1: GOVT JOBS & DEADLINE COUNTDOWN */}
       {activeTab === "jobs" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          {/* Filter Bar & Search */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+          {/* Quick Real-Time Telemetry Stats Bar */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 flex items-center gap-3 shadow-xs">
+              <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <Briefcase className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">সক্রিয় সরকারি সার্কুলার</p>
+                <p className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+                  {GOVT_JOB_CIRCULARS.length.toLocaleString("bn-BD")} টি প্রতিষ্ঠান
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 flex items-center gap-3 shadow-xs">
+              <div className="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <Building className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">মোট শূন্যপদ</p>
+                <p className="text-base sm:text-lg font-black text-blue-600 dark:text-blue-400">
+                  {totalVacanciesCount.toLocaleString("bn-BD")} টি পদ
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 flex items-center gap-3 shadow-xs">
+              <div className="h-10 w-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <Flame className="h-5 w-5 animate-pulse" />
+              </div>
+              <div>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">ডেডলাইন সন্নিকটে (জরুরি)</p>
+                <p className="text-base sm:text-lg font-black text-rose-600 dark:text-rose-400">
+                  {urgentJobsCount.toLocaleString("bn-BD")} টি বিজ্ঞপ্তি
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 flex items-center gap-3 shadow-xs">
+              <div className="h-10 w-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">উৎস সত্যতা</p>
+                <p className="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-400">
+                  ১০০% সরকারি গেজেট ও Teletalk
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Collapsible Teletalk SMS Application & Payment Format Guide */}
+          <div className="rounded-3xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 sm:p-5 transition-all">
+            <button
+              onClick={() => setShowSmsGuide(!showSmsGuide)}
+              className="w-full flex items-center justify-between gap-3 text-left font-bold text-xs sm:text-sm text-emerald-950 dark:text-emerald-200 cursor-pointer"
+            >
+              <div className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>টেলিটক এসএমএস আবেদন ফরম্যাট ও ফি জমা দেওয়ার পূর্ণাঙ্গ নির্দেশিকা</span>
+                <span className="rounded-full bg-emerald-200 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-300 text-[10px] px-2 py-0.5 font-bold">
+                  ১৬২২২ হেল্প
+                </span>
+              </div>
+              <div className="flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400">
+                <span>{showSmsGuide ? "লুকান" : "নির্দেশিকা দেখুন"}</span>
+                {showSmsGuide ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+              </div>
+            </button>
+
+            {showSmsGuide && (
+              <div className="mt-4 pt-4 border-t border-emerald-200/60 dark:border-emerald-800/60 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-zinc-700 dark:text-zinc-300 animate-in fade-in duration-200">
+                <div className="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/40 space-y-1.5">
+                  <span className="font-black text-emerald-700 dark:text-emerald-400 text-xs">ধাপ ১: অনলাইন ফরম</span>
+                  <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    নির্দিষ্ট পোর্টালে (যেমন: bpsc.teletalk.com.bd) গিয়ে ফরম পূরণ করুন এবং Applicant's Copy তে <strong>User ID</strong> সংগ্রহ করুন।
+                  </p>
+                </div>
+
+                <div className="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/40 space-y-1.5">
+                  <span className="font-black text-emerald-700 dark:text-emerald-400 text-xs">ধাপ ২: ১ম SMS পাঠান</span>
+                  <p className="text-[11px] font-mono bg-zinc-100 dark:bg-zinc-800 p-1.5 rounded-lg text-emerald-800 dark:text-emerald-300">
+                    KEYWORD &lt;space&gt; User_ID
+                  </p>
+                  <p className="text-[10px] text-zinc-500">১৬২২২ নম্বরে পাঠান। ফিরতি মেসেজে PIN নম্বর আসবে।</p>
+                </div>
+
+                <div className="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/40 space-y-1.5">
+                  <span className="font-black text-emerald-700 dark:text-emerald-400 text-xs">ধাপ ৩: ২য় SMS পাঠান</span>
+                  <p className="text-[11px] font-mono bg-zinc-100 dark:bg-zinc-800 p-1.5 rounded-lg text-emerald-800 dark:text-emerald-300">
+                    KEYWORD &lt;space&gt; YES &lt;space&gt; PIN
+                  </p>
+                  <p className="text-[10px] text-zinc-500">টাকা কেটে নিয়ে কনফার্মেশন ও Password পাঠানো হবে।</p>
+                </div>
+
+                <div className="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/40 space-y-1.5">
+                  <span className="font-black text-emerald-700 dark:text-emerald-400 text-xs">ছবি ও স্বাক্ষর স্পেসিফিকেশন</span>
+                  <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    ছবি: ৩০০ x ৩০০ পিক্সেল (সর্বোচ্চ ১০০ KB)।<br />
+                    স্বাক্ষর: ৩০০ x ৮০ পিক্সেল (সর্বোচ্চ ৬০ KB)।
+                  </p>
+                  <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">টেলিটক হেল্পলাইন: ১২১</p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Status Sub-Filters & Category Filters & Search */}
+          <div className="space-y-3 bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
+            {/* Top row: Status pills + Search box */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              {/* Status Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+                <button
+                  onClick={() => setJobStatusFilter("all")}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                    jobStatusFilter === "all"
+                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  }`}
+                >
+                  সকল সার্কুলার ({GOVT_JOB_CIRCULARS.length})
+                </button>
+                <button
+                  onClick={() => setJobStatusFilter("active")}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+                    jobStatusFilter === "active"
+                      ? "bg-emerald-600 text-white shadow-xs"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  }`}
+                >
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>চলমান আবেদন</span>
+                </button>
+                <button
+                  onClick={() => setJobStatusFilter("urgent")}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+                    jobStatusFilter === "urgent"
+                      ? "bg-rose-600 text-white shadow-xs"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  }`}
+                >
+                  <Flame className="h-3.5 w-3.5 text-rose-500" />
+                  <span>ডেডলাইন সন্নিকটে ({urgentJobsCount})</span>
+                </button>
+              </div>
+
+              {/* Search Bar */}
+              <div className="relative w-full md:w-80">
+                <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-zinc-400" />
+                <input
+                  type="text"
+                  value={jobSearchQuery}
+                  onChange={(e) => setJobSearchQuery(e.target.value)}
+                  placeholder="পদবী, বিভাগ, শিক্ষাগত যোগ্যতা বা স্মারক নং..."
+                  className="w-full pl-9 pr-8 py-2 rounded-2xl bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden focus:border-emerald-500"
+                />
+                {jobSearchQuery && (
+                  <button
+                    onClick={() => setJobSearchQuery("")}
+                    className="absolute right-3 top-2 text-zinc-400 hover:text-zinc-600 text-xs"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Bottom row: Category Filters */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none pt-1 border-t border-zinc-100 dark:border-zinc-800/60">
               {[
-                { id: "all", label: "সকল চাকরি" },
-                { id: "bcs", label: "বিসিএস" },
+                { id: "all", label: "সকল ক্যাটাগরি" },
+                { id: "bcs", label: "বিসিএস ক্যাডার" },
                 { id: "bank", label: "সরকারি ব্যাংক" },
                 { id: "primary", label: "প্রাথমিক শিক্ষক" },
-                { id: "railway", label: "রেলওয়ে" },
-                { id: "ministry", label: "মন্ত্রণালয় ও রাজস্ব" },
+                { id: "railway", label: "বাংলাদেশ রেলওয়ে" },
                 { id: "defense", label: "পুলিশ ও প্রতিরক্ষা" },
+                { id: "health", label: "স্বাস্থ্য ও পরিবার কল্যাণ" },
+                { id: "power", label: "বিদ্যুৎ ও জ্বালানি" },
+                { id: "ministry", label: "মন্ত্রণালয় ও রাজস্ব" },
               ].map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setJobCategoryFilter(cat.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all whitespace-nowrap cursor-pointer ${
                     jobCategoryFilter === cat.id
-                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                      ? "bg-emerald-600 text-white shadow-xs"
                       : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
                   }`}
                 >
@@ -362,52 +580,103 @@ function GovServicesContent() {
                 </button>
               ))}
             </div>
-
-            <div className="relative w-full sm:w-72">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
-              <input
-                type="text"
-                value={jobSearchQuery}
-                onChange={(e) => setJobSearchQuery(e.target.value)}
-                placeholder="পদবী, শিক্ষাগত যোগ্যতা বা মন্ত্রণালয় খুঁজুন..."
-                className="w-full pl-9 pr-4 py-2 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden focus:border-emerald-500"
-              />
-            </div>
           </div>
+
+          {/* Empty State */}
+          {filteredJobs.length === 0 && (
+            <div className="text-center py-12 bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-8 space-y-3">
+              <AlertTriangle className="h-10 w-10 text-amber-500 mx-auto" />
+              <h3 className="font-black text-sm text-zinc-800 dark:text-zinc-200">
+                কোনো সার্কুলার পাওয়া যায়নি
+              </h3>
+              <p className="text-xs text-zinc-500 max-w-md mx-auto">
+                আপনার দেওয়া ফিল্টার বা কি-ওয়ার্ডের সাথে কোনো সক্রিয় নিয়োগ বিজ্ঞপ্তি মেলেনি। ফিল্টার রিসেট করে আবার চেষ্টা করুন।
+              </p>
+              <button
+                onClick={() => {
+                  setJobCategoryFilter("all");
+                  setJobStatusFilter("all");
+                  setJobSearchQuery("");
+                }}
+                className="mt-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+              >
+                ফিল্টার রিসেট করুন
+              </button>
+            </div>
+          )}
 
           {/* Jobs Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredJobs.map((job) => {
               const countdown = getJobDeadlineCountdown(job.deadlineDate);
-              const isUrgent = countdown.days <= 3 && !countdown.isExpired;
+              const isUrgent = (countdown.days <= 3 || !!job.isUrgent) && !countdown.isExpired;
 
               return (
                 <div
                   key={job.id}
-                  className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all relative overflow-hidden group"
+                  className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:shadow-xl transition-all relative overflow-hidden group"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
-                      <div>
+                    {/* Header Badges */}
+                    <div className="flex items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
+                      <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-black border border-emerald-200 dark:border-emerald-800">
                           {job.categoryBn}
                         </span>
-                        <h3 className="font-black text-sm text-zinc-900 dark:text-white mt-2 leading-snug">
-                          {job.postTitleBn}
-                        </h3>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium mt-0.5">
-                          {job.organizationBn}
-                        </p>
+                        {isUrgent && (
+                          <span className="rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 px-2.5 py-0.5 text-[10px] font-black border border-rose-300 dark:border-rose-800 flex items-center gap-1 animate-pulse">
+                            <Flame className="h-3 w-3" />
+                            <span>ডেডলাইন সন্নিকটে</span>
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Share / Copy feedback */}
+                      <button
+                        onClick={() => handleShareJob(job)}
+                        title="চাকরির তথ্য শেয়ার ও কপি করুন"
+                        className="p-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
+                      >
+                        {jobCopiedId === job.id ? (
+                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        ) : (
+                          <Share2 className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
+
+                    {/* Job Title & Organization */}
+                    <div>
+                      <h3 className="font-black text-sm text-zinc-900 dark:text-white leading-snug">
+                        {job.postTitleBn}
+                      </h3>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium mt-1">
+                        {job.organizationBn}
+                      </p>
+
+                      {/* Memo No & Posting Area */}
+                      <div className="mt-2 space-y-1 text-[11px] text-zinc-500 dark:text-zinc-400">
+                        {job.circularNoticeNo && (
+                          <p className="font-mono text-[10px] text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/60 px-2 py-0.5 rounded-lg inline-block">
+                            {job.circularNoticeNo}
+                          </p>
+                        )}
+                        {job.postingAreaBn && (
+                          <div className="flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
+                            <MapPin className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            <span>কর্মস্থল: {job.postingAreaBn}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
 
-                    {/* Deadline Countdown Box */}
+                    {/* Live Deadline Countdown Box */}
                     <div
-                      className={`p-3 rounded-2xl border text-center ${
+                      className={`p-3 rounded-2xl border text-center transition-all ${
                         countdown.isExpired
                           ? "bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-500"
                           : isUrgent
-                          ? "bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-300 animate-pulse"
+                          ? "bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-300 shadow-xs"
                           : "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-300"
                       }`}
                     >
@@ -419,15 +688,15 @@ function GovServicesContent() {
                         {countdown.textBn}
                       </p>
                       <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block mt-0.5">
-                        ডেডলাইন: {new Date(job.deadlineDate).toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })} বিকাল ৫:০০টা
+                        ডেডলাইন: {new Date(job.deadlineDate).toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })}
                       </span>
                     </div>
 
-                    {/* Details List */}
-                    <div className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-800/50 p-3 rounded-2xl">
+                    {/* Key Details Grid */}
+                    <div className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl">
                       <div className="flex items-center justify-between">
                         <span className="text-zinc-400">মোট পদসংখ্যা:</span>
-                        <span className="font-black text-emerald-700 dark:text-emerald-400 font-mono">
+                        <span className="font-black text-emerald-700 dark:text-emerald-400 font-mono text-sm">
                           {job.totalVacancies.toLocaleString("bn-BD")} টি
                         </span>
                       </div>
@@ -439,20 +708,54 @@ function GovServicesContent() {
                         <span className="text-zinc-400">বয়সসীমা:</span>
                         <span className="font-bold text-zinc-800 dark:text-zinc-200">{job.ageLimitBn}</span>
                       </div>
-                      <div className="pt-1 border-t border-zinc-200/60 dark:border-zinc-700/60">
+
+                      <div className="pt-1.5 border-t border-zinc-200/60 dark:border-zinc-700/60">
                         <span className="text-[10px] text-zinc-400 block">শিক্ষাগত যোগ্যতা:</span>
                         <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 mt-0.5 line-clamp-2">
                           {job.educationQualificationBn}
                         </p>
                       </div>
+
                       <div className="flex items-center justify-between pt-1 text-[11px]">
-                        <span className="text-zinc-400">পরীক্ষার আবেদন ফি:</span>
+                        <span className="text-zinc-400">পরীক্ষার ফি:</span>
                         <span className="font-bold text-amber-700 dark:text-amber-400">৳ {job.applicationFeeTk} টাকা</span>
                       </div>
+
+                      {/* SMS Instruction */}
+                      {job.smsInstructionBn && (
+                        <div className="pt-1.5 border-t border-zinc-200/60 dark:border-zinc-700/60">
+                          <span className="text-[10px] text-zinc-400 block">এসএমএস ফরম্যাট (টেলিটক ১৬২২২):</span>
+                          <div className="mt-1 flex items-center justify-between bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 px-2 py-1 rounded-xl">
+                            <span className="text-[11px] font-mono text-emerald-800 dark:text-emerald-300 font-bold truncate">
+                              {job.smsInstructionBn}
+                            </span>
+                            <button
+                              onClick={() => handleCopy(job.id + "-sms", job.smsInstructionBn || "")}
+                              title="এসএমএস কপি করুন"
+                              className="text-zinc-400 hover:text-emerald-600 ml-1.5 shrink-0"
+                            >
+                              {copiedId === job.id + "-sms" ? (
+                                <Check className="h-3 w-3 text-emerald-600" />
+                              ) : (
+                                <Copy className="h-3 w-3" />
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Source Verification Badge */}
+                      {job.sourceVerificationBn && (
+                        <div className="flex items-center gap-1 text-[10px] text-zinc-400 pt-1">
+                          <CheckCircle2 className="h-3 w-3 text-emerald-500 shrink-0" />
+                          <span className="truncate">{job.sourceVerificationBn}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  <div className="pt-2">
+                  {/* Action Buttons */}
+                  <div className="pt-2 space-y-2">
                     <a
                       href={job.applyUrl}
                       target="_blank"
@@ -462,6 +765,38 @@ function GovServicesContent() {
                       <span>টেলিটকে অনলাইনে আবেদন করুন</span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleShareJob(job)}
+                        className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 py-1.5 px-3 text-[11px] font-bold transition-colors cursor-pointer"
+                      >
+                        {jobCopiedId === job.id ? (
+                          <>
+                            <Check className="h-3 w-3 text-emerald-600" />
+                            <span className="text-emerald-600 font-bold">কপি সম্পন্ন!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Share2 className="h-3 w-3" />
+                            <span>শেয়ার ও কপি</span>
+                          </>
+                        )}
+                      </button>
+
+                      {job.circularPdfUrl && (
+                        <a
+                          href={job.circularPdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 py-1.5 px-3 text-[11px] font-bold transition-colors"
+                          title="অফিসিয়াল সার্কুলার দেখুন"
+                        >
+                          <FileText className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                          <span>সার্কুলার</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               );
