@@ -378,35 +378,29 @@ export interface MarketStatusSummary {
   statusColor: string;
 }
 
+import { DHAKA_MARKET_HOLIDAYS } from "./bangladeshTransitData";
+
 export const DHAKA_MARKETS_MASTER: Array<{
   nameBn: string;
   nameEn: string;
   areaBn: string;
   offDayBn: string;
   halfDayOffBn?: string;
-}> = [
-  { nameBn: "নিউ মার্কেট", nameEn: "New Market", areaBn: "নিউমার্কেট / মিরপুর রোড", offDayBn: "মঙ্গলবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "বসুন্ধরা সিটি শপিং মল", nameEn: "Bashundhara City", areaBn: "পান্থপথ", offDayBn: "বুধবার", halfDayOffBn: "মঙ্গলবার" },
-  { nameBn: "যমুনা ফিউচার পার্ক", nameEn: "Jamuna Future Park", areaBn: "কুড়িল / প্রগতি সরণি", offDayBn: "বুধবার", halfDayOffBn: "মঙ্গলবার" },
-  { nameBn: "মৌচাক মার্কেট", nameEn: "Mouchak Market", areaBn: "মৌচাক / মালিবাগ", offDayBn: "বৃহস্পতিবার", halfDayOffBn: "বুধবার" },
-  { nameBn: "চাঁদনী চক মার্কেট", nameEn: "Chandni Chowk", areaBn: "নিউমার্কেট এলাকা", offDayBn: "মঙ্গলবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "গাউসিয়া মার্কেট", nameEn: "Gausia Market", areaBn: "মিরপুর রোড", offDayBn: "মঙ্গলবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "ইস্টার্ন প্লাজা", nameEn: "Eastern Plaza", areaBn: "হাতিরপুল", offDayBn: "মঙ্গলবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "ফার্মগেট সুপার মার্কেট", nameEn: "Farmgate Super Market", areaBn: "ফার্মগেট", offDayBn: "রবিবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "পল্লবী শপিং কমপ্লেক্স", nameEn: "Pallabi Shopping Complex", areaBn: "মিরপুর-১১", offDayBn: "রবিবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "মিরপুর-১ মুক্তবাংলা শপিং কমপ্লেক্স", nameEn: "Muktobangla Shopping", areaBn: "মিরপুর-১", offDayBn: "রবিবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "উত্তরা রাজলক্ষ্মী কমপ্লেক্স", nameEn: "Rajlakshmi Complex", areaBn: "উত্তরা সেক্টর ৩", offDayBn: "শুক্রবার", halfDayOffBn: "বৃহস্পতিবার" },
-  { nameBn: "উত্তরা নর্থ টাওয়ার", nameEn: "North Tower", areaBn: "উত্তরা সেক্টর ৭", offDayBn: "শুক্রবার", halfDayOffBn: "বৃহস্পতিবার" },
-  { nameBn: "গুলশান ডিসিসি ১ ও ২ মার্কেট", nameEn: "Gulshan DCC Market", areaBn: "গুলশান", offDayBn: "রবিবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "চকবাজার ঐতিহ্যবাহী পাইকারি বাজার", nameEn: "Chawkbazar", areaBn: "পুরান ঢাকা", offDayBn: "রবিবার", halfDayOffBn: "শনিবার" },
-  { nameBn: "ইসলামপুর কাপড়ের পাইকারি মার্কেট", nameEn: "Islampur Cloth Market", areaBn: "সদরঘাট / কোতোয়ালি", offDayBn: "শুক্রবার", halfDayOffBn: "বৃহস্পতিবার" },
-  { nameBn: "বায়তুল মোকাররম মার্কেট ও জুয়েলারি", nameEn: "Baitul Mukarram Market", areaBn: "পল্টন", offDayBn: "শুক্রবার", halfDayOffBn: "বৃহস্পতিবার" },
-  { nameBn: "স্টেডিয়াম মার্কেট ও ইলেকট্রনিক্স", nameEn: "Stadium Market", areaBn: "মতিঝিল / পল্টন", offDayBn: "শুক্রবার", halfDayOffBn: "বৃহস্পতিবার" },
-  { nameBn: "আনারকলি সুপার মার্কেট", nameEn: "Anarkali Super Market", areaBn: "সিদ্ধেশ্বরী / মৌচাক", offDayBn: "বৃহস্পতিবার", halfDayOffBn: "বুধবার" },
-  { nameBn: "ফরচুন শপিং মল", nameEn: "Fortune Shopping Mall", areaBn: "মৌচাক", offDayBn: "বৃহস্পতিবার", halfDayOffBn: "বুধবার" },
-  { nameBn: "রাপা প্লাজা", nameEn: "Rapa Plaza", areaBn: "ধানমন্ডি ২৭", offDayBn: "মঙ্গলবার", halfDayOffBn: "সোমবার" },
-  { nameBn: "সীমান্ত সম্ভার (রাইফেলস স্কয়ার)", nameEn: "Shimanto Shambhar", areaBn: "ধানমন্ডি বিজিবি গেট", offDayBn: "মঙ্গলবার", halfDayOffBn: "সোমবার" },
-];
+  famousForBn?: string;
+  specialtyBn?: string;
+  popularReasonBn?: string;
+  categoryTagBn?: string;
+}> = DHAKA_MARKET_HOLIDAYS.map((m) => ({
+  nameBn: m.marketNameBn,
+  nameEn: m.marketNameEn,
+  areaBn: m.areaBn,
+  offDayBn: m.offDayBn,
+  halfDayOffBn: m.halfDayBn || "",
+  famousForBn: m.famousForBn,
+  specialtyBn: m.specialtyBn || "",
+  popularReasonBn: m.popularReasonBn || "",
+  categoryTagBn: m.categoryTagBn || "",
+}));
 
 /**
  * Returns dynamic market open/closed status for today

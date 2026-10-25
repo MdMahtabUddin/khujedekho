@@ -44,7 +44,8 @@ import {
   Receipt,
   TrendingUp,
   Award,
-  Calculator
+  Calculator,
+  Palmtree,
 } from "lucide-react";
 
 export function Navbar() {
@@ -418,6 +419,19 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "আজ কোন মার্কেট বন্ধ?" : "Which Market is Closed?"}</span>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "সাপ্তাহিক ছুটির দিনক্ষণ" : "Weekly Off-day Schedule"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/tourist-places"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-teal-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-teal-700 transition-colors"
+                        >
+                          <Palmtree className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "দর্শনীয় স্থান ও পর্যটন" : "Tourist Places & Sights"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "সাজেক, রাতারগুল ও কক্সবাজার" : "Sajek, Ratargul & Cox's Bazar"}</span>
                           </div>
                         </Link>
                       </li>
@@ -801,6 +815,14 @@ export function Navbar() {
               >
                 <Store className="h-4 w-4 text-indigo-600 shrink-0" />
                 <span className="truncate">{lang === "bn" ? "আজ কোন মার্কেট বন্ধ?" : "Market Off-Days"}</span>
+              </Link>
+              <Link
+                href="/tourist-places"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+              >
+                <Palmtree className="h-4 w-4 text-teal-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "দর্শনীয় স্থান ও ভ্রমণ" : "Tourist Places"}</span>
               </Link>
               <Link
                 href="/weather-aqi"

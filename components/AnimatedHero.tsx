@@ -166,25 +166,27 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   ];
 
   const SEARCH_EXAMPLES = [
+    { labelBn: "🛍️ আজ কোন মার্কেট বন্ধ?", query: "মার্কেট বন্ধ" },
+    { labelBn: "🏖️ দর্শনীয় স্থান", query: "ট্যুরিস্ট" },
     { labelBn: "🚌 ঢাকা-কক্সবাজার বাস", query: "কক্সবাজার বাস" },
     { labelBn: "🚆 ঢাকা-চট্টগ্রাম ট্রেন", query: "চট্টগ্রাম ট্রেন" },
-    { labelBn: "⚡ বিদ্যুৎ লোডশেডিং", query: "বিদ্যুৎ" },
-    { labelBn: "🩸 জরুরি রক্তদাতা", query: "রক্ত" },
-    { labelBn: "🚇 মেট্রোরেল সময় ও ভাড়া", query: "মেট্রোরেল" },
-    { labelBn: "🚚 টিসিবি ট্রাক সেল", query: "TCB" },
-    { labelBn: "💱 ডলার রেট", query: "Forex" },
     { labelBn: "🏥 জরুরি হাসপাতাল", query: "Hospital" },
+    { labelBn: "⚡ বিদ্যুৎ লোডশেডিং", query: "বিদ্যুৎ" },
+    { labelBn: "🚇 মেট্রোরেল সময় ও ভাড়া", query: "মেট্রোরেল" },
+    { labelBn: "🩸 জরুরি রক্তদাতা", query: "রক্ত" },
   ];
 
   const TRENDING_CORRIDORS = [
-    { label: "🚌 ঢাকা ➔ কক্সবাজার বাস শিডিউল ও ভাড়া", href: "/buses" },
+    { label: "🛍️ আজ কোন মার্কেট বন্ধ? ঢাকা মার্কেট ছুটির তালিকা", href: "/market-holidays" },
+    { label: "🏖️ ঢাকা, চট্টগ্রাম ও সিলেট দর্শনীয় স্থান গাইড", href: "/tourist-places" },
+    { label: "🏥 ঢাকা, চট্টগ্রাম ও সিলেট জেলা সরকারি হাসপাতাল", href: "/hospitals" },
+    { label: "🚌 ঢাকা ➔ কক্সবাজার ও সকল জেলার বাস শিডিউল", href: "/buses" },
     { label: "🚆 ঢাকা ➔ চট্টগ্রাম ট্রেন টিকিট ও শিডিউল", href: "/trains" },
     { label: "⚡ আজকের লোডশেডিং শিডিউল (ডেসকো/ডিপিডিসি)", href: "/electricity" },
-    { label: "🏥 ঢাকা, চট্টগ্রাম ও সিলেট জেলা হাসপাতাল", href: "/hospitals" },
     { label: "🚇 মেট্রোরেল সময় ও ভাড়া চার্ট", href: "/metro" },
+    { label: "🚑 জরুরি অ্যাম্বুলেন্স ডিসপ্যাচ ও আইসিইউ", href: "/ambulance" },
     { label: "🚚 টিসিবি ট্রাক সেল আজকের লোকেশন", href: "/tcb-trucks" },
     { label: "🩸 জরুরি রক্তদাতা ও ব্লাড ব্যাংক", href: "/blood" },
-    { label: "🚑 জরুরি অ্যাম্বুলেন্স ডিসপ্যাচ হাব", href: "/ambulance" },
   ];
 
   // 1. Rotating Headline Timer
