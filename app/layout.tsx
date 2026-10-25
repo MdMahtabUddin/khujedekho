@@ -11,6 +11,7 @@ import { Logo } from "@/components/Logo";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { ViralShareWidget } from "@/components/ViralShareWidget";
 import { PwaRegister } from "@/components/PwaRegister";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -264,6 +265,7 @@ export default function RootLayout({
               <main className="flex-1 pb-20 md:pb-12">{children}</main>
               <MobileNav />
               <ViralShareWidget />
+              <Analytics />
             </LocationProvider>
 
             {/* Desktop Elevated Directory Footer */}
