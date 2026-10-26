@@ -188,6 +188,14 @@ const jsonLdWebSite = {
       "alternateName": ["খুঁজে দেখো", "Khuje Dekho Bangladesh", "KhujeDekho BD"],
       "description": "বাংলাদেশের সঠিক সময়ে সঠিক ঠিকানায় গণপরিবহন, জরুরি সেবা ও ইউটিলিটি ডিরেক্টরি সুপার-অ্যাপ।",
       "inLanguage": ["bn-BD", "en-US"],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://khujedekho.vercel.app/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
     },
     {
       "@type": "Organization",
