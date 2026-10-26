@@ -1,20 +1,9 @@
-// components/DhakaLiveAlertTicker.tsx - Live Weather, Prayer, Alert Ticker & Night Owl Toggle
+// components/DhakaLiveAlertTicker.tsx - Modern Animated Live Civic Alert Ticker
 "use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import {
-  CloudSun,
-  Moon,
-  Sparkles,
-  Volume2,
-  AlertCircle,
-  Flame,
-  ShieldAlert,
-  ChevronRight,
-  Clock,
-  Compass,
-} from "lucide-react";
+import { ChevronRight, ChevronLeft } from "lucide-react";
 import { getDhakaMarketsToday, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
 import { getMetroSystemStatus } from "@/lib/metroLiveTracking";
 
@@ -23,9 +12,17 @@ interface DhakaLiveAlertTickerProps {
   onToggleNightMode?: (active: boolean) => void;
 }
 
+interface AlertItem {
+  id: string;
+  icon: string;
+  tag: string;
+  headline: string;
+  actionText: string;
+  actionLink: string;
+}
+
 export function DhakaLiveAlertTicker({
   isNightMode = false,
-  onToggleNightMode,
 }: DhakaLiveAlertTickerProps) {
   const [telemetry, setTelemetry] = useState<{
     weatherText: string;
@@ -38,6 +35,7 @@ export function DhakaLiveAlertTicker({
   const [marketStatus, setMarketStatus] = useState<any>(null);
   const [metroStatus, setMetroStatus] = useState<any>(null);
   const [activeAlertIndex, setActiveAlertIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     // 1. Fetch live telemetry from Open-Meteo & Aladhan
@@ -81,71 +79,157 @@ export function DhakaLiveAlertTicker({
     marketAlertText = `দুপুর ২টা পর্যন্ত অর্ধদিবস বন্ধ: ${halfDaySample}${halfDayCount > 3 ? ` ও আরও ${halfDayCount - 3}টি` : ""}`;
   }
 
-  const alerts = [
-    `📢 আজকের ঢাকা অ্যালার্ট: আজ ${dayInfo.dayBn}, ${marketAlertText}`,
-    `🚇 মেট্রোরেল লাইভ: ${metroStatus?.isOpen ? "উত্তরা-মতিঝিল ট্রেন চলাচল স্বাভাবিক (রাত ৯:৪০ পর্যন্ত)" : "মেট্রোরেল আজ বন্ধ / নির্ধারিত শিডিউলে সচল"}`,
-    `🕌 নামাজের সময়: ${telemetry.prayerText}`,
-    `🌦️ লাইভ আবহাওয়া: ${telemetry.weatherText} • বায়ুমান (AQI) পর্যবেক্ষণ সচল`,
+  const alerts: AlertItem[] = [
+    {
+      id: "market",
+      icon: "🛍️",
+      tag: "মার্কেট বন্ধের নোটিশ",
+      headline: `আজ ${dayInfo.dayBn} — ${marketAlertText}`,
+      actionText: "মার্কেট সূচি",
+      actionLink: "/market-holidays",
+    },
+    {
+      id: "metro",
+      icon: "🚇",
+      tag: "মেট্রোরেল MRT-6",
+      headline: metroStatus?.isOpen
+        ? "উত্তরা-মতিঝিল ট্রেন চলাচল স্বাভাবিক (সর্বশেষ ট্রেন ছাড়বে রাত ৯:৪০ মিনিটে)"
+        : "মেট্রোরেল আজ নির্ধারিত শিডিউলে চলবে • লাইভ আপডেট দেখুন",
+      actionText: "মেট্রো গাইড",
+      actionLink: "/metro",
+    },
+    {
+      id: "hospital",
+      icon: "🚨",
+      tag: "জরুরি সেবা",
+      headline: "ঢাকা মেডিকেল, হৃদরোগ ইনস্টিটিউট, পঙ্গু হাসপাতাল ও জাতীয় হেল্পলাইন ৯৯৯ সার্বক্ষণিক সচল",
+      actionText: "জরুরি হাসপাতাল",
+      actionLink: "/hospitals",
+    },
+    {
+      id: "loadshedding",
+      icon: "⚡",
+      tag: "বিদ্যুৎ ও গ্যাস",
+      headline: "ডিপিডিসি ও ডেসকো ফিডার মনিটরিং সচল • লোড পরিস্থিতি দেখতে ভিজিট করুন",
+      actionText: "লোডশেডিং ট্র্যাকার",
+      actionLink: "/electricity",
+    },
+    {
+      id: "weather",
+      icon: "🌬️",
+      tag: "লাইভ আবহাওয়া",
+      headline: `${telemetry.weatherText} • লাইভ বায়ুমান (AQI) স্কোর পর্যবেক্ষণ সচল`,
+      actionText: "বায়ুমান দেখুন",
+      actionLink: "/weather-aqi",
+    },
   ];
 
-  // Rotate alerts every 6 seconds
+  // Auto-rotate alerts every 5 seconds (pause on hover)
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(() => {
       setActiveAlertIndex((prev) => (prev + 1) % alerts.length);
-    }, 6000);
+    }, 5000);
     return () => clearInterval(timer);
-  }, [alerts.length]);
+  }, [alerts.length, isPaused]);
+
+  const handlePrev = () => {
+    setActiveAlertIndex((prev) => (prev - 1 + alerts.length) % alerts.length);
+  };
+
+  const handleNext = () => {
+    setActiveAlertIndex((prev) => (prev + 1) % alerts.length);
+  };
+
+  const currentAlert = alerts[activeAlertIndex] || alerts[0];
 
   return (
-    <div className={`w-full transition-all duration-300 ${
-      isNightMode
-        ? "bg-zinc-950 border-b border-indigo-500/40 text-indigo-100 shadow-[0_0_20px_rgba(99,102,241,0.2)]"
-        : "bg-emerald-950 text-white border-b border-emerald-800/80"
-    }`}>
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-        {/* Left: Dynamic Rolling Alert Ticker */}
-        <div className="flex items-center gap-2 overflow-hidden w-full sm:w-auto">
-          <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-black uppercase shrink-0 ${
-            isNightMode
-              ? "bg-indigo-600 text-white animate-pulse"
-              : "bg-amber-400 text-zinc-950 font-bold"
-          }`}>
-            <span className="h-1.5 w-1.5 rounded-full bg-red-600 animate-ping shrink-0" />
-            <span>লাইভ অ্যালার্ট</span>
-          </span>
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className={`w-full transition-all duration-300 relative overflow-hidden py-2 sm:py-2.5 shadow-xs select-none ${
+        isNightMode
+          ? "bg-zinc-950 border-b border-indigo-500/40 text-indigo-100 shadow-[0_0_20px_rgba(99,102,241,0.2)]"
+          : "bg-gradient-to-r from-emerald-950 via-zinc-950 to-emerald-950 text-white border-b border-emerald-500/25"
+      }`}
+    >
+      {/* Bottom Subtle Shimmer Line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
 
-          <p className="truncate font-semibold text-emerald-100 dark:text-zinc-200 text-[11px] sm:text-xs">
-            {alerts[activeAlertIndex]}
-          </p>
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 text-xs">
+        {/* Left: Dynamic Broadcast Badge */}
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
+          </span>
+          <span className="rounded-md bg-gradient-to-r from-amber-400 to-amber-500 px-2 py-0.5 text-[10px] font-black uppercase text-zinc-950 shadow-2xs tracking-wider flex items-center gap-1">
+            <span>📢</span>
+            <span className="hidden xs:inline">লাইভ ঢাকা অ্যালার্ট</span>
+            <span className="xs:hidden">অ্যালার্ট</span>
+          </span>
         </div>
 
-        {/* Right: Weather + Prayer Telemetry & Night Owl Toggle */}
-        <div className="flex items-center gap-2.5 shrink-0 self-end sm:self-auto">
-          {/* Weather & Prayer Badge */}
-          <div className="hidden lg:flex items-center gap-2 text-[11px] text-emerald-200/90 font-medium">
-            <span className="flex items-center gap-1">
-              <CloudSun className="h-3.5 w-3.5 text-amber-300" />
-              <span>{telemetry.weatherText}</span>
-            </span>
-            <span>•</span>
-            <span className="text-emerald-100">{telemetry.prayerText}</span>
+        {/* Center: Interactive Carousel Alert Content */}
+        <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0">
+          <span className="text-sm shrink-0 animate-bounce" style={{ animationDuration: "2s" }}>
+            {currentAlert.icon}
+          </span>
+          <span className="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.2 rounded bg-white/10 text-emerald-200 border border-white/10 shrink-0">
+            {currentAlert.tag}
+          </span>
+          <p className="truncate font-medium text-emerald-50 text-xs sm:text-[13px] leading-relaxed">
+            {currentAlert.headline}
+          </p>
+          {currentAlert.actionLink && (
+            <Link
+              href={currentAlert.actionLink}
+              className="hidden md:inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-300 hover:text-amber-200 hover:underline shrink-0 ml-1 transition-colors"
+            >
+              <span>{currentAlert.actionText}</span>
+              <ChevronRight className="h-3 w-3" />
+            </Link>
+          )}
+        </div>
+
+        {/* Right: Dot Indicators & Micro Navigation Controls */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {/* Indicator dots */}
+          <div className="hidden sm:flex items-center gap-1 mr-1">
+            {alerts.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveAlertIndex(idx)}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  idx === activeAlertIndex
+                    ? "w-4 bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+                    : "w-1.5 bg-white/30 hover:bg-white/50"
+                }`}
+                title={`অ্যালার্ট ${idx + 1}`}
+              />
+            ))}
           </div>
 
-          {/* Interactive Night Owl Toggle Button */}
-          <button
-            onClick={() => onToggleNightMode && onToggleNightMode(!isNightMode)}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
-              isNightMode
-                ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-[0_0_15px_rgba(129,140,248,0.6)] border border-indigo-300"
-                : "bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/20"
-            }`}
-            title="রাত জাগা ঢাকা (২৪ ঘণ্টা জরুরি ও নাইট স্পট মোড)"
-          >
-            <Moon className={`h-3.5 w-3.5 ${isNightMode ? "text-amber-300 fill-amber-300 animate-pulse" : "text-emerald-200"}`} />
-            <span className="whitespace-nowrap">
-              {isNightMode ? "🌙 রাত জাগা ঢাকা (সক্রিয়)" : "🌙 রাত জাগা ঢাকা"}
-            </span>
-          </button>
+          {/* Navigation Arrows */}
+          <div className="flex items-center gap-0.5">
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="p-1 rounded-md bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+              title="পূর্ববর্তী অ্যালার্ট"
+            >
+              <ChevronLeft className="h-3 w-3" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              className="p-1 rounded-md bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+              title="পরবর্তী অ্যালার্ট"
+            >
+              <ChevronRight className="h-3 w-3" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
