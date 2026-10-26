@@ -842,15 +842,29 @@ export default function HomePage() {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 font-sans">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/90 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-black mb-2 shadow-2xs">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>{lang === "bn" ? "লাইভ নাগরিক ডিরেক্টরি ও জিপিএস হাব" : "Live GPS Civic Directory"}</span>
+              <span className="bg-emerald-200/60 dark:bg-emerald-900/80 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">
+                {toBnDigit(displayTotal)}+ টি প্রতিষ্ঠান
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <div className="relative flex h-3.5 w-3.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-600 dark:bg-emerald-400"></span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 font-sans tracking-tight">
                 {lang === "bn"
                   ? (userLocation ? `আপনার কাছাকাছি নাগরিক প্রতিষ্ঠানসমূহ (${locationName || "শহর"})` : "শহরের প্রধান নাগরিক প্রতিষ্ঠান ও খোলার সময়সূচি")
                   : (userLocation ? `Civic Places Near You (${locationName || "City"})` : "Key Civic Places & Operating Hours")}
               </h2>
             </div>
-            <p className="text-xs text-zinc-500 mt-0.5">
+            <p className="text-xs text-zinc-500 mt-1 font-medium">
               {lang === "bn"
                 ? "জরুরি হাসপাতাল, বিদ্যুৎ, ২৪/৭ ফার্মেসি, শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে জানুন"
                 : "Emergency hospitals, power utilities, 24/7 pharmacies, shopping malls & civic offices"}
@@ -860,8 +874,8 @@ export default function HomePage() {
             </h3>
           </div>
 
-          {/* Division Filter */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none self-start sm:self-auto max-w-full">
+          {/* Modern Division Filter Bar */}
+          <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-zinc-100/80 dark:bg-zinc-850/80 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 overflow-x-auto scrollbar-none self-start sm:self-auto max-w-full shadow-2xs">
             {DIVISIONS.map((div) => {
               const isSelected = selectedDivision === div.id;
               return (
@@ -872,20 +886,20 @@ export default function HomePage() {
                     setSelectedDistrict("");
                     setVisibleCount(12);
                   }}
-                  className={`rounded-full px-3 py-1 text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                  className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 active:scale-95 ${
                     isSelected
-                      ? "bg-emerald-600 text-white shadow-xs"
+                      ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/20 scale-102"
                       : div.isLive
-                      ? "bg-white border border-zinc-200 text-zinc-700 hover:border-emerald-300 dark:bg-zinc-800 dark:border-zinc-750 dark:text-zinc-300"
-                      : "bg-zinc-50 border border-dashed border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-500"
+                      ? "bg-white/90 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-750 text-zinc-700 dark:text-zinc-300 hover:border-emerald-300 hover:bg-white dark:hover:bg-zinc-800"
+                      : "bg-zinc-100/50 dark:bg-zinc-900/50 border border-dashed border-zinc-300 dark:border-zinc-800 text-zinc-400 dark:text-zinc-500 hover:border-zinc-400"
                   }`}
                 >
                   <span>{lang === "bn" ? div.nameBn : div.nameEn}</span>
                   {div.isLive && div.id !== "" && (
                     <span
-                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-black ${
                         isSelected
-                          ? "bg-white/20 text-white"
+                          ? "bg-white/25 text-white"
                           : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                       }`}
                     >
@@ -918,7 +932,7 @@ export default function HomePage() {
                 setSelectedDistrict("");
                 setVisibleCount(12);
               }}
-              className="shrink-0 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer transition-colors"
+              className="shrink-0 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer transition-colors shadow-xs active:scale-95"
             >
               লাইভ ৩ বিভাগ ও ২৮ জেলা দেখুন
             </button>
@@ -936,7 +950,7 @@ export default function HomePage() {
                 setSelectedDistrict("");
                 setVisibleCount(12);
               }}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all shrink-0 cursor-pointer ${
+              className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all shrink-0 cursor-pointer active:scale-95 ${
                 selectedDistrict === ""
                   ? "bg-emerald-600 text-white shadow-2xs"
                   : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
@@ -953,7 +967,7 @@ export default function HomePage() {
                     setSelectedDistrict(dist.id);
                     setVisibleCount(12);
                   }}
-                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all shrink-0 cursor-pointer ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all shrink-0 cursor-pointer active:scale-95 ${
                     selectedDistrict === dist.id
                       ? "bg-emerald-600 text-white shadow-xs"
                       : "bg-emerald-50/70 text-emerald-800 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300"
@@ -965,8 +979,8 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* Clean Segmented Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none mb-6">
+        {/* Modern Segmented Category Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-3.5 scrollbar-none mb-6">
           {NEARBY_TABS.map((tab) => {
             const isActive = nearbyTab === tab.id;
             return (
@@ -976,13 +990,13 @@ export default function HomePage() {
                   setNearbyTab(tab.id);
                   setVisibleCount(12);
                 }}
-                className={`flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 ${
                   isActive
-                    ? "bg-emerald-600 text-white shadow-xs scale-102"
-                    : "bg-white text-zinc-700 border border-zinc-200/90 hover:border-emerald-300 dark:bg-zinc-850 dark:border-zinc-750 dark:text-zinc-300"
+                    ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/25 scale-102 border border-emerald-500/50"
+                    : "bg-white/90 dark:bg-zinc-850/80 text-zinc-700 dark:text-zinc-300 border border-zinc-200/90 dark:border-zinc-750 hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-xs hover:-translate-y-0.5"
                 }`}
               >
-                <span>{tab.icon}</span>
+                <span className="text-sm">{tab.icon}</span>
                 <span>{lang === "bn" ? tab.nameBn : tab.nameEn}</span>
               </button>
             );

@@ -249,4 +249,35 @@ body {
   animation: floatGently 4s ease-in-out infinite;
 }
 
+/* Card Sheen & Pulse Animations */
+@keyframes cardSheen {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.animate-card-sheen {
+  animation: cardSheen 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes livePulseBeacon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-pulse-beacon {
+  animation: livePulseBeacon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
 

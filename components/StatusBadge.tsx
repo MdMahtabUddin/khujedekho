@@ -23,52 +23,60 @@ export function StatusBadge({
 }: StatusBadgeProps) {
   const { lang } = useLanguage();
 
-  let bg = "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800";
-  let dotBg = "bg-emerald-500 animate-pulse";
+  let bg = "bg-emerald-500/10 text-emerald-700 border-emerald-300/80 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-700/80";
   let title = lang === "bn" ? "খোলা আছে" : "OPEN NOW";
-  let icon = <span className={`h-2.5 w-2.5 rounded-full ${dotBg}`} />;
+  let icon = (
+    <span className="relative flex h-2 w-2">
+      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-400"></span>
+    </span>
+  );
 
   switch (status) {
     case "OPEN":
-      bg = "bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-400 dark:border-emerald-800";
-      dotBg = "bg-emerald-500 animate-pulse";
+      bg = "bg-emerald-500/10 text-emerald-700 border-emerald-300/80 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-700/80";
       title = lang === "bn" ? "খোলা আছে" : "OPEN NOW";
-      icon = <span className={`h-2.5 w-2.5 rounded-full ${dotBg}`} />;
+      icon = (
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-400"></span>
+        </span>
+      );
       break;
 
     case "CLOSING_SOON":
-      bg = "bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/50 dark:text-amber-400 dark:border-amber-800";
-      dotBg = "bg-amber-500 animate-ping";
+      bg = "bg-amber-500/10 text-amber-700 border-amber-300/80 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-700/80";
       title = lang === "bn" ? "শীঘ্রই বন্ধ হবে" : "CLOSING SOON";
-      icon = <Clock className="h-3.5 w-3.5 text-amber-600 animate-spin" style={{ animationDuration: "6s" }} />;
+      icon = (
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-600"></span>
+        </span>
+      );
       break;
 
     case "OPENING_SOON":
-      bg = "bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/50 dark:text-amber-400 dark:border-amber-800";
-      dotBg = "bg-amber-500";
+      bg = "bg-amber-500/10 text-amber-800 border-amber-300/80 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-700/80";
       title = lang === "bn" ? "শীঘ্রই খুলবে" : "OPENING SOON";
-      icon = <Clock className="h-3.5 w-3.5 text-amber-600" />;
+      icon = <Clock className="h-3 w-3 text-amber-600" />;
       break;
 
     case "CLOSED":
-      bg = "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900";
-      dotBg = "bg-rose-500";
+      bg = "bg-rose-500/10 text-rose-700 border-rose-300/80 dark:bg-rose-950/60 dark:text-rose-400 dark:border-rose-800/80";
       title = lang === "bn" ? "এখন বন্ধ" : "CLOSED NOW";
-      icon = <XCircle className="h-3.5 w-3.5 text-rose-600" />;
+      icon = <span className="h-2 w-2 rounded-full bg-rose-500" />;
       break;
 
     case "TEMPORARILY_CLOSED":
-      bg = "bg-orange-50 text-orange-800 border-orange-300 dark:bg-orange-950/50 dark:text-orange-400 dark:border-orange-800";
-      dotBg = "bg-orange-500";
+      bg = "bg-orange-500/10 text-orange-800 border-orange-300/80 dark:bg-orange-950/60 dark:text-orange-400 dark:border-orange-800/80";
       title = lang === "bn" ? "সাময়িক বন্ধ" : "TEMPORARILY CLOSED";
-      icon = <AlertTriangle className="h-3.5 w-3.5 text-orange-600" />;
+      icon = <AlertTriangle className="h-3 w-3 text-orange-600" />;
       break;
 
     case "HOLIDAY_CLOSED":
-      bg = "bg-purple-50 text-purple-800 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800";
-      dotBg = "bg-purple-500";
+      bg = "bg-purple-500/10 text-purple-800 border-purple-300/80 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/80";
       title = lang === "bn" ? "ছুটির দিন বন্ধ" : "HOLIDAY CLOSURE";
-      icon = <Calendar className="h-3.5 w-3.5 text-purple-600" />;
+      icon = <Calendar className="h-3 w-3 text-purple-600" />;
       break;
   }
 
