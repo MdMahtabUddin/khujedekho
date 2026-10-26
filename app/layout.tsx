@@ -12,6 +12,7 @@ import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { ViralShareWidget } from "@/components/ViralShareWidget";
 import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,11 +27,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://khujedekho.vercel.app"),
   title: {
-    default: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায় – লাইভ জরুরি হাসপাতাল, বিদ্যুৎ ও শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে জানুন ও ভোট",
+    default: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
     template: "%s | KhujeDekho (খুঁজে দেখো)",
   },
   description:
-    "KhujeDekho (খুঁজে দেখো) — লাইভ জরুরি হাসপাতাল, বিদ্যুৎ ও লোডশেডিং, শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে জানুন। বাস রুট, ট্রেন শিডিউল, লঞ্চ ও নাগরিক জনমত ভোট — সঠিক সময়ে সঠিক ঠিকানায়।",
+    "KhujeDekho (খুঁজে দেখো) — লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল, মার্কেট ছুটির তালিকা ও নাগরিক সেবার নির্ভরযোগ্য রিয়েল-টাইম ডিরেক্টরি।",
   keywords: [
     "KhujeDekho",
     "খুঁজে দেখো",
@@ -144,9 +145,9 @@ export const metadata: Metadata = {
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
   },
   openGraph: {
-    title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায় – লাইভ জরুরি হাসপাতাল, বিদ্যুৎ ও শপিং মল",
+    title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
     description:
-      "লাইভ জরুরি হাসপাতাল, বিদ্যুৎ, শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে জানুন ও ভোট — সঠিক সময়ে সঠিক ঠিকানায়।",
+      "লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল ও মার্কেট ছুটির তালিকা — সঠিক সময়ে সঠিক ঠিকানায়।",
     url: "https://khujedekho.vercel.app",
     siteName: "KhujeDekho (খুঁজে দেখো)",
     locale: "bn_BD",
@@ -163,9 +164,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায় – লাইভ জরুরি হাসপাতাল, বিদ্যুৎ ও শপিং মল",
+    title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
     description:
-      "লাইভ জরুরি হাসপাতাল, বিদ্যুৎ, শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে জানুন ও ভোট — সঠিক সময়ে সঠিক ঠিকানায়।",
+      "লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল ও মার্কেট ছুটির তালিকা — সঠিক সময়ে সঠিক ঠিকানায়।",
     images: ["/logo-app-icon.jpg"],
   },
 };
@@ -258,12 +259,17 @@ export default function RootLayout({
   return (
     <html lang="bn" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`}>
       <head>
+        <meta name="google-site-verification" content="googlef72a5cfacf6143ad" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/logo-icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/logo-app-icon.jpg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-zinc-50/50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 overflow-x-hidden w-full max-w-full">
+        <GoogleAnalytics />
         <PwaRegister />
         <LanguageProvider>
           <AuthProvider>

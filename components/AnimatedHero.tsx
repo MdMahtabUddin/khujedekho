@@ -332,11 +332,6 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroSchema) }}
       />
 
-      {/* Accessible Hidden Primary H1 for 100% Search Engine Optimization */}
-      <h1 id="hero-main-heading" className="sr-only">
-        KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায় – ঢাকা, চট্টগ্রাম ও সিলেট বিভাগের লাইভ জরুরি হাসপাতাল, বিদ্যুৎ, মেট্রোরেল ও শপিং মল খোলার সময়সূচি
-      </h1>
-
       {/* Ambient Aurora Glow Spheres (Layered Hardware-Accelerated Animation) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px]" />
@@ -345,6 +340,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         <div className="absolute -bottom-20 left-1/3 w-80 h-80 rounded-full bg-cyan-500/20 blur-3xl animate-aurora-glow [animation-delay:8s]" />
       </div>
 
+      {/* Semantic Primary H1 & Dynamic Rotating Headline */}
       <div className="relative mx-auto max-w-4xl text-center z-10 space-y-4 sm:space-y-6">
         {/* Top Micro-Pill: Honest 3 Divisions & 28 Districts Live Status Badge */}
         <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900/70 border border-emerald-400/40 px-4 py-1.5 text-xs font-bold text-emerald-200 backdrop-blur-md shadow-xs animate-float-gently">
@@ -364,11 +360,11 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           <Logo size="hero" variant="hero" showTagline={false} asLink={false} />
         </div>
 
-        {/* Dynamic Rotating Headline with Gradient Text */}
+        {/* Semantic Visible H1 Headline */}
         <div className="space-y-2 max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight font-sans text-white leading-tight drop-shadow-md">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight font-sans text-white leading-tight drop-shadow-md">
             {lang === "bn" ? "সঠিক সময়ে সঠিক ঠিকানায়" : "Right Time, Right Place"}
-          </h2>
+          </h1>
 
           {/* Dynamic Cycling Highlight Keyword with Spring Transition */}
           <div className="flex items-center justify-center gap-2 text-sm sm:text-xl font-bold flex-wrap pt-0.5">
