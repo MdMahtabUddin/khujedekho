@@ -1,4 +1,4 @@
-// components/AnimatedHero.tsx - Ultra-Modern Dynamic Hero with Voice Search, 8-Grid Civic Lifelines & 100% SEO Architecture
+// components/AnimatedHero.tsx - Redesigned Modern Animated Hero with Category Preset Modes, 28-District Coverage & 100% SEO
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -29,9 +29,10 @@ import {
   X,
   TrendingUp,
   MapPin,
-  Radio,
-  Flame,
-  Globe2,
+  Layers,
+  Building2,
+  CalendarCheck,
+  Compass,
 } from "lucide-react";
 
 interface AnimatedHeroProps {
@@ -50,17 +51,18 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [searchMode, setSearchMode] = useState<"all" | "hospital" | "market" | "transit" | "pharmacy">("all");
 
   // Dynamic Cycling Headline Keyword State
   const [highlightIndex, setHighlightIndex] = useState(0);
   const DYNAMIC_HIGHLIGHTS = useMemo(
     () => [
-      { textBn: "জরুরি হাসপাতাল ও আইসিইউ", textEn: "Emergency Care & ICU", color: "from-rose-400 to-amber-300" },
-      { textBn: "মেট্রোরেল সময়সূচি ও বাস রুট", textEn: "Metro Schedule & Buses", color: "from-sky-400 to-teal-300" },
-      { textBn: "আজ কোন মার্কেট খোলা ও বন্ধ", textEn: "Today's Market Holidays", color: "from-purple-400 to-pink-300" },
-      { textBn: "২৪ ঘণ্টা মডেল ফার্মেসি", textEn: "24/7 Model Pharmacies", color: "from-emerald-400 to-cyan-300" },
-      { textBn: "বিদ্যুৎ ও লোডশেডিং শিডিউল", textEn: "Load-Shedding Schedules", color: "from-amber-400 to-orange-300" },
-      { textBn: "টিসিবি সাশ্রয়ী ট্রাক সেল", textEn: "TCB Fair Price Trucks", color: "from-teal-400 to-emerald-300" },
+      { textBn: "জরুরি সরকারি ও বেসরকারি হাসপাতাল", textEn: "Emergency Govt & Private Hospitals", color: "from-rose-400 via-amber-300 to-rose-300" },
+      { textBn: "আজ কোন কোন মার্কেট বন্ধ ও অর্ধদিবস", textEn: "Today's Closed & Half-Day Markets", color: "from-purple-400 via-pink-300 to-indigo-300" },
+      { textBn: "মেট্রোরেল সময়সূচি ও লোকাল বাস রুট", textEn: "Metro Schedule & Local Bus Routes", color: "from-sky-400 via-teal-300 to-cyan-300" },
+      { textBn: "২৪ ঘণ্টা মডেল ফার্মেসি ও ঔষধালয়", textEn: "24/7 Model Pharmacies & Medicines", color: "from-emerald-400 via-lime-300 to-teal-300" },
+      { textBn: "বিদ্যুৎ লোডশেডিং শিডিউল ও অভিযোগ", textEn: "Load-Shedding Schedules & Helpline", color: "from-amber-400 via-yellow-300 to-orange-400" },
+      { textBn: "টিসিবি সাশ্রয়ী ট্রাক সেল লোকেশন", textEn: "TCB Fair Price Truck Locations", color: "from-teal-400 via-cyan-300 to-emerald-300" },
     ],
     []
   );
@@ -68,9 +70,49 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   useEffect(() => {
     const interval = setInterval(() => {
       setHighlightIndex((prev) => (prev + 1) % DYNAMIC_HIGHLIGHTS.length);
-    }, 3200);
+    }, 3400);
     return () => clearInterval(interval);
   }, [DYNAMIC_HIGHLIGHTS.length]);
+
+  // Mode-based Placeholders
+  const MODE_PLACEHOLDERS: Record<string, string[]> = {
+    all: [
+      "বসুন্ধরা সিটি আজ খোলা কি?...",
+      "ঢাকা মেডিকেল কলেজ হাসপাতাল জরুরি ফোন...",
+      "মিরপুর ১০ থেকে মতিঝিল বাস রুট ও ভাড়া...",
+      "আজ কোন কোন মার্কেট বন্ধ?...",
+      "লাজ ফার্মা কলাবাগান ২৪ ঘণ্টা ফার্মেসি...",
+      "টিসিবি সাশ্রয়ী ট্রাক সেল লোকেশন...",
+    ],
+    hospital: [
+      "ঢাকা মেডিকেল কলেজ হাসপাতাল (ঢামেক)...",
+      "জাতীয় হৃদরোগ ইনস্টিটিউট (NICVD)...",
+      "পঙ্গু হাসপাতাল ট্রমা জরুরি বিভাগ...",
+      "স্কয়ার বা এভারকেয়ার হাসপাতাল ফোন...",
+      "শেখ হাসিনা বার্ন ইনস্টিটিউট চানখাঁরপুল...",
+    ],
+    market: [
+      "আজ সোমবার কোন কোন মার্কেট বন্ধ?...",
+      "বসুন্ধরা সিটি শপিং মল খোলার সময়...",
+      "নিউ মার্কেট ও চন্দ্রিমা সুপার মার্কেট...",
+      "যমুনা ফিউচার পার্ক সাপ্তাহিক ছুটি...",
+      "বায়তুল মোকাররম মার্কেট আজ খোলা কি?...",
+    ],
+    transit: [
+      "মেট্রোরেল উত্তরা থেকে মতিঝিল শেষ ট্রেন...",
+      "মিরপুর থেকে ফার্মগেটগামী বাসের তালিকা...",
+      "বিমানবন্দর থেকে গুলিস্তান বাসের ভাড়া...",
+      "কমলাপুর রেলওয়ে স্টেশন ট্রেনের সময়...",
+    ],
+    pharmacy: [
+      "লাজ ফার্মা কলাবাগান ২৪ ঘণ্টা মডেল শপ...",
+      "ধানমন্ডি এলাকায় ২৪/৭ জরুরি ফার্মেসি...",
+      "গুলশান তামান্না ফার্মেসি ফোন নম্বর...",
+      "ঢাকা মেডিকেল সংলগ্ন ২৪ ঘণ্টা ওষুধের দোকান...",
+    ],
+  };
+
+  const activePlaceholders = MODE_PLACEHOLDERS[searchMode] || MODE_PLACEHOLDERS.all;
 
   // Typewriter placeholder state
   const [placeholderText, setPlaceholderText] = useState("");
@@ -78,21 +120,9 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const PLACEHOLDERS = [
-    "বসুন্ধরা সিটি আজ খোলা কি?...",
-    "ঢাকা মেডিকেল জরুরি হটলাইন ফোন...",
-    "মিরপুর ১০ থেকে মতিঝিল বাস রুট ও ভাড়া...",
-    "আজ কোন কোন মার্কেট বন্ধ?...",
-    "উত্তরা থেকে মতিঝিল মেট্রোরেল সময়...",
-    "লাজ ফার্মা কলাবাগান ২৪ ঘণ্টা ফার্মেসি...",
-    "টিসিবি সাশ্রয়ী ট্রাক সেল লোকেশন...",
-    "ডেসকো ও ডিপিডিসি লোডশেডিং শিডিউল...",
-  ];
-
-  // Typewriter effect
   useEffect(() => {
-    const currentFull = PLACEHOLDERS[placeholderIndex];
-    const typingSpeed = isDeleting ? 30 : 65;
+    const currentFull = activePlaceholders[placeholderIndex % activePlaceholders.length];
+    const typingSpeed = isDeleting ? 30 : 60;
 
     const timeout = setTimeout(() => {
       if (!isDeleting) {
@@ -100,7 +130,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           setPlaceholderText(currentFull.substring(0, charIndex + 1));
           setCharIndex((prev) => prev + 1);
         } else {
-          setTimeout(() => setIsDeleting(true), 2200);
+          setTimeout(() => setIsDeleting(true), 2400);
         }
       } else {
         if (charIndex > 0) {
@@ -108,33 +138,33 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           setCharIndex((prev) => prev - 1);
         } else {
           setIsDeleting(false);
-          setPlaceholderIndex((prev) => (prev + 1) % PLACEHOLDERS.length);
+          setPlaceholderIndex((prev) => (prev + 1) % activePlaceholders.length);
         }
       }
     }, typingSpeed);
 
     return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, placeholderIndex]);
+  }, [charIndex, isDeleting, placeholderIndex, activePlaceholders]);
 
-  // Trending Instant Searches
+  // Trending Hot Searches
   const TRENDING_SEARCHES = [
     { label: "বসুন্ধরা সিটি", query: "বসুন্ধরা সিটি" },
     { label: "ঢাকা মেডিকেল", query: "ঢাকা মেডিকেল" },
+    { label: "আজ কোন মার্কেট বন্ধ", query: "মার্কেট বন্ধ" },
     { label: "মেট্রোরেল MRT-6", query: "মেট্রোরেল" },
-    { label: "আজকের মার্কেট ছুটি", query: "মার্কেট বন্ধ" },
+    { label: "পঙ্গু হাসপাতাল", query: "পঙ্গু হাসপাতাল" },
     { label: "টিসিবি ট্রাক", query: "টিসিবি ট্রাক" },
     { label: "২৪/৭ ফার্মেসি", query: "ফার্মেসি" },
-    { label: "পুলিশ ৯৯৯", query: "পুলিশ" },
   ];
 
-  // ONE Clean 8-Icon Grid (Merged & Uncluttered with Micro-Badges)
+  // Core Civic Lifelines Categories
   const EIGHT_CORE_CATEGORIES = [
     {
       nameBn: "হাসপাতাল",
       nameEn: "Hospitals",
       href: "/hospitals",
       icon: Hospital,
-      badgeBn: "জরুরি",
+      badgeBn: "২৪/৭ জরুরি",
       color: "bg-rose-500/15 text-rose-300 border-rose-400/30 hover:border-rose-400 hover:bg-rose-500/25",
       badgeColor: "bg-rose-500/30 text-rose-200 border-rose-400/40",
     },
@@ -143,7 +173,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       nameEn: "Pharmacies",
       href: "/search?category=pharmacy",
       icon: Pill,
-      badgeBn: "২৪ ঘণ্টা",
+      badgeBn: "মডেল শপ",
       color: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30 hover:border-emerald-400 hover:bg-emerald-500/25",
       badgeColor: "bg-emerald-500/30 text-emerald-200 border-emerald-400/40",
     },
@@ -152,7 +182,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       nameEn: "Markets",
       href: "/market-holidays",
       icon: ShoppingBag,
-      badgeBn: "ছুটি তালিকা",
+      badgeBn: "আজকের ছুটি",
       color: "bg-purple-500/15 text-purple-300 border-purple-400/30 hover:border-purple-400 hover:bg-purple-500/25",
       badgeColor: "bg-purple-500/30 text-purple-200 border-purple-400/40",
     },
@@ -197,13 +227,13 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       nameEn: "Govt Jobs",
       href: "/gov-services?tab=jobs",
       icon: Briefcase,
-      badgeBn: "বিজ্ঞপ্তি",
+      badgeBn: "নতুন সার্কুলার",
       color: "bg-teal-500/15 text-teal-300 border-teal-400/30 hover:border-teal-400 hover:bg-teal-500/25",
       badgeColor: "bg-teal-500/30 text-teal-200 border-teal-400/40",
     },
   ];
 
-  // Voice Search Handler (webkitSpeechRecognition)
+  // Voice Search Handler
   const handleVoiceSearch = () => {
     if (typeof window !== "undefined" && ("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -241,7 +271,11 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
     e.preventDefault();
     if (searchQuery.trim()) {
       const intent = parseMultiScriptQuery(searchQuery);
-      router.push(`/search?q=${encodeURIComponent(intent.cleanQuery || searchQuery.trim())}`);
+      let queryUrl = `/search?q=${encodeURIComponent(intent.cleanQuery || searchQuery.trim())}`;
+      if (searchMode === "hospital") queryUrl += "&category=hospital";
+      if (searchMode === "pharmacy") queryUrl += "&category=pharmacy";
+      if (searchMode === "market") router.push(`/market-holidays?q=${encodeURIComponent(searchQuery.trim())}`);
+      else router.push(queryUrl);
     }
   };
 
@@ -290,7 +324,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       role="region"
       itemScope
       itemType="https://schema.org/WebSite"
-      className="relative overflow-hidden bg-gradient-to-b from-emerald-950 via-teal-950 to-zinc-950 text-white px-4 py-8 sm:py-14 lg:px-8 rounded-b-3xl sm:rounded-b-[2.75rem] shadow-2xl border-b border-emerald-500/20"
+      className="relative overflow-hidden bg-gradient-to-b from-emerald-950 via-teal-950 to-zinc-950 text-white px-4 py-8 sm:py-14 lg:px-8 rounded-b-3xl sm:rounded-b-[3rem] shadow-2xl border-b border-emerald-500/20"
     >
       {/* 100% SEO Structured Data JSON-LD Script */}
       <script
@@ -300,31 +334,28 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
       {/* Accessible Hidden Primary H1 for 100% Search Engine Optimization */}
       <h1 id="hero-main-heading" className="sr-only">
-        KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায় – লাইভ জরুরি হাসপাতাল, বিদ্যুৎ, মেট্রোরেল ও শপিং মল খোলার সময়সূচি
+        KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায় – ঢাকা, চট্টগ্রাম ও সিলেট বিভাগের লাইভ জরুরি হাসপাতাল, বিদ্যুৎ, মেট্রোরেল ও শপিং মল খোলার সময়সূচি
       </h1>
 
       {/* Ambient Aurora Glow Spheres (Layered Hardware-Accelerated Animation) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Subtle Tech Grid Texture */}
         <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px]" />
-
-        {/* Dynamic Aurora Floating Orbs */}
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/25 blur-3xl animate-aurora-glow" />
         <div className="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-teal-400/20 blur-3xl animate-aurora-glow [animation-delay:4s]" />
         <div className="absolute -bottom-20 left-1/3 w-80 h-80 rounded-full bg-cyan-500/20 blur-3xl animate-aurora-glow [animation-delay:8s]" />
       </div>
 
-      <div className="relative mx-auto max-w-4xl text-center z-10 space-y-4 sm:space-y-5">
-        {/* Top Micro-Pill: Live Platform Beacon */}
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900/60 border border-emerald-400/30 px-3.5 py-1 text-xs font-bold text-emerald-200 backdrop-blur-md shadow-xs animate-float-gently">
+      <div className="relative mx-auto max-w-4xl text-center z-10 space-y-4 sm:space-y-6">
+        {/* Top Micro-Pill: Honest 3 Divisions & 28 Districts Live Status Badge */}
+        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900/70 border border-emerald-400/40 px-4 py-1.5 text-xs font-bold text-emerald-200 backdrop-blur-md shadow-xs animate-float-gently">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
           </span>
           <span className="tracking-wide">
             {lang === "bn"
-              ? "✨ বাংলাদেশের ১ম রিয়েল-টাইম গণপরিবহন ও নাগরিক সুপার ডিরেক্টরি"
-              : "✨ Bangladesh's #1 Real-Time Transit & Civic Directory Super-Platform"}
+              ? "✨ ঢাকা, চট্টগ্রাম ও সিলেট বিভাগ (২৮ জেলা) সম্পূর্ণ লাইভ • বাকি জেলাগুলোর ডেটা দ্রুত যুক্ত হচ্ছে"
+              : "✨ Dhaka, Chattogram & Sylhet (28 Districts) Live • Remaining Districts Coming Soon"}
           </span>
         </div>
 
@@ -342,7 +373,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           {/* Dynamic Cycling Highlight Keyword with Spring Transition */}
           <div className="flex items-center justify-center gap-2 text-sm sm:text-xl font-bold flex-wrap pt-0.5">
             <span className="text-emerald-100/90 font-medium">
-              {lang === "bn" ? "খুঁজে নিন আপনার শহরের " : "Discover City's "}
+              {lang === "bn" ? "এক ক্লিকেই দেখে নিন — " : "Discover City's "}
             </span>
             <span
               key={highlightIndex}
@@ -356,16 +387,46 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
           <p className="text-xs sm:text-sm text-emerald-100/80 max-w-xl mx-auto font-normal leading-relaxed pt-1">
             {lang === "bn"
-              ? "জরুরি স্বাস্থ্যসেবা, বাস-মেট্রো ট্রানজিট, মার্কেট ছুটির শিডিউল ও নাগরিক তথ্য এক ঠিকানায়।"
-              : "Real-time emergency healthcare, transit schedules, market holidays & civic directory in one place."}
+              ? "ঢাকা, চট্টগ্রাম ও সিলেট বিভাগের ২৮ জেলার জরুরি স্বাস্থ্যসেবা, বাস-মেট্রো ট্রানজিট, মার্কেট ছুটির শিডিউল ও নাগরিক তথ্য এক ঠিকানায়।"
+              : "Emergency healthcare, transit schedules, market holidays & civic directory across 28 live districts in one place."}
           </p>
+        </div>
+
+        {/* Smart Search Mode Preset Switcher */}
+        <div className="max-w-2xl mx-auto pt-1">
+          <div className="flex items-center justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
+            {[
+              { id: "all", labelBn: "🔍 সকল প্রতিষ্ঠান", labelEn: "All Services" },
+              { id: "hospital", labelBn: "🏥 হাসপাতাল", labelEn: "Hospitals" },
+              { id: "market", labelBn: "🛍️ মার্কেট ছুটি", labelEn: "Market Holidays" },
+              { id: "transit", labelBn: "🚌 বাস ও মেট্রো", labelEn: "Transit" },
+              { id: "pharmacy", labelBn: "💊 ২৪/৭ ফার্মেসি", labelEn: "Pharmacies" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setSearchMode(tab.id as any);
+                  setCharIndex(0);
+                  setIsDeleting(false);
+                }}
+                className={`rounded-full px-3 py-1 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  searchMode === tab.id
+                    ? "bg-emerald-500 text-zinc-950 font-black shadow-md scale-102"
+                    : "bg-white/10 text-emerald-100/80 hover:bg-white/20 border border-white/10"
+                }`}
+              >
+                {lang === "bn" ? tab.labelBn : tab.labelEn}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Futuristic Glassmorphic Search Console */}
         <form
           role="search"
           onSubmit={handleSearchSubmit}
-          className="max-w-2xl mx-auto relative mt-4 sm:mt-6"
+          className="max-w-2xl mx-auto relative mt-2 sm:mt-3"
         >
           <div
             className={`relative flex items-center shadow-2xl rounded-2xl sm:rounded-3xl bg-white dark:bg-zinc-900/95 p-1.5 sm:p-2 border transition-all duration-300 ${
@@ -461,7 +522,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
             ))}
           </div>
 
-          {/* Quick-Filter Pills Right Below Search Bar */}
+          {/* Quick-Filter Action Pills */}
           <div className="mt-3 flex items-center justify-center gap-2.5 flex-wrap">
             <Link
               href="/search?openNow=true"
@@ -493,7 +554,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               <span>{lang === "bn" ? "জরুরি নাগরিক সার্ভিসসমূহ" : "Core Civic Lifelines"}</span>
             </p>
             <span className="text-[10px] text-emerald-200/70 hidden sm:inline-block">
-              ৮টি বিভাগীয় শহর ও ৬৪ জেলা কভারেজ
+              ঢাকা (১৩ জেলা), চট্টগ্রাম (১১ জেলা) ও সিলেট (৪ জেলা) কভারেজ
             </span>
           </div>
 
@@ -523,7 +584,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           </div>
         </div>
 
-        {/* Real-Time Telemetry Counters (4-Pill Glass Strip) */}
+        {/* Real-Time Telemetry Counters (Honest 3 Divisions & 28 Districts) */}
         <div className="pt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-emerald-200/90 font-medium">
           <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
@@ -536,13 +597,13 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           </div>
 
           <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
-            <Clock className="h-3.5 w-3.5 text-amber-300" />
-            <span>২৪/৭ লাইভ ট্র্যাকিং</span>
+            <MapPin className="h-3.5 w-3.5 text-cyan-300" />
+            <span>৩ বিভাগ ও ২৮ জেলা লাইভ</span>
           </div>
 
           <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
-            <Globe2 className="h-3.5 w-3.5 text-cyan-300" />
-            <span>৬৪ জেলা কাভারেজ</span>
+            <Clock className="h-3.5 w-3.5 text-amber-300" />
+            <span>বাকি ৫ বিভাগ শীঘ্রই আসছে</span>
           </div>
         </div>
       </div>

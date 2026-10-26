@@ -69,11 +69,20 @@ export function DhakaLiveAlertTicker({
 
   // Prepare dynamic ticker alert messages
   const closedCount = marketStatus?.closedMarkets?.length || 0;
+  const halfDayCount = marketStatus?.halfDayMarkets?.length || 0;
   const closedSample = marketStatus?.closedMarkets?.slice(0, 3).map((m: any) => m.nameBn).join(", ");
+  const halfDaySample = marketStatus?.halfDayMarkets?.slice(0, 3).map((m: any) => m.nameBn).join(", ");
   const dayInfo = getDhakaDayInfo();
 
+  let marketAlertText = "আজ ঢাকার অধিকাংশ মার্কেট খোলা রয়েছে";
+  if (closedCount > 0) {
+    marketAlertText = `সাপ্তাহিক পূর্ণদিবস বন্ধ: ${closedSample}${closedCount > 3 ? ` ও আরও ${closedCount - 3}টি` : ""}`;
+  } else if (halfDayCount > 0) {
+    marketAlertText = `দুপুর ২টা পর্যন্ত অর্ধদিবস বন্ধ: ${halfDaySample}${halfDayCount > 3 ? ` ও আরও ${halfDayCount - 3}টি` : ""}`;
+  }
+
   const alerts = [
-    `📢 আজকের ঢাকা অ্যালার্ট: আজ ${dayInfo.dayBn}, ${closedCount > 0 ? `সাপ্তাহিক বন্ধ মার্কেট: ${closedSample}${closedCount > 3 ? ` ও আরও ${closedCount - 3}টি` : ""}` : "আজ ঢাকার অধিকাংশ মার্কেট খোলা রয়েছে"}`,
+    `📢 আজকের ঢাকা অ্যালার্ট: আজ ${dayInfo.dayBn}, ${marketAlertText}`,
     `🚇 মেট্রোরেল লাইভ: ${metroStatus?.isOpen ? "উত্তরা-মতিঝিল ট্রেন চলাচল স্বাভাবিক (রাত ৯:৪০ পর্যন্ত)" : "মেট্রোরেল আজ বন্ধ / নির্ধারিত শিডিউলে সচল"}`,
     `🕌 নামাজের সময়: ${telemetry.prayerText}`,
     `🌦️ লাইভ আবহাওয়া: ${telemetry.weatherText} • বায়ুমান (AQI) পর্যবেক্ষণ সচল`,

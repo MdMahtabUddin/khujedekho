@@ -69,7 +69,7 @@ export default function SpecializedHospitalsPage() {
       }
 
       // 3. Specialty filter
-      if (selectedSpecialty === "cardiac" && !hospital.specialtyBn.includes("হৃদরোগ") && hospital.id !== "nicvd") {
+      if (selectedSpecialty === "cardiac" && !hospital.specialtyBn.includes("হৃদরোগ") && !hospital.specialtyBn.includes("কার্ডিয়াক") && hospital.id !== "nicvd" && hospital.id !== "heart-foundation") {
         return false;
       }
       if (selectedSpecialty === "burn" && !hospital.specialtyBn.includes("বার্ন") && hospital.id !== "shnibps") {
@@ -82,6 +82,18 @@ export default function SpecializedHospitalsPage() {
         return false;
       }
       if (selectedSpecialty === "eye" && !hospital.specialtyBn.includes("চক্ষু") && hospital.id !== "nio") {
+        return false;
+      }
+      if (selectedSpecialty === "neuro" && !hospital.specialtyBn.includes("নিউরো") && !hospital.specialtyBn.includes("স্ট্রোক") && hospital.id !== "nins") {
+        return false;
+      }
+      if (selectedSpecialty === "child" && !hospital.specialtyBn.includes("শিশু") && hospital.id !== "shishu-hospital") {
+        return false;
+      }
+      if (selectedSpecialty === "cancer" && !hospital.specialtyBn.includes("ক্যান্সার") && hospital.id !== "nicrh") {
+        return false;
+      }
+      if (selectedSpecialty === "chest" && !hospital.specialtyBn.includes("ফুসফুস") && !hospital.specialtyBn.includes("বক্ষব্যাধি") && hospital.id !== "nidch") {
         return false;
       }
 
@@ -327,6 +339,46 @@ export default function SpecializedHospitalsPage() {
               }`}
             >
               👁️ চক্ষু ও ছানি
+            </button>
+            <button
+              onClick={() => setSelectedSpecialty("neuro")}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                selectedSpecialty === "neuro"
+                  ? "bg-rose-700 text-white shadow-xs"
+                  : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
+              }`}
+            >
+              🧠 নিউরো ও স্ট্রোক
+            </button>
+            <button
+              onClick={() => setSelectedSpecialty("child")}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                selectedSpecialty === "child"
+                  ? "bg-rose-700 text-white shadow-xs"
+                  : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
+              }`}
+            >
+              👶 শিশু ও পেডিয়াট্রিক
+            </button>
+            <button
+              onClick={() => setSelectedSpecialty("cancer")}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                selectedSpecialty === "cancer"
+                  ? "bg-rose-700 text-white shadow-xs"
+                  : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
+              }`}
+            >
+              🎗️ ক্যান্সার ও অনকোলজি
+            </button>
+            <button
+              onClick={() => setSelectedSpecialty("chest")}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                selectedSpecialty === "chest"
+                  ? "bg-rose-700 text-white shadow-xs"
+                  : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
+              }`}
+            >
+              🫁 বক্ষব্যাধি ও ফুসফুস
             </button>
           </div>
         </div>

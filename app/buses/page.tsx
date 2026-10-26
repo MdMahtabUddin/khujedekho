@@ -2283,7 +2283,7 @@ export default function BusRoutesPage() {
                 <p className="text-xs text-zinc-500 mt-0.5">
                   {lang === "bn"
                     ? "যেখান থেকে দেশের বিভিন্ন জেলা ও বিভাগে দূরপাল্লার বাস ছেড়ে যায়।"
-                    : "Major gateways connecting Dhaka with all 64 districts."}
+                    : "Major gateways connecting Dhaka with districts across Bangladesh."}
                 </p>
               </div>
             </div>

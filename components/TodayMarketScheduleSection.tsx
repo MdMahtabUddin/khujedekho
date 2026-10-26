@@ -18,6 +18,7 @@ import {
   getDhakaMarketsToday,
   getDhakaDayInfo,
   MarketStatusSummary,
+  toBnDigit,
 } from "@/lib/bangladeshDateHelper";
 
 export function TodayMarketScheduleSection() {
@@ -37,9 +38,11 @@ export function TodayMarketScheduleSection() {
     setDayInfo(getDhakaDayInfo());
     const data = getDhakaMarketsToday();
     setMarketData(data);
-    // If there are closed markets today, default to closed tab; else open
-    if (data.closedMarkets.length === 0) {
+    // If there are no closed or half day markets today, default to open tab
+    if (data.closedMarkets.length === 0 && data.halfDayMarkets.length === 0) {
       setActiveTab("open");
+    } else {
+      setActiveTab("closed");
     }
   }, []);
 
@@ -126,7 +129,7 @@ export function TodayMarketScheduleSection() {
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900"
               }`}
             >
-              <span>🔴 আজ যেসব মার্কেট বন্ধ ({closedAndHalfDay.length})</span>
+              <span>🔴 আজ যেসব মার্কেট বন্ধ ও অর্ধদিবস ({toBnDigit(closedAndHalfDay.length)}টি)</span>
             </button>
 
             <button
@@ -137,7 +140,7 @@ export function TodayMarketScheduleSection() {
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900"
               }`}
             >
-              <span>🟢 আজ যেসব মার্কেট খোলা ({openList.length})</span>
+              <span>🟢 আজ যেসব মার্কেট পূর্ণদিবস খোলা ({toBnDigit(openList.length)}টি)</span>
             </button>
           </div>
 

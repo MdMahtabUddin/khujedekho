@@ -325,6 +325,246 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
     category: { id: "cat-place", name: "Tourist Spot", banglaName: "ঘোরার স্থান ও পর্যটন", slug: "place" },
     liveStatus: { isOpen: true, status: "OPEN", banglaTodayHoursDisplay: "সকাল ৫:৩০ - রাত ১০:৩০", banglaReason: "আজ খোলা রয়েছে" },
   },
+  {
+    id: "biz-bsmmu-pg",
+    name: "Bangabandhu Sheikh Mujib Medical University (BSMMU)",
+    banglaName: "বঙ্গবন্ধু শেখ মুজিব মেডিক্যাল বিশ্ববিদ্যালয় (পিজি হাসপাতাল)",
+    slug: "bsmmu-pg-hospital-dhaka",
+    categoryId: "cat-hospital",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-shahbagh",
+    address: "Shahbagh, Dhaka-1000",
+    banglaAddress: "শাহবাগ মোড়, ঢাকা-১০০০",
+    latitude: 23.7389,
+    longitude: 90.3957,
+    phone: "+880 2-9661051",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-hospital", name: "Specialized Hospital", banglaName: "হাসপাতাল", slug: "hospital" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪ ঘণ্টা জরুরি বিভাগ ও বিশেষায়িত ওপিডি", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-nicvd",
+    name: "National Institute of Cardiovascular Diseases (NICVD)",
+    banglaName: "জাতীয় হৃদরোগ ইনস্টিটিউট ও হাসপাতাল",
+    slug: "nicvd-cardiovascular-hospital-dhaka",
+    categoryId: "cat-hospital",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-sher-e-bangla",
+    address: "Sher-e-Bangla Nagar, Dhaka-1207",
+    banglaAddress: "শেরেবাংলা নগর, ঢাকা-১২০৭",
+    latitude: 23.7719,
+    longitude: 90.3703,
+    phone: "+880 2-9122560",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-hospital", name: "Specialized Hospital", banglaName: "হাসপাতাল", slug: "hospital" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪ ঘণ্টা ডেডিকেটেড হার্ট অ্যাটাক ও ক্যাথল্যাব কেয়ার", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-nins",
+    name: "National Institute of Neurosciences & Hospital (NINS)",
+    banglaName: "জাতীয় নিউরোসায়েন্সেস ইনস্টিটিউট ও হাসপাতাল (NINS)",
+    slug: "nins-neurosciences-hospital-dhaka",
+    categoryId: "cat-hospital",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-agargaon",
+    address: "Agargaon, Sher-e-Bangla Nagar, Dhaka-1207",
+    banglaAddress: "আগারগাঁও, শেরেবাংলা নগর, ঢাকা-১২০৭",
+    latitude: 23.7745,
+    longitude: 90.3695,
+    phone: "+880 2-9140752",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-hospital", name: "Specialized Hospital", banglaName: "হাসপাতাল", slug: "hospital" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪ ঘণ্টা জরুরি স্ট্রোক ও নিউরো ট্রমা কেয়ার", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-nitor-pangu",
+    name: "National Institute of Traumatology & Orthopaedic Rehabilitation (Pangu Hospital)",
+    banglaName: "জাতীয় অর্থোপেডিক ও ট্রমা পুনর্বাসন প্রতিষ্ঠান (পঙ্গু হাসপাতাল)",
+    slug: "nitor-pangu-hospital-dhaka",
+    categoryId: "cat-hospital",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-shyamoli",
+    address: "Shyamoli, Mirpur Road, Dhaka-1207",
+    banglaAddress: "শ্যামলী, মিরপুর রোড, ঢাকা-১২০৭",
+    latitude: 23.7725,
+    longitude: 90.3644,
+    phone: "+880 2-9114075",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-hospital", name: "Specialized Hospital", banglaName: "হাসপাতাল", slug: "hospital" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪ ঘণ্টা রোড এক্সিডেন্ট ফ্র্যাকচার ও ট্রমা ওটি", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-shnibps-burn",
+    name: "Sheikh Hasina National Institute of Burn & Plastic Surgery",
+    banglaName: "শেখ হাসিনা জাতীয় বার্ন ও প্লাস্টিক সার্জারি ইনস্টিটিউট",
+    slug: "shnibps-burn-institute-dhaka",
+    categoryId: "cat-hospital",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-chankharpul",
+    address: "Chankharpul, Nimtoli, Dhaka-1000",
+    banglaAddress: "চাঁনখারপুল, নিমতলী মোড়, ঢাকা-১০০০",
+    latitude: 23.7228,
+    longitude: 90.3989,
+    phone: "+880 2-223380004",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-hospital", name: "Specialized Hospital", banglaName: "হাসপাতাল", slug: "hospital" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪ ঘণ্টা পোড়া ও এসিডদগ্ধ রোগীদের জরুরি সেবা", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-shishu-hospital",
+    name: "Bangladesh Shishu Hospital & Institute",
+    banglaName: "বাংলাদেশ শিশু হাসপাতাল ও ইনস্টিটিউট (ঢাকা শিশু হাসপাতাল)",
+    slug: "bangladesh-shishu-hospital-dhaka",
+    categoryId: "cat-hospital",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-sher-e-bangla",
+    address: "Sher-e-Bangla Nagar, Mirpur Road, Dhaka-1207",
+    banglaAddress: "শেরেবাংলা নগর, মিরপুর রোড, ঢাকা-১২০৭",
+    latitude: 23.7712,
+    longitude: 90.3698,
+    phone: "+880 2-9113645",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-hospital", name: "Specialized Hospital", banglaName: "হাসপাতাল", slug: "hospital" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪ ঘণ্টা জরুরি শিশু চিকিৎসা ও ৫০+ বেড এনআইসিইউ", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-cmch-chattogram",
+    name: "Chattogram Medical College Hospital (CMCH)",
+    banglaName: "চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল (চমেক)",
+    slug: "chattogram-medical-college-hospital-cmch",
+    categoryId: "cat-hospital",
+    divisionId: "div-chattogram",
+    districtId: "dist-chattogram",
+    areaId: "area-panchlaish",
+    address: "57 K.B. Fazlul Kader Road, Panchlaish, Chattogram",
+    banglaAddress: "৫৭ কে.বি. ফজলুল কাদের রোড, পাঁচলাইশ, চট্টগ্রাম",
+    latitude: 22.3592,
+    longitude: 91.8286,
+    phone: "+880 31-619400",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-hospital", name: "Tertiary Hospital", banglaName: "হাসপাতাল", slug: "hospital" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "চট্টগ্রাম বিভাগের প্রধান ২৪ ঘণ্টা টারশিয়ারি কেয়ার", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-sylhet-mag-osmani",
+    name: "Sylhet MAG Osmani Medical College Hospital",
+    banglaName: "সিলেট এমএজি ওসমানী মেডিকেল কলেজ হাসপাতাল",
+    slug: "sylhet-mag-osmani-medical-college-hospital",
+    categoryId: "cat-hospital",
+    divisionId: "div-sylhet",
+    districtId: "dist-sylhet",
+    areaId: "area-medical-road-sylhet",
+    address: "Medical Road, Kajalshah, Sylhet-3100",
+    banglaAddress: "মেডিকেল রোড, কাজলশাহ, সিলেট-৩১০০",
+    latitude: 24.8996,
+    longitude: 91.8544,
+    phone: "+880 821-713487",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-hospital", name: "Tertiary Hospital", banglaName: "হাসপাতাল", slug: "hospital" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "সিলেট বিভাগের প্রধান ২৪ ঘণ্টা রেফারেল হাসপাতাল", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-shah-jalal-mazar",
+    name: "Hazrat Shah Jalal (R) Mazar Sharif",
+    banglaName: "হযরত শাহজালাল (রহ.) মাজার শরীফ ও দরগাহ",
+    slug: "hazrat-shah-jalal-mazar-sharif-sylhet",
+    categoryId: "cat-place",
+    divisionId: "div-sylhet",
+    districtId: "dist-sylhet",
+    areaId: "area-dargah-sylhet",
+    address: "Dargah Gate, Sylhet-3100",
+    banglaAddress: "দরগাহ গেট, সিলেট-৩১০০",
+    latitude: 24.9015,
+    longitude: 91.8682,
+    phone: "+880 821-716444",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-place", name: "Tourist Spot", banglaName: "ঘোরার স্থান ও পর্যটন", slug: "place" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "২৪ ঘণ্টা দর্শনার্থীদের জন্য উন্মুক্ত", banglaReason: "সবসময় খোলা" },
+  },
+  {
+    id: "biz-patenga-sea-beach",
+    name: "Patenga Sea Beach",
+    banglaName: "পতেঙ্গা সমুদ্র সৈকত (চট্টগ্রাম)",
+    slug: "patenga-sea-beach-chattogram",
+    categoryId: "cat-place",
+    divisionId: "div-chattogram",
+    districtId: "dist-chattogram",
+    areaId: "area-patenga",
+    address: "Patenga, Chattogram",
+    banglaAddress: "পতেঙ্গা, বিমানবন্দর রোড, চট্টগ্রাম",
+    latitude: 22.2285,
+    longitude: 91.7944,
+    phone: "+880 31-740111",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-place", name: "Tourist Spot", banglaName: "ঘোরার স্থান ও পর্যটন", slug: "place" },
+    liveStatus: { isOpen: true, status: "OPEN", banglaTodayHoursDisplay: "সার্বক্ষণিক উন্মুক্ত (সন্ধ্যার পর আলো ঝলমলে)", banglaReason: "উন্মুক্ত পর্যটন স্পট" },
+  },
+  {
+    id: "biz-coxsbazar-sea-beach",
+    name: "Cox's Bazar Sea Beach (Laboni Point)",
+    banglaName: "কক্সবাজার সমুদ্র সৈকত (লাবণী পয়েন্ট)",
+    slug: "coxs-bazar-sea-beach-laboni",
+    categoryId: "cat-place",
+    divisionId: "div-chattogram",
+    districtId: "dist-coxsbazar",
+    areaId: "area-laboni-beach",
+    address: "Laboni Point, Cox's Bazar",
+    banglaAddress: "লাবণী পয়েন্ট, কক্সবাজার",
+    latitude: 21.4326,
+    longitude: 91.9745,
+    phone: "+880 341-62345",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-place", name: "Tourist Spot", banglaName: "ঘোরার স্থান ও পর্যটন", slug: "place" },
+    liveStatus: { isOpen: true, status: "OPEN_24_7", banglaTodayHoursDisplay: "বিশ্বের দীর্ঘতম সমুদ্র সৈকত (সার্বক্ষণিক উন্মুক্ত)", banglaReason: "উন্মুক্ত পর্যটন স্পট" },
+  },
+  {
+    id: "biz-lalbagh-fort",
+    name: "Lalbagh Fort (লালবাগ কেল্লা)",
+    banglaName: "ঐতিহাসিক লালবাগ কেল্লা",
+    slug: "lalbagh-fort-dhaka",
+    categoryId: "cat-place",
+    divisionId: "div-dhaka",
+    districtId: "dist-dhaka",
+    areaId: "area-lalbagh",
+    address: "Lalbagh Road, Old Dhaka-1211",
+    banglaAddress: "লালবাগ রোড, পুরান ঢাকা-১২১১",
+    latitude: 23.7196,
+    longitude: 90.3882,
+    phone: "+880 2-9662054",
+    verified: true,
+    ownerVerified: false,
+    confidenceScore: "HIGH",
+    category: { id: "cat-place", name: "Tourist Spot", banglaName: "ঘোরার স্থান ও পর্যটন", slug: "place" },
+    liveStatus: { isOpen: true, status: "OPEN", banglaTodayHoursDisplay: "সকাল ৯:০০ - বিকাল ৫:০০ (রবিবার বন্ধ)", banglaReason: "দর্শনার্থীদের জন্য উন্মুক্ত" },
+  },
 ];
 
 export default function HomePage() {
@@ -354,15 +594,15 @@ export default function HomePage() {
   }, []);
 
   const DIVISIONS = [
-    { id: "", nameBn: "পুরো বাংলাদেশ", nameEn: "All Bangladesh" },
-    { id: "div-dhaka", nameBn: "ঢাকা", nameEn: "Dhaka" },
-    { id: "div-chattogram", nameBn: "চট্টগ্রাম", nameEn: "Chattogram" },
-    { id: "div-rajshahi", nameBn: "রাজশাহী", nameEn: "Rajshahi" },
-    { id: "div-khulna", nameBn: "খুলনা", nameEn: "Khulna" },
-    { id: "div-barishal", nameBn: "বরিশাল", nameEn: "Barishal" },
-    { id: "div-sylhet", nameBn: "সিলেট", nameEn: "Sylhet" },
-    { id: "div-rangpur", nameBn: "রংপুর", nameEn: "Rangpur" },
-    { id: "div-mymensingh", nameBn: "ময়মনসিংহ", nameEn: "Mymensingh" },
+    { id: "", nameBn: "৩টি বিভাগ (২৮ জেলা লাইভ)", nameEn: "All 28 Live Districts", isLive: true },
+    { id: "div-dhaka", nameBn: "ঢাকা (১৩ জেলা লাইভ)", nameEn: "Dhaka (13 Dist)", isLive: true },
+    { id: "div-chattogram", nameBn: "চট্টগ্রাম (১১ জেলা লাইভ)", nameEn: "Chattogram (11 Dist)", isLive: true },
+    { id: "div-sylhet", nameBn: "সিলেট (৪ জেলা লাইভ)", nameEn: "Sylhet (4 Dist)", isLive: true },
+    { id: "div-rajshahi", nameBn: "রাজশাহী (শীঘ্রই আসছে)", nameEn: "Rajshahi (Soon)", isLive: false },
+    { id: "div-khulna", nameBn: "খুলনা (শীঘ্রই আসছে)", nameEn: "Khulna (Soon)", isLive: false },
+    { id: "div-barishal", nameBn: "বরিশাল (শীঘ্রই আসছে)", nameEn: "Barishal (Soon)", isLive: false },
+    { id: "div-rangpur", nameBn: "রংপুর (শীঘ্রই আসছে)", nameEn: "Rangpur (Soon)", isLive: false },
+    { id: "div-mymensingh", nameBn: "ময়মনসিংহ (শীঘ্রই আসছে)", nameEn: "Mymensingh (Soon)", isLive: false },
   ];
 
   const displayTotal = stats.total > 0 ? stats.total : POPULAR_FALLBACK_LISTINGS.length;
@@ -618,25 +858,68 @@ export default function HomePage() {
 
           {/* Division Filter */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none self-start sm:self-auto max-w-full">
-            {DIVISIONS.map((div) => (
-              <button
-                key={div.id}
-                onClick={() => {
-                  setSelectedDivision(div.id);
-                  setSelectedDistrict("");
-                  setVisibleCount(12);
-                }}
-                className={`rounded-full px-3 py-1 text-xs font-bold transition-all shrink-0 cursor-pointer ${
-                  selectedDivision === div.id
-                    ? "bg-emerald-600 text-white shadow-xs"
-                    : "bg-white border border-zinc-200 text-zinc-700 hover:border-emerald-300 dark:bg-zinc-800 dark:border-zinc-750 dark:text-zinc-300"
-                }`}
-              >
-                {lang === "bn" ? div.nameBn : div.nameEn}
-              </button>
-            ))}
+            {DIVISIONS.map((div) => {
+              const isSelected = selectedDivision === div.id;
+              return (
+                <button
+                  key={div.id}
+                  onClick={() => {
+                    setSelectedDivision(div.id);
+                    setSelectedDistrict("");
+                    setVisibleCount(12);
+                  }}
+                  className={`rounded-full px-3 py-1 text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                    isSelected
+                      ? "bg-emerald-600 text-white shadow-xs"
+                      : div.isLive
+                      ? "bg-white border border-zinc-200 text-zinc-700 hover:border-emerald-300 dark:bg-zinc-800 dark:border-zinc-750 dark:text-zinc-300"
+                      : "bg-zinc-50 border border-dashed border-zinc-300 text-zinc-500 hover:border-zinc-400 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-500"
+                  }`}
+                >
+                  <span>{lang === "bn" ? div.nameBn : div.nameEn}</span>
+                  {div.isLive && div.id !== "" && (
+                    <span
+                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                        isSelected
+                          ? "bg-white/20 text-white"
+                          : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                      }`}
+                    >
+                      লাইভ
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
+
+        {/* Coming Soon Notice Banner for remaining 5 divisions */}
+        {selectedDivision && !["div-dhaka", "div-chattogram", "div-sylhet"].includes(selectedDivision) && (
+          <div className="mb-4 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xl shrink-0">📍</span>
+              <div>
+                <p className="font-bold">
+                  {DIVISIONS.find((d) => d.id === selectedDivision)?.nameBn} বিভাগের ডেটা ফিল্ড ভেরিফিকেশন চলছে!
+                </p>
+                <p className="text-[11px] text-amber-700 dark:text-amber-300 mt-0.5">
+                  বর্তমানে ঢাকা (১৩ জেলা), চট্টগ্রাম (১১ জেলা) ও সিলেট (৪ জেলা) — মোট ৩ বিভাগের ২৮ জেলার সকল সরকারি হাসপাতাল, জরুরি সেবা ও পর্যটন স্থান সম্পূর্ণ লাইভ রয়েছে। বাকি ৫টি বিভাগের ডেটা দ্রুত উন্মুক্ত করা হচ্ছে।
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => {
+                setSelectedDivision("");
+                setSelectedDistrict("");
+                setVisibleCount(12);
+              }}
+              className="shrink-0 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer transition-colors"
+            >
+              লাইভ ৩ বিভাগ ও ২৮ জেলা দেখুন
+            </button>
+          </div>
+        )}
 
         {/* Dynamic District Sub-Filters (When Division is selected) */}
         {selectedDivision && (
