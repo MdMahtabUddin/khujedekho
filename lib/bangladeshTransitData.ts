@@ -5,18 +5,9 @@
 // 4. Emergency Ambulance & ICU Services Directory
 // 5. BAJUS Gold & Silver Daily Rates
 
-export interface LocalBus {
-  id: string;
-  nameBn: string;
-  nameEn: string;
-  originBn: string;
-  destinationBn: string;
-  routeViaBn: string;
-  stopsBn: string[];
-  serviceTypeBn: string; // e.g. "সিটিং সার্ভিস" | "লোকাল সার্ভিস" | "এসি বাস"
-  fareMinMaxBn: string; // e.g. "১০ – ৬০ ৳"
-  colorClass: string;
-}
+export type { LocalBus } from "./dhakaCityBusesData";
+export { DHAKA_BUS_ROUTES, DHAKA_BUS_AREAS, findDhakaBuses } from "./dhakaCityBusesData";
+import { LocalBus, DHAKA_BUS_ROUTES, findDhakaBuses } from "./dhakaCityBusesData";
 
 export interface MarketHoliday {
   id: string;
@@ -60,166 +51,9 @@ export interface GoldRate {
 // ==============================================================
 // 1. DHAKA CITY LOCAL BUS ROUTES (30+ Major Routes)
 // ==============================================================
-export const DHAKA_BUS_ROUTES: LocalBus[] = [
-  {
-    id: "bus-raida",
-    nameBn: "রাইদা এন্টারপ্রাইজ",
-    nameEn: "Raida Enterprise",
-    originBn: "পোস্তগোলা / ধোলাইপাড়",
-    destinationBn: "দিয়াবাড়ী (উত্তরা)",
-    routeViaBn: "যাত্রাবাড়ী ⇋ সায়েদাবাদ ⇋ মুগদা ⇋ বাসাবো ⇋ মালিবাগ রেলগেট ⇋ রামপুরা ⇋ বাড্ডা ⇋ নতুন বাজার ⇋ কুড়িল বিশ্বরোড ⇋ এয়ারপোর্ট ⇋ হাউস বিল্ডিং ⇋ দিয়াবাড়ী",
-    stopsBn: ["পোস্তগোলা", "ধোলাইপাড়", "যাত্রাবাড়ী", "সায়েদাবাদ", "মুগদা", "বাসাবো", "মালিবাগ", "রামপুরা", "বাড্ডা", "নতুন বাজার", "কুড়িল", "বিমানবন্দর", "উত্তরা", "দিয়াবাড়ী"],
-    serviceTypeBn: "নন-এসি সিটিং সার্ভিস",
-    fareMinMaxBn: "১০ – ৬০ ৳",
-    colorClass: "bg-blue-600 text-white",
-  },
-  {
-    id: "bus-anabil",
-    nameBn: "অনাবিল সুপার",
-    nameEn: "Anabil Super",
-    originBn: "সাইনবোর্ড / চিটাগাং রোড",
-    destinationBn: "গাজীপুর চৌরাস্তা",
-    routeViaBn: "সাইনবোর্ড ⇋ যাত্রাবাড়ী ⇋ মুগদা ⇋ মালিবাগ ⇋ রামপুরা ⇋ বাড্ডা ⇋ কুড়িল ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ টঙ্গী ⇋ বোর্ডবাজার ⇋ গাজীপুর",
-    stopsBn: ["সাইনবোর্ড", "যাত্রাবাড়ী", "মুগদা", "রামপুরা", "বাড্ডা", "নতুন বাজার", "কুড়িল", "বিমানবন্দর", "উত্তরা", "টঙ্গী", "গাজীপুর"],
-    serviceTypeBn: "সিটিং সার্ভিস",
-    fareMinMaxBn: "১৫ – ৭০ ৳",
-    colorClass: "bg-emerald-600 text-white",
-  },
-  {
-    id: "bus-bikash",
-    nameBn: "বিকাশ পরিবহন",
-    nameEn: "Bikash Paribahan",
-    originBn: "আজিমপুর / নিউমার্কেট",
-    destinationBn: "গাজীপুর চৌরাস্তা",
-    routeViaBn: "আজিমপুর ⇋ সায়েন্সল্যাব ⇋ শাহবাগ ⇋ বাংলামোটর ⇋ ফার্মগেট ⇋ মহাখালী ⇋ কাকলী ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ টঙ্গী ⇋ গাজীপুর",
-    stopsBn: ["আজিমপুর", "নিউমার্কেট", "সায়েন্সল্যাব", "শাহবাগ", "বাংলামোটর", "ফার্মগেট", "মহাখালী", "বনানী", "বিমানবন্দর", "উত্তরা", "টঙ্গী", "গাজীপুর"],
-    serviceTypeBn: "সিটিং ও সেমি-সিটিং",
-    fareMinMaxBn: "১০ – ৬৫ ৳",
-    colorClass: "bg-purple-600 text-white",
-  },
-  {
-    id: "bus-bihanga",
-    nameBn: "বিহঙ্গ পরিবহন",
-    nameEn: "Bihanga Paribahan",
-    originBn: "আজিমপুর / সদরঘাট",
-    destinationBn: "মিরপুর ১২ / পল্লবী",
-    routeViaBn: "আজিমপুর ⇋ সায়েন্সল্যাব ⇋ ধানমন্ডি ২৭ ⇋ আসাদগেট ⇋ কলেজগেট ⇋ শ্যামলী ⇋ কল্যাণপুর ⇋ টেকনিক্যাল ⇋ মিরপুর ১ ⇋ মিরপুর ১০ ⇋ মিরপুর ১২",
-    stopsBn: ["সদরঘাট", "আজিমপুর", "সায়েন্সল্যাব", "ধানমন্ডি", "আসাদগেট", "শ্যামলী", "কল্যাণপুর", "টেকনিক্যাল", "মিরপুর ১", "মিরপুর ১০", "মিরপুর ১২"],
-    serviceTypeBn: "সিটিং সার্ভিস",
-    fareMinMaxBn: "১০ – ৩৫ ৳",
-    colorClass: "bg-amber-600 text-white",
-  },
-  {
-    id: "bus-shikor",
-    nameBn: "শিকড় পরিবহন",
-    nameEn: "Shikor Paribahan",
-    originBn: "মিরপুর ১২",
-    destinationBn: "যাত্রাবাড়ী / চিটাগাং রোড",
-    routeViaBn: "মিরপুর ১২ ⇋ মিরপুর ১০ ⇋ কাজীপাড়া ⇋ শেওড়াপাড়া ⇋ আগারগাঁও ⇋ ফার্মগেট ⇋ শাহবাগ ⇋ প্রেসক্লাব ⇋ মতিঝিল ⇋ সায়েদাবাদ ⇋ যাত্রাবাড়ী",
-    stopsBn: ["মিরপুর ১২", "মিরপুর ১০", "কাজীপাড়া", "শেওড়াপাড়া", "আগারগাঁও", "ফার্মগেট", "শাহবাগ", "প্রেসক্লাব", "মতিঝিল", "সায়েদাবাদ", "যাত্রাবাড়ী"],
-    serviceTypeBn: "সিটিং সার্ভিস",
-    fareMinMaxBn: "১০ – ৫০ ৳",
-    colorClass: "bg-teal-600 text-white",
-  },
-  {
-    id: "bus-projapoti",
-    nameBn: "প্রজাপতি পরিবহন",
-    nameEn: "Projapoti Paribahan",
-    originBn: "মোহাম্মদপুর",
-    destinationBn: "আব্দুল্লাহপুর (উত্তরা)",
-    routeViaBn: "মোহাম্মদপুর বাসস্ট্যান্ড ⇋ আসাদগেট ⇋ শ্যামলী ⇋ টেকনিক্যাল ⇋ মিরপুর ১ ⇋ মিরপুর ১০ ⇋ ইসিবি চত্বর ⇋ কালশী ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ আব্দুল্লাহপুর",
-    stopsBn: ["মোহাম্মদপুর", "আসাদগেট", "শ্যামলী", "টেকনিক্যাল", "মিরপুর ১", "মিরপুর ১০", "কালশী", "ইসিবি চত্বর", "বিমানবন্দর", "উত্তরা", "আব্দুল্লাহপুর"],
-    serviceTypeBn: "সিটিং সার্ভিস",
-    fareMinMaxBn: "১০ – ৫০ ৳",
-    colorClass: "bg-rose-600 text-white",
-  },
-  {
-    id: "bus-dewan",
-    nameBn: "দেওয়ান পরিবহন",
-    nameEn: "Dewan Paribahan",
-    originBn: "আজিমপুর",
-    destinationBn: "আব্দুল্লাহপুর (উত্তরা)",
-    routeViaBn: "আজিমপুর ⇋ নিউমার্কেট ⇋ সায়েন্সল্যাব ⇋ কলাবাগান ⇋ মানিক মিয়া এভিনিউ ⇋ ফার্মগেট ⇋ বিজয় সরণি ⇋ মহাখালী ⇋ বিমানবন্দর ⇋ উত্তরা",
-    stopsBn: ["আজিমপুর", "নিউমার্কেট", "সায়েন্সল্যাব", "কলাবাগান", "ফার্মগেট", "মহাখালী", "বনানী", "বিমানবন্দর", "উত্তরা", "আব্দুল্লাহপুর"],
-    serviceTypeBn: "সিটিং সার্ভিস",
-    fareMinMaxBn: "১০ – ৪৫ ৳",
-    colorClass: "bg-indigo-600 text-white",
-  },
-  {
-    id: "bus-vip27",
-    nameBn: "ভিআইপি ২৭ পরিবহন",
-    nameEn: "VIP 27 Paribahan",
-    originBn: "আজিমপুর",
-    destinationBn: "গাজীপুর চৌরাস্তা",
-    routeViaBn: "আজিমপুর ⇋ ধানমন্ডি ⇋ আসাদগেট ⇋ শ্যামলী ⇋ কল্যাণপুর ⇋ গাবতলী ⇋ আমিনবাজার ⇋ আশুলিয়া ⇋ বাইপাইল ⇋ চন্দ্রা ⇋ গাজীপুর",
-    stopsBn: ["আজিমপুর", "ধানমন্ডি", "শ্যামলী", "গাবতলী", "সাভার", "বাইপাইল", "গাজীপুর"],
-    serviceTypeBn: "সেমি-সিটিং",
-    fareMinMaxBn: "১৫ – ৮০ ৳",
-    colorClass: "bg-sky-600 text-white",
-  },
-  {
-    id: "bus-turag",
-    nameBn: "তুরাগ পরিবহন",
-    nameEn: "Turag Paribahan",
-    originBn: "যাত্রাবাড়ী / সায়েদাবাদ",
-    destinationBn: "টঙ্গী স্টেশন রোড",
-    routeViaBn: "যাত্রাবাড়ী ⇋ কমলাপুর ⇋ খিলগাঁও ⇋ রামপুরা ⇋ বাড্ডা ⇋ কুড়িল বিশ্বরোড ⇋ বিমানবন্দর ⇋ উত্তরা ⇋ আব্দুল্লাহপুর ⇋ টঙ্গী",
-    stopsBn: ["যাত্রাবাড়ী", "কমলাপুর", "খিলগাঁও", "রামপুরা", "বাড্ডা", "কুড়িল", "বিমানবন্দর", "উত্তরা", "টঙ্গী"],
-    serviceTypeBn: "লোকাল ও সিটিং",
-    fareMinMaxBn: "১০ – ৫০ ৳",
-    colorClass: "bg-emerald-700 text-white",
-  },
-  {
-    id: "bus-brtc-ac",
-    nameBn: "বিআরটিসি এসি বিমানবন্দর স্পেশাল",
-    nameEn: "BRTC AC Airport Express",
-    originBn: "গুলিস্তান / মতিঝিল",
-    destinationBn: "বিমানবন্দর ও উত্তরা",
-    routeViaBn: "গুলিস্তান ⇋ পল্টন ⇋ শাহবাগ ⇋ ফার্মগেট ⇋ মহাখালী ⇋ ঢাকা এলিভেটেড এক্সপ্রেসওয়ে ⇋ বিমানবন্দর ⇋ উত্তরা",
-    stopsBn: ["গুলিস্তান", "পল্টন", "শাহবাগ", "ফার্মগেট", "মহাখালী", "বিমানবন্দর", "উত্তরা"],
-    serviceTypeBn: "শীতাতপ নিয়ন্ত্রিত (AC)",
-    fareMinMaxBn: "৫০ – ১০০ ৳",
-    colorClass: "bg-red-600 text-white",
-  },
-  {
-    id: "bus-al-mokka",
-    nameBn: "আল-মক্কা পরিবহন",
-    nameEn: "Al Mokka Paribahan",
-    originBn: "মতিঝিল",
-    destinationBn: "মিরপুর ১ ও গাবতলী",
-    routeViaBn: "মতিঝিল ⇋ পল্টন ⇋ প্রেসক্লাব ⇋ শাহবাগ ⇋ ফার্মগেট ⇋ আগারগাঁও ⇋ শেওড়াপাড়া ⇋ মিরপুর ১০ ⇋ মিরপুর ১ ⇋ গাবতলী",
-    stopsBn: ["মতিঝিল", "পল্টন", "শাহবাগ", "ফার্মগেট", "আগারগাঁও", "মিরপুর ১০", "মিরপুর ১", "গাবতলী"],
-    serviceTypeBn: "সিটিং সার্ভিস",
-    fareMinMaxBn: "১০ – ৩৫ ৳",
-    colorClass: "bg-amber-700 text-white",
-  },
-  {
-    id: "bus-taranga",
-    nameBn: "তরঙ্গ প্লাস পরিবহন",
-    nameEn: "Taranga Plus Paribahan",
-    originBn: "মোহাম্মদপুর",
-    destinationBn: "চিটাগাং রোড / সায়েদাবাদ",
-    routeViaBn: "মোহাম্মদপুর ⇋ শংকর ⇋ ধানমন্ডি ১৫ ⇋ সায়েন্সল্যাব ⇋ শাহবাগ ⇋ মৎস্যভবন ⇋ পল্টন ⇋ মতিঝিল ⇋ সায়েদাবাদ ⇋ যাত্রাবাড়ী",
-    stopsBn: ["মোহাম্মদপুর", "ধানমন্ডি", "সায়েন্সল্যাব", "শাহবাগ", "পল্টন", "মতিঝিল", "সায়েদাবাদ", "যাত্রাবাড়ী"],
-    serviceTypeBn: "সিটিং সার্ভিস",
-    fareMinMaxBn: "১০ – ৪৫ ৳",
-    colorClass: "bg-cyan-600 text-white",
-  },
-];
-
 // Helper to find buses matching from & to stops
 export function findMatchingBuses(fromQuery: string, toQuery: string): LocalBus[] {
-  if (!fromQuery.trim() && !toQuery.trim()) return DHAKA_BUS_ROUTES;
-
-  const f = fromQuery.toLowerCase().trim();
-  const t = toQuery.toLowerCase().trim();
-
-  return DHAKA_BUS_ROUTES.filter((bus) => {
-    const routeText = (bus.routeViaBn + " " + bus.stopsBn.join(" ")).toLowerCase();
-    const hasFrom = !f || routeText.includes(f);
-    const hasTo = !t || routeText.includes(t);
-    return hasFrom && hasTo;
-  });
+  return findDhakaBuses(fromQuery, toQuery);
 }
 
 // ==============================================================

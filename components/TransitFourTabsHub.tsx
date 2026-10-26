@@ -1,7 +1,7 @@
 // components/TransitFourTabsHub.tsx - 4 Interactive Transit Tabs: Metro/Bus, Trains/Launches, Flights, Civic Documents
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Train,
@@ -11,20 +11,17 @@ import {
   FileText,
   Clock,
   ArrowRight,
-  Search,
   ExternalLink,
   ShieldCheck,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  MapPin,
   CreditCard,
-  GraduationCap,
 } from "lucide-react";
 import { getMetroSystemStatus } from "@/lib/metroLiveTracking";
-import { DHAKA_BUS_ROUTES } from "@/lib/bangladeshTransitData";
 import { CITIZEN_CHECKLIST_DATA } from "@/lib/healthcarePricingData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
+import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
 
 export function TransitFourTabsHub() {
   type TransitTab = "metro_bus" | "train_launch" | "flight" | "civic_fees";
@@ -35,39 +32,6 @@ export function TransitFourTabsHub() {
   useEffect(() => {
     setMetroStatus(getMetroSystemStatus());
   }, []);
-
-  // Bus A-to-B finder state
-  const [busOrigin, setBusOrigin] = useState("মিরপুর ১০");
-  const [busDestination, setBusDestination] = useState("মতিঝিল");
-
-  const BUS_STOPS = [
-    "মিরপুর ১০",
-    "ফার্মগেট",
-    "মতিঝিল",
-    "উত্তরা",
-    "আজিমপুর",
-    "মহাখালী",
-    "শাহবাগ",
-    "যাত্রাবাড়ী",
-    "বাড্ডা",
-    "কুড়িল",
-    "গাজীপুর",
-    "মোহাম্মদপুর",
-    "দিয়াবাড়ী",
-    "নিউমার্কেট",
-  ];
-
-  const matchedBuses = useMemo(() => {
-    if (!busOrigin || !busDestination || busOrigin === busDestination) {
-      return DHAKA_BUS_ROUTES.slice(0, 4);
-    }
-    const matched = DHAKA_BUS_ROUTES.filter(
-      (b) =>
-        b.stopsBn.some((s) => s.includes(busOrigin) || busOrigin.includes(s)) &&
-        b.stopsBn.some((s) => s.includes(busDestination) || busDestination.includes(s))
-    );
-    return matched.length > 0 ? matched : DHAKA_BUS_ROUTES.slice(0, 3);
-  }, [busOrigin, busDestination]);
 
   // Collapsible document checklist state
   const [expandedChecklistId, setExpandedChecklistId] = useState<string | null>("chk-passport");
@@ -164,80 +128,7 @@ export function TransitFourTabsHub() {
             </div>
 
             {/* A-to-B Bus Route & Fare Finder */}
-            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 bg-zinc-50/50 dark:bg-zinc-850 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <Bus className="h-4 w-4 text-sky-600" />
-                  <span className="font-black text-sm text-zinc-900 dark:text-white">
-                    কোথা থেকে কোথায় যাবেন? (ঢাকা বাসের রুট ও ভাড়া)
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full">
-                  <GraduationCap className="h-3.5 w-3.5" />
-                  <span>শিক্ষার্থীদের ৫০% হাফ পাস বহাল</span>
-                </span>
-              </div>
-
-              {/* Origin & Destination Dropdowns */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[11px] font-bold text-zinc-500 mb-1 block">কোথা থেকে (Origin):</label>
-                  <select
-                    value={busOrigin}
-                    onChange={(e) => setBusOrigin(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200"
-                  >
-                    {BUS_STOPS.map((stop) => (
-                      <option key={stop} value={stop}>{stop}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="text-[11px] font-bold text-zinc-500 mb-1 block">কোথায় যাবেন (Destination):</label>
-                  <select
-                    value={busDestination}
-                    onChange={(e) => setBusDestination(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200"
-                  >
-                    {BUS_STOPS.map((stop) => (
-                      <option key={stop} value={stop}>{stop}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Matched Bus List */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-                {matchedBuses.map((bus) => (
-                  <div
-                    key={bus.id}
-                    className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 flex flex-col justify-between space-y-2"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="font-black text-xs text-zinc-900 dark:text-white">
-                          {bus.nameBn}
-                        </span>
-                        <span className="text-[10px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 px-2 py-0.5 rounded-full">
-                          ভাড়া: {bus.fareMinMaxBn}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 line-clamp-1 mt-1">
-                        রুট: {bus.routeViaBn}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between text-[10px] pt-1 border-t border-zinc-100 dark:border-zinc-800">
-                      <span className="text-emerald-600 font-bold">🎓 স্টুডেন্ট হাফ পাস আছে</span>
-                      <Link href="/buses" className="text-sky-600 font-bold hover:underline">
-                        পূর্ণাঙ্গ স্টপেজ দেখুন
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <DhakaLocalBusFinder />
           </div>
         )}
 

@@ -22,6 +22,7 @@ import {
   DistrictBusScheduleInfo,
   DistrictBusCompany,
 } from "@/lib/districtBusCompaniesData";
+import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -88,8 +89,8 @@ const POPULAR_DISTRICT_CHIPS = [
 export default function BusRoutesPage() {
   const { lang } = useLanguage();
 
-  // Primary active tab (defaults to live_tracking; "long_route" intercity directory is removed as requested)
-  const [activeTab, setActiveTab] = useState<"live_tracking" | "tolls" | "terminals_fares">("live_tracking");
+  // Primary active tab (defaults to live_tracking; tolls, terminals_fares, dhaka_local)
+  const [activeTab, setActiveTab] = useState<"live_tracking" | "dhaka_local" | "tolls" | "terminals_fares">("live_tracking");
 
   // Direction Filter: "all" | "UP" (Dhaka to Districts) | "DOWN" (Districts to Dhaka)
   const [directionFilter, setDirectionFilter] = useState<"all" | "UP" | "DOWN">("all");
@@ -176,6 +177,8 @@ export default function BusRoutesPage() {
         setActiveTab("tolls");
       } else if (tab === "terminals" || tab === "fares" || tab === "student_fares") {
         setActiveTab("terminals_fares");
+      } else if (tab === "dhaka_local" || tab === "dhaka" || tab === "local" || tab === "dhakabus") {
+        setActiveTab("dhaka_local");
       } else {
         setActiveTab("live_tracking");
       }
@@ -1067,6 +1070,22 @@ export default function BusRoutesPage() {
               {lang === "bn"
                 ? "এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও শিডিউল"
                 : "🚌 Highway Live Radar & Schedule"}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("dhaka_local")}
+            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === "dhaka_local"
+                ? "bg-sky-600 text-white shadow-md shadow-sky-600/20"
+                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+            }`}
+          >
+            <Bus className="h-3.5 w-3.5 text-sky-200" />
+            <span>
+              {lang === "bn"
+                ? "ঢাকা সিটি লোকাল বাস ও ভাড়া (৬৪+ বাস)"
+                : "🚌 Dhaka City Local Buses (64+)"}
             </span>
           </button>
 
@@ -2109,6 +2128,13 @@ export default function BusRoutesPage() {
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {/* 5. TAB: DHAKA CITY LOCAL BUSES & FARES */}
+      {activeTab === "dhaka_local" && (
+        <div className="mx-auto max-w-7xl space-y-6 animate-fade-in">
+          <DhakaLocalBusFinder />
         </div>
       )}
 
