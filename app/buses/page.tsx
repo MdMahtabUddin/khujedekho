@@ -121,6 +121,24 @@ export default function BusRoutesPage() {
 
   // Dedicated District Bus Schedule Search State (for instant 4-bus company & timetable below search box)
   const [selectedDistrictSchedule, setSelectedDistrictSchedule] = useState<string>("");
+  const [selectedDivisionTab, setSelectedDivisionTab] = useState<string>("all");
+
+  const BUS_DIVISIONS = [
+    { id: "all", nameBn: "সকল ৬৪ জেলা", nameEn: "All 64 Districts" },
+    { id: "ঢাকা", nameBn: "ঢাকা বিভাগ", nameEn: "Dhaka" },
+    { id: "চট্টগ্রাম", nameBn: "চট্টগ্রাম বিভাগ", nameEn: "Chattogram" },
+    { id: "রাজশাহী", nameBn: "রাজশাহী বিভাগ", nameEn: "Rajshahi" },
+    { id: "খুলনা", nameBn: "খুলনা বিভাগ", nameEn: "Khulna" },
+    { id: "বরিশাল", nameBn: "বরিশাল বিভাগ", nameEn: "Barishal" },
+    { id: "সিলেট", nameBn: "সিলেট বিভাগ", nameEn: "Sylhet" },
+    { id: "রংপুর", nameBn: "রংপুর বিভাগ", nameEn: "Rangpur" },
+    { id: "ময়মনসিংহ", nameBn: "ময়মনসিংহ বিভাগ", nameEn: "Mymensingh" },
+  ];
+
+  const districtListForDivision = useMemo(() => {
+    if (selectedDivisionTab === "all") return ALL_DISTRICTS_BUS_SERVICES;
+    return ALL_DISTRICTS_BUS_SERVICES.filter((d) => d.divisionBn.includes(selectedDivisionTab));
+  }, [selectedDivisionTab]);
 
   // Matched District Bus Service Info (4 companies with Morning, Afternoon, Evening, Night schedules)
   const activeDistrictScheduleInfo = useMemo(() => {
@@ -1314,12 +1332,12 @@ export default function BusRoutesPage() {
               </div>
             </div>
 
-            {/* 🔥 QUICK DISTRICT CHIPS CAROUSEL (১-ক্লিক জেলা নির্বাচন) */}
-            <div className="space-y-1.5 pt-1 border-t border-zinc-100 dark:border-zinc-800">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+            {/* 🔥 64 DISTRICTS DIVISION TABS & QUICK DISTRICT SELECTOR */}
+            <div className="space-y-2 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
+                <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
                   <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                  <span>{lang === "bn" ? "সরাসরি যেকোনো জেলার বাস ও শিডিউল দেখতে ক্লিক করুন:" : "Select District for 4 Bus Companies & Timetable:"}</span>
+                  <span>{lang === "bn" ? "৬৪ জেলার আন্তঃজেলা বাস সার্ভিস ও শিডিউল (১ ক্লিকে দেখুন):" : "Intercity Bus Operators for All 64 Districts:"}</span>
                 </span>
                 {activeDistrictScheduleInfo && (
                   <button
@@ -1328,30 +1346,53 @@ export default function BusRoutesPage() {
                       setSelectedDistrictSchedule("");
                       if (findDistrictBusService(search)) setSearch("");
                     }}
-                    className="text-[10px] font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer flex items-center gap-1"
+                    className="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer flex items-center gap-1 self-start sm:self-auto"
                   >
                     <span>শিডিউল বন্ধ করুন ✕</span>
                   </button>
                 )}
               </div>
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
-                {POPULAR_DISTRICT_CHIPS.map((dist) => {
-                  const isSelected = activeDistrictScheduleInfo?.districtId === dist.id;
+
+              {/* 8-Division Segmented Filter Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+                {BUS_DIVISIONS.map((div) => {
+                  const isActive = selectedDivisionTab === div.id;
                   return (
                     <button
-                      key={dist.id}
+                      key={div.id}
                       type="button"
-                      onClick={() => {
-                        setSelectedDistrictSchedule(dist.nameBn);
-                        setSearch(dist.nameBn);
-                      }}
-                      className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-all border cursor-pointer text-xs flex items-center gap-1 ${
-                        isSelected
-                          ? "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20 font-black scale-105"
-                          : "bg-zinc-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-zinc-800 dark:hover:bg-emerald-950/40 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700"
+                      onClick={() => setSelectedDivisionTab(div.id)}
+                      className={`px-3 py-1 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer ${
+                        isActive
+                          ? "bg-emerald-600 text-white shadow-xs scale-102 font-black"
+                          : "bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-emerald-400"
                       }`}
                     >
-                      <span>📍 {dist.nameBn}</span>
+                      <span>{div.nameBn}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Dynamic 64-District Chips Grid */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+                {districtListForDivision.map((dist) => {
+                  const isSelected = activeDistrictScheduleInfo?.districtId === dist.districtId;
+                  return (
+                    <button
+                      key={dist.districtId}
+                      type="button"
+                      onClick={() => {
+                        setSelectedDistrictSchedule(dist.districtNameBn);
+                        setSearch(dist.districtNameBn);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-all border cursor-pointer text-xs flex items-center gap-1 shrink-0 ${
+                        isSelected
+                          ? "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20 font-black scale-105"
+                          : "bg-zinc-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-zinc-800 dark:hover:bg-emerald-950/40 text-zinc-750 dark:text-zinc-250 border-zinc-200 dark:border-zinc-700"
+                      }`}
+                    >
+                      <span>📍 {dist.districtNameBn}</span>
                     </button>
                   );
                 })}

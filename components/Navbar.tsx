@@ -46,6 +46,8 @@ import {
   Award,
   Calculator,
   Palmtree,
+  Home,
+  CalendarDays,
 } from "lucide-react";
 
 export function Navbar() {
@@ -419,6 +421,32 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "আজ কোন মার্কেট বন্ধ?" : "Which Market is Closed?"}</span>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "সাপ্তাহিক ছুটির দিনক্ষণ" : "Weekly Off-day Schedule"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/house-rent"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
+                        >
+                          <Home className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "বাসা ভাড়া ও মেস নির্দেশিকা" : "House Rent & Flats"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "১০ এলাকার ভাড়া, মেস ও খরচ" : "Dhaka Flat & Bachelor Mess"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/holidays"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
+                        >
+                          <CalendarDays className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "সরকারি ছুটির ক্যালেন্ডার" : "Govt Holidays 2026"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "গেজেট ছুটি ও লং উইকেন্ড" : "Public Holidays & Long Weekends"}</span>
                           </div>
                         </Link>
                       </li>
@@ -815,6 +843,22 @@ export function Navbar() {
               >
                 <Store className="h-4 w-4 text-indigo-600 shrink-0" />
                 <span className="truncate">{lang === "bn" ? "আজ কোন মার্কেট বন্ধ?" : "Market Off-Days"}</span>
+              </Link>
+              <Link
+                href="/house-rent"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+              >
+                <Home className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "ঢাকা বাসা ভাড়া গাইড" : "House Rent"}</span>
+              </Link>
+              <Link
+                href="/holidays"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+              >
+                <CalendarDays className="h-4 w-4 text-amber-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "সরকারি ছুটির ক্যালেন্ডার" : "Govt Holidays"}</span>
               </Link>
               <Link
                 href="/tourist-places"

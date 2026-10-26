@@ -112,6 +112,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/holidays`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.96,
+    },
+    {
+      url: `${baseUrl}/house-rent`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/tourist-places`,
       lastModified: now,
       changeFrequency: "daily",

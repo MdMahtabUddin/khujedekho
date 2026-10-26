@@ -40,13 +40,14 @@ export function DhakaLocalBusFinder({
   const [visibleLimit, setVisibleLimit] = useState(8);
 
   const POPULAR_AREAS = [
+    "জাপান গার্ডেন সিটি",
+    "মোহাম্মদপুর",
     "মিরপুর ১০",
     "ফার্মগেট",
     "মতিঝিল",
     "উত্তরা আজমপুর",
     "শাহবাগ",
     "ধানমন্ডি ২৭",
-    "মোহাম্মদপুর",
     "কুড়িল বিশ্বরোড",
     "সদরঘাট",
     "যাত্রাবাড়ী",
@@ -287,9 +288,9 @@ export function DhakaLocalBusFinder({
               ? `${toBnDigit(matchedBuses.length)}টি বাস পাওয়া গেছে`
               : "কোনো সরাসরি বাস পাওয়া যায়নি"}
           </span>
-          {(busOrigin || busDestination) && (
-            <span className="text-zinc-400 font-normal">
-              ({busOrigin || "যে কোনো এলাকা"} ➔ {busDestination || "যে কোনো এলাকা"})
+          {(busOrigin || busDestination || busSearchQuery) && (
+            <span className="text-zinc-500 font-normal">
+              ({busOrigin || "যে কোনো এলাকা"} {busDestination ? `➔ ${busDestination}` : ""} {busSearchQuery ? `• "${busSearchQuery}"` : ""})
             </span>
           )}
         </span>
@@ -304,6 +305,47 @@ export function DhakaLocalBusFinder({
           </button>
         )}
       </div>
+
+      {/* 💊 CAPSULE PATTERN: Clickable Bus Name Pills for Selected Area / Query */}
+      {matchedBuses.length > 0 && (
+        <div className="rounded-2xl bg-white dark:bg-zinc-800/90 p-3.5 border border-sky-200 dark:border-sky-900/60 shadow-xs space-y-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+            <span className="font-black text-sky-900 dark:text-sky-200 flex items-center gap-1.5 flex-wrap">
+              <span className="text-sm">💊</span>
+              <span>
+                {busOrigin || busDestination || busSearchQuery
+                  ? `${busOrigin || busDestination || busSearchQuery} এলাকার সকল বাস:`
+                  : "ঢাকার জনপ্রিয় সকল বাস (ক্লিক করে বিস্তারিত দেখুন):"}
+              </span>
+              <span className="text-[11px] font-mono bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 px-2 py-0.2 rounded-full font-bold">
+                {toBnDigit(matchedBuses.length)}টি বাস
+              </span>
+            </span>
+            <span className="text-[10px] text-zinc-400 font-medium">
+              👉 যেকোনো বাসের ক্যাপসুলে ক্লিক করুন
+            </span>
+          </div>
+
+          {/* Interactive Clickable Bus Capsules */}
+          <div className="flex flex-wrap gap-2 pt-1">
+            {matchedBuses.map((bus) => (
+              <button
+                key={`capsule-${bus.id}`}
+                type="button"
+                onClick={() => setSelectedBusForModal(bus)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-gradient-to-r from-sky-50 to-indigo-50 hover:from-sky-100 hover:to-indigo-100 dark:from-zinc-800 dark:to-zinc-750 text-sky-950 dark:text-sky-200 border border-sky-300 dark:border-sky-700/80 hover:border-sky-500 shadow-2xs hover:shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer group"
+                title={`${bus.nameBn} - সম্পূর্ণ রুট ও ভাড়া দেখতে ক্লিক করুন`}
+              >
+                <span className={`h-2 w-2 rounded-full ${bus.colorClass ? bus.colorClass.split(" ")[0] : "bg-sky-500"} shrink-0`} />
+                <span>{bus.nameBn}</span>
+                <span className="text-[10px] text-sky-700 dark:text-sky-400 font-mono font-normal">
+                  ({bus.fareMinMaxBn})
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Matched Bus List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">

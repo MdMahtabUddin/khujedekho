@@ -364,6 +364,8 @@ export default function RootLayout({
                       <li><a href="/forex" className="hover:text-amber-600 dark:hover:text-amber-400">💱 ডলার ও প্রবাসী রেমিট্যান্স</a></li>
                       <li><a href="/bajaar" className="hover:text-amber-600 dark:hover:text-amber-400">🛒 আজকের কাঁচাবাজার দরদাম</a></li>
                       <li><a href="/market-holidays" className="hover:text-amber-600 dark:hover:text-amber-400">🏪 আজ কোন মার্কেট বন্ধ?</a></li>
+                      <li><a href="/house-rent" className="hover:text-amber-600 dark:hover:text-amber-400">🏠 ঢাকা বাসা ভাড়া ও মেস গাইড</a></li>
+                      <li><a href="/holidays" className="hover:text-amber-600 dark:hover:text-amber-400">🎉 সরকারি ছুটির ক্যালেন্ডার</a></li>
                       <li><a href="/weather-aqi" className="hover:text-amber-600 dark:hover:text-amber-400">🌬️ লাইভ বায়ুমান (AQI) স্কোর</a></li>
                     </ul>
                   </div>
