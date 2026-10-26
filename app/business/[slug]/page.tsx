@@ -14,6 +14,7 @@ import { ReportModal } from "@/components/ReportModal";
 import { ClaimModal } from "@/components/ClaimModal";
 import { MapLeaflet } from "@/components/MapLeaflet";
 import { BusinessCard } from "@/components/BusinessCard";
+import { TransitFareRouteGuide } from "@/components/TransitFareRouteGuide";
 import { minutesTo12Hr, toBanglaDigits } from "@/lib/openingHours";
 import {
   MapPin,
@@ -609,120 +610,7 @@ export default function BusinessDetailPage({
         </div>
 
         {/* TRANSIT & FARE GUIDE (কীভাবে যাবেন ও যাতায়াত নির্দেশিকা) */}
-        {business.transit && (
-          <div className="rounded-3xl border border-blue-200/90 bg-gradient-to-br from-blue-50/50 via-white to-sky-50/30 p-6 sm:p-7 shadow-xs dark:border-blue-900/40 dark:from-zinc-900 dark:via-zinc-900 dark:to-blue-950/20 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-100/80 pb-4 dark:border-zinc-800">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-[11px] font-black text-blue-800 dark:bg-blue-950 dark:text-blue-300">
-                  <Compass className="h-3.5 w-3.5 text-blue-600" />
-                  <span>{lang === "bn" ? "যাতায়াত ও ভাড়া নির্দেশিকা" : "Transit & Fare Guide"}</span>
-                </span>
-                <h3 className="mt-1 text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-                  <span>{lang === "bn" ? `কীভাবে যাবেন ${displayName}-এ?` : `How to Reach ${displayName}?`}</span>
-                </h3>
-              </div>
-              <a
-                href={business.googleMapsUrl || `https://www.google.com/maps/dir/?api=1&destination=${business.latitude},${business.longitude}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-blue-700 active:scale-95 transition-all"
-              >
-                <Navigation className="h-3.5 w-3.5" />
-                <span>{lang === "bn" ? "লাইভ রুট ডিরেকশন" : "Live Route Directions"}</span>
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {/* 1. Bus & Metro Routes */}
-              <div className="rounded-2xl border border-zinc-200/90 bg-white p-4.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-800/80 space-y-3">
-                <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400 font-bold text-xs">
-                  <div className="rounded-lg bg-blue-50 p-1.5 dark:bg-blue-950">
-                    <Bus className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <span>{lang === "bn" ? "বাস ও লোকাল রুট" : "Bus & Public Transit"}</span>
-                </div>
-
-                <div className="space-y-1.5 text-xs">
-                  <div>
-                    <span className="font-semibold text-zinc-500 dark:text-zinc-400">{lang === "bn" ? "নিকটস্থ বাস স্টপ: " : "Nearest Bus Stop: "}</span>
-                    <p className="font-bold text-zinc-900 dark:text-zinc-100">{business.transit.busStops}</p>
-                  </div>
-                  <div>
-                    <span className="font-semibold text-zinc-500 dark:text-zinc-400">{lang === "bn" ? "জনপ্রিয় বাসসমূহ: " : "Popular Buses: "}</span>
-                    <p className="text-zinc-800 dark:text-zinc-200">{business.transit.popularBuses}</p>
-                  </div>
-                  <div className="pt-1 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between">
-                    <span className="text-zinc-500 dark:text-zinc-400">{lang === "bn" ? "আনুমানিক বাস ভাড়া:" : "Estimated Bus Fare:"}</span>
-                    <span className="font-black text-emerald-700 dark:text-emerald-400">{business.transit.busFare}</span>
-                  </div>
-                </div>
-
-                {business.transit.metroStation && (
-                  <div className="rounded-xl bg-purple-50 p-2.5 text-xs border border-purple-200/70 dark:bg-purple-950/40 dark:border-purple-900/40">
-                    <div className="flex items-center gap-1.5 font-bold text-purple-900 dark:text-purple-300">
-                      <Train className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
-                      <span>{lang === "bn" ? "মেট্রোরেল সুবিধা" : "Metro Rail"}</span>
-                    </div>
-                    <p className="mt-1 text-[11px] text-purple-800 dark:text-purple-200 font-medium">
-                      {business.transit.metroStation}
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* 2. CNG & Private Transport */}
-              <div className="rounded-2xl border border-zinc-200/90 bg-white p-4.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-800/80 space-y-3">
-                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
-                  <div className="rounded-lg bg-emerald-50 p-1.5 dark:bg-emerald-950">
-                    <Car className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                  </div>
-                  <span>{lang === "bn" ? "সিএনজি ও রাইড শেয়ারিং" : "CNG & Rideshare"}</span>
-                </div>
-
-                <div className="space-y-2 text-xs">
-                  <div>
-                    <span className="font-semibold text-zinc-500 dark:text-zinc-400">{lang === "bn" ? "সিএনজি অটোরিকশা ভাড়া:" : "CNG Auto-Rickshaw Fare:"}</span>
-                    <p className="text-base font-black text-zinc-900 dark:text-zinc-100 mt-0.5">
-                      {business.transit.cngFare}
-                    </p>
-                  </div>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                    {lang === "bn"
-                      ? "* ঢাকার অধিকাংশ রুটে মিটার ছাড়াও দূরত্ব ও জ্যাম বিবেচনায় চুক্তিভিত্তিক ভাড়া হয়ে থাকে।"
-                      : "* Negotiated or metered fare depending on distance and congestion."}
-                  </p>
-                </div>
-              </div>
-
-              {/* 3. Last Mile / নেমে অন্য বাহনে উঠতে হবে কি? */}
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4.5 shadow-2xs dark:border-amber-900/50 dark:bg-amber-950/20 space-y-2.5">
-                <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-xs">
-                  <div className="rounded-lg bg-amber-100 p-1.5 dark:bg-amber-900/60">
-                    <Footprints className="h-4 w-4 text-amber-700 dark:text-amber-300" />
-                  </div>
-                  <span>{lang === "bn" ? "নেমে কি অন্য বাহনে উঠতে হবে?" : "Last-Mile Connection"}</span>
-                </div>
-
-                <div className="rounded-xl bg-white/90 p-3 text-xs border border-amber-200/80 text-zinc-800 dark:bg-zinc-900/90 dark:border-amber-900/40 dark:text-zinc-200 font-medium leading-relaxed">
-                  {business.transit.lastMileTransit}
-                </div>
-              </div>
-            </div>
-
-            {/* Direction Tips Banner */}
-            {business.transit.directionTips && (
-              <div className="flex items-start gap-2.5 rounded-2xl bg-white p-3.5 text-xs border border-zinc-200/80 dark:bg-zinc-800/60 dark:border-zinc-700/60 text-zinc-700 dark:text-zinc-300">
-                <Info className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">
-                    {lang === "bn" ? "রুট ও ট্রাফিক পরামর্শ: " : "Route & Traffic Advice: "}
-                  </span>
-                  <span>{business.transit.directionTips}</span>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+        <TransitFareRouteGuide business={business} lang={lang} />
 
         {/* 4. MAP SECTION (OpenStreetMap Leaflet) */}
         <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
