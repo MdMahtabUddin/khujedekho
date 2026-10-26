@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useUserLocation } from "./LocationContext";
 import { Logo } from "./Logo";
+import { BangladeshHeroWatermark } from "./BangladeshHeroWatermark";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { parseMultiScriptQuery } from "@/lib/searchHelper";
 import {
@@ -331,6 +332,9 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroSchema) }}
       />
+
+      {/* Bangladesh Map, 64-District Constellation & Iconic Monuments (Sangsad Bhaban, Sriti Shoudho, Shaheed Minar) Watermark Backdrop */}
+      <BangladeshHeroWatermark />
 
       {/* Ambient Aurora Glow Spheres (Layered Hardware-Accelerated Animation) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
