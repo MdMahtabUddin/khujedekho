@@ -12,6 +12,7 @@ import { DhakaLiveAlertTicker } from "@/components/DhakaLiveAlertTicker";
 import { TodayMarketScheduleSection } from "@/components/TodayMarketScheduleSection";
 import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
 import { HealthcarePricingSection } from "@/components/HealthcarePricingSection";
+import { NationalEmergencyHelplinesSection } from "@/components/NationalEmergencyHelplinesSection";
 import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools";
 import { PublicReactionSection } from "@/components/PublicReactionSection";
 import {
@@ -789,6 +790,9 @@ export default function HomePage() {
 
       {/* 5. SECTION 4 — 🏥 জরুরি স্বাস্থ্যসেবা, লক্ষণ গাইড ও মেডিকেল টেস্ট খরচ ক্যালকুলেটর */}
       <HealthcarePricingSection />
+
+      {/* 5.1. NATIONAL EMERGENCY HELPLINES & TOLL-FREE RAPID CALL DIRECTORY */}
+      <NationalEmergencyHelplinesSection />
 
       {/* 6. SECTION 5 — 🏢 শহরের প্রধান নাগরিক প্রতিষ্ঠান ডিরেক্টরি (Fix Empty State Bug & Action Buttons) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
