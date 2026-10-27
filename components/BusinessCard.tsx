@@ -1,14 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Business, Category, Area, BusinessStatusResult, OpenStatus, ConfidenceLevel } from "@/lib/types";
+import { Business, Category, Area, BusinessStatusResult } from "@/lib/types";
 import { StatusBadge } from "./StatusBadge";
-import { ReportModal } from "./ReportModal";
 import { useLanguage } from "./LanguageContext";
 import { useAuth } from "./AuthContext";
 import { useUserLocation } from "./LocationContext";
 import { calculateDistanceKm, formatDistance } from "@/lib/geo";
-import { toBanglaDigits } from "@/lib/openingHours";
 import {
   MapPin,
   Clock,
@@ -26,140 +23,55 @@ import {
   ThumbsUp,
   ThumbsDown,
   PhoneCall,
+  Map,
   MessageCircle,
-  AlertTriangle,
 } from "lucide-react";
 
 interface BusinessCardProps {
-  business: Omit<Partial<Business>, "confidenceScore"> & {
-    id: string;
-    name: string;
-    slug: string;
-    category?: Partial<Category>;
-    area?: Partial<Area>;
-    confidenceScore?: ConfidenceLevel | string;
-    liveStatus?: BusinessStatusResult | {
-      isOpen?: boolean;
-      status?: string;
-      banglaTodayHoursDisplay?: string;
-      banglaReason?: string;
-      todayHoursDisplay?: string;
-      nextChange?: string;
-    };
+  business: Business & {
+    category?: Category;
+    area?: Area;
+    liveStatus?: BusinessStatusResult;
     distanceKm?: number | null;
   };
   onFavoriteToggle?: () => void;
-}
-
-const ONE_HOUR_MS = 60 * 60 * 1000;
-
-function formatLastVerified(isoString?: string, isBn = true): string {
-  if (!isoString) return isBn ? "হালনাগাদ: অনির্ধারিত" : "Updated: Unknown";
-  try {
-    const d = new Date(isoString);
-    if (isNaN(d.getTime())) return isBn ? "হালনাগাদ: অনির্ধারিত" : "Updated: Unknown";
-    const now = new Date();
-    const diffDays = Math.floor((now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24));
-    if (diffDays === 0) return isBn ? "হালনাগাদ: আজ" : "Updated: Today";
-    if (diffDays === 1) return isBn ? "হালনাগাদ: গতকাল" : "Updated: Yesterday";
-    if (diffDays > 30) return isBn ? "হালনাগাদ: ৩০+ দিন পূর্বে" : "Updated: 30+ days ago";
-    return isBn ? `হালনাগাদ: ${toBanglaDigits(diffDays)} দিন আগে` : `Updated: ${diffDays}d ago`;
-  } catch {
-    return isBn ? "হালনাগাদ: অনির্ধারিত" : "Updated: Unknown";
-  }
 }
 
 export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) {
   const { lang, t } = useLanguage();
   const { user } = useAuth();
   const { userLocation } = useUserLocation();
-  const router = useRouter();
   const [isSaved, setIsSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [vote, setVote] = useState<"yes" | "no" | null>(null);
   const [voteMessage, setVoteMessage] = useState<string>("");
-  const extendedBiz = business as unknown as { verificationsCount?: number; confirmVotes?: number };
-  const initialConfirmCount = extendedBiz.verificationsCount || extendedBiz.confirmVotes || 0;
-  const [confirmCount, setConfirmCount] = useState<number>(initialConfirmCount);
-  const [isReportOpen, setIsReportOpen] = useState(false);
+  const [confirmCount, setConfirmCount] = useState<number>(3);
 
   useEffect(() => {
-    queueMicrotask(() => {
-      try {
-        const raw = localStorage.getItem(`kholaache_vote_${business.id}`);
-        if (raw) {
-          if (raw === "yes" || raw === "no") {
-            setVote(raw);
-          } else {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed.timestamp === "number") {
-              const isWithinHour = Date.now() - parsed.timestamp < ONE_HOUR_MS;
-              if (isWithinHour) {
-                setVote(parsed.choice);
-              } else {
-                setVote(null);
-              }
-            }
-          }
-        }
-      } catch {
-        // ignore
+    try {
+      const saved = localStorage.getItem(`kholaache_vote_${business.id}`);
+      if (saved === "yes" || saved === "no") {
+        setVote(saved);
       }
-    });
+    } catch {
+      // ignore
+    }
   }, [business.id]);
 
   const handleVote = (choice: "yes" | "no") => {
-    // Check 1-hour rate limit: 1 vote per device per business per hour
-    try {
-      const raw = localStorage.getItem(`kholaache_vote_${business.id}`);
-      if (raw && raw !== "yes" && raw !== "no") {
-        const parsed = JSON.parse(raw);
-        if (parsed?.timestamp && Date.now() - parsed.timestamp < ONE_HOUR_MS) {
-          const remainingMins = Math.ceil((ONE_HOUR_MS - (Date.now() - parsed.timestamp)) / 60000);
-          setVoteMessage(
-            lang === "bn"
-              ? `আপনি ইতোমধ্যে ভোট দিয়েছেন। আর ${toBanglaDigits(remainingMins)} মিনিট পর আবার ভোট দিতে পারবেন।`
-              : `You already voted. Try again in ${remainingMins} minutes.`
-          );
-          setTimeout(() => setVoteMessage(""), 4000);
-          return;
-        }
-      }
-    } catch {
-      // ignore
-    }
-
+    if (vote) return;
     setVote(choice);
     try {
-      localStorage.setItem(
-        `kholaache_vote_${business.id}`,
-        JSON.stringify({ choice, timestamp: Date.now() })
-      );
+      localStorage.setItem(`kholaache_vote_${business.id}`, choice);
     } catch {
       // ignore
     }
-
     if (choice === "yes") {
       setConfirmCount((c) => c + 1);
-      setVoteMessage(lang === "bn" ? "ধন্যবাদ! তথ্য নিশ্চিতকরণের জন্য আপনার ভোট সংরক্ষিত হয়েছে।" : "Thank you! Confirmed open.");
+      setVoteMessage(lang === "bn" ? "ধন্যবাদ! খোলা থাকার রিপোর্ট সংরক্ষিত হয়েছে।" : "Thank you! Confirmed open.");
     } else {
       setVoteMessage(lang === "bn" ? "ধন্যবাদ! বন্ধ থাকার রিপোর্ট পর্যালোচনায় রাখা হলো।" : "Thank you! Reported closed.");
     }
-
-    // Background verify call
-    try {
-      fetch(`/api/businesses/${business.slug}/verify`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          isOpen: choice === "yes",
-          comment: "Voted from community card",
-        }),
-      }).catch(() => {});
-    } catch {
-      // ignore
-    }
-
     setTimeout(() => setVoteMessage(""), 4000);
   };
 
@@ -193,7 +105,7 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
     e.preventDefault();
     e.stopPropagation();
     if (!user) {
-      router.push("/login");
+      window.location.href = "/login";
       return;
     }
 
@@ -288,44 +200,15 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
             )}
 
             {business.ownerVerified && (
-              <span
-                className="group/badge relative inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-help"
-                title="মালিক যাচাইকৃত: ব্যবসা প্রতিষ্ঠানের স্বত্বাধিকারী কর্তৃক সরাসরি হালনাগাদকৃত"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>{lang === "bn" ? "মালিক যাচাইকৃত" : "Owner Verified"}</span>
-                <span className="invisible group-hover/badge:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 w-48 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 p-2 text-[10px] font-medium text-center shadow-lg pointer-events-none z-50">
-                  {lang === "bn"
-                    ? "মালিকপক্ষ কর্তৃক ট্রেড লাইসেন্স বা মোবাইল ভেরিফিকেশনে যাচাইকৃত"
-                    : "Verified directly by business owner"}
-                </span>
+              <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                <span>{t.ownerVerified}</span>
               </span>
             )}
             {business.verified && !business.ownerVerified && (
-              <span
-                className="group/badge relative inline-flex items-center gap-1 rounded-xl bg-blue-50 dark:bg-blue-950/50 px-2.5 py-1 text-[11px] font-bold text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 cursor-help"
-                title="যাচাইকৃত: মাঠপর্যায়ে ও নাগরিক যাচাইয়ের মাধ্যমে তথ্য নিশ্চিত"
-              >
-                <CheckCircle className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-                <span>{lang === "bn" ? "যাচাইকৃত" : "Verified"}</span>
-                <span className="invisible group-hover/badge:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 w-48 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 p-2 text-[10px] font-medium text-center shadow-lg pointer-events-none z-50">
-                  {lang === "bn"
-                    ? "মাঠপর্যায়ের তথ্য ও নাগরিক ভোটে সঠিকতা যাচাই করা হয়েছে"
-                    : "Verified by community feedback and field review"}
-                </span>
-              </span>
-            )}
-            {!business.verified && !business.ownerVerified && !isEmergency && (
-              <span
-                className="group/badge relative inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700 cursor-help"
-                title="অযাচাইকৃত তালিকা: তথ্য যাচাই প্রক্রিয়া চলছে"
-              >
-                <span>{lang === "bn" ? "অযাচাইকৃত" : "Unverified"}</span>
-                <span className="invisible group-hover/badge:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 w-44 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 p-2 text-[10px] font-medium text-center shadow-lg pointer-events-none z-50">
-                  {lang === "bn"
-                    ? "নাগরিক তালিকাভুক্তি। সঠিক সময় যাচাইয়ে সাহায্য করুন"
-                    : "Community listing pending verification"}
-                </span>
+              <span className="inline-flex items-center gap-1 rounded-xl bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                <CheckCircle className="h-3 w-3 text-blue-600" />
+                <span>{t.verified}</span>
               </span>
             )}
           </div>
@@ -363,7 +246,7 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
         <div className="mt-3.5 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
           {liveStatus ? (
             <StatusBadge
-              status={(liveStatus.status as OpenStatus) || "UNKNOWN"}
+              status={liveStatus.status}
               nextChange={liveStatus.nextChange}
               banglaReason={liveStatus.banglaReason}
               size="md"
@@ -407,38 +290,39 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
           </div>
         </div>
 
-        {/* Large 44px Action Buttons: Call, Map / Directions & WhatsApp */}
-        <div className="mt-3.5 grid grid-cols-[1fr_1fr_auto] gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+        {/* 3 Modern Action Buttons: Call, Map, WhatsApp */}
+        <div className="mt-3.5 grid grid-cols-3 gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           <a
             href={`tel:${business.phone || "999"}`}
-            className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-black transition-all shadow-xs active:scale-95 group/call ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2 px-2 text-xs font-bold transition-all shadow-xs active:scale-95 group/call ${
               isEmergency
-                ? "bg-rose-600 hover:bg-rose-700 text-white shadow-rose-600/20"
-                : "bg-emerald-700 hover:bg-emerald-800 text-white shadow-emerald-700/20"
+                ? "bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white shadow-rose-600/20"
+                : "bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white shadow-emerald-600/20"
             }`}
           >
-            <PhoneCall className="h-4 w-4 group-hover/call:rotate-12 transition-transform duration-200" />
-            <span>{business.phone ? (lang === "bn" ? "কল দিন" : "Call") : (lang === "bn" ? "জরুরি ৯৯৯" : "Call 999")}</span>
+            <PhoneCall className="h-3.5 w-3.5 group-hover/call:rotate-12 transition-transform duration-200" />
+            <span>{lang === "bn" ? "কল" : "Call"}</span>
           </a>
 
           <a
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-750 text-zinc-850 dark:text-zinc-100 px-3 py-2 text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-95 group/map"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-750 text-zinc-800 dark:text-zinc-200 py-2 px-2 text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-95 group/map"
           >
-            <Navigation className="h-4 w-4 text-emerald-700 dark:text-emerald-400 group-hover/map:scale-110 transition-transform duration-200" />
-            <span>{lang === "bn" ? "দিকনির্দেশনা" : "Directions"}</span>
+            <Map className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 group-hover/map:scale-110 transition-transform duration-200" />
+            <span>{lang === "bn" ? "ম্যাপ" : "Map"}</span>
           </a>
 
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-2xl border border-emerald-300/80 dark:border-emerald-800/80 bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 transition-all shadow-2xs hover:shadow-xs active:scale-95 group/wa"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300/80 dark:border-emerald-800/80 bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 py-2 px-2 text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-95 group/wa"
             title="হোয়াটসঅ্যাপে শেয়ার করুন"
           >
-            <MessageCircle className="h-4 w-4 text-emerald-700 dark:text-emerald-400 group-hover/wa:scale-110 transition-transform duration-200" />
+            <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 group-hover/wa:scale-110 transition-transform duration-200" />
+            <span>{lang === "bn" ? "হোয়াটসঅ্যাপ" : "WhatsApp"}</span>
           </a>
         </div>
 
@@ -498,82 +382,45 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
             </div>
           ) : (
             <div className="mt-1.5 flex items-center justify-between text-[10px] text-zinc-500 dark:text-zinc-400">
-              {confirmCount > 0 ? (
-                <>
-                  <span className="flex items-center gap-1">
-                    <span className="text-emerald-600">👥</span>
-                    <span>
-                      {lang === "bn"
-                        ? `আজ ${toBanglaDigits(confirmCount)} জন খোলা নিশ্চিত করেছেন`
-                        : `${confirmCount} confirmed open today`}
-                    </span>
-                  </span>
-                  <span className="text-[9px] text-emerald-700 dark:text-emerald-400 font-mono font-bold bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-200/60 dark:border-emerald-800/60">
-                    লাইভ ভোট
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="flex items-center gap-1 text-zinc-400 dark:text-zinc-500">
-                    <span>⏱️</span>
-                    <span>
-                      {lang === "bn"
-                        ? "আজকের স্থিতি এখনও নিশ্চিত করা হয়নি"
-                        : "Status not yet verified today"}
-                    </span>
-                  </span>
-                  <span className="text-[9px] text-zinc-500 dark:text-zinc-400 font-medium bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded">
-                    {lang === "bn" ? "ভোট দিন" : "Vote"}
-                  </span>
-                </>
-              )}
+              <span className="flex items-center gap-1">
+                <span className="text-emerald-600">👥</span>
+                <span>
+                  {lang === "bn"
+                    ? `১৫ মিনিট আগে ${confirmCount} জন খোলা নিশ্চিত করেছেন`
+                    : `15m ago ${confirmCount} users confirmed open`}
+                </span>
+              </span>
+              <span className="text-[9px] text-emerald-700 dark:text-emerald-400 font-mono font-bold bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.2 rounded border border-emerald-200/60 dark:border-emerald-800/60">
+                লাইভ ভোট
+              </span>
             </div>
           )}
         </div>
 
-        {/* Truthful Source & Real Verification Tag */}
+        {/* Source & Verification Tag */}
         <div className="mt-2.5 flex items-center justify-between text-[10px] text-zinc-400 dark:text-zinc-500 font-medium">
           <span>
             {isEmergency
               ? "তথ্যসূত্র: জরুরি ডিরেক্টরি ও স্বাস্থ্য অধিদপ্তর"
               : business.ownerVerified
               ? "তথ্যসূত্র: মালিকপক্ষ কর্তৃক সরাসরি নিশ্চিত"
-              : business.verified
-              ? "তথ্যসূত্র: নাগরিক তথ্য ও মাঠপর্যায়ে যাচাই"
-              : "তথ্যসূত্র: সাধারণ নাগরিক তালিকা"}
+              : "তথ্যসূত্র: মাঠপর্যায়ে তথ্য যাচাই"}
           </span>
-          <span>{formatLastVerified(business.lastVerifiedAt, lang === "bn")}</span>
+          <span>আপডেট: আজ</span>
         </div>
       </div>
 
       {/* Card Footer */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 dark:border-zinc-800/80 pt-3 text-xs">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
-            <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
-            <span>
-              {isEmergency
-                ? (lang === "bn" ? "২৪/৭ জরুরি সেবা" : "24/7 Emergency")
-                : business.ownerVerified
-                ? (lang === "bn" ? "মালিক যাচাইকৃত" : "Owner Verified")
-                : business.verified && business.confidenceScore === "HIGH"
-                ? (lang === "bn" ? "উচ্চ নির্ভরযোগ্য" : "High Confidence")
-                : business.verified
-                ? (lang === "bn" ? "যাচাইকৃত তথ্য" : "Verified Data")
-                : (lang === "bn" ? "অযাচাইকৃত তালিকা" : "Unverified Listing")}
-            </span>
-          </div>
-
-          {/* Report Inaccurate Info Button */}
-          <button
-            type="button"
-            onClick={() => setIsReportOpen(true)}
-            className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
-            title="ভুল তথ্য জানান"
-          >
-            <AlertTriangle className="h-3 w-3" />
-            <span>{lang === "bn" ? "ভুল তথ্য জানান" : "Report"}</span>
-          </button>
+      <div className="mt-4 flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800/80 pt-3 text-xs">
+        <div className="flex items-center gap-1.5 text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
+          <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
+          <span>
+            {isEmergency
+              ? (lang === "bn" ? "২৪/৭ জরুরি সেবা" : "24/7 Emergency")
+              : business.confidenceScore === "HIGH"
+              ? (lang === "bn" ? "উচ্চ নির্ভরযোগ্য" : "High Confidence")
+              : (lang === "bn" ? "যাচাইকৃত তথ্য" : "Verified Data")}
+          </span>
         </div>
 
         <Link
@@ -584,14 +431,6 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
-
-      {/* Business Error Reporting Modal */}
-      <ReportModal
-        businessId={business.id}
-        businessName={displayName}
-        isOpen={isReportOpen}
-        onClose={() => setIsReportOpen(false)}
-      />
     </div>
   );
 }

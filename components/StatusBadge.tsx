@@ -4,7 +4,7 @@
 import React from "react";
 import { OpenStatus } from "@/lib/types";
 import { useLanguage } from "./LanguageContext";
-import { Clock, AlertTriangle, Calendar, HelpCircle } from "lucide-react";
+import { Clock, AlertTriangle, Calendar, CheckCircle2, XCircle } from "lucide-react";
 
 interface StatusBadgeProps {
   status: OpenStatus;
@@ -77,12 +77,6 @@ export function StatusBadge({
       bg = "bg-purple-500/10 text-purple-800 border-purple-300/80 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/80";
       title = lang === "bn" ? "ছুটির দিন বন্ধ" : "HOLIDAY CLOSURE";
       icon = <Calendar className="h-3 w-3 text-purple-600" />;
-      break;
-
-    case "UNKNOWN":
-      bg = "bg-zinc-500/10 text-zinc-700 border-zinc-300/80 dark:bg-zinc-800/60 dark:text-zinc-300 dark:border-zinc-700/80";
-      title = lang === "bn" ? "অজানা / যাচাই করা হয়নি" : "UNVERIFIED";
-      icon = <HelpCircle className="h-3 w-3 text-zinc-500 dark:text-zinc-400" />;
       break;
   }
 

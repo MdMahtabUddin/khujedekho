@@ -438,7 +438,7 @@ export function getLiveFerryGhats(customDate?: Date, refreshSalt: number = 0): F
     const [minB, maxB] = cfg.busesBase[period];
     const [minC, maxC] = cfg.carsBase[period];
 
-    const trucks = Math.round(minT + (maxT - minT) * r1);
+    let trucks = Math.round(minT + (maxT - minT) * r1);
     let buses = Math.round(minB + (maxB - minB) * r2);
     let cars = Math.round(minC + (maxC - minC) * r3);
 

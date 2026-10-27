@@ -220,43 +220,6 @@ export function getBusinessStatus(
   }
 
   // 3. Check regular weekly hours
-  if (!openingHours || openingHours.length === 0) {
-    return {
-      status: "UNKNOWN",
-      isOpen: false,
-      opensAt: null,
-      closesAt: null,
-      nextChange: "Hours not verified",
-      banglaReason: "অজানা / যাচাই করা হয়নি",
-      reason: "hours_not_recorded",
-      todayHoursDisplay: "Not Available",
-      banglaTodayHoursDisplay: "সময়সূচী জানা নেই",
-      isSpecialToday: false,
-      currentDayOfWeek: currentDay,
-      currentDhakaTime: `${String(dhaka.hours).padStart(2, "0")}:${String(dhaka.minutes).padStart(2, "0")}`,
-    };
-  }
-
-  const anyWeeklySlots = openingHours.filter((h) => !h.isClosed && h.openTime && h.closeTime);
-  const allExplicitlyClosed = openingHours.length > 0 && openingHours.every((h) => h.isClosed);
-
-  if (anyWeeklySlots.length === 0 && !allExplicitlyClosed) {
-    return {
-      status: "UNKNOWN",
-      isOpen: false,
-      opensAt: null,
-      closesAt: null,
-      nextChange: "Hours not verified",
-      banglaReason: "অজানা / যাচাই করা হয়নি",
-      reason: "no_valid_slots",
-      todayHoursDisplay: "Not Available",
-      banglaTodayHoursDisplay: "সময়সূচী জানা নেই",
-      isSpecialToday: false,
-      currentDayOfWeek: currentDay,
-      currentDhakaTime: `${String(dhaka.hours).padStart(2, "0")}:${String(dhaka.minutes).padStart(2, "0")}`,
-    };
-  }
-
   // Slots for today
   const todaySlots = openingHours
     .filter((h) => h.dayOfWeek === currentDay && !h.isClosed && h.openTime && h.closeTime)
@@ -348,7 +311,7 @@ export function getBusinessStatus(
   // Check if currently inside any slot
   for (const slot of todaySlots) {
     const oM = timeToMinutes(slot.openTime!);
-    const cM = timeToMinutes(slot.closeTime!);
+    let cM = timeToMinutes(slot.closeTime!);
 
     if (cM < oM) {
       // Overnight slot starting today (e.g., 20:00 to 02:00)

@@ -3,7 +3,7 @@
 export type Role = "USER" | "OWNER" | "ADMIN";
 export type BusinessStatus = "ACTIVE" | "PENDING" | "SUSPENDED";
 export type ConfidenceLevel = "HIGH" | "MEDIUM" | "LOW";
-export type OpenStatus = "OPEN" | "CLOSED" | "OPENING_SOON" | "CLOSING_SOON" | "TEMPORARILY_CLOSED" | "HOLIDAY_CLOSED" | "UNKNOWN";
+export type OpenStatus = "OPEN" | "CLOSED" | "OPENING_SOON" | "CLOSING_SOON" | "TEMPORARILY_CLOSED" | "HOLIDAY_CLOSED";
 
 export interface User {
   id: string;

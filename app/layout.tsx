@@ -1,8 +1,7 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeContext";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { AuthProvider } from "@/components/AuthContext";
 import { LocationProvider } from "@/components/LocationContext";
@@ -15,12 +14,9 @@ import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
-const hindSiliguri = Hind_Siliguri({
-  variable: "--font-hind-siliguri",
-  subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  preload: true,
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
@@ -36,6 +32,66 @@ export const metadata: Metadata = {
   },
   description:
     "KhujeDekho (খুঁজে দেখো) — লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল, মার্কেট ছুটির তালিকা ও নাগরিক সেবার নির্ভরযোগ্য রিয়েল-টাইম ডিরেক্টরি।",
+  keywords: [
+    "KhujeDekho",
+    "খুঁজে দেখো",
+    "সঠিক সময়ে সঠিক ঠিকানায়",
+    "খোলা আছে রাত",
+    "বন্ধ হবে",
+    "লাইভ",
+    "জরুরি হাসপাতাল",
+    "ভোট",
+    "বিদ্যুৎ",
+    "শপিং মল",
+    "দোকান কখন বন্ধ হবে",
+    "আজ কি খোলা আছে",
+    "Dhaka bus route",
+    "ঢাকা বাস রুট",
+    "ঢাকা বাসের লাইভ ট্র্যাকিং",
+    "Dhaka bus live tracking",
+    "স্টুডেন্ট হাফ পাস বাস",
+    "BRTA bus fare chart",
+    "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল",
+    "Bangladesh railway train schedule",
+    "অনলাইন ট্রেন টিকিট",
+    "সদরঘাট লঞ্চ সময়সূচী",
+    "Sadarghat launch schedule",
+    "ফেরিঘাট লাইভ কিউ",
+    "লাইভ লোডশেডিং ঢাকা",
+    "Dhaka live loadshedding schedule",
+    "ডিপিডিসি ডেসকো বিদ্যুৎ বিভ্রাট",
+    "টিসিবি ট্রাক সেল আজকের লোকেশন",
+    "TCB truck sale location today",
+    "ঢাকা মেট্রোরেল সময়সূচী ও ভাড়া",
+    "Dhaka metro rail MRT 6 schedule",
+    "জরুরি হাসপাতাল ঢাকা",
+    "Emergency hospital helpline 999",
+    "২৪ ঘণ্টা ফার্মেসি",
+    "24/7 Pharmacy Dhaka",
+    "জরুরি অ্যাম্বুলেন্স সার্ভিস",
+    "ব্লাড ব্যাংক ঢাকা",
+    "আজকের কাঁচাবাজার দরদাম",
+    "ঢাকার মার্কেট ছুটির তালিকা",
+    "Dhaka market off day",
+    "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে টোল",
+    "পদ্মা সেতু টোল প্লাজা",
+    "দোকান খোলার সময়",
+    "সরকারি চাকরির সার্কুলার ২০২৬",
+    "govt job circular bd today",
+    "SSC HSC রেজাল্ট লাইভ আপডেট ২০২৬",
+    "ইপিআই টিকাদান কেন্দ্র ও সময়সূচি",
+    "আয়কর রিটার্ন দাখিল নির্দেশিকা",
+    "ই-টিন অনলাইন সার্টিফিকেট",
+    "পল্লী বিদ্যুৎ প্রিপেইড মিটার রিচার্জ ও বিল",
+    "ঢাকা ওয়াসা পানির বিল পেমেন্ট",
+    "তিতাস গ্যাস বিল বিকাশ পেমেন্ট",
+    "শেয়ার বাজার লাইভ ইনডেক্স DSE CSE",
+    "ঢাকা থেকে কক্সবাজার বাস শিডিউল ও টিকিট",
+    "ঢাকা থেকে চট্টগ্রাম ট্রেন টিকিট",
+    "মেট্রোরেল সিঙ্গেল জার্নি টিকিট ও রুট",
+    "পদ্মা সেতু টোল চার্ট ২০২৬",
+    "খুঁজে দেখো বাংলাদেশ সুপার অ্যাপ",
+  ],
   authors: [{ name: "KhujeDekho Team", url: "https://khujedekho.vercel.app" }],
   creator: "KhujeDekho",
   publisher: "KhujeDekho",
@@ -118,6 +174,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
   themeColor: "#059669",
 };
 
@@ -200,17 +257,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" className={`${hindSiliguri.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`} suppressHydrationWarning>
+    <html lang="bn" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`}>
       <head>
         <meta name="google-site-verification" content="googlef72a5cfacf6143ad" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/logo-icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/logo-app-icon.jpg" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("khujedekho_theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}var f=localStorage.getItem("khujedekho_font_size");if(f==="large"){document.documentElement.classList.add("font-size-large")}else if(f==="xlarge"){document.documentElement.classList.add("font-size-xlarge")}}catch(e){}})()`,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
@@ -219,19 +271,19 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-zinc-50/50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 overflow-x-hidden w-full max-w-full">
         <GoogleAnalytics />
         <PwaRegister />
-        <ThemeProvider>
-          <LanguageProvider>
-            <AuthProvider>
-              <LocationProvider>
-                <PwaInstallPrompt />
-                <Navbar />
-                <main className="flex-1 pb-20 md:pb-12">{children}</main>
-                <MobileNav />
-                <ViralShareWidget />
-                <Analytics />
+        <LanguageProvider>
+          <AuthProvider>
+            <LocationProvider>
+              <PwaInstallPrompt />
+              <Navbar />
+              <main className="flex-1 pb-20 md:pb-12">{children}</main>
+              <MobileNav />
+              <ViralShareWidget />
+              <Analytics />
+            </LocationProvider>
 
-                {/* Desktop Elevated Directory Footer */}
-                <footer className="hidden md:block border-t border-zinc-200/80 bg-white py-12 dark:border-zinc-800 dark:bg-zinc-950">
+            {/* Desktop Elevated Directory Footer */}
+            <footer className="hidden md:block border-t border-zinc-200/80 bg-white py-12 dark:border-zinc-800 dark:bg-zinc-950">
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
                   {/* Col 1: Brand & Identity */}
@@ -338,10 +390,8 @@ export default function RootLayout({
                 </div>
               </div>
             </footer>
-              </LocationProvider>
-            </AuthProvider>
-          </LanguageProvider>
-        </ThemeProvider>
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

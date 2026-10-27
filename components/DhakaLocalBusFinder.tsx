@@ -5,17 +5,21 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
   Bus,
+  MapPin,
   ArrowRight,
   ArrowLeftRight,
   Search,
   GraduationCap,
   X,
   ChevronDown,
+  Info,
+  Clock,
+  Sparkles,
+  CheckCircle2,
 } from "lucide-react";
 import { DHAKA_BUS_ROUTES, DHAKA_BUS_AREAS, LocalBus } from "@/lib/dhakaCityBusesData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { BusDetailsModal } from "@/components/BusDetailsModal";
-import { BusAreaAutocomplete } from "@/components/BusAreaAutocomplete";
 
 interface DhakaLocalBusFinderProps {
   className?: string;
@@ -159,46 +163,63 @@ export function DhakaLocalBusFinder({
         </div>
       </div>
 
-      {/* Origin & Destination Autocomplete with Swap Button */}
+      {/* Origin & Destination Dropdowns with Swap Button */}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2.5">
         {/* 1. Origin (কোথা থেকে) */}
-        <BusAreaAutocomplete
-          label="কোথা থেকে (Origin):"
-          sublabel="বাংলা বা banglish লিখুন"
-          placeholder="স্থান নির্বাচন বা লিখুন (যেমন: mirpur 10)..."
-          value={busOrigin}
-          onChange={(val) => {
-            setBusOrigin(val);
-            setVisibleLimit(8);
-          }}
-          accentColor="emerald"
-          options={DHAKA_BUS_AREAS}
-        />
+        <div className="rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-3 space-y-1 shadow-2xs focus-within:border-emerald-500 transition-colors">
+          <label className="text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+            <MapPin className="h-3.5 w-3.5 text-emerald-600" />
+            <span>কোথা থেকে (Origin):</span>
+          </label>
+          <select
+            value={busOrigin}
+            onChange={(e) => {
+              setBusOrigin(e.target.value);
+              setVisibleLimit(8);
+            }}
+            className="w-full bg-transparent text-xs font-bold text-zinc-900 dark:text-zinc-100 focus:outline-none cursor-pointer"
+          >
+            <option value="">-- যে কোনো এলাকা থেকে --</option>
+            {DHAKA_BUS_AREAS.map((stop) => (
+              <option key={`from-${stop}`} value={stop} className="text-zinc-900 dark:text-zinc-900">
+                {stop}
+              </option>
+            ))}
+          </select>
+        </div>
 
         {/* Swap Button */}
         <button
           type="button"
           onClick={handleSwapStops}
-          title="দিক পরিবর্তন করুন (Swap Origin/Destination)"
-          aria-label="দিক পরিবর্তন করুন (Swap Origin/Destination)"
-          className="mx-auto min-h-[44px] min-w-[44px] flex items-center justify-center rounded-2xl border border-zinc-250 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-sky-50 dark:hover:bg-zinc-700 hover:text-sky-600 transition-all shadow-2xs cursor-pointer hover:scale-105 active:scale-95"
+          title="দিক পরিবর্তন করুন (Swap)"
+          className="mx-auto p-2.5 rounded-2xl border border-zinc-250 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-sky-50 dark:hover:bg-zinc-700 hover:text-sky-600 transition-all shadow-2xs cursor-pointer hover:scale-105 active:scale-95"
         >
           <ArrowLeftRight className="h-4 w-4" />
         </button>
 
         {/* 2. Destination (কোথায় যাবেন) */}
-        <BusAreaAutocomplete
-          label="কোথায় যাবেন (Destination):"
-          sublabel="বাংলা বা banglish লিখুন"
-          placeholder="গন্তব্য নির্বাচন বা লিখুন (যেমন: motijheel)..."
-          value={busDestination}
-          onChange={(val) => {
-            setBusDestination(val);
-            setVisibleLimit(8);
-          }}
-          accentColor="rose"
-          options={DHAKA_BUS_AREAS}
-        />
+        <div className="rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-3 space-y-1 shadow-2xs focus-within:border-rose-500 transition-colors">
+          <label className="text-[10px] font-black uppercase text-rose-700 dark:text-rose-400 flex items-center gap-1">
+            <MapPin className="h-3.5 w-3.5 text-rose-600" />
+            <span>কোথায় যাবেন (Destination):</span>
+          </label>
+          <select
+            value={busDestination}
+            onChange={(e) => {
+              setBusDestination(e.target.value);
+              setVisibleLimit(8);
+            }}
+            className="w-full bg-transparent text-xs font-bold text-zinc-900 dark:text-zinc-100 focus:outline-none cursor-pointer"
+          >
+            <option value="">-- যে কোনো গন্তব্যে --</option>
+            {DHAKA_BUS_AREAS.map((stop) => (
+              <option key={`to-${stop}`} value={stop} className="text-zinc-900 dark:text-zinc-900">
+                {stop}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {/* Quick Popular Area Chips */}
