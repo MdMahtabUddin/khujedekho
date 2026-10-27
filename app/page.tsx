@@ -931,15 +931,24 @@ export default function HomePage() {
             />
           </form>
 
-          {/* Prominent Red 🚨 জরুরি ৯৯৯ Button */}
-          <a
-            href="tel:999"
-            className="min-h-[44px] flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-black text-xs shadow-md shadow-rose-600/30 shrink-0 cursor-pointer active:scale-95 transition-all animate-pulse"
-            title="জাতীয় জরুরি সেবা ৯৯৯ (অ্যাম্বুলেন্স, পুলিশ ও ফায়ার সার্ভিস)"
-          >
-            <ShieldAlert className="h-4 w-4 shrink-0" />
-            <span className="tracking-tight">{lang === "bn" ? "জরুরি ৯৯৯" : "Emergency 999"}</span>
-          </a>
+          {/* Prominent Red 🚨 জরুরি ৯৯৯ Button & Emergency Mode Link */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Link
+              href="/emergency"
+              className="hidden sm:inline-flex min-h-[44px] items-center justify-center gap-1 px-3 py-2 rounded-2xl bg-zinc-100 hover:bg-rose-50 text-rose-700 dark:bg-zinc-800 dark:text-rose-300 dark:hover:bg-rose-950/40 font-bold text-xs border border-zinc-200 dark:border-zinc-700 transition-colors"
+              title="জরুরি মোড (অফলাইন অ্যাম্বুলেন্স ও হাসপাতাল)"
+            >
+              <span>জরুরি মোড</span>
+            </Link>
+            <a
+              href="tel:999"
+              className="min-h-[44px] flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-black text-xs shadow-md shadow-rose-600/30 shrink-0 cursor-pointer active:scale-95 transition-all animate-pulse"
+              title="জাতীয় জরুরি সেবা ৯৯৯ (অ্যাম্বুলেন্স, পুলিশ ও ফায়ার সার্ভিস)"
+            >
+              <ShieldAlert className="h-4 w-4 shrink-0" />
+              <span className="tracking-tight">{lang === "bn" ? "জরুরি ৯৯৯" : "Emergency 999"}</span>
+            </a>
+          </div>
         </div>
       </div>
 

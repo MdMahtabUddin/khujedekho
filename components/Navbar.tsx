@@ -241,6 +241,19 @@ export function Navbar() {
                     <ul className="space-y-1">
                       <li>
                         <Link
+                          href="/emergency"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 bg-rose-50/80 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-800 dark:text-rose-300 font-bold transition-colors border border-rose-200/80 dark:border-rose-900/60"
+                        >
+                          <ShieldAlert className="h-4 w-4 text-rose-600 mt-0.5 shrink-0 animate-pulse" />
+                          <div>
+                            <span className="font-black block text-rose-900 dark:text-rose-200">{lang === "bn" ? "🚨 জরুরি মোড (৯৯৯ ও হাসপাতাল)" : "Emergency Mode (999 & Hospitals)"}</span>
+                            <span className="text-[10px] text-rose-700 dark:text-rose-400">{lang === "bn" ? "অফলাইন সহায়তা ও দ্রুত ডায়াল" : "Offline assistance & rapid dial"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
                           href="/hospitals"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
@@ -817,6 +830,17 @@ export function Navbar() {
             <p className="text-[11px] font-black uppercase text-rose-700 dark:text-rose-400 tracking-wider">
               {lang === "bn" ? "🏥 জরুরি ও স্বাস্থ্যসেবা" : "🏥 Emergency & Healthcare"}
             </p>
+            <Link
+              href="/emergency"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-between rounded-xl border border-rose-300 bg-rose-600 p-2.5 text-white font-black text-xs shadow-xs"
+            >
+              <div className="flex items-center gap-2">
+                <ShieldAlert className="h-4 w-4 animate-bounce" />
+                <span>{lang === "bn" ? "🚨 জরুরি মোড (৯৯৯ ও হাসপাতাল)" : "Emergency Mode (999)"}</span>
+              </div>
+              <span className="text-[10px] bg-rose-700 px-2 py-0.5 rounded-full font-bold">এক ট্যাপ</span>
+            </Link>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               <Link
                 href="/hospitals"
