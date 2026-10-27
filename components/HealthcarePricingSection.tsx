@@ -4,26 +4,17 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
-  HeartPulse,
   Hospital,
   Calculator,
   Phone,
   MapPin,
-  ExternalLink,
-  CheckCircle2,
-  AlertTriangle,
   Sparkles,
-  Info,
-  ShieldCheck,
-  Check,
-  RotateCcw,
+  ShieldAlert,
 } from "lucide-react";
 import {
   MEDICAL_TESTS_DATA,
   SYMPTOM_HOSPITAL_DATA,
-  MedicalTestItem,
 } from "@/lib/healthcarePricingData";
-import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
 export function HealthcarePricingSection() {
   const [selectedSubTab, setSelectedSubTab] = useState<"symptoms" | "test_calculator">("symptoms");
@@ -171,6 +162,19 @@ export function HealthcarePricingSection() {
                   <span>{s.symptomTagBn}</span>
                 </button>
               ))}
+            </div>
+
+            {/* Medical Safety & Helpline Notice */}
+            <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-950 dark:text-rose-200">
+              <ShieldAlert className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="space-y-0.5">
+                <p className="font-bold">
+                  🚨 জরুরি চিকিৎসায় সতর্কতা ও জাতীয় ৯৯৯ সহায়তা:
+                </p>
+                <p className="text-[11px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  যেকোনো সংকটজনক পরিস্থিতিতে বিলম্ব না করে সরাসরি জাতীয় জরুরি হেল্পলাইন <strong>৯৯৯</strong> অথবা নিকটস্থ বিশেষায়িত হাসপাতালে যোগাযোগ করুন। কোনো ওষুধ সেবনের পূর্বে রোগীর অ্যালার্জি বা সংশ্লিষ্ট ঝুঁকি বিবেচনা করুন। হেল্পলাইন নম্বর ডায়াল করার পূর্বে যাচাই করে নিন।
+                </p>
+              </div>
             </div>
 
             {/* Symptom Cards Grid */}

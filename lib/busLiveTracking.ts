@@ -510,7 +510,7 @@ export function getLiveBusStatus(busId: string, isCityBus: boolean = false): Liv
   const cycleMinute = (minutesSinceMidnight + idHash * 13) % cycleTimeMinutes;
   const progressPercent = Math.min(99, Math.max(1, Math.round((cycleMinute / cycleTimeMinutes) * 100)));
 
-  let baseSpeed = isCityBus ? 24 : 72;
+  const baseSpeed = isCityBus ? 24 : 72;
   const speedVar = (seconds % 15) - 7;
   const speed = Math.max(isCityBus ? 12 : 35, baseSpeed + speedVar);
 

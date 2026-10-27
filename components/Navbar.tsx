@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useAuth } from "./AuthContext";
+import { useTheme } from "./ThemeContext";
 import { Logo } from "./Logo";
 import {
   Search,
@@ -36,6 +37,8 @@ import {
   Truck,
   HeartPulse,
   Moon,
+  Sun,
+  Type,
   ArrowRight,
   ShieldAlert,
   Briefcase,
@@ -53,6 +56,7 @@ import {
 export function Navbar() {
   const { lang, toggleLang, t } = useLanguage();
   const { user, logout } = useAuth();
+  const { isDark, toggleTheme, fontSize, cycleFontSize } = useTheme();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -551,10 +555,36 @@ export function Navbar() {
             )}
           </div>
 
+          {/* Font Size Accessibility Toggle */}
+          <button
+            onClick={cycleFontSize}
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2 py-1 text-xs font-black text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
+            title="ফন্টের আকার বড়/ছোট করুন"
+            aria-label="Font size toggle"
+          >
+            <span className="font-bold tracking-tight">
+              {fontSize === "normal" ? "অ" : fontSize === "large" ? "অ+" : "অ++"}
+            </span>
+          </button>
+
+          {/* Dark / Light Mode Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 p-2 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
+            title={isDark ? "লাইট মোডে ফিরুন" : "ডার্ক মোড চালু করুন"}
+            aria-label="Theme toggle"
+          >
+            {isDark ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4 text-zinc-600" />
+            )}
+          </button>
+
           {/* Language Switcher */}
           <button
             onClick={toggleLang}
-            className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors shadow-2xs"
+            className="min-h-[44px] flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
             title="Switch Language / ভাষা পরিবর্তন করুন"
           >
             <Globe className="h-3.5 w-3.5 text-emerald-600" />
@@ -673,6 +703,36 @@ export function Navbar() {
               className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-4 text-sm placeholder-zinc-400 dark:border-zinc-800 dark:bg-zinc-900"
             />
           </form>
+
+          {/* Mobile Utility Strip: Theme, Font Size & Language */}
+          <div className="flex items-center justify-between gap-2 p-1.5 rounded-2xl bg-zinc-100/80 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+            <button
+              type="button"
+              onClick={cycleFontSize}
+              className="flex-1 min-h-[44px] flex items-center justify-center gap-1 rounded-xl bg-white dark:bg-zinc-800 text-xs font-bold text-zinc-800 dark:text-zinc-200 shadow-2xs border border-zinc-200 dark:border-zinc-700 cursor-pointer"
+            >
+              <Type className="h-3.5 w-3.5 text-zinc-500" />
+              <span>{fontSize === "normal" ? "ফন্ট: স্বাভাবিক" : fontSize === "large" ? "ফন্ট: বড়" : "ফন্ট: বড়+"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flex-1 min-h-[44px] flex items-center justify-center gap-1 rounded-xl bg-white dark:bg-zinc-800 text-xs font-bold text-zinc-800 dark:text-zinc-200 shadow-2xs border border-zinc-200 dark:border-zinc-700 cursor-pointer"
+            >
+              {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-zinc-600" />}
+              <span>{isDark ? "লাইট" : "ডার্ক"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="min-h-[44px] px-3.5 flex items-center justify-center gap-1 rounded-xl bg-white dark:bg-zinc-800 text-xs font-bold text-zinc-800 dark:text-zinc-200 shadow-2xs border border-zinc-200 dark:border-zinc-700 cursor-pointer"
+            >
+              <Globe className="h-3.5 w-3.5 text-emerald-600" />
+              <span>{lang === "bn" ? "বাং" : "EN"}</span>
+            </button>
+          </div>
 
           {/* Quick Shortcuts */}
           <div className="grid grid-cols-2 gap-2 text-xs font-semibold">

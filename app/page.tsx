@@ -1,12 +1,13 @@
 // app/page.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { useUserLocation } from "@/components/LocationContext";
 import { BusinessCard } from "@/components/BusinessCard";
+import { BusinessCardSkeleton } from "@/components/BusinessCardSkeleton";
 import { AnimatedHero } from "@/components/AnimatedHero";
 import { DhakaLiveAlertTicker } from "@/components/DhakaLiveAlertTicker";
 import { TodayMarketScheduleSection } from "@/components/TodayMarketScheduleSection";
@@ -17,16 +18,13 @@ import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools"
 import { PublicReactionSection } from "@/components/PublicReactionSection";
 import {
   Search,
-  MapPin,
   Clock,
   Sparkles,
-  CloudSun,
   ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
   Users,
   Store,
   ChevronRight,
+  ChevronDown,
   Navigation,
   Hospital,
   ShieldAlert,
@@ -35,17 +33,140 @@ import {
   Wrench,
   Building2,
   Pill,
-  Calendar,
   Moon,
-  UtensilsCrossed,
+  Bus,
+  Train,
 } from "lucide-react";
 import {
   getDhakaDayInfo,
   getNextBangladeshHoliday,
   toBnDigit,
 } from "@/lib/bangladeshDateHelper";
+import { getDhakaNow } from "@/lib/openingHours";
+import { FAIR_KITCHEN_MARKET_DATA } from "@/lib/healthcarePricingData";
 
-const POPULAR_FALLBACK_LISTINGS: any[] = [
+interface FallbackLiveStatus {
+  status: string;
+  isOpen: boolean;
+  banglaTodayHoursDisplay: string;
+  banglaReason: string;
+}
+
+interface CivicBusinessItem {
+  id: string;
+  name: string;
+  banglaName?: string;
+  slug: string;
+  categoryId?: string;
+  divisionId?: string;
+  districtId?: string;
+  areaId?: string;
+  address?: string;
+  banglaAddress?: string;
+  latitude?: number;
+  longitude?: number;
+  phone?: string;
+  verified?: boolean;
+  ownerVerified?: boolean;
+  confidenceScore?: string;
+  category?: { id: string; name: string; banglaName: string; slug: string };
+  liveStatus?: { isOpen?: boolean; status?: string; banglaTodayHoursDisplay?: string; banglaReason?: string };
+  [key: string]: unknown;
+}
+
+function resolveFallbackLiveStatus(businessId: string): FallbackLiveStatus {
+  const dhaka = getDhakaNow();
+  const day = dhaka.dayOfWeek; // 0=Sun..6=Sat
+  const mins = dhaka.currentMinutes;
+
+  const ALWAYS_OPEN_IDS = [
+    "biz-dmch",
+    "biz-square-hospital",
+    "biz-evercare-hospital",
+    "biz-bsmmu-pg",
+    "biz-nicvd",
+    "biz-nins",
+    "biz-nitor-pangu",
+    "biz-shnibps-burn",
+    "biz-dsh-child",
+    "biz-cmch-chattogram",
+    "biz-sylhet-mag-osmani",
+    "biz-shahbagh-thana",
+    "biz-fire-service-hq",
+    "biz-nazirabazar-night-food",
+    "biz-chankharpul-night-food",
+    "biz-shah-jalal-mazar",
+    "biz-patenga-sea-beach",
+    "biz-coxsbazar-sea-beach",
+  ];
+
+  if (ALWAYS_OPEN_IDS.includes(businessId)) {
+    return {
+      status: "OPEN",
+      isOpen: true,
+      banglaTodayHoursDisplay: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি সেবা",
+      banglaReason: "সবসময় খোলা",
+    };
+  }
+
+  let openMins = 600; // 10:00 AM
+  let closeMins = 1200; // 08:00 PM
+  let closedDay = -1;
+  let closedDayNameBn = "";
+
+  if (businessId === "biz-bashundhara-city") {
+    closedDay = 2; // Tuesday
+    closedDayNameBn = "মঙ্গলবার সাপ্তাহিক বন্ধ";
+    openMins = 600;
+    closeMins = 1200;
+  } else if (businessId === "biz-jamuna-future-park") {
+    closedDay = 3; // Wednesday
+    closedDayNameBn = "বুধবার সাপ্তাহিক বন্ধ";
+    openMins = 660;
+    closeMins = 1260;
+  } else if (businessId === "biz-newmarket-dhaka") {
+    closedDay = 2; // Tuesday
+    closedDayNameBn = "মঙ্গলবার সাপ্তাহিক বন্ধ";
+    openMins = 600;
+    closeMins = 1230;
+  } else if (businessId === "biz-lalbagh-fort") {
+    closedDay = 0; // Sunday
+    closedDayNameBn = "রবিবার সাপ্তাহিক বন্ধ";
+    openMins = 540;
+    closeMins = 1020;
+  } else if (businessId === "biz-hatirjheel" || businessId === "biz-dhanmondi-lake") {
+    openMins = 360;
+    closeMins = 1350;
+  }
+
+  if (closedDay !== -1 && day === closedDay) {
+    return {
+      status: "CLOSED",
+      isOpen: false,
+      banglaTodayHoursDisplay: "আজ বন্ধ",
+      banglaReason: closedDayNameBn,
+    };
+  }
+
+  if (mins >= openMins && mins < closeMins) {
+    const rem = closeMins - mins;
+    return {
+      status: rem <= 45 ? "CLOSING_SOON" : "OPEN",
+      isOpen: true,
+      banglaTodayHoursDisplay: "আজ খোলা রয়েছে",
+      banglaReason: rem <= 45 ? `আর ${toBnDigit(rem)} মিনিটে বন্ধ হবে` : "আজ খোলা রয়েছে",
+    };
+  }
+
+  return {
+    status: "CLOSED",
+    isOpen: false,
+    banglaTodayHoursDisplay: "এখন বন্ধ",
+    banglaReason: "আজকের জন্য বন্ধ",
+  };
+}
+
+const POPULAR_FALLBACK_LISTINGS: CivicBusinessItem[] = [
   {
     id: "biz-bashundhara-city",
     name: "Bashundhara City Shopping Mall",
@@ -575,23 +696,26 @@ export default function HomePage() {
 
   const [selectedDivision, setSelectedDivision] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
-  const [allDistricts, setAllDistricts] = useState<any[]>([]);
+  const [allDistricts, setAllDistricts] = useState<{ id: string; name: string; banglaName: string; divisionId: string }[]>([]);
   const [nearbyTab, setNearbyTab] = useState<string>("all");
   const [visibleCount, setVisibleCount] = useState<number>(12);
-  const [businesses, setBusinesses] = useState<any[]>(POPULAR_FALLBACK_LISTINGS);
+  const [homeSearchQuery, setHomeSearchQuery] = useState("");
+  const [businesses, setBusinesses] = useState<CivicBusinessItem[]>(POPULAR_FALLBACK_LISTINGS);
   const [loading, setLoading] = useState(false);
   const [isNightMode, setIsNightMode] = useState(false);
   const [stats, setStats] = useState({
     total: 2707,
-    openNow: 1850,
-    verifications: 340,
+    openNow: 1650,
+    verifications: 0,
   });
-  const [dhakaDateInfo, setDhakaDateInfo] = useState<any>(null);
-  const [nextGovtHoliday, setNextGovtHoliday] = useState<any>(null);
+  const [dhakaDateInfo, setDhakaDateInfo] = useState<ReturnType<typeof getDhakaDayInfo> | null>(null);
+  const [nextGovtHoliday, setNextGovtHoliday] = useState<ReturnType<typeof getNextBangladeshHoliday> | null>(null);
 
   useEffect(() => {
-    setDhakaDateInfo(getDhakaDayInfo());
-    setNextGovtHoliday(getNextBangladeshHoliday());
+    queueMicrotask(() => {
+      setDhakaDateInfo(getDhakaDayInfo());
+      setNextGovtHoliday(getNextBangladeshHoliday());
+    });
   }, []);
 
   const DIVISIONS = [
@@ -654,12 +778,12 @@ export default function HomePage() {
           if (Array.isArray(data.businesses) && data.businesses.length > 0) {
             setBusinesses(data.businesses);
             const openCount = data.businesses.filter(
-              (b: any) => b.liveStatus?.isOpen
+              (b: CivicBusinessItem) => b.liveStatus?.isOpen
             ).length;
             setStats({
               total: data.total || 2707,
               openNow: openCount,
-              verifications: 340,
+              verifications: data.totalVerifications || data.verifications || 0,
             });
           }
         }
@@ -673,9 +797,15 @@ export default function HomePage() {
     loadBusinesses();
   }, [selectedDivision, selectedDistrict, userLocation]);
 
-  const effectiveList = (Array.isArray(businesses) && businesses.length > 0)
-    ? businesses
-    : POPULAR_FALLBACK_LISTINGS;
+  const effectiveList = useMemo(() => {
+    const list = (Array.isArray(businesses) && businesses.length > 0)
+      ? businesses
+      : POPULAR_FALLBACK_LISTINGS;
+    return list.map((b) => ({
+      ...b,
+      liveStatus: b.liveStatus?.status ? b.liveStatus : resolveFallbackLiveStatus(b.id),
+    }));
+  }, [businesses]);
 
   // Multi-Category & Night Mode Filter with Guaranteed 12+ Fallback
   const getFilteredNearby = () => {
@@ -779,22 +909,333 @@ export default function HomePage() {
         onToggleNightMode={(active) => setIsNightMode(active)}
       />
 
-      {/* 2. CLEAN HERO SECTION & SMART SEARCH (1-Line Subtitle, Voice Search, Quick Pills, 8-Icon Grid) */}
+      {/* 2. STICKY APP-LIKE SEARCH & RAPID 999 EMERGENCY CTA */}
+      <div className="sticky top-0 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800 py-2.5 px-4 shadow-xs">
+        <div className="mx-auto max-w-7xl flex items-center justify-between gap-2.5">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (homeSearchQuery.trim()) {
+                router.push(`/search?q=${encodeURIComponent(homeSearchQuery.trim())}`);
+              }
+            }}
+            className="relative flex-1"
+          >
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-400" />
+            <input
+              type="text"
+              value={homeSearchQuery}
+              onChange={(e) => setHomeSearchQuery(e.target.value)}
+              placeholder={lang === "bn" ? "দোকান, হাসপাতাল, বাসের রুট বা বাজারদর খুঁজুন..." : "Search shop, hospital, bus or bajaar..."}
+              className="w-full min-h-[44px] pl-10 pr-4 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-850 text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+            />
+          </form>
+
+          {/* Prominent Red 🚨 জরুরি ৯৯৯ Button */}
+          <a
+            href="tel:999"
+            className="min-h-[44px] flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-black text-xs shadow-md shadow-rose-600/30 shrink-0 cursor-pointer active:scale-95 transition-all animate-pulse"
+            title="জাতীয় জরুরি সেবা ৯৯৯ (অ্যাম্বুলেন্স, পুলিশ ও ফায়ার সার্ভিস)"
+          >
+            <ShieldAlert className="h-4 w-4 shrink-0" />
+            <span className="tracking-tight">{lang === "bn" ? "জরুরি ৯৯৯" : "Emergency 999"}</span>
+          </a>
+        </div>
+      </div>
+
+      {/* 3. CLEAN HERO SECTION & SMART SEARCH */}
       <AnimatedHero stats={{ ...stats, total: displayTotal, openNow: openNowCount }} />
 
+      {/* 4. 8 LARGE QUICK-ACTION APP TILES */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3">
+          {[
+            {
+              id: "open_now",
+              labelBn: "এখন খোলা",
+              subBn: "খোলা প্রতিষ্ঠান",
+              href: "/search?openNow=true",
+              icon: Clock,
+              bg: "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200",
+              iconColor: "text-emerald-700 dark:text-emerald-400",
+            },
+            {
+              id: "near_me",
+              labelBn: "আমার কাছে",
+              subBn: "জিপিএস লোকেশন",
+              href: "/search?sort=distance",
+              icon: Navigation,
+              bg: "bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-200",
+              iconColor: "text-sky-600 dark:text-sky-400",
+            },
+            {
+              id: "hospital",
+              labelBn: "জরুরি হাসপাতাল",
+              subBn: "২৪/৭ ইমার্জেন্সি",
+              href: "/hospitals",
+              icon: Hospital,
+              bg: "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200",
+              iconColor: "text-rose-600 dark:text-rose-400",
+            },
+            {
+              id: "pharmacy",
+              labelBn: "২৪/৭ ফার্মেসি",
+              subBn: "মডেল ঔষধালয়",
+              href: "/search?category=pharmacy&openNow=true",
+              icon: Pill,
+              bg: "bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800 text-purple-900 dark:text-purple-200",
+              iconColor: "text-purple-600 dark:text-purple-400",
+            },
+            {
+              id: "bus",
+              labelBn: "বাস রুট ও ভাড়া",
+              subBn: "লোকাল ও জেলা বাস",
+              href: "#bus-section",
+              icon: Bus,
+              bg: "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200",
+              iconColor: "text-amber-600 dark:text-amber-400",
+            },
+            {
+              id: "metro",
+              labelBn: "মেট্রোরেল MRT-6",
+              subBn: "১৬ স্টেশন ও শিডিউল",
+              href: "/metro",
+              icon: Train,
+              bg: "bg-teal-50 dark:bg-teal-950/40 border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200",
+              iconColor: "text-teal-700 dark:text-teal-400",
+            },
+            {
+              id: "market_holiday",
+              labelBn: "মার্কেট ছুটি",
+              subBn: "আজ কি বন্ধ?",
+              href: "/market-holidays",
+              icon: ShoppingBag,
+              bg: "bg-orange-50 dark:bg-orange-950/40 border-orange-200 dark:border-orange-800 text-orange-900 dark:text-orange-200",
+              iconColor: "text-orange-600 dark:text-orange-400",
+            },
+            {
+              id: "bajaar",
+              labelBn: "আজকের বাজারদর",
+              subBn: "টিসিবি কাঁচাবাজার",
+              href: "/bajaar",
+              icon: Store,
+              bg: "bg-lime-50 dark:bg-lime-950/40 border-lime-200 dark:border-lime-800 text-lime-900 dark:text-lime-200",
+              iconColor: "text-lime-700 dark:text-lime-400",
+            },
+          ].map((tile) => {
+            const IconComp = tile.icon;
+            return (
+              <Link
+                key={tile.id}
+                href={tile.href}
+                className={`group flex flex-col justify-between p-3 rounded-2xl border ${tile.bg} shadow-2xs hover:shadow-md transition-all active:scale-95 cursor-pointer min-h-[80px] sm:min-h-[88px]`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className={`p-1.5 rounded-xl bg-white/80 dark:bg-zinc-800/80 ${tile.iconColor} shadow-2xs group-hover:scale-110 transition-transform`}>
+                    <IconComp className="h-4 w-4" />
+                  </div>
+                  <ChevronRight className="h-3.5 w-3.5 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+                <div className="mt-2">
+                  <p className="text-xs sm:text-sm font-black tracking-tight leading-tight">
+                    {tile.labelBn}
+                  </p>
+                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium truncate mt-0.5">
+                    {tile.subBn}
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Main Page Content Sections with Proper Spacing */}
-      <div className="flex flex-col gap-8 sm:gap-12 mt-6 sm:mt-10">
-        {/* 3. SECTION 2 — 🛍️ আজ কোন মার্কেট খোলা ও বন্ধ? (Top Priority Position) */}
+      <div className="flex flex-col gap-8 sm:gap-10 mt-6 sm:mt-8">
+        {/* COMPACT HORIZONTAL 1: 🟢 এই মুহূর্তে খোলা আছে (Open Now) */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+                🟢 এই মুহূর্তে খোলা আছে (Open Now)
+              </h2>
+            </div>
+            <Link
+              href="/search?openNow=true"
+              className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
+            >
+              <span>সব দেখুন</span>
+              <ChevronRight className="h-3 w-3" />
+            </Link>
+          </div>
+
+          {loading ? (
+            <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-none snap-x">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="w-[285px] sm:w-[320px] shrink-0 snap-start">
+                  <BusinessCardSkeleton />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-none snap-x">
+              {effectiveList
+                .filter((b) => b.liveStatus?.isOpen)
+                .slice(0, 10)
+                .map((business) => (
+                  <div key={business.id} className="w-[285px] sm:w-[320px] shrink-0 snap-start">
+                    <BusinessCard business={business} />
+                  </div>
+                ))}
+            </div>
+          )}
+        </section>
+
+        {/* COMPACT HORIZONTAL 2: 🥬 আজকের বাজারদর (Today's Bajaar Prices) */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <span className="p-1.5 rounded-lg bg-lime-100 dark:bg-lime-950 text-lime-700 dark:text-lime-300">
+                🛒
+              </span>
+              <div>
+                <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+                  🥬 আজকের নিত্যপণ্যের বাজারদর
+                </h2>
+                <p className="text-[10px] text-zinc-500">টিসিবি ও কাঁচাবাজার ন্যায্যমূল্য মনিটরিং</p>
+              </div>
+            </div>
+            <Link
+              href="/bajaar"
+              className="text-xs font-bold text-lime-700 dark:text-lime-400 hover:underline flex items-center gap-1"
+            >
+              <span>পূর্ণাঙ্গ দরদাম</span>
+              <ChevronRight className="h-3 w-3" />
+            </Link>
+          </div>
+
+          <div className="flex gap-3 overflow-x-auto pb-3 scrollbar-none snap-x">
+            {FAIR_KITCHEN_MARKET_DATA.slice(0, 8).map((item) => (
+              <div
+                key={item.id}
+                className="w-[180px] sm:w-[200px] shrink-0 snap-start p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs hover:shadow-xs transition-all space-y-2 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase">
+                    {item.unitBn}
+                  </span>
+                  <h4 className="text-xs font-black text-zinc-900 dark:text-zinc-100 line-clamp-1 mt-0.5">
+                    {item.nameBn}
+                  </h4>
+                </div>
+
+                <div>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-sm sm:text-base font-black text-emerald-700 dark:text-emerald-400 font-mono">
+                      {item.fairPriceBn}
+                    </span>
+                  </div>
+                  <div className="mt-1 flex items-center justify-between text-[10px] text-zinc-500">
+                    <span>বাজার: {item.generalMarketPriceBn}</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                      {item.tcbSavingBn}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* COMPACT HORIZONTAL 3: 🌙 রাত জাগা ঢাকা (24/7 Emergencies & Night Life) */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <span className="p-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                🌙
+              </span>
+              <div>
+                <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+                  রাত জাগা ঢাকা (২৪ ঘণ্টা জরুরি ও ফুড হাব)
+                </h2>
+                <p className="text-[10px] text-zinc-500">গভীর রাতে সচল জরুরি হাসপাতাল, ফার্মেসি ও ফুড স্পট</p>
+              </div>
+            </div>
+            <button
+              onClick={() => setIsNightMode(!isNightMode)}
+              className="text-xs font-bold text-indigo-700 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
+            >
+              <span>{isNightMode ? "স্বাভাবিক মোড" : "নাইট ফিল্টার"}</span>
+            </button>
+          </div>
+
+          <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-none snap-x">
+            {effectiveList
+              .filter((b) =>
+                b.liveStatus?.status === "OPEN_24_7" ||
+                b.categoryId === "cat-hospital" ||
+                b.categoryId === "cat-pharmacy" ||
+                b.id.includes("night")
+              )
+              .slice(0, 8)
+              .map((business) => (
+                <div key={business.id} className="w-[285px] sm:w-[320px] shrink-0 snap-start">
+                  <BusinessCard business={business} />
+                </div>
+              ))}
+          </div>
+        </section>
+
+        {/* 🛍️ আজ কোন মার্কেট খোলা ও বন্ধ? */}
         <TodayMarketScheduleSection />
 
-      {/* 4. SECTION 3 — 🚌 যাতায়াত ও ট্রানজিট হাব (4 Clean Interactive Tabs) */}
-      <TransitFourTabsHub />
+        {/* 🚌 যাতায়াত ও ট্রানজিট হাব (Metro, Bus Routes with Searchable Autocomplete) */}
+        <div id="bus-section">
+          <TransitFourTabsHub />
+        </div>
 
-      {/* 5. SECTION 4 — 🏥 জরুরি স্বাস্থ্যসেবা, লক্ষণ গাইড ও মেডিকেল টেস্ট খরচ ক্যালকুলেটর */}
-      <HealthcarePricingSection />
+        {/* LAZY COLLAPSIBLE 1: 🏥 জরুরি স্বাস্থ্যসেবা, লক্ষণ গাইড ও মেডিকেল টেস্ট খরচ ক্যালকুলেটর */}
+        <details className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full group rounded-3xl border border-rose-200/80 dark:border-rose-900/50 bg-white dark:bg-zinc-900 shadow-xs overflow-hidden">
+          <summary className="p-5 sm:p-6 cursor-pointer list-none flex items-center justify-between text-zinc-900 dark:text-zinc-100">
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">🏥</span>
+              <div>
+                <h3 className="text-base sm:text-lg font-black">
+                  {lang === "bn" ? "কোন লক্ষণে কোন বিশেষায়িত হাসপাতালে যাবেন? (১৪টি লক্ষণ ও টেস্ট ক্যালকুলেটর)" : "Symptom to Hospital Guide & Medical Test Calculator"}
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  {lang === "bn" ? "১৪টি জরুরি লক্ষণ, গোল্ডেন আওয়ার পরামর্শ ও সরকারি-বেসরকারি টেস্টের খরচ তুলনা (ট্যাপ করে খুলুন)" : "Tap to open symptom matcher & hospital diagnostic price calculator"}
+                </p>
+              </div>
+            </div>
+            <ChevronDown className="h-5 w-5 text-zinc-400 group-open:rotate-180 transition-transform duration-200 shrink-0 ml-2" />
+          </summary>
+          <div className="border-t border-zinc-100 dark:border-zinc-800 p-4 sm:p-6">
+            <HealthcarePricingSection />
+          </div>
+        </details>
 
-      {/* 5.1. NATIONAL EMERGENCY HELPLINES & TOLL-FREE RAPID CALL DIRECTORY */}
-      <NationalEmergencyHelplinesSection />
+        {/* LAZY COLLAPSIBLE 2: 🚨 জাতীয় জরুরি হেল্পলাইন ও টোল-ফ্রি ডিরেক্টরি */}
+        <details className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full group rounded-3xl border border-rose-200/80 dark:border-rose-900/50 bg-white dark:bg-zinc-900 shadow-xs overflow-hidden">
+          <summary className="p-5 sm:p-6 cursor-pointer list-none flex items-center justify-between text-zinc-900 dark:text-zinc-100">
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">🚨</span>
+              <div>
+                <h3 className="text-base sm:text-lg font-black">
+                  {lang === "bn" ? "জাতীয় জরুরি হেল্পলাইন ও টোল-ফ্রি ডিরেক্টরি (৯৯৯, ৩৩৩, ১০৯...)" : "National Emergency & Toll-Free Rapid Directory"}
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  {lang === "bn" ? "অ্যাম্বুলেন্স, পুলিশ, ফায়ার সার্ভিস ও সরাসরি কল ডায়াল (ট্যাপ করে খুলুন)" : "Direct dial emergency lines"}
+                </p>
+              </div>
+            </div>
+            <ChevronDown className="h-5 w-5 text-zinc-400 group-open:rotate-180 transition-transform duration-200 shrink-0 ml-2" />
+          </summary>
+          <div className="border-t border-zinc-100 dark:border-zinc-800 p-4 sm:p-6">
+            <NationalEmergencyHelplinesSection />
+          </div>
+        </details>
 
       {/* 6. SECTION 5 — 🏢 শহরের প্রধান নাগরিক প্রতিষ্ঠান ডিরেক্টরি (Fix Empty State Bug & Action Buttons) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1009,10 +1450,7 @@ export default function HomePage() {
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div
-                key={i}
-                className="h-64 rounded-2xl border border-zinc-200 bg-white p-5 animate-pulse dark:border-zinc-800 dark:bg-zinc-900"
-              />
+              <BusinessCardSkeleton key={i} />
             ))}
           </div>
         ) : filteredNearby.length > 0 ? (
@@ -1175,72 +1613,85 @@ export default function HomePage() {
             })
           }}
         />
-        <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-6">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-emerald-600" />
-            <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white">
-              {lang === "bn"
-                ? "সাধারণ প্রশ্নোত্তর — বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক সেবা"
-                : "Frequently Asked Questions — Bangladesh Civic & Transit"}
-            </h2>
+        <details className="group rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs overflow-hidden">
+          <summary className="p-5 sm:p-6 cursor-pointer list-none flex items-center justify-between text-zinc-900 dark:text-zinc-100">
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="text-base sm:text-lg font-black">
+                  {lang === "bn"
+                    ? "সাধারণ প্রশ্নোত্তর — বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক সেবা (সচরাচর জিজ্ঞাসা)"
+                    : "Frequently Asked Questions — Bangladesh Civic & Transit"}
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  {lang === "bn"
+                    ? "বাসের রুট, ট্রেনের টিকিট, লোডশেডিং শিডিউল ও মার্কেট ছুটি সংক্রান্ত ৬টি গুরুত্বপূর্ণ প্রশ্নের উত্তর (ট্যাপ করে খুলুন)"
+                    : "Tap to open FAQs on buses, trains, load shedding, and market holidays"}
+                </p>
+              </div>
+            </div>
+            <ChevronDown className="h-5 w-5 text-zinc-400 group-open:rotate-180 transition-transform duration-200 shrink-0 ml-2" />
+          </summary>
+          <div className="border-t border-zinc-100 dark:border-zinc-800 p-5 sm:p-8 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+                <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                  🚌 ঢাকা বাসের রুট ও স্টপেজ তালিকা কীভাবে দেখব?
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                  KhujeDekho-র <Link href="/buses" className="text-emerald-600 font-bold underline">বাস ও টোল হাবে</Link> ঢাকার প্রতিটি লোকাল ও সিটিং বাসের পূর্ণাঙ্গ স্টপেজ, লাইভ বাস ট্র্যাকিং, বিআরটিএ সরকারি ভাড়া তালিকা এবং শিক্ষার্থীদের ৫০% হাফ পাসের নিয়মাবলী রয়েছে।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+                <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                  🚆 বাংলাদেশ ট্রেনের সময়সূচি ও টিকিট কীভাবে জানব?
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                  <Link href="/trains" className="text-emerald-600 font-bold underline">ট্রেন সার্ভিস পেইজে</Link> বাংলাদেশ রেলওয়ের ঢাকা-কক্সবাজার, চট্টগ্রাম, সিলেট, রাজশাহী রুটের সকল আন্তঃনগর ট্রেনের সময়সূচি, টিকিট প্রাপ্যতা ও লাইভ রানিং স্ট্যাটাস দেখুন।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+                <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                  ⚡ আজকের লোডশেডিং শিডিউল ও বিদ্যুৎ অভিযোগ নম্বর কী?
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                  <Link href="/electricity" className="text-emerald-600 font-bold underline">লাইভ বিদ্যুৎ পেইজে</Link> ডেসকো (১৬১২০), ডিপিডিসি (১৬১১৬), নেসকো ও পল্লী বিদ্যুৎ আরইবি (১৬৬১৬)-এর লাইভ লোডশেডিং শিডিউল ও সরাসরি অভিযোগ কেন্দ্র পাওয়া যায়।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+                <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                  🛒 টিসিবি ন্যায্যমূল্যের ট্রাক আজ কোথায় বসবে?
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                  <Link href="/tcb-trucks" className="text-emerald-600 font-bold underline">টিসিবি ট্রাক সেল পেইজে</Link> ঢাকা ও বিভাগীয় শহরের আজকের ট্রাকের সঠিক লোকেশন এবং সয়াবিন তেল, চিনি, মসুর ডাল ও চালের সরকারি ন্যায্যমূল্য তালিকা আপডেট থাকে।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+                <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                  🏥 ঢাকা, চট্টগ্রাম ও সিলেটের জরুরি হাসপাতাল কোথায় পাব?
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                  <Link href="/hospitals" className="text-emerald-600 font-bold underline">জরুরি হাসপাতাল ডিরেক্টরিতে</Link> ঢাকা মেডিকেল, স্কয়ার, এভারকেয়ার সহ ৫০০+ সরকারি-বেসরকারি হাসপাতাল, আইসিইউ ও ২৪/৭ ফার্মেসির সরাসরি ফোন নম্বর রয়েছে।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
+                <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
+                  🛍️ ঢাকার কোন মার্কেট কোন দিন বন্ধ থাকে?
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
+                  <Link href="/market-holidays" className="text-emerald-600 font-bold underline">মার্কেট ছুটির তালিকা</Link> পেইজে নিউ মার্কেট, গাউছিয়া, বসুন্ধরা সিটি ও যমুনা ফিউচার পার্কের সাপ্তাহিক পূর্ণ ও অর্ধদিবস ছুটির তালিকা দেওয়া রয়েছে।
+                </p>
+              </div>
+            </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
-                🚌 ঢাকা বাসের রুট ও স্টপেজ তালিকা কীভাবে দেখব?
-              </h3>
-              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
-                KhujeDekho-র <Link href="/buses" className="text-emerald-600 font-bold underline">বাস ও টোল হাবে</Link> ঢাকার প্রতিটি লোকাল ও সিটিং বাসের পূর্ণাঙ্গ স্টপেজ, লাইভ বাস ট্র্যাকিং, বিআরটিএ সরকারি ভাড়া তালিকা এবং শিক্ষার্থীদের ৫০% হাফ পাসের নিয়মাবলী রয়েছে।
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
-                🚆 বাংলাদেশ ট্রেনের সময়সূচি ও টিকিট কীভাবে জানব?
-              </h3>
-              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
-                <Link href="/trains" className="text-emerald-600 font-bold underline">ট্রেন সার্ভিস পেইজে</Link> বাংলাদেশ রেলওয়ের ঢাকা-কক্সবাজার, চট্টগ্রাম, সিলেট, রাজশাহী রুটের সকল আন্তঃনগর ট্রেনের সময়সূচি, টিকিট প্রাপ্যতা ও লাইভ রানিং স্ট্যাটাস দেখুন।
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
-                ⚡ আজকের লোডশেডিং শিডিউল ও বিদ্যুৎ অভিযোগ নম্বর কী?
-              </h3>
-              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
-                <Link href="/electricity" className="text-emerald-600 font-bold underline">লাইভ বিদ্যুৎ পেইজে</Link> ডেসকো (১৬১২০), ডিপিডিসি (১৬১১৬), নেসকো ও পল্লী বিদ্যুৎ আরইবি (১৬৬১৬)-এর লাইভ লোডশেডিং শিডিউল ও সরাসরি অভিযোগ কেন্দ্র পাওয়া যায়।
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
-                🛒 টিসিবি ন্যায্যমূল্যের ট্রাক আজ কোথায় বসবে?
-              </h3>
-              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
-                <Link href="/tcb-trucks" className="text-emerald-600 font-bold underline">টিসিবি ট্রাক সেল পেইজে</Link> ঢাকা ও বিভাগীয় শহরের আজকের ট্রাকের সঠিক লোকেশন এবং সয়াবিন তেল, চিনি, মসুর ডাল ও চালের সরকারি ন্যায্যমূল্য তালিকা আপডেট থাকে।
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
-                🏥 ঢাকা, চট্টগ্রাম ও সিলেটের জরুরি হাসপাতাল কোথায় পাব?
-              </h3>
-              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
-                <Link href="/hospitals" className="text-emerald-600 font-bold underline">জরুরি হাসপাতাল ডিরেক্টরিতে</Link> ঢাকা মেডিকেল, স্কয়ার, এভারকেয়ার সহ ৫০০+ সরকারি-বেসরকারি হাসপাতাল, আইসিইউ ও ২৪/৭ ফার্মেসির সরাসরি ফোন নম্বর রয়েছে।
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-zinc-150 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-850 space-y-1.5">
-              <h3 className="font-black text-zinc-900 dark:text-zinc-100 text-sm">
-                🛍️ ঢাকার কোন মার্কেট কোন দিন বন্ধ থাকে?
-              </h3>
-              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-xs">
-                <Link href="/market-holidays" className="text-emerald-600 font-bold underline">মার্কেট ছুটির তালিকা</Link> পেইজে নিউ মার্কেট, গাউছিয়া, বসুন্ধরা সিটি ও যমুনা ফিউচার পার্কের সাপ্তাহিক পূর্ণ ও অর্ধদিবস ছুটির তালিকা দেওয়া রয়েছে।
-              </p>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
       </div>
     </div>

@@ -32,8 +32,8 @@ export function DhakaLiveAlertTicker({
     prayerText: "আসর: ৩:৫০ PM • মাগরিব: ৫:২৪ PM",
   });
 
-  const [marketStatus, setMarketStatus] = useState<any>(null);
-  const [metroStatus, setMetroStatus] = useState<any>(null);
+  const [marketStatus, setMarketStatus] = useState<ReturnType<typeof getDhakaMarketsToday> | null>(null);
+  const [metroStatus, setMetroStatus] = useState<ReturnType<typeof getMetroSystemStatus> | null>(null);
   const [activeAlertIndex, setActiveAlertIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -51,25 +51,27 @@ export function DhakaLiveAlertTicker({
             });
           }
         }
-      } catch (err) {
+      } catch {
         // Fallback
       }
     }
     loadTelemetry();
 
     // 2. Load Dhaka Market status and Metro status
-    const mkt = getDhakaMarketsToday();
-    setMarketStatus(mkt);
+    queueMicrotask(() => {
+      const mkt = getDhakaMarketsToday();
+      setMarketStatus(mkt);
 
-    const metro = getMetroSystemStatus();
-    setMetroStatus(metro);
+      const metro = getMetroSystemStatus();
+      setMetroStatus(metro);
+    });
   }, []);
 
   // Prepare dynamic ticker alert messages
   const closedCount = marketStatus?.closedMarkets?.length || 0;
   const halfDayCount = marketStatus?.halfDayMarkets?.length || 0;
-  const closedSample = marketStatus?.closedMarkets?.slice(0, 3).map((m: any) => m.nameBn).join(", ");
-  const halfDaySample = marketStatus?.halfDayMarkets?.slice(0, 3).map((m: any) => m.nameBn).join(", ");
+  const closedSample = marketStatus?.closedMarkets?.slice(0, 3).map((m: { nameBn: string }) => m.nameBn).join(", ");
+  const halfDaySample = marketStatus?.halfDayMarkets?.slice(0, 3).map((m: { nameBn: string }) => m.nameBn).join(", ");
   const dayInfo = getDhakaDayInfo();
 
   let marketAlertText = "আজ ঢাকার অধিকাংশ মার্কেট খোলা রয়েছে";
@@ -93,8 +95,8 @@ export function DhakaLiveAlertTicker({
       icon: "🚇",
       tag: "মেট্রোরেল MRT-6",
       headline: metroStatus?.isOpen
-        ? "উত্তরা-মতিঝিল ট্রেন চলাচল স্বাভাবিক (সর্বশেষ ট্রেন ছাড়বে রাত ৯:৪০ মিনিটে)"
-        : "মেট্রোরেল আজ নির্ধারিত শিডিউলে চলবে • লাইভ আপডেট দেখুন",
+        ? "উত্তরা-মতিঝিল ট্রেন চলাচল স্বাভাবিক (সর্বশেষ ট্রেন ছাড়বে রাত ৯:৪০ মিনিটে • উৎস: DMTCL)"
+        : `এই মুহূর্তে মেট্রো বন্ধ • ${metroStatus?.statusMessageBn || "সকাল ৭:১০ এ সচল হবে"} (উৎস: DMTCL)`,
       actionText: "মেট্রো গাইড",
       actionLink: "/metro",
     },

@@ -9,14 +9,11 @@ import {
   Ship,
   Plane,
   FileText,
-  Clock,
   ArrowRight,
   ExternalLink,
   ShieldCheck,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  CreditCard,
 } from "lucide-react";
 import { getMetroSystemStatus } from "@/lib/metroLiveTracking";
 import { CITIZEN_CHECKLIST_DATA } from "@/lib/healthcarePricingData";
@@ -28,9 +25,11 @@ export function TransitFourTabsHub() {
   const [activeTab, setActiveTab] = useState<TransitTab>("metro_bus");
 
   // Metro telemetry
-  const [metroStatus, setMetroStatus] = useState<any>(null);
+  const [metroStatus, setMetroStatus] = useState<ReturnType<typeof getMetroSystemStatus> | null>(null);
   useEffect(() => {
-    setMetroStatus(getMetroSystemStatus());
+    queueMicrotask(() => {
+      setMetroStatus(getMetroSystemStatus());
+    });
   }, []);
 
   // Collapsible document checklist state
@@ -91,10 +90,14 @@ export function TransitFourTabsHub() {
                   MRT Line-6 স্ট্যাটাস
                 </span>
                 <p className="font-black text-sm text-sky-950 dark:text-white">
-                  {metroStatus?.isOpen ? "🟢 ট্রেন চলাচল স্বাভাবিক (উত্তরা ⇋ মতিঝিল)" : "🔴 মেট্রোরেল আজ বন্ধ / শিডিউলে সচল"}
+                  {metroStatus?.isOpen
+                    ? "🟢 ট্রেন চলাচল স্বাভাবিক (উত্তরা ⇋ মতিঝিল)"
+                    : `🔴 এই মুহূর্তে মেট্রোরেল বন্ধ (${metroStatus?.statusMessageBn || "খুলবে সকাল ৭:১০ টায়"})`}
                 </p>
                 <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                  হেডওয়ে: {metroStatus?.headwayMinutes ? `${toBnDigit(metroStatus.headwayMinutes)} মিনিট পরপর` : "৮-১০ মিনিট"}
+                  {metroStatus?.isOpen
+                    ? `হেডওয়ে: ${metroStatus?.headwayMinutes ? `${toBnDigit(metroStatus.headwayMinutes)} মিনিট পরপর` : "৮-১০ মিনিট"} • উৎস: DMTCL`
+                    : `উৎস: DMTCL অফিসিয়াল শিডিউল • সময়: ${metroStatus?.currentBstTimeStr ? toBnDigit(metroStatus.currentBstTimeStr) : ""}`}
                 </p>
               </div>
 
