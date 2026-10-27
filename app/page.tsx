@@ -770,7 +770,7 @@ export default function HomePage() {
   const openNowCount = businesses.filter((b) => b.liveStatus?.isOpen).length;
 
   return (
-    <div className={`flex flex-col gap-8 sm:gap-12 transition-colors duration-500 ${
+    <div className={`flex flex-col transition-colors duration-500 ${
       isNightMode ? "bg-zinc-950 text-zinc-100" : ""
     }`}>
       {/* 1. TOP UTILITY BAR & LIVE ALERT TICKER (Weather, Prayer Times, Rolling Dhaka Alerts, Night Mode Toggle) */}
@@ -782,8 +782,10 @@ export default function HomePage() {
       {/* 2. CLEAN HERO SECTION & SMART SEARCH (1-Line Subtitle, Voice Search, Quick Pills, 8-Icon Grid) */}
       <AnimatedHero stats={{ ...stats, total: displayTotal, openNow: openNowCount }} />
 
-      {/* 3. SECTION 2 — 🛍️ আজ কোন মার্কেট খোলা ও বন্ধ? (Top Priority Position) */}
-      <TodayMarketScheduleSection />
+      {/* Main Page Content Sections with Proper Spacing */}
+      <div className="flex flex-col gap-8 sm:gap-12 mt-6 sm:mt-10">
+        {/* 3. SECTION 2 — 🛍️ আজ কোন মার্কেট খোলা ও বন্ধ? (Top Priority Position) */}
+        <TodayMarketScheduleSection />
 
       {/* 4. SECTION 3 — 🚌 যাতায়াত ও ট্রানজিট হাব (4 Clean Interactive Tabs) */}
       <TransitFourTabsHub />
@@ -1240,6 +1242,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

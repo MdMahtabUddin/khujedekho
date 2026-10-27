@@ -79,34 +79,34 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-emerald-100 bg-white/95 backdrop-blur-md shadow-xs dark:border-zinc-800 dark:bg-zinc-950/95 overflow-visible">
+    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-md shadow-xs dark:border-zinc-800 dark:bg-zinc-950/95 overflow-visible">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Brand Logo & Desktop Search */}
-        <div className="flex items-center gap-4 lg:gap-6 min-w-0">
+        <div className="flex items-center gap-3 lg:gap-5 min-w-0">
           <Logo size="md" />
 
           {/* Desktop Search input in Navbar */}
           <form
             onSubmit={handleSearchSubmit}
-            className="hidden md:flex relative items-center w-56 lg:w-80"
+            className="hidden md:flex relative items-center w-44 lg:w-64 xl:w-72 transition-all duration-300 focus-within:w-56 lg:focus-within:w-80"
           >
-            <Search className="absolute left-3.5 h-4 w-4 text-zinc-400" />
+            <Search className="absolute left-3.5 h-3.5 w-3.5 text-zinc-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={lang === "bn" ? "দোকান, সেবা বা রুট খুঁজুন..." : "Search shop, transit or service..."}
-              className="w-full rounded-full border border-zinc-200 bg-zinc-50 py-1.5 pl-9 pr-4 text-xs font-medium placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 transition-all"
+              className="w-full rounded-full border border-zinc-200/90 bg-zinc-50/90 py-1.5 pl-9 pr-3 text-xs font-semibold placeholder:text-zinc-400 text-zinc-800 focus:border-emerald-500 focus:bg-white focus:outline-hidden dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-100 transition-all shadow-2xs"
             />
           </form>
         </div>
 
         {/* Right side navigation items */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Quick 24/7 Night Spot Link */}
           <Link
             href="/search?openNow=true"
-            className="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs font-bold text-indigo-900 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300 transition-colors"
+            className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 px-3 py-1.5 text-xs font-bold text-indigo-900 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300 transition-colors"
           >
             <Moon className="h-3.5 w-3.5 text-indigo-600" />
             <span>{lang === "bn" ? "রাত জাগা ঢাকা" : "Night Owl"}</span>
@@ -116,11 +116,14 @@ export function Navbar() {
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
               onClick={() => setCivicMenuOpen(!civicMenuOpen)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 px-3.5 py-1.5 text-xs font-black text-emerald-950 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300 transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-black transition-all shadow-xs shadow-emerald-600/20 active:scale-95"
             >
-              <Compass className="h-3.5 w-3.5 text-emerald-600 animate-spin-slow" />
+              <Compass className="h-3.5 w-3.5 text-emerald-200 animate-spin-slow" />
               <span>{lang === "bn" ? "নাগরিক সেবা ও ট্রানজিট" : "Civic & Transit Hub"}</span>
-              <ChevronDown className={`h-3 w-3 text-emerald-700 transition-transform duration-200 ${civicMenuOpen ? "rotate-180" : ""}`} />
+              <span className="hidden lg:inline-block px-1.5 py-0.2 rounded-full bg-emerald-800/80 text-[9px] font-bold text-emerald-100">
+                ২৪+
+              </span>
+              <ChevronDown className={`h-3 w-3 text-emerald-200 transition-transform duration-200 ${civicMenuOpen ? "rotate-180" : ""}`} />
             </button>
 
             {/* Mega Menu Dropdown (Structured 3-Column Layout) */}
@@ -551,7 +554,7 @@ export function Navbar() {
           {/* Language Switcher */}
           <button
             onClick={toggleLang}
-            className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors"
+            className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors shadow-2xs"
             title="Switch Language / ভাষা পরিবর্তন করুন"
           >
             <Globe className="h-3.5 w-3.5 text-emerald-600" />
@@ -561,16 +564,16 @@ export function Navbar() {
           {/* Add Business Button */}
           <Link
             href="/add-business"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-600 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-600/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300 transition-colors"
           >
-            <PlusCircle className="h-3.5 w-3.5 text-emerald-600" />
+            <PlusCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>{t.suggestBusiness}</span>
           </Link>
 
           {/* Favorites */}
           <Link
             href="/favorites"
-            className="inline-flex items-center gap-1 rounded-full p-2 text-zinc-600 hover:bg-zinc-100 hover:text-emerald-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
+            className="inline-flex items-center justify-center h-8 w-8 rounded-full text-zinc-600 hover:bg-zinc-100 hover:text-emerald-700 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors"
             title={t.navFavorites}
           >
             <Bookmark className="h-4 w-4" />
