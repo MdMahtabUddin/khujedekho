@@ -575,61 +575,20 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           </div>
         </div>
 
-        {/* ONE Clean 8-Icon Grid (Merged Categories with 3D Hover & Micro-Badges) */}
-        <div className="pt-4 sm:pt-6 max-w-7xl mx-auto">
-          <div className="flex items-center justify-between gap-2 mb-3 px-1">
-            <p className="text-[11px] uppercase tracking-wider font-extrabold text-emerald-300 text-left flex items-center gap-1.5">
-              <Sparkles className="h-3 w-3 text-amber-300" />
-              <span>{lang === "bn" ? "জরুরি নাগরিক সার্ভিসসমূহ" : "Core Civic Lifelines"}</span>
-            </p>
-            <span className="text-[10px] text-emerald-200/70 hidden sm:inline-block">
-              ঢাকা (১৩ জেলা), চট্টগ্রাম (১১ জেলা) ও সিলেট (৪ জেলা) কভারেজ
-            </span>
-          </div>
-
-          <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 sm:gap-2.5">
-            {EIGHT_CORE_CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              return (
-                <Link
-                  key={cat.nameBn}
-                  href={cat.href}
-                  className={`group relative flex flex-col items-center justify-center gap-1.5 rounded-2xl p-2.5 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg active:scale-95 border backdrop-blur-md ${cat.color}`}
-                >
-                  {/* Micro Live Badge */}
-                  <span
-                    className={`absolute -top-1.5 right-1 rounded-full px-1.5 py-0.2 text-[8px] font-black tracking-tight border uppercase ${cat.badgeColor}`}
-                  >
-                    {cat.badgeBn}
-                  </span>
-
-                  <Icon className="h-5 w-5 sm:h-5 sm:w-5 group-hover:scale-115 transition-transform duration-300 shrink-0 mt-0.5" />
-                  <span className="text-[11px] font-bold line-clamp-1">
-                    {lang === "bn" ? cat.nameBn : cat.nameEn}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Real-Time Telemetry Counters (Honest 3 Divisions & 28 Districts) */}
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-emerald-200/90 font-medium">
+        {/* Compact Live Stats Strip */}
+        <div className="pt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs text-emerald-200/90 font-medium">
           <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
             <span>{toBnDigit(stats.total || 2707)}+ প্রতিষ্ঠান তালিকাভুক্ত</span>
           </div>
-
           <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>{toBnDigit(stats.openNow || 1850)}+ এখন খোলা</span>
           </div>
-
           <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
             <MapPin className="h-3.5 w-3.5 text-cyan-300" />
             <span>৩ বিভাগ ও ২৮ জেলা লাইভ</span>
           </div>
-
           <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
             <Clock className="h-3.5 w-3.5 text-amber-300" />
             <span>বাকি ৫ বিভাগ শীঘ্রই আসছে</span>

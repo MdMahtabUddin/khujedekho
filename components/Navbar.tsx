@@ -104,65 +104,15 @@ export function Navbar() {
           </form>
         </div>
 
-        {/* Center: Quick Civic Lifelines (Desktop Only) */}
-        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2">
-          {/* Emergency 999 */}
-          <Link
-            href="/ambulance"
-            className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 border border-rose-200 px-3 py-1.5 text-xs font-black text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:border-rose-900 dark:text-rose-300 transition-all shadow-2xs animate-pulse"
-          >
-            <Siren className="h-3.5 w-3.5 text-rose-600" />
-            <span>{lang === "bn" ? "জরুরি ৯৯৯" : "Emergency 999"}</span>
-          </Link>
-
-          {/* Metro & Transit */}
-          <Link
-            href="/metro"
-            className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1.5 text-xs font-bold text-sky-800 hover:bg-sky-100 dark:bg-sky-950/40 dark:border-sky-900 dark:text-sky-300 transition-colors shadow-2xs"
-          >
-            <Train className="h-3.5 w-3.5 text-teal-600" />
-            <span>{lang === "bn" ? "মেট্রোরেল" : "Metro Rail"}</span>
-          </Link>
-
-          {/* Market Holidays */}
-          <Link
-            href="/market-holidays"
-            className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 border border-purple-200 px-3 py-1.5 text-xs font-bold text-purple-800 hover:bg-purple-100 dark:bg-purple-950/40 dark:border-purple-900 dark:text-purple-300 transition-colors shadow-2xs"
-          >
-            <Store className="h-3.5 w-3.5 text-purple-600" />
-            <span>{lang === "bn" ? "মার্কেট ছুটি" : "Markets"}</span>
-          </Link>
-
-          {/* House Rent Guide */}
-          <Link
-            href="/house-rent"
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-900 dark:text-emerald-300 transition-colors shadow-2xs"
-          >
-            <Home className="h-3.5 w-3.5 text-emerald-600" />
-            <span>{lang === "bn" ? "বাসা ভাড়া" : "Rent Guide"}</span>
-          </Link>
-
-          {/* Holidays */}
-          <Link
-            href="/holidays"
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-100 dark:bg-amber-950/40 dark:border-amber-900 dark:text-amber-300 transition-colors shadow-2xs"
-          >
-            <CalendarDays className="h-3.5 w-3.5 text-amber-600" />
-            <span>{lang === "bn" ? "ছুটি ২০২৬" : "Holidays"}</span>
-          </Link>
+        {/* Center: Brand Tagline (Desktop Only) */}
+        <div className="hidden lg:flex items-center">
+          <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-medium tracking-wide">
+            {lang === "bn" ? "বাংলাদেশের ১ম সিভিক সুপার-অ্যাপ" : "Bangladesh's #1 Civic Super-App"}
+          </span>
         </div>
 
         {/* Right side navigation items */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Quick 24/7 Night Spot Link */}
-          <Link
-            href="/search?openNow=true"
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 px-3 py-1.5 text-xs font-bold text-indigo-900 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300 transition-colors shadow-2xs"
-          >
-            <Moon className="h-3.5 w-3.5 text-indigo-600" />
-            <span>{lang === "bn" ? "রাত জাগা ঢাকা" : "Night Owl"}</span>
-          </Link>
-
           {/* Unified Civic & Transit Mega Dropdown */}
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
