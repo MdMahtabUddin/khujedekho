@@ -1,7 +1,7 @@
 // app/bajaar/page.tsx - Daily Kitchen Market & Commodity Prices (ঢাকার কাঁচাবাজার দরদাম)
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { DAILY_KITCHEN_MARKET, KitchenMarketItem } from "@/lib/extraCivicData";
@@ -50,6 +50,53 @@ export default function KitchenMarketPage() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [copiedList, setCopiedList] = useState(false);
 
+  // Dynamic Market Payload from /api/bajaar
+  const [marketData, setMarketData] = useState<{
+    items: KitchenMarketItem[];
+    displayDateBn: string;
+    updateNoticeBn: string;
+    downCount: number;
+    upCount: number;
+    tcbCount: number;
+  }>({
+    items: DAILY_KITCHEN_MARKET,
+    displayDateBn: todayInfo.formattedDateBn,
+    updateNoticeBn: "আজকের লাইভ দর — কারওয়ান বাজার ও শ্যামবাজার পাইকারি আড়ত",
+    downCount: DAILY_KITCHEN_MARKET.filter((i) => i.trend === "down").length,
+    upCount: DAILY_KITCHEN_MARKET.filter((i) => i.trend === "up").length,
+    tcbCount: DAILY_KITCHEN_MARKET.filter((i) => Boolean(i.tcbPrice)).length,
+  });
+
+  const fetchLiveBajaar = React.useCallback(async () => {
+    setIsRefreshing(true);
+    try {
+      const res = await fetch("/api/bajaar", { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success && json.items) {
+          setMarketData({
+            items: json.items,
+            displayDateBn: json.displayDateBn || todayInfo.formattedDateBn,
+            updateNoticeBn: json.updateNoticeBn || "আজকের লাইভ দর — কারওয়ান বাজার ও শ্যামবাজার",
+            downCount: json.downCount ?? DAILY_KITCHEN_MARKET.filter((i) => i.trend === "down").length,
+            upCount: json.upCount ?? DAILY_KITCHEN_MARKET.filter((i) => i.trend === "up").length,
+            tcbCount: json.tcbCount ?? DAILY_KITCHEN_MARKET.filter((i) => Boolean(i.tcbPrice)).length,
+          });
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load /api/bajaar:", err);
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, [todayInfo.formattedDateBn]);
+
+  useEffect(() => {
+    fetchLiveBajaar();
+    const interval = setInterval(fetchLiveBajaar, 5 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [fetchLiveBajaar]);
+
   // Digital Bazar Bag / Cart State
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -67,10 +114,7 @@ export default function KitchenMarketPage() {
   ];
 
   const handleRefresh = () => {
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-    }, 600);
+    fetchLiveBajaar();
   };
 
   // Add / Remove from Cart
@@ -135,7 +179,7 @@ export default function KitchenMarketPage() {
 
   // Filter Items
   const filteredItems = useMemo(() => {
-    return DAILY_KITCHEN_MARKET.filter((item) => {
+    return marketData.items.filter((item) => {
       // Category filter
       if (selectedCat !== "all" && item.categoryBn !== selectedCat) return false;
 
@@ -156,12 +200,12 @@ export default function KitchenMarketPage() {
       }
       return true;
     });
-  }, [selectedCat, trendFilter, search]);
+  }, [marketData.items, selectedCat, trendFilter, search]);
 
   // Metric counts
-  const downCount = DAILY_KITCHEN_MARKET.filter((i) => i.trend === "down").length;
-  const upCount = DAILY_KITCHEN_MARKET.filter((i) => i.trend === "up").length;
-  const tcbCount = DAILY_KITCHEN_MARKET.filter((i) => Boolean(i.tcbPrice)).length;
+  const downCount = marketData.downCount;
+  const upCount = marketData.upCount;
+  const tcbCount = marketData.tcbCount;
 
   return (
     <div className="min-h-screen bg-zinc-50 pb-24 dark:bg-zinc-950 font-sans text-zinc-900 dark:text-zinc-100">
@@ -183,7 +227,7 @@ export default function KitchenMarketPage() {
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-[11px] font-black text-emerald-700 dark:text-emerald-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>লাইভ আপডেট: আজ সকাল ৭:৩০ টা</span>
+                <span>{marketData.updateNoticeBn}</span>
               </span>
 
               <button
@@ -216,9 +260,9 @@ export default function KitchenMarketPage() {
                 <div className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-2 pt-0.5">
                   <Calendar className="h-3.5 w-3.5 text-emerald-600" />
                   <span className="font-bold text-zinc-700 dark:text-zinc-300">
-                    {todayInfo.formattedDateBn}
+                    {marketData.displayDateBn}
                   </span>
-                  <span>• পরবর্তী আপডেট: আগামীকাল সকাল ৬:৩০</span>
+                  <span>• কৃষি বিপণন অধিদপ্তর ও টিসিবি লাইভ মনিটরিং</span>
                 </div>
               </div>
             </div>

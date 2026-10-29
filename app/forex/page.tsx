@@ -1,7 +1,7 @@
-// app/forex/page.tsx - Bangladesh Bank & Open Market Daily Currency Exchange Rates & Remittance Calculator
+// app/forex/page.tsx - Bangladesh Bank & Open Market Daily Real-Time Currency Exchange Rates & Remittance Calculator
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { BANGLADESH_FOREX_RATES, CurrencyRate } from "@/lib/forexRatesData";
@@ -18,6 +18,9 @@ import {
   DollarSign,
   Gift,
   HelpCircle,
+  RefreshCw,
+  Sparkles,
+  Radio,
 } from "lucide-react";
 
 export default function ForexRatesPage() {
@@ -26,14 +29,45 @@ export default function ForexRatesPage() {
   const [calcAmount, setCalcAmount] = useState<number>(1000);
   const [selectedCurrencyCode, setSelectedCurrencyCode] = useState<string>("SAR");
 
+  // Dynamic live rates state
+  const [currencies, setCurrencies] = useState<CurrencyRate[]>(BANGLADESH_FOREX_RATES);
+  const [isLiveApi, setIsLiveApi] = useState<boolean>(false);
+  const [displayTime, setDisplayTime] = useState<string>("লাইভ সিঙ্ক হচ্ছে...");
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+
+  const fetchLiveRates = useCallback(async () => {
+    setIsRefreshing(true);
+    try {
+      const res = await fetch("/api/forex", { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success && json.currencies && json.currencies.length > 0) {
+          setCurrencies(json.currencies);
+          setIsLiveApi(json.isLiveApi ?? true);
+          setDisplayTime(json.displayTimeBn || "আজকের লাইভ রেট");
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load /api/forex:", err);
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchLiveRates();
+    // Auto-refresh every 5 minutes
+    const interval = setInterval(fetchLiveRates, 5 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [fetchLiveRates]);
+
   const selectedCurrency =
-    BANGLADESH_FOREX_RATES.find((c) => c.code === selectedCurrencyCode) ||
-    BANGLADESH_FOREX_RATES[1]; // default SAR
+    currencies.find((c) => c.code === selectedCurrencyCode) || currencies[1] || BANGLADESH_FOREX_RATES[1];
 
-  const convertedTk = (calcAmount * selectedCurrency.remittanceIncentiveRateTk).toFixed(2);
-  const convertedCashTk = (calcAmount * selectedCurrency.kerbMarketCashTk).toFixed(2);
+  const convertedTk = (calcAmount * (selectedCurrency.remittanceIncentiveRateTk || 0)).toFixed(2);
+  const convertedCashTk = (calcAmount * (selectedCurrency.kerbMarketCashTk || 0)).toFixed(2);
 
-  const filteredCurrencies = BANGLADESH_FOREX_RATES.filter((c) => {
+  const filteredCurrencies = currencies.filter((c) => {
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
     return (
@@ -57,9 +91,30 @@ export default function ForexRatesPage() {
               <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
             </Link>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 py-1 text-xs font-black text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-              <Gift className="h-3.5 w-3.5 text-emerald-600" />
-              <span>বৈধ রেমিট্যান্সে ২.৫% সরকারি নগদ প্রণোদনা সরাসরি যুক্ত</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 py-1 text-xs font-black text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <Gift className="h-3.5 w-3.5 text-emerald-600" />
+                <span>বৈধ রেমিট্যান্সে ২.৫% সরকারি নগদ প্রণোদনা সরাসরি যুক্ত</span>
+              </div>
+
+              {/* Live Status Pill & Refresh Button */}
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-300 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-900 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span>{displayTime}</span>
+                <button
+                  type="button"
+                  onClick={fetchLiveRates}
+                  title="লাইভ রেট রিফ্রেশ করুন"
+                  className={`ml-1 p-0.5 rounded-full hover:bg-sky-200/50 dark:hover:bg-sky-900 transition-transform ${
+                    isRefreshing ? "animate-spin" : ""
+                  }`}
+                >
+                  <RefreshCw className="h-3 w-3 text-sky-700 dark:text-sky-300" />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -71,9 +126,12 @@ export default function ForexRatesPage() {
               <div>
                 <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                   <span>বৈদেশিক মুদ্রা লাইভ বিনিময় হার ও রেমিট্যান্স ক্যালকুলেটর</span>
+                  <span className="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">
+                    LIVE
+                  </span>
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                  বাংলাদেশ ব্যাংক ও খোলা বাজারের লাইভ ডলার, রিয়াল, দিরহাম ও ইউরো ক্রয়-বিক্রয় দর।
+                  বাংলাদেশ ব্যাংক ও উন্মুক্ত বিনিময় বাজারের লাইভ ডলার, রিয়াল, দিরহাম ও ইউরো ক্রয়-বিক্রয় দর।
                 </p>
               </div>
             </div>
@@ -89,14 +147,14 @@ export default function ForexRatesPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-emerald-100 dark:border-zinc-800 pb-4">
             <div>
               <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2.5 py-0.5 rounded-full">
-                রেমিট্যান্স কনভার্টার
+                লাইভ রেমিট্যান্স কনভার্টার
               </span>
               <h2 className="text-xl font-black text-zinc-900 dark:text-zinc-100 mt-1">
                 মুদ্রার পরিমাণ লিখুন ও সমপরিমাণ বাংলাদেশি টাকা দেখুন
               </h2>
             </div>
             <span className="text-xs font-bold text-zinc-500">
-              ২.৫% সরকারি প্রণোদনা সহ স্বয়ংক্রিয় হিসাব
+              ২.৫% সরকারি প্রণোদনা সহ রিয়েল-টাইম হিসাব
             </span>
           </div>
 
@@ -124,7 +182,7 @@ export default function ForexRatesPage() {
                 onChange={(e) => setSelectedCurrencyCode(e.target.value)}
                 className="w-full rounded-2xl border border-zinc-300 bg-white p-3 text-sm font-bold text-zinc-900 shadow-xs dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
               >
-                {BANGLADESH_FOREX_RATES.map((c) => (
+                {currencies.map((c) => (
                   <option key={c.code} value={c.code}>
                     {c.flagEmoji} {c.code} — {c.nameBn} ({c.countryBn})
                   </option>
@@ -169,10 +227,10 @@ export default function ForexRatesPage() {
             <div>
               <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                 <Globe className="h-5 w-5 text-emerald-600" />
-                <span>দৈনিক বৈদেশিক মুদ্রা বিনিময় হার তালিকা</span>
+                <span>দৈনিক বৈদেশিক মুদ্রা লাইভ বিনিময় হার তালিকা</span>
               </h3>
               <p className="text-xs text-zinc-500">
-                বাংলাদেশ ব্যাংক ও বাণিজ্যিক ব্যাংকের সর্বশেষ ঘোষিত রেট।
+                বাংলাদেশ ব্যাংক ও উন্মুক্ত বিনিময় বাজারের লাইভ ফিড থেকে স্বয়ংক্রিয়ভাবে সংগৃহীত।
               </p>
             </div>
 

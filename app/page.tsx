@@ -408,9 +408,9 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
   },
   {
     id: "biz-shnibps-burn",
-    name: "Sheikh Hasina National Institute of Burn & Plastic Surgery",
-    banglaName: "শেখ হাসিনা জাতীয় বার্ন ও প্লাস্টিক সার্জারি ইনস্টিটিউট",
-    slug: "shnibps-burn-institute-dhaka",
+    name: "National Institute of Burn & Plastic Surgery",
+    banglaName: "জাতীয় বার্ন ও প্লাস্টিক সার্জারি ইনস্টিটিউট",
+    slug: "national-burn-plastic-surgery-institute-dhaka",
     categoryId: "cat-hospital",
     divisionId: "div-dhaka",
     districtId: "dist-dhaka",

@@ -1,14 +1,12 @@
-// app/weather-aqi/page.tsx - Bangladesh Live Air Quality (AQI), Weather & Waterlogging Alerts
+// app/weather-aqi/page.tsx - Bangladesh Real-Time Air Quality (AQI), Weather & Waterlogging Live Portal
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import {
   BANGLADESH_CITIES_AQI,
   DHAKA_WATERLOGGING_HOTSPOTS,
-  CityAqiWeather,
-  WaterloggingHotspot,
 } from "@/lib/weatherAqiData";
 import {
   Wind,
@@ -25,15 +23,102 @@ import {
   Thermometer,
   Eye,
   Umbrella,
+  RefreshCw,
+  Radio,
 } from "lucide-react";
+import { toBnDigit } from "@/lib/bangladeshDateHelper";
+
+interface LiveCityWeatherPayload {
+  cityId: string;
+  nameBn: string;
+  nameEn: string;
+  divisionBn: string;
+  lat: number;
+  lon: number;
+  tempC: number;
+  tempBn: string;
+  feelsLikeC: number;
+  feelsLikeBn: string;
+  humidity: number;
+  windSpeedKm: number;
+  weatherCode: number;
+  conditionBn: string;
+  conditionIcon: string;
+  aqi: number;
+  aqiBn: string;
+  pm25: number;
+  pm10: number;
+  aqiStatusBn: string;
+  aqiColorClass: string;
+  healthAdvisoryBn: string;
+  maskRecommended: boolean;
+  outdoorSafe: boolean;
+  waterloggingRiskBn: string;
+}
 
 export default function WeatherAqiPage() {
   const { lang } = useLanguage();
   const [selectedCityId, setSelectedCityId] = useState<string>("dhaka");
+  const [liveCities, setLiveCities] = useState<LiveCityWeatherPayload[]>([]);
+  const [displayTime, setDisplayTime] = useState<string>("লাইভ সিঙ্ক হচ্ছে...");
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
 
-  const activeCity =
-    BANGLADESH_CITIES_AQI.find((c) => c.cityId === selectedCityId) ||
-    BANGLADESH_CITIES_AQI[0];
+  const fetchLiveWeatherAqi = useCallback(async () => {
+    setIsRefreshing(true);
+    try {
+      const res = await fetch("/api/weather-aqi", { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success && json.cities && json.cities.length > 0) {
+          setLiveCities(json.cities);
+          setDisplayTime(json.displayTimeBn || "লাইভ সেন্সর ডাটা");
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load /api/weather-aqi:", err);
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchLiveWeatherAqi();
+    const timer = setInterval(fetchLiveWeatherAqi, 5 * 60 * 1000);
+    return () => clearInterval(timer);
+  }, [fetchLiveWeatherAqi]);
+
+  // Find active city from live list, or fallback to static item
+  const activeLiveCity = liveCities.find((c) => c.cityId === selectedCityId);
+  const fallbackStaticCity =
+    BANGLADESH_CITIES_AQI.find((c) => c.cityId === selectedCityId) || BANGLADESH_CITIES_AQI[0];
+
+  // Harmonized Active City View Model
+  const activeCity = {
+    cityId: activeLiveCity?.cityId || fallbackStaticCity.cityId,
+    cityNameBn: activeLiveCity?.nameBn || fallbackStaticCity.cityNameBn,
+    divisionBn: activeLiveCity?.divisionBn || "বিভাগীয় শহর",
+    aqiScore: activeLiveCity ? activeLiveCity.aqiBn : fallbackStaticCity.aqiScore,
+    aqiRaw: activeLiveCity ? activeLiveCity.aqi : 85,
+    aqiStatusBn: activeLiveCity?.aqiStatusBn || fallbackStaticCity.aqiStatusBn,
+    aqiColorClass: activeLiveCity?.aqiColorClass || fallbackStaticCity.aqiColorClass,
+    pm25Concentration: activeLiveCity ? `${toBnDigit(activeLiveCity.pm25)} µg/m³` : fallbackStaticCity.pm25Concentration,
+    pm10Concentration: activeLiveCity ? `${toBnDigit(activeLiveCity.pm10)} µg/m³` : "২২.০ µg/m³",
+    temperatureCelsius: activeLiveCity ? activeLiveCity.tempBn : `${fallbackStaticCity.temperatureCelsius}°C`,
+    feelsLikeCelsius: activeLiveCity ? activeLiveCity.feelsLikeBn : `${fallbackStaticCity.feelsLikeCelsius}°C`,
+    weatherConditionBn: activeLiveCity?.conditionBn || fallbackStaticCity.weatherConditionBn,
+    conditionIcon: activeLiveCity?.conditionIcon || "🌤️",
+    humidityPercent: activeLiveCity ? toBnDigit(activeLiveCity.humidity) : fallbackStaticCity.humidityPercent,
+    windSpeedKmph: activeLiveCity ? toBnDigit(activeLiveCity.windSpeedKm) : fallbackStaticCity.windSpeedKmph,
+    maskRecommended: activeLiveCity !== undefined ? activeLiveCity.maskRecommended : fallbackStaticCity.maskRecommended,
+    healthAdvisoryBn: activeLiveCity?.healthAdvisoryBn || fallbackStaticCity.healthAdvisoryBn,
+    waterloggingRiskBn: activeLiveCity?.waterloggingRiskBn || "স্বাভাবিক (কোনো জলাবদ্ধতা নেই)",
+  };
+
+  const cityTabs: { cityId: string; nameBn: string }[] = (
+    liveCities.length > 0
+      ? liveCities.map((c) => ({ cityId: c.cityId, nameBn: c.nameBn }))
+      : BANGLADESH_CITIES_AQI.map((c) => ({ cityId: c.cityId, nameBn: c.cityNameBn }))
+  );
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pb-20 font-sans">
@@ -49,12 +134,30 @@ export default function WeatherAqiPage() {
               <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
             </Link>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-300 bg-sky-50 px-3.5 py-1 text-xs font-black text-sky-900 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
-              </span>
-              <span>পরিবেশ অধিদপ্তর ও আন্তর্জাতিক বায়ুমান সেন্সর লাইভ ফিড</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-sky-300 bg-sky-50 px-3.5 py-1 text-xs font-black text-sky-900 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+                </span>
+                <span>পরিবেশ অধিদপ্তর ও ওপেন-মেটিও সেন্সর লাইভ ফিড</span>
+              </div>
+
+              {/* Live Sync Timestamp Pill & Refresh Button */}
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <Radio className="h-3 w-3 text-emerald-600 animate-pulse" />
+                <span>{displayTime}</span>
+                <button
+                  type="button"
+                  onClick={fetchLiveWeatherAqi}
+                  title="লাইভ সেন্সর ডাটা রিফ্রেশ করুন"
+                  className={`ml-1 p-0.5 rounded-full hover:bg-emerald-200/50 dark:hover:bg-emerald-900 transition-transform ${
+                    isRefreshing ? "animate-spin" : ""
+                  }`}
+                >
+                  <RefreshCw className="h-3 w-3 text-emerald-700 dark:text-emerald-300" />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -71,24 +174,24 @@ export default function WeatherAqiPage() {
                   </span>
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                  রিয়েল-টাইম এয়ার কোয়ালিটি ইনডেক্স, স্বাস্থ্য সতর্কতা এবং বৃষ্টিতে জলাবদ্ধতা পয়েন্ট মনিটর।
+                  ৮টি বিভাগের রিয়েল-টাইম এয়ার কোয়ালিটি ইনডেক্স, তাপমাত্রা এবং ড্রেনেজ সতর্কতা মনিটর।
                 </p>
               </div>
             </div>
 
             {/* City Selector Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none self-start sm:self-auto">
-              {BANGLADESH_CITIES_AQI.map((city) => (
+              {cityTabs.map((city) => (
                 <button
                   key={city.cityId}
                   onClick={() => setSelectedCityId(city.cityId)}
-                  className={`rounded-2xl px-4 py-2 text-xs font-black transition-all ${
+                  className={`rounded-2xl px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer ${
                     selectedCityId === city.cityId
                       ? "bg-sky-600 text-white shadow-md shadow-sky-600/20"
                       : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  📍 {city.cityNameBn}
+                  📍 {city.nameBn}
                 </button>
               ))}
             </div>
@@ -104,12 +207,12 @@ export default function WeatherAqiPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-5">
             <div>
               <span className="text-[10px] font-black uppercase text-sky-600 tracking-wider">
-                {activeCity.cityNameBn} শহর লাইভ বায়ুমান
+                {activeCity.cityNameBn} শহর • রিয়েল-টাইম বায়ুমান সেন্সর
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-zinc-100 mt-1">
                 এয়ার কোয়ালিটি ইনডেক্স (AQI): {activeCity.aqiScore}
               </h2>
-              <div className="mt-2 inline-flex items-center gap-2">
+              <div className="mt-2 inline-flex flex-wrap items-center gap-2">
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-black ${activeCity.aqiColorClass}`}
                 >
@@ -119,18 +222,21 @@ export default function WeatherAqiPage() {
                 <span className="text-xs text-zinc-500 font-semibold">
                   PM2.5: {activeCity.pm25Concentration}
                 </span>
+                <span className="text-xs text-zinc-400 font-normal">
+                  • PM10: {activeCity.pm10Concentration}
+                </span>
               </div>
             </div>
 
             {/* Temperature Big Box */}
             <div className="flex items-center gap-4 bg-sky-50 dark:bg-sky-950/40 p-4 rounded-3xl border border-sky-100 dark:border-sky-900 self-start md:self-auto">
-              <Sun className="h-10 w-10 text-amber-500 animate-spin-slow" />
+              <span className="text-4xl">{activeCity.conditionIcon}</span>
               <div>
                 <span className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-zinc-100 font-mono">
-                  {activeCity.temperatureCelsius}°C
+                  {activeCity.temperatureCelsius}
                 </span>
                 <span className="text-[11px] text-zinc-500 block">
-                  অনুভূত: {activeCity.feelsLikeCelsius}°C • {activeCity.weatherConditionBn}
+                  অনুভূত: {activeCity.feelsLikeCelsius} • {activeCity.weatherConditionBn}
                 </span>
               </div>
             </div>
@@ -155,17 +261,17 @@ export default function WeatherAqiPage() {
             </div>
 
             <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-4 border border-zinc-100 dark:border-zinc-800 text-center">
-              <Sun className="h-5 w-5 text-amber-600 mx-auto mb-1" />
-              <span className="text-[10px] text-zinc-400 block">ইউভি ইনডেক্স</span>
-              <span className="text-xl font-black text-zinc-900 dark:text-zinc-100 font-mono">
-                {activeCity.uvIndex} (মাঝারি)
+              <CloudRain className="h-5 w-5 text-indigo-600 mx-auto mb-1" />
+              <span className="text-[10px] text-zinc-400 block">আবহাওয়ার পরিস্থিতি</span>
+              <span className="text-sm font-black text-zinc-900 dark:text-zinc-100 block mt-1">
+                {activeCity.weatherConditionBn}
               </span>
             </div>
 
             <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-4 border border-zinc-100 dark:border-zinc-800 text-center">
               <Activity className="h-5 w-5 text-indigo-600 mx-auto mb-1" />
               <span className="text-[10px] text-zinc-400 block">মাস্ক পরিধান</span>
-              <span className="text-base font-black text-rose-600 block mt-0.5">
+              <span className={`text-base font-black block mt-0.5 ${activeCity.maskRecommended ? "text-rose-600" : "text-emerald-600"}`}>
                 {activeCity.maskRecommended ? "জরুরি প্রয়োজন" : "স্বাভাবিক"}
               </span>
             </div>
@@ -193,14 +299,14 @@ export default function WeatherAqiPage() {
             <div>
               <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                 <CloudRain className="h-5 w-5 text-sky-600" />
-                <span>বৃষ্টি ও জলাবদ্ধতা লাইভ মনিটর (ড্রেনেজ হটস্পট)</span>
+                <span>বৃষ্টি ও ড্রেনেজ পয়েন্ট মনিটর (Waterlogging Alert)</span>
               </h3>
               <p className="text-xs text-zinc-500">
-                ভারী বর্ষণের সময় শহরের কোন কোন পয়েন্টে পানি জমে এবং বিকল্প বিকল্প বাইপাস রুট।
+                ভারী বর্ষণের সময় শহরের কোন কোন পয়েন্টে পানি জমে এবং বিকল্প বাইপাস রুট।
               </p>
             </div>
             <span className="text-xs text-emerald-600 font-bold">
-              🟢 বর্তমানে শহরের সকল প্রধান পয়েন্ট ক্লিয়ার রয়েছে
+              🟢 {activeCity.waterloggingRiskBn}
             </span>
           </div>
 

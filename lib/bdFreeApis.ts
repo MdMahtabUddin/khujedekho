@@ -430,7 +430,7 @@ export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = [
     nameEn: "Durga Puja (Bijoya Dashami)",
     typeBn: "সাধারণ ছুটি",
     dayOfWeekBn: "মঙ্গলবার",
-    isUpcoming: true,
+    isUpcoming: false,
     affectedServices: "সাধারণ ছুটি, সকল সরকারি-বেসরকারি অফিস, ব্যাংক ও আর্থিক প্রতিষ্ঠান বন্ধ",
   },
   {
