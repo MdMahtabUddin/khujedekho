@@ -100,7 +100,7 @@ function GovServicesContent() {
 
   // 1. JOBS FILTERS, COUNTERS & STATE (STRICT LIVE DATA - NO EXPIRED DEFAULT)
   const [jobCategoryFilter, setJobCategoryFilter] = useState<string>("all");
-  const [jobStatusFilter, setJobStatusFilter] = useState<"active" | "urgent" | "all" | "closed">("active");
+  const [jobStatusFilter, setJobStatusFilter] = useState<"active" | "urgent" | "mega" | "all" | "closed">("active");
   const [jobSearchQuery, setJobSearchQuery] = useState("");
   const [showSmsGuide, setShowSmsGuide] = useState(false);
   const [jobCopiedId, setJobCopiedId] = useState<string | null>(null);
@@ -123,6 +123,10 @@ function GovServicesContent() {
     }).length;
   }, [ticker]);
 
+  const megaJobsCount = useMemo(() => {
+    return GOVT_JOB_CIRCULARS.filter((j) => !getJobDeadlineCountdown(j.deadlineDate).isExpired && j.totalVacancies >= 80).length;
+  }, [ticker]);
+
   const filteredJobs = useMemo(() => {
     return GOVT_JOB_CIRCULARS.filter((job) => {
       const matchCat = jobCategoryFilter === "all" || job.category === jobCategoryFilter;
@@ -132,6 +136,8 @@ function GovServicesContent() {
         matchStatus = !cd.isExpired;
       } else if (jobStatusFilter === "urgent") {
         matchStatus = !cd.isExpired && (cd.days <= 3 || !!job.isUrgent);
+      } else if (jobStatusFilter === "mega") {
+        matchStatus = !cd.isExpired && job.totalVacancies >= 80;
       } else if (jobStatusFilter === "closed") {
         matchStatus = cd.isExpired;
       }
@@ -527,6 +533,259 @@ function GovServicesContent() {
             )}
           </div>
 
+          {/* ============================================================== */}
+          {/* TOP HIGHLIGHT: সবচেয়ে বড় চলতি নিয়োগগুলো (Mega Vacancies) */}
+          {/* ============================================================== */}
+          <div className="rounded-3xl bg-linear-to-br from-amber-500/10 via-emerald-500/10 to-teal-500/10 border-2 border-amber-300 dark:border-amber-700/60 p-4 sm:p-6 space-y-4 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/80 dark:border-amber-900/50 pb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/30">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-black text-base sm:text-lg text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                    <span>সবচেয়ে বড় চলতি সরকারি নিয়োগগুলো</span>
+                    <span className="text-[10px] bg-rose-600 text-white px-2 py-0.5 rounded-full font-black animate-pulse">
+                      LIVE
+                    </span>
+                  </h3>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                    চলতি নভেম্বর ও ডিসেম্বর ২০২৬ ডেডলাইনের সর্বোচ্চ পদসংখ্যার ৬টি বিশাল সরকারি নিয়োগ
+                  </p>
+                </div>
+              </div>
+
+              {/* Notice Board Source links */}
+              <div className="flex items-center gap-2 self-start sm:self-auto">
+                <a
+                  href="https://board.akibh.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-emerald-500 transition-all shadow-2xs"
+                >
+                  <ExternalLink className="h-3 w-3 text-emerald-600" />
+                  <span>Notice Board</span>
+                </a>
+                <a
+                  href="https://bdgovt.info/category/govt-job/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-emerald-500 transition-all shadow-2xs"
+                >
+                  <ExternalLink className="h-3 w-3 text-sky-600" />
+                  <span>BD Govt Info</span>
+                </a>
+              </div>
+            </div>
+
+            {/* 6 Top Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {/* 1. Petrobangla */}
+              <div className="rounded-2xl bg-white dark:bg-zinc-800/90 border border-amber-200 dark:border-amber-800/50 p-4 space-y-2.5 shadow-2xs hover:shadow-md transition-all hover:border-amber-400">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800">
+                      বিদ্যুৎ ও জ্বালানি
+                    </span>
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 mt-1">
+                      ১. পেট্রোবাংলা (Petrobangla)
+                    </h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-black shrink-0">
+                    ৭৫৩টি পদ
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2">
+                  ৩৬টি বিভিন্ন ক্যাটাগরি • এসএসসি, এইচএসসি, ডিপ্লোমা ও স্নাতক
+                </p>
+                <div className="flex items-center justify-between pt-1 border-t border-zinc-100 dark:border-zinc-700/60 text-xs">
+                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    ⏰ ডেডলাইন: ১৭ নভেম্বর ২০২৬
+                  </span>
+                  <a
+                    href="http://petrobangla.teletalk.com.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700"
+                  >
+                    <span>আবেদন</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* 2. CPA */}
+              <div className="rounded-2xl bg-white dark:bg-zinc-800/90 border border-sky-200 dark:border-sky-800/50 p-4 space-y-2.5 shadow-2xs hover:shadow-md transition-all hover:border-sky-400">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-black uppercase text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-full border border-sky-200 dark:border-sky-800">
+                      নৌ-পরিবহন
+                    </span>
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 mt-1">
+                      ২. চট্টগ্রাম বন্দর কর্তৃপক্ষ (CPA)
+                    </h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-sky-600 text-white text-xs font-black shrink-0">
+                    ৩৯৩টি পদ
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2">
+                  ২২টি ক্যাটাগরি • ৮ম শ্রেণি পাস থেকে স্নাতকোত্তর পর্যন্ত
+                </p>
+                <div className="flex items-center justify-between pt-1 border-t border-zinc-100 dark:border-zinc-700/60 text-xs">
+                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    ⏰ ডেডলাইন: ৮ ডিসেম্বর ২০২৬
+                  </span>
+                  <a
+                    href="http://jobscpa.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-700"
+                  >
+                    <span>আবেদন</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* 3. BCIC */}
+              <div className="rounded-2xl bg-white dark:bg-zinc-800/90 border border-teal-200 dark:border-teal-800/50 p-4 space-y-2.5 shadow-2xs hover:shadow-md transition-all hover:border-teal-400">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-black uppercase text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 px-2 py-0.5 rounded-full border border-teal-200 dark:border-teal-800">
+                      শিল্প মন্ত্রণালয়
+                    </span>
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 mt-1">
+                      ৩. বিসিআইসি (BCIC)
+                    </h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-teal-600 text-white text-xs font-black shrink-0">
+                    ৩৯০টি পদ
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2">
+                  ১৯টি ক্যাটাগরি • এসএসসি, এইচএসসি, ডিপ্লোমা ও ডিগ্রি
+                </p>
+                <div className="flex items-center justify-between pt-1 border-t border-zinc-100 dark:border-zinc-700/60 text-xs">
+                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    ⏰ ডেডলাইন: ১২ নভেম্বর ২০২৬
+                  </span>
+                  <a
+                    href="http://bcic.teletalk.com.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-teal-600 hover:text-teal-700"
+                  >
+                    <span>আবেদন</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* 4. DC Offices */}
+              <div className="rounded-2xl bg-white dark:bg-zinc-800/90 border border-purple-200 dark:border-purple-800/50 p-4 space-y-2.5 shadow-2xs hover:shadow-md transition-all hover:border-purple-400">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-black uppercase text-purple-700 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded-full border border-purple-200 dark:border-purple-800">
+                      জনপ্রশাসন
+                    </span>
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 mt-1">
+                      ৪. ডিসি অফিসসমূহ (DC Offices)
+                    </h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-purple-600 text-white text-xs font-black shrink-0">
+                    ১৩৬টি পদ
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2">
+                  জেএসসি, এইচএসসি ও গ্র্যাজুয়েট লেভেলের বিভিন্ন পদ
+                </p>
+                <div className="flex items-center justify-between pt-1 border-t border-zinc-100 dark:border-zinc-700/60 text-xs">
+                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    ⏰ ডেডলাইন: ১৫ নভেম্বর ২০২৬
+                  </span>
+                  <a
+                    href="https://bdgovt.info/category/govt-job/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-purple-600 hover:text-purple-700"
+                  >
+                    <span>আবেদন</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* 5. NSD */}
+              <div className="rounded-2xl bg-white dark:bg-zinc-800/90 border border-indigo-200 dark:border-indigo-800/50 p-4 space-y-2.5 shadow-2xs hover:shadow-md transition-all hover:border-indigo-400">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-black uppercase text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
+                      প্রতিরক্ষা মন্ত্রণালয়
+                    </span>
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 mt-1">
+                      ৫. নৌবাহিনী ডকইয়ার্ড (NSD)
+                    </h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-black shrink-0">
+                    ৯৫টি পদ
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2">
+                  ৮টি ক্যাটাগরি • বেতন ৳২০,০০০ - ৫৮,০০০ • JSC থেকে গ্র্যাজুয়েট
+                </p>
+                <div className="flex items-center justify-between pt-1 border-t border-zinc-100 dark:border-zinc-700/60 text-xs">
+                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    ⏰ ডেডলাইন: ২৬ নভেম্বর ২০২৬
+                  </span>
+                  <a
+                    href="http://nsd.teletalk.com.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700"
+                  >
+                    <span>আবেদন</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* 6. Palli Bidyut */}
+              <div className="rounded-2xl bg-white dark:bg-zinc-800/90 border border-emerald-200 dark:border-emerald-800/50 p-4 space-y-2.5 shadow-2xs hover:shadow-md transition-all hover:border-emerald-400">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                      পল্লী বিদ্যুতায়ন বোর্ড
+                    </span>
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 mt-1">
+                      ৬. পল্লী বিদ্যুৎ (BREB / PBS)
+                    </h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-xs font-black shrink-0">
+                    ৮১টি পদ
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2">
+                  ৫টি সার্কুলারে ৭টি ক্যাটাগরি • এসএসসি, এইচএসসি ও স্নাতক
+                </p>
+                <div className="flex items-center justify-between pt-1 border-t border-zinc-100 dark:border-zinc-700/60 text-xs">
+                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    ⏰ ডেডলাইন: ২০ নভেম্বর ২০২৬
+                  </span>
+                  <a
+                    href="http://breb.teletalk.com.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700"
+                  >
+                    <span>আবেদন</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Status Sub-Filters & Category Filters & Search */}
           <div className="space-y-3 bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
             {/* Top row: Status pills + Search box */}
@@ -554,6 +813,17 @@ function GovServicesContent() {
                 >
                   <Flame className="h-3.5 w-3.5 text-rose-500" />
                   <span>🔥 ডেডলাইন সন্নিকটে ({urgentJobsCount})</span>
+                </button>
+                <button
+                  onClick={() => setJobStatusFilter("mega")}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+                    jobStatusFilter === "mega"
+                      ? "bg-amber-600 text-white shadow-sm ring-2 ring-amber-500/30"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  }`}
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                  <span>🏆 মেগা নিয়োগ (৫০+ পদ) ({megaJobsCount})</span>
                 </button>
                 <button
                   onClick={() => setJobStatusFilter("all")}
