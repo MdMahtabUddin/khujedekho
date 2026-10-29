@@ -1,7 +1,7 @@
 // app/gov-services/page.tsx - Comprehensive Bangladesh National Civic Portal: Govt Jobs, Education, Vaccines, Tax/Bills, Share Market & Fees
 "use client";
 
-import React, { useState, useEffect, useMemo, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLanguage } from "@/components/LanguageContext";
@@ -65,6 +65,7 @@ import {
   Share2,
   Download,
   MapPin,
+  Radio,
 } from "lucide-react";
 
 function GovServicesContent() {
@@ -104,6 +105,38 @@ function GovServicesContent() {
   const [jobSearchQuery, setJobSearchQuery] = useState("");
   const [showSmsGuide, setShowSmsGuide] = useState(false);
   const [jobCopiedId, setJobCopiedId] = useState<string | null>(null);
+
+  // Live Notice Board Scraper Feed State (Teletalk & Bangladesh Bank Live)
+  const [liveNoticeFeed, setLiveNoticeFeed] = useState<any[]>([]);
+  const [liveFeedLastSync, setLiveFeedLastSync] = useState<string>("লাইভ সিঙ্ক হচ্ছে...");
+  const [isFetchingLiveJobs, setIsFetchingLiveJobs] = useState<boolean>(false);
+  const [jobViewTab, setJobViewTab] = useState<"detailed" | "live_feed">("detailed");
+
+  const fetchGovJobsApi = useCallback(async () => {
+    setIsFetchingLiveJobs(true);
+    try {
+      const res = await fetch("/api/gov-jobs?includeFeed=true", { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success) {
+          if (json.liveFeed && json.liveFeed.length > 0) {
+            setLiveNoticeFeed(json.liveFeed);
+          }
+          setLiveFeedLastSync(json.displayTimeBn || "আজকের লাইভ ডাটা");
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load /api/gov-jobs:", err);
+    } finally {
+      setIsFetchingLiveJobs(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchGovJobsApi();
+    const interval = setInterval(fetchGovJobsApi, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [fetchGovJobsApi]);
 
   const activeJobsCount = useMemo(() => {
     return GOVT_JOB_CIRCULARS.filter((j) => !getJobDeadlineCountdown(j.deadlineDate).isExpired).length;
@@ -785,6 +818,137 @@ function GovServicesContent() {
               </div>
             </div>
           </div>
+
+          {/* ============================================================== */}
+          {/* VIEW SWITCHER: বিস্তারিত সার্কুলার vs সরাসরি লাইভ নোটিশ ফিড */}
+          {/* ============================================================== */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-100 dark:bg-zinc-800/60 p-1.5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setJobViewTab("detailed")}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                  jobViewTab === "detailed"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-700 dark:text-emerald-400 shadow-xs"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                }`}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                <span>বিস্তারিত ক্যাডার ও মেগা সার্কুলার ({GOVT_JOB_CIRCULARS.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setJobViewTab("live_feed")}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                  jobViewTab === "live_feed"
+                    ? "bg-white dark:bg-zinc-900 text-sky-700 dark:text-sky-400 shadow-xs"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                }`}
+              >
+                <Radio className="h-3.5 w-3.5 text-sky-600 animate-pulse" />
+                <span>সরাসরি টেলিটক ও নোটিশ বোর্ড লাইভ ফিড ({liveNoticeFeed.length > 0 ? liveNoticeFeed.length : "৪৮+"})</span>
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2 px-2 py-1 text-[11px] text-zinc-500 self-end sm:self-auto">
+              <span>{liveFeedLastSync}</span>
+              <button
+                type="button"
+                onClick={fetchGovJobsApi}
+                title="লাইভ ফিড রিফ্রেশ করুন"
+                className={`p-1 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-emerald-500 transition-all ${
+                  isFetchingLiveJobs ? "animate-spin" : ""
+                }`}
+              >
+                <RefreshCw className="h-3 w-3 text-zinc-600 dark:text-zinc-300" />
+              </button>
+            </div>
+          </div>
+
+          {/* Render Live Feed View if selected */}
+          {jobViewTab === "live_feed" && (
+            <div className="rounded-3xl border border-sky-200 dark:border-sky-900/60 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-4 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-3">
+                <div>
+                  <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                    <Radio className="h-4 w-4 text-sky-600" />
+                    <span>টেলিটক অলজবস ও বাংলাদেশ ব্যাংক রিক্রুটমেন্ট লাইভ নোটিশ স্ট্রিম</span>
+                  </h3>
+                  <p className="text-xs text-zinc-500">
+                    যখনই কোনো নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ বা এডমিট কার্ড প্রকাশিত হয়, এখানে সরাসরি লাইভ প্রদর্শিত হয়।
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-800">
+                    🟢 মোট লাইভ নোটিশ: {liveNoticeFeed.length}টি
+                  </span>
+                </div>
+              </div>
+
+              {/* Live Notices List */}
+              <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+                {liveNoticeFeed.map((item, idx) => (
+                  <div
+                    key={item.id || `live-notice-${idx}`}
+                    className="py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-zinc-50/60 dark:hover:bg-zinc-800/30 px-2 rounded-xl transition-colors"
+                  >
+                    <div className="space-y-1 max-w-2xl">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${
+                          item.category === "admit-card"
+                            ? "bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300"
+                            : item.category === "exam"
+                            ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+                            : "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300"
+                        }`}>
+                          {item.category === "admit-card" ? "এডমিট কার্ড" : item.category === "exam" ? "পরীক্ষার সূচি" : "নিয়োগ বিজ্ঞপ্তি"}
+                        </span>
+                        {item.vacancies > 1 && (
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                            {item.vacancies}টি পদ
+                          </span>
+                        )}
+                        <span className="text-[10px] text-zinc-400">
+                          উৎস: {item.source}
+                        </span>
+                      </div>
+                      <h4 className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 leading-snug">
+                        {item.titleBn || item.title}
+                      </h4>
+                      {item.orgText && (
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          {item.orgText}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-3 shrink-0 self-start md:self-auto">
+                      <div className="text-right">
+                        <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 block">
+                          {item.deadlineBn || item.deadline}
+                        </span>
+                        <span className={`text-[10px] font-black ${
+                          item.isExpired ? "text-zinc-400" : item.isUrgent ? "text-rose-600" : "text-emerald-600"
+                        }`}>
+                          {item.daysRemainingBn}
+                        </span>
+                      </div>
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-white dark:bg-zinc-800 dark:hover:bg-emerald-600 text-xs font-bold transition-colors shadow-2xs"
+                      >
+                        <span>Open</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Status Sub-Filters & Category Filters & Search */}
           <div className="space-y-3 bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
