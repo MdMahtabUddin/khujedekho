@@ -400,120 +400,110 @@ export default function KitchenMarketPage() {
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="group rounded-3xl border border-zinc-200/90 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between overflow-hidden hover:border-emerald-400 hover:shadow-lg transition-all duration-300"
+                className="group rounded-3xl border border-zinc-200/90 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between overflow-hidden hover:border-emerald-500/60 hover:shadow-md transition-all duration-300 p-4"
               >
-                {/* Product Image Header with Trend Badges */}
-                <div className="relative aspect-4/3 w-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.imageUrl}
-                    alt={item.nameBn}
-                    loading="lazy"
-                    onError={(e) => {
-                      // Fallback image in case of network restriction
-                      (e.target as HTMLImageElement).src =
-                        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80&auto=format";
-                    }}
-                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+                <div>
+                  {/* Top Header: Compact Single Thumbnail & Product Title / Badges */}
+                  <div className="flex items-start gap-3.5">
+                    {/* Compact Single Product Image Thumbnail */}
+                    <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden shrink-0 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/80 shadow-xs group-hover:shadow-md transition-all">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.imageUrl}
+                        alt={item.nameBn}
+                        loading="lazy"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src =
+                            "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80&auto=format";
+                        }}
+                        className="h-full w-full object-cover group-hover:scale-108 transition-transform duration-500"
+                      />
+                      <div className="absolute bottom-1 right-1 bg-black/70 backdrop-blur-xs text-[9px] text-white px-1.5 py-0.5 rounded-md font-bold tracking-tight">
+                        {item.unitBn}
+                      </div>
+                    </div>
 
-                  {/* Gradient shade for contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
+                    {/* Metadata beside thumbnail */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-1 flex-wrap">
+                        <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-[10px] font-black border border-zinc-200/60 dark:border-zinc-700/60">
+                          {item.categoryBn}
+                        </span>
 
-                  {/* Top-Left: Category Tag */}
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="px-2 py-0.5 rounded-full bg-zinc-950/75 backdrop-blur-md border border-white/20 text-[10px] font-black text-white">
-                      {item.categoryBn}
-                    </span>
+                        {item.trend === "down" ? (
+                          <span className="inline-flex items-center gap-0.5 text-[10px] font-black text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                            <TrendingDown className="h-3 w-3 text-emerald-500" />
+                            {item.trendAmountBn || "কমেছে"}
+                          </span>
+                        ) : item.trend === "up" ? (
+                          <span className="inline-flex items-center gap-0.5 text-[10px] font-black text-rose-700 bg-rose-50 dark:text-rose-300 dark:bg-rose-950/80 px-2 py-0.5 rounded-full border border-rose-200 dark:border-rose-800">
+                            <TrendingUp className="h-3 w-3 text-rose-500" />
+                            {item.trendAmountBn || "বেড়েছে"}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-0.5 text-[10px] font-black text-zinc-600 bg-zinc-100 dark:text-zinc-400 dark:bg-zinc-800/80 px-2 py-0.5 rounded-full">
+                            <Minus className="h-3 w-3" />
+                            অপরিবর্তিত
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="mt-1.5 text-base font-black text-zinc-900 dark:text-zinc-100 leading-snug truncate" title={item.nameBn}>
+                        {item.nameBn}
+                      </h3>
+                      <p className="text-[11px] text-zinc-400 font-medium truncate">
+                        {item.nameEn}
+                      </p>
+
+                      {item.tcbPrice && (
+                        <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-900 dark:text-amber-300 text-[10px] font-black">
+                          <Tag className="h-2.5 w-2.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                          <span>টিসিবি: {item.tcbPrice}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Top-Right: Trend Badge */}
-                  <div className="absolute top-2.5 right-2.5">
-                    {item.trend === "down" ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-black text-emerald-200 bg-emerald-950/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-emerald-500/40 shadow-xs">
-                        <TrendingDown className="h-3 w-3 text-emerald-400" />
-                        {item.trendAmountBn || "দাম কমেছে"}
+                  {/* Price Comparison Block */}
+                  <div className="mt-3.5 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800 grid grid-cols-2 gap-2">
+                    <div>
+                      <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 block">
+                        খুচরা বাজার দর
                       </span>
-                    ) : item.trend === "up" ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-black text-rose-200 bg-rose-950/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-rose-500/40 shadow-xs">
-                        <TrendingUp className="h-3 w-3 text-rose-400" />
-                        {item.trendAmountBn || "দাম বেড়েছে"}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-black text-zinc-300 bg-zinc-900/80 backdrop-blur-md px-2 py-0.5 rounded-full border border-zinc-700 shadow-xs">
-                        <Minus className="h-3 w-3" />
-                        অপরিবর্তিত
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Bottom Bar: TCB Subsidized Price Badge if available */}
-                  {item.tcbPrice && (
-                    <div className="absolute bottom-2.5 left-2.5">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[10px] font-black shadow-md">
-                        <Tag className="h-3 w-3" />
-                        টিসিবি দর: {item.tcbPrice}
+                      <span className="text-lg font-black text-emerald-700 dark:text-emerald-400 font-mono">
+                        {item.retailPrice}
                       </span>
                     </div>
-                  )}
-
-                  {/* Bottom-Right: Unit */}
-                  <div className="absolute bottom-2.5 right-2.5 text-[10px] font-bold text-white/90 bg-black/50 px-2 py-0.5 rounded-md backdrop-blur-sm">
-                    {item.unitBn}
-                  </div>
-                </div>
-
-                {/* Card Content & Pricing Details */}
-                <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100 leading-snug">
-                      {item.nameBn}
-                    </h3>
-                    <p className="text-[10px] text-zinc-400 font-medium">
-                      {item.nameEn}
-                    </p>
-
-                    {/* Price Comparison Block */}
-                    <div className="mt-3 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800 grid grid-cols-2 gap-2">
-                      <div>
-                        <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 block">
-                          খুচরা বাজার দর
-                        </span>
-                        <span className="text-lg font-black text-emerald-700 dark:text-emerald-400 font-mono">
-                          {item.retailPrice}
-                        </span>
-                      </div>
-                      <div className="text-right">
-                        <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 block">
-                          পাইকারি আড়ত দর
-                        </span>
-                        <span className="text-sm font-black text-zinc-700 dark:text-zinc-300 font-mono">
-                          {item.wholesalePrice}
-                        </span>
-                      </div>
+                    <div className="text-right">
+                      <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 block">
+                        পাইকারি আড়ত দর
+                      </span>
+                      <span className="text-sm font-black text-zinc-700 dark:text-zinc-300 font-mono">
+                        {item.wholesalePrice}
+                      </span>
                     </div>
                   </div>
 
                   {/* Market Note */}
-                  <div className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed bg-zinc-100/60 dark:bg-zinc-850 p-2 rounded-xl border border-zinc-200/50 dark:border-zinc-800">
+                  <div className="mt-2 text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed bg-zinc-100/60 dark:bg-zinc-850 p-2 rounded-xl border border-zinc-200/50 dark:border-zinc-800">
                     💡 {item.trendNoteBn}
                   </div>
+                </div>
 
-                  {/* Source & Add to List Button */}
-                  <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
-                    <span className="text-[9px] text-zinc-400 truncate max-w-[120px]" title={item.marketSourceBn}>
-                      📍 {item.marketSourceBn || "কারওয়ান বাজার"}
-                    </span>
+                {/* Source & Add to List Button */}
+                <div className="mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+                  <span className="text-[10px] text-zinc-400 truncate max-w-[130px]" title={item.marketSourceBn}>
+                    📍 {item.marketSourceBn || "কারওয়ান বাজার"}
+                  </span>
 
-                    <button
-                      type="button"
-                      onClick={() => addToCart(item)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 dark:text-emerald-300 text-xs font-bold transition-all cursor-pointer active:scale-95"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                      <span>ফর্দ-এ যোগ</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addToCart(item)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 dark:text-emerald-300 text-xs font-bold transition-all cursor-pointer active:scale-95"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>ফর্দ-এ যোগ</span>
+                  </button>
                 </div>
               </div>
             ))}
