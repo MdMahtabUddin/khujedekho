@@ -1,4 +1,4 @@
-// components/Navbar.tsx - Clean, Responsive & Redesigned Civic Navigation Bar
+// components/Navbar.tsx - Modern Civic Navigation Bar with Glassmorphic UI & 1st Civic Super-App Identity
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -79,16 +79,19 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-md shadow-xs dark:border-zinc-800 dark:bg-zinc-950/95 overflow-visible">
+    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl shadow-xs dark:border-zinc-800/80 dark:bg-zinc-950/95 overflow-visible">
+      {/* Top micro neon beam accent */}
+      <div className="h-[2.5px] w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400" />
+
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Brand Logo & Desktop Search */}
-        <div className="flex items-center gap-3 lg:gap-5 min-w-0">
+        <div className="flex items-center gap-3 lg:gap-4 min-w-0">
           <Logo size="md" />
 
           {/* Desktop Search input in Navbar */}
           <form
             onSubmit={handleSearchSubmit}
-            className="hidden md:flex relative items-center w-44 lg:w-64 xl:w-72 transition-all duration-300 focus-within:w-56 lg:focus-within:w-80"
+            className="hidden md:flex relative items-center w-40 lg:w-56 xl:w-64 transition-all duration-300 focus-within:w-52 lg:focus-within:w-72"
           >
             <Search className="absolute left-3.5 h-3.5 w-3.5 text-zinc-400" />
             <input
@@ -101,12 +104,60 @@ export function Navbar() {
           </form>
         </div>
 
+        {/* Center: Quick Civic Lifelines (Desktop Only) */}
+        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2">
+          {/* Emergency 999 */}
+          <Link
+            href="/ambulance"
+            className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 border border-rose-200 px-3 py-1.5 text-xs font-black text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:border-rose-900 dark:text-rose-300 transition-all shadow-2xs animate-pulse"
+          >
+            <Siren className="h-3.5 w-3.5 text-rose-600" />
+            <span>{lang === "bn" ? "জরুরি ৯৯৯" : "Emergency 999"}</span>
+          </Link>
+
+          {/* Metro & Transit */}
+          <Link
+            href="/metro"
+            className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1.5 text-xs font-bold text-sky-800 hover:bg-sky-100 dark:bg-sky-950/40 dark:border-sky-900 dark:text-sky-300 transition-colors shadow-2xs"
+          >
+            <Train className="h-3.5 w-3.5 text-teal-600" />
+            <span>{lang === "bn" ? "মেট্রোরেল" : "Metro Rail"}</span>
+          </Link>
+
+          {/* Market Holidays */}
+          <Link
+            href="/market-holidays"
+            className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 border border-purple-200 px-3 py-1.5 text-xs font-bold text-purple-800 hover:bg-purple-100 dark:bg-purple-950/40 dark:border-purple-900 dark:text-purple-300 transition-colors shadow-2xs"
+          >
+            <Store className="h-3.5 w-3.5 text-purple-600" />
+            <span>{lang === "bn" ? "মার্কেট ছুটি" : "Markets"}</span>
+          </Link>
+
+          {/* House Rent Guide */}
+          <Link
+            href="/house-rent"
+            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-900 dark:text-emerald-300 transition-colors shadow-2xs"
+          >
+            <Home className="h-3.5 w-3.5 text-emerald-600" />
+            <span>{lang === "bn" ? "বাসা ভাড়া" : "Rent Guide"}</span>
+          </Link>
+
+          {/* Holidays */}
+          <Link
+            href="/holidays"
+            className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-100 dark:bg-amber-950/40 dark:border-amber-900 dark:text-amber-300 transition-colors shadow-2xs"
+          >
+            <CalendarDays className="h-3.5 w-3.5 text-amber-600" />
+            <span>{lang === "bn" ? "ছুটি ২০২৬" : "Holidays"}</span>
+          </Link>
+        </div>
+
         {/* Right side navigation items */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Quick 24/7 Night Spot Link */}
           <Link
             href="/search?openNow=true"
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 px-3 py-1.5 text-xs font-bold text-indigo-900 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300 transition-colors"
+            className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 px-3 py-1.5 text-xs font-bold text-indigo-900 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300 transition-colors shadow-2xs"
           >
             <Moon className="h-3.5 w-3.5 text-indigo-600" />
             <span>{lang === "bn" ? "রাত জাগা ঢাকা" : "Night Owl"}</span>
@@ -116,10 +167,10 @@ export function Navbar() {
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
               onClick={() => setCivicMenuOpen(!civicMenuOpen)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-black transition-all shadow-xs shadow-emerald-600/20 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white px-3.5 py-1.5 text-xs font-black transition-all shadow-md shadow-emerald-700/25 active:scale-95 cursor-pointer"
             >
               <Compass className="h-3.5 w-3.5 text-emerald-200 animate-spin-slow" />
-              <span>{lang === "bn" ? "নাগরিক সেবা ও ট্রানজিট" : "Civic & Transit Hub"}</span>
+              <span>{lang === "bn" ? "নাগরিক সেবা" : "Civic Hub"}</span>
               <span className="hidden lg:inline-block px-1.5 py-0.2 rounded-full bg-emerald-800/80 text-[9px] font-bold text-emerald-100">
                 ২৪+
               </span>
@@ -128,13 +179,13 @@ export function Navbar() {
 
             {/* Mega Menu Dropdown (Structured 3-Column Layout) */}
             {civicMenuOpen && (
-              <div className="absolute right-0 mt-2 w-[700px] rounded-3xl border border-zinc-200 bg-white p-5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="absolute right-0 mt-2 w-[720px] rounded-3xl border border-zinc-200 bg-white p-5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150">
                 <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
                   <span className="text-xs font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
                     <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
                     <span>{lang === "bn" ? "বাংলাদেশ ট্রানজিট ও নাগরিক ডিরেক্টরি" : "Bangladesh Transit & Civic Directory"}</span>
                   </span>
-                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
                     {lang === "bn" ? "সব সেবা লাইভ" : "All Services Live"}
                   </span>
                 </div>
@@ -302,19 +353,6 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/gov-services?tab=education"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
-                        >
-                          <GraduationCap className="h-4 w-4 text-sky-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "এসএসসি ও এইচএসসি রেজাল্ট" : "SSC & HSC Exam Updates"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "বোর্ড রুটিন ও SMS রেজাল্ট নিয়ম" : "Board Routine & SMS Results"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
                           href="/gov-services?tab=citizen_fees"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
@@ -323,19 +361,6 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "পাসপোর্ট ও সরকারি ফি" : "Passport & Govt Fees"}</span>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "ই-পাসপোর্ট, এনআইডি ও বিআরটিএ" : "Passport, NID & BRTA Fees"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/search?category=police"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
-                        >
-                          <ShieldAlert className="h-4 w-4 text-rose-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "থানা ও ফায়ার সার্ভিস" : "Police & Fire Service"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "জরুরি হেল্পলাইন ও লোকেশন" : "Emergency Helplines & Locations"}</span>
                           </div>
                         </Link>
                       </li>
@@ -390,19 +415,6 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/forex"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-teal-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-teal-700 transition-colors"
-                        >
-                          <Coins className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "ডলার ও রেমিট্যান্স" : "Forex & Remittance"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "ব্যাংক ও খোলা বাজার রেট" : "Bank & Open Market Rates"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
                           href="/bajaar"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
@@ -440,97 +452,6 @@ export function Navbar() {
                           </div>
                         </Link>
                       </li>
-                      <li>
-                        <Link
-                          href="/holidays"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
-                        >
-                          <CalendarDays className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "সরকারি ছুটির ক্যালেন্ডার" : "Govt Holidays 2026"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "গেজেট ছুটি ও লং উইকেন্ড" : "Public Holidays & Long Weekends"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/tourist-places"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-teal-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-teal-700 transition-colors"
-                        >
-                          <Palmtree className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "দর্শনীয় স্থান ও পর্যটন" : "Tourist Places & Sights"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "সাজেক, রাতারগুল ও কক্সবাজার" : "Sajek, Ratargul & Cox's Bazar"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/weather-aqi"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
-                        >
-                          <Wind className="h-4 w-4 text-sky-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "বায়ুমান ও আবহাওয়া" : "Air Quality (AQI)"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "লাইভ AQI ও বৃষ্টির সতর্কতা" : "Live AQI & Weather Alerts"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/gov-services?tab=share_market"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
-                        >
-                          <TrendingUp className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "ডিএসই শেয়ার বাজার লাইভ" : "DSE Share Market Live"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "DSEX ইনডেক্স, লেনদেন ও গেইনার" : "DSEX Index & Market Telemetry"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/gov-services?tab=tax_bills"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
-                        >
-                          <Receipt className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "আয়কর ও সরকারি বিল গাইড" : "Income Tax & Utility Bills"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "e-Return দাখিল ও প্রিপেইড কার্ড" : "e-Return, DPDC & Titas Gas"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/gov-services?tab=prizebond"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-yellow-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-yellow-700 transition-colors"
-                        >
-                          <Award className="h-4 w-4 text-yellow-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "১০০ টাকা প্রাইজবন্ড চেকার" : "100 Tk Prize Bond Checker"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "ড্র ফলাফল ও ইনস্ট্যান্ট যাচাই" : "Draw Results & Instant Match"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/gov-services?tab=smart_tools"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
-                        >
-                          <Calculator className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "স্মার্ট নাগরিক ক্যালকুলেটর" : "Smart Civic Calculators"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "বিদ্যুৎ বিল, জমির মাপ ও যাকাত" : "Electricity, Land & Zakat"}</span>
-                          </div>
-                        </Link>
-                      </li>
                     </ul>
                   </div>
                 </div>
@@ -554,7 +475,7 @@ export function Navbar() {
           {/* Language Switcher */}
           <button
             onClick={toggleLang}
-            className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors shadow-2xs"
+            className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
             title="Switch Language / ভাষা পরিবর্তন করুন"
           >
             <Globe className="h-3.5 w-3.5 text-emerald-600" />
@@ -564,7 +485,7 @@ export function Navbar() {
           {/* Add Business Button */}
           <Link
             href="/add-business"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-600/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-600/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300 transition-colors shadow-2xs"
           >
             <PlusCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>{t.suggestBusiness}</span>
@@ -662,6 +583,24 @@ export function Navbar() {
       {/* Mobile expandable drawer (Clean Categorized View) */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-zinc-100 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-950 space-y-4 max-h-[85vh] overflow-y-auto">
+          {/* Cartoon story banner inside drawer */}
+          <div className="p-3 rounded-2xl bg-gradient-to-r from-emerald-950 via-teal-950 to-zinc-900 border border-emerald-500/40 text-emerald-200 text-xs flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-base">🇧🇩</span>
+              <div>
+                <p className="font-extrabold text-white text-[11px]">১ম সিভিক সুপার-অ্যাপ</p>
+                <p className="text-[10px] text-emerald-300/80">১০ জায়গায় না খুঁজে, সব এক অ্যাপে!</p>
+              </div>
+            </div>
+            <Link
+              href="/ambulance"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-black text-[10px] shrink-0"
+            >
+              🚨 ৯৯৯
+            </Link>
+          </div>
+
           {/* Search Box in Mobile Menu */}
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
@@ -824,14 +763,6 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "টিসিবি ট্রাক সেল" : "TCB Trucks"}</span>
               </Link>
               <Link
-                href="/forex"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
-              >
-                <Coins className="h-4 w-4 text-teal-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "ডলার ও রেমিট্যান্স" : "Forex Rate"}</span>
-              </Link>
-              <Link
                 href="/bajaar"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
@@ -870,87 +801,6 @@ export function Navbar() {
               >
                 <Palmtree className="h-4 w-4 text-teal-600 shrink-0" />
                 <span className="truncate">{lang === "bn" ? "দর্শনীয় স্থান ও ভ্রমণ" : "Tourist Places"}</span>
-              </Link>
-              <Link
-                href="/weather-aqi"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400 col-span-2"
-              >
-                <Wind className="h-4 w-4 text-sky-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "লাইভ বায়ুমান (AQI) ও আবহাওয়া সতর্কতা" : "Live AQI & Weather Alerts"}</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Category Group 4: 🏛️ ক্যারিয়ার, স্বাস্থ্য ও শেয়ার বাজার */}
-          <div className="space-y-1.5 pt-1">
-            <p className="text-[11px] font-black uppercase text-emerald-700 dark:text-emerald-400 tracking-wider">
-              {lang === "bn" ? "🏛️ ক্যারিয়ার, স্বাস্থ্য ও শেয়ার বাজার" : "🏛️ Career, Health & Market"}
-            </p>
-            <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
-              <Link
-                href="/gov-services?tab=jobs"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
-              >
-                <Briefcase className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "সরকারি চাকরি সার্কুলার" : "Govt Jobs Live"}</span>
-              </Link>
-              <Link
-                href="/gov-services?tab=share_market"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
-              >
-                <TrendingUp className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "ডিএসই শেয়ার বাজার" : "DSE Stocks Live"}</span>
-              </Link>
-              <Link
-                href="/gov-services?tab=health_vaccine"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50/50 p-2.5 text-rose-950 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
-              >
-                <Syringe className="h-4 w-4 text-rose-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "ইপিআই ও এইচপিভি টিকা" : "Vaccination Schedule"}</span>
-              </Link>
-              <Link
-                href="/gov-services?tab=education"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50/50 p-2.5 text-sky-950 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-200"
-              >
-                <GraduationCap className="h-4 w-4 text-sky-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "এসএসসি ও এইচএসসি" : "SSC & HSC Results"}</span>
-              </Link>
-              <Link
-                href="/gov-services?tab=tax_bills"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/50 p-2.5 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200"
-              >
-                <Receipt className="h-4 w-4 text-amber-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "আয়কর ও ইউটিলিটি বিল" : "Income Tax & Bills"}</span>
-              </Link>
-              <Link
-                href="/gov-services?tab=citizen_fees"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
-              >
-                <FileText className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "পাসপোর্ট ও অধিকার" : "Passport & Rights"}</span>
-              </Link>
-              <Link
-                href="/gov-services?tab=prizebond"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-yellow-200 bg-yellow-50/50 p-2.5 text-amber-950 dark:border-yellow-900 dark:bg-yellow-950/30 dark:text-amber-200"
-              >
-                <Award className="h-4 w-4 text-yellow-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "১০০ টাকা প্রাইজবন্ড" : "Prize Bond"}</span>
-              </Link>
-              <Link
-                href="/gov-services?tab=smart_tools"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200 col-span-2"
-              >
-                <Calculator className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "স্মার্ট ক্যালকুলেটর (বিদ্যুৎ, জমি ও যাকাত)" : "Smart Civic Calculators"}</span>
               </Link>
             </div>
           </div>

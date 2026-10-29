@@ -279,5 +279,76 @@ body {
   animation: livePulseBeacon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+/* Cartoon Story & Civic Tech Animation Keyframes */
+@keyframes cartoonBob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-5px) rotate(-1.5deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(1.5deg);
+  }
+}
+
+@keyframes cartoonSearchSweep {
+  0%, 100% {
+    transform: rotate(-18deg) translate(-3px, -2px);
+  }
+  50% {
+    transform: rotate(22deg) translate(5px, 4px);
+  }
+}
+
+@keyframes bubbleFloatConfusion {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.03);
+  }
+}
+
+@keyframes questionSpin {
+  0%, 100% {
+    transform: rotate(-10deg) scale(0.92);
+  }
+  50% {
+    transform: rotate(15deg) scale(1.1);
+  }
+}
+
+@keyframes beaconSparkle {
+  0%, 100% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.25) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+.animate-cartoon-bob {
+  animation: cartoonBob 3s ease-in-out infinite;
+}
+
+.animate-search-sweep {
+  animation: cartoonSearchSweep 2.5s ease-in-out infinite;
+}
+
+.animate-bubble-float {
+  animation: bubbleFloatConfusion 3.5s ease-in-out infinite;
+}
+
+.animate-question-spin {
+  animation: questionSpin 2s ease-in-out infinite;
+}
+
+.animate-beacon-sparkle {
+  animation: beaconSparkle 2.2s ease-in-out infinite;
+}
+
 
 
