@@ -1,456 +1,398 @@
-// components/CivicStoryCartoonHeroAnimation.tsx - Modern Cartoon Storytelling Animation for KhujeDekho
+// components/CivicStoryCartoonHeroAnimation.tsx — Story: Frustrated → Asked 2-3 people → No answer → KhujeDekho = Instant Solution
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  Sparkles,
-  CheckCircle2,
-  AlertTriangle,
-  Lightbulb,
-  Search,
-  ChevronRight,
-  TrendingUp,
-  ShieldCheck,
-  Zap,
-  ShoppingBag,
-  Bus,
-  Hospital,
-  Flame,
-  ThumbsUp,
-  MapPin,
-  RefreshCw,
-} from "lucide-react";
+import { CheckCircle2, Sparkles, Search } from "lucide-react";
 
 export function CivicStoryCartoonHeroAnimation() {
-  const [activeScene, setActiveScene] = useState<1 | 2 | 3>(1);
+  const [scene, setScene] = useState<1 | 2 | 3 | 4>(1);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-cycle through scenes 1 -> 2 -> 3
   useEffect(() => {
     if (isPaused) return;
-    const timer = setInterval(() => {
-      setActiveScene((prev) => (prev === 3 ? 1 : ((prev + 1) as 1 | 2 | 3)));
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [isPaused]);
+    const timings: Record<number, number> = { 1: 3800, 2: 3500, 3: 3500, 4: 4500 };
+    const t = setTimeout(() => {
+      setScene((prev) => (prev === 4 ? 1 : ((prev + 1) as 1 | 2 | 3 | 4)));
+    }, timings[scene]);
+    return () => clearTimeout(t);
+  }, [scene, isPaused]);
+
+  // Scene labels
+  const scenes = [
+    { id: 1, emoji: "😟", label: "সমস্যায় পড়লেন" },
+    { id: 2, emoji: "🚶", label: "অনেক খোঁজাখুঁজি" },
+    { id: 3, emoji: "🤷", label: "কেউ জানে না!" },
+    { id: 4, emoji: "✅", label: "খুঁজে দেখো!" },
+  ];
 
   return (
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-zinc-900/90 via-emerald-950/40 to-zinc-900/95 p-4 sm:p-6 shadow-2xl backdrop-blur-xl overflow-hidden transition-all duration-300 hover:border-emerald-400/50"
+      className="relative w-full rounded-3xl border border-emerald-500/25 bg-gradient-to-b from-zinc-900/95 via-emerald-950/30 to-zinc-900/95 overflow-hidden shadow-2xl"
     >
-      {/* Ambient background glow & radial grid */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30">
-        <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-emerald-500/20 blur-3xl animate-pulse" />
-        <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-cyan-500/20 blur-3xl animate-pulse" />
-        <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px] opacity-15" />
+      {/* Ambient Glows */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-emerald-500/15 blur-3xl animate-pulse" />
+        <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-cyan-500/15 blur-3xl animate-pulse" />
+        <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:18px_18px] opacity-[0.06]" />
       </div>
 
-      {/* Top Header: Scene Selector Tabs (Interactive) */}
-      <div className="relative z-10 flex items-center justify-between gap-2 border-b border-zinc-800/80 pb-3 mb-4">
+      {/* Header: Scene progress pills */}
+      <div className="relative z-10 flex items-center justify-between px-4 pt-3.5 pb-3 border-b border-zinc-800/60">
         <div className="flex items-center gap-1.5">
-          <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
-          <span className="text-[11px] font-black uppercase tracking-wider text-emerald-300">
-            কার্টুন স্টোরি: কেন খুঁজে দেখো?
+          <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-300">
+            সত্যিকারের গল্প
           </span>
         </div>
-
-        {/* 3 Scene Selector Pills */}
         <div className="flex items-center gap-1">
-          {[
-            { id: 1, label: "১. বিভ্রান্তি 😵" },
-            { id: 2, label: "২. অনুসন্ধান 🔍" },
-            { id: 3, label: "৩. এক অ্যাপে সমাধান 🚀" },
-          ].map((tab) => (
+          {scenes.map((s) => (
             <button
-              key={tab.id}
-              onClick={() => setActiveScene(tab.id as 1 | 2 | 3)}
-              className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold transition-all cursor-pointer ${
-                activeScene === tab.id
-                  ? "bg-emerald-500 text-zinc-950 shadow-md scale-105"
-                  : "bg-zinc-800/80 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/80"
+              key={s.id}
+              onClick={() => setScene(s.id as 1 | 2 | 3 | 4)}
+              title={s.label}
+              className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${
+                scene === s.id ? "w-6 bg-emerald-400" : "w-1.5 bg-zinc-700 hover:bg-zinc-500"
               }`}
-            >
-              {tab.label}
-            </button>
+            />
           ))}
         </div>
+        <span className="text-[10px] text-zinc-500 font-medium">
+          {scenes[scene - 1].emoji} {scenes[scene - 1].label}
+        </span>
       </div>
 
-      {/* Main Interactive Stage */}
-      <div className="relative z-10 min-h-[310px] sm:min-h-[330px] flex flex-col items-center justify-center">
-        {/* ========================================================================= */}
-        {/* SCENE 1: THE FRUSTRATION (১০ সাইট ও গ্রুপে ঘুরেও সঠিক তথ্য নেই)            */}
-        {/* ========================================================================= */}
-        {activeScene === 1 && (
-          <div className="w-full flex flex-col items-center text-center animate-in fade-in duration-300">
-            {/* Chaotic Floating Badges Around Character */}
-            <div className="relative w-full max-w-md h-40 flex items-center justify-center">
-              {/* Badges Left */}
-              <div className="absolute -left-1 sm:left-0 top-0 max-w-[145px] sm:max-w-[160px] p-2 rounded-xl bg-rose-950/90 border border-rose-500/40 text-left text-[10px] text-rose-200 shadow-lg animate-bubble-float">
-                <span className="font-black text-rose-400 flex items-center gap-1">
-                  <AlertTriangle className="h-3 w-3 shrink-0" /> মার্কেট কি খোলা?
-                </span>
-                <p className="text-[9px] text-rose-300/80 mt-0.5 leading-tight">
-                  ফেসবুকে বলল খোলা, গিয়ে দেখি গেট বন্ধ! 🤦‍♂️
-                </p>
+      {/* Stage */}
+      <div className="relative z-10 px-4 pb-4 pt-3 min-h-[270px] sm:min-h-[290px] flex flex-col items-center justify-between">
+
+        {/* ══════════════════════════════════════════════════════ */}
+        {/* SCENE 1 — ব্যক্তি হয়রান, তথ্য খুঁজছে কিন্তু পাচ্ছে না */}
+        {/* ══════════════════════════════════════════════════════ */}
+        {scene === 1 && (
+          <div className="w-full flex flex-col items-center animate-in fade-in duration-300">
+            {/* Floating chaos bubbles */}
+            <div className="relative w-full max-w-sm h-36 flex items-center justify-center">
+              {/* Left problem bubble */}
+              <div className="absolute left-0 top-2 w-[130px] p-2 rounded-xl bg-rose-950/80 border border-rose-500/40 text-[9px] text-rose-200 shadow-lg animate-[bounce_3s_ease-in-out_infinite]">
+                <p className="font-black text-rose-400">😩 মার্কেট খোলা?</p>
+                <p className="text-rose-300/80 mt-0.5 leading-tight">ফেসবুকে লিখল খোলা, গিয়ে গেট বন্ধ!</p>
               </div>
 
-              <div className="absolute -left-2 sm:left-1 bottom-1 max-w-[140px] sm:max-w-[155px] p-2 rounded-xl bg-amber-950/90 border border-amber-500/40 text-left text-[10px] text-amber-200 shadow-lg animate-bubble-float [animation-delay:1.2s]">
-                <span className="font-black text-amber-400 flex items-center gap-1">
-                  <Bus className="h-3 w-3 shrink-0" /> বাসের ভাড়া কত?
-                </span>
-                <p className="text-[9px] text-amber-300/80 mt-0.5 leading-tight">
-                  রুট জানি না, হেল্পার বেশি ভাড়া দাবি করে! 💸
-                </p>
+              {/* Right top bubble */}
+              <div className="absolute right-0 top-0 w-[128px] p-2 rounded-xl bg-amber-950/80 border border-amber-500/40 text-[9px] text-amber-200 shadow-lg animate-[bounce_3.5s_ease-in-out_infinite_0.8s]">
+                <p className="font-black text-amber-400">😤 বাসের ভাড়া?</p>
+                <p className="text-amber-300/80 mt-0.5 leading-tight">হেল্পার মনগড়া ভাড়া বলে!</p>
               </div>
 
-              {/* Badges Right */}
-              <div className="absolute -right-1 sm:right-0 top-0 max-w-[145px] sm:max-w-[160px] p-2 rounded-xl bg-orange-950/90 border border-orange-500/40 text-left text-[10px] text-orange-200 shadow-lg animate-bubble-float [animation-delay:0.7s]">
-                <span className="font-black text-orange-400 flex items-center gap-1">
-                  <Hospital className="h-3 w-3 shrink-0" /> জরুরি আইসিইউ?
-                </span>
-                <p className="text-[9px] text-orange-300/80 mt-0.5 leading-tight">
-                  ১০টা ফোন নম্বরে কল দিলাম, সব বন্ধ! 📵
-                </p>
+              {/* Right bottom bubble */}
+              <div className="absolute right-0 bottom-1 w-[130px] p-2 rounded-xl bg-purple-950/80 border border-purple-500/40 text-[9px] text-purple-200 shadow-lg animate-[bounce_4s_ease-in-out_infinite_1.5s]">
+                <p className="font-black text-purple-400">😵 হাসপাতাল?</p>
+                <p className="text-purple-300/80 mt-0.5 leading-tight">১০টা নম্বর বন্ধ, আইসিইউ নেই!</p>
               </div>
 
-              <div className="absolute -right-2 sm:right-1 bottom-1 max-w-[140px] sm:max-w-[155px] p-2 rounded-xl bg-purple-950/90 border border-purple-500/40 text-left text-[10px] text-purple-200 shadow-lg animate-bubble-float [animation-delay:1.8s]">
-                <span className="font-black text-purple-400 flex items-center gap-1">
-                  <Zap className="h-3 w-3 shrink-0" /> লোডশেডিং কখন?
-                </span>
-                <p className="text-[9px] text-purple-300/80 mt-0.5 leading-tight">
-                  ৩টা সাইটে ৩ রকম তথ্য, কোনো শিডিউল নেই! ⚡
-                </p>
+              {/* Left bottom */}
+              <div className="absolute left-0 bottom-2 w-[120px] p-2 rounded-xl bg-orange-950/80 border border-orange-500/40 text-[9px] text-orange-200 shadow-lg animate-[bounce_3.2s_ease-in-out_infinite_0.4s]">
+                <p className="font-black text-orange-400">⚡ লোডশেডিং?</p>
+                <p className="text-orange-300/80 mt-0.5 leading-tight">৩টা সাইটে ৩ রকম!</p>
               </div>
 
-              {/* CENTER CARTOON CHARACTER: Confused & Overwhelmed */}
-              <div className="relative flex flex-col items-center justify-center animate-cartoon-bob">
-                {/* Floating Confused Question Marks */}
-                <div className="absolute -top-6 flex items-center gap-1 text-rose-400 font-black text-lg animate-question-spin">
-                  <span className="text-xl">?</span>
-                  <span className="text-sm text-amber-400">?</span>
-                  <span className="text-base text-rose-300">?</span>
+              {/* CENTER — Confused character */}
+              <div className="flex flex-col items-center animate-[bounce_2s_ease-in-out_infinite]">
+                {/* Spinning question marks */}
+                <div className="flex gap-0.5 text-rose-400 font-black text-base mb-1">
+                  <span className="animate-spin" style={{ animationDuration: "2s" }}>?</span>
+                  <span className="text-amber-400 animate-spin" style={{ animationDuration: "3s" }}>?</span>
+                  <span className="animate-spin" style={{ animationDuration: "2.5s" }}>?</span>
                 </div>
-
-                {/* SVG Cartoon Character (Confused Face) */}
-                <svg
-                  className="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_10px_20px_rgba(244,63,94,0.3)]"
-                  viewBox="0 0 120 120"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  {/* Body / Hoodie */}
-                  <rect x="36" y="82" width="48" height="36" rx="14" fill="#3b82f6" />
-                  <path d="M48 82 L60 96 L72 82" stroke="#1d4ed8" strokeWidth="3" strokeLinecap="round" />
-                  
+                {/* SVG Character - Frustrated */}
+                <svg viewBox="0 0 90 100" className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {/* Body */}
+                  <rect x="28" y="65" width="34" height="30" rx="10" fill="#3b82f6"/>
+                  <rect x="20" y="68" width="15" height="22" rx="6" fill="#2563eb"/>
+                  <rect x="55" y="68" width="15" height="22" rx="6" fill="#2563eb"/>
                   {/* Neck */}
-                  <rect x="52" y="74" width="16" height="12" rx="4" fill="#fbcfe8" />
-
-                  {/* Cartoon Head */}
-                  <circle cx="60" cy="50" r="32" fill="#fde047" stroke="#ca8a04" strokeWidth="3" />
-
+                  <rect x="37" y="58" width="16" height="10" rx="4" fill="#fbbf24"/>
+                  {/* Head */}
+                  <circle cx="45" cy="36" r="26" fill="#fde047" stroke="#ca8a04" strokeWidth="2.5"/>
                   {/* Hair */}
-                  <path
-                    d="M32 46 C32 26, 88 26, 88 46 C84 32, 68 28, 60 28 C52 28, 36 32, 32 46 Z"
-                    fill="#1e293b"
-                  />
-                  {/* Curly Bangs */}
-                  <circle cx="48" cy="30" r="5" fill="#1e293b" />
-                  <circle cx="60" cy="28" r="6" fill="#1e293b" />
-                  <circle cx="72" cy="30" r="5" fill="#1e293b" />
+                  <path d="M22 32 C22 16, 68 16, 68 32 C64 20, 52 16, 45 16 C38 16, 26 20, 22 32Z" fill="#1e293b"/>
+                  {/* Worried Eyebrows */}
+                  <path d="M32 26 L42 30" stroke="#78350f" strokeWidth="2" strokeLinecap="round"/>
+                  <path d="M48 30 L58 26" stroke="#78350f" strokeWidth="2" strokeLinecap="round"/>
+                  {/* Teary eyes */}
+                  <circle cx="37" cy="36" r="4" fill="#fff"/>
+                  <circle cx="37" cy="37" r="2.5" fill="#1e293b"/>
+                  <circle cx="53" cy="36" r="4" fill="#fff"/>
+                  <circle cx="53" cy="37" r="2.5" fill="#1e293b"/>
+                  {/* Tear drops */}
+                  <ellipse cx="34" cy="43" rx="2" ry="3" fill="#38bdf8" opacity="0.8"/>
+                  <ellipse cx="56" cy="43" rx="2" ry="3" fill="#38bdf8" opacity="0.8"/>
+                  {/* Sad mouth */}
+                  <path d="M37 48 Q45 44 53 48" stroke="#78350f" strokeWidth="2" strokeLinecap="round" fill="none"/>
+                  {/* Hand on head */}
+                  <path d="M62 28 Q72 22 75 30" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round"/>
+                </svg>
+                <span className="mt-1 text-[9px] text-rose-300 font-bold bg-rose-950/60 px-2 py-0.5 rounded-full border border-rose-500/30">
+                  😟 তথ্য পাচ্ছেন না!
+                </span>
+              </div>
+            </div>
 
-                  {/* Confused Eyebrows (Tilted) */}
-                  <path d="M42 39 L54 44" stroke="#713f12" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M66 44 L78 39" stroke="#713f12" strokeWidth="2.5" strokeLinecap="round" />
+            <p className="mt-2 text-center text-[11px] text-zinc-400 font-medium">
+              ১০টা জায়গায় খুঁজলেন — কোনো সঠিক উত্তর নেই
+            </p>
+          </div>
+        )}
 
-                  {/* Dizzy Spiral Eyes */}
-                  <g className="animate-spin" style={{ transformOrigin: "48px 51px", animationDuration: "3s" }}>
-                    <path
-                      d="M48 48 C51 48, 51 54, 48 54 C45 54, 45 49, 48 49"
-                      stroke="#854d0e"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                  </g>
-                  <g className="animate-spin" style={{ transformOrigin: "72px 51px", animationDuration: "3s" }}>
-                    <path
-                      d="M72 48 C75 48, 75 54, 72 54 C69 54, 69 49, 72 49"
-                      stroke="#854d0e"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                  </g>
+        {/* ══════════════════════════════════════════════════════ */}
+        {/* SCENE 2 — রাস্তায় হেঁটে হেঁটে ২-৩ জনকে জিজ্ঞেস করছে */}
+        {/* ══════════════════════════════════════════════════════ */}
+        {scene === 2 && (
+          <div className="w-full flex flex-col items-center animate-in fade-in duration-300 gap-3">
+            <div className="relative w-full max-w-xs flex items-end justify-center gap-4 h-36">
+              {/* Person asking — walking */}
+              <div className="flex flex-col items-center">
+                <div className="text-[9px] bg-sky-900/70 border border-sky-500/40 text-sky-200 rounded-xl px-2 py-1 mb-1 font-bold max-w-[90px] text-center leading-tight">
+                  "বাসের ভাড়া<br/>কত ভাই?"
+                </div>
+                <svg viewBox="0 0 60 80" className="w-14 h-16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="30" cy="16" r="12" fill="#fde047" stroke="#ca8a04" strokeWidth="2"/>
+                  <path d="M22 12 C22 6, 38 6, 38 12" fill="#1e293b"/>
+                  <circle cx="26" cy="17" r="2" fill="#1e293b"/>
+                  <circle cx="34" cy="17" r="2" fill="#1e293b"/>
+                  <path d="M26 22 Q30 25 34 22" stroke="#78350f" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                  <rect x="18" y="28" width="24" height="28" rx="8" fill="#10b981"/>
+                  {/* Walking legs */}
+                  <path d="M22 56 L18 72" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round"/>
+                  <path d="M38 56 L43 70" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round"/>
+                  {/* Arms stretched */}
+                  <path d="M18 36 L8 44" stroke="#fbbf24" strokeWidth="2.5" strokeLinecap="round"/>
+                  <path d="M42 36 L52 34" stroke="#fbbf24" strokeWidth="2.5" strokeLinecap="round"/>
+                </svg>
+              </div>
 
-                  {/* Cute Wavy Confused Mouth */}
-                  <path
-                    d="M50 63 Q55 60 60 63 T70 63"
-                    stroke="#854d0e"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    fill="none"
-                  />
+              {/* Person 1 they're asking — shrugging */}
+              <div className="flex flex-col items-center">
+                <div className="text-[9px] bg-zinc-800/70 border border-zinc-600/40 text-zinc-300 rounded-xl px-2 py-1 mb-1 font-bold max-w-[80px] text-center leading-tight">
+                  "জানি না!"<br/>🤷
+                </div>
+                <svg viewBox="0 0 60 80" className="w-13 h-15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="30" cy="16" r="12" fill="#fbbf24" stroke="#ca8a04" strokeWidth="2"/>
+                  <path d="M22 12 C22 6, 38 6, 38 12" fill="#374151"/>
+                  <circle cx="26" cy="17" r="2" fill="#1e293b"/>
+                  <circle cx="34" cy="17" r="2" fill="#1e293b"/>
+                  <path d="M27 22 Q30 20 33 22" stroke="#78350f" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                  <rect x="18" y="28" width="24" height="26" rx="8" fill="#6b7280"/>
+                  <rect x="20" y="54" width="8" height="18" rx="4" fill="#fbbf24"/>
+                  <rect x="32" y="54" width="8" height="18" rx="4" fill="#fbbf24"/>
+                  {/* Shrug arms */}
+                  <path d="M18 34 L8 28" stroke="#fbbf24" strokeWidth="2.5" strokeLinecap="round"/>
+                  <path d="M42 34 L52 28" stroke="#fbbf24" strokeWidth="2.5" strokeLinecap="round"/>
+                </svg>
+              </div>
 
-                  {/* Sweat Drop on cheek */}
-                  <path
-                    d="M78 48 C78 45, 82 45, 82 48 C82 50, 78 52, 78 48 Z"
-                    fill="#38bdf8"
-                    className="animate-bounce"
-                  />
-                  <circle cx="80" cy="51" r="1.5" fill="#38bdf8" />
-
-                  {/* Left hand scratching head */}
-                  <path d="M36 88 Q28 66 38 48" stroke="#ca8a04" strokeWidth="4" strokeLinecap="round" />
-                  <circle cx="38" cy="46" r="4.5" fill="#fde047" stroke="#ca8a04" strokeWidth="2" />
-
-                  {/* Right hand holding phone with broken screen */}
-                  <path d="M84 88 Q96 74 90 62" stroke="#ca8a04" strokeWidth="4" strokeLinecap="round" />
-                  <rect x="88" y="52" width="14" height="22" rx="3" fill="#1e293b" stroke="#64748b" strokeWidth="1.5" />
-                  <rect x="90" y="55" width="10" height="15" rx="1.5" fill="#e11d48" />
-                  <line x1="92" y1="58" x2="98" y2="67" stroke="#fff" strokeWidth="1.2" />
-                  <line x1="98" y1="58" x2="92" y2="67" stroke="#fff" strokeWidth="1.2" />
+              {/* Person 2 also shrugging */}
+              <div className="flex flex-col items-center">
+                <div className="text-[9px] bg-zinc-800/70 border border-zinc-600/40 text-zinc-300 rounded-xl px-2 py-1 mb-1 font-bold max-w-[80px] text-center leading-tight">
+                  "নেটে খোঁজো!"<br/>😅
+                </div>
+                <svg viewBox="0 0 60 80" className="w-12 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="30" cy="16" r="12" fill="#fde8a0" stroke="#ca8a04" strokeWidth="2"/>
+                  <path d="M22 12 C24 7, 36 7, 38 12" fill="#1e293b"/>
+                  <circle cx="26" cy="17" r="2" fill="#1e293b"/>
+                  <circle cx="34" cy="17" r="2" fill="#1e293b"/>
+                  <path d="M27 23 Q30 21 33 23" stroke="#78350f" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                  <rect x="18" y="28" width="24" height="26" rx="8" fill="#8b5cf6"/>
+                  <rect x="20" y="54" width="8" height="18" rx="4" fill="#fde8a0"/>
+                  <rect x="32" y="54" width="8" height="18" rx="4" fill="#fde8a0"/>
+                  <path d="M18 34 L7 30" stroke="#fde8a0" strokeWidth="2.5" strokeLinecap="round"/>
+                  <path d="M42 34 L53 30" stroke="#fde8a0" strokeWidth="2.5" strokeLinecap="round"/>
                 </svg>
               </div>
             </div>
 
-            {/* Scene 1 Caption & Emotional Tag */}
-            <div className="mt-4 space-y-1">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-xs font-black text-rose-300">
-                <span>🤯 প্রতিদিনের তিক্ত বাস্তবতা:</span>
-                <span className="text-white">১০ জায়গায় ঘুরেও আসল তথ্য নেই!</span>
-              </span>
-              <p className="text-[11px] text-zinc-300 max-w-sm mx-auto leading-relaxed">
-                ফেসবুক পোস্ট, পুরোনো ব্লগ আর ভুল তথ্যের ভিড়ে মূল্যবান সময় নষ্ট ও প্রতারিত হওয়ার দিন এবার শেষ।
-              </p>
-            </div>
+            {/* Ground / Road line */}
+            <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-zinc-700 to-transparent rounded-full" />
+
+            <p className="text-center text-[11px] text-zinc-400 font-medium">
+              ২-৩ জনকে জিজ্ঞেস করলেন, কেউ সঠিক উত্তর দিতে পারলেন না 😔
+            </p>
           </div>
         )}
 
-        {/* ========================================================================= */}
-        {/* SCENE 2: THE DISCOVERY (খুঁজে দেখো স্মার্ট স্ক্যানিং ইঞ্জিন)                 */}
-        {/* ========================================================================= */}
-        {activeScene === 2 && (
-          <div className="w-full flex flex-col items-center text-center animate-in fade-in duration-300">
-            <div className="relative w-full max-w-md h-40 flex items-center justify-center">
-              {/* Radar Scanning Rings */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="w-36 h-36 rounded-full border border-emerald-500/30 animate-ping opacity-30" />
-                <div className="w-52 h-52 rounded-full border border-teal-500/20 animate-pulse opacity-40" />
-              </div>
-
-              {/* Floating Solution Badges */}
-              <div className="absolute left-1 top-2 p-2 rounded-xl bg-emerald-950/90 border border-emerald-400/50 text-left text-[10px] text-emerald-200 shadow-xl animate-bubble-float">
-                <span className="font-black text-emerald-400 flex items-center gap-1">
-                  <CheckCircle2 className="h-3 w-3" /> লাইভ ভেরিফিকেশন
-                </span>
-                <p className="text-[9px] text-emerald-300/80 mt-0.5">
-                  প্রতিষ্ঠান ও ট্রানজিটের সরাসরি অবস্থান
-                </p>
-              </div>
-
-              <div className="absolute right-1 top-2 p-2 rounded-xl bg-teal-950/90 border border-teal-400/50 text-left text-[10px] text-teal-200 shadow-xl animate-bubble-float [animation-delay:1s]">
-                <span className="font-black text-teal-300 flex items-center gap-1">
-                  <MapPin className="h-3 w-3" /> ৬৪ জেলার নেটওয়ার্ক
-                </span>
-                <p className="text-[9px] text-teal-300/80 mt-0.5">
-                  সঠিক এলাকাভিত্তিক ভাড়া ও শিডিউল
-                </p>
-              </div>
-
-              {/* CENTER CARTOON CHARACTER: Looking Smart with Magnifying Glass */}
-              <div className="relative flex flex-col items-center justify-center animate-cartoon-bob">
-                {/* Glowing Lightbulb above head */}
-                <div className="absolute -top-7 flex items-center justify-center animate-bounce">
-                  <div className="flex items-center gap-1 bg-amber-400 text-zinc-950 px-2 py-0.5 rounded-full text-[10px] font-black shadow-lg shadow-amber-400/50">
-                    <Lightbulb className="h-3.5 w-3.5 fill-amber-950" />
-                    <span>ইউরেকা! পেয়ে গেছি</span>
+        {/* ══════════════════════════════════════════════════════ */}
+        {/* SCENE 3 — টেনশনে আছে, অনেক সাইট খুলেছে কিন্তু নেই */}
+        {/* ══════════════════════════════════════════════════════ */}
+        {scene === 3 && (
+          <div className="w-full flex flex-col items-center animate-in fade-in duration-300 gap-2">
+            {/* Phone/browser mockup showing wrong sites */}
+            <div className="relative w-full max-w-[280px]">
+              {/* Fake browser tabs */}
+              <div className="flex gap-1 mb-1">
+                {["❌ Google", "❌ Facebook", "❌ Site #3", "❌ Site #4"].map((t, i) => (
+                  <div key={i} className="flex-1 text-[7px] bg-rose-950/60 border border-rose-700/40 text-rose-400 rounded-t px-1 py-0.5 truncate font-bold text-center">
+                    {t}
                   </div>
+                ))}
+              </div>
+              {/* Browser content */}
+              <div className="bg-zinc-900/90 border border-zinc-700/60 rounded-xl p-3 space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <div className="h-5 flex-1 bg-zinc-800 rounded flex items-center px-2">
+                    <span className="text-[8px] text-zinc-500 truncate">google.com → "বাসের ভাড়া মিরপুর?"</span>
+                  </div>
+                  <Search className="h-3 w-3 text-zinc-500" />
                 </div>
+                {[
+                  { title: "১ বছর আগের পুরনো ডেটা", color: "rose" },
+                  { title: "ভুল তথ্য: আপডেট নেই", color: "amber" },
+                  { title: "সাইট ডাউন / Error 404", color: "rose" },
+                  { title: "পেইড বিজ্ঞাপন, সঠিক নয়", color: "zinc" },
+                ].map((r, i) => (
+                  <div key={i} className={`flex items-center gap-1.5 p-1.5 rounded-lg bg-${r.color}-950/40 border border-${r.color}-800/30`}>
+                    <span className="text-rose-500 font-black text-[10px]">✕</span>
+                    <span className={`text-[9px] text-${r.color}-300 font-medium`}>{r.title}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-                {/* SVG Cartoon Character (Happy Discoverer) */}
-                <svg
-                  className="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_10px_25px_rgba(16,185,129,0.35)]"
-                  viewBox="0 0 120 120"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
+            {/* Sad person looking at phone */}
+            <div className="flex items-center gap-3 mt-1">
+              <svg viewBox="0 0 60 70" className="w-12 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="14" r="12" fill="#fde047" stroke="#ca8a04" strokeWidth="2"/>
+                <path d="M22 10 C22 4, 38 4, 38 10" fill="#1e293b"/>
+                <circle cx="26" cy="15" r="2" fill="#1e293b"/>
+                <circle cx="34" cy="15" r="2" fill="#1e293b"/>
+                <path d="M26 21 Q30 18 34 21" stroke="#78350f" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                {/* Sweat */}
+                <ellipse cx="40" cy="14" rx="1.5" ry="2.5" fill="#38bdf8" opacity="0.9"/>
+                <rect x="18" y="26" width="24" height="26" rx="8" fill="#dc2626"/>
+                <rect x="20" y="52" width="8" height="14" rx="4" fill="#fde047"/>
+                <rect x="32" y="52" width="8" height="14" rx="4" fill="#fde047"/>
+                {/* Holding phone */}
+                <rect x="5" y="32" width="14" height="22" rx="3" fill="#18181b" stroke="#52525b" strokeWidth="1"/>
+                <rect x="7" y="34" width="10" height="14" rx="1" fill="#1d4ed8" opacity="0.6"/>
+                <path d="M18 36 L22 34" stroke="#fde047" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+              <div className="space-y-1">
+                <div className="text-[10px] bg-rose-950/60 border border-rose-500/30 text-rose-200 rounded-xl px-2 py-1 font-bold">
+                  😫 কোনো সঠিক তথ্য নেই!
+                </div>
+                <div className="text-[10px] bg-amber-950/60 border border-amber-500/30 text-amber-200 rounded-xl px-2 py-1 font-bold">
+                  ⏰ অনেক সময় নষ্ট হলো
+                </div>
+                <div className="text-[10px] bg-zinc-800/60 border border-zinc-600/30 text-zinc-300 rounded-xl px-2 py-1 font-bold">
+                  😤 টেনশন বাড়ছেই!
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ══════════════════════════════════════════════════════ */}
+        {/* SCENE 4 — KhujeDekho খুলে মুহূর্তেই সব সমাধান! 🎉     */}
+        {/* ══════════════════════════════════════════════════════ */}
+        {scene === 4 && (
+          <div className="w-full flex flex-col items-center animate-in fade-in duration-300 gap-2">
+            {/* Phone showing KhujeDekho */}
+            <div className="relative">
+              {/* Celebration sparkles */}
+              {["✨", "🎉", "⭐", "✨", "🌟"].map((s, i) => (
+                <span
+                  key={i}
+                  className="absolute text-base animate-bounce"
+                  style={{
+                    top: `${[-20, -18, -22, -15, -25][i]}px`,
+                    left: `${[10, 30, 55, 75, 90][i]}%`,
+                    animationDelay: `${i * 0.15}s`,
+                    animationDuration: "1.2s",
+                  }}
                 >
-                  {/* Body / Green Civic Vest */}
-                  <rect x="36" y="82" width="48" height="36" rx="14" fill="#059669" />
-                  <path d="M48 82 L60 96 L72 82" stroke="#047857" strokeWidth="3" strokeLinecap="round" />
+                  {s}
+                </span>
+              ))}
 
-                  {/* Neck */}
-                  <rect x="52" y="74" width="16" height="12" rx="4" fill="#fbcfe8" />
+              {/* KhujeDekho "phone screen" */}
+              <div className="w-[220px] bg-gradient-to-b from-emerald-950 to-zinc-900 border-2 border-emerald-400/60 rounded-2xl p-2.5 shadow-2xl shadow-emerald-500/20">
+                {/* URL bar */}
+                <div className="flex items-center gap-1 bg-emerald-950/80 rounded-lg px-2 py-1 mb-2 border border-emerald-700/40">
+                  <span className="text-emerald-400 text-[8px]">🔒</span>
+                  <span className="text-[8px] text-emerald-300 font-bold">khujedekho.com</span>
+                  <span className="ml-auto text-[8px] text-emerald-400 font-black animate-pulse">● LIVE</span>
+                </div>
 
-                  {/* Cartoon Head */}
-                  <circle cx="60" cy="50" r="32" fill="#fde047" stroke="#ca8a04" strokeWidth="3" />
-
-                  {/* Hair */}
-                  <path
-                    d="M32 46 C32 26, 88 26, 88 46 C84 32, 68 28, 60 28 C52 28, 36 32, 32 46 Z"
-                    fill="#1e293b"
-                  />
-                  <circle cx="48" cy="30" r="5" fill="#1e293b" />
-                  <circle cx="60" cy="28" r="6" fill="#1e293b" />
-                  <circle cx="72" cy="30" r="5" fill="#1e293b" />
-
-                  {/* Curious Happy Eyebrows */}
-                  <path d="M42 38 Q48 34 54 38" stroke="#713f12" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-                  <path d="M66 38 Q72 34 78 38" stroke="#713f12" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-
-                  {/* Big Sparkly Eyes */}
-                  <circle cx="48" cy="48" r="6" fill="#1e293b" />
-                  <circle cx="46" cy="46" r="2" fill="#fff" />
-                  <circle cx="72" cy="48" r="6" fill="#1e293b" />
-                  <circle cx="70" cy="46" r="2" fill="#fff" />
-
-                  {/* Excited "O" Mouth */}
-                  <circle cx="60" cy="62" r="5" fill="#b45309" stroke="#713f12" strokeWidth="1.5" />
-                  <ellipse cx="60" cy="64" rx="3" ry="1.5" fill="#f87171" />
-
-                  {/* Rosy Cheeks */}
-                  <circle cx="39" cy="56" r="4.5" fill="#fca5a5" opacity="0.8" />
-                  <circle cx="81" cy="56" r="4.5" fill="#fca5a5" opacity="0.8" />
-
-                  {/* Big Animated Magnifying Glass Hand */}
-                  <g className="animate-search-sweep" style={{ transformOrigin: "85px 75px" }}>
-                    <path d="M78 84 L95 65" stroke="#ca8a04" strokeWidth="4" strokeLinecap="round" />
-                    {/* Glass Handle */}
-                    <path d="M96 66 L110 52" stroke="#78350f" strokeWidth="5" strokeLinecap="round" />
-                    {/* Lens Rim */}
-                    <circle cx="94" cy="50" r="16" stroke="#10b981" strokeWidth="4" fill="rgba(16, 185, 129, 0.25)" />
-                    {/* Glare */}
-                    <path d="M86 44 A10 10 0 0 1 98 42" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-                  </g>
-                </svg>
+                {/* Results */}
+                {[
+                  { icon: "🚌", title: "মিরপুর→মতিঝিল বাসভাড়া", value: "৳১৫ (BRTA)", color: "from-sky-600 to-blue-600" },
+                  { icon: "🏥", title: "নিকটতম খোলা হাসপাতাল", value: "ঢামেক • ২.১ কিমি", color: "from-rose-600 to-red-600" },
+                  { icon: "🛍️", title: "বসুন্ধরা সিটি আজ", value: "খোলা (বৃহস্পতিবার)", color: "from-purple-600 to-violet-600" },
+                ].map((r, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-2 p-1.5 rounded-lg mb-1 bg-zinc-800/60 border border-emerald-800/30 animate-in fade-in"
+                    style={{ animationDelay: `${i * 200}ms` }}
+                  >
+                    <div className={`flex-shrink-0 h-6 w-6 rounded-md bg-gradient-to-br ${r.color} flex items-center justify-center text-[11px]`}>
+                      {r.icon}
+                    </div>
+                    <div>
+                      <p className="text-[8px] text-zinc-400 leading-tight">{r.title}</p>
+                      <p className="text-[9px] text-emerald-300 font-black leading-tight">{r.value}</p>
+                    </div>
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 ml-auto flex-shrink-0" />
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Scene 2 Caption */}
-            <div className="mt-4 space-y-1">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-400/50 text-xs font-black text-emerald-300">
-                <Search className="h-3.5 w-3.5 text-emerald-400" />
-                <span>খুঁজে দেখো লাইভ স্ক্যানার:</span>
-                <span className="text-white">সব তথ্য যাচাই করে এক সুতোয়!</span>
-              </span>
-              <p className="text-[11px] text-zinc-300 max-w-sm mx-auto leading-relaxed">
-                কোনো অনুমান নয় — মার্কেট কমিটি, পরিবহন তালিকা ও সরকারি শিডিউলের ডেটা রিয়েল-টাইমে বিশ্লেষণ।
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* ========================================================================= */}
-        {/* SCENE 3: THE SUPER-APP SOLUTION (সব নাগরিক তথ্য এক অ্যাপে ১০০% ভেরিফাইড)    */}
-        {/* ========================================================================= */}
-        {activeScene === 3 && (
-          <div className="w-full flex flex-col items-center text-center animate-in fade-in duration-300">
-            {/* 4 Clean Verified Super-Cards replacing chaos */}
-            <div className="grid grid-cols-2 gap-2 w-full max-w-md">
-              {/* Card 1: Market */}
-              <div className="p-2 sm:p-2.5 rounded-2xl bg-zinc-800/90 border border-emerald-500/40 text-left shadow-lg">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-emerald-400 flex items-center gap-1">
-                    <ShoppingBag className="h-3 w-3" /> মার্কেট শিডিউল
-                  </span>
-                  <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 text-[8px] font-bold">
-                    খোলা 🟢
-                  </span>
+            {/* Happy character */}
+            <div className="flex items-center gap-3 mt-1">
+              <svg viewBox="0 0 60 70" className="w-14 h-16 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="14" r="12" fill="#fde047" stroke="#ca8a04" strokeWidth="2"/>
+                <path d="M22 10 C22 4, 38 4, 38 10" fill="#1e293b"/>
+                {/* Happy eyes — big smile */}
+                <path d="M24 14 Q26 12 28 14" stroke="#1e293b" strokeWidth="2" fill="none" strokeLinecap="round"/>
+                <path d="M32 14 Q34 12 36 14" stroke="#1e293b" strokeWidth="2" fill="none" strokeLinecap="round"/>
+                {/* Big smile */}
+                <path d="M23 20 Q30 27 37 20" stroke="#78350f" strokeWidth="2" strokeLinecap="round" fill="none"/>
+                {/* Rosy cheeks */}
+                <circle cx="22" cy="18" r="3" fill="#f43f5e" opacity="0.3"/>
+                <circle cx="38" cy="18" r="3" fill="#f43f5e" opacity="0.3"/>
+                <rect x="18" y="26" width="24" height="26" rx="8" fill="#10b981"/>
+                <rect x="20" y="52" width="8" height="14" rx="4" fill="#fde047"/>
+                <rect x="32" y="52" width="8" height="14" rx="4" fill="#fde047"/>
+                {/* Victory arms up */}
+                <path d="M18 32 L8 20" stroke="#fde047" strokeWidth="3" strokeLinecap="round"/>
+                <path d="M42 32 L52 20" stroke="#fde047" strokeWidth="3" strokeLinecap="round"/>
+                {/* Hands */}
+                <circle cx="8" cy="20" r="3" fill="#fde047"/>
+                <circle cx="52" cy="20" r="3" fill="#fde047"/>
+              </svg>
+              <div className="space-y-1">
+                <div className="text-[10px] bg-emerald-900/60 border border-emerald-400/40 text-emerald-200 rounded-xl px-2.5 py-1 font-black flex items-center gap-1">
+                  <Sparkles className="h-3 w-3 text-amber-300" />
+                  মুহূর্তেই সব উত্তর পেলেন!
                 </div>
-                <div className="mt-1 text-[11px] font-extrabold text-white truncate">বসুন্ধরা সিটি মল</div>
-                <div className="text-[9px] text-zinc-400">রাত ৮:০০ পর্যন্ত খোলা • পান্থপথ</div>
-              </div>
-
-              {/* Card 2: Transit */}
-              <div className="p-2 sm:p-2.5 rounded-2xl bg-zinc-800/90 border border-sky-500/40 text-left shadow-lg">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-sky-400 flex items-center gap-1">
-                    <Bus className="h-3 w-3" /> বাস ও সঠিক ভাড়া
-                  </span>
-                  <span className="px-1.5 py-0.2 rounded-full bg-sky-500/20 text-sky-300 text-[8px] font-bold">
-                    ৳৩৫ ফিক্সড
-                  </span>
+                <div className="text-[10px] bg-emerald-950/50 border border-emerald-700/30 text-emerald-300 rounded-xl px-2.5 py-1 font-bold">
+                  ✅ ১০০% সঠিক ও লাইভ তথ্য
                 </div>
-                <div className="mt-1 text-[11px] font-extrabold text-white truncate">মিরপুর-১০ ⇄ মতিঝিল</div>
-                <div className="text-[9px] text-zinc-400">বিহঙ্গ, শিখর ও খাজা বাবা বাস</div>
-              </div>
-
-              {/* Card 3: Healthcare */}
-              <div className="p-2 sm:p-2.5 rounded-2xl bg-zinc-800/90 border border-rose-500/40 text-left shadow-lg">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-rose-400 flex items-center gap-1">
-                    <Hospital className="h-3 w-3" /> জরুরি স্বাস্থ্য
-                  </span>
-                  <span className="px-1.5 py-0.2 rounded-full bg-rose-500/20 text-rose-300 text-[8px] font-bold">
-                    ২৪/৭ আইসিইউ
-                  </span>
+                <div className="text-[10px] bg-teal-950/50 border border-teal-700/30 text-teal-300 rounded-xl px-2.5 py-1 font-bold">
+                  🚀 সময় বাঁচল, ঝামেলা নেই!
                 </div>
-                <div className="mt-1 text-[11px] font-extrabold text-white truncate">ঢাকা মেডিকেল ঢামেক</div>
-                <div className="text-[9px] text-zinc-400">জরুরি হেল্পলাইন: ০২-৫৫১৬৫০৮৮</div>
               </div>
-
-              {/* Card 4: Load Shedding */}
-              <div className="p-2 sm:p-2.5 rounded-2xl bg-zinc-800/90 border border-amber-500/40 text-left shadow-lg">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-amber-400 flex items-center gap-1">
-                    <Zap className="h-3 w-3" /> লোডশেডিং শিডিউল
-                  </span>
-                  <span className="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 text-[8px] font-bold">
-                    লাইভ গ্রিড
-                  </span>
-                </div>
-                <div className="mt-1 text-[11px] font-extrabold text-white truncate">ডেসকো ও ডিপিডিসি</div>
-                <div className="text-[9px] text-zinc-400">আজ লোডশেডিং শিডিউল স্বাভাবিক</div>
-              </div>
-            </div>
-
-            {/* Central Celebration & Super-App Badge */}
-            <div className="mt-3.5 space-y-2">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white font-black text-xs shadow-xl shadow-emerald-700/30 scale-105 animate-pulse">
-                <ThumbsUp className="h-3.5 w-3.5" />
-                <span>🇧🇩 বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ!</span>
-                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              </div>
-
-              <p className="text-[11px] text-emerald-200/90 max-w-sm mx-auto font-medium leading-relaxed">
-                একটি মাত্র ওয়েবসাইটেই সকল দরকারি তথ্য হাতের মুঠোয় — ১০০% নিরপেক্ষ ও গণ-যাচাইকৃত।
-              </p>
             </div>
           </div>
         )}
-      </div>
 
-      {/* Bottom Interactive Progress Bar & Quick Step Indicators */}
-      <div className="relative z-10 mt-3 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px]">
-        <div className="flex items-center gap-2 text-zinc-400">
-          <span className="font-bold text-emerald-400">
-            {activeScene === 1 ? "ধাপ ১/৩" : activeScene === 2 ? "ধাপ ২/৩" : "ধাপ ৩/৩"}
-          </span>
-          <span className="hidden sm:inline">
-            {activeScene === 1
-              ? "• ইন্টারনেটে বিচ্ছিন্ন ও বিভ্রান্তিকর তথ্য"
-              : activeScene === 2
-              ? "• খুঁজে দেখো রিয়েল-টাইম তথ্য অনুসন্ধান"
-              : "• সকল নাগরিক তথ্য এক প্ল্যাটফর্মে নিশ্চিত!"}
-          </span>
-        </div>
-
-        {/* Step Toggler Buttons */}
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => setActiveScene((prev) => (prev === 1 ? 3 : ((prev - 1) as 1 | 2 | 3)))}
-            className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs transition-colors cursor-pointer"
-            title="পূর্ববর্তী দৃশ্য"
-          >
-            ←
-          </button>
-          <button
-            onClick={() => setActiveScene((prev) => (prev === 3 ? 1 : ((prev + 1) as 1 | 2 | 3)))}
-            className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors cursor-pointer"
-            title="পরবর্তী দৃশ্য"
-          >
-            →
-          </button>
+        {/* Bottom CTA — visible on scene 4 */}
+        <div className={`w-full transition-all duration-500 ${scene === 4 ? "opacity-100" : "opacity-0"}`}>
+          <div className="flex items-center justify-center gap-2 pt-2 border-t border-emerald-800/40">
+            <span className="text-[10px] text-emerald-400 font-black">খুঁজে দেখো</span>
+            <span className="text-[9px] text-zinc-500">—</span>
+            <span className="text-[10px] text-zinc-400">বাংলাদেশের সব নাগরিক সেবা, এক প্ল্যাটফর্মে</span>
+          </div>
         </div>
       </div>
     </div>

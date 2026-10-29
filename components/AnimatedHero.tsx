@@ -322,7 +322,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       role="region"
       itemScope
       itemType="https://schema.org/WebSite"
-      className="relative overflow-hidden bg-gradient-to-b from-[#021b14] via-[#04281e] to-[#02130e] text-white px-4 py-8 sm:py-12 lg:px-8 rounded-b-3xl sm:rounded-b-[3rem] shadow-2xl border-b border-emerald-500/20"
+      className="relative overflow-hidden bg-gradient-to-b from-[#021b14] via-[#04281e] to-[#02130e] text-white px-4 py-6 sm:py-8 lg:px-8 rounded-b-2xl sm:rounded-b-[2rem] shadow-2xl border-b border-emerald-500/20"
     >
       {/* 100% SEO Structured Data JSON-LD Script */}
       <script
@@ -339,7 +339,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       </div>
 
       {/* Main Container */}
-      <div className="relative mx-auto max-w-7xl z-10 space-y-6 sm:space-y-8">
+      <div className="relative mx-auto max-w-7xl z-10 space-y-4 sm:space-y-5">
         {/* Top Micro-Pill: Honest 3 Divisions & 28 Districts Live Status Badge */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/15 pb-3">
           <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900/60 border border-emerald-400/40 px-3.5 py-1 text-xs font-bold text-emerald-200 backdrop-blur-md shadow-xs animate-float-gently">
@@ -363,9 +363,9 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         </div>
 
         {/* 2-COLUMN HERO MAIN GRID (Desktop: Left Info/Search, Right: Cartoon Story Animation) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center text-left">
           {/* Left Column: Typography, Modes, Search, Trending (7 Cols) */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+          <div className="lg:col-span-7 space-y-3 sm:space-y-4">
             {/* Catchy Pill Tag */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
@@ -374,7 +374,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
             {/* Semantic Visible H1 Headline */}
             <div className="space-y-2">
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.2rem] font-black tracking-tight font-sans text-white leading-[1.15] drop-shadow-md">
+              <h1 className="text-2xl sm:text-4xl lg:text-[2.7rem] font-black tracking-tight font-sans text-white leading-[1.15] drop-shadow-md">
                 {lang === "bn" ? (
                   <>
                     সব নাগরিক দরকারি তথ্য <br />
