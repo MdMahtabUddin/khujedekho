@@ -8,6 +8,7 @@ import { LocationProvider } from "@/components/LocationContext";
 import { Navbar } from "@/components/Navbar";
 import { MobileNav } from "@/components/MobileNav";
 import { Logo } from "@/components/Logo";
+import { Footer } from "@/components/Footer";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { ViralShareWidget } from "@/components/ViralShareWidget";
 import { PwaRegister } from "@/components/PwaRegister";
@@ -282,114 +283,7 @@ export default function RootLayout({
               <Analytics />
             </LocationProvider>
 
-            {/* Desktop Elevated Directory Footer */}
-            <footer className="hidden md:block border-t border-zinc-200/80 bg-white py-12 dark:border-zinc-800 dark:bg-zinc-950">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-                  {/* Col 1: Brand & Identity */}
-                  <div className="space-y-3">
-                    <Logo size="lg" />
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      বাংলাদেশের মানুষের সময় বাঁচাতে গণপরিবহন, জরুরি সেবা, ইউটিলিটি ও স্থানীয় প্রতিষ্ঠানের রিয়েল-টাইম তথ্য এক ক্লিকেই।
-                    </p>
-                    <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                      “সঠিক সময়ে সঠিক ঠিকানায় — যাওয়ার আগে দেখে নিন।”
-                    </p>
-                    <div className="pt-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
-                        <span>🇧🇩</span>
-                        <span>২৮টি জেলা লাইভ • বাকি জেলাগুলো আসছে</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Col 2: 8 Divisions */}
-                  <div>
-                    <h4 className="text-xs font-black uppercase text-zinc-900 dark:text-zinc-100 tracking-wider">
-                      ৮টি বিভাগীয় শহর
-                    </h4>
-                    <ul className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                      <li><a href="/search?district=dist-dhaka" className="hover:text-emerald-600 dark:hover:text-emerald-400">ঢাকা (Dhaka)</a></li>
-                      <li><a href="/search?district=dist-chattogram" className="hover:text-emerald-600 dark:hover:text-emerald-400">চট্টগ্রাম (Chattogram)</a></li>
-                      <li><a href="/search?district=dist-rajshahi" className="hover:text-emerald-600 dark:hover:text-emerald-400">রাজশাহী (Rajshahi)</a></li>
-                      <li><a href="/search?district=dist-khulna" className="hover:text-emerald-600 dark:hover:text-emerald-400">খুলনা (Khulna)</a></li>
-                      <li><a href="/search?district=dist-barishal" className="hover:text-emerald-600 dark:hover:text-emerald-400">বরিশাল (Barishal)</a></li>
-                      <li><a href="/search?district=dist-sylhet" className="hover:text-emerald-600 dark:hover:text-emerald-400">সিলেট (Sylhet)</a></li>
-                      <li><a href="/search?district=dist-rangpur" className="hover:text-emerald-600 dark:hover:text-emerald-400">রংপুর (Rangpur)</a></li>
-                      <li><a href="/search?district=dist-mymensingh" className="hover:text-emerald-600 dark:hover:text-emerald-400">ময়মনসিংহ (Mymensingh)</a></li>
-                    </ul>
-                  </div>
-
-                  {/* Col 3: Transit & Commute */}
-                  <div>
-                    <h4 className="text-xs font-black uppercase text-sky-700 dark:text-sky-400 tracking-wider">
-                      যাতায়াত ও ট্রানজিট
-                    </h4>
-                    <ul className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                      <li><a href="/metro" className="hover:text-sky-600 dark:hover:text-sky-400">🚇 মেট্রোরেল MRT-6 গাইড</a></li>
-                      <li><a href="/buses" className="hover:text-sky-600 dark:hover:text-sky-400">🚌 বাস ও রুট হাব</a></li>
-                      <li><a href="/trains" className="hover:text-sky-600 dark:hover:text-sky-400">🚆 বাংলাদেশ রেলওয়ে ট্র্যাকার</a></li>
-                      <li><a href="/flights" className="hover:text-sky-600 dark:hover:text-sky-400">✈️ ফ্লাইট শিডিউল ও FIDS</a></li>
-                      <li><a href="/airports" className="hover:text-sky-600 dark:hover:text-sky-400">🛫 ১৪টি বিমানবন্দর গাইড</a></li>
-                      <li><a href="/launches" className="hover:text-sky-600 dark:hover:text-sky-400">🚢 সদরঘাট লঞ্চ ও কেবিন</a></li>
-                      <li><a href="/buses?tab=tolls" className="hover:text-sky-600 dark:hover:text-sky-400">🌉 সেতু ও এক্সপ্রেসওয়ে টোল</a></li>
-                    </ul>
-                  </div>
-
-                  {/* Col 4: Emergency & Health */}
-                  <div>
-                    <h4 className="text-xs font-black uppercase text-rose-700 dark:text-rose-400 tracking-wider">
-                      জরুরি ও স্বাস্থ্যসেবা
-                    </h4>
-                    <ul className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                      <li><a href="/hospitals" className="hover:text-rose-600 dark:hover:text-rose-400">🏥 সরকারি বিশেষায়িত হাসপাতাল</a></li>
-                      <li><a href="/blood" className="hover:text-rose-600 dark:hover:text-rose-400">🩸 রক্তদাতা ও আইসিইউ ফাইন্ডার</a></li>
-                      <li><a href="/ambulance" className="hover:text-rose-600 dark:hover:text-rose-400">🚑 জরুরি অ্যাম্বুলেন্স ডিরেক্টরি</a></li>
-                      <li><a href="/gov-services" className="hover:text-rose-600 dark:hover:text-rose-400">🛂 পাসপোর্ট, এনআইডি ও বিআরটিএ</a></li>
-                      <li><a href="/search?openNow=true" className="hover:text-rose-600 dark:hover:text-rose-400">🌙 রাত জাগা ঢাকা (২৪ ঘণ্টা খোলা)</a></li>
-                      <li><a href="/search?category=pharmacy" className="hover:text-rose-600 dark:hover:text-rose-400">💊 ২৪/৭ ফার্মেসি অনুসন্ধান</a></li>
-                      <li><a href="tel:999" className="hover:text-rose-600 dark:hover:text-rose-400 font-bold text-rose-700">🚨 জাতীয় জরুরি হেল্পলাইন ৯৯৯</a></li>
-                    </ul>
-                  </div>
-
-                  {/* Col 5: Utilities & Portal Links */}
-                  <div>
-                    <h4 className="text-xs font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
-                      ইউটিলিটি ও পোর্টাল
-                    </h4>
-                    <ul className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                      <li><a href="/electricity" className="hover:text-amber-600 dark:hover:text-amber-400">⚡ বিদ্যুৎ ও লোডশেডিং ৩-ইন-১</a></li>
-                      <li><a href="/gas-water" className="hover:text-amber-600 dark:hover:text-amber-400">🚰 গ্যাস ও ওয়াসা পানি মনিটর</a></li>
-                      <li><a href="/tcb-trucks" className="hover:text-amber-600 dark:hover:text-amber-400">🚚 টিসিবি সাশ্রয়ী ট্রাক সেল</a></li>
-                      <li><a href="/forex" className="hover:text-amber-600 dark:hover:text-amber-400">💱 ডলার ও প্রবাসী রেমিট্যান্স</a></li>
-                      <li><a href="/bajaar" className="hover:text-amber-600 dark:hover:text-amber-400">🛒 আজকের কাঁচাবাজার দরদাম</a></li>
-                      <li><a href="/market-holidays" className="hover:text-amber-600 dark:hover:text-amber-400">🏪 আজ কোন মার্কেট বন্ধ?</a></li>
-                      <li><a href="/house-rent" className="hover:text-amber-600 dark:hover:text-amber-400">🏠 ঢাকা বাসা ভাড়া ও মেস গাইড</a></li>
-                      <li><a href="/holidays" className="hover:text-amber-600 dark:hover:text-amber-400">🎉 সরকারি ছুটির ক্যালেন্ডার</a></li>
-                      <li><a href="/weather-aqi" className="hover:text-amber-600 dark:hover:text-amber-400">🌬️ লাইভ বায়ুমান (AQI) স্কোর</a></li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Legal & Civic Information Disclaimer */}
-                <div className="mt-8 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 p-4 border border-zinc-200/70 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  <p>
-                    <strong className="text-zinc-900 dark:text-zinc-200">⚖️ নাগরিক সতর্কতা ও তথ্য বিষয়ক দায়মুক্তি (Legal Disclaimer):</strong> KhujeDekho (খুঁজে দেখো) একটি উন্মুক্ত নাগরিক সেবা ও তথ্য নির্দেশিকা প্ল্যাটফর্ম। এখানে প্রদর্শিত জরুরি টেলিফোন নম্বর, অ্যাম্বুলেন্স, হাসপাতাল ও আইসিইউ বেড সংক্রান্ত তথ্য, ডাক্তার তালিকা, বিদ্যুৎ লোডশেডিং শিডিউল, গণপরিবহনের ভাড়া ও সরকারি ফি বিভিন্ন সরকারি গেজেট, ওপেন ডাটা ও কমিউনিটি সূত্রে সংগৃহীত। অত্যন্ত জরুরি বা জীবনরক্ষাকারী পরিস্থিতিতে সংশ্লিষ্ট হাসপাতাল, থানা বা <strong>জাতীয় জরুরি হেল্পলাইন ৯৯৯ (999)</strong>-এ সরাসরি ফোন করে যাচাই করার জন্য বিশেষভাবে অনুরোধ করা হচ্ছে।
-                  </p>
-                </div>
-
-                {/* Sub-footer Bar */}
-                <div className="mt-8 border-t border-zinc-100 dark:border-zinc-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
-                  <p>© 2026 KhujeDekho (খুঁজে দেখো). All rights reserved. Made with ❤️ for Bangladesh.</p>
-                  <div className="flex items-center gap-4">
-                    <a href="/add-business" className="hover:text-emerald-600 dark:hover:text-emerald-400">দোকান যোগ করুন</a>
-                    <a href="/owner/dashboard" className="hover:text-emerald-600 dark:hover:text-emerald-400">মালিক পোর্টাল</a>
-                    <a href="/bd-apis" className="hover:text-emerald-600 dark:hover:text-emerald-400">ওপেন এপিআই</a>
-                    <a href="/brand" className="hover:text-emerald-600 dark:hover:text-emerald-400 font-bold text-emerald-700">ব্র্যান্ড কিট 🎨</a>
-                  </div>
-                </div>
-              </div>
-            </footer>
+            <Footer />
           </AuthProvider>
         </LanguageProvider>
       </body>
