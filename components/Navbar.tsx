@@ -412,13 +412,14 @@ export function Navbar() {
             <span>{lang === "bn" ? "বাং | EN" : "EN | বাং"}</span>
           </button>
 
-          {/* 3. Add Info Button (নতুন তথ্য যোগ করুন) */}
+          {/* 3. Emergency 999 & Hospital Button (Replaces 'নতুন তথ্য যোগ করুন' as requested) */}
           <Link
-            href="/add-business"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-600/70 bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300 dark:hover:bg-emerald-900/60 px-3.5 py-1.5 text-xs font-bold text-emerald-900 transition-all shadow-2xs active:scale-95"
+            href="/ambulance"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-rose-500/70 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 dark:border-rose-500/50 px-3.5 py-1.5 text-xs font-black transition-all shadow-2xs active:scale-95 animate-pulse"
+            title="জরুরি ৯৯৯, অ্যাম্বুলেন্স ও হাসপাতাল"
           >
-            <PlusCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{lang === "bn" ? "নতুন তথ্য যোগ করুন" : "Add Info"}</span>
+            <span>🚨</span>
+            <span>{lang === "bn" ? "জরুরি ৯৯৯ ও হাসপাতাল" : "999 & Emergency"}</span>
           </Link>
 
           {/* 4. Save Button (সংরক্ষিত / বুকমার্ক) */}

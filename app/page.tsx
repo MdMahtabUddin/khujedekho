@@ -570,13 +570,14 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
-  const { userLocation, locationName } = useUserLocation();
+  const { userLocation, locationName, detectLocation, detecting } = useUserLocation();
   const router = useRouter();
 
   const [selectedDivision, setSelectedDivision] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
   const [allDistricts, setAllDistricts] = useState<any[]>([]);
   const [nearbyTab, setNearbyTab] = useState<string>("all");
+  const [onlyOpenNow, setOnlyOpenNow] = useState(false);
   const [visibleCount, setVisibleCount] = useState<number>(12);
   const [businesses, setBusinesses] = useState<any[]>(POPULAR_FALLBACK_LISTINGS);
   type HomeMainTab = "transit" | "markets" | "health" | "directory" | "bajaar" | "jobs";
@@ -769,7 +770,8 @@ export default function HomePage() {
     return effectiveList;
   };
 
-  const filteredNearby = getFilteredNearby();
+  const rawNearby = getFilteredNearby();
+  const filteredNearby = onlyOpenNow ? rawNearby.filter((b) => b.liveStatus?.isOpen) : rawNearby;
   const openNowCount = businesses.filter((b) => b.liveStatus?.isOpen).length;
 
   return (
@@ -1041,6 +1043,44 @@ export default function HomePage() {
               ))}
           </div>
         )}
+
+        {/* Fast Action Filter Pills: [🟢 শুধু এখন খোলা আছে (Open Now)] and [🎯 আমার আশেপাশে (Near Me)] */}
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-4">
+          <button
+            type="button"
+            onClick={() => setOnlyOpenNow(!onlyOpenNow)}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95 ${
+              onlyOpenNow
+                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30 ring-2 ring-emerald-400"
+                : "bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300/80 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40"
+            }`}
+          >
+            <span className="relative flex h-2 w-2">
+              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${onlyOpenNow ? "bg-white" : "bg-emerald-500"} opacity-75`} />
+              <span className={`relative inline-flex rounded-full h-2 w-2 ${onlyOpenNow ? "bg-white" : "bg-emerald-500"}`} />
+            </span>
+            <span>🟢 শুধু এখন খোলা আছে (Open Now)</span>
+            {onlyOpenNow && (
+              <span className="text-[10px] bg-white/25 px-1.5 py-0.2 rounded-full font-bold">সক্রিয়</span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => detectLocation()}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95 ${
+              userLocation
+                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30 ring-2 ring-sky-400"
+                : "bg-sky-50 dark:bg-sky-950/60 border border-sky-300/80 dark:border-sky-800 text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/40"
+            }`}
+          >
+            <Navigation className={`h-3.5 w-3.5 ${detecting ? "animate-spin" : ""}`} />
+            <span>🎯 {userLocation ? `আমার আশেপাশে (${locationName || "নিকটবর্তী"})` : "আমার আশেপাশে (Near Me)"}</span>
+            {userLocation && (
+              <span className="text-[10px] bg-white/25 px-1.5 py-0.2 rounded-full font-bold">GPS লাইভ</span>
+            )}
+          </button>
+        </div>
 
         {/* Modern Segmented Category Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-3.5 scrollbar-none mb-6">

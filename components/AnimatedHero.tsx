@@ -55,6 +55,16 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
   // Dynamic Cycling Headline Keyword State
   const [highlightIndex, setHighlightIndex] = useState(0);
+  // Dynamic Cycling Centerpiece Badge State (১০ জায়গায় খোঁজাখুঁজির দিন শেষ! ↔ বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে..)
+  const [badgeSlide, setBadgeSlide] = useState<0 | 1>(0);
+
+  useEffect(() => {
+    const badgeTimer = setInterval(() => {
+      setBadgeSlide((prev) => (prev === 0 ? 1 : 0));
+    }, 3400);
+    return () => clearInterval(badgeTimer);
+  }, []);
+
   const DYNAMIC_HIGHLIGHTS = useMemo(
     () => [
       { textBn: "জরুরি সরকারি ও বেসরকারি হাসপাতাল", textEn: "Emergency Govt & Private Hospitals", color: "from-rose-400 via-amber-300 to-rose-300" },
@@ -342,62 +352,44 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
       {/* Main Container */}
       <div className="relative mx-auto max-w-7xl z-10 space-y-4 sm:space-y-5">
-        {/* Top Micro-Pill Bar: Live & Upcoming Division Telemetry */}
-        {/* Top Micro-Pill Bar: Global Fast-Filters & 999 Hotline */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-emerald-500/15 pb-3 text-xs">
-          {/* Left: Quick-Filter Action Pills in Prime Utility Bar */}
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/search?openNow=true"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-950/80 hover:bg-emerald-900/90 border border-emerald-400/40 px-3.5 py-1 text-xs font-bold text-emerald-300 backdrop-blur-md shadow-xs transition-all active:scale-95 hover:border-emerald-300"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
-              <span>🟢 শুধু এখন খোলা আছে (Open Now)</span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => {
-                detectLocation();
-                router.push("/search?sort=distance");
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-sky-950/80 hover:bg-sky-900/90 border border-sky-400/40 px-3.5 py-1 text-xs font-bold text-sky-300 backdrop-blur-md shadow-xs transition-all active:scale-95 cursor-pointer hover:border-sky-300"
-            >
-              <Navigation className="h-3.5 w-3.5 text-sky-300" />
-              <span>🎯 আমার আশেপাশে (Near Me)</span>
-            </button>
-          </div>
-
-          {/* Right: Emergency Hotline 999 */}
-          <Link
-            href="/ambulance"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-black shadow-lg shadow-rose-600/30 transition-all active:scale-95 animate-pulse"
-          >
-            <span>🚨 জরুরি ৯৯৯ ও হাসপাতাল</span>
-          </Link>
-        </div>
-
         {/* 2-COLUMN HERO MAIN GRID (Desktop: Left Info/Search, Right: Cartoon Story Animation) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center text-left">
           {/* Left Column: Typography, Modes, Search, Trending (7 Cols) */}
           <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-            {/* Prestigious National Super-App Centerpiece Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-black shadow-lg shadow-emerald-950/40 backdrop-blur-md">
-              <span className="text-base">🇧🇩</span>
-              <span className="tracking-wide">বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ</span>
-              <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse ml-0.5" />
+            {/* Dynamic Cycling Centerpiece Badge: Phase 1: ১০ জায়গায় খোঁজাখুঁজির দিন শেষ! | Phase 2: বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে.. */}
+            <div className="inline-flex items-center min-h-[40px] px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-black shadow-lg shadow-emerald-950/40 backdrop-blur-md">
+              {badgeSlide === 0 ? (
+                <div
+                  key="slide-0"
+                  className="inline-flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-500"
+                >
+                  <Sparkles className="h-4 w-4 text-amber-300 animate-pulse shrink-0" />
+                  <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent font-black tracking-wide">
+                    ১০ জায়গায় খোঁজাখুঁজির দিন শেষ!
+                  </span>
+                  <span className="text-[10px] bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-full border border-amber-300/30 font-bold">
+                    সব এক প্ল্যাটফর্মে
+                  </span>
+                </div>
+              ) : (
+                <div
+                  key="slide-1"
+                  className="inline-flex items-center gap-2 animate-in fade-in slide-in-from-top-2 duration-500"
+                >
+                  <span className="text-base shrink-0">🇧🇩</span>
+                  <span className="tracking-wide text-white font-black">
+                    বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ{" "}
+                    <span className="text-emerald-300 font-extrabold underline decoration-emerald-400/50 underline-offset-2">
+                      খুঁজে দেখো-তে..
+                    </span>
+                  </span>
+                  <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse ml-0.5" />
+                </div>
+              )}
             </div>
 
-            {/* Semantic Visible H1 Headline with Tagline & Dynamic Animated Logo */}
+            {/* Semantic Visible H1 Headline with Dynamic Animated Logo */}
             <div className="space-y-2">
-              {/* Punchy Kicker Tagline */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold tracking-wide">
-                <Sparkles className="h-3 w-3 text-amber-300 animate-pulse" />
-                <span>১০ জায়গায় খোঁজাখুঁজির দিন শেষ!</span>
-              </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight font-sans text-white leading-[1.2] drop-shadow-md">
                 {lang === "bn" ? (
