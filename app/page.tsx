@@ -791,16 +791,16 @@ export default function HomePage() {
         {/* 3. CIVIC SUPER-APP UNIFIED HUB (CLEAN SEGMENTED NAVIGATOR)               */}
         {/* ========================================================================= */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
-          {/* Smart Sticky / Floating Modern Navigation Pills Strip */}
-          <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl p-2 sm:p-2.5 shadow-lg shadow-zinc-200/40 dark:shadow-none mb-6">
-            <div className="flex items-center justify-between gap-1.5 overflow-x-auto scrollbar-none pb-1 sm:pb-0">
+          {/* Smart Responsive Navigator Strip — All 6 Options Visible Simultaneously */}
+          <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl p-1.5 sm:p-2 shadow-lg shadow-zinc-200/40 dark:shadow-none mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2">
               {[
-                { id: "transit", labelBn: "🚌 যাতায়াত ও ট্রানজিট", descBn: "মেট্রোরেল, বাস, ট্রেন, লঞ্চ ও ফ্লাইট", badge: "লাইভ", activeBg: "bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-md shadow-sky-600/30 ring-2 ring-sky-500/30" },
+                { id: "transit", labelBn: "🚌 যাতায়াত", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", activeBg: "bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-md shadow-sky-600/30 ring-2 ring-sky-500/30" },
                 { id: "markets", labelBn: "🛍️ মার্কেট শিডিউল", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", activeBg: "bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 text-white shadow-md shadow-teal-700/30 ring-2 ring-teal-500/30" },
-                { id: "health", labelBn: "🏥 জরুরি স্বাস্থ্য ও ৯৯৯", descBn: "হাসপাতাল, ল্যাব টেস্ট ও জরুরি সেবা", badge: "২৪/৭", activeBg: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/30 ring-2 ring-rose-500/30" },
-                { id: "directory", labelBn: "🏢 স্থানীয় প্রতিষ্ঠান", descBn: "২৮ জেলার হাসপাতাল, ফার্মেসি ও মল", badge: `${toBnDigit(displayTotal)}+টি`, activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-700/30 ring-2 ring-emerald-500/30" },
-                { id: "bajaar", labelBn: "🛒 কাঁচাবাজার ও টিসিবি", descBn: "দৈনিক আড়ত দর ও ন্যায্যমূল্যের ট্রাক", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30" },
-                { id: "jobs", labelBn: "🏛️ সরকারি চাকরি", descBn: "পেট্রোবাংলা, বিসিআইসি ও মেগা নিয়োগ", badge: "নতুন", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30" },
+                { id: "health", labelBn: "🏥 জরুরি স্বাস্থ্য", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", activeBg: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/30 ring-2 ring-rose-500/30" },
+                { id: "directory", labelBn: "🏢 ডিরেক্টরি", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-700/30 ring-2 ring-emerald-500/30" },
+                { id: "bajaar", labelBn: "🛒 কাঁচাবাজার", descBn: "দৈনিক দরদাম ও টিসিবি", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30" },
+                { id: "jobs", labelBn: "🏛️ সরকারি চাকরি", descBn: "পেট্রোবাংলা ও নিয়োগ সার্কুলার", badge: "নতুন", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30" },
               ].map((tab) => {
                 const isActive = activeHomeTab === tab.id;
                 return (
@@ -808,15 +808,15 @@ export default function HomePage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveHomeTab(tab.id as any)}
-                    className={`flex items-center gap-1.5 sm:gap-2 rounded-2xl px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-black transition-all whitespace-nowrap cursor-pointer active:scale-95 shrink-0 ${
+                    className={`flex items-center justify-center gap-1 sm:gap-1.5 rounded-2xl px-2 sm:px-2.5 py-2 sm:py-2.5 text-xs font-black transition-all cursor-pointer active:scale-95 w-full text-center ${
                       isActive
-                        ? `${tab.activeBg} scale-102`
+                        ? `${tab.activeBg} scale-[1.02]`
                         : "bg-zinc-100/70 hover:bg-zinc-200/70 dark:bg-zinc-800/60 dark:hover:bg-zinc-750 text-zinc-700 dark:text-zinc-300"
                     }`}
                   >
-                    <span>{tab.labelBn}</span>
+                    <span className="truncate">{tab.labelBn}</span>
                     <span
-                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
+                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold shrink-0 ${
                         isActive
                           ? "bg-white/25 text-white"
                           : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"

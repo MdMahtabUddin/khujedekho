@@ -342,23 +342,33 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
       {/* Main Container */}
       <div className="relative mx-auto max-w-7xl z-10 space-y-4 sm:space-y-5">
-        {/* Top Micro-Pill: Honest 3 Divisions & 28 Districts Live Status Badge */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/15 pb-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900/60 border border-emerald-400/40 px-3.5 py-1 text-xs font-bold text-emerald-200 backdrop-blur-md shadow-xs animate-float-gently">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-            </span>
-            <span className="tracking-wide">
-              {lang === "bn"
-                ? "🇧🇩 বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ • ৩ বিভাগ (২৮ জেলা) লাইভ"
-                : "🇧🇩 Bangladesh's 1st Universal Civic Super-App • 28 Districts Live"}
-            </span>
+        {/* Top Micro-Pill Bar: Live & Upcoming Division Telemetry */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-emerald-500/15 pb-3 text-xs">
+          {/* Left: Division Live & Coming Soon Telemetry */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Live Divisions Pill */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-950/80 border border-emerald-400/40 px-3.5 py-1 text-emerald-300 font-bold backdrop-blur-md shadow-xs">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+              </span>
+              <span>ঢাকা, চট্টগ্রাম ও সিলেট বিভাগ লাইভ</span>
+              <span className="text-[10px] bg-emerald-900/80 text-emerald-200 px-1.5 py-0.2 rounded-md font-extrabold border border-emerald-700/50">
+                ২৮ জেলা
+              </span>
+            </div>
+
+            {/* Upcoming Divisions Pill */}
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900/80 border border-zinc-700/60 px-3 py-1 text-zinc-300 text-[11px] font-semibold backdrop-blur-md">
+              <span className="text-amber-400 font-bold">⏳ শীঘ্রই আসছে:</span>
+              <span className="text-zinc-400">রাজশাহী, খুলনা, বরিশাল, রংপুর ও ময়মনসিংহ</span>
+            </div>
           </div>
 
+          {/* Right: Emergency Hotline 999 */}
           <Link
             href="/ambulance"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-black shadow-lg shadow-rose-600/30 transition-all active:scale-95 animate-pulse"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-black shadow-lg shadow-rose-600/30 transition-all active:scale-95 animate-pulse"
           >
             <span>🚨 জরুরি ৯৯৯ ও হাসপাতাল</span>
           </Link>
@@ -368,10 +378,11 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center text-left">
           {/* Left Column: Typography, Modes, Search, Trending (7 Cols) */}
           <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-            {/* Catchy Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              <span>১০ জায়গায় খোঁজাখুঁজি আর বিভ্রান্তির দিন শেষ!</span>
+            {/* Prestigious National Super-App Centerpiece Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-black shadow-lg shadow-emerald-950/40 backdrop-blur-md">
+              <span className="text-base">🇧🇩</span>
+              <span className="tracking-wide">বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ</span>
+              <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse ml-0.5" />
             </div>
 
             {/* Semantic Visible H1 Headline */}
