@@ -343,26 +343,32 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       {/* Main Container */}
       <div className="relative mx-auto max-w-7xl z-10 space-y-4 sm:space-y-5">
         {/* Top Micro-Pill Bar: Live & Upcoming Division Telemetry */}
+        {/* Top Micro-Pill Bar: Global Fast-Filters & 999 Hotline */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-emerald-500/15 pb-3 text-xs">
-          {/* Left: Division Live & Coming Soon Telemetry */}
+          {/* Left: Quick-Filter Action Pills in Prime Utility Bar */}
           <div className="flex flex-wrap items-center gap-2">
-            {/* Live Divisions Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-950/80 border border-emerald-400/40 px-3.5 py-1 text-emerald-300 font-bold backdrop-blur-md shadow-xs">
+            <Link
+              href="/search?openNow=true"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-950/80 hover:bg-emerald-900/90 border border-emerald-400/40 px-3.5 py-1 text-xs font-bold text-emerald-300 backdrop-blur-md shadow-xs transition-all active:scale-95 hover:border-emerald-300"
+            >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
-              <span>ঢাকা, চট্টগ্রাম ও সিলেট বিভাগ লাইভ</span>
-              <span className="text-[10px] bg-emerald-900/80 text-emerald-200 px-1.5 py-0.2 rounded-md font-extrabold border border-emerald-700/50">
-                ২৮ জেলা
-              </span>
-            </div>
+              <span>🟢 শুধু এখন খোলা আছে (Open Now)</span>
+            </Link>
 
-            {/* Upcoming Divisions Pill */}
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900/80 border border-zinc-700/60 px-3 py-1 text-zinc-300 text-[11px] font-semibold backdrop-blur-md">
-              <span className="text-amber-400 font-bold">⏳ শীঘ্রই আসছে:</span>
-              <span className="text-zinc-400">রাজশাহী, খুলনা, বরিশাল, রংপুর ও ময়মনসিংহ</span>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                detectLocation();
+                router.push("/search?sort=distance");
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-sky-950/80 hover:bg-sky-900/90 border border-sky-400/40 px-3.5 py-1 text-xs font-bold text-sky-300 backdrop-blur-md shadow-xs transition-all active:scale-95 cursor-pointer hover:border-sky-300"
+            >
+              <Navigation className="h-3.5 w-3.5 text-sky-300" />
+              <span>🎯 আমার আশেপাশে (Near Me)</span>
+            </button>
           </div>
 
           {/* Right: Emergency Hotline 999 */}
@@ -385,21 +391,39 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse ml-0.5" />
             </div>
 
-            {/* Semantic Visible H1 Headline */}
+            {/* Semantic Visible H1 Headline with Tagline & Dynamic Animated Logo */}
             <div className="space-y-2">
-              <h1 className="text-2xl sm:text-4xl lg:text-[2.7rem] font-black tracking-tight font-sans text-white leading-[1.15] drop-shadow-md">
+              {/* Punchy Kicker Tagline */}
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold tracking-wide">
+                <Sparkles className="h-3 w-3 text-amber-300 animate-pulse" />
+                <span>১০ জায়গায় খোঁজাখুঁজির দিন শেষ!</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight font-sans text-white leading-[1.2] drop-shadow-md">
                 {lang === "bn" ? (
                   <>
-                    সব নাগরিক দরকারি তথ্য <br />
-                    <span className={`bg-gradient-to-r ${theme.darkTextGradient} bg-clip-text text-transparent transition-all duration-1000`}>
-                      এখন এক প্ল্যাটফর্মে — খুঁজে দেখো!
+                    <span>সব নাগরিক দরকারি তথ্য</span>
+                    <br />
+                    <span className="inline-flex items-center gap-2 sm:gap-3 flex-wrap pt-1">
+                      <span className={`bg-gradient-to-r ${theme.darkTextGradient} bg-clip-text text-transparent transition-all duration-1000`}>
+                        এখন এক প্ল্যাটফর্মে —
+                      </span>
+                      <span className="inline-flex items-center align-middle transform sm:translate-y-[-1px]">
+                        <Logo size="lg" showTagline={false} asLink={false} variant="white" />
+                      </span>
                     </span>
                   </>
                 ) : (
                   <>
-                    All City & Civic Info <br />
-                    <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 bg-clip-text text-transparent">
-                      In One App — KhujeDekho!
+                    <span>All City & Civic Info</span>
+                    <br />
+                    <span className="inline-flex items-center gap-2 sm:gap-3 flex-wrap pt-1">
+                      <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 bg-clip-text text-transparent">
+                        In One Super-App —
+                      </span>
+                      <span className="inline-flex items-center align-middle transform sm:translate-y-[-1px]">
+                        <Logo size="lg" showTagline={false} asLink={false} variant="white" />
+                      </span>
                     </span>
                   </>
                 )}
@@ -422,7 +446,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
               <p className="text-xs sm:text-sm text-emerald-100/80 max-w-xl font-normal leading-relaxed pt-1">
                 {lang === "bn"
-                  ? "মার্কেট ছুটির দিন, বাসের রুট ও সঠিক ভাড়া, জরুরি হাসপাতাল ও অ্যাম্বুলেন্স, লোডশেডিং শিডিউল ও বাজারদর — কোনো অনুমান নয়, ১০০% যাচাইকৃত।"
+                  ? "মার্কেট ছুটির দিন, বাসের রুট ও সঠিক ভাড়া, জরুরি হাসপাতাল ও অ্যাম্বুলেন্স, লোডশেডিং শিডিউল ও বাজারদর।"
                   : "Authentic live schedules, bus fares, hospital emergencies, market holidays & daily bajaar prices in one place."}
               </p>
             </div>
@@ -557,28 +581,6 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                 ))}
               </div>
 
-              {/* Quick-Filter Action Pills */}
-              <div className="mt-3 flex items-center gap-2.5 flex-wrap">
-                <Link
-                  href="/search?openNow=true"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 px-3.5 py-1.5 text-xs font-bold text-emerald-200 backdrop-blur-md shadow-xs transition-all active:scale-95 hover:border-emerald-300"
-                >
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>🟢 শুধু এখন খোলা আছে (Open Now)</span>
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    detectLocation();
-                    router.push("/search?sort=distance");
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3.5 py-1.5 text-xs font-bold text-sky-200 backdrop-blur-md shadow-xs transition-all active:scale-95 cursor-pointer hover:border-sky-300"
-                >
-                  <Navigation className="h-3.5 w-3.5 text-sky-300" />
-                  <span>🎯 আমার আশেপাশে (Near Me)</span>
-                </button>
-              </div>
             </form>
           </div>
 
@@ -588,23 +590,24 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           </div>
         </div>
 
-        {/* Compact Live Stats Strip */}
-        <div className="pt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs text-emerald-200/90 font-medium">
-          <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-            <span>{toBnDigit(stats.total || 2707)}+ প্রতিষ্ঠান তালিকাভুক্ত</span>
+        {/* Division Telemetry Strip: Live 3 Divisions (28 Districts) & Upcoming 5 Divisions */}
+        <div className="pt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs">
+          {/* Live Divisions Badge */}
+          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-950/80 border border-emerald-400/40 px-4 py-1.5 text-emerald-300 font-bold backdrop-blur-md shadow-xs">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+            </span>
+            <span>ঢাকা, চট্টগ্রাম ও সিলেট বিভাগ লাইভ</span>
+            <span className="text-[10px] bg-emerald-900/90 text-emerald-200 px-2 py-0.5 rounded-full font-black border border-emerald-600/50">
+              ২৮ জেলা
+            </span>
           </div>
-          <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>{toBnDigit(stats.openNow || 1850)}+ এখন খোলা</span>
-          </div>
-          <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
-            <MapPin className="h-3.5 w-3.5 text-cyan-300" />
-            <span>৩ বিভাগ ও ২৮ জেলা লাইভ</span>
-          </div>
-          <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
-            <Clock className="h-3.5 w-3.5 text-amber-300" />
-            <span>বাকি ৫ বিভাগ শীঘ্রই আসছে</span>
+
+          {/* Upcoming Divisions Badge */}
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900/80 border border-zinc-700/60 px-4 py-1.5 text-zinc-300 text-xs font-semibold backdrop-blur-md">
+            <span className="text-amber-400 font-bold">⏳ শীঘ্রই আসছে:</span>
+            <span className="text-zinc-300">রাজশাহী, খুলনা, বরিশাল, রংপুর ও ময়মনসিংহ</span>
           </div>
         </div>
       </div>
