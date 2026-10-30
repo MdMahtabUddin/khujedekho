@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageContext";
+import { CivicThemeProvider } from "@/components/CivicThemeContext";
 import { AuthProvider } from "@/components/AuthContext";
 import { LocationProvider } from "@/components/LocationContext";
 import { Navbar } from "@/components/Navbar";
@@ -273,6 +274,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <PwaRegister />
         <LanguageProvider>
+          <CivicThemeProvider>
           <AuthProvider>
             <LocationProvider>
               <PwaInstallPrompt />
@@ -285,6 +287,7 @@ export default function RootLayout({
 
             <Footer />
           </AuthProvider>
+          </CivicThemeProvider>
         </LanguageProvider>
       </body>
     </html>

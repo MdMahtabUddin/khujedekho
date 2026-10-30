@@ -4,6 +4,7 @@
 import React from "react";
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { useCivicTheme } from "./CivicThemeContext";
 import {
   ShieldCheck,
   PhoneCall,
@@ -35,10 +36,11 @@ import {
 } from "lucide-react";
 
 export function Footer() {
+  const { theme } = useCivicTheme();
   return (
     <footer className="relative bg-[#090d0b] text-zinc-400 border-t border-zinc-800/80 overflow-hidden pb-24 md:pb-8">
       {/* Top Aurora Glow Accent Line */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400" />
+      <div className={`h-[2px] w-full bg-gradient-to-r ${theme.beamGradient} transition-all duration-1000`} />
 
       {/* Subtle Ambient Background Gradients */}
       <div className="absolute inset-0 pointer-events-none opacity-20">

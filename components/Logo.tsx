@@ -6,6 +6,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
+import { useCivicTheme } from "./CivicThemeContext";
 
 interface LogoProps {
   size?: "sm" | "md" | "lg" | "xl" | "hero";
@@ -69,16 +70,7 @@ export function Logo({
   variant = "default",
 }: LogoProps) {
   // Dynamic color rotation every 4.5 seconds to showcase "সব সেবা এক প্ল্যাটফর্মে"
-  const [themeIndex, setThemeIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setThemeIndex((prev) => (prev + 1) % CIVIC_THEMES.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
-
-  const activeTheme = CIVIC_THEMES[themeIndex];
+  const { themeIndex, theme: activeTheme } = useCivicTheme();
 
   const iconSizes = {
     sm: "h-8 w-7",

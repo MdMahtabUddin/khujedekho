@@ -5,6 +5,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
+import { useCivicTheme } from "./CivicThemeContext";
 import { useUserLocation } from "./LocationContext";
 import { Logo } from "./Logo";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
@@ -43,6 +44,7 @@ interface AnimatedHeroProps {
 
 export function AnimatedHero({ stats }: AnimatedHeroProps) {
   const { lang, t } = useLanguage();
+  const { theme } = useCivicTheme();
   const { userLocation, locationName, detectLocation } = useUserLocation();
   const router = useRouter();
 
@@ -333,7 +335,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       {/* Ambient Aurora Glow Spheres (Layered Hardware-Accelerated Animation) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px]" />
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/25 blur-3xl animate-aurora-glow" />
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl transition-colors duration-1000 opacity-25" style={{ backgroundColor: theme.accent }} />
         <div className="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-teal-400/20 blur-3xl animate-aurora-glow [animation-delay:4s]" />
         <div className="absolute -bottom-20 left-1/3 w-80 h-80 rounded-full bg-cyan-500/20 blur-3xl animate-aurora-glow [animation-delay:8s]" />
       </div>
@@ -378,7 +380,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                 {lang === "bn" ? (
                   <>
                     সব নাগরিক দরকারি তথ্য <br />
-                    <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 bg-clip-text text-transparent">
+                    <span className={`bg-gradient-to-r ${theme.darkTextGradient} bg-clip-text text-transparent transition-all duration-1000`}>
                       এখন এক প্ল্যাটফর্মে — খুঁজে দেখো!
                     </span>
                   </>
@@ -511,7 +513,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                 {/* Search Submit Button with Gradient Accent */}
                 <button
                   type="submit"
-                  className="shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-black text-white shadow-md hover:shadow-lg active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+                  className={`shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-r ${theme.beamGradient} hover:opacity-90 transition-all duration-1000 px-5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-black text-white shadow-md hover:shadow-lg active:scale-95 flex items-center gap-1.5 cursor-pointer`}
                 >
                   <span>{t.search}</span>
                   <ArrowRight className="h-3.5 w-3.5 hidden sm:inline-block" />

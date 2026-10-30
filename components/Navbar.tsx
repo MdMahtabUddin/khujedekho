@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useAuth } from "./AuthContext";
+import { useCivicTheme } from "./CivicThemeContext";
 import { Logo } from "./Logo";
 import {
   Search,
@@ -51,6 +52,7 @@ import {
 } from "lucide-react";
 
 export function Navbar() {
+  const { theme } = useCivicTheme();
   const { lang, toggleLang, t } = useLanguage();
   const { user, logout } = useAuth();
   const router = useRouter();
@@ -81,7 +83,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl shadow-xs dark:border-zinc-800/80 dark:bg-zinc-950/95 overflow-visible">
       {/* Top micro neon beam accent */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400" />
+      <div className={`h-[2px] w-full bg-gradient-to-r ${theme.beamGradient} transition-all duration-1000`} />
 
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Brand Logo */}
