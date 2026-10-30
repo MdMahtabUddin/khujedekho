@@ -207,20 +207,9 @@ export function Logo({
               } animate-pulse shrink-0 ml-0.5`}
             />
 
-            {/* Modern Dual-Language Bengali Micro Badge */}
-            <span
-              className={`text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-md leading-none border transition-colors ${
-                isDark
-                  ? "bg-emerald-950/70 text-emerald-300 border-emerald-700/50"
-                  : "bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800"
-              }`}
-            >
-              খুঁজে দেখো
-            </span>
-
             {/* Country Edition Badge for Larger Sizes */}
             {(size === "lg" || size === "xl" || size === "hero") && (
-              <span className="hidden sm:inline-flex items-center rounded-md bg-cyan-500/15 border border-cyan-400/30 px-1.5 py-0.5 text-[9px] font-black uppercase text-cyan-400 tracking-wider">
+              <span className="hidden sm:inline-flex items-center rounded-md bg-emerald-500/20 border border-emerald-400/30 px-1.5 py-0.5 text-[9px] font-black uppercase text-emerald-300 tracking-wider ml-1">
                 .BD
               </span>
             )}
@@ -238,12 +227,12 @@ export function Logo({
               }`}
             >
               {/* Radar Live Beacon Dot */}
-              <span className="relative flex h-2 w-2 shrink-0">
+              <span className="relative flex h-1.5 w-1.5 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
               </span>
               <span className="tracking-tight whitespace-nowrap">
-                Right Time, Right Place • সঠিক সময়ে সঠিক ঠিকানায়
+                সঠিক সময়ে সঠিক ঠিকানায়
               </span>
             </div>
           )}

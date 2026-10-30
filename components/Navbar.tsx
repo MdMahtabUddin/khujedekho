@@ -81,70 +81,16 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl shadow-xs dark:border-zinc-800/80 dark:bg-zinc-950/95 overflow-visible">
       {/* Top micro neon beam accent */}
-      <div className="h-[2.5px] w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400" />
+      <div className="h-[2px] w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400" />
 
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Left: Brand Logo & Desktop Search */}
-        <div className="flex items-center gap-3 lg:gap-4 min-w-0">
+        {/* Left: Brand Logo */}
+        <div className="flex items-center shrink-0">
           <Logo size="md" />
-
-          {/* Desktop Search input in Navbar */}
-          <form
-            onSubmit={handleSearchSubmit}
-            className="hidden md:flex relative items-center w-36 lg:w-48 xl:w-56 transition-all duration-300 focus-within:w-48 lg:focus-within:w-64"
-          >
-            <Search className="absolute left-3.5 h-3.5 w-3.5 text-zinc-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={lang === "bn" ? "দোকান, সেবা বা রুট..." : "Search shop or transit..."}
-              className="w-full rounded-full border border-zinc-200/90 bg-zinc-50/90 py-1.5 pl-9 pr-7 text-xs font-semibold placeholder:text-zinc-400 text-zinc-800 focus:border-emerald-500 focus:bg-white focus:outline-hidden dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-100 transition-all shadow-2xs"
-            />
-            <span className="absolute right-2 hidden xl:inline-flex items-center px-1.5 py-0.2 text-[9px] font-mono text-zinc-400 border border-zinc-200 dark:border-zinc-700/80 rounded-md bg-white dark:bg-zinc-850">
-              ↵
-            </span>
-          </form>
         </div>
 
-        {/* Center: International Standard Primary Nav Links (Desktop) */}
-        <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-1">
-          <Link
-            href="/metro"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-zinc-600 hover:text-emerald-600 hover:bg-zinc-100/80 dark:text-zinc-300 dark:hover:text-emerald-400 dark:hover:bg-zinc-800/60 transition-all"
-          >
-            <Train className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-            <span>{lang === "bn" ? "মেট্রো ও বাস" : "Transit"}</span>
-          </Link>
-
-          <Link
-            href="/hospitals"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-zinc-600 hover:text-rose-600 hover:bg-zinc-100/80 dark:text-zinc-300 dark:hover:text-rose-400 dark:hover:bg-zinc-800/60 transition-all"
-          >
-            <Hospital className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
-            <span>{lang === "bn" ? "জরুরি স্বাস্থ্য" : "Healthcare"}</span>
-          </Link>
-
-          <Link
-            href="/bajaar"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-zinc-600 hover:text-amber-600 hover:bg-zinc-100/80 dark:text-zinc-300 dark:hover:text-amber-400 dark:hover:bg-zinc-800/60 transition-all"
-          >
-            <ShoppingCart className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-            <span>{lang === "bn" ? "দৈনিক বাজারদর" : "Bajaar Rates"}</span>
-          </Link>
-
-          <Link
-            href="/gov-services?tab=jobs"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-zinc-600 hover:text-emerald-600 hover:bg-zinc-100/80 dark:text-zinc-300 dark:hover:text-emerald-400 dark:hover:bg-zinc-800/60 transition-all"
-          >
-            <Briefcase className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{lang === "bn" ? "সরকারি চাকরি" : "Govt Jobs"}</span>
-            <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-extrabold">নতুন</span>
-          </Link>
-        </nav>
-
-        {/* Right side navigation items */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Right side navigation items (Exact 5 Controls + Mobile Menu) */}
+        <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 shrink-0">
           {/* Unified Civic & Transit Mega Dropdown */}
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
@@ -454,35 +400,36 @@ export function Navbar() {
             )}
           </div>
 
-          {/* Language Switcher */}
+          {/* 2. Language Switcher (বাং | EN) */}
           <button
             onClick={toggleLang}
-            className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
+            className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
             title="Switch Language / ভাষা পরিবর্তন করুন"
           >
-            <Globe className="h-3.5 w-3.5 text-emerald-600" />
+            <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>{lang === "bn" ? "বাং | EN" : "EN | বাং"}</span>
           </button>
 
-          {/* Add Business Button */}
+          {/* 3. Add Info Button (নতুন তথ্য যোগ করুন) */}
           <Link
             href="/add-business"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-600/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300 transition-colors shadow-2xs"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-600/70 bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300 dark:hover:bg-emerald-900/60 px-3.5 py-1.5 text-xs font-bold text-emerald-900 transition-all shadow-2xs active:scale-95"
           >
             <PlusCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{t.suggestBusiness}</span>
+            <span>{lang === "bn" ? "নতুন তথ্য যোগ করুন" : "Add Info"}</span>
           </Link>
 
-          {/* Favorites */}
+          {/* 4. Save Button (সংরক্ষিত / বুকমার্ক) */}
           <Link
             href="/favorites"
-            className="inline-flex items-center justify-center h-8 w-8 rounded-full text-zinc-600 hover:bg-zinc-100 hover:text-emerald-700 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors"
-            title={t.navFavorites}
+            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/90 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-colors shadow-2xs"
+            title={lang === "bn" ? "সংরক্ষিত তালিকা (Save)" : "Saved Listings"}
           >
-            <Bookmark className="h-4 w-4" />
+            <Bookmark className="h-3.5 w-3.5 text-amber-500 fill-amber-500/20" />
+            <span className="hidden md:inline">{lang === "bn" ? "সংরক্ষিত" : "Saved"}</span>
           </Link>
 
-          {/* User / Auth section */}
+          {/* 5. User / Auth section */}
           {user ? (
             <div className="relative group">
               <button className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 pl-2 pr-3 py-1 text-xs font-semibold text-zinc-800 hover:border-emerald-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
@@ -544,10 +491,10 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-zinc-700 hover:border-emerald-600 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 px-3.5 py-1.5 text-xs font-bold transition-all shadow-xs active:scale-95"
             >
-              <User className="h-3.5 w-3.5 text-zinc-400" />
-              <span>{t.login}</span>
+              <User className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "লগইন" : "Login"}</span>
             </Link>
           )}
 
