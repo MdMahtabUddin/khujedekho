@@ -1,4 +1,4 @@
-// components/Logo.tsx - Modern Animated Brand Identity for KhujeDekho (No 'K', Pure Discovery Beacon)
+// components/Logo.tsx - Ultra-Crisp International Standard Brand Identity for KhujeDekho
 "use client";
 
 import React from "react";
@@ -11,7 +11,7 @@ interface LogoProps {
   iconOnly?: boolean;
   className?: string;
   asLink?: boolean;
-  variant?: "default" | "hero" | "white";
+  variant?: "default" | "dark" | "light" | "white" | "hero";
 }
 
 export function Logo({
@@ -46,24 +46,23 @@ export function Logo({
     hero: "text-xs sm:text-sm md:text-base",
   };
 
-  const isHero = variant === "hero";
-  const isWhite = variant === "white";
+  const isDark = variant === "dark" || variant === "white" || variant === "hero";
 
   const content = (
     <div className={`group flex items-center gap-2.5 sm:gap-3.5 ${className}`}>
       {/* ========================================================================= */}
-      {/* 1. MODERN ANIMATED DISCOVERY BEACON EMBLEM (NO 'K' - PURE GEO OPTICS)    */}
+      {/* 1. UNIQUE INTERNATIONAL STANDARD DISCOVERY BEACON ICON EMBLEM            */}
       {/* ========================================================================= */}
       <div
-        className={`relative flex ${iconSizes[size]} shrink-0 items-center justify-center p-[2px] bg-gradient-to-tr from-emerald-500 via-teal-400 to-cyan-400 shadow-lg shadow-emerald-600/25 group-hover:scale-105 group-hover:shadow-emerald-500/40 transition-all duration-300`}
+        className={`relative flex ${iconSizes[size]} shrink-0 items-center justify-center p-[2px] bg-gradient-to-tr from-emerald-500 via-teal-400 to-cyan-400 shadow-lg shadow-emerald-600/30 group-hover:scale-105 group-hover:shadow-emerald-500/50 transition-all duration-300`}
       >
         {/* Ambient Ring Glow */}
         <div className="absolute -inset-0.5 rounded-[inherit] bg-gradient-to-tr from-emerald-500 via-cyan-400 to-amber-300 opacity-40 group-hover:opacity-90 blur-xs transition-opacity animate-pulse" />
 
-        {/* Inner Glassmorphic Frame */}
-        <div className="relative z-10 flex h-full w-full items-center justify-center rounded-[inherit] bg-gradient-to-br from-emerald-950 via-teal-950 to-zinc-950 overflow-hidden">
+        {/* Inner Glassmorphic Deep Oceanic Chamber */}
+        <div className="relative z-10 flex h-full w-full items-center justify-center rounded-[inherit] bg-gradient-to-br from-[#022119] via-[#042d22] to-[#02130e] overflow-hidden border border-emerald-400/20">
           {/* Rotating Conic Radar Sweep */}
-          <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_0_280deg,rgba(52,211,153,0.45)_360deg)] animate-[spin_3.5s_linear_infinite] pointer-events-none" />
+          <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_0_280deg,rgba(52,211,153,0.45)_360deg)] animate-[spin_4s_linear_infinite] pointer-events-none" />
 
           {/* Precision SVG Vector Mark (Compass Navigation Star + Real-time Radar Pulse) */}
           <svg
@@ -80,14 +79,14 @@ export function Logo({
                 <stop offset="100%" stopColor="#38BDF8" />
               </linearGradient>
 
-              {/* Upper Prism Facet Gradient */}
+              {/* Upper North Prism Facet Gradient */}
               <linearGradient id="prism-up-grad" x1="24" y1="8" x2="34" y2="28" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#FFFFFF" />
                 <stop offset="40%" stopColor="#6EE7B7" />
                 <stop offset="100%" stopColor="#10B981" />
               </linearGradient>
 
-              {/* Lower Prism Facet Gradient */}
+              {/* Lower South Prism Facet Gradient */}
               <linearGradient id="prism-down-grad" x1="14" y1="20" x2="24" y2="40" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#059669" />
                 <stop offset="60%" stopColor="#0891B2" />
@@ -95,15 +94,15 @@ export function Logo({
               </linearGradient>
 
               {/* Center Radar Beacon Core Glow */}
-              <radialGradient id="core-glow" cx="24" cy="24" r="10" gradientUnits="userSpaceOnUse">
+              <radialGradient id="core-glow" cx="24" cy="24" r="12" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.9" />
-                <stop offset="60%" stopColor="#F59E0B" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+                <stop offset="60%" stopColor="#10B981" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="#059669" stopOpacity="0" />
               </radialGradient>
             </defs>
 
             {/* 1. Concentric Background Radar Wave */}
-            <circle cx="24" cy="24" r="14" fill="url(#core-glow)" />
+            <circle cx="24" cy="24" r="15" fill="url(#core-glow)" />
 
             {/* 2. Outer Precision Ring with Dashed Measurement Track */}
             <circle
@@ -113,7 +112,7 @@ export function Logo({
               stroke="url(#lens-ring-grad)"
               strokeWidth="1.2"
               strokeDasharray="2 2"
-              className="opacity-70 animate-[spin_20s_linear_infinite]"
+              className="opacity-75 animate-[spin_25s_linear_infinite]"
             />
 
             {/* 3. Cardinal Precision Navigation Markers (N, S, E, W) */}
@@ -123,29 +122,27 @@ export function Logo({
             <circle cx="5" cy="24" r="1.5" fill="#34D399" />
 
             {/* 4. Modern Geometric Compass Diamond (North-South Discovery Beacon) */}
-            {/* North Prism Blade */}
             <path
-              d="M24 9L31 23L24 25L17 23Z"
+              d="M24 8L31 23L24 25L17 23Z"
               fill="url(#prism-up-grad)"
               className="drop-shadow-sm"
             />
-            {/* South Prism Blade */}
             <path
-              d="M24 39L17 25L24 23L31 25Z"
+              d="M24 40L17 25L24 23L31 25Z"
               fill="url(#prism-down-grad)"
               className="drop-shadow-sm"
             />
 
             {/* East-West Horizontal Wings */}
             <path
-              d="M9 24L23 18L24 24L23 30Z"
+              d="M8 24L23 18L24 24L23 30Z"
               fill="#0D9488"
-              className="opacity-80"
+              className="opacity-90"
             />
             <path
-              d="M39 24L25 18L24 24L25 30Z"
+              d="M40 24L25 18L24 24L25 30Z"
               fill="#0284C7"
-              className="opacity-80"
+              className="opacity-90"
             />
 
             {/* 5. Center Real-time Live Beacon Pulse Core */}
@@ -175,31 +172,29 @@ export function Logo({
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. MODERN BRAND WORDMARK: "KhujeDekho" (CRISP MODERN GEOMETRIC TYPOGRAPHY)*/}
+      {/* 2. CRYSTAL-CLEAR BRAND WORDMARK: "KhujeDekho" (ALWAYS HIGH CONTRAST)     */}
       {/* ========================================================================= */}
       {!iconOnly && (
         <div className="flex flex-col text-left">
           {/* Main International Wordmark */}
-          <div className={`flex items-center gap-0.5 sm:gap-1 font-black tracking-tight ${textSizes[size]} leading-none`}>
-            {/* "Khuje" */}
+          <div className={`flex items-center gap-1 sm:gap-1.5 font-black tracking-tight ${textSizes[size]} leading-none`}>
+            {/* "Khuje" - Crystal Clear & High Contrast on ALL Backgrounds */}
             <span
               className={
-                isHero || isWhite
+                isDark
                   ? "text-white font-black drop-shadow-sm tracking-tight font-sans"
-                  : "text-zinc-950 dark:text-white font-black tracking-tight font-sans"
+                  : "text-zinc-900 dark:text-white font-black tracking-tight font-sans"
               }
             >
               Khuje
             </span>
 
-            {/* "Dekho" with Radiant Modern Cyan-Emerald Gradient */}
+            {/* "Dekho" with Radiant Emerald-Cyan Gradient */}
             <span
               className={
-                isHero
-                  ? "bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent font-black drop-shadow-sm font-sans"
-                  : isWhite
-                  ? "bg-gradient-to-r from-emerald-200 via-teal-100 to-cyan-200 bg-clip-text text-transparent font-black font-sans"
-                  : "bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-400 bg-clip-text text-transparent font-black font-sans"
+                isDark
+                  ? "bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 bg-clip-text text-transparent font-black drop-shadow-sm font-sans"
+                  : "bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-400 bg-clip-text text-transparent font-black font-sans"
               }
             >
               Dekho
@@ -208,13 +203,24 @@ export function Logo({
             {/* Micro Live Sparkle Accent */}
             <Sparkles
               className={`h-3 w-3 sm:h-3.5 sm:w-3.5 ${
-                isHero ? "text-amber-300" : "text-amber-500"
+                isDark ? "text-amber-300" : "text-amber-500"
               } animate-pulse shrink-0 ml-0.5`}
             />
 
-            {/* Country/Edition Micro-Badge */}
+            {/* Modern Dual-Language Bengali Micro Badge */}
+            <span
+              className={`text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-md leading-none border transition-colors ${
+                isDark
+                  ? "bg-emerald-950/70 text-emerald-300 border-emerald-700/50"
+                  : "bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800"
+              }`}
+            >
+              খুঁজে দেখো
+            </span>
+
+            {/* Country Edition Badge for Larger Sizes */}
             {(size === "lg" || size === "xl" || size === "hero") && (
-              <span className="hidden sm:inline-flex items-center rounded-md bg-emerald-500/20 border border-emerald-400/30 px-1.5 py-0.5 text-[9px] font-black uppercase text-emerald-300 tracking-wider ml-1">
+              <span className="hidden sm:inline-flex items-center rounded-md bg-cyan-500/15 border border-cyan-400/30 px-1.5 py-0.5 text-[9px] font-black uppercase text-cyan-400 tracking-wider">
                 .BD
               </span>
             )}
@@ -226,7 +232,7 @@ export function Logo({
           {showTagline && (
             <div
               className={`hidden sm:flex items-center gap-1.5 pt-1 ${taglineSizes[size]} font-semibold leading-none ${
-                isHero || isWhite
+                isDark
                   ? "text-emerald-200/90"
                   : "text-emerald-700 dark:text-emerald-400"
               }`}

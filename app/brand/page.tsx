@@ -138,7 +138,7 @@ export default function BrandIdentityPage() {
               ২. ডার্ক প্রিমিয়াম ব্যাকগ্রাউন্ড
             </span>
             <div className="py-6">
-              <Logo size="xl" showTagline={true} asLink={false} />
+              <Logo size="xl" showTagline={true} asLink={false} variant="dark" />
             </div>
             <div className="text-xs text-zinc-400">
               ডার্ক মোড ইউজার ইন্টারফেস ও নাইট ভিউর জন্য স্বয়ংক্রিয় অ্যাডাপ্টেশন

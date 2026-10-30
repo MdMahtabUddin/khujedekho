@@ -110,7 +110,7 @@ export function Footer() {
         <div className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-6">
           {/* Col 1 & 2: Brand Identity Card (Takes 2 Columns on LG) */}
           <div className="lg:col-span-2 space-y-4">
-            <Logo size="lg" />
+            <Logo size="lg" variant="dark" />
 
             <p className="text-xs text-zinc-400 leading-relaxed pr-2">
               বাংলাদেশের মানুষের প্রতিদিনের অযথা সময় ও বিভ্রান্তি বাঁচাতে গণপরিবহন, জরুরি স্বাস্থ্য, সরকারি সেবা, কাঁচাবাজার দর ও স্থানীয় প্রতিষ্ঠানের রিয়েল-টাইম তথ্য এক ছাতার নিচে।
