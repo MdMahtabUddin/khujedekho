@@ -55,6 +55,13 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
   // Dynamic Cycling Headline Keyword State
   const [highlightIndex, setHighlightIndex] = useState(0);
+  // 2-phase badge cycling: phase 0 = "১০ জায়গায় খোঁজাখুঁজির দিন শেষ!", phase 1 = "বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে"
+  const [badgeSlide, setBadgeSlide] = useState<0 | 1>(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setBadgeSlide((p) => (p === 0 ? 1 : 0)), 5000);
+    return () => clearInterval(t);
+  }, []);
 
   const DYNAMIC_HIGHLIGHTS = useMemo(
     () => [
@@ -344,33 +351,70 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       {/* Main Container */}
       <div className="relative mx-auto max-w-7xl z-10 space-y-4 sm:space-y-5">
         {/* 2-COLUMN HERO MAIN GRID (Desktop: Left Info/Search, Right: Cartoon Story Animation) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center text-left">
           {/* Left Column: Typography, Modes, Search, Trending (7 Cols) */}
-          <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-            {/* Steady, Peaceful Centerpiece Badge: Serene Ambient Aura (চোখের জন্য আরামদায়ক ও স্থির) */}
-            <div className="relative inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-emerald-950/80 via-[#032a1e]/90 to-emerald-950/80 border border-emerald-400/40 text-white text-xs sm:text-sm font-bold shadow-[0_0_25px_rgba(52,211,153,0.15)] backdrop-blur-xl transition-all duration-700">
-              {/* Soft ambient glow pulse behind badge (Peaceful aura) */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500/10 via-teal-400/15 to-emerald-500/10 blur-sm pointer-events-none" />
+          <div className="lg:col-span-7 min-w-0 space-y-3 sm:space-y-4">
+            {/* Peaceful 2-Phase Centerpiece Badge (চোখের জন্য আরামদায়ক ধীর ক্রস-ফেড)
+                Phase 0: ✨ ১০ জায়গায় খোঁজাখুঁজির দিন শেষ!
+                Phase 1: 🇧🇩 বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে
+                Both phases share one grid cell → badge size never jumps (no layout shift). */}
+            <div
+              className="relative flex sm:inline-flex w-full sm:w-auto max-w-full items-center gap-2 sm:gap-2.5 px-3.5 sm:px-5 py-2 rounded-2xl sm:rounded-full bg-gradient-to-r from-emerald-950/80 via-[#032a1e]/90 to-emerald-950/80 border border-emerald-400/40 text-white text-[12px] sm:text-sm font-bold shadow-[0_0_25px_rgba(52,211,153,0.15)] backdrop-blur-xl"
+              aria-live="polite"
+            >
+              {/* Soft ambient glow behind badge */}
+              <div className="absolute inset-0 rounded-2xl sm:rounded-full bg-gradient-to-r from-emerald-500/10 via-teal-400/15 to-emerald-500/10 blur-sm pointer-events-none" />
 
-              {/* Bangladesh Flag */}
-              <span className="text-base sm:text-lg shrink-0">🇧🇩</span>
+              <span className="relative grid flex-1 min-w-0">
+                {/* Phase 0 */}
+                <span
+                  className={`col-start-1 row-start-1 flex items-center gap-2 transition-all duration-[1400ms] ease-in-out ${
+                    badgeSlide === 0 ? "opacity-100 blur-0 translate-y-0" : "opacity-0 blur-[2px] -translate-y-1 pointer-events-none"
+                  }`}
+                  aria-hidden={badgeSlide !== 0}
+                >
+                  <span className="text-base sm:text-lg shrink-0">✨</span>
+                  <span className="tracking-wide leading-snug bg-gradient-to-r from-amber-200 via-amber-100 to-emerald-200 bg-clip-text text-transparent font-black">
+                    {lang === "bn" ? "১০ জায়গায় খোঁজাখুঁজির দিন শেষ!" : "No more searching 10 different places!"}
+                  </span>
+                </span>
 
-              {/* Steady Text */}
-              <span className="tracking-wide">
-                <span>বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ </span>
-                <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent font-black">
-                  খুঁজে দেখো-তে..
+                {/* Phase 1 */}
+                <span
+                  className={`col-start-1 row-start-1 flex items-center gap-2 transition-all duration-[1400ms] ease-in-out ${
+                    badgeSlide === 1 ? "opacity-100 blur-0 translate-y-0" : "opacity-0 blur-[2px] translate-y-1 pointer-events-none"
+                  }`}
+                  aria-hidden={badgeSlide !== 1}
+                >
+                  <span className="text-base sm:text-lg shrink-0">🇧🇩</span>
+                  <span className="tracking-wide leading-snug">
+                    {lang === "bn" ? (
+                      <>
+                        <span>বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ </span>
+                        <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent font-black whitespace-nowrap">
+                          খুঁজে দেখো-তে
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Bangladesh&apos;s 1st Universal Civic Super-App — </span>
+                        <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent font-black whitespace-nowrap">
+                          KhujeDekho
+                        </span>
+                      </>
+                    )}
+                  </span>
                 </span>
               </span>
 
               {/* Gentle, soft rotating sparkle (12s smooth rotation) */}
-              <Sparkles className="h-4 w-4 text-amber-300/80 shrink-0 animate-[spin_12s_linear_infinite]" />
+              <Sparkles className="relative h-4 w-4 text-amber-300/80 shrink-0 animate-[spin_12s_linear_infinite]" />
             </div>
 
             {/* Semantic Visible H1 Headline with Dynamic Animated Logo */}
             <div className="space-y-2">
 
-              <h1 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight font-sans text-white leading-[1.2] drop-shadow-md">
+              <h1 className="text-[1.65rem] sm:text-4xl lg:text-[2.4rem] xl:text-[2.6rem] font-black tracking-tight font-sans text-white leading-[1.25] drop-shadow-md break-words">
                 {lang === "bn" ? (
                   <>
                     <span>সব নাগরিক দরকারি তথ্য</span>
@@ -482,7 +526,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={searchQuery ? "" : `${placeholderText}|`}
                   autoComplete="off"
-                  className="w-full bg-transparent px-3 py-2.5 sm:py-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden font-medium"
+                  className="w-full min-w-0 bg-transparent px-2 sm:px-3 py-2.5 sm:py-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden font-medium"
                 />
 
                 {/* Clear Search Input Button */}
@@ -503,7 +547,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   onClick={handleVoiceSearch}
                   title="বাংলায় মুখে বলে সার্চ করুন (Voice Search)"
                   aria-label="ভয়েস সার্চ চালু করুন"
-                  className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl transition-all cursor-pointer mr-1.5 shrink-0 ${
+                  className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl transition-all cursor-pointer mr-1 sm:mr-1.5 shrink-0 ${
                     isListening
                       ? "bg-rose-600 text-white animate-soundwave shadow-md"
                       : "bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-emerald-600"
@@ -519,7 +563,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                 {/* Search Submit Button with Gradient Accent */}
                 <button
                   type="submit"
-                  className={`shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-r ${theme.beamGradient} hover:opacity-90 transition-all duration-1000 px-5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-black text-white shadow-md hover:shadow-lg active:scale-95 flex items-center gap-1.5 cursor-pointer`}
+                  className={`shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-r ${theme.beamGradient} hover:opacity-90 transition-all duration-1000 px-4 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-black text-white shadow-md hover:shadow-lg active:scale-95 flex items-center gap-1.5 cursor-pointer whitespace-nowrap`}
                 >
                   <span>{t.search}</span>
                   <ArrowRight className="h-3.5 w-3.5 hidden sm:inline-block" />
@@ -556,7 +600,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           </div>
 
           {/* Right Column: Cartoon Storytelling Animation (5 Cols) */}
-          <div className="lg:col-span-5 w-full">
+          <div className="lg:col-span-5 w-full min-w-0 max-w-xl mx-auto lg:max-w-none">
             <CivicStoryCartoonHeroAnimation />
           </div>
         </div>

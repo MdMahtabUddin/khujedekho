@@ -92,7 +92,7 @@ export function Navbar() {
         </div>
 
         {/* Right side navigation items (Exact 5 Controls + Mobile Menu) */}
-        <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 shrink-0">
           {/* Unified Civic & Transit Mega Dropdown */}
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
@@ -405,7 +405,7 @@ export function Navbar() {
           {/* 2. Language Switcher (বাং | EN) */}
           <button
             onClick={toggleLang}
-            className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
+            className="hidden sm:flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
             title="Switch Language / ভাষা পরিবর্তন করুন"
           >
             <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -415,11 +415,13 @@ export function Navbar() {
           {/* 3. Emergency 999 & Hospital Button (Solid Red Button, No Animation) */}
           <Link
             href="/ambulance"
-            className="inline-flex items-center gap-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white px-3.5 py-1.5 text-xs font-bold transition-colors shadow-sm active:scale-95"
+            className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white px-2.5 sm:px-3.5 py-1.5 text-xs font-bold transition-colors shadow-sm active:scale-95 whitespace-nowrap"
             title="জরুরি ৯৯৯, অ্যাম্বুলেন্স ও হাসপাতাল"
           >
             <span>🚨</span>
-            <span>{lang === "bn" ? "জরুরি ৯৯৯ ও হাসপাতাল" : "999 & Emergency"}</span>
+            {/* Mobile: compact label / Laptop+Desktop: full label */}
+            <span className="lg:hidden">{lang === "bn" ? "৯৯৯" : "999"}</span>
+            <span className="hidden lg:inline">{lang === "bn" ? "জরুরি ৯৯৯ ও হাসপাতাল" : "999 & Emergency"}</span>
           </Link>
 
           {/* 5. User / Auth section */}
@@ -484,10 +486,11 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 px-3.5 py-1.5 text-xs font-bold transition-all shadow-xs active:scale-95"
+              aria-label={lang === "bn" ? "লগইন" : "Login"}
+              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 p-2 sm:px-3.5 sm:py-1.5 text-xs font-bold transition-all shadow-xs active:scale-95 whitespace-nowrap"
             >
               <User className="h-3.5 w-3.5" />
-              <span>{lang === "bn" ? "লগইন" : "Login"}</span>
+              <span className="hidden sm:inline">{lang === "bn" ? "লগইন" : "Login"}</span>
             </Link>
           )}
 
@@ -522,6 +525,15 @@ export function Navbar() {
               🚨 ৯৯৯
             </Link>
           </div>
+
+          {/* Language Switcher (mobile only — hidden in top bar on small screens) */}
+          <button
+            onClick={toggleLang}
+            className="sm:hidden w-full flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+          >
+            <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>{lang === "bn" ? "ভাষা: বাংলা | Switch to English" : "Language: English | বাংলায় দেখুন"}</span>
+          </button>
 
           {/* Search Box in Mobile Menu */}
           <form onSubmit={handleSearchSubmit} className="relative">
