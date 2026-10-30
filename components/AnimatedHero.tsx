@@ -55,15 +55,6 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
   // Dynamic Cycling Headline Keyword State
   const [highlightIndex, setHighlightIndex] = useState(0);
-  // Dynamic Cycling Centerpiece Badge State (১০ জায়গায় খোঁজাখুঁজির দিন শেষ! ↔ বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে..)
-  const [badgeSlide, setBadgeSlide] = useState<0 | 1>(0);
-
-  useEffect(() => {
-    const badgeTimer = setInterval(() => {
-      setBadgeSlide((prev) => (prev === 0 ? 1 : 0));
-    }, 4800);
-    return () => clearInterval(badgeTimer);
-  }, []);
 
   const DYNAMIC_HIGHLIGHTS = useMemo(
     () => [
@@ -356,42 +347,24 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center text-left">
           {/* Left Column: Typography, Modes, Search, Trending (7 Cols) */}
           <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-            {/* Peaceful & Ambient Centerpiece Badge: Smooth 1000ms Cross-Dissolve between two messages */}
-            <div className="relative inline-flex items-center min-h-[42px] px-4 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-400/30 text-emerald-100 text-xs sm:text-sm font-semibold shadow-[0_4px_25px_rgba(4,120,87,0.2)] backdrop-blur-md overflow-hidden">
-              {/* Message 1: ✨ ১০ জায়গায় খোঁজাখুঁজির দিন শেষ! */}
-              <div
-                className={`flex items-center gap-2 transition-all duration-1000 ease-in-out ${
-                  badgeSlide === 0
-                    ? "opacity-100 scale-100 blur-0 translate-y-0"
-                    : "opacity-0 scale-[0.98] blur-[1px] translate-y-1 absolute pointer-events-none"
-                }`}
-              >
-                <Sparkles className="h-4 w-4 text-amber-300/90 shrink-0" />
-                <span className="font-extrabold text-amber-200 tracking-wide">
-                  ১০ জায়গায় খোঁজাখুঁজির দিন শেষ!
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-300 bg-emerald-900/60 px-2 py-0.5 rounded-full border border-emerald-500/25">
-                  সব এক প্ল্যাটফর্মে
-                </span>
-              </div>
+            {/* Steady, Peaceful Centerpiece Badge: Serene Ambient Aura (চোখের জন্য আরামদায়ক ও স্থির) */}
+            <div className="relative inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-emerald-950/80 via-[#032a1e]/90 to-emerald-950/80 border border-emerald-400/40 text-white text-xs sm:text-sm font-bold shadow-[0_0_25px_rgba(52,211,153,0.15)] backdrop-blur-xl transition-all duration-700">
+              {/* Soft ambient glow pulse behind badge (Peaceful aura) */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500/10 via-teal-400/15 to-emerald-500/10 blur-sm pointer-events-none" />
 
-              {/* Message 2: 🇧🇩 বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে.. */}
-              <div
-                className={`flex items-center gap-2 transition-all duration-1000 ease-in-out ${
-                  badgeSlide === 1
-                    ? "opacity-100 scale-100 blur-0 translate-y-0"
-                    : "opacity-0 scale-[0.98] blur-[1px] -translate-y-1 absolute pointer-events-none"
-                }`}
-              >
-                <span className="text-base shrink-0">🇧🇩</span>
-                <span className="font-extrabold text-white tracking-wide">
-                  বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ{" "}
-                  <span className="text-emerald-300 font-black underline decoration-emerald-400/40 underline-offset-2">
-                    খুঁজে দেখো-তে..
-                  </span>
+              {/* Bangladesh Flag */}
+              <span className="text-base sm:text-lg shrink-0">🇧🇩</span>
+
+              {/* Steady Text */}
+              <span className="tracking-wide">
+                <span>বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ </span>
+                <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent font-black">
+                  খুঁজে দেখো-তে..
                 </span>
-                <Sparkles className="h-3.5 w-3.5 text-emerald-300/80 shrink-0 ml-0.5" />
-              </div>
+              </span>
+
+              {/* Gentle, soft rotating sparkle (12s smooth rotation) */}
+              <Sparkles className="h-4 w-4 text-amber-300/80 shrink-0 animate-[spin_12s_linear_infinite]" />
             </div>
 
             {/* Semantic Visible H1 Headline with Dynamic Animated Logo */}
@@ -585,27 +558,6 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           {/* Right Column: Cartoon Storytelling Animation (5 Cols) */}
           <div className="lg:col-span-5 w-full">
             <CivicStoryCartoonHeroAnimation />
-          </div>
-        </div>
-
-        {/* Division Telemetry Strip: Live 3 Divisions (28 Districts) & Upcoming 5 Divisions */}
-        <div className="pt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs">
-          {/* Live Divisions Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-950/80 border border-emerald-400/40 px-4 py-1.5 text-emerald-300 font-bold backdrop-blur-md shadow-xs">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
-            </span>
-            <span>ঢাকা, চট্টগ্রাম ও সিলেট বিভাগ লাইভ</span>
-            <span className="text-[10px] bg-emerald-900/90 text-emerald-200 px-2 py-0.5 rounded-full font-black border border-emerald-600/50">
-              ২৮ জেলা
-            </span>
-          </div>
-
-          {/* Upcoming Divisions Badge */}
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900/80 border border-zinc-700/60 px-4 py-1.5 text-zinc-300 text-xs font-semibold backdrop-blur-md">
-            <span className="text-amber-400 font-bold">⏳ শীঘ্রই আসছে:</span>
-            <span className="text-zinc-300">রাজশাহী, খুলনা, বরিশাল, রংপুর ও ময়মনসিংহ</span>
           </div>
         </div>
       </div>

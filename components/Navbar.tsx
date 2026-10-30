@@ -412,24 +412,14 @@ export function Navbar() {
             <span>{lang === "bn" ? "বাং | EN" : "EN | বাং"}</span>
           </button>
 
-          {/* 3. Emergency 999 & Hospital Button (Replaces 'নতুন তথ্য যোগ করুন' as requested) */}
+          {/* 3. Emergency 999 & Hospital Button (Solid Red Button, No Animation) */}
           <Link
             href="/ambulance"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-rose-500/70 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 dark:border-rose-500/50 px-3.5 py-1.5 text-xs font-black transition-all shadow-2xs active:scale-95 animate-pulse"
+            className="inline-flex items-center gap-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white px-3.5 py-1.5 text-xs font-bold transition-colors shadow-sm active:scale-95"
             title="জরুরি ৯৯৯, অ্যাম্বুলেন্স ও হাসপাতাল"
           >
             <span>🚨</span>
             <span>{lang === "bn" ? "জরুরি ৯৯৯ ও হাসপাতাল" : "999 & Emergency"}</span>
-          </Link>
-
-          {/* 4. Save Button (সংরক্ষিত / বুকমার্ক) */}
-          <Link
-            href="/favorites"
-            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/90 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-colors shadow-2xs"
-            title={lang === "bn" ? "সংরক্ষিত তালিকা (Save)" : "Saved Listings"}
-          >
-            <Bookmark className="h-3.5 w-3.5 text-amber-500 fill-amber-500/20" />
-            <span className="hidden md:inline">{lang === "bn" ? "সংরক্ষিত" : "Saved"}</span>
           </Link>
 
           {/* 5. User / Auth section */}
