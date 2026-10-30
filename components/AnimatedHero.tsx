@@ -61,7 +61,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   useEffect(() => {
     const badgeTimer = setInterval(() => {
       setBadgeSlide((prev) => (prev === 0 ? 1 : 0));
-    }, 3400);
+    }, 4800);
     return () => clearInterval(badgeTimer);
   }, []);
 
@@ -356,36 +356,42 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center text-left">
           {/* Left Column: Typography, Modes, Search, Trending (7 Cols) */}
           <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-            {/* Dynamic Cycling Centerpiece Badge: Phase 1: ১০ জায়গায় খোঁজাখুঁজির দিন শেষ! | Phase 2: বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে.. */}
-            <div className="inline-flex items-center min-h-[40px] px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-black shadow-lg shadow-emerald-950/40 backdrop-blur-md">
-              {badgeSlide === 0 ? (
-                <div
-                  key="slide-0"
-                  className="inline-flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-500"
-                >
-                  <Sparkles className="h-4 w-4 text-amber-300 animate-pulse shrink-0" />
-                  <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent font-black tracking-wide">
-                    ১০ জায়গায় খোঁজাখুঁজির দিন শেষ!
+            {/* Peaceful & Ambient Centerpiece Badge: Smooth 1000ms Cross-Dissolve between two messages */}
+            <div className="relative inline-flex items-center min-h-[42px] px-4 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-400/30 text-emerald-100 text-xs sm:text-sm font-semibold shadow-[0_4px_25px_rgba(4,120,87,0.2)] backdrop-blur-md overflow-hidden">
+              {/* Message 1: ✨ ১০ জায়গায় খোঁজাখুঁজির দিন শেষ! */}
+              <div
+                className={`flex items-center gap-2 transition-all duration-1000 ease-in-out ${
+                  badgeSlide === 0
+                    ? "opacity-100 scale-100 blur-0 translate-y-0"
+                    : "opacity-0 scale-[0.98] blur-[1px] translate-y-1 absolute pointer-events-none"
+                }`}
+              >
+                <Sparkles className="h-4 w-4 text-amber-300/90 shrink-0" />
+                <span className="font-extrabold text-amber-200 tracking-wide">
+                  ১০ জায়গায় খোঁজাখুঁজির দিন শেষ!
+                </span>
+                <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-300 bg-emerald-900/60 px-2 py-0.5 rounded-full border border-emerald-500/25">
+                  সব এক প্ল্যাটফর্মে
+                </span>
+              </div>
+
+              {/* Message 2: 🇧🇩 বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে.. */}
+              <div
+                className={`flex items-center gap-2 transition-all duration-1000 ease-in-out ${
+                  badgeSlide === 1
+                    ? "opacity-100 scale-100 blur-0 translate-y-0"
+                    : "opacity-0 scale-[0.98] blur-[1px] -translate-y-1 absolute pointer-events-none"
+                }`}
+              >
+                <span className="text-base shrink-0">🇧🇩</span>
+                <span className="font-extrabold text-white tracking-wide">
+                  বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ{" "}
+                  <span className="text-emerald-300 font-black underline decoration-emerald-400/40 underline-offset-2">
+                    খুঁজে দেখো-তে..
                   </span>
-                  <span className="text-[10px] bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-full border border-amber-300/30 font-bold">
-                    সব এক প্ল্যাটফর্মে
-                  </span>
-                </div>
-              ) : (
-                <div
-                  key="slide-1"
-                  className="inline-flex items-center gap-2 animate-in fade-in slide-in-from-top-2 duration-500"
-                >
-                  <span className="text-base shrink-0">🇧🇩</span>
-                  <span className="tracking-wide text-white font-black">
-                    বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ{" "}
-                    <span className="text-emerald-300 font-extrabold underline decoration-emerald-400/50 underline-offset-2">
-                      খুঁজে দেখো-তে..
-                    </span>
-                  </span>
-                  <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse ml-0.5" />
-                </div>
-              )}
+                </span>
+                <Sparkles className="h-3.5 w-3.5 text-emerald-300/80 shrink-0 ml-0.5" />
+              </div>
             </div>
 
             {/* Semantic Visible H1 Headline with Dynamic Animated Logo */}
