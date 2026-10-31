@@ -8,6 +8,7 @@ import { useLanguage } from "@/components/LanguageContext";
 import { useUserLocation } from "@/components/LocationContext";
 import { BusinessCard } from "@/components/BusinessCard";
 import { AnimatedHero } from "@/components/AnimatedHero";
+import { DhakaLiveAlertTicker } from "@/components/DhakaLiveAlertTicker";
 import { TodayMarketScheduleSection } from "@/components/TodayMarketScheduleSection";
 import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
 import { HealthcarePricingSection } from "@/components/HealthcarePricingSection";
@@ -777,7 +778,13 @@ export default function HomePage() {
     <div className={`flex flex-col transition-colors duration-500 ${
       isNightMode ? "bg-zinc-950 text-zinc-100" : ""
     }`}>
-      {/* 1. CLEAN HERO SECTION & SMART SEARCH */}
+      {/* 1. NATIONAL EMERGENCY & TOLL-FREE HELPLINE SCROLLING ALERT TICKER */}
+      <DhakaLiveAlertTicker
+        isNightMode={isNightMode}
+        onToggleNightMode={(active) => setIsNightMode(active)}
+      />
+
+      {/* 2. CLEAN HERO SECTION & SMART SEARCH */}
       <AnimatedHero stats={{ ...stats, total: displayTotal, openNow: openNowCount }} />
 
       {/* Main Page Content Sections with Proper Spacing */}
