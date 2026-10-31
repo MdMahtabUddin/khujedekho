@@ -70,12 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/sports`,
-      lastModified: now,
-      changeFrequency: "hourly",
-      priority: 0.92,
-    },
-    {
       url: `${baseUrl}/hospitals`,
       lastModified: now,
       changeFrequency: "daily",

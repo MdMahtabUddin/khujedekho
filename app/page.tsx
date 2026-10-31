@@ -37,6 +37,10 @@ import {
   Calendar,
   Moon,
   UtensilsCrossed,
+  ChevronDown,
+  HelpCircle,
+  Bus,
+  Zap,
 } from "lucide-react";
 import {
   getDhakaDayInfo,
@@ -582,6 +586,7 @@ export default function HomePage() {
   type HomeMainTab = "transit" | "markets" | "health" | "directory" | "bajaar" | "jobs";
   const [activeHomeTab, setActiveHomeTab] = useState<HomeMainTab>("transit");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [faqCategory, setFaqCategory] = useState<string>("all");
   const [loading, setLoading] = useState(false);
   const [isNightMode, setIsNightMode] = useState(false);
   const [stats, setStats] = useState({
@@ -1252,44 +1257,8 @@ export default function HomePage() {
           </div>
         </section>
 
-      {/* 9. COMMUNITY CALLOUT BANNER */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-4">
-        <div className="rounded-3xl bg-gradient-to-r from-emerald-800 to-teal-900 p-8 sm:p-10 text-white shadow-xl relative overflow-hidden">
-          <div className="relative z-10 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-emerald-100 backdrop-blur-md mb-3">
-              <Users className="h-3.5 w-3.5" />
-              <span>{lang === "bn" ? "কমিউনিটি চালিত প্ল্যাটফর্ম" : "Community Driven"}</span>
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
-              {lang === "bn"
-                ? "দোকান বা প্রতিষ্ঠান খোলা কিনা জানিয়ে সবাইকে সাহায্য করুন!"
-                : "Confirm whether a place is open & help your community!"}
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-              {lang === "bn"
-                ? "শুক্রবার, ঈদের বন্ধ বা সরকারি ছুটির দিনে খোলার সঠিক তথ্য জানিয়ে সবার সময় বাঁচান।"
-                : "Help people avoid unnecessary trips during Fridays, Eid holidays, and special events with one-click community confirmation."}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/search"
-                className="rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-emerald-950 shadow-md hover:bg-emerald-50 active:scale-95 transition-all"
-              >
-                {lang === "bn" ? "যাচাই শুরু করুন" : "Start Verifying"}
-              </Link>
-              <Link
-                href="/add-business"
-                className="rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-xs font-bold text-white hover:bg-white/20 active:scale-95 transition-all"
-              >
-                {t.suggestBusiness}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. HIGH-RANKING SEO FAQ & CIVIC ASSISTANCE SECTION (GOOGLE RICH SNIPPETS) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10">
+      {/* 9. HIGH-RANKING SEO FAQ & CIVIC ASSISTANCE SECTION (INTERNATIONAL STANDARD) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-12">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -1349,103 +1318,192 @@ export default function HomePage() {
             })
           }}
         />
-        <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-6">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-emerald-600" />
-            <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white">
-              {lang === "bn"
-                ? "সাধারণ প্রশ্নোত্তর — বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক সেবা"
-                : "Frequently Asked Questions — Bangladesh Civic & Transit"}
-            </h2>
+
+        <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 sm:p-10 dark:border-zinc-800/90 dark:bg-zinc-900/90 shadow-sm relative overflow-hidden backdrop-blur-xl">
+          {/* Subtle Ambient Glow */}
+          <div className="absolute top-0 right-0 -mr-20 -mt-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+
+          {/* Section Header */}
+          <div className="relative z-10 space-y-4 mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-black text-emerald-700 dark:text-emerald-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "নাগরিক প্রশ্নোত্তর ও সহায়তা গাইড" : "Civic Assistance & FAQ"}</span>
+            </div>
+
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+                  {lang === "bn"
+                    ? "সাধারণ প্রশ্নোত্তর — বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক সেবা"
+                    : "Frequently Asked Questions — Bangladesh Civic & Transit"}
+                </h2>
+                <p className="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                  {lang === "bn"
+                    ? "গণপরিবহন, লোডশেডিং, জরুরি স্বাস্থ্য ও নাগরিক সেবার সাধারণ প্রশ্নের তাৎক্ষণিক ভেরিফায়েড উত্তর"
+                    : "Instant answers & official guidance on transit, power cuts, emergency health, and public services"}
+                </p>
+              </div>
+
+              {/* Category Filter Pills */}
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {[
+                  { id: "all", labelBn: "সব প্রশ্ন (১০)", labelEn: "All (10)" },
+                  { id: "transit", labelBn: "🚌 ট্রানজিট", labelEn: "Transit" },
+                  { id: "utility", labelBn: "⚡ বিদ্যুৎ ও বাজার", labelEn: "Utilities" },
+                  { id: "civic", labelBn: "🏥 স্বাস্থ্য ও সেবা", labelEn: "Civic & Health" },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setFaqCategory(tab.id);
+                      setOpenFaqIndex(null);
+                    }}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      faqCategory === tab.id
+                        ? "bg-emerald-600 text-white shadow-xs"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                    }`}
+                  >
+                    {lang === "bn" ? tab.labelBn : tab.labelEn}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-3">
+          {/* Accordion Questions List */}
+          <div className="relative z-10 space-y-3">
             {[
               {
+                id: "faq-bus",
+                category: "transit",
                 q: "🚌 ঢাকা বাসের রুট ও স্টপেজ তালিকা কীভাবে দেখব?",
                 a: "KhujeDekho-র বাস ও টোল হাবে ঢাকার প্রতিটি লোকাল ও সিটিং বাসের পূর্ণাঙ্গ স্টপেজ, লাইভ বাস ট্র্যাকিং, বিআরটিএ সরকারি ভাড়া তালিকা এবং শিক্ষার্থীদের ৫০% হাফ পাসের নিয়মাবলী রয়েছে।",
                 link: "/buses",
                 linkText: "বাস ও টোল হাব"
               },
               {
+                id: "faq-train",
+                category: "transit",
                 q: "🚆 বাংলাদেশ ট্রেনের সময়সূচি ও টিকিট কীভাবে জানব?",
                 a: "ট্রেন সার্ভিস পেইজে বাংলাদেশ রেলওয়ের ঢাকা-কক্সবাজার, চট্টগ্রাম, সিলেট, রাজশাহী রুটের সকল আন্তঃনগর ট্রেনের সময়সূচি, টিকিট প্রাপ্যতা ও লাইভ রানিং স্ট্যাটাস দেখুন।",
                 link: "/trains",
                 linkText: "ট্রেন সার্ভিস"
               },
               {
+                id: "faq-electricity",
+                category: "utility",
                 q: "⚡ আজকের লোডশেডিং শিডিউল ও বিদ্যুৎ অভিযোগ নম্বর কী?",
                 a: "লাইভ বিদ্যুৎ পেইজে ডেসকো (১৬১২০), ডিপিডিসি (১৬১১৬), নেসকো ও পল্লী বিদ্যুৎ আরইবি (১৬৬১৬)-এর লাইভ লোডশেডিং শিডিউল ও সরাসরি অভিযোগ কেন্দ্র পাওয়া যায়।",
                 link: "/electricity",
                 linkText: "লাইভ বিদ্যুৎ"
               },
               {
+                id: "faq-tcb",
+                category: "utility",
                 q: "🛒 টিসিবি ন্যায্যমূল্যের ট্রাক আজ কোথায় বসবে?",
                 a: "টিসিবি ট্রাক সেল পেইজে ঢাকা ও বিভাগীয় শহরের আজকের ট্রাকের সঠিক লোকেশন এবং সয়াবিন তেল, চিনি, মসুর ডাল ও চালের সরকারি ন্যায্যমূল্য তালিকা আপডেট থাকে।",
                 link: "/tcb-trucks",
                 linkText: "টিসিবি ট্রাক সেল"
               },
               {
+                id: "faq-hospital",
+                category: "civic",
                 q: "🏥 ঢাকা, চট্টগ্রাম ও সিলেটের জরুরি হাসপাতাল কোথায় পাব?",
                 a: "জরুরি হাসপাতাল ডিরেক্টরিতে ঢাকা মেডিকেল, স্কয়ার, এভারকেয়ার সহ ৫০০+ সরকারি-বেসরকারি হাসপাতাল, আইসিইউ ও ২৪/৭ ফার্মেসির সরাসরি ফোন নম্বর রয়েছে।",
                 link: "/hospitals",
                 linkText: "জরুরি হাসপাতাল"
               },
               {
+                id: "faq-market",
+                category: "utility",
                 q: "🛍️ ঢাকার কোন মার্কেট কোন দিন বন্ধ থাকে?",
                 a: "মার্কেট ছুটির তালিকা পেইজে নিউ মার্কেট, গাউছিয়া, বসুন্ধরা সিটি ও যমুনা ফিউচার পার্কের সাপ্তাহিক পূর্ণ ও অর্ধদিবস ছুটির তালিকা দেওয়া রয়েছে।",
                 link: "/market-holidays",
                 linkText: "মার্কেট ছুটির তালিকা"
               },
               {
+                id: "faq-fuel",
+                category: "utility",
                 q: "⛽ আজকের জ্বালানি তেলের দাম ও সিএনজি পাম্প খোলার সময় কত?",
                 a: "জ্বালানি তেল পেইজে বিপিসি নির্ধারিত বর্তমান অকটেন (৳১২৫/লিটার), পেট্রোল (৳১২১/লিটার), ডিজেল ও ১২ কেজি এলপিজি রেট এবং প্রতিদিন বিকেল ৫টা থেকে রাত ১১টা পর্যন্ত সিএনজি রেশনিং লাইভ স্ট্যাটাস দেখুন।",
                 link: "/fuel-cng",
                 linkText: "জ্বালানি ও সিএনজি ট্র্যাকার"
               },
               {
+                id: "faq-police",
+                category: "civic",
                 q: "👮 অনলাইনে কীভাবে ঘরে বসে জিডি ও পুলিশ ক্লিয়ারেন্স আবেদন করব?",
                 a: "নাগরিক পুলিশ সেবা পেইজে এনআইডি ও সেলফি দিয়ে ঘরে বসে ৩ মিনিটে অনলাইন জিডি, থানায় মামলা/এফআইআরের নাগরিক অধিকার এবং পাসপোর্টের জন্য ৫০০ টাকা চালানে পুলিশ ক্লিয়ারেন্স সার্টিফিকেট পাওয়ার নিয়মাবলী রয়েছে।",
                 link: "/police-services",
                 linkText: "অনলাইন জিডি ও পুলিশ সেবা"
               },
               {
+                id: "faq-postcode",
+                category: "civic",
                 q: "📮 বাংলাদেশের যেকোনো থানা বা এলাকার পোস্ট কোড কীভাবে জানব?",
                 a: "পোস্ট কোড ডিরেক্টরি পেইজে ঢাকা (১০০০), ধানমন্ডি (১২০৫), চট্টগ্রাম, সিলেট সহ ৬৪ জেলার সকল প্রধান পোস্ট অফিসের ৪ ডিজিটের কোড ১ ক্লিকে কপি করুন এবং সাধারণ ও রেজিস্ট্রি চিঠির সরকারি ডাক মাশুল দেখুন।",
                 link: "/post-codes",
                 linkText: "পোস্ট কোড ডিরেক্টরি"
               },
               {
+                id: "faq-brta",
+                category: "transit",
                 q: "🚗 বিআরটিএ লার্নার ও স্মার্ট কার্ড ড্রাইভিং লাইসেন্স সরকারি ফি কত?",
                 a: "বিআরটিএ নির্দেশিকা পেইজে ঘরে বসে অনলাইনে লার্নার আবেদন (bsp.brta.gov.bd), অপেশাদার স্মার্ট কার্ড লাইসেন্স ফি (৳৫,১৫১), মোটরযান রেজিস্ট্রেশন ও ট্যাক্স টোকেন চার্ট এবং ট্রাফিক সাইন গাইড দেওয়া রয়েছে।",
                 link: "/brta-guide",
                 linkText: "বিআরটিএ ও ড্রাইভিং লাইসেন্স"
               }
-            ].map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-850/60 overflow-hidden transition-all"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between p-4 text-left font-black text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 hover:text-emerald-600 transition-colors cursor-pointer"
+            ]
+              .filter((item) => faqCategory === "all" || item.category === faqCategory)
+              .map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div
+                    key={faq.id}
+                    className={`group rounded-2xl border transition-all duration-300 overflow-hidden ${
+                      isOpen
+                        ? "border-emerald-500/50 bg-gradient-to-r from-emerald-500/[0.04] via-teal-500/[0.02] to-transparent ring-2 ring-emerald-500/20 shadow-md"
+                        : "border-zinc-200/90 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-850/50 hover:border-emerald-500/40 hover:bg-white dark:hover:bg-zinc-850"
+                    }`}
                   >
-                    <span>{faq.q}</span>
-                    <span className="text-zinc-400 text-xs">{isOpen ? "▲" : "▼"}</span>
-                  </button>
-                  {isOpen && (
-                    <div className="px-4 pb-4 pt-1 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed border-t border-zinc-100 dark:border-zinc-800 animate-in fade-in duration-150">
-                      <p>
-                        {faq.a} <Link href={faq.link} className="text-emerald-600 font-bold underline ml-1">({faq.linkText} দেখুন)</Link>
-                      </p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className="w-full flex items-center justify-between p-4 sm:p-5 text-left transition-colors cursor-pointer gap-3"
+                    >
+                      <span className="font-black text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                        {faq.q}
+                      </span>
+                      <span
+                        className={`h-7 w-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          isOpen
+                            ? "rotate-180 bg-emerald-600 text-white shadow-xs"
+                            : "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-950/40 group-hover:text-emerald-600"
+                        }`}
+                      >
+                        <ChevronDown className="h-4 w-4" />
+                      </span>
+                    </button>
+
+                    {isOpen && (
+                      <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-300 leading-relaxed border-t border-zinc-100 dark:border-zinc-800/60 animate-in fade-in duration-200 space-y-3">
+                        <p className="pt-3">{faq.a}</p>
+                        <div>
+                          <Link
+                            href={faq.link}
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-1.5 shadow-xs transition-all active:scale-95"
+                          >
+                            <span>{faq.linkText} সরাসরি দেখুন</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
           </div>
         </div>
       </section>
