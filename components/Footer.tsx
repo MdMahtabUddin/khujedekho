@@ -7,6 +7,7 @@ import { Logo } from "./Logo";
 import { useCivicTheme } from "./CivicThemeContext";
 import {
   ShieldCheck,
+  ShieldAlert,
   PhoneCall,
   Train,
   Bus,
@@ -237,6 +238,7 @@ export function Footer() {
                 { label: "রক্তদাতা ও আইসিইউ বেড", href: "/blood", icon: HeartPulse, badge: "জরুরি" },
                 { label: "২৪/৭ অ্যাম্বুলেন্স ডিরেক্টরি", href: "/ambulance", icon: Siren },
                 { label: "পাসপোর্ট ও সরকারি ফি তালিকা", href: "/gov-services", icon: FileText },
+                { label: "অনলাইন জিডি ও পুলিশ সেবা", href: "/police-services", icon: ShieldAlert, badge: "নতুন" },
                 { label: "রাত জাগা ঢাকা (২৪ ঘণ্টা)", href: "/search?openNow=true", icon: Moon },
                 { label: "২৪ ঘণ্টা খোলা মডেল ফার্মেসি", href: "/search?category=pharmacy", icon: Pill },
                 { label: "জাতীয় হেল্পলাইন ৯৯৯", href: "tel:999", icon: Siren, isCall: true },

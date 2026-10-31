@@ -2,7 +2,7 @@
 // Covering all districts of Dhaka, Chattogram and Sylhet Divisions
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import {
@@ -41,6 +41,25 @@ export default function SpecializedHospitalsPage() {
   const [selectedDivision, setSelectedDivision] = useState<"all" | "dhaka" | "chattogram" | "sylhet">("all");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>("all");
+  const [telemetry, setTelemetry] = useState<any>(null);
+
+  // Live health telemetry & OPD counter sync
+  useEffect(() => {
+    async function loadTelemetry() {
+      try {
+        const res = await fetch("/api/health-telemetry");
+        if (res.ok) {
+          const data = await res.json();
+          setTelemetry(data);
+        }
+      } catch (e) {
+        console.warn("Telemetry fetch error:", e);
+      }
+    }
+    loadTelemetry();
+    const interval = setInterval(loadTelemetry, 30000); // 30 sec live update
+    return () => clearInterval(interval);
+  }, []);
 
   // Get dynamic district list based on selected division
   const availableDistricts = useMemo(() => {
@@ -164,6 +183,61 @@ export default function SpecializedHospitalsPage() {
             <span className="bg-white/10 px-3 py-1 rounded-full">✓ ২৪ ঘণ্টা জরুরি বিভাগ, ট্রমা ও ওটি সেবা</span>
             <span className="bg-white/10 px-3 py-1 rounded-full">✓ সরকারি আইসিইউ, সেন্ট্রাল অক্সিজেন ও ব্লাড ব্যাংক</span>
           </div>
+        </div>
+      </div>
+
+      {/* Real-Time Live OPD Counter & Emergency Telemetry Bar */}
+      <div className="mx-auto max-w-7xl rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-zinc-900 p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span className="relative flex h-3 w-3 shrink-0">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-600" />
+          </span>
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+                {telemetry?.opd?.statusTextBn || "ওপিডি কাউন্টার সময়: সকাল ৮:০০ - দুপুর ২:৩০ (১০ টাকায় টিকিট) • জরুরি বিভাগ ২৪ ঘণ্টা খোলা"}
+              </span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
+                {telemetry?.currentTimeBstBn || "লাইভ সময়"}
+              </span>
+            </div>
+            <p className="text-[11px] text-zinc-500 mt-0.5">
+              {telemetry?.opd?.nextChangeBn || "সকাল ৮:০০ থেকে দুপুর ২:৩০ পর্যন্ত বহির্বিভাগে সরকারি টিকিট পাওয়া যায়।"}
+            </p>
+          </div>
+        </div>
+
+        {/* 1-Tap Emergency Hotlines */}
+        <div className="flex items-center gap-2 flex-wrap shrink-0">
+          <a
+            href="tel:16263"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs active:scale-95 transition-all"
+            title="স্বাস্থ্য বাতায়ন ১৬২৬৩ - ফ্রি ডাক্তার পরামর্শ"
+          >
+            <PhoneCall className="h-3.5 w-3.5" />
+            <span>স্বাস্থ্য বাতায়ন ১৬২৬৩</span>
+          </a>
+          <a
+            href="tel:999"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-xs active:scale-95 transition-all"
+            title="জাতীয় জরুরি সেবা ৯৯৯"
+          >
+            <Siren className="h-3.5 w-3.5" />
+            <span>জরুরি ৯৯৯</span>
+          </a>
+          <Link
+            href="/ambulance"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors"
+          >
+            <span>🚑 অ্যাম্বুলেন্স</span>
+          </Link>
+          <Link
+            href="/blood"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors"
+          >
+            <span>🩸 ব্লাড ব্যাংক</span>
+          </Link>
         </div>
       </div>
 

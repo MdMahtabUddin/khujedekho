@@ -1,7 +1,7 @@
 // app/blood/page.tsx - Emergency Blood Bank, Donor Directory & Live Patient Blood Request Board
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { EMERGENCY_BLOOD_BANKS, BloodBank } from "@/lib/extraCivicData";
@@ -39,6 +39,40 @@ export default function BloodBankPage() {
   const [search, setSearch] = useState("");
   const [selectedGroup, setSelectedGroup] = useState<string>("ALL");
   const [showRequestModal, setShowRequestModal] = useState<boolean>(false);
+  const [telemetry, setTelemetry] = useState<any>(null);
+
+  // Live health telemetry sync
+  useEffect(() => {
+    async function loadTelemetry() {
+      try {
+        const res = await fetch("/api/health-telemetry");
+        if (res.ok) {
+          const data = await res.json();
+          setTelemetry(data);
+        }
+      } catch (e) {
+        console.warn("Telemetry error:", e);
+      }
+    }
+    loadTelemetry();
+    const timer = setInterval(loadTelemetry, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Restore saved blood requests from localStorage
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("khujedekho_blood_requests");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setBloodRequests(parsed);
+        }
+      }
+    } catch (e) {
+      // ignore
+    }
+  }, []);
 
   // Live Emergency Blood Requests state
   const [bloodRequests, setBloodRequests] = useState<BloodRequest[]>([
@@ -107,7 +141,11 @@ export default function BloodBankPage() {
       isUrgent: true,
     };
 
-    setBloodRequests([newReq, ...bloodRequests]);
+    const updated = [newReq, ...bloodRequests];
+    setBloodRequests(updated);
+    try {
+      localStorage.setItem("khujedekho_blood_requests", JSON.stringify(updated));
+    } catch (e) {}
     setShowRequestModal(false);
     // Reset
     setNewPatientName("");
@@ -187,6 +225,73 @@ export default function BloodBankPage() {
         </div>
       </div>
 
+
+      {/* 24/7 Verified Blood Centers Quick Dial Strip */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-zinc-900 p-4 shadow-xs space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600" />
+              </span>
+              <span className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+                কেন্দ্রীয় ভেরিফায়েড ২৪/৭ ব্লাড ব্যাংক ও হটলাইন
+              </span>
+            </div>
+            <span className="text-[11px] font-mono text-zinc-400">
+              {telemetry?.currentTimeBstBn || "২৪ ঘণ্টা লাইভ"} • {telemetry?.blood?.lastVerifiedBn || "যাচাইকৃত ডাটা"}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
+            <a
+              href="tel:01714010869"
+              className="p-2.5 rounded-xl border border-rose-200/80 bg-rose-50/50 hover:bg-rose-100 dark:border-rose-900/40 dark:bg-rose-950/20 text-rose-950 dark:text-rose-200 space-y-0.5 transition-colors"
+            >
+              <span className="font-black block truncate text-[11px]">কোয়ান্টাম ল্যাব (শান্তিনগর)</span>
+              <span className="font-mono text-rose-700 dark:text-rose-400 font-bold text-[11px] block">01714-010869</span>
+              <span className="text-[10px] text-zinc-500 block">২৪ ঘণ্টা প্লাটিলেট ও রক্ত</span>
+            </a>
+
+            <a
+              href="tel:01811458524"
+              className="p-2.5 rounded-xl border border-rose-200/80 bg-rose-50/50 hover:bg-rose-100 dark:border-rose-900/40 dark:bg-rose-950/20 text-rose-950 dark:text-rose-200 space-y-0.5 transition-colors"
+            >
+              <span className="font-black block truncate text-[11px]">রেড ক্রিসেন্ট ব্লাড সেন্টার</span>
+              <span className="font-mono text-rose-700 dark:text-rose-400 font-bold text-[11px] block">01811-458524</span>
+              <span className="text-[10px] text-zinc-500 block">মোহাম্মদপুর • ২৪ ঘণ্টা</span>
+            </a>
+
+            <a
+              href="tel:01713398386"
+              className="p-2.5 rounded-xl border border-blue-200/80 bg-blue-50/50 hover:bg-blue-100 dark:border-blue-900/40 dark:bg-blue-950/20 text-blue-950 dark:text-blue-200 space-y-0.5 transition-colors"
+            >
+              <span className="font-black block truncate text-[11px]">পুলিশ ব্লাড ব্যাংক</span>
+              <span className="font-mono text-blue-700 dark:text-blue-400 font-bold text-[11px] block">01713-398386</span>
+              <span className="text-[10px] text-zinc-500 block">রাজারবাগ হাসপাতাল</span>
+            </a>
+
+            <a
+              href="tel:01819284851"
+              className="p-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/50 hover:bg-emerald-100 dark:border-emerald-900/40 dark:bg-emerald-950/20 text-emerald-950 dark:text-emerald-200 space-y-0.5 transition-colors"
+            >
+              <span className="font-black block truncate text-[11px]">সন্ধানী কেন্দ্রীয় অফিস</span>
+              <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold text-[11px] block">01819-284851</span>
+              <span className="text-[10px] text-zinc-500 block">ডিএমসিএইচ ক্যাম্পাস</span>
+            </a>
+
+            <a
+              href="tel:01534982674"
+              className="p-2.5 rounded-xl border border-teal-200/80 bg-teal-50/50 hover:bg-teal-100 dark:border-teal-900/40 dark:bg-teal-950/20 text-teal-950 dark:text-teal-200 space-y-0.5 transition-colors"
+            >
+              <span className="font-black block truncate text-[11px]">বাঁধন (ঢাবি টিএসসি)</span>
+              <span className="font-mono text-teal-700 dark:text-teal-400 font-bold text-[11px] block">01534-982674</span>
+              <span className="text-[10px] text-zinc-500 block">স্বেচ্ছাসেবী ডোনার নেটওয়ার্ক</span>
+            </a>
+          </div>
+        </div>
+      </div>
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* ============================================================== */}
         {/* 1. LIVE URGENT PATIENT BLOOD REQUESTS BOARD */}

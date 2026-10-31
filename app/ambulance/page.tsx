@@ -1,7 +1,7 @@
 // app/ambulance/page.tsx - Emergency Ambulance Live Readiness, One-Tap Dispatch & Proximity Directory
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { LIVE_AMBULANCE_FLEET, LiveAmbulanceUnit } from "@/lib/ambulanceLiveTracking";
@@ -27,6 +27,25 @@ export default function AmbulancePage() {
   const [search, setSearch] = useState("");
   const [selectedDivision, setSelectedDivision] = useState<string>("ALL");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [telemetry, setTelemetry] = useState<any>(null);
+
+  // Live ambulance dispatcher telemetry sync
+  useEffect(() => {
+    async function loadTelemetry() {
+      try {
+        const res = await fetch("/api/health-telemetry");
+        if (res.ok) {
+          const data = await res.json();
+          setTelemetry(data);
+        }
+      } catch (e) {
+        console.warn("Telemetry error:", e);
+      }
+    }
+    loadTelemetry();
+    const timer = setInterval(loadTelemetry, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   const filtered = LIVE_AMBULANCE_FLEET.filter((a) => {
     const matchesDiv =
@@ -166,6 +185,102 @@ export default function AmbulancePage() {
       </div>
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        {/* Official 24/7 Verified Dispatchers Banner */}
+        <div className="rounded-3xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-zinc-900 p-5 shadow-xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-600" />
+              </span>
+              <h2 className="text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-100">
+                কেন্দ্রীয় ভেরিফায়েড অ্যাম্বুলেন্স কন্ট্রোল রুম ও সরকারি সাশ্রয়ী সেবা
+              </h2>
+            </div>
+            <span className="text-[11px] font-mono text-zinc-400">
+              {telemetry?.currentTimeBstBn || "লাইভ রেসপন্স"} • {telemetry?.ambulance?.emergencyReadiness || "সারাদেশে ২৪/৭ সক্রিয়"}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <a
+              href="tel:999"
+              className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 text-rose-950 dark:text-rose-200 space-y-1 hover:border-rose-400 transition-colors"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-black text-xs">জাতীয় জরুরি সেবা</span>
+                <span className="bg-rose-600 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">টোল-ফ্রি</span>
+              </div>
+              <span className="font-mono text-base font-black text-rose-700 dark:text-rose-400 block">৯৯৯</span>
+              <p className="text-[10px] text-zinc-500">পুলিশ ও ফায়ার সার্ভিস সেন্ট্রাল ডিসপ্যাচ</p>
+            </a>
+
+            <a
+              href="tel:102"
+              className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 text-amber-950 dark:text-amber-200 space-y-1 hover:border-amber-400 transition-colors"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-black text-xs">ফায়ার সার্ভিস অ্যাম্বুলেন্স</span>
+                <span className="bg-amber-600 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">সরকারি রেট</span>
+              </div>
+              <span className="font-mono text-base font-black text-amber-700 dark:text-amber-400 block">১০২ / ০২-২২৩৩৫৫৫৫৫</span>
+              <p className="text-[10px] text-zinc-500">ঢাকা শহরের ভেতর মাত্র ৳৩০০ - ৳৫০০</p>
+            </a>
+
+            <a
+              href="tel:0258154144"
+              className="p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 text-blue-950 dark:text-blue-200 space-y-1 hover:border-blue-400 transition-colors"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-black text-xs">রেড ক্রিসেন্ট ব্লাড ও আইসিইউ</span>
+                <span className="bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">২৪ ঘণ্টা</span>
+              </div>
+              <span className="font-mono text-base font-black text-blue-700 dark:text-blue-400 block">০২-৫৮১৫৪১৪৪ / ০১৮১৯-১১৪৮৮৮</span>
+              <p className="text-[10px] text-zinc-500">অক্সিজেন ও লাইফ সাপোর্ট এসি অ্যাম্বুলেন্স</p>
+            </a>
+
+            <a
+              href="tel:029336651"
+              className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 text-emerald-950 dark:text-emerald-200 space-y-1 hover:border-emerald-400 transition-colors"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-black text-xs">আঞ্জুমান মফিদুল ইসলাম</span>
+                <span className="bg-emerald-600 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">ফ্রি ও সাশ্রয়ী</span>
+              </div>
+              <span className="font-mono text-base font-black text-emerald-700 dark:text-emerald-400 block">০২-৯৩৩৬৬৫১ / ০২-৯৩৩৭২৫২</span>
+              <p className="text-[10px] text-zinc-500">দরিদ্র ও সাধারণ মানুষের জরুরি অ্যাম্বুলেন্স</p>
+            </a>
+          </div>
+
+          {/* Transparent Ambulance Fares Matrix */}
+          <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
+            <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 block mb-2">
+              💡 স্বচ্ছ ভাড়ার তালিকা (জরুরি মুহূর্তে অতিরিক্ত ভাড়া থেকে বাঁচতে জেনে নিন):
+            </span>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
+              <div className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <span className="text-zinc-500 text-[10px] block">বেসিক নন-এসি</span>
+                <span className="font-mono font-bold text-zinc-900 dark:text-white">৳১,৫০০ – ৳২,০০০</span>
+              </div>
+              <div className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <span className="text-zinc-500 text-[10px] block">স্ট্যান্ডার্ড এসি</span>
+                <span className="font-mono font-bold text-zinc-900 dark:text-white">৳২,০০০ – ৳৩,৫০০</span>
+              </div>
+              <div className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <span className="text-zinc-500 text-[10px] block">আইসিইউ ভেন্টিলেটর</span>
+                <span className="font-mono font-bold text-rose-600 dark:text-rose-400">৳৮,০০০ – ৳১২,০০০</span>
+              </div>
+              <div className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <span className="text-zinc-500 text-[10px] block">লাশবাহী ফ্রিজিং</span>
+                <span className="font-mono font-bold text-zinc-900 dark:text-white">৳৩,০০০ – ৳৪,৫০০</span>
+              </div>
+              <div className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 col-span-2 sm:col-span-1">
+                <span className="text-zinc-500 text-[10px] block">এয়ার অ্যাম্বুলেন্স</span>
+                <span className="font-mono font-bold text-blue-600 dark:text-blue-400">৳১.২ – ১.৮ লাখ</span>
+              </div>
+            </div>
+          </div>
+        </div>
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-zinc-500">
             বর্তমানে মোট {filtered.length}টি রেডি অ্যাম্বুলেন্স ইউনিট তালিকাভুক্ত

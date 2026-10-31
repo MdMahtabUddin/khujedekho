@@ -308,6 +308,19 @@ export function Navbar() {
                           </div>
                         </Link>
                       </li>
+                      <li>
+                        <Link
+                          href="/police-services"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-blue-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-blue-700 transition-colors"
+                        >
+                          <ShieldAlert className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "অনলাইন জিডি ও পুলিশ সেবা" : "Online GD & Police"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "জিডি, মামলা ও ভেরিফিকেশন" : "GD, FIR & Police Clearance"}</span>
+                          </div>
+                        </Link>
+                      </li>
                     </ul>
                   </div>
 
@@ -684,6 +697,14 @@ export function Navbar() {
               >
                 <FileText className="h-4 w-4 text-emerald-600 shrink-0" />
                 <span className="truncate">{lang === "bn" ? "পাসপোর্ট ও এনআইডি ফি" : "Govt Fees"}</span>
+              </Link>
+              <Link
+                href="/police-services"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/50 p-2.5 text-blue-950 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-200"
+              >
+                <ShieldAlert className="h-4 w-4 text-blue-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "অনলাইন জিডি ও পুলিশ সেবা" : "Online GD & Police"}</span>
               </Link>
             </div>
           </div>
