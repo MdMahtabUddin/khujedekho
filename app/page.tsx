@@ -14,7 +14,6 @@ import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
 import { HealthcarePricingSection } from "@/components/HealthcarePricingSection";
 import { AmbulanceDispatchSection } from "@/components/AmbulanceDispatchSection";
 import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools";
-import { PublicReactionSection } from "@/components/PublicReactionSection";
 import {
   Search,
   MapPin,
@@ -1252,9 +1251,6 @@ export default function HomePage() {
             )}
           </div>
         </section>
-
-        {/* 8. PUBLIC REACTION & BEST OF THE CITY SECTION */}
-      <PublicReactionSection />
 
       {/* 9. COMMUNITY CALLOUT BANNER */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-4">

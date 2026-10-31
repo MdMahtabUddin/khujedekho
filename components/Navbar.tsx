@@ -95,26 +95,8 @@ export function Navbar() {
           <Logo size="md" />
         </div>
 
-        {/* Right side navigation items (Exact 5 Controls + Mobile Menu) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0">
-          {/* International Standard: জনতার রায় — শহরের সেরা (Desktop + Mobile Pill) */}
-          <Link
-            href="/#best-of-city"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-amber-400/25 to-orange-500/15 hover:from-amber-500/25 hover:to-orange-500/25 border border-amber-400/50 hover:border-amber-400 px-2.5 sm:px-3 py-1.5 text-xs font-black text-amber-900 dark:text-amber-200 transition-all shadow-xs active:scale-95 whitespace-nowrap"
-            title="জনতার রায় — শহরের সেরা প্রতিষ্ঠান নির্বাচন করুন"
-          >
-            <Trophy className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 animate-bounce" />
-            <span className="hidden md:inline">
-              {lang === "bn" ? "জনতার রায়: শহরের সেরা" : "People's Choice"}
-            </span>
-            <span className="md:hidden">
-              {lang === "bn" ? "জনতার রায়" : "Polls"}
-            </span>
-            <span className="text-[9px] font-black uppercase bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.2 rounded-full shadow-2xs">
-              LIVE
-            </span>
-          </Link>
-
+        {/* Right side navigation items */}
+        <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0">
           {/* Unified Civic & Transit Mega Dropdown */}
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
@@ -476,101 +458,110 @@ export function Navbar() {
             )}
           </div>
 
-          {/* 2. Language Switcher (Perfect Placement: Desktop & Mobile Pill) */}
-          <button
-            onClick={toggleLang}
-            className="inline-flex items-center gap-1 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
-            title="Switch Language / ভাষা পরিবর্তন করুন"
-          >
-            <Globe className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span className="flex items-center gap-0.5">
-              <span className={lang === "bn" ? "text-emerald-700 dark:text-emerald-400 font-black" : "text-zinc-400"}>বাং</span>
-              <span className="text-zinc-300 dark:text-zinc-600 font-normal">/</span>
-              <span className={lang === "en" ? "text-emerald-700 dark:text-emerald-400 font-black" : "text-zinc-400"}>EN</span>
-            </span>
-          </button>
-
-          {/* 3. Emergency 999 & Hospital Button (Solid Red Button, No Animation) */}
+          {/* People's Choice / জনতার রায় — শহরের সেরা (Replaces 999 & Emergency) */}
           <Link
-            href="/ambulance"
-            className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white px-2.5 sm:px-3.5 py-1.5 text-xs font-bold transition-colors shadow-sm active:scale-95 whitespace-nowrap"
-            title="জরুরি ৯৯৯, অ্যাম্বুলেন্স ও হাসপাতাল"
+            href="/peoples-choice"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-amber-400/25 to-orange-500/15 hover:from-amber-500/25 hover:to-orange-500/25 border border-amber-400/50 hover:border-amber-400 px-2.5 sm:px-3 py-1.5 text-xs font-black text-amber-900 dark:text-amber-200 transition-all shadow-xs active:scale-95 whitespace-nowrap"
+            title="জনতার রায় — শহরের সেরা প্রতিষ্ঠান নির্বাচন করুন"
           >
-            <span>🚨</span>
-            {/* Mobile: compact label / Laptop+Desktop: full label */}
-            <span className="lg:hidden">{lang === "bn" ? "৯৯৯" : "999"}</span>
-            <span className="hidden lg:inline">{lang === "bn" ? "জরুরি ৯৯৯ ও হাসপাতাল" : "999 & Emergency"}</span>
+            <Trophy className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 animate-bounce shrink-0" />
+            <span className="hidden sm:inline">
+              {lang === "bn" ? "জনতার রায়: শহরের সেরা" : "People's Choice"}
+            </span>
+            <span className="sm:hidden">
+              {lang === "bn" ? "জনতার রায়" : "Polls"}
+            </span>
+            <span className="text-[9px] font-black uppercase bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.2 rounded-full shadow-2xs">
+              LIVE
+            </span>
           </Link>
 
-          {/* 5. User / Auth section */}
-          {user ? (
-            <div className="relative group">
-              <button className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 pl-2 pr-3 py-1 text-xs font-semibold text-zinc-800 hover:border-emerald-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
-                <div className="h-5 w-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
-                <span className="max-w-[80px] sm:max-w-[110px] truncate">{user.name}</span>
-                {user.role === "ADMIN" && (
-                  <span className="rounded bg-rose-100 px-1 py-0.5 text-[9px] font-bold text-rose-800 dark:bg-rose-950 dark:text-rose-300">
-                    ADMIN
-                  </span>
-                )}
-                {user.role === "OWNER" && (
-                  <span className="rounded bg-amber-100 px-1 py-0.5 text-[9px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                    OWNER
-                  </span>
-                )}
-              </button>
-
-              {/* User Dropdown */}
-              <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 transition-all absolute right-0 mt-1 w-48 rounded-xl border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 z-50">
-                <div className="px-3 py-2 border-b border-zinc-100 dark:border-zinc-800">
-                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">{user.name}</p>
-                  <p className="text-[10px] text-zinc-500 truncate">{user.email}</p>
-                  <p className="text-[10px] text-emerald-600 font-medium mt-0.5">
-                    {lang === "bn" ? `অবদান: ${user.contributionCount} বার` : `${user.contributionCount} Contributions`}
-                  </p>
-                </div>
-
-                {user.role === "ADMIN" && (
-                  <Link
-                    href="/admin"
-                    className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                  >
-                    <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                    <span>{t.navAdmin}</span>
-                  </Link>
-                )}
-
-                {(user.role === "OWNER" || user.role === "ADMIN") && (
-                  <Link
-                    href="/owner/dashboard"
-                    className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                  >
-                    <Store className="h-4 w-4 text-emerald-600" />
-                    <span>{t.navOwner}</span>
-                  </Link>
-                )}
-
-                <button
-                  onClick={logout}
-                  className="flex w-full items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span>{t.logout}</span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            <Link
-              href="/login"
-              aria-label={lang === "bn" ? "লগইন" : "Login"}
-              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 p-2 sm:px-3.5 sm:py-1.5 text-xs font-bold transition-all shadow-xs active:scale-95 whitespace-nowrap"
+          {/* Stacked: Language Switcher directly above User / Login Button */}
+          <div className="flex flex-col items-center justify-center -space-y-0.5">
+            {/* Compact Lang Switcher */}
+            <button
+              onClick={toggleLang}
+              className="inline-flex items-center gap-1 text-[10px] font-bold text-zinc-600 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 px-2 py-0.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+              title="Switch Language / ভাষা পরিবর্তন করুন"
             >
-              <User className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{lang === "bn" ? "লগইন" : "Login"}</span>
-            </Link>
-          )}
+              <Globe className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span className="flex items-center gap-0.5">
+                <span className={lang === "bn" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400"}>বাং</span>
+                <span className="text-zinc-300 dark:text-zinc-600 text-[8px]">/</span>
+                <span className={lang === "en" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400"}>EN</span>
+              </span>
+            </button>
+
+            {/* User / Auth section */}
+            {user ? (
+              <div className="relative group">
+                <button className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 pl-2 pr-3 py-1 text-xs font-semibold text-zinc-800 hover:border-emerald-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+                  <div className="h-5 w-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">
+                    {user.name.charAt(0).toUpperCase()}
+                  </div>
+                  <span className="max-w-[80px] sm:max-w-[110px] truncate">{user.name}</span>
+                  {user.role === "ADMIN" && (
+                    <span className="rounded bg-rose-100 px-1 py-0.5 text-[9px] font-bold text-rose-800 dark:bg-rose-950 dark:text-rose-300">
+                      ADMIN
+                    </span>
+                  )}
+                  {user.role === "OWNER" && (
+                    <span className="rounded bg-amber-100 px-1 py-0.5 text-[9px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                      OWNER
+                    </span>
+                  )}
+                </button>
+
+                {/* User Dropdown */}
+                <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 transition-all absolute right-0 mt-1 w-48 rounded-xl border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 z-50">
+                  <div className="px-3 py-2 border-b border-zinc-100 dark:border-zinc-800">
+                    <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">{user.name}</p>
+                    <p className="text-[10px] text-zinc-500 truncate">{user.email}</p>
+                    <p className="text-[10px] text-emerald-600 font-medium mt-0.5">
+                      {lang === "bn" ? `অবদান: ${user.contributionCount} বার` : `${user.contributionCount} Contributions`}
+                    </p>
+                  </div>
+
+                  {user.role === "ADMIN" && (
+                    <Link
+                      href="/admin"
+                      className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    >
+                      <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                      <span>{t.navAdmin}</span>
+                    </Link>
+                  )}
+
+                  {(user.role === "OWNER" || user.role === "ADMIN") && (
+                    <Link
+                      href="/owner/dashboard"
+                      className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    >
+                      <Store className="h-4 w-4 text-emerald-600" />
+                      <span>{t.navOwner}</span>
+                    </Link>
+                  )}
+
+                  <button
+                    onClick={logout}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>{t.logout}</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                aria-label={lang === "bn" ? "লগইন" : "Login"}
+                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 px-3 py-1 text-[11px] sm:text-xs font-bold transition-all shadow-xs active:scale-95 whitespace-nowrap"
+              >
+                <User className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                <span>{lang === "bn" ? "লগইন" : "Login"}</span>
+              </Link>
+            )}
+          </div>
 
           {/* Mobile hamburger menu button */}
           <button
@@ -591,22 +582,22 @@ export function Navbar() {
             <div className="flex items-center gap-2">
               <span className="text-base">🇧🇩</span>
               <div>
-                <p className="font-extrabold text-white text-[11px]">১ম সিভিক সুপার-অ্যাপ</p>
+                <p className="font-extrabold text-white text-[11px]">নাগরিক তথ্য সুপার-অ্যাপ</p>
                 <p className="text-[10px] text-emerald-300/80">১০ জায়গায় না খুঁজে, সব এক অ্যাপে!</p>
               </div>
             </div>
             <Link
-              href="/ambulance"
+              href="/peoples-choice"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-black text-[10px] shrink-0"
+              className="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-[10px] shrink-0"
             >
-              🚨 ৯৯৯
+              🏆 জনতার রায়
             </Link>
           </div>
 
           {/* Featured: জনতার রায় — শহরের সেরা (Mobile Card) */}
           <Link
-            href="/#best-of-city"
+            href="/peoples-choice"
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center justify-between rounded-2xl border border-amber-300/80 bg-gradient-to-r from-amber-500/10 via-amber-400/20 to-orange-500/10 p-3 text-amber-950 dark:border-amber-800/80 dark:bg-amber-950/30 dark:text-amber-200 shadow-xs"
           >

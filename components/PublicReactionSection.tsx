@@ -27,6 +27,9 @@ import {
   Crown,
   ArrowUpRight,
   X,
+  Coffee,
+  Store,
+  Truck,
 } from "lucide-react";
 
 interface PollItem {
@@ -308,6 +311,12 @@ export function PublicReactionSection() {
         return <Briefcase className={cls} />;
       case "ShoppingBag":
         return <ShoppingBag className={cls} />;
+      case "Coffee":
+        return <Coffee className={cls} />;
+      case "Store":
+        return <Store className={cls} />;
+      case "Truck":
+        return <Truck className={cls} />;
       default:
         return <Flame className={cls} />;
     }

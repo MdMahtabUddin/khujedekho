@@ -309,7 +309,7 @@ export function DhakaLiveAlertTicker({
 
         {/* Right: Carousel Controls */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[10px] font-mono text-zinc-300 hidden xs:inline shrink-0">
+          <span className="text-[10px] font-mono text-zinc-300 hidden sm:inline shrink-0">
             {activeIndex + 1}/{ALL_14_HELPLINES.length}
           </span>
 

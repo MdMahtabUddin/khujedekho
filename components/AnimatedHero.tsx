@@ -55,7 +55,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
   // Dynamic Cycling Headline Keyword State
   const [highlightIndex, setHighlightIndex] = useState(0);
-  // 2-phase badge cycling: phase 0 = "১০ জায়গায় খোঁজাখুঁজির দিন শেষ!", phase 1 = "বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ খুঁজে দেখো-তে"
+  // 2-phase badge cycling: phase 0 = "১০ জায়গায় খোঁজাখুঁজির দিন শেষ!", phase 1 = "বাংলাদেশের নাগরিক তথ্য সুপার-অ্যাপ খুঁজে দেখো-তে"
   const [badgeSlide, setBadgeSlide] = useState<0 | 1>(0);
 
   useEffect(() => {
@@ -390,14 +390,14 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   <span className="tracking-wide leading-snug">
                     {lang === "bn" ? (
                       <>
-                        <span>বাংলাদেশের ১ম সর্বজনীন সিভিক সুপার-অ্যাপ </span>
+                        <span>বাংলাদেশের নাগরিক তথ্য সুপার-অ্যাপ </span>
                         <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent font-black whitespace-nowrap">
                           খুঁজে দেখো-তে
                         </span>
                       </>
                     ) : (
                       <>
-                        <span>Bangladesh&apos;s 1st Universal Civic Super-App — </span>
+                        <span>Bangladesh&apos;s Civic Information Super-App — </span>
                         <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent font-black whitespace-nowrap">
                           KhujeDekho
                         </span>

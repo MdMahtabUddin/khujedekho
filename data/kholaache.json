@@ -279632,16 +279632,16 @@
       "banglaSubtitle": "জরুরি মুহূর্তে সবচেয়ে দ্রুত ও নির্ভরযোগ্য সেবা পাওয়া যায় কোথায়?",
       "icon": "Hospital",
       "slug": "best-hospital",
-      "totalVotes": 727,
+      "totalVotes": 890,
       "items": [
         {
           "id": "item-dmch",
           "name": "Dhaka Medical College Hospital (DMCH)",
-          "banglaName": "ঢাকা মেডিকেল কলেজ হাসপাতাল",
+          "banglaName": "ঢাকা মেডিকেল কলেজ হাসপাতাল (DMCH)",
           "categorySlug": "hospital",
           "description": "Largest 24/7 public emergency care, burn unit, and trauma lifeline",
-          "banglaDescription": "দেশের বৃহত্তম ২৪/৭ জরুরি চিকিৎসা ও ট্রমা সেন্টার",
-          "votes": 230,
+          "banglaDescription": "দেশের বৃহত্তম ২৪/৭ জরুরি চিকিৎসা, বার্ন ইউনিট ও ট্রমা সেন্টার",
+          "votes": 285,
           "badge": "🚨 জাতীয় জরুরি ভরসা",
           "businessSlug": "dhaka-medical-college-hospital-dmch",
           "address": "Secretariat Road, Dhaka"
@@ -279652,8 +279652,8 @@
           "banglaName": "স্কয়ার হাসপাতাল",
           "categorySlug": "hospital",
           "description": "Cutting-edge ICU, acute trauma, and tertiary emergency healthcare",
-          "banglaDescription": "অত্যাধুনিক আইসিইউ, ট্রমা কেয়ার ও আন্তর্জাতিক মান",
-          "votes": 175,
+          "banglaDescription": "অত্যাধুনিক আইসিইউ, ট্রমা কেয়ার ও আন্তর্জাতিক মানের সেবা",
+          "votes": 210,
           "badge": "🏥 আধুনিক আইসিইউ",
           "businessSlug": "square-hospital-dhaka",
           "address": "Panthapath, Dhaka"
@@ -279661,14 +279661,25 @@
         {
           "id": "item-evercare",
           "name": "Evercare Hospital Dhaka",
-          "banglaName": "এভারকেয়ার হাসপাতাল",
+          "banglaName": "এভারকেয়ার হাসপাতাল ঢাকা",
           "categorySlug": "hospital",
           "description": "JCI accredited multi-specialty tertiary care center",
-          "banglaDescription": "আন্তর্জাতিক মানের টারশিয়ারি কেয়ার ও মাল্টি-স্পেশালিটি",
-          "votes": 140,
+          "banglaDescription": "আন্তর্জাতিক মানের টারশিয়ারি কেয়ার ও মাল্টি-স্পেশালিটি সেন্টার",
+          "votes": 165,
           "badge": "🌟 জেসিআই স্বীকৃত",
           "businessSlug": "evercare-hospital-dhaka",
           "address": "Bashundhara R/A, Dhaka"
+        },
+        {
+          "id": "item-bsmmu",
+          "name": "Bangabandhu Sheikh Mujib Medical University (BSMMU / PG)",
+          "banglaName": "বিএসএমএমইউ (পিজি হাসপাতাল)",
+          "categorySlug": "hospital",
+          "description": "Premier specialized post-graduate medical research and treatment",
+          "banglaDescription": "দেশের শীর্ষস্থানীয় সুপার-স্পেশালাইজড চিকিৎসা ও গবেষণা কেন্দ্র",
+          "votes": 120,
+          "badge": "🔬 সুপার স্পেশালাইজড",
+          "address": "Shahbagh, Dhaka"
         },
         {
           "id": "item-united",
@@ -279676,21 +279687,77 @@
           "banglaName": "ইউনাইটেড হাসপাতাল গুলশান",
           "categorySlug": "hospital",
           "description": "Premier cardiac surgery and comprehensive emergency wing",
-          "banglaDescription": "হৃদরোগ ও জরুরি চিকিৎসায় অন্যতম শীর্ষ হাসপাতাল",
-          "votes": 98,
+          "banglaDescription": "হৃদরোগ ও জরুরি চিকিৎসায় অন্যতম শীর্ষ আন্তর্জাতিক হাসপাতাল",
+          "votes": 110,
           "badge": "🩺 কার্ডিয়াক কেয়ার",
           "address": "Gulshan-2, Dhaka"
+        }
+      ]
+    },
+    {
+      "id": "poll-kacchi",
+      "title": "Best Kacchi Biryani & Traditional Cuisine",
+      "banglaTitle": "সেরা কাচ্চি ও ঐতিহ্যবাহী বিরিয়ানি",
+      "subtitle": "Vote for the undisputed king of aroma and taste in the city",
+      "banglaSubtitle": "স্বাদ, সুবাস ও মানে শহরের সেরা কাচ্চি বিরিয়ানির সেরা পছন্দ কোনটি?",
+      "icon": "UtensilsCrossed",
+      "slug": "best-kacchi",
+      "totalVotes": 1420,
+      "items": [
+        {
+          "id": "item-sultans-dine",
+          "name": "Sultan's Dine",
+          "banglaName": "সুলতান'স ডাইন (Sultan's Dine)",
+          "categorySlug": "restaurant",
+          "description": "Iconic basmati kacchi, tender mutton, borhani, and jorda feast",
+          "banglaDescription": "বাসমতী চালের সুস্বাদু কাচ্চি, নরম খাসির মাংস, বোরহানি ও জর্দা",
+          "votes": 480,
+          "badge": "👑 কাচ্চি রাজকীয়তা",
+          "address": "Dhanmondi, Gulshan, Baily Road, Mirpur"
         },
         {
-          "id": "item-birdem",
-          "name": "BIRDEM General Hospital",
-          "banglaName": "বারডেম জেনারেল হাসপাতাল",
-          "categorySlug": "hospital",
-          "description": "World renowned endocrine and general medical institution",
-          "banglaDescription": "ডায়াবেটিস ও মাল্টিডিসিপ্লিনারি চিকিৎসার সেরা কেন্দ্র",
-          "votes": 84,
-          "badge": "💉 স্পেশালাইজড কেয়ার",
-          "address": "Shahbagh, Dhaka"
+          "id": "item-kacchi-bhai",
+          "name": "Kacchi Bhai",
+          "banglaName": "কাচ্চি ভাই (Kacchi Bhai)",
+          "categorySlug": "restaurant",
+          "description": "Popular basmati mutton kacchi with signature spices and quick service",
+          "banglaDescription": "জনপ্রিয় বাসমতী খাসির কাচ্চি ও স্পেশাল চাটনি",
+          "votes": 395,
+          "badge": "🔥 হট ফেভারিট",
+          "address": "Banani, Dhanmondi, Uttara, Mirpur"
+        },
+        {
+          "id": "item-grand-nawab",
+          "name": "Grand Nawab",
+          "banglaName": "গ্র্যান্ড নবাব (Grand Nawab)",
+          "categorySlug": "restaurant",
+          "description": "Authentic Old Dhaka royal taste, zafrani kacchi, and kababs",
+          "banglaDescription": "পুরান ঢাকার খাঁটি রাজকীয় জাফরানি কাচ্চি ও সুস্বাদু কাবাব",
+          "votes": 240,
+          "badge": "🏛️ খাঁটি ঢাকাইয়া স্বাদ",
+          "address": "Purana Paltan / Lalbagh, Dhaka"
+        },
+        {
+          "id": "item-nanna-biryani",
+          "name": "Nanna Biryani",
+          "banglaName": "হাজী নান্না বিরিয়ানি",
+          "categorySlug": "restaurant",
+          "description": "Century-old legendary morog polao and mutton kacchi heritage",
+          "banglaDescription": "শতবর্ষী ঐতিহ্যবাহী মোরগ পোলাও ও খাঁটি খাসির কাচ্চি",
+          "votes": 185,
+          "badge": "⭐ শতবর্ষের ঐতিহ্য",
+          "address": "Becharam Deuri, Old Dhaka"
+        },
+        {
+          "id": "item-shad-tehari",
+          "name": "Shad Tehari Ghar",
+          "banglaName": "স্বাদ তেহারী ঘর",
+          "categorySlug": "restaurant",
+          "description": "Old town mustard oil beef tehari with green chilies",
+          "banglaDescription": "খাঁটি সরিষার তেলে রান্না ঝাল ঝাল সুস্বাদু গরুর তেহারী",
+          "votes": 120,
+          "badge": "🌶️ খাঁটি সরিষার তেহারী",
+          "address": "Lalmatia / Old Dhaka"
         }
       ]
     },
@@ -279702,7 +279769,7 @@
       "banglaSubtitle": "আপনার কেনাকাটা ও পারিবারিক বিনোদনের প্রিয় শপিং মল কোনটি?",
       "icon": "ShoppingBag",
       "slug": "best-mall",
-      "totalVotes": 890,
+      "totalVotes": 980,
       "items": [
         {
           "id": "item-bashundhara-city",
@@ -279711,7 +279778,7 @@
           "categorySlug": "mall",
           "description": "Premier 8-storey mega complex with 2,500+ retail outlets and Cineplex",
           "banglaDescription": "২৫০০+ ব্র্যান্ড আউটলেট, সিনেপ্লেক্স ও বিশাল বিনোদন কেন্দ্র",
-          "votes": 295,
+          "votes": 360,
           "badge": "🛍️ মেগা শপিং প্রিয়",
           "businessSlug": "bashundhara-city-shopping-mall",
           "address": "Panthapath, Dhaka"
@@ -279723,7 +279790,7 @@
           "categorySlug": "mall",
           "description": "South Asia's largest shopping and entertainment mall complex",
           "banglaDescription": "দক্ষিণ এশিয়ার বৃহত্তম শপিং ও এন্টারটেইনমেন্ট মল কমপ্লেক্স",
-          "votes": 278,
+          "votes": 340,
           "badge": "🏰 দক্ষিণ এশিয়ার বৃহত্তম",
           "businessSlug": "jamuna-future-park",
           "address": "Kuril, Pragati Sarani, Dhaka"
@@ -279731,12 +279798,12 @@
         {
           "id": "item-shimanto-square",
           "name": "Shimanto Square",
-          "banglaName": "সীমান্ত স্কয়ার",
+          "banglaName": "সীমান্ত স্কয়ার (ধানমন্ডি)",
           "categorySlug": "mall",
           "description": "Bustling retail center and fashion outlet hub beside Dhanmondi Lake",
-          "banglaDescription": "ধানমন্ডি লেকের পাশে জনপ্রিয় লাইফস্টাইল ও শপিং মল",
-          "votes": 142,
-          "badge": "✨ ফ্যাশন ও ব্র্যান্ড হাব",
+          "banglaDescription": "ধানমন্ডি লেকের পাশে জনপ্রিয় লাইফস্টাইল ও ফ্যাশন মল",
+          "votes": 150,
+          "badge": "✨ ফ্যাশন ও ফুডকোর্ট",
           "businessSlug": "shimanto-square-dhanmondi",
           "address": "Dhanmondi, Dhaka"
         },
@@ -279747,32 +279814,21 @@
           "categorySlug": "mall",
           "description": "Chattogram's most iconic air-conditioned modern shopping mall",
           "banglaDescription": "চট্টগ্রামের শীর্ষস্থানীয় আধুনিক ও শীতাতপ নিয়ন্ত্রিত শপিং মল",
-          "votes": 105,
-          "badge": "🌊 চট্টগ্রামের সেরা মল",
+          "votes": 130,
+          "badge": "🌊 বন্দর নগরীর সেরা",
           "address": "GEC Circle, Chattogram"
-        },
-        {
-          "id": "item-al-hamra",
-          "name": "Al-Hamra Shopping City",
-          "banglaName": "আল-হামরা শপিং সিটি (সিলেট)",
-          "categorySlug": "mall",
-          "description": "Sylhet's premier commercial fashion and shopping center",
-          "banglaDescription": "সিলেটের প্রাণকেন্দ্রে আধুনিক বহুতল শপিং কমপ্লেক্স",
-          "votes": 70,
-          "badge": "💎 সিলেটের কেন্দ্রবিন্দু",
-          "address": "Zindabazar, Sylhet"
         }
       ]
     },
     {
       "id": "poll-place",
       "title": "Best Hangout & Visiting Spot in Dhaka",
-      "banglaTitle": "আড্ডা ও ঘোরার সেরা স্থান",
+      "banglaTitle": "আড্ডা ও ছুটির দিনে ঘোরার সেরা স্থান",
       "subtitle": "Where do you love to spend an afternoon or weekend evening?",
       "banglaSubtitle": "বিকেল বা ছুটির দিনে আড্ডা ও ঘোরার সবচেয়ে প্রিয় স্থান কোনটি?",
       "icon": "Compass",
       "slug": "best-place",
-      "totalVotes": 664,
+      "totalVotes": 810,
       "items": [
         {
           "id": "item-hatirjheel",
@@ -279781,7 +279837,7 @@
           "categorySlug": "place",
           "description": "Scenic waterfront walkway, evening breeze, and water taxi ride",
           "banglaDescription": "মনোরম লেক, মুক্ত হাওয়া ও ওয়াটার ট্যাক্সি ভ্রমণ",
-          "votes": 192,
+          "votes": 275,
           "badge": "🌊 লেকের হাওয়া",
           "businessSlug": "hatirjheel-promenade-and-lake",
           "address": "Tejgaon / Rampura, Dhaka"
@@ -279793,7 +279849,7 @@
           "categorySlug": "place",
           "description": "Open-air lakeside amphitheater, evening tea, and cultural adda",
           "banglaDescription": "লেকের পাড়ে মুক্তমঞ্চ, মাটির কাপে চা ও সান্ধ্য আড্ডা",
-          "votes": 164,
+          "votes": 235,
           "badge": "☕ কালচারাল আড্ডা",
           "businessSlug": "dhanmondi-lake-and-rabindra-sarobar",
           "address": "Dhanmondi, Dhaka"
@@ -279805,7 +279861,7 @@
           "categorySlug": "place",
           "description": "17th-century Mughal architecture, Pari Bibi tomb, and gardens",
           "banglaDescription": "মোঘল স্থাপত্য, পরীবিবির মাজার ও ঐতিহাসিক নিদর্শন",
-          "votes": 128,
+          "votes": 160,
           "badge": "🏰 মোঘল ঐতিহ্য",
           "businessSlug": "lalbagh-fort-lalbagh-kella",
           "address": "Lalbagh, Old Dhaka"
@@ -279817,20 +279873,233 @@
           "categorySlug": "place",
           "description": "Century-old lush historic park in the heart of the city",
           "banglaDescription": "সবুজ ছায়াঘেরা শতবর্ষী ঐতিহাসিক পার্ক",
-          "votes": 94,
+          "votes": 140,
           "badge": "🌳 প্রকৃতির নির্মল বাতাস",
           "address": "Shahbagh, Dhaka"
+        }
+      ]
+    },
+    {
+      "id": "poll-university",
+      "title": "Top Higher Education Institution & Campus",
+      "banglaTitle": "সেরা বিশ্ববিদ্যালয় ও উচ্চশিক্ষা প্রতিষ্ঠান",
+      "subtitle": "Vote for the benchmark institution of excellence, research, and campus life",
+      "banglaSubtitle": "মেধা, গবেষণা ও ক্যারিয়ারে দেশের শীর্ষ প্রতিষ্ঠান কোনটি?",
+      "icon": "GraduationCap",
+      "slug": "best-university",
+      "totalVotes": 1150,
+      "items": [
+        {
+          "id": "item-du",
+          "name": "University of Dhaka (DU)",
+          "banglaName": "ঢাকা বিশ্ববিদ্যালয় (DU)",
+          "categorySlug": "education",
+          "description": "The Oxford of the East, historic center of national identity and learning",
+          "banglaDescription": "প্রাচ্যের অক্সফোর্ড, মুক্তবুদ্ধি ও জাতীয় ইতিহাসের বাতিঘর",
+          "votes": 390,
+          "badge": "🏛️ প্রাচ্যের অক্সফোর্ড",
+          "address": "Shahbagh / Nilkhet, Dhaka"
         },
         {
-          "id": "item-ahsan",
-          "name": "Ahsan Manzil (Pink Palace)",
-          "banglaName": "আহসান মঞ্জিল",
-          "categorySlug": "place",
-          "description": "Nawabi heritage palace overlooking the Buriganga river",
-          "banglaDescription": "বুড়িগঙ্গার তীরে নবাবদের ঐতিহ্যবাহী গোলাপী প্রাসাদ",
-          "votes": 86,
-          "badge": "👑 নওয়াবি রাজকীয়তা",
-          "address": "Kumartoli, Old Dhaka"
+          "id": "item-buet",
+          "name": "Bangladesh University of Engineering and Technology (BUET)",
+          "banglaName": "বুয়েট (BUET)",
+          "categorySlug": "education",
+          "description": "Premier apex institution for engineering, technology, and architecture",
+          "banglaDescription": "প্রকৌশল ও প্রযুক্তি বিদ্যার শীর্ষ জাতীয় প্রতিষ্ঠান",
+          "votes": 375,
+          "badge": "⚡ শীর্ষ প্রকৌশল বিদ্যাপীঠ",
+          "address": "Palashi, Dhaka"
+        },
+        {
+          "id": "item-brac-u",
+          "name": "BRAC University",
+          "banglaName": "ব্র্যাক বিশ্ববিদ্যালয় (BRACU)",
+          "categorySlug": "education",
+          "description": "Leading green eco-friendly mega campus and global research collaboration",
+          "banglaDescription": "আন্তর্জাতিক মানের আধুনিক গ্রিন ক্যাম্পাস ও গবেষণা কেন্দ্র",
+          "votes": 210,
+          "badge": "🌿 সেরা আধুনিক ক্যাম্পাস",
+          "address": "Kha-224, Bir Uttam Rafiqul Islam Ave, Dhaka"
+        },
+        {
+          "id": "item-nsu",
+          "name": "North South University (NSU)",
+          "banglaName": "নর্থ সাউথ বিশ্ববিদ্যালয় (NSU)",
+          "categorySlug": "education",
+          "description": "First private university in Bangladesh, accredited business school",
+          "banglaDescription": "দেশের প্রথম বেসরকারি বিশ্ববিদ্যালয় ও আন্তর্জাতিক বিজনেস স্কুল",
+          "votes": 175,
+          "badge": "💼 শীর্ষ বিজনেস স্কুল",
+          "address": "Bashundhara R/A, Dhaka"
+        }
+      ]
+    },
+    {
+      "id": "poll-cafe",
+      "title": "Best Coffee Shop & Hangout Cafe",
+      "banglaTitle": "সেরা কফি শপ ও ক্যাফে হ্যাংআউট",
+      "subtitle": "Where do you get the finest brew, cozy ambience, and work-friendly environment?",
+      "banglaSubtitle": "পারফেক্ট কফির স্বাদ, চমৎকার পরিবেশ ও ফ্রেন্ডলি আড্ডার সেরা স্পট কোনটি?",
+      "icon": "Coffee",
+      "slug": "best-cafe",
+      "totalVotes": 760,
+      "items": [
+        {
+          "id": "item-north-end",
+          "name": "North End Coffee Roasters",
+          "banglaName": "নর্থ এন্ড কফি রোস্টার্স (North End)",
+          "categorySlug": "cafe",
+          "description": "Pioneers of artisanal coffee, freshly roasted beans, and cinnamon rolls",
+          "banglaDescription": "ফ্রেশ রোস্টেড স্পেশালিটি কফি, দারুচিনি রোল ও শান্ত পরিবেশ",
+          "votes": 320,
+          "badge": "☕ পাইওনিয়ার কফি রোস্টার",
+          "address": "Gulshan, Dhanmondi, Banani, Uttara"
+        },
+        {
+          "id": "item-crimson-cup",
+          "name": "Crimson Cup Bangladesh",
+          "banglaName": "ক্রিমসন কাপ (Crimson Cup)",
+          "categorySlug": "cafe",
+          "description": "American handcrafted specialty coffee, mochas, and cozy booths",
+          "banglaDescription": "হ্যান্ডক্রাফটেড স্পেশালিটি আমেরিকান কফি ও আরামদায়ক লাউঞ্জ",
+          "votes": 215,
+          "badge": "✨ আমেরিকান স্পেশালিটি",
+          "address": "Banani 11, Dhanmondi 27"
+        },
+        {
+          "id": "item-gloria-jeans",
+          "name": "Gloria Jean's Coffees",
+          "banglaName": "গ্লোরিয়া জিন'স কফিজ",
+          "categorySlug": "cafe",
+          "description": "Australian global coffeehouse chain with premium espresso blends",
+          "banglaDescription": "অস্ট্রেলিয়ান আন্তর্জাতিক কফি চেইন ও প্রিমিয়াম ব্লেন্ড",
+          "votes": 135,
+          "badge": "🇦🇺 আন্তর্জাতিক ফ্লেভার",
+          "address": "Gulshan-1, Dhanmondi"
+        },
+        {
+          "id": "item-tabaq",
+          "name": "Tabaq Coffee",
+          "banglaName": "তবাক কফি (Tabaq)",
+          "categorySlug": "cafe",
+          "description": "Rich espresso drinks, peaceful work environment, and desserts",
+          "banglaDescription": "শান্ত ও রুচিশীল পরিবেশে কাজ ও গভীর আড্ডার দারুণ ঠিকানা",
+          "votes": 90,
+          "badge": "📚 শান্ত ওয়ার্ক ক্যাফে",
+          "address": "Gulshan-2, Jamuna Future Park"
+        }
+      ]
+    },
+    {
+      "id": "poll-sweets",
+      "title": "Heritage Sweets & Legendary Confectionery",
+      "banglaTitle": "ঐতিহ্যবাহী মিষ্টি ও মিষ্টিমুখ প্রতিষ্ঠান",
+      "subtitle": "Vote for the most delicious roshogolla, chomchom, and pure ghee sweets",
+      "banglaSubtitle": "রসগোল্লা, চমচম ও খাঁটি গাওয়া ঘিয়ে ভাজা মিষ্টির সেরা কারিগর কে?",
+      "icon": "Store",
+      "slug": "best-sweets",
+      "totalVotes": 890,
+      "items": [
+        {
+          "id": "item-maran-chand",
+          "name": "Maran Chand Grand Sons",
+          "banglaName": "মরণ চাঁদ গ্র্যান্ড সন্স (পুরান ঢাকা)",
+          "categorySlug": "sweets",
+          "description": "Century-old legendary sweetmakers of Nawabpur, iconic sponge and gulab jamun",
+          "banglaDescription": "নবাবপুরের শতবর্ষী আদি ঐতিহ্যবাহী মিষ্টি ও খাঁটি ছানার রসগোল্লা",
+          "votes": 310,
+          "badge": "⭐ শতবর্ষের খাঁটি স্বাদ",
+          "address": "Nawabpur Road, Old Dhaka"
+        },
+        {
+          "id": "item-premium-sweets",
+          "name": "Premium Sweets",
+          "banglaName": "প্রিমিয়াম সুইটস (Premium Sweets)",
+          "categorySlug": "sweets",
+          "description": "Luxury dessert boutiques, royal motichoor, and signature misti doi",
+          "banglaDescription": "রাজকীয় পরিবেশনা, মতিচুর লাড্ডু ও প্রিমিয়াম মিষ্টি দই",
+          "votes": 270,
+          "badge": "👑 লাক্সারি ডেজার্ট",
+          "address": "Gulshan, Dhanmondi, Uttara"
+        },
+        {
+          "id": "item-muslim-sweets",
+          "name": "Muslim Sweetmeat",
+          "banglaName": "মুসলিম সুইটমিট",
+          "categorySlug": "sweets",
+          "description": "Classic puran dhaka habshi halwa, roshomalai, and balushahi",
+          "banglaDescription": "পুরান ঢাকার বিখ্যাত হাবশী হালুয়া, রসমালাই ও খাঁটি ঘিয়ের বালুশাহী",
+          "votes": 180,
+          "badge": "🥛 রসালো রসমালাই",
+          "address": "Bangshal / Nazimuddin Road, Dhaka"
+        },
+        {
+          "id": "item-bhagyakul",
+          "name": "Bhagyakul Mistanna Bhandar",
+          "banglaName": "ভাগ্যকুল মিষ্টান্ন ভাণ্ডার",
+          "categorySlug": "sweets",
+          "description": "Bikrampur heritage kacha golla, sandesh, and pure chena sweets",
+          "banglaDescription": "বিক্রমপুরের ঐতিহ্যবাহী কাঁচাগোল্লা ও খাঁটি ছানার সন্দেশ",
+          "votes": 130,
+          "badge": "🌾 খাঁটি ছানার কারিগর",
+          "address": "Elephant Road / Wari, Dhaka"
+        }
+      ]
+    },
+    {
+      "id": "poll-courier",
+      "title": "Fastest & Most Reliable Courier & Parcel Service",
+      "banglaTitle": "দ্রুততম ও নির্ভরযোগ্য কুরিয়ার ও পার্সেল",
+      "subtitle": "Vote for the most dependable delivery partner across Bangladesh",
+      "banglaSubtitle": "সারাদেশে সবচেয়ে দ্রুত ও বিশ্বস্ত পার্সেল ও জরুরি ডকুমেন্ট ডেলিভারি কার?",
+      "icon": "Truck",
+      "slug": "best-courier",
+      "totalVotes": 950,
+      "items": [
+        {
+          "id": "item-pathao-courier",
+          "name": "Pathao Courier",
+          "banglaName": "পাঠাও কুরিয়ার (Pathao Courier)",
+          "categorySlug": "courier",
+          "description": "Fastest tech-driven parcel logistics, nationwide reach, and doorstep pickup",
+          "banglaDescription": "প্রযুক্তিভিত্তিক দ্রুততম পার্সেল ডেলিভারি ও রিয়েল-টাইম ট্র্যাকিং",
+          "votes": 380,
+          "badge": "⚡ দ্রুততম টেক ডেলিভারি",
+          "address": "Nationwide Coverage (64 Districts)"
+        },
+        {
+          "id": "item-sundarban",
+          "name": "Sundarban Courier Service",
+          "banglaName": "সুন্দরবন কুরিয়ার সার্ভিস",
+          "categorySlug": "courier",
+          "description": "Pioneer largest brick-and-mortar courier network across every upazila",
+          "banglaDescription": "দেশের বৃহত্তম ও তৃণমূল পর্যন্ত বিস্তৃত প্রাচীনতম কুরিয়ার নেটওয়ার্ক",
+          "votes": 310,
+          "badge": "📦 তৃণমূলের নেটওয়ার্ক",
+          "address": "Every Upazila / 64 Districts"
+        },
+        {
+          "id": "item-redx",
+          "name": "REDX Logistics",
+          "banglaName": "রেডএক্স (REDX Logistics)",
+          "categorySlug": "courier",
+          "description": "Modern e-commerce delivery partner with fast cash-on-delivery cycle",
+          "banglaDescription": "ই-কমার্স ফ্রেন্ডলি দ্রুত হোম ডেলিভারি ও ক্যাশ-অন-ডেলিভারি",
+          "votes": 150,
+          "badge": "🛍️ ই-কমার্স ডেলিভারি",
+          "address": "Dhaka & All Divisions"
+        },
+        {
+          "id": "item-sa-paribahan",
+          "name": "SA Paribahan Parcel",
+          "banglaName": "এস এ পরিবহন পার্সেল",
+          "categorySlug": "courier",
+          "description": "Same-day intercity cargo, heavy parcel transit, and valuated delivery",
+          "banglaDescription": "আন্তঃজেলা জরুরি কার্গো ও ভারী পার্সেল দ্রুত পৌঁছানোর বিশ্বস্ত সেবা",
+          "votes": 110,
+          "badge": "🚚 ইন্টারসিটি কার্গো",
+          "address": "Kakrail / All Divisional Hubs"
         }
       ]
     }
