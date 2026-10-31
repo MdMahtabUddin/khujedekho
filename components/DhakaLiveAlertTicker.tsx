@@ -20,25 +20,23 @@ export interface HelplineAlertCard {
   colorScheme: {
     bg: string;
     border: string;
-    badge: string;
     codeBg: string;
   };
 }
 
-// Exactly 14 National Helplines with concise, 1-line readable copy
+// Exactly 14 National Helplines with concise, 1-line copy
 const ALL_14_HELPLINES: HelplineAlertCard[] = [
   {
     id: "hl-999",
     shortCode: "999",
     nameBn: "জাতীয় জরুরি সেবা",
     whyCallBn: "পুলিশের নিরাপত্তা, অগ্নিকাণ্ডে উদ্ধার বা রোগীর অ্যাম্বুলেন্স পাঠানোর জরুরি প্রয়োজনে",
-    badgeBn: "🚨 জীবনরক্ষা ও জরুরি",
+    badgeBn: "🚨 জরুরি সেবা",
     isTollFree: true,
     colorScheme: {
       bg: "from-rose-950/90 via-zinc-950 to-rose-950/90",
       border: "border-rose-500/40",
-      badge: "bg-rose-600 text-white shadow-rose-600/30",
-      codeBg: "bg-rose-500 text-white",
+      codeBg: "bg-rose-600 text-white shadow-rose-600/30",
     },
   },
   {
@@ -46,13 +44,12 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     shortCode: "16263",
     nameBn: "স্বাস্থ্য বাতায়ন",
     whyCallBn: "২৪ ঘণ্টা অভিজ্ঞ এমবিবিএস ডাক্তারের সরাসরি ফ্রি চিকিৎসা পরামর্শ ও সরকারি হাসপাতালের তথ্যে",
-    badgeBn: "🩺 চিকিৎসা ও পরামর্শ",
+    badgeBn: "🩺 স্বাস্থ্য",
     isTollFree: true,
     colorScheme: {
       bg: "from-emerald-950/90 via-zinc-950 to-emerald-950/90",
       border: "border-emerald-500/40",
-      badge: "bg-emerald-600 text-white shadow-emerald-600/30",
-      codeBg: "bg-emerald-500 text-white",
+      codeBg: "bg-emerald-600 text-white shadow-emerald-600/30",
     },
   },
   {
@@ -60,13 +57,12 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     shortCode: "333",
     nameBn: "জাতীয় তথ্য ও নাগরিক সেবা",
     whyCallBn: "সরকারি সামাজিক ভাতা, সেবা পাওয়ার নিয়ম, জেলা প্রশাসন ও নাগরিক সমস্যার প্রতিকারে",
-    badgeBn: "🏛️ নাগরিক সেবা ও ভাতা",
+    badgeBn: "🏛️ নাগরিক সেবা",
     isTollFree: true,
     colorScheme: {
       bg: "from-teal-950/90 via-zinc-950 to-teal-950/90",
       border: "border-teal-500/40",
-      badge: "bg-teal-600 text-white shadow-teal-600/30",
-      codeBg: "bg-teal-500 text-white",
+      codeBg: "bg-teal-600 text-white shadow-teal-600/30",
     },
   },
   {
@@ -74,13 +70,12 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     shortCode: "109",
     nameBn: "নারী ও শিশু নির্যাতন প্রতিরোধ",
     whyCallBn: "পারিবারিক সহিংসতা, বাল্যবিয়ে প্রতিরোধ ও নির্যাতিত নারী-শিশুর তাৎক্ষণিক আইনি সুরক্ষায়",
-    badgeBn: "🛡️ নারী ও শিশু সুরক্ষা",
+    badgeBn: "🛡️ নারী ও শিশু",
     isTollFree: true,
     colorScheme: {
       bg: "from-purple-950/90 via-zinc-950 to-purple-950/90",
       border: "border-purple-500/40",
-      badge: "bg-purple-600 text-white shadow-purple-600/30",
-      codeBg: "bg-purple-500 text-white",
+      codeBg: "bg-purple-600 text-white shadow-purple-600/30",
     },
   },
   {
@@ -88,13 +83,12 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     shortCode: "1098",
     nameBn: "চাইল্ড হেল্পলাইন",
     whyCallBn: "ঝুঁকিতে থাকা শিশু উদ্ধার, শিশুশ্রম ও বাল্যবিয়ে বন্ধ এবং অবহেলিত শিশুর জরুরি আশ্রয়ে",
-    badgeBn: "👶 শিশু অধিকার রক্ষা",
+    badgeBn: "👶 শিশু সহায়তা",
     isTollFree: true,
     colorScheme: {
       bg: "from-pink-950/90 via-zinc-950 to-pink-950/90",
       border: "border-pink-500/40",
-      badge: "bg-pink-600 text-white shadow-pink-600/30",
-      codeBg: "bg-pink-500 text-white",
+      codeBg: "bg-pink-600 text-white shadow-pink-600/30",
     },
   },
   {
@@ -102,13 +96,12 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     shortCode: "1090",
     nameBn: "দুর্যোগের আগাম বার্তা ও সতর্কতা",
     whyCallBn: "বন্যা, ঘূর্ণিঝড় পূর্বাভাস ও সমুদ্র ও নদীবন্দরের লাইভ সতর্কতা সংকেত জানতে",
-    badgeBn: "🌪️ দুর্যোগ পূর্বাভাস",
+    badgeBn: "🌪️ দুর্যোগ বার্তা",
     isTollFree: true,
     colorScheme: {
       bg: "from-amber-950/90 via-zinc-950 to-amber-950/90",
       border: "border-amber-500/40",
-      badge: "bg-amber-600 text-zinc-950 font-black shadow-amber-600/30",
-      codeBg: "bg-amber-500 text-zinc-950",
+      codeBg: "bg-amber-600 text-zinc-950 shadow-amber-600/30",
     },
   },
   {
@@ -116,13 +109,12 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     shortCode: "16122",
     nameBn: "ভূমি সেবা ও খতিয়ান",
     whyCallBn: "ই-নামজারি, খতিয়ান (পর্চা), জমির খাজনা প্রদান ও দাগের তথ্য অনলাইনে যাচাই করতে",
-    badgeBn: "📜 ভূমি ও খতিয়ান",
+    badgeBn: "📜 ভূমি সেবা",
     isTollFree: true,
     colorScheme: {
       bg: "from-emerald-950/90 via-zinc-950 to-emerald-950/90",
       border: "border-emerald-600/40",
-      badge: "bg-emerald-700 text-white shadow-emerald-700/30",
-      codeBg: "bg-emerald-600 text-white",
+      codeBg: "bg-emerald-700 text-white shadow-emerald-700/30",
     },
   },
   {
@@ -135,8 +127,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     colorScheme: {
       bg: "from-blue-950/90 via-zinc-950 to-blue-950/90",
       border: "border-blue-500/40",
-      badge: "bg-blue-600 text-white shadow-blue-600/30",
-      codeBg: "bg-blue-500 text-white",
+      codeBg: "bg-blue-600 text-white shadow-blue-600/30",
     },
   },
   {
@@ -144,13 +135,12 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     shortCode: "106",
     nameBn: "দুদক হটলাইন",
     whyCallBn: "সরকারি সেবা পেতে ঘুষ বা দুর্নীতির মুখোমুখি হলে সরাসরি টোল-ফ্রি অভিযোগ জানাতে",
-    badgeBn: "⚖️ দুর্নীতি প্রতিরোধ",
+    badgeBn: "⚖️ দুদক হটলাইন",
     isTollFree: true,
     colorScheme: {
       bg: "from-red-950/90 via-zinc-950 to-red-950/90",
       border: "border-red-600/40",
-      badge: "bg-red-700 text-white shadow-red-700/30",
-      codeBg: "bg-red-600 text-white",
+      codeBg: "bg-red-700 text-white shadow-red-700/30",
     },
   },
   {
@@ -163,8 +153,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     colorScheme: {
       bg: "from-cyan-950/90 via-zinc-950 to-cyan-950/90",
       border: "border-cyan-500/40",
-      badge: "bg-cyan-600 text-white shadow-cyan-600/30",
-      codeBg: "bg-cyan-500 text-white",
+      codeBg: "bg-cyan-600 text-white shadow-cyan-600/30",
     },
   },
   {
@@ -177,8 +166,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     colorScheme: {
       bg: "from-lime-950/90 via-zinc-950 to-lime-950/90",
       border: "border-lime-600/40",
-      badge: "bg-lime-700 text-white shadow-lime-700/30",
-      codeBg: "bg-lime-600 text-white",
+      codeBg: "bg-lime-700 text-white shadow-lime-700/30",
     },
   },
   {
@@ -191,8 +179,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     colorScheme: {
       bg: "from-sky-950/90 via-zinc-950 to-sky-950/90",
       border: "border-sky-600/40",
-      badge: "bg-sky-700 text-white shadow-sky-700/30",
-      codeBg: "bg-sky-600 text-white",
+      codeBg: "bg-sky-700 text-white shadow-sky-700/30",
     },
   },
   {
@@ -205,8 +192,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     colorScheme: {
       bg: "from-indigo-950/90 via-zinc-950 to-indigo-950/90",
       border: "border-indigo-500/40",
-      badge: "bg-indigo-600 text-white shadow-indigo-600/30",
-      codeBg: "bg-indigo-500 text-white",
+      codeBg: "bg-indigo-600 text-white shadow-indigo-600/30",
     },
   },
   {
@@ -219,8 +205,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     colorScheme: {
       bg: "from-violet-950/90 via-zinc-950 to-violet-950/90",
       border: "border-violet-500/40",
-      badge: "bg-violet-600 text-white shadow-violet-600/30",
-      codeBg: "bg-violet-500 text-white",
+      codeBg: "bg-violet-600 text-white shadow-violet-600/30",
     },
   },
 ];
@@ -265,62 +250,69 @@ export function DhakaLiveAlertTicker({
       {/* Animated subtle shimmer line */}
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-rose-400/60 to-transparent animate-pulse" />
 
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2.5 text-xs">
-        {/* Left: Stacked Tag (Header top, Call Pill right below) */}
-        <div className="flex flex-col justify-center gap-1 shrink-0">
-          <Link
-            href="/ambulance"
-            className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-black text-rose-300 hover:text-white transition-colors"
-            title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
-          >
-            <span className="relative flex h-1.5 w-1.5 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-rose-500" />
-            </span>
-            <ShieldAlert className="h-3 w-3 text-rose-400 shrink-0" />
-            <span>জরুরি ও টোল-ফ্রি হেল্পলাইন</span>
-          </Link>
-
-          {/* Quick Call Number Button Right Below */}
-          <a
-            href={`tel:${current.shortCode.replace(/-/g, "")}`}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-0.5 font-black text-xs shadow-sm transition-transform active:scale-95 shrink-0 w-fit ${current.colorScheme.codeBg}`}
-            title={`${current.nameBn} ডায়াল করুন: ${current.shortCode}`}
-          >
-            <Phone className="h-2.5 w-2.5 fill-current animate-pulse" />
-            <span className="font-mono tracking-wider">{current.shortCode}</span>
-            <span className="text-[9px] px-1 py-0.2 rounded-full bg-black/25 text-white font-bold ml-0.5">
-              {current.isTollFree ? "টোল-ফ্রি" : "কল"}
-            </span>
-          </a>
-        </div>
-
-        {/* Center: Dynamic Scrolling Helpline Content (Name + Why to call) */}
-        <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0 transition-all duration-500 py-0.5">
-          {/* Badge */}
-          <span className={`hidden md:inline-block text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${current.colorScheme.badge}`}>
-            {current.badgeBn}
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 text-xs">
+        {/* Left: Compact Label (Proportional to logo) */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600" />
           </span>
 
-          {/* Single-Line Message (Name + Why Call) */}
-          <div className="min-w-0 flex-1 flex items-center gap-1.5 truncate">
-            <span className="font-black text-white text-xs sm:text-[13px] shrink-0 whitespace-nowrap">
-              {current.nameBn}:
-            </span>
-            <span className="text-zinc-100 text-xs sm:text-[12.5px] truncate font-medium whitespace-nowrap">
-              {current.whyCallBn}
-            </span>
-          </div>
+          <Link
+            href="/ambulance"
+            className="flex items-center gap-1 text-[11px] font-black text-rose-300 hover:text-white transition-colors cursor-pointer"
+            title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
+          >
+            <ShieldAlert className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+            <span className="hidden sm:inline">জরুরি ও টোল-ফ্রি হেল্পলাইন</span>
+            <span className="sm:hidden font-black">হেল্পলাইন</span>
+          </Link>
         </div>
 
-        {/* Right: Carousel Dots & Controls */}
+        {/* Center: Dynamic Scrolling Helpline Content (Number & Service in 1 Clean Line with Peaceful Transition) */}
+        <div className="relative overflow-hidden flex-1 min-w-0 h-6 flex items-center">
+          {ALL_14_HELPLINES.map((item, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <div
+                key={item.id}
+                className={`absolute inset-0 flex items-center gap-2 transition-all duration-[1400ms] ease-in-out ${
+                  isActive
+                    ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
+                    : "opacity-0 blur-[2px] -translate-y-1 pointer-events-none"
+                }`}
+                aria-hidden={!isActive}
+              >
+                {/* Dial Number Pill */}
+                <a
+                  href={`tel:${item.shortCode.replace(/-/g, "")}`}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-xs shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer ${item.colorScheme.codeBg}`}
+                  title={`${item.nameBn} ডায়াল করুন: ${item.shortCode}`}
+                >
+                  <Phone className="h-2.5 w-2.5 fill-current" />
+                  <span className="font-mono tracking-wider">{item.shortCode}</span>
+                </a>
+
+                {/* Single-Line Message: Service Name + Why Call (Strictly 1 Line) */}
+                <div className="min-w-0 flex-1 flex items-center gap-1.5 truncate">
+                  <span className="font-black text-white text-xs sm:text-[13px] shrink-0 whitespace-nowrap">
+                    {item.nameBn}:
+                  </span>
+                  <span className="text-zinc-100 text-xs sm:text-[12.5px] truncate font-medium whitespace-nowrap">
+                    {item.whyCallBn}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Right: Carousel Controls */}
         <div className="flex items-center gap-1.5 shrink-0">
-          {/* Number indicator */}
           <span className="text-[10px] font-mono text-zinc-300 hidden xs:inline shrink-0">
             {activeIndex + 1}/{ALL_14_HELPLINES.length}
           </span>
 
-          {/* Arrow navigation buttons */}
           <div className="flex items-center gap-0.5">
             <button
               type="button"
