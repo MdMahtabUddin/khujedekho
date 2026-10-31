@@ -266,50 +266,48 @@ export function DhakaLiveAlertTicker({
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-rose-400/60 to-transparent animate-pulse" />
 
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2.5 text-xs">
-        {/* Left: Compact Badge (Proportional to logo) */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600" />
-          </span>
-
+        {/* Left: Stacked Tag (Header top, Call Pill right below) */}
+        <div className="flex flex-col justify-center gap-1 shrink-0">
           <Link
             href="/ambulance"
-            className="flex items-center gap-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-2 py-0.5 text-[10.5px] font-black text-white transition-all shadow-xs cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-black text-rose-300 hover:text-white transition-colors"
             title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
           >
-            <ShieldAlert className="h-3 w-3 text-rose-400 shrink-0" />
-            <span className="hidden sm:inline">জরুরি ও টোল-ফ্রি হেল্পলাইন</span>
-            <span className="sm:hidden font-black">হেল্পলাইন</span>
-            <span className="hidden md:inline text-[9px] px-1 py-0.2 rounded-full bg-emerald-500/80 text-white font-bold">
-              টোল-ফ্রি
+            <span className="relative flex h-1.5 w-1.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-rose-500" />
             </span>
+            <ShieldAlert className="h-3 w-3 text-rose-400 shrink-0" />
+            <span>জরুরি ও টোল-ফ্রি হেল্পলাইন</span>
           </Link>
-        </div>
 
-        {/* Center: Dynamic Scrolling Helpline Content (Strictly Single-Line Display) */}
-        <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0 transition-all duration-500">
-          {/* Quick Call Pill */}
+          {/* Quick Call Number Button Right Below */}
           <a
             href={`tel:${current.shortCode.replace(/-/g, "")}`}
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-black text-xs shadow-sm transition-transform active:scale-95 shrink-0 ${current.colorScheme.codeBg}`}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-0.5 font-black text-xs shadow-sm transition-transform active:scale-95 shrink-0 w-fit ${current.colorScheme.codeBg}`}
             title={`${current.nameBn} ডায়াল করুন: ${current.shortCode}`}
           >
             <Phone className="h-2.5 w-2.5 fill-current animate-pulse" />
             <span className="font-mono tracking-wider">{current.shortCode}</span>
+            <span className="text-[9px] px-1 py-0.2 rounded-full bg-black/25 text-white font-bold ml-0.5">
+              {current.isTollFree ? "টোল-ফ্রি" : "কল"}
+            </span>
           </a>
+        </div>
 
+        {/* Center: Dynamic Scrolling Helpline Content (Name + Why to call) */}
+        <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0 transition-all duration-500 py-0.5">
           {/* Badge */}
-          <span className={`hidden lg:inline-block text-[9.5px] font-black px-1.5 py-0.2 rounded-full shrink-0 ${current.colorScheme.badge}`}>
+          <span className={`hidden md:inline-block text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${current.colorScheme.badge}`}>
             {current.badgeBn}
           </span>
 
           {/* Single-Line Message (Name + Why Call) */}
           <div className="min-w-0 flex-1 flex items-center gap-1.5 truncate">
-            <span className="font-black text-white text-xs shrink-0 whitespace-nowrap">
+            <span className="font-black text-white text-xs sm:text-[13px] shrink-0 whitespace-nowrap">
               {current.nameBn}:
             </span>
-            <span className="text-zinc-100 text-xs truncate font-medium whitespace-nowrap">
+            <span className="text-zinc-100 text-xs sm:text-[12.5px] truncate font-medium whitespace-nowrap">
               {current.whyCallBn}
             </span>
           </div>
