@@ -50,6 +50,8 @@ import {
   Home,
   Fuel,
   CalendarDays,
+  Car,
+  Mail,
 } from "lucide-react";
 
 export function Navbar() {
@@ -217,6 +219,19 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "জ্বালানি তেল ও সিএনজি" : "Fuel & CNG Tracker"}</span>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "অফিশিয়াল রেট ও সিএনজি রেশনিং" : "Official Rates & CNG Rationing"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/brta-guide"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
+                        >
+                          <Car className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "বিআরটিএ ও ড্রাইভিং লাইসেন্স" : "BRTA & Driving License"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "লার্নার, স্মার্ট কার্ড ও ট্রাফিক সাইন" : "Learner, Smart Card & Signs"}</span>
                           </div>
                         </Link>
                       </li>
@@ -406,6 +421,19 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "বাসা ভাড়া ও মেস নির্দেশিকা" : "House Rent & Flats"}</span>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "১০ এলাকার ভাড়া, মেস ও খরচ" : "Dhaka Flat & Bachelor Mess"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/post-codes"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-amber-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-amber-700 transition-colors"
+                        >
+                          <Mail className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "বাংলাদেশ পোস্ট কোড ডিরেক্টরি" : "Postal Codes Hub"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "৬৪ জেলা ও সকল প্রধান ডাকঘর" : "64 Districts Postal Codes"}</span>
                           </div>
                         </Link>
                       </li>
@@ -657,6 +685,14 @@ export function Navbar() {
                 <Fuel className="h-4 w-4 text-emerald-600 shrink-0" />
                 <span className="truncate">{lang === "bn" ? "তেল ও সিএনজি রেশনিং" : "Fuel & CNG"}</span>
               </Link>
+              <Link
+                href="/brta-guide"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+              >
+                <Car className="h-4 w-4 text-blue-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "বিআরটিএ লাইসেন্স" : "BRTA & License"}</span>
+              </Link>
             </div>
           </div>
 
@@ -762,6 +798,14 @@ export function Navbar() {
               >
                 <Home className="h-4 w-4 text-emerald-600 shrink-0" />
                 <span className="truncate">{lang === "bn" ? "ঢাকা বাসা ভাড়া গাইড" : "House Rent"}</span>
+              </Link>
+              <Link
+                href="/post-codes"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+              >
+                <Mail className="h-4 w-4 text-amber-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "পোস্ট কোড ডিরেক্টরি" : "Postal Codes"}</span>
               </Link>
               <Link
                 href="/holidays"

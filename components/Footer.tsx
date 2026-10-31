@@ -35,6 +35,8 @@ import {
   CheckCircle2,
   Share2,
   Fuel,
+  Car,
+  Mail,
 } from "lucide-react";
 
 export function Footer() {
@@ -202,6 +204,7 @@ export function Footer() {
                 { label: "সদরঘাট লঞ্চ ও কেবিন", href: "/launches", icon: Ship },
                 { label: "সেতু ও এক্সপ্রেসওয়ে টোল", href: "/buses?tab=tolls", icon: Coins },
         { label: "জ্বালানি তেল ও সিএনজি", href: "/fuel-cng", icon: Fuel, badge: "লাইভ" },
+        { label: "বিআরটিএ ও ড্রাইভিং লাইসেন্স", href: "/brta-guide", icon: Car },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -285,6 +288,7 @@ export function Footer() {
                 { label: "আজকের কাঁচাবাজার দরদাম", href: "/bajaar", icon: ShoppingCart },
                 { label: "আজ কোন মার্কেট বন্ধ?", href: "/market-holidays", icon: Store },
                 { label: "ঢাকা বাসা ভাড়া ও মেস গাইড", href: "/house-rent", icon: Home },
+        { label: "বাংলাদেশ পোস্ট কোড ডিরেক্টরি", href: "/post-codes", icon: Mail },
                 { label: "সরকারি ছুটির ক্যালেন্ডার", href: "/holidays", icon: CalendarDays },
                 { label: "লাইভ বায়ুমান (AQI) স্কোর", href: "/weather-aqi", icon: Wind },
               ].map((item) => {
