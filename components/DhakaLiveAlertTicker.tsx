@@ -208,22 +208,22 @@ export function DhakaLiveAlertTicker({
 
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 text-xs">
         {/* Left: Static Live Section Title & Toll-Free Indicator */}
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="relative flex h-2.5 w-2.5">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600" />
           </span>
 
           <Link
             href="/ambulance"
-            className="flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-2.5 py-1 text-[11px] font-black text-white transition-all shadow-xs cursor-pointer active:scale-95"
+            className="flex items-center gap-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-2 py-0.5 text-[10px] sm:text-[11px] font-black text-white transition-all shadow-xs cursor-pointer active:scale-95"
             title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
           >
-            <ShieldAlert className="h-3.5 w-3.5 text-rose-400 shrink-0" />
-            <span className="hidden sm:inline">জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন</span>
-            <span className="sm:hidden font-black">জরুরি হেল্পলাইন</span>
-            <span className="hidden md:inline text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/80 text-white font-bold">
-              ১০০% টোল-ফ্রি
+            <ShieldAlert className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-rose-400 shrink-0" />
+            <span className="hidden sm:inline">জরুরি ও টোল-ফ্রি হেল্পলাইন</span>
+            <span className="sm:hidden font-black">হেল্পলাইন</span>
+            <span className="hidden md:inline text-[9px] px-1 py-0.2 rounded-full bg-emerald-500/80 text-white font-bold">
+              টোল-ফ্রি
             </span>
           </Link>
         </div>
@@ -233,7 +233,7 @@ export function DhakaLiveAlertTicker({
           {/* Quick Call Pill */}
           <a
             href={`tel:${current.shortCode}`}
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1 font-black text-xs sm:text-[13px] shadow-sm transition-transform active:scale-95 shrink-0 ${current.colorScheme.codeBg}`}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 sm:px-2.5 py-0.5 sm:py-1 font-black text-xs sm:text-[13px] shadow-sm transition-transform active:scale-95 shrink-0 ${current.colorScheme.codeBg}`}
             title={`${current.nameBn} ডায়াল করুন: ${current.shortCode}`}
           >
             <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-current animate-pulse" />
@@ -245,24 +245,15 @@ export function DhakaLiveAlertTicker({
             {current.badgeBn}
           </span>
 
-          {/* Why & When To Use (Educational Scroll) */}
-          <div className="min-w-0 flex-1 flex items-center gap-1.5 truncate">
-            <span className="font-black text-white text-xs sm:text-[13px] shrink-0 truncate">
+          {/* Why & When To Use (Educational Scroll) - Full Text Display */}
+          <div className="min-w-0 flex-1 flex items-center gap-1.5">
+            <span className="font-black text-white text-xs sm:text-[13px] shrink-0">
               {current.nameBn}:
             </span>
-            <span className="text-zinc-200 text-xs sm:text-[12.5px] truncate font-medium">
+            <span className="text-zinc-100 text-xs sm:text-[12.5px] font-medium leading-tight">
               {current.whyCallBn}
             </span>
           </div>
-
-          {/* Details Link */}
-          <Link
-            href="/ambulance"
-            className="hidden lg:inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-300 hover:text-white hover:underline shrink-0 ml-1 transition-colors"
-          >
-            <span>ডিরেক্টরি</span>
-            <ChevronRight className="h-3 w-3" />
-          </Link>
         </div>
 
         {/* Right: Carousel Dots & Controls */}
