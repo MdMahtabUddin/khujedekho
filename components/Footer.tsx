@@ -219,31 +219,23 @@ export function Footer() {
         {/* ========================================================================= */}
         {/* 4. SUB-FOOTER BAR                                                         */}
         {/* ========================================================================= */}
-        <div className="mt-4 pt-4 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
-          <div className="flex items-center gap-1.5">
+        <div className="mt-4 pt-4 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-zinc-500 text-center sm:text-left">
+          <div className="flex items-center justify-center sm:justify-start gap-1.5 flex-wrap">
             <span>© 2026 KhujeDekho (খুঁজে দেখো)</span>
             <span>•</span>
             <span className="flex items-center gap-1 text-emerald-400/90 font-medium">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>লাইভ নাগরিক তথ্য</span>
+              <span>সকল নাগরিক তথ্য উন্মুক্ত ও সার্বক্ষণিক লাইভ</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px] text-zinc-400">
-            <Link href="/add-business" className="hover:text-emerald-400 transition-colors">
-              দোকান যোগ
-            </Link>
-            <Link href="/owner/dashboard" className="hover:text-emerald-400 transition-colors">
-              মালিক পোর্টাল
-            </Link>
-            <Link href="/bd-apis" className="hover:text-emerald-400 transition-colors">
-              এপিআই
-            </Link>
-            <Link href="/brand" className="hover:text-emerald-400 transition-colors text-emerald-400 font-bold">
-              ব্র্যান্ড কিট
-            </Link>
-            <Link href="/sitemap.xml" className="hover:text-emerald-400 transition-colors text-zinc-500">
+          <div className="flex items-center justify-center gap-3 text-[11px] text-zinc-500">
+            <Link href="/sitemap.xml" className="hover:text-zinc-300 transition-colors">
               সাইটম্যাপ
+            </Link>
+            <span>•</span>
+            <Link href="/bd-apis" className="hover:text-zinc-300 transition-colors">
+              ওপেন এপিআই
             </Link>
           </div>
         </div>

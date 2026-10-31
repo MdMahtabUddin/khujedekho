@@ -11,7 +11,6 @@ import { MobileNav } from "@/components/MobileNav";
 import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
-import { ViralShareWidget } from "@/components/ViralShareWidget";
 import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -281,8 +280,7 @@ export default function RootLayout({
               <Navbar />
               <main className="flex-1 pb-20 md:pb-12">{children}</main>
               <MobileNav />
-              <ViralShareWidget />
-              <Analytics />
+                            <Analytics />
             </LocationProvider>
 
             <Footer />

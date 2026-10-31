@@ -144,30 +144,38 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl shadow-xs dark:border-zinc-800/80 dark:bg-zinc-950/95 overflow-visible">
+    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl shadow-xs dark:border-zinc-800/80 dark:bg-zinc-950/95 overflow-visible transition-all">
       {/* Top micro neon beam accent */}
       <div className={`h-[2px] w-full bg-gradient-to-r ${theme.beamGradient} transition-all duration-1000`} />
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-3">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-2.5 sm:gap-4">
         {/* Left: Brand Logo + Dynamic Weather & Prayer Telemetry Widget */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 shrink-0">
           <div className="shrink-0">
             <Logo size="md" />
           </div>
 
           {/* Vertical Separator */}
-          <div className="hidden sm:block h-5 w-[1px] bg-zinc-200 dark:bg-zinc-800" />
+          <div className="hidden sm:block h-6 w-px bg-zinc-200/80 dark:bg-zinc-800" />
 
           {/* 2-Phase Live Telemetry Capsule (Weather ⇄ Prayer) with Peaceful Cycling Animation */}
           <Link
             href="/weather-aqi"
-            className="group relative flex items-center rounded-full bg-gradient-to-r from-zinc-100/90 via-zinc-50/80 to-zinc-100/90 dark:from-zinc-900/90 dark:via-zinc-850/80 dark:to-zinc-900/90 border border-zinc-200/90 hover:border-emerald-500/50 dark:border-zinc-800 dark:hover:border-emerald-500/50 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-all shadow-2xs cursor-pointer select-none overflow-hidden max-w-[195px] xs:max-w-[240px] sm:max-w-[320px]"
+            className="group relative flex items-center rounded-full bg-zinc-100/80 hover:bg-white dark:bg-zinc-900/80 dark:hover:bg-zinc-850 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/40 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-all shadow-2xs hover:shadow-xs cursor-pointer select-none overflow-hidden max-w-[195px] xs:max-w-[245px] sm:max-w-[330px]"
             title={lang === "bn" ? "লাইভ আবহাওয়া ও নামাজের সময়সূচি দেখুন" : "View Live Weather & Prayer Schedule"}
           >
-            {/* Live Indicator Pulse */}
-            <span className="relative flex h-2 w-2 mr-1.5 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            {/* Live Indicator Dynamic Pulse */}
+            <span className="relative flex h-2 w-2 mr-2 shrink-0">
+              <span
+                className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                  telemetrySlide === 0 ? "bg-emerald-400" : "bg-amber-400"
+                }`}
+              />
+              <span
+                className={`relative inline-flex rounded-full h-2 w-2 transition-colors duration-500 ${
+                  telemetrySlide === 0 ? "bg-emerald-500" : "bg-amber-500"
+                }`}
+              />
             </span>
 
             {/* 2-Phase Cross-Dissolve: Exactly Matching Hero Animation */}
@@ -223,13 +231,48 @@ export function Navbar() {
           </Link>
         </div>
 
+        {/* Center Quick Navigation Links (Desktop) */}
+        <nav className="hidden lg:flex items-center gap-1 text-xs font-bold text-zinc-600 dark:text-zinc-300">
+          <Link
+            href="/buses"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100/90 dark:hover:bg-zinc-850 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+          >
+            <Bus className="h-3.5 w-3.5 text-sky-600" />
+            <span>{lang === "bn" ? "মেট্রো ও বাস" : "Metro & Bus"}</span>
+          </Link>
+
+          <Link
+            href="/ambulance"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100/90 dark:hover:bg-zinc-850 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+          >
+            <Siren className="h-3.5 w-3.5 text-rose-600" />
+            <span>{lang === "bn" ? "জরুরি সেবা" : "Emergency"}</span>
+          </Link>
+
+          <Link
+            href="/electricity"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100/90 dark:hover:bg-zinc-850 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+          >
+            <Zap className="h-3.5 w-3.5 text-amber-500" />
+            <span>{lang === "bn" ? "বিদ্যুৎ" : "Power"}</span>
+          </Link>
+
+          <Link
+            href="/bajaar"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100/90 dark:hover:bg-zinc-850 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+          >
+            <ShoppingCart className="h-3.5 w-3.5 text-teal-600" />
+            <span>{lang === "bn" ? "বাজার দর" : "Bazaar"}</span>
+          </Link>
+        </nav>
+
         {/* Right side navigation items */}
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0">
           {/* Unified Civic & Transit Mega Dropdown */}
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
               onClick={() => setCivicMenuOpen(!civicMenuOpen)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white px-3.5 py-1.5 text-xs font-black transition-all shadow-md shadow-emerald-700/25 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white px-3.5 py-1.5 text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer"
             >
               <Compass className="h-3.5 w-3.5 text-emerald-200 animate-spin-slow" />
               <span>{lang === "bn" ? "নাগরিক সেবা" : "Civic Hub"}</span>
@@ -241,7 +284,7 @@ export function Navbar() {
 
             {/* Mega Menu Dropdown (Structured 3-Column Layout) */}
             {civicMenuOpen && (
-              <div className="absolute right-0 mt-2 w-[720px] rounded-3xl border border-zinc-200 bg-white p-5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="absolute right-0 mt-2 w-[740px] rounded-3xl border border-zinc-200/90 bg-white/98 p-5 sm:p-6 shadow-2xl dark:border-zinc-800/90 dark:bg-zinc-900/98 backdrop-blur-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150">
                 <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
                   <span className="text-xs font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
                     <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
@@ -587,47 +630,52 @@ export function Navbar() {
           </div>
 
           {/* Stacked: Language Switcher directly above User / Login Button */}
-          <div className="flex flex-col items-center justify-center -space-y-0.5">
-            {/* Compact Lang Switcher */}
+          <div className="flex flex-col items-center justify-center gap-1 shrink-0">
+            {/* Compact Lang Switcher Pill */}
             <button
               onClick={toggleLang}
-              className="inline-flex items-center gap-1 text-[10px] font-bold text-zinc-600 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 px-2 py-0.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-              title="Switch Language / ভাষা পরিবর্তন করুন"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-850 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-750 transition-all cursor-pointer group shadow-2xs hover:border-emerald-500/40"
+              title={lang === "bn" ? "Switch to English" : "বাংলায় দেখুন"}
+              aria-label="Switch Language"
             >
               <Globe className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span className="flex items-center gap-0.5">
-                <span className={lang === "bn" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400"}>বাং</span>
-                <span className="text-zinc-300 dark:text-zinc-600 text-[8px]">/</span>
-                <span className={lang === "en" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400"}>EN</span>
-              </span>
+              <div className="flex items-center text-[9px] font-bold leading-none tracking-tight">
+                <span className={lang === "bn" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400 dark:text-zinc-500"}>
+                  বাং
+                </span>
+                <span className="text-zinc-300 dark:text-zinc-650 mx-0.5 font-normal">/</span>
+                <span className={lang === "en" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400 dark:text-zinc-500"}>
+                  EN
+                </span>
+              </div>
             </button>
 
             {/* User / Auth section */}
             {user ? (
               <div className="relative group">
-                <button className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 pl-2 pr-3 py-1 text-xs font-semibold text-zinc-800 hover:border-emerald-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
-                  <div className="h-5 w-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">
+                <button className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 pl-1.5 pr-2.5 py-1 text-xs font-bold text-zinc-800 hover:border-emerald-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 shadow-2xs">
+                  <div className="h-5 w-5 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center text-[10px] font-black shadow-2xs">
                     {user.name.charAt(0).toUpperCase()}
                   </div>
-                  <span className="max-w-[80px] sm:max-w-[110px] truncate">{user.name}</span>
+                  <span className="max-w-[75px] sm:max-w-[100px] truncate">{user.name}</span>
                   {user.role === "ADMIN" && (
-                    <span className="rounded bg-rose-100 px-1 py-0.5 text-[9px] font-bold text-rose-800 dark:bg-rose-950 dark:text-rose-300">
+                    <span className="rounded-md bg-rose-100 px-1 py-0.5 text-[8.5px] font-black text-rose-800 dark:bg-rose-950 dark:text-rose-300">
                       ADMIN
                     </span>
                   )}
                   {user.role === "OWNER" && (
-                    <span className="rounded bg-amber-100 px-1 py-0.5 text-[9px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                    <span className="rounded-md bg-amber-100 px-1 py-0.5 text-[8.5px] font-black text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                       OWNER
                     </span>
                   )}
                 </button>
 
                 {/* User Dropdown */}
-                <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 transition-all absolute right-0 mt-1 w-48 rounded-xl border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 z-50">
-                  <div className="px-3 py-2 border-b border-zinc-100 dark:border-zinc-800">
-                    <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">{user.name}</p>
+                <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 transition-all absolute right-0 mt-1 w-48 rounded-2xl border border-zinc-200 bg-white py-1 shadow-xl dark:border-zinc-800 dark:bg-zinc-900 z-50">
+                  <div className="px-3.5 py-2.5 border-b border-zinc-100 dark:border-zinc-800">
+                    <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">{user.name}</p>
                     <p className="text-[10px] text-zinc-500 truncate">{user.email}</p>
-                    <p className="text-[10px] text-emerald-600 font-medium mt-0.5">
+                    <p className="text-[10px] text-emerald-600 font-semibold mt-0.5">
                       {lang === "bn" ? `অবদান: ${user.contributionCount} বার` : `${user.contributionCount} Contributions`}
                     </p>
                   </div>
@@ -635,7 +683,7 @@ export function Navbar() {
                   {user.role === "ADMIN" && (
                     <Link
                       href="/admin"
-                      className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                     >
                       <ShieldCheck className="h-4 w-4 text-emerald-600" />
                       <span>{t.navAdmin}</span>
@@ -645,7 +693,7 @@ export function Navbar() {
                   {(user.role === "OWNER" || user.role === "ADMIN") && (
                     <Link
                       href="/owner/dashboard"
-                      className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                     >
                       <Store className="h-4 w-4 text-emerald-600" />
                       <span>{t.navOwner}</span>
@@ -654,7 +702,7 @@ export function Navbar() {
 
                   <button
                     onClick={logout}
-                    className="flex w-full items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                    className="flex w-full items-center gap-2 px-3.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>{t.logout}</span>
@@ -665,9 +713,9 @@ export function Navbar() {
               <Link
                 href="/login"
                 aria-label={lang === "bn" ? "লগইন" : "Login"}
-                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 px-3 py-1 text-[11px] sm:text-xs font-bold transition-all shadow-xs active:scale-95 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 px-3.5 py-1 text-xs font-black transition-all shadow-xs hover:shadow-sm active:scale-95 whitespace-nowrap"
               >
-                <User className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                <User className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
                 <span>{lang === "bn" ? "লগইন" : "Login"}</span>
               </Link>
             )}
@@ -676,7 +724,7 @@ export function Navbar() {
           {/* Mobile hamburger menu button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex items-center justify-center rounded-xl p-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="md:hidden flex items-center justify-center rounded-xl p-2 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-zinc-850 transition-colors border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
