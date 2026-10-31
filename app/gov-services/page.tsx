@@ -9,6 +9,7 @@ import {
   GOVT_JOB_CIRCULARS,
   getJobDeadlineCountdown,
   EDUCATION_BOARD_UPDATES,
+  getLiveEducationUpdates,
   VACCINATION_SCHEDULE,
   INCOME_TAX_SLABS,
   UTILITY_BILL_GUIDELINES,
@@ -98,6 +99,13 @@ function GovServicesContent() {
     const timer = setInterval(() => setTicker((t) => t + 1), 60000); // 1-min update
     return () => clearInterval(timer);
   }, []);
+
+  // Live education-board status (re-evaluated every minute against the Dhaka clock)
+  const [eduNow, setEduNow] = useState<Date | null>(null);
+  useEffect(() => {
+    setEduNow(new Date());
+  }, [ticker]);
+  const liveEduUpdates = useMemo(() => getLiveEducationUpdates(eduNow), [eduNow]);
 
   // 1. JOBS FILTERS, COUNTERS & STATE (STRICT LIVE DATA - NO EXPIRED DEFAULT)
   const [jobCategoryFilter, setJobCategoryFilter] = useState<string>("all");
@@ -1329,58 +1337,117 @@ function GovServicesContent() {
                       ৯টি সাধারণ, মাদ্রাসা ও কারিগরি শিক্ষা বোর্ড ভেরিফাইড পোর্টাল:
                     </span>
                     <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                      ফলাফল, অনলাইন মার্কশিট ও খাতা পুনর্নিরীক্ষণ সরাসরি eboardresults.com ও সরকারি টেলিটক এসএমএস গেটওয়ে দ্বারা সিঙ্ককৃত।
+                      ফলাফল ও অনলাইন মার্কশিট educationboardresults.gov.bd-তে, এসএমএসে ফল 16140 নম্বরে, খাতা পুনর্নিরীক্ষণ rescrutiny.eduboardresults.gov.bd-তে।
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <span className="px-2.5 py-1 rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold text-[10px] border border-blue-300 dark:border-blue-800">
-                    ✓ eboardresults গেটওয়ে
+                    ✓ শিক্ষা বোর্ডের অফিশিয়াল পোর্টাল
                   </span>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {EDUCATION_BOARD_UPDATES.map((edu) => (
+              {liveEduUpdates.map((edu) => (
                 <div
                   key={edu.id}
-                  className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-6"
+                  className={`rounded-3xl border bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-6 ${
+                    edu.isResultToday
+                      ? "border-emerald-400 ring-2 ring-emerald-400/30 dark:border-emerald-600"
+                      : "border-zinc-200 dark:border-zinc-800"
+                  }`}
                 >
                   <div className="border-b border-zinc-100 dark:border-zinc-800 pb-4">
-                    <span className="rounded-full bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 px-3 py-1 text-xs font-black">
-                      {edu.statusBadgeBn}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`rounded-full px-3 py-1 text-xs font-black ${
+                          edu.liveStatusType === "result_out"
+                            ? "bg-emerald-600 text-white"
+                            : edu.liveStatusType === "re_scrutiny"
+                            ? "bg-amber-500 text-zinc-950"
+                            : "bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300"
+                        }`}
+                      >
+                        {edu.liveStatusBadgeBn}
+                      </span>
+                      {eduNow && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-2 py-0.5 text-[10px] font-black text-rose-700 dark:text-rose-300">
+                          <span className="relative flex h-1.5 w-1.5">
+                            <span className="absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-60 animate-ping" />
+                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose-600" />
+                          </span>
+                          লাইভ
+                        </span>
+                      )}
+                    </div>
                     <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 mt-2">
                       {edu.titleBn}
                     </h3>
                     <span className="text-xs text-zinc-400 block mt-1">
-                      হালনাগাদ: {edu.announcementDateBn} • ঢাকা শিক্ষা বোর্ড কন্ট্রোল রুম
+                      {edu.resultPublishedISO ? "ফল প্রকাশ" : "হালনাগাদ"}: {edu.announcementDateBn} • ঢাকা শিক্ষা বোর্ড কন্ট্রোল রুম
                     </span>
                   </div>
+
+                  {/* Official result statistics (shown once published) */}
+                  {edu.resultStats && (edu.liveStatusType === "result_out" || edu.liveStatusType === "re_scrutiny") && (
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {[
+                        { label: "পাসের হার", value: edu.resultStats.passRateBn, sub: "১১টি বোর্ড" },
+                        { label: "জিপিএ-৫", value: edu.resultStats.gpa5Bn, sub: "সারা দেশে" },
+                        { label: "মোট পাস", value: edu.resultStats.totalPassedBn, sub: "শিক্ষার্থী" },
+                      ].map((s) => (
+                        <div
+                          key={s.label}
+                          className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 p-3 text-center"
+                        >
+                          <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">{s.label}</p>
+                          <p className="text-base sm:text-lg font-black text-emerald-950 dark:text-emerald-100 leading-tight mt-0.5">
+                            {s.value}
+                          </p>
+                          <p className="text-[10px] text-zinc-500">{s.sub}</p>
+                        </div>
+                      ))}
+                      {edu.resultStats.generalBoardPassRateBn && (
+                        <p className="col-span-3 text-[11px] text-zinc-500 dark:text-zinc-400">
+                          ৯টি সাধারণ শিক্ষা বোর্ডে পাসের হার {edu.resultStats.generalBoardPassRateBn}
+                          {edu.sourceBn ? ` • সূত্র: ${edu.sourceBn}` : ""}
+                        </p>
+                      )}
+                    </div>
+                  )}
 
                   {/* Timeline progression */}
                   <div className="space-y-3">
                     <h4 className="text-xs font-black text-zinc-500 uppercase tracking-wider">পরীক্ষা ও ফলাফলের ধাপসমূহ:</h4>
                     <div className="space-y-2.5">
-                      {edu.timeline.map((item, idx) => (
+                      {edu.liveTimeline.map((item, idx) => (
                         <div
                           key={idx}
                           className={`flex items-start gap-3 p-3 rounded-2xl text-xs ${
-                            item.isCompleted
+                            item.isActive
+                              ? "bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800"
+                              : item.isCompleted
                               ? "bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80"
                               : "bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800"
                           }`}
                         >
                           <div className="mt-0.5">
-                            {item.isCompleted ? (
+                            {item.isActive ? (
+                              <span className="relative flex h-4 w-4 items-center justify-center">
+                                <span className="absolute inline-flex h-3 w-3 rounded-full bg-amber-400 opacity-60 animate-ping" />
+                                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" />
+                              </span>
+                            ) : item.isCompleted ? (
                               <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                             ) : (
                               <Clock className="h-4 w-4 text-zinc-400" />
                             )}
                           </div>
                           <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                            <span className={`font-bold ${item.isCompleted ? "text-emerald-950 dark:text-emerald-200" : "text-zinc-700 dark:text-zinc-300"}`}>
+                            <span className={`font-bold ${item.isActive ? "text-amber-950 dark:text-amber-200" : item.isCompleted ? "text-emerald-950 dark:text-emerald-200" : "text-zinc-700 dark:text-zinc-300"}`}>
                               {item.eventBn}
+                              {item.isActive && <span className="ml-1.5 text-[10px] font-black text-amber-700 dark:text-amber-300">(এখন চলছে)</span>}
                             </span>
                             <span className="text-[11px] font-mono text-zinc-500 font-semibold">{item.dateBn}</span>
                           </div>
@@ -1413,16 +1480,27 @@ function GovServicesContent() {
                   </div>
 
                   {/* Direct Action Link */}
-                  <div className="flex items-center gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row items-stretch gap-3 pt-2">
                     <a
                       href={edu.resultPortalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold py-3 px-4 text-xs transition-colors shadow-xs"
                     >
-                      <span>অফিশিয়াল রেজাল্ট পোর্টালে যান</span>
+                      <span>অফিশিয়াল রেজাল্ট পোর্টালে যান</span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
+                    {edu.reScrutinyPortalUrl && (edu.liveStatusType === "result_out" || edu.liveStatusType === "re_scrutiny") && (
+                      <a
+                        href={edu.reScrutinyPortalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold py-3 px-4 text-xs transition-colors shadow-xs"
+                      >
+                        <span>পুনর্নিরীক্ষণ আবেদন (প্রতি পত্র ৳{edu.reScrutinyFeePerSubject})</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}

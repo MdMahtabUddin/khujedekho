@@ -35,11 +35,88 @@ export interface EducationBoardUpdate {
     eventBn: string;
     dateBn: string;
     isCompleted: boolean;
+    /** ISO start (Asia/Dhaka) — when set, completion/active state is computed live from the clock */
+    startISO?: string;
+    /** ISO end (Asia/Dhaka) — for multi-day windows like re-scrutiny */
+    endISO?: string;
   }[];
   smsRuleBn: string;
   reScrutinyFeePerSubject: number;
   resultPortalUrl: string;
   helplinePhone: string;
+  /** Exact official result publication moment (Asia/Dhaka) */
+  resultPublishedISO?: string;
+  /** Official headline statistics, shown once the result is out */
+  resultStats?: {
+    passRateBn: string;
+    gpa5Bn: string;
+    totalPassedBn: string;
+    generalBoardPassRateBn?: string;
+  };
+  reScrutinyPortalUrl?: string;
+  sourceBn?: string;
+}
+
+/** Live-computed view of an education update (status derived from current Dhaka time) */
+export interface LiveEducationBoardUpdate extends EducationBoardUpdate {
+  liveStatusType: EducationBoardUpdate["statusType"];
+  liveStatusBadgeBn: string;
+  isResultToday: boolean;
+  liveTimeline: (EducationBoardUpdate["timeline"][number] & { isActive: boolean })[];
+}
+
+/**
+ * Re-computes every education update against the current clock so the UI
+ * flips automatically (e.g. "ফলাফল আসন্ন" → "আজ ফলাফল প্রকাশিত" → "পুনর্নিরীক্ষণ চলছে")
+ * without anyone having to edit the data by hand.
+ */
+export function getLiveEducationUpdates(now: Date | null = new Date()): LiveEducationBoardUpdate[] {
+  // SSR / pre-hydration: return the static snapshot (avoids hydration mismatch)
+  if (!now) {
+    return EDUCATION_BOARD_UPDATES.map((edu) => ({
+      ...edu,
+      liveStatusType: edu.statusType,
+      liveStatusBadgeBn: edu.statusBadgeBn,
+      isResultToday: false,
+      liveTimeline: edu.timeline.map((s) => ({ ...s, isActive: false })),
+    }));
+  }
+  const t = now.getTime();
+  const dhakaDay = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+
+  return EDUCATION_BOARD_UPDATES.map((edu) => {
+    const liveTimeline = edu.timeline.map((step) => {
+      if (!step.startISO) return { ...step, isActive: false };
+      const start = new Date(step.startISO).getTime();
+      const end = step.endISO ? new Date(step.endISO).getTime() : start;
+      return { ...step, isCompleted: t >= end, isActive: t >= start && t < end };
+    });
+
+    let liveStatusType = edu.statusType;
+    let liveStatusBadgeBn = edu.statusBadgeBn;
+    let isResultToday = false;
+
+    if (edu.resultPublishedISO) {
+      const pub = new Date(edu.resultPublishedISO);
+      if (t >= pub.getTime()) {
+        liveStatusType = "result_out";
+        isResultToday = dhakaDay(pub) === dhakaDay(now);
+        const reScrutiny = liveTimeline.find((s) => s.endISO);
+        if (isResultToday) {
+          liveStatusBadgeBn = "🎉 আজ ফলাফল প্রকাশিত হয়েছে";
+        } else if (reScrutiny?.isActive) {
+          liveStatusType = "re_scrutiny";
+          liveStatusBadgeBn = "📝 খাতা পুনর্নিরীক্ষণ আবেদন চলছে";
+        } else {
+          liveStatusBadgeBn = "✅ ফলাফল প্রকাশিত";
+        }
+      } else {
+        liveStatusType = "upcoming";
+      }
+    }
+
+    return { ...edu, liveTimeline, liveStatusType, liveStatusBadgeBn, isResultToday };
+  });
 }
 
 export interface VaccinationScheduleItem {
@@ -632,20 +709,40 @@ export const EDUCATION_BOARD_UPDATES: EducationBoardUpdate[] = [
     examType: "HSC",
     titleBn: "এইচএসসি ও সমমান পরীক্ষা ২০২৬ (ঢাকা, চট্টগ্রাম, রাজশাহী সহ ৯টি সাধারণ, মাদ্রাসা ও কারিগরি শিক্ষা বোর্ড)",
     year: 2026,
-    statusBadgeBn: "ফলাফল প্রকাশের প্রস্তুতি",
-    statusType: "upcoming",
-    announcementDateBn: "অক্টোবর ২০২৬",
+    statusBadgeBn: "ফলাফল প্রকাশিত",
+    statusType: "result_out",
+    announcementDateBn: "৩১ অক্টোবর ২০২৬, সকাল ১১:০০টা",
+    resultPublishedISO: "2026-10-31T11:00:00+06:00",
+    resultStats: {
+      passRateBn: "৫২.১২%",
+      gpa5Bn: "৪০,০৮৪ জন",
+      totalPassedBn: "৬,৪৬,৬৮৫ জন",
+      generalBoardPassRateBn: "৫১.৬২%",
+    },
     timeline: [
       { eventBn: "লিখিত ও তত্ত্বীয় পরীক্ষা সম্পন্ন", dateBn: "জুলাই - আগস্ট ২০২৬", isCompleted: true },
       { eventBn: "ব্যবহারিক পরীক্ষা সম্পন্ন", dateBn: "সেপ্টেম্বর ২০২৬", isCompleted: true },
-      { eventBn: "উত্তরপত্র মূল্যায়ন ও ওএমআর প্রক্রিয়াকরণ", dateBn: "অক্টোবর ১ম সপ্তাহ", isCompleted: true },
-      { eventBn: "সরকারি আনুষ্ঠানিক ফলাফল ঘোষণা ও অনলাইন মার্কশিট", dateBn: "অক্টোবর শেষ সপ্তাহ (সম্ভাব্য)", isCompleted: false },
-      { eventBn: "টেলিটক এসএমএসে খাতা পুনর্নিরীক্ষণ আবেদন গ্রহণ", dateBn: "ফলাফল প্রকাশের পরদিন থেকে ৭ দিন", isCompleted: false },
+      { eventBn: "উত্তরপত্র মূল্যায়ন ও ওএমআর প্রক্রিয়াকরণ", dateBn: "অক্টোবর ২০২৬", isCompleted: true },
+      {
+        eventBn: "সরকারি আনুষ্ঠানিক ফলাফল ঘোষণা ও অনলাইন মার্কশিট",
+        dateBn: "৩১ অক্টোবর ২০২৬, সকাল ১১টা",
+        isCompleted: true,
+        startISO: "2026-10-31T11:00:00+06:00",
+      },
+      {
+        eventBn: "অনলাইনে খাতা পুনর্নিরীক্ষণ আবেদন (প্রতি পত্র ৳১৫০)",
+        dateBn: "১ - ৭ নভেম্বর ২০২৬",
+        isCompleted: false,
+        startISO: "2026-11-01T00:00:00+06:00",
+        endISO: "2026-11-08T00:00:00+06:00",
+      },
     ],
-    smsRuleBn: "HSC <space> DHA <space> 123456 <space> 2026 পাঠিয়ে দিন 16222 নম্বরে (টেলিটক, গ্রামীণফোন, রবি, বাংলালিংক)",
+    smsRuleBn: "HSC <space> বোর্ডের প্রথম ৩ অক্ষর <space> রোল <space> 2026 পাঠিয়ে দিন 16140 নম্বরে (যেমন: HSC Dha 123456 2026)",
     reScrutinyFeePerSubject: 150,
-    resultPortalUrl: "https://eboardresults.com/v2/home",
+    resultPortalUrl: "http://www.educationboardresults.gov.bd",
+    reScrutinyPortalUrl: "https://rescrutiny.eduboardresults.gov.bd",
     helplinePhone: "02-9669740 (ঢাকা শিক্ষা বোর্ড কন্ট্রোল রুম)",
+    sourceBn: "আন্তঃশিক্ষা বোর্ড সমন্বয় কমিটি · প্রথম আলো, দ্য ডেইলি স্টার, বাংলাদেশ প্রতিদিন",
   },
   {
     id: "edu-ssc-2027",
