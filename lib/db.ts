@@ -756,7 +756,7 @@ export const db = {
     pollCategoryId: string,
     itemId: string,
     voterToken: string
-  ): { success: boolean; category: any; votedItemId: string; isChanged: boolean } => {
+  ): { success: boolean; category: any; votedItemId: string; isChanged: boolean; alreadyVoted?: boolean } => {
     const store = initStore();
     if (!store.pollCategories) store.pollCategories = initialPollCategories;
     if (!store.guestVotes) store.guestVotes = [];
@@ -776,23 +776,14 @@ export const db = {
     let isChanged = false;
 
     if (existingVote) {
-      if (existingVote.itemId === itemId) {
-        return {
-          success: true,
-          category: { ...cat, hasVoted: true, votedItemId: itemId },
-          votedItemId: itemId,
-          isChanged: false,
-        };
-      }
-      // Switch vote from previous item to new item
-      const prevItem = cat.items.find((i) => i.id === existingVote.itemId);
-      if (prevItem && prevItem.votes > 0) {
-        prevItem.votes -= 1;
-      }
-      targetItem.votes += 1;
-      existingVote.itemId = itemId;
-      existingVote.createdAt = new Date().toISOString();
-      isChanged = true;
+      // Strictly 1 vote per phone/device per poll section: no changing or multiple voting
+      return {
+        success: false,
+        alreadyVoted: true,
+        category: { ...cat, hasVoted: true, votedItemId: existingVote.itemId },
+        votedItemId: existingVote.itemId,
+        isChanged: false,
+      };
     } else {
       // New vote
       targetItem.votes += 1;

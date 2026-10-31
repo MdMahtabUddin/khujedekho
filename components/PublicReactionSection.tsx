@@ -124,7 +124,22 @@ export function PublicReactionSection() {
         if (res.ok) {
           const data = await res.json();
           if (data.categories?.length) {
-            setCategories(data.categories);
+            let storedVotes: Record<string, string> = {};
+            try {
+              storedVotes = JSON.parse(localStorage.getItem("kholaache_voted_sections") || "{}");
+            } catch (e) {}
+
+            const merged = data.categories.map((c: PollCategory) => {
+              if (storedVotes[c.id] || storedVotes[c.slug]) {
+                return {
+                  ...c,
+                  hasVoted: true,
+                  votedItemId: storedVotes[c.id] || storedVotes[c.slug] || c.votedItemId,
+                };
+              }
+              return c;
+            });
+            setCategories(merged);
             setActiveSlug((prev) =>
               prev && data.categories.some((c: PollCategory) => c.slug === prev)
                 ? prev
@@ -165,33 +180,39 @@ export function PublicReactionSection() {
 
   const handleVote = async (pollCategoryId: string, item: PollItem) => {
     if (!voterToken) return;
+    const targetCat = categories.find((c) => c.id === pollCategoryId || c.slug === pollCategoryId);
+    if (targetCat?.hasVoted) return; // Strict: 1 vote per phone/device per section
+
     const itemId = item.id;
     setVotingItemId(itemId);
+
+    // Persist locked vote in localStorage
+    try {
+      const storedVotes = JSON.parse(localStorage.getItem("kholaache_voted_sections") || "{}");
+      storedVotes[pollCategoryId] = itemId;
+      if (targetCat?.id) storedVotes[targetCat.id] = itemId;
+      if (targetCat?.slug) storedVotes[targetCat.slug] = itemId;
+      localStorage.setItem("kholaache_voted_sections", JSON.stringify(storedVotes));
+    } catch (e) {}
 
     // Optimistic UI update
     setCategories((prev) =>
       prev.map((cat) => {
         if (cat.id !== pollCategoryId && cat.slug !== pollCategoryId) return cat;
-        const previouslyVotedId = cat.votedItemId;
-        if (previouslyVotedId === itemId) return cat;
-        const isSwitching = !!previouslyVotedId;
+        if (cat.hasVoted) return cat;
         return {
           ...cat,
-          totalVotes: isSwitching ? cat.totalVotes : cat.totalVotes + 1,
+          totalVotes: cat.totalVotes + 1,
           hasVoted: true,
           votedItemId: itemId,
           items: cat.items.map((it) =>
-            it.id === itemId
-              ? { ...it, votes: it.votes + 1 }
-              : isSwitching && it.id === previouslyVotedId
-              ? { ...it, votes: Math.max(0, it.votes - 1) }
-              : it
+            it.id === itemId ? { ...it, votes: it.votes + 1 } : it
           ),
         };
       })
     );
 
-    // Open the share card right after voting (viral loop)
+    // Open the share card right after voting
     setShareFor(item);
     setCopied(false);
 
@@ -204,7 +225,9 @@ export function PublicReactionSection() {
       if (res.ok) {
         const data = await res.json();
         if (data.category) {
-          setCategories((prev) => prev.map((c) => (c.id === data.category.id ? data.category : c)));
+          setCategories((prev) =>
+            prev.map((c) => (c.id === data.category.id ? { ...data.category, hasVoted: true, votedItemId: itemId } : c))
+          );
         }
       }
     } catch (err) {
@@ -311,26 +334,36 @@ export function PublicReactionSection() {
   // Reusable vote button
   const VoteButton = ({ item, compact = false }: { item: PollItem; compact?: boolean }) => {
     const isMine = activeCategory.votedItemId === item.id;
+    const isCategoryVoted = !!activeCategory.hasVoted;
+
     return (
       <button
         type="button"
-        onClick={() => handleVote(activeCategory.id, item)}
-        disabled={votingItemId === item.id || isMine}
+        onClick={() => !isCategoryVoted && handleVote(activeCategory.id, item)}
+        disabled={votingItemId === item.id || isCategoryVoted}
         aria-pressed={isMine}
-        className={`inline-flex items-center justify-center gap-1.5 rounded-full font-black transition-all active:scale-95 cursor-pointer disabled:cursor-default whitespace-nowrap ${
+        className={`inline-flex items-center justify-center gap-1.5 rounded-full font-black transition-all active:scale-95 whitespace-nowrap ${
           compact ? "px-3.5 py-1.5 text-[11px]" : "w-full px-4 py-2.5 text-xs"
         } ${
           isMine
-            ? "bg-emerald-500 text-zinc-950 shadow-[0_0_20px_rgba(16,185,129,0.45)]"
-            : "bg-white text-zinc-900 hover:bg-amber-200 shadow-md"
+            ? "bg-emerald-500 text-zinc-950 shadow-[0_0_20px_rgba(16,185,129,0.45)] cursor-default ring-2 ring-emerald-300"
+            : isCategoryVoted
+            ? "bg-zinc-800/80 text-zinc-500 cursor-not-allowed opacity-60 border border-zinc-700/60"
+            : "bg-white text-zinc-900 hover:bg-amber-200 shadow-md cursor-pointer"
         }`}
       >
-        {isMine ? <Check className="h-3.5 w-3.5 stroke-[3]" /> : <ThumbsUp className="h-3.5 w-3.5" />}
+        {isMine ? (
+          <Check className="h-3.5 w-3.5 stroke-[3]" />
+        ) : isCategoryVoted ? (
+          <Check className="h-3.5 w-3.5 opacity-40" />
+        ) : (
+          <ThumbsUp className="h-3.5 w-3.5" />
+        )}
         <span>
           {isMine
-            ? bn ? "আপনার ভোট" : "Your vote"
-            : activeCategory.hasVoted
-            ? bn ? "এটিতে বদলান" : "Switch here"
+            ? bn ? "✓ আপনার ভোট সম্পন্ন" : "✓ Voted"
+            : isCategoryVoted
+            ? bn ? "ভোট সম্পন্ন (লক)" : "Vote Locked"
             : bn ? "ভোট দিন" : "Vote"}
         </span>
       </button>

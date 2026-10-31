@@ -52,6 +52,7 @@ import {
   CalendarDays,
   Car,
   Mail,
+  Trophy,
 } from "lucide-react";
 
 export function Navbar() {
@@ -95,7 +96,25 @@ export function Navbar() {
         </div>
 
         {/* Right side navigation items (Exact 5 Controls + Mobile Menu) */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0">
+          {/* International Standard: জনতার রায় — শহরের সেরা (Desktop + Mobile Pill) */}
+          <Link
+            href="/#best-of-city"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-amber-400/25 to-orange-500/15 hover:from-amber-500/25 hover:to-orange-500/25 border border-amber-400/50 hover:border-amber-400 px-2.5 sm:px-3 py-1.5 text-xs font-black text-amber-900 dark:text-amber-200 transition-all shadow-xs active:scale-95 whitespace-nowrap"
+            title="জনতার রায় — শহরের সেরা প্রতিষ্ঠান নির্বাচন করুন"
+          >
+            <Trophy className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 animate-bounce" />
+            <span className="hidden md:inline">
+              {lang === "bn" ? "জনতার রায়: শহরের সেরা" : "People's Choice"}
+            </span>
+            <span className="md:hidden">
+              {lang === "bn" ? "জনতার রায়" : "Polls"}
+            </span>
+            <span className="text-[9px] font-black uppercase bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.2 rounded-full shadow-2xs">
+              LIVE
+            </span>
+          </Link>
+
           {/* Unified Civic & Transit Mega Dropdown */}
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
@@ -457,14 +476,18 @@ export function Navbar() {
             )}
           </div>
 
-          {/* 2. Language Switcher (বাং | EN) */}
+          {/* 2. Language Switcher (Perfect Placement: Desktop & Mobile Pill) */}
           <button
             onClick={toggleLang}
-            className="hidden sm:flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1 rounded-full border border-zinc-200/90 bg-zinc-50/90 hover:bg-zinc-100 px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
             title="Switch Language / ভাষা পরিবর্তন করুন"
           >
-            <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{lang === "bn" ? "বাং | EN" : "EN | বাং"}</span>
+            <Globe className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span className="flex items-center gap-0.5">
+              <span className={lang === "bn" ? "text-emerald-700 dark:text-emerald-400 font-black" : "text-zinc-400"}>বাং</span>
+              <span className="text-zinc-300 dark:text-zinc-600 font-normal">/</span>
+              <span className={lang === "en" ? "text-emerald-700 dark:text-emerald-400 font-black" : "text-zinc-400"}>EN</span>
+            </span>
           </button>
 
           {/* 3. Emergency 999 & Hospital Button (Solid Red Button, No Animation) */}
@@ -580,6 +603,30 @@ export function Navbar() {
               🚨 ৯৯৯
             </Link>
           </div>
+
+          {/* Featured: জনতার রায় — শহরের সেরা (Mobile Card) */}
+          <Link
+            href="/#best-of-city"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between rounded-2xl border border-amber-300/80 bg-gradient-to-r from-amber-500/10 via-amber-400/20 to-orange-500/10 p-3 text-amber-950 dark:border-amber-800/80 dark:bg-amber-950/30 dark:text-amber-200 shadow-xs"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white font-bold text-sm shadow-xs">
+                🏆
+              </span>
+              <div>
+                <span className="font-black block text-xs">
+                  {lang === "bn" ? "জনতার রায় — শহরের সেরা" : "People's Choice Awards"}
+                </span>
+                <span className="text-[10px] text-amber-800/80 dark:text-amber-300/80">
+                  {lang === "bn" ? "সেরা হাসপাতাল, বিরিয়ানি ও শপিং মলে ভোট দিন" : "Vote for City's Best Places"}
+                </span>
+              </div>
+            </div>
+            <span className="text-[9px] font-black uppercase bg-gradient-to-r from-amber-500 to-orange-500 text-white px-2 py-0.5 rounded-full shadow-2xs">
+              LIVE
+            </span>
+          </Link>
 
           {/* Language Switcher (mobile only — hidden in top bar on small screens) */}
           <button

@@ -19,13 +19,22 @@ export async function POST(req: Request) {
       voterToken = `anon-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
     }
 
-    const result = db.votePollItem(pollCategoryId, itemId, voterToken);
+    const result: any = db.votePollItem(pollCategoryId, itemId, voterToken);
+
+    if (result.alreadyVoted) {
+      return NextResponse.json({
+        success: false,
+        alreadyVoted: true,
+        message: "আপনি ইতিমধ্যে এই সেকশনে আপনার ভোট প্রদান করেছেন। একটি ফোন থেকে একটি সেকশনে একবারই ভোট দেওয়া যাবে।",
+        category: result.category,
+        votedItemId: result.votedItemId,
+        voterToken,
+      });
+    }
 
     return NextResponse.json({
       success: true,
-      message: result.isChanged
-        ? "আপনার ভোট সফলভাবে পরিবর্তিত হয়েছে!"
-        : "আপনার মূল্যবান ভোটটি সফলভাবে যুক্ত হয়েছে!",
+      message: "আপনার মূল্যবান ভোটটি সফলভাবে যুক্ত হয়েছে!",
       category: result.category,
       votedItemId: result.votedItemId,
       voterToken,
