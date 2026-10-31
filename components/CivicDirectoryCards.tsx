@@ -151,6 +151,7 @@ export function CivicDirectoryCards() {
       quickPills: [
         { label: "⚡ বিদ্যুৎ", href: "/electricity" },
         { label: "🔥 গ্যাস ও 💧 পানি", href: "/gas-water" },
+        { label: "⛽ জ্বালানি ও সিএনজি", href: "/fuel-cng" },
       ],
     },
     {

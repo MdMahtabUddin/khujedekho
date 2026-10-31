@@ -33,6 +33,7 @@ import {
   MapPin,
   CheckCircle2,
   Share2,
+  Fuel,
 } from "lucide-react";
 
 export function Footer() {
@@ -199,6 +200,7 @@ export function Footer() {
                 { label: "১৪টি বিমানবন্দর গাইড", href: "/airports", icon: Plane },
                 { label: "সদরঘাট লঞ্চ ও কেবিন", href: "/launches", icon: Ship },
                 { label: "সেতু ও এক্সপ্রেসওয়ে টোল", href: "/buses?tab=tolls", icon: Coins },
+        { label: "জ্বালানি তেল ও সিএনজি", href: "/fuel-cng", icon: Fuel, badge: "লাইভ" },
               ].map((item) => {
                 const Icon = item.icon;
                 return (

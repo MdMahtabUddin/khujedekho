@@ -48,6 +48,7 @@ import {
   Calculator,
   Palmtree,
   Home,
+  Fuel,
   CalendarDays,
 } from "lucide-react";
 
@@ -203,6 +204,19 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "সেতু ও এক্সপ্রেসওয়ে টোল" : "Bridge & Tolls Hub"}</span>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "পদ্মা সেতু, এলিভেটেড ও টানেল" : "Padma Bridge, Elevated & Tunnel"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/fuel-cng"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
+                        >
+                          <Fuel className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "জ্বালানি তেল ও সিএনজি" : "Fuel & CNG Tracker"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "অফিশিয়াল রেট ও সিএনজি রেশনিং" : "Official Rates & CNG Rationing"}</span>
                           </div>
                         </Link>
                       </li>
@@ -621,6 +635,14 @@ export function Navbar() {
               >
                 <Coins className="h-4 w-4 text-amber-600 shrink-0" />
                 <span className="truncate">{lang === "bn" ? "সেতু ও টোল প্লাজা" : "Bridge & Tolls"}</span>
+              </Link>
+              <Link
+                href="/fuel-cng"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+              >
+                <Fuel className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span className="truncate">{lang === "bn" ? "তেল ও সিএনজি রেশনিং" : "Fuel & CNG"}</span>
               </Link>
             </div>
           </div>
