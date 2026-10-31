@@ -149,30 +149,25 @@ export function Navbar() {
       <div className={`h-[2px] w-full bg-gradient-to-r ${theme.beamGradient} transition-all duration-1000`} />
 
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-2.5 sm:gap-4">
-        {/* Left: Brand Logo + Dynamic Weather & Prayer Telemetry Widget */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 shrink-0">
-          <div className="shrink-0">
-            <Logo size="md" />
-          </div>
+        {/* Left: Brand Logo + Dynamic Weather & Prayer Telemetry Ticker Underneath */}
+        <div className="flex flex-col items-start justify-center min-w-0 shrink-0">
+          <Logo size="md" showTagline={false} />
 
-          {/* Vertical Separator */}
-          <div className="hidden sm:block h-6 w-px bg-zinc-200/80 dark:bg-zinc-800" />
-
-          {/* 2-Phase Live Telemetry Capsule (Weather ⇄ Prayer) with Peaceful Cycling Animation */}
+          {/* 2-Phase Live Telemetry (Weather ⇄ Prayer) Directly Underneath Logo with Smooth Cycling Animation */}
           <Link
             href="/weather-aqi"
-            className="group relative flex items-center rounded-full bg-zinc-100/80 hover:bg-white dark:bg-zinc-900/80 dark:hover:bg-zinc-850 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/40 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-all shadow-2xs hover:shadow-xs cursor-pointer select-none overflow-hidden max-w-[195px] xs:max-w-[245px] sm:max-w-[330px]"
+            className="group relative flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-zinc-500 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 transition-colors cursor-pointer select-none overflow-hidden max-w-[210px] sm:max-w-[280px] mt-0.5"
             title={lang === "bn" ? "লাইভ আবহাওয়া ও নামাজের সময়সূচি দেখুন" : "View Live Weather & Prayer Schedule"}
           >
             {/* Live Indicator Dynamic Pulse */}
-            <span className="relative flex h-2 w-2 mr-2 shrink-0">
+            <span className="relative flex h-1.5 w-1.5 shrink-0">
               <span
                 className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
                   telemetrySlide === 0 ? "bg-emerald-400" : "bg-amber-400"
                 }`}
               />
               <span
-                className={`relative inline-flex rounded-full h-2 w-2 transition-colors duration-500 ${
+                className={`relative inline-flex rounded-full h-1.5 w-1.5 transition-colors duration-500 ${
                   telemetrySlide === 0 ? "bg-emerald-500" : "bg-amber-500"
                 }`}
               />
@@ -182,48 +177,46 @@ export function Navbar() {
             <span className="relative grid flex-1 min-w-0">
               {/* Phase 0: Weather */}
               <span
-                className={`col-start-1 row-start-1 flex items-center gap-1.5 transition-all duration-[1400ms] ease-in-out ${
+                className={`col-start-1 row-start-1 flex items-center gap-1 transition-all duration-[1400ms] ease-in-out ${
                   telemetrySlide === 0
                     ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
                     : "opacity-0 blur-[2px] -translate-y-1 pointer-events-none"
                 }`}
                 aria-hidden={telemetrySlide !== 0}
               >
-                <span className="flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-extrabold shrink-0">
-                  <MapPin className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>{lang === "bn" ? telemetryData.weather.locationBn : telemetryData.weather.locationEn}</span>
+                <span className="text-emerald-700 dark:text-emerald-400 font-extrabold shrink-0">
+                  {lang === "bn" ? telemetryData.weather.locationBn : telemetryData.weather.locationEn}
                 </span>
-                <span className="text-zinc-300 dark:text-zinc-700 text-[10px]">•</span>
-                <span className="shrink-0 text-xs sm:text-sm">{telemetryData.weather.icon}</span>
+                <span className="text-zinc-300 dark:text-zinc-700 text-[8px]">•</span>
+                <span className="shrink-0 text-xs">{telemetryData.weather.icon}</span>
                 <span className="font-mono font-black text-zinc-900 dark:text-white shrink-0">
                   {lang === "bn" ? telemetryData.weather.tempBn : telemetryData.weather.tempEn}
                 </span>
-                <span className="text-zinc-500 dark:text-zinc-400 truncate font-medium text-[10.5px] sm:text-[11px] hidden xs:inline">
+                <span className="text-zinc-400 dark:text-zinc-500 truncate text-[9.5px] sm:text-[10px] hidden xs:inline">
                   {lang === "bn" ? telemetryData.weather.conditionBn : telemetryData.weather.conditionEn}
                 </span>
               </span>
 
               {/* Phase 1: Prayer Time */}
               <span
-                className={`col-start-1 row-start-1 flex items-center gap-1.5 transition-all duration-[1400ms] ease-in-out ${
+                className={`col-start-1 row-start-1 flex items-center gap-1 transition-all duration-[1400ms] ease-in-out ${
                   telemetrySlide === 1
                     ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
                     : "opacity-0 blur-[2px] translate-y-1 pointer-events-none"
                 }`}
                 aria-hidden={telemetrySlide !== 1}
               >
-                <span className="flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-extrabold shrink-0">
-                  <MapPin className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>{lang === "bn" ? telemetryData.prayer.locationBn : telemetryData.prayer.locationEn}</span>
+                <span className="text-emerald-700 dark:text-emerald-400 font-extrabold shrink-0">
+                  {lang === "bn" ? telemetryData.prayer.locationBn : telemetryData.prayer.locationEn}
                 </span>
-                <span className="text-zinc-300 dark:text-zinc-700 text-[10px]">•</span>
-                <span className="shrink-0 text-xs sm:text-sm">🕌</span>
+                <span className="text-zinc-300 dark:text-zinc-700 text-[8px]">•</span>
+                <span className="shrink-0 text-xs">🕌</span>
                 <span className="font-black text-amber-600 dark:text-amber-400 shrink-0">
                   {lang === "bn"
                     ? `${telemetryData.prayer.nextPrayerNameBn}`
                     : `${telemetryData.prayer.nextPrayerNameEn}`}
                 </span>
-                <span className="font-mono font-bold text-zinc-800 dark:text-zinc-200 shrink-0 text-[10.5px] sm:text-[11px]">
+                <span className="font-mono font-bold text-zinc-800 dark:text-zinc-200 shrink-0">
                   {lang === "bn" ? telemetryData.prayer.nextPrayerTimeBn : telemetryData.prayer.nextPrayerTimeEn}
                 </span>
               </span>
@@ -231,52 +224,17 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Center Quick Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-1 text-xs font-bold text-zinc-600 dark:text-zinc-300">
-          <Link
-            href="/buses"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100/90 dark:hover:bg-zinc-850 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-          >
-            <Bus className="h-3.5 w-3.5 text-sky-600" />
-            <span>{lang === "bn" ? "মেট্রো ও বাস" : "Metro & Bus"}</span>
-          </Link>
-
-          <Link
-            href="/ambulance"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100/90 dark:hover:bg-zinc-850 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
-          >
-            <Siren className="h-3.5 w-3.5 text-rose-600" />
-            <span>{lang === "bn" ? "জরুরি সেবা" : "Emergency"}</span>
-          </Link>
-
-          <Link
-            href="/electricity"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100/90 dark:hover:bg-zinc-850 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
-          >
-            <Zap className="h-3.5 w-3.5 text-amber-500" />
-            <span>{lang === "bn" ? "বিদ্যুৎ" : "Power"}</span>
-          </Link>
-
-          <Link
-            href="/bajaar"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100/90 dark:hover:bg-zinc-850 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
-          >
-            <ShoppingCart className="h-3.5 w-3.5 text-teal-600" />
-            <span>{lang === "bn" ? "বাজার দর" : "Bazaar"}</span>
-          </Link>
-        </nav>
-
-        {/* Right side navigation items */}
+        {/* Right side navigation items: Prothome Civic Hub then Emergency */}
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0">
-          {/* Unified Civic & Transit Mega Dropdown */}
-          <div className="relative hidden md:block" ref={dropdownRef}>
+          {/* 1. Civic Hub (নাগরিক সেবা - ২৪+) Mega Dropdown */}
+          <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setCivicMenuOpen(!civicMenuOpen)}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white px-3.5 py-1.5 text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white px-3 sm:px-3.5 py-1.5 text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer"
             >
-              <Compass className="h-3.5 w-3.5 text-emerald-200 animate-spin-slow" />
+              <Compass className="h-3.5 w-3.5 text-emerald-200 animate-spin-slow shrink-0" />
               <span>{lang === "bn" ? "নাগরিক সেবা" : "Civic Hub"}</span>
-              <span className="hidden lg:inline-block px-1.5 py-0.2 rounded-full bg-emerald-800/80 text-[9px] font-bold text-emerald-100">
+              <span className="hidden sm:inline-block px-1.5 py-0.2 rounded-full bg-emerald-800/80 text-[9px] font-bold text-emerald-100">
                 ২৪+
               </span>
               <ChevronDown className={`h-3 w-3 text-emerald-200 transition-transform duration-200 ${civicMenuOpen ? "rotate-180" : ""}`} />
@@ -628,6 +586,17 @@ export function Navbar() {
               </div>
             )}
           </div>
+
+          {/* 2. Emergency Hub (জরুরি সেবা) Button Directly After Civic Hub */}
+          <Link
+            href="/ambulance"
+            className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white px-3 sm:px-3.5 py-1.5 text-xs font-black transition-all shadow-md shadow-rose-700/20 active:scale-95 whitespace-nowrap shrink-0"
+            title={lang === "bn" ? "জরুরি অ্যাম্বুলেন্স, রক্ত ও হাসপাতাল হটলাইন" : "Emergency Ambulance, Blood & Hospital"}
+          >
+            <Siren className="h-3.5 w-3.5 text-rose-200 animate-pulse shrink-0" />
+            <span className="hidden xs:inline">{lang === "bn" ? "জরুরি সেবা" : "Emergency"}</span>
+            <span className="xs:hidden">{lang === "bn" ? "জরুরি" : "SOS"}</span>
+          </Link>
 
           {/* Stacked: Language Switcher directly above User / Login Button */}
           <div className="flex flex-col items-center justify-center gap-1 shrink-0">
