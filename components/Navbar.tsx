@@ -159,7 +159,7 @@ export function Navbar() {
           {/* Dynamic Weather & Prayer Telemetry Capsule (Placed Before Civic Hub) */}
           <Link
             href="/weather-aqi"
-            className="group relative hidden sm:flex items-center rounded-full bg-zinc-100/80 hover:bg-white dark:bg-zinc-900/80 dark:hover:bg-zinc-850 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/40 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-all shadow-2xs hover:shadow-xs cursor-pointer select-none overflow-hidden max-w-[195px] xs:max-w-[245px] sm:max-w-[330px]"
+            className="group relative hidden sm:flex items-center rounded-full bg-zinc-100/80 hover:bg-white dark:bg-zinc-900/80 dark:hover:bg-zinc-850 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/40 px-2.5 sm:px-3.5 h-8 text-[11px] sm:text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-all shadow-2xs hover:shadow-xs cursor-pointer select-none overflow-hidden max-w-[195px] xs:max-w-[245px] sm:max-w-[330px] shrink-0"
             title={lang === "bn" ? "লাইভ আবহাওয়া ও নামাজের সময়সূচি দেখুন" : "View Live Weather & Prayer Schedule"}
           >
             {/* Live Indicator Dynamic Pulse */}
@@ -229,10 +229,10 @@ export function Navbar() {
           </Link>
 
           {/* 1. Civic Hub (নাগরিক সেবা - ২৪+) Mega Dropdown */}
-          <div className="relative" ref={dropdownRef}>
+          <div className="relative shrink-0" ref={dropdownRef}>
             <button
               onClick={() => setCivicMenuOpen(!civicMenuOpen)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white px-3 sm:px-3.5 py-1.5 text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white px-3 sm:px-3.5 h-8 text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
             >
               <Compass className="h-3.5 w-3.5 text-emerald-200 animate-spin-slow shrink-0" />
               <span>{lang === "bn" ? "নাগরিক সেবা" : "Civic Hub"}</span>
@@ -592,7 +592,7 @@ export function Navbar() {
           {/* 2. Emergency Hub (জরুরি সেবা) Button Directly After Civic Hub */}
           <Link
             href="/ambulance"
-            className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white px-3 sm:px-3.5 py-1.5 text-xs font-black transition-all shadow-md shadow-rose-700/20 active:scale-95 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white px-3 sm:px-3.5 h-8 text-xs font-black transition-all shadow-md shadow-rose-700/20 active:scale-95 whitespace-nowrap shrink-0"
             title={lang === "bn" ? "জরুরি অ্যাম্বুলেন্স, রক্ত ও হাসপাতাল হটলাইন" : "Emergency Ambulance, Blood & Hospital"}
           >
             <Siren className="h-3.5 w-3.5 text-rose-200 animate-pulse shrink-0" />
@@ -600,97 +600,94 @@ export function Navbar() {
             <span className="xs:hidden">{lang === "bn" ? "জরুরি" : "SOS"}</span>
           </Link>
 
-          {/* Stacked: Language Switcher directly above User / Login Button */}
-          <div className="flex flex-col items-center justify-center gap-1 shrink-0">
-            {/* Compact Lang Switcher Pill */}
-            <button
-              onClick={toggleLang}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-850 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-750 transition-all cursor-pointer group shadow-2xs hover:border-emerald-500/40"
-              title={lang === "bn" ? "Switch to English" : "বাংলায় দেখুন"}
-              aria-label="Switch Language"
-            >
-              <Globe className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <div className="flex items-center text-[9px] font-bold leading-none tracking-tight">
-                <span className={lang === "bn" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400 dark:text-zinc-500"}>
-                  বাং
-                </span>
-                <span className="text-zinc-300 dark:text-zinc-650 mx-0.5 font-normal">/</span>
-                <span className={lang === "en" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400 dark:text-zinc-500"}>
-                  EN
-                </span>
-              </div>
-            </button>
+          {/* 3. Language Switcher (Same horizontal line) */}
+          <button
+            onClick={toggleLang}
+            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-850 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-750 transition-all cursor-pointer group shadow-2xs hover:border-emerald-500/40 shrink-0"
+            title={lang === "bn" ? "Switch to English" : "বাংলায় দেখুন"}
+            aria-label="Switch Language"
+          >
+            <Globe className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <div className="flex items-center text-[10px] font-bold leading-none tracking-tight">
+              <span className={lang === "bn" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400 dark:text-zinc-500"}>
+                বাং
+              </span>
+              <span className="text-zinc-300 dark:text-zinc-650 mx-0.5 font-normal">/</span>
+              <span className={lang === "en" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400 dark:text-zinc-500"}>
+                EN
+              </span>
+            </div>
+          </button>
 
-            {/* User / Auth section */}
-            {user ? (
-              <div className="relative group">
-                <button className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 pl-1.5 pr-2.5 py-1 text-xs font-bold text-zinc-800 hover:border-emerald-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 shadow-2xs">
-                  <div className="h-5 w-5 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center text-[10px] font-black shadow-2xs">
-                    {user.name.charAt(0).toUpperCase()}
-                  </div>
-                  <span className="max-w-[75px] sm:max-w-[100px] truncate">{user.name}</span>
-                  {user.role === "ADMIN" && (
-                    <span className="rounded-md bg-rose-100 px-1 py-0.5 text-[8.5px] font-black text-rose-800 dark:bg-rose-950 dark:text-rose-300">
-                      ADMIN
-                    </span>
-                  )}
-                  {user.role === "OWNER" && (
-                    <span className="rounded-md bg-amber-100 px-1 py-0.5 text-[8.5px] font-black text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                      OWNER
-                    </span>
-                  )}
-                </button>
-
-                {/* User Dropdown */}
-                <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 transition-all absolute right-0 mt-1 w-48 rounded-2xl border border-zinc-200 bg-white py-1 shadow-xl dark:border-zinc-800 dark:bg-zinc-900 z-50">
-                  <div className="px-3.5 py-2.5 border-b border-zinc-100 dark:border-zinc-800">
-                    <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">{user.name}</p>
-                    <p className="text-[10px] text-zinc-500 truncate">{user.email}</p>
-                    <p className="text-[10px] text-emerald-600 font-semibold mt-0.5">
-                      {lang === "bn" ? `অবদান: ${user.contributionCount} বার` : `${user.contributionCount} Contributions`}
-                    </p>
-                  </div>
-
-                  {user.role === "ADMIN" && (
-                    <Link
-                      href="/admin"
-                      className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                    >
-                      <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                      <span>{t.navAdmin}</span>
-                    </Link>
-                  )}
-
-                  {(user.role === "OWNER" || user.role === "ADMIN") && (
-                    <Link
-                      href="/owner/dashboard"
-                      className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                    >
-                      <Store className="h-4 w-4 text-emerald-600" />
-                      <span>{t.navOwner}</span>
-                    </Link>
-                  )}
-
-                  <button
-                    onClick={logout}
-                    className="flex w-full items-center gap-2 px-3.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span>{t.logout}</span>
-                  </button>
+          {/* 4. User / Login Button (Same horizontal line) */}
+          {user ? (
+            <div className="relative group shrink-0">
+              <button className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 pl-1.5 pr-2.5 h-8 text-xs font-bold text-zinc-800 hover:border-emerald-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 shadow-2xs">
+                <div className="h-5 w-5 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center text-[10px] font-black shadow-2xs">
+                  {user.name.charAt(0).toUpperCase()}
                 </div>
+                <span className="max-w-[75px] sm:max-w-[100px] truncate">{user.name}</span>
+                {user.role === "ADMIN" && (
+                  <span className="rounded-md bg-rose-100 px-1 py-0.5 text-[8.5px] font-black text-rose-800 dark:bg-rose-950 dark:text-rose-300">
+                    ADMIN
+                  </span>
+                )}
+                {user.role === "OWNER" && (
+                  <span className="rounded-md bg-amber-100 px-1 py-0.5 text-[8.5px] font-black text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                    OWNER
+                  </span>
+                )}
+              </button>
+
+              {/* User Dropdown */}
+              <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 transition-all absolute right-0 mt-1 w-48 rounded-2xl border border-zinc-200 bg-white py-1 shadow-xl dark:border-zinc-800 dark:bg-zinc-900 z-50">
+                <div className="px-3.5 py-2.5 border-b border-zinc-100 dark:border-zinc-800">
+                  <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">{user.name}</p>
+                  <p className="text-[10px] text-zinc-500 truncate">{user.email}</p>
+                  <p className="text-[10px] text-emerald-600 font-semibold mt-0.5">
+                    {lang === "bn" ? `অবদান: ${user.contributionCount} বার` : `${user.contributionCount} Contributions`}
+                  </p>
+                </div>
+
+                {user.role === "ADMIN" && (
+                  <Link
+                    href="/admin"
+                    className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  >
+                    <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                    <span>{t.navAdmin}</span>
+                  </Link>
+                )}
+
+                {(user.role === "OWNER" || user.role === "ADMIN") && (
+                  <Link
+                    href="/owner/dashboard"
+                    className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  >
+                    <Store className="h-4 w-4 text-emerald-600" />
+                    <span>{t.navOwner}</span>
+                  </Link>
+                )}
+
+                <button
+                  onClick={logout}
+                  className="flex w-full items-center gap-2 px-3.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>{t.logout}</span>
+                </button>
               </div>
-            ) : (
-              <Link
-                href="/login"
-                aria-label={lang === "bn" ? "লগইন" : "Login"}
-                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 px-3.5 py-1 text-xs font-black transition-all shadow-xs hover:shadow-sm active:scale-95 whitespace-nowrap"
-              >
-                <User className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
-                <span>{lang === "bn" ? "লগইন" : "Login"}</span>
-              </Link>
-            )}
-          </div>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              aria-label={lang === "bn" ? "লগইন" : "Login"}
+              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 px-3.5 h-8 text-xs font-black transition-all shadow-xs hover:shadow-sm active:scale-95 whitespace-nowrap shrink-0"
+            >
+              <User className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
+              <span>{lang === "bn" ? "লগইন" : "Login"}</span>
+            </Link>
+          )}
 
           {/* Mobile hamburger menu button */}
           <button
