@@ -17,6 +17,7 @@ import {
   User,
   LogOut,
   Globe,
+  MapPin,
   Menu,
   X,
   Plane,
@@ -65,6 +66,64 @@ export function Navbar() {
   const [civicMenuOpen, setCivicMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // 2-Phase Dynamic Telemetry Cycling (Weather ⇄ Prayer Time) with exact same peaceful cross-dissolve animation as Hero
+  const [telemetrySlide, setTelemetrySlide] = useState<0 | 1>(0);
+  const [telemetryData, setTelemetryData] = useState<{
+    weather: {
+      locationBn: string;
+      locationEn: string;
+      tempBn: string;
+      tempEn: string;
+      conditionBn: string;
+      conditionEn: string;
+      icon: string;
+    };
+    prayer: {
+      locationBn: string;
+      locationEn: string;
+      nextPrayerNameBn: string;
+      nextPrayerNameEn: string;
+      nextPrayerTimeBn: string;
+      nextPrayerTimeEn: string;
+    };
+  }>({
+    weather: {
+      locationBn: "ঢাকা",
+      locationEn: "Dhaka",
+      tempBn: "২৮°C",
+      tempEn: "28°C",
+      conditionBn: "পরিষ্কার আকাশ",
+      conditionEn: "Clear Sky",
+      icon: "🌤️",
+    },
+    prayer: {
+      locationBn: "ঢাকা",
+      locationEn: "Dhaka",
+      nextPrayerNameBn: "মাগরিব",
+      nextPrayerNameEn: "Maghrib",
+      nextPrayerTimeBn: "৫:৩০ PM",
+      nextPrayerTimeEn: "5:30 PM",
+    },
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTelemetrySlide((p) => (p === 0 ? 1 : 0));
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/live-header-telemetry")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.weather && data?.prayer) {
+          setTelemetryData(data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
@@ -89,10 +148,79 @@ export function Navbar() {
       {/* Top micro neon beam accent */}
       <div className={`h-[2px] w-full bg-gradient-to-r ${theme.beamGradient} transition-all duration-1000`} />
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Left: Brand Logo */}
-        <div className="flex items-center shrink-0">
-          <Logo size="md" />
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-3">
+        {/* Left: Brand Logo + Dynamic Weather & Prayer Telemetry Widget */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="shrink-0">
+            <Logo size="md" />
+          </div>
+
+          {/* Vertical Separator */}
+          <div className="hidden sm:block h-5 w-[1px] bg-zinc-200 dark:bg-zinc-800" />
+
+          {/* 2-Phase Live Telemetry Capsule (Weather ⇄ Prayer) with Peaceful Cycling Animation */}
+          <Link
+            href="/weather-aqi"
+            className="group relative flex items-center rounded-full bg-gradient-to-r from-zinc-100/90 via-zinc-50/80 to-zinc-100/90 dark:from-zinc-900/90 dark:via-zinc-850/80 dark:to-zinc-900/90 border border-zinc-200/90 hover:border-emerald-500/50 dark:border-zinc-800 dark:hover:border-emerald-500/50 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-all shadow-2xs cursor-pointer select-none overflow-hidden max-w-[195px] xs:max-w-[240px] sm:max-w-[320px]"
+            title={lang === "bn" ? "লাইভ আবহাওয়া ও নামাজের সময়সূচি দেখুন" : "View Live Weather & Prayer Schedule"}
+          >
+            {/* Live Indicator Pulse */}
+            <span className="relative flex h-2 w-2 mr-1.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+
+            {/* 2-Phase Cross-Dissolve: Exactly Matching Hero Animation */}
+            <span className="relative grid flex-1 min-w-0">
+              {/* Phase 0: Weather */}
+              <span
+                className={`col-start-1 row-start-1 flex items-center gap-1.5 transition-all duration-[1400ms] ease-in-out ${
+                  telemetrySlide === 0
+                    ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
+                    : "opacity-0 blur-[2px] -translate-y-1 pointer-events-none"
+                }`}
+                aria-hidden={telemetrySlide !== 0}
+              >
+                <span className="flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-extrabold shrink-0">
+                  <MapPin className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>{lang === "bn" ? telemetryData.weather.locationBn : telemetryData.weather.locationEn}</span>
+                </span>
+                <span className="text-zinc-300 dark:text-zinc-700 text-[10px]">•</span>
+                <span className="shrink-0 text-xs sm:text-sm">{telemetryData.weather.icon}</span>
+                <span className="font-mono font-black text-zinc-900 dark:text-white shrink-0">
+                  {lang === "bn" ? telemetryData.weather.tempBn : telemetryData.weather.tempEn}
+                </span>
+                <span className="text-zinc-500 dark:text-zinc-400 truncate font-medium text-[10.5px] sm:text-[11px] hidden xs:inline">
+                  {lang === "bn" ? telemetryData.weather.conditionBn : telemetryData.weather.conditionEn}
+                </span>
+              </span>
+
+              {/* Phase 1: Prayer Time */}
+              <span
+                className={`col-start-1 row-start-1 flex items-center gap-1.5 transition-all duration-[1400ms] ease-in-out ${
+                  telemetrySlide === 1
+                    ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
+                    : "opacity-0 blur-[2px] translate-y-1 pointer-events-none"
+                }`}
+                aria-hidden={telemetrySlide !== 1}
+              >
+                <span className="flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-extrabold shrink-0">
+                  <MapPin className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>{lang === "bn" ? telemetryData.prayer.locationBn : telemetryData.prayer.locationEn}</span>
+                </span>
+                <span className="text-zinc-300 dark:text-zinc-700 text-[10px]">•</span>
+                <span className="shrink-0 text-xs sm:text-sm">🕌</span>
+                <span className="font-black text-amber-600 dark:text-amber-400 shrink-0">
+                  {lang === "bn"
+                    ? `${telemetryData.prayer.nextPrayerNameBn}`
+                    : `${telemetryData.prayer.nextPrayerNameEn}`}
+                </span>
+                <span className="font-mono font-bold text-zinc-800 dark:text-zinc-200 shrink-0 text-[10.5px] sm:text-[11px]">
+                  {lang === "bn" ? telemetryData.prayer.nextPrayerTimeBn : telemetryData.prayer.nextPrayerTimeEn}
+                </span>
+              </span>
+            </span>
+          </Link>
         </div>
 
         {/* Right side navigation items */}
@@ -458,24 +586,6 @@ export function Navbar() {
             )}
           </div>
 
-          {/* People's Choice / জনতার রায় — শহরের সেরা (Replaces 999 & Emergency) */}
-          <Link
-            href="/peoples-choice"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-amber-400/25 to-orange-500/15 hover:from-amber-500/25 hover:to-orange-500/25 border border-amber-400/50 hover:border-amber-400 px-2.5 sm:px-3 py-1.5 text-xs font-black text-amber-900 dark:text-amber-200 transition-all shadow-xs active:scale-95 whitespace-nowrap"
-            title="জনতার রায় — শহরের সেরা প্রতিষ্ঠান নির্বাচন করুন"
-          >
-            <Trophy className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 animate-bounce shrink-0" />
-            <span className="hidden sm:inline">
-              {lang === "bn" ? "জনতার রায়: শহরের সেরা" : "People's Choice"}
-            </span>
-            <span className="sm:hidden">
-              {lang === "bn" ? "জনতার রায়" : "Polls"}
-            </span>
-            <span className="text-[9px] font-black uppercase bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.2 rounded-full shadow-2xs">
-              LIVE
-            </span>
-          </Link>
-
           {/* Stacked: Language Switcher directly above User / Login Button */}
           <div className="flex flex-col items-center justify-center -space-y-0.5">
             {/* Compact Lang Switcher */}
@@ -587,34 +697,37 @@ export function Navbar() {
               </div>
             </div>
             <Link
-              href="/peoples-choice"
+              href="/weather-aqi"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-[10px] shrink-0"
+              className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[10px] shrink-0 flex items-center gap-1"
             >
-              🏆 জনতার রায়
+              <span>{telemetryData.weather.icon}</span>
+              <span>{lang === "bn" ? telemetryData.weather.tempBn : telemetryData.weather.tempEn}</span>
             </Link>
           </div>
 
-          {/* Featured: জনতার রায় — শহরের সেরা (Mobile Card) */}
+          {/* Featured: লাইভ আবহাওয়া ও নামাজের সময়সূচি (Mobile Card) */}
           <Link
-            href="/peoples-choice"
+            href="/weather-aqi"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center justify-between rounded-2xl border border-amber-300/80 bg-gradient-to-r from-amber-500/10 via-amber-400/20 to-orange-500/10 p-3 text-amber-950 dark:border-amber-800/80 dark:bg-amber-950/30 dark:text-amber-200 shadow-xs"
+            className="flex items-center justify-between rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-teal-400/10 to-emerald-500/10 p-3 text-zinc-900 dark:text-zinc-100 shadow-xs"
           >
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white font-bold text-sm shadow-xs">
-                🏆
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-bold text-base shadow-xs shrink-0">
+                {telemetryData.weather.icon}
               </span>
               <div>
                 <span className="font-black block text-xs">
-                  {lang === "bn" ? "জনতার রায় — শহরের সেরা" : "People's Choice Awards"}
+                  {lang === "bn" ? "ঢাকা আবহাওয়া ও নামাজের সময়সূচি" : "Dhaka Weather & Prayer Times"}
                 </span>
-                <span className="text-[10px] text-amber-800/80 dark:text-amber-300/80">
-                  {lang === "bn" ? "সেরা হাসপাতাল, বিরিয়ানি ও শপিং মলে ভোট দিন" : "Vote for City's Best Places"}
+                <span className="text-[11px] text-zinc-600 dark:text-zinc-300">
+                  {lang === "bn"
+                    ? `${telemetryData.weather.tempBn} • ${telemetryData.weather.conditionBn} | ${telemetryData.prayer.nextPrayerNameBn} ${telemetryData.prayer.nextPrayerTimeBn}`
+                    : `${telemetryData.weather.tempEn} • ${telemetryData.weather.conditionEn} | ${telemetryData.prayer.nextPrayerNameEn} ${telemetryData.prayer.nextPrayerTimeEn}`}
                 </span>
               </div>
             </div>
-            <span className="text-[9px] font-black uppercase bg-gradient-to-r from-amber-500 to-orange-500 text-white px-2 py-0.5 rounded-full shadow-2xs">
+            <span className="text-[9px] font-black uppercase bg-emerald-600 text-white px-2 py-0.5 rounded-full shadow-2xs shrink-0">
               LIVE
             </span>
           </Link>

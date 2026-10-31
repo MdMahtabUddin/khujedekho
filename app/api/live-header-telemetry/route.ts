@@ -4,8 +4,8 @@ import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
 export const revalidate = 300; // Cache for 5 minutes
 
-function formatPrayerTimeBn(time24: string): string {
-  if (!time24) return "";
+function formatPrayerTime(time24: string): { bn: string; en: string } {
+  if (!time24) return { bn: "", en: "" };
   const [hStr, mStr] = time24.split(":");
   let h = parseInt(hStr, 10);
   const m = parseInt(mStr, 10);
@@ -14,61 +14,68 @@ function formatPrayerTimeBn(time24: string): string {
   if (h === 0) h = 12;
   const period = isPm ? "PM" : "AM";
   const mFormatted = m < 10 ? `0${m}` : `${m}`;
-  return `${toBnDigit(h)}:${toBnDigit(mFormatted)} ${period}`;
+  return {
+    bn: `${toBnDigit(h)}:${toBnDigit(mFormatted)} ${period}`,
+    en: `${h}:${mFormatted} ${period}`,
+  };
 }
 
-function getWeatherDescriptionBn(code: number): { text: string; icon: string } {
+function getWeatherDescription(code: number): { textBn: string; textEn: string; icon: string } {
   switch (code) {
     case 0:
-      return { text: "পরিষ্কার আকাশ", icon: "☀️" };
+      return { textBn: "পরিষ্কার আকাশ", textEn: "Clear Sky", icon: "☀️" };
     case 1:
-      return { text: "রৌদ্রোজ্জ্বল", icon: "🌤️" };
+      return { textBn: "রৌদ্রোজ্জ্বল", textEn: "Sunny", icon: "🌤️" };
     case 2:
-      return { text: "আংশিক মেঘলা", icon: "⛅" };
+      return { textBn: "আংশিক মেঘলা", textEn: "Partly Cloudy", icon: "⛅" };
     case 3:
-      return { text: "মেঘলা", icon: "☁️" };
+      return { textBn: "মেঘলা আকাশ", textEn: "Overcast", icon: "☁️" };
     case 45:
     case 48:
-      return { text: "কুয়াশাচ্ছন্ন", icon: "🌫️" };
+      return { textBn: "কুয়াশাচ্ছন্ন", textEn: "Foggy", icon: "🌫️" };
     case 51:
     case 53:
     case 55:
-      return { text: "হালকা গুঁড়ি বৃষ্টি", icon: "🌦️" };
+      return { textBn: "হালকা গুঁড়ি বৃষ্টি", textEn: "Light Drizzle", icon: "🌦️" };
     case 61:
     case 63:
     case 65:
-      return { text: "বৃষ্টি হচ্ছে", icon: "🌧️" };
+      return { textBn: "বৃষ্টি হচ্ছে", textEn: "Rainy", icon: "🌧️" };
     case 80:
     case 81:
     case 82:
-      return { text: "বর্ষণমুখর", icon: "🌧️" };
+      return { textBn: "বর্ষণমুখর", textEn: "Showers", icon: "🌧️" };
     case 95:
     case 96:
     case 99:
-      return { text: "বজ্রসহ বৃষ্টি", icon: "⛈️" };
+      return { textBn: "বজ্রসহ বৃষ্টি", textEn: "Thunderstorm", icon: "⛈️" };
     default:
-      return { text: "স্বাভাবিক আবহাওয়া", icon: "🌤️" };
+      return { textBn: "স্বাভাবিক আবহাওয়া", textEn: "Pleasant", icon: "🌤️" };
   }
 }
 
 export async function GET() {
   let weatherData = {
-    tempC: 30,
-    tempBn: "৩০°C",
-    conditionBn: "রৌদ্রোজ্জ্বল",
+    locationBn: "ঢাকা",
+    locationEn: "Dhaka",
+    tempC: 28,
+    tempBn: "২৮°C",
+    tempEn: "28°C",
+    conditionBn: "পরিষ্কার আকাশ",
+    conditionEn: "Clear Sky",
     icon: "🌤️",
     source: "Open-Meteo Live",
   };
 
   let prayerData = {
-    fajr: "৪:৪৫ AM",
-    dhuhr: "১১:৪৫ AM",
-    asr: "৩:৪৫ PM",
-    maghrib: "৫:৩০ PM",
-    isha: "৬:৪৫ PM",
+    locationBn: "ঢাকা",
+    locationEn: "Dhaka",
     nextPrayerNameBn: "মাগরিব",
+    nextPrayerNameEn: "Maghrib",
     nextPrayerTimeBn: "৫:৩০ PM",
-    displaySummaryBn: "🕌 আসর: ৩:৪৫ PM • মাগরিব: ৫:৩০ PM",
+    nextPrayerTimeEn: "5:30 PM",
+    displaySummaryBn: "পরবর্তী নামাজ: মাগরিব ৫:৩০ PM",
+    displaySummaryEn: "Next Prayer: Maghrib 5:30 PM",
     source: "Aladhan API (Karachi Method)",
   };
 
@@ -86,21 +93,25 @@ export async function GET() {
       if (wJson?.current?.temperature_2m !== undefined) {
         const rawTemp = Math.round(wJson.current.temperature_2m);
         const wCode = wJson.current.weather_code ?? 1;
-        const condition = getWeatherDescriptionBn(wCode);
+        const condition = getWeatherDescription(wCode);
         weatherData = {
+          locationBn: "ঢাকা",
+          locationEn: "Dhaka",
           tempC: rawTemp,
           tempBn: `${toBnDigit(rawTemp)}°C`,
-          conditionBn: condition.text,
+          tempEn: `${rawTemp}°C`,
+          conditionBn: condition.textBn,
+          conditionEn: condition.textEn,
           icon: condition.icon,
           source: "Open-Meteo Live",
         };
       }
     }
   } catch (err) {
-    console.warn("Weather API live fetch warning, using fallback:", err);
+    console.warn("Weather API fetch warning, fallback active:", err);
   }
 
-  // 2. Fetch live Prayer Timings from Aladhan API (Method 1: Karachi - Standard for Bangladesh)
+  // 2. Fetch live Prayer Timings from Aladhan API (Method 1: University of Islamic Sciences, Karachi)
   try {
     const prayerRes = await fetch(
       "https://api.aladhan.com/v1/timingsByCity?city=Dhaka&country=Bangladesh&method=1",
@@ -113,42 +124,79 @@ export async function GET() {
       const pJson = await prayerRes.json();
       const timings = pJson?.data?.timings;
       if (timings) {
-        const asrBn = formatPrayerTimeBn(timings.Asr);
-        const maghribBn = formatPrayerTimeBn(timings.Maghrib);
-        const dhuhrBn = formatPrayerTimeBn(timings.Dhuhr);
-        const ishaBn = formatPrayerTimeBn(timings.Isha);
-        const fajrBn = formatPrayerTimeBn(timings.Fajr);
+        const fajr = formatPrayerTime(timings.Fajr || "04:50");
+        const dhuhr = formatPrayerTime(timings.Dhuhr || "11:55");
+        const asr = formatPrayerTime(timings.Asr || "15:45");
+        const maghrib = formatPrayerTime(timings.Maghrib || "17:30");
+        const isha = formatPrayerTime(timings.Isha || "18:45");
 
-        // Find next prayer based on current Dhaka time
+        // Calculate next prayer based on current Dhaka time (UTC+6)
         const now = new Date();
-        const currentMins = now.getUTCHours() * 60 + now.getUTCMinutes() + 360; // Dhaka is UTC+6
-        const [asrH, asrM] = (timings.Asr || "15:00").split(":").map(Number);
-        const asrMins = asrH * 60 + asrM;
-        const [magH, magM] = (timings.Maghrib || "17:30").split(":").map(Number);
-        const magMins = magH * 60 + magM;
+        const dhakaMins = ((now.getUTCHours() + 6) % 24) * 60 + now.getUTCMinutes();
 
-        let summary = `🕌 আসর: ${asrBn} • মাগরিব: ${maghribBn}`;
-        if (currentMins >= magMins) {
-          summary = `🕌 মাগরিব: ${maghribBn} • এশা: ${ishaBn}`;
-        } else if (currentMins < asrMins - 120) {
-          summary = `🕌 যোহর: ${dhuhrBn} • আসর: ${asrBn}`;
+        const parseToMins = (tStr: string) => {
+          const [h, m] = (tStr || "00:00").split(":").map(Number);
+          return h * 60 + m;
+        };
+
+        const fM = parseToMins(timings.Fajr || "04:50");
+        const dM = parseToMins(timings.Dhuhr || "11:55");
+        const aM = parseToMins(timings.Asr || "15:45");
+        const mM = parseToMins(timings.Maghrib || "17:30");
+        const iM = parseToMins(timings.Isha || "18:45");
+
+        let nextNameBn = "ফজর";
+        let nextNameEn = "Fajr";
+        let nextTimeBn = fajr.bn;
+        let nextTimeEn = fajr.en;
+
+        if (dhakaMins < fM) {
+          nextNameBn = "ফজর";
+          nextNameEn = "Fajr";
+          nextTimeBn = fajr.bn;
+          nextTimeEn = fajr.en;
+        } else if (dhakaMins < dM) {
+          nextNameBn = "যোহর";
+          nextNameEn = "Dhuhr";
+          nextTimeBn = dhuhr.bn;
+          nextTimeEn = dhuhr.en;
+        } else if (dhakaMins < aM) {
+          nextNameBn = "আসর";
+          nextNameEn = "Asr";
+          nextTimeBn = asr.bn;
+          nextTimeEn = asr.en;
+        } else if (dhakaMins < mM) {
+          nextNameBn = "মাগরিব";
+          nextNameEn = "Maghrib";
+          nextTimeBn = maghrib.bn;
+          nextTimeEn = maghrib.en;
+        } else if (dhakaMins < iM) {
+          nextNameBn = "এশা";
+          nextNameEn = "Isha";
+          nextTimeBn = isha.bn;
+          nextTimeEn = isha.en;
+        } else {
+          nextNameBn = "ফজর";
+          nextNameEn = "Fajr";
+          nextTimeBn = fajr.bn;
+          nextTimeEn = fajr.en;
         }
 
         prayerData = {
-          fajr: fajrBn,
-          dhuhr: dhuhrBn,
-          asr: asrBn,
-          maghrib: maghribBn,
-          isha: ishaBn,
-          nextPrayerNameBn: currentMins >= magMins ? "এশা" : currentMins >= asrMins ? "মাগরিব" : "আসর",
-          nextPrayerTimeBn: currentMins >= magMins ? ishaBn : currentMins >= asrMins ? maghribBn : asrBn,
-          displaySummaryBn: summary,
+          locationBn: "ঢাকা",
+          locationEn: "Dhaka",
+          nextPrayerNameBn: nextNameBn,
+          nextPrayerNameEn: nextNameEn,
+          nextPrayerTimeBn: nextTimeBn,
+          nextPrayerTimeEn: nextTimeEn,
+          displaySummaryBn: `পরবর্তী নামাজ: ${nextNameBn} ${nextTimeBn}`,
+          displaySummaryEn: `Next Prayer: ${nextNameEn} ${nextTimeEn}`,
           source: "Aladhan API (Karachi Method)",
         };
       }
     }
   } catch (err) {
-    console.warn("Prayer timings API fetch warning, using fallback:", err);
+    console.warn("Prayer API fetch warning, fallback active:", err);
   }
 
   return NextResponse.json({

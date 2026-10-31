@@ -127,7 +127,7 @@ export function Footer() {
                 { label: "২৪/৭ অ্যাম্বুলেন্স ডিসপ্যাচ", href: "/ambulance", icon: Siren },
                 { label: "রক্তদাতা ও ব্লাড ব্যাংক", href: "/blood", icon: HeartPulse },
                 { label: "২৪ ঘণ্টা মডেল ফার্মেসি", href: "/search?category=pharmacy", icon: Pill },
-                { label: "জনতার রায়: সেরা প্রতিষ্ঠান", href: "/peoples-choice", icon: Trophy },
+                { label: "লাইভ ট্র্যাকিং ও টেলিমেট্রি", href: "/live-tracking", icon: HeartPulse },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
