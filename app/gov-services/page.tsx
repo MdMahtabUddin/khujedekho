@@ -384,9 +384,31 @@ function GovServicesContent() {
     return Math.round(totalTax);
   }, [annualIncome, isFemaleOrSenior]);
 
-  // 7. SHARE MARKET STATUS
-  const marketStatus = useMemo(() => getDseMarketStatus(), [ticker]);
+  // 7. SHARE MARKET STATUS & REAL-TIME DATA
+  const [shareMarketData, setShareMarketData] = useState<any>(SHARE_MARKET_DATA);
+  const [liveMarketStatus, setLiveMarketStatus] = useState<any>(getDseMarketStatus());
   const [shareTab, setShareTab] = useState<"gainers" | "losers" | "most_active">("gainers");
+
+  const fetchLiveShareMarket = useCallback(async () => {
+    try {
+      const res = await fetch("/api/share-market");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.overview) {
+          setShareMarketData(data.overview);
+          setLiveMarketStatus(data.marketStatus);
+        }
+      }
+    } catch (err) {
+      console.warn("Share market fetch failed:", err);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchLiveShareMarket();
+    const interval = setInterval(fetchLiveShareMarket, 60000); // 1-minute live update
+    return () => clearInterval(interval);
+  }, [fetchLiveShareMarket]);
 
   // 8. CITIZEN FEES & RIGHTS SUB-TAB
   const [feeSubTab, setFeeSubTab] = useState<"passport" | "nid" | "brta" | "dncrp" | "legalaid" | "bdris">("passport");
@@ -2666,15 +2688,18 @@ function GovServicesContent() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-black text-zinc-500 uppercase tracking-wider">ঢাকা স্টক এক্সচেঞ্জ (DSE) ও সিএসই</span>
-                <span className={`px-2.5 py-0.5 rounded-full text-xs font-black border ${marketStatus.colorClass}`}>
-                  {marketStatus.statusTextBn}
+                <span className={`px-2.5 py-0.5 rounded-full text-xs font-black border ${liveMarketStatus?.colorClass || "bg-zinc-100 text-zinc-800"}`}>
+                  {liveMarketStatus?.statusTextBn || "মার্কেট বন্ধ"}
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[9px] animate-pulse">
+                  LIVE SYNC
                 </span>
               </div>
               <h3 className="text-xl font-black text-zinc-900 dark:text-white">
                 বাংলাদেশের পুঁজিবাজার লাইভ ইনডেক্স ও লেনদেন চিত্র
               </h3>
               <p className="text-xs text-zinc-500">
-                লেনদেনের সময়: {SHARE_MARKET_DATA.tradingHoursBn}
+                লেনদেনের সময়: {shareMarketData.tradingHoursBn}
               </p>
             </div>
 
@@ -2682,28 +2707,36 @@ function GovServicesContent() {
               <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800 text-center border border-zinc-200 dark:border-zinc-700">
                 <span className="text-[10px] text-zinc-400 font-bold block">দৈনিক টার্নওভার (লেনদেন)</span>
                 <p className="text-base font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
-                  ৳ {SHARE_MARKET_DATA.dailyTurnoverCrore.toLocaleString("bn-BD")} কোটি
+                  ৳ {shareMarketData.dailyTurnoverCrore.toLocaleString("bn-BD")} কোটি
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={fetchLiveShareMarket}
+                className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
+                title="রিফ্রেশ করুন"
+              >
+                <RefreshCw className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
           {/* Indices Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
-              { name: "DSEX প্রধান সূচক", val: SHARE_MARKET_DATA.dsex.index, change: SHARE_MARKET_DATA.dsex.change, pct: SHARE_MARKET_DATA.dsex.changePercent },
-              { name: "DSE30 ব্লু চিপ", val: SHARE_MARKET_DATA.dse30.index, change: SHARE_MARKET_DATA.dse30.change, pct: SHARE_MARKET_DATA.dse30.changePercent },
-              { name: "DSES শরিয়াহ সূচক", val: SHARE_MARKET_DATA.dses.index, change: SHARE_MARKET_DATA.dses.change, pct: SHARE_MARKET_DATA.dses.changePercent },
-              { name: "CASPI (সিএসই সামগ্রিক)", val: SHARE_MARKET_DATA.caspi.index, change: SHARE_MARKET_DATA.caspi.change, pct: SHARE_MARKET_DATA.caspi.changePercent },
+              { name: "DSEX প্রধান সূচক", val: shareMarketData.dsex.index, change: shareMarketData.dsex.change, pct: shareMarketData.dsex.changePercent },
+              { name: "DSE30 ব্লু চিপ", val: shareMarketData.dse30.index, change: shareMarketData.dse30.change, pct: shareMarketData.dse30.changePercent },
+              { name: "DSES শরিয়াহ সূচক", val: shareMarketData.dses.index, change: shareMarketData.dses.change, pct: shareMarketData.dses.changePercent },
+              { name: "CASPI (সিএসই সামগ্রিক)", val: shareMarketData.caspi.index, change: shareMarketData.caspi.change, pct: shareMarketData.caspi.changePercent },
             ].map((idx, i) => (
               <div key={i} className="p-4 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
                 <span className="text-xs font-bold text-zinc-500 block truncate">{idx.name}</span>
                 <p className="text-xl font-black font-mono text-zinc-900 dark:text-white mt-1">
                   {idx.val.toFixed(2)}
                 </p>
-                <div className="flex items-center gap-1 text-xs font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">
-                  <span>+{idx.change.toFixed(2)}</span>
-                  <span>(+{idx.pct}%)</span>
+                <div className={`flex items-center gap-1 text-xs font-bold font-mono mt-1 ${idx.change >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
+                  <span>{idx.change >= 0 ? `+${idx.change.toFixed(2)}` : idx.change.toFixed(2)}</span>
+                  <span>({idx.change >= 0 ? `+${idx.pct}%` : `${idx.pct}%`})</span>
                 </div>
               </div>
             ))}
@@ -2713,15 +2746,15 @@ function GovServicesContent() {
           <div className="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-800/60 flex items-center justify-around text-center text-xs">
             <div>
               <span className="text-zinc-500 block">দর বৃদ্ধি</span>
-              <span className="font-black font-mono text-emerald-600 text-sm">{SHARE_MARKET_DATA.advancedCount}টি</span>
+              <span className="font-black font-mono text-emerald-600 text-sm">{shareMarketData.advancedCount}টি</span>
             </div>
             <div className="border-x border-zinc-300 dark:border-zinc-700 px-6">
               <span className="text-zinc-500 block">দর পতন</span>
-              <span className="font-black font-mono text-rose-600 text-sm">{SHARE_MARKET_DATA.declinedCount}টি</span>
+              <span className="font-black font-mono text-rose-600 text-sm">{shareMarketData.declinedCount}টি</span>
             </div>
             <div>
               <span className="text-zinc-500 block">অপরিবর্তিত</span>
-              <span className="font-black font-mono text-zinc-700 dark:text-zinc-300 text-sm">{SHARE_MARKET_DATA.unchangedCount}টি</span>
+              <span className="font-black font-mono text-zinc-700 dark:text-zinc-300 text-sm">{shareMarketData.unchangedCount}টি</span>
             </div>
           </div>
 
