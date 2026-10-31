@@ -219,8 +219,45 @@ function GovServicesContent() {
   };
 
   // 2. EDUCATION: BOARD + UNIVERSITY SUB-TAB
-  const [eduSubTab, setEduSubTab] = useState<"board" | "university">("board");
+  const [eduSubTab, setEduSubTab] = useState<"board" | "live_notices" | "university">("board");
   const [univSearchQuery, setUnivSearchQuery] = useState("");
+  const [eduNoticeSearchQuery, setEduNoticeSearchQuery] = useState("");
+  const [eduNoticeCategory, setEduNoticeCategory] = useState<string>("all");
+  const [liveEduNotices, setLiveEduNotices] = useState<any[]>([]);
+  const [isFetchingEduNotices, setIsFetchingEduNotices] = useState(false);
+  const [eduNoticesLastSync, setEduNoticesLastSync] = useState<string>("");
+
+  const fetchEduNotices = useCallback(async () => {
+    setIsFetchingEduNotices(true);
+    try {
+      const res = await fetch("/api/education-notices");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.notices) {
+          setLiveEduNotices(data.notices);
+          setEduNoticesLastSync(new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }));
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load edu notices:", err);
+    } finally {
+      setIsFetchingEduNotices(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchEduNotices();
+  }, [fetchEduNotices]);
+
+  const filteredEduNotices = useMemo(() => {
+    return liveEduNotices.filter((n) => {
+      const matchCat = eduNoticeCategory === "all" || n.category === eduNoticeCategory;
+      const q = eduNoticeSearchQuery.toLowerCase().trim();
+      const matchQ = !q || n.titleBn.toLowerCase().includes(q) || n.sourceNameBn.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+  }, [liveEduNotices, eduNoticeCategory, eduNoticeSearchQuery]);
+
   const filteredUniversities = useMemo(() => {
     const q = univSearchQuery.toLowerCase().trim();
     if (!q) return UNIVERSITY_ADMISSIONS;
@@ -1286,7 +1323,7 @@ function GovServicesContent() {
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
           {/* Sub-tab Navigation */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={() => setEduSubTab("board")}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
@@ -1296,6 +1333,22 @@ function GovServicesContent() {
                 }`}
               >
                 এসএসসি ও এইচএসসি বোর্ড আপডেট ({EDUCATION_BOARD_UPDATES.length})
+              </button>
+              <button
+                onClick={() => setEduSubTab("live_notices")}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  eduSubTab === "live_notices"
+                    ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/30"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                }`}
+              >
+                <Radio className="h-3.5 w-3.5 animate-pulse text-amber-300" />
+                <span>বোর্ড ও মন্ত্রণালয় লাইভ নোটিশ ফিড</span>
+                {liveEduNotices.length > 0 && (
+                  <span className="ml-1 px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-bold">
+                    {liveEduNotices.length}
+                  </span>
+                )}
               </button>
               <button
                 onClick={() => setEduSubTab("university")}
@@ -1308,6 +1361,30 @@ function GovServicesContent() {
                 পাবলিক ও জাতীয় বিশ্ববিদ্যালয় ভর্তি ২০২৬-২৭ ({UNIVERSITY_ADMISSIONS.length})
               </button>
             </div>
+
+            {eduSubTab === "live_notices" && (
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <div className="relative w-full sm:w-64">
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                  <input
+                    type="text"
+                    value={eduNoticeSearchQuery}
+                    onChange={(e) => setEduNoticeSearchQuery(e.target.value)}
+                    placeholder="নোটিশ খুঁজুন..."
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={fetchEduNotices}
+                  disabled={isFetchingEduNotices}
+                  title="রিফ্রেশ করুন"
+                  className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isFetchingEduNotices ? "animate-spin text-emerald-600" : ""}`} />
+                </button>
+              </div>
+            )}
 
             {eduSubTab === "university" && (
               <div className="relative w-full sm:w-72">
@@ -1508,7 +1585,138 @@ function GovServicesContent() {
             </div>
           )}
 
-          {/* Sub-view B: University Admissions (Upcoming 2026-27 Session) */}
+          {/* Sub-view B: Live Education Notices Feed */}
+          {eduSubTab === "live_notices" && (
+            <div className="space-y-5 animate-in fade-in duration-200">
+              {/* Telemetry Header */}
+              <div className="p-4 rounded-3xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/90 dark:border-emerald-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-xs">
+                <div className="flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Radio className="h-5 w-5 animate-pulse" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-black text-emerald-950 dark:text-emerald-100 text-sm">
+                        শিক্ষা বোর্ড ও শিক্ষা মন্ত্রণালয় সরাসরি লাইভ নোটিশ ফিড
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white font-black text-[10px] animate-pulse">
+                        LIVE SYNC
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
+                      মাধ্যমিক ও উচ্চ শিক্ষা বিভাগ (SHED), মাউশি (DSHE) ও শিক্ষা বোর্ড সার্ভার থেকে স্বয়ংক্রিয়ভাবে সংগৃহীত।
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0 text-[11px] text-emerald-800 dark:text-emerald-300 font-bold">
+                  {eduNoticesLastSync && <span>সর্বশেষ সিঙ্ক: {eduNoticesLastSync}</span>}
+                  <button
+                    onClick={fetchEduNotices}
+                    disabled={isFetchingEduNotices}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all shadow-xs cursor-pointer active:scale-95 disabled:opacity-50"
+                  >
+                    <RefreshCw className={`h-3 w-3 ${isFetchingEduNotices ? "animate-spin" : ""}`} />
+                    <span>{isFetchingEduNotices ? "সিঙ্ক হচ্ছে..." : "এখনই রিফ্রেশ"}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Category Pills Filter */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
+                {[
+                  { id: "all", label: "সকল নোটিশ" },
+                  { id: "hsc", label: "🎓 এইচএসসি ও সমমান" },
+                  { id: "ssc", label: "📚 এসএসসি" },
+                  { id: "admission", label: "🏛️ ভর্তি ও নীতিমালা" },
+                  { id: "admin", label: "📋 নিয়োগ ও পদায়ন" },
+                  { id: "general", label: "📌 সাধারণ নির্দেশিকা" },
+                ].map((c) => (
+                  <button
+                    key={c.id}
+                    onClick={() => setEduNoticeCategory(c.id)}
+                    className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer ${
+                      eduNoticeCategory === c.id
+                        ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
+                        : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50"
+                    }`}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Notices List */}
+              {isFetchingEduNotices && liveEduNotices.length === 0 ? (
+                <div className="p-12 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
+                  <RefreshCw className="h-8 w-8 text-emerald-600 animate-spin mx-auto" />
+                  <p className="text-sm font-bold text-zinc-700 dark:text-zinc-300">
+                    শিক্ষা বোর্ডের অফিসিয়াল নোটিশ বোর্ড থেকে লাইভ তথ্য লোড হচ্ছে...
+                  </p>
+                </div>
+              ) : filteredEduNotices.length === 0 ? (
+                <div className="p-10 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-700">
+                  <p className="text-sm font-bold text-zinc-500">কোনো নোটিশ পাওয়া যায়নি।</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {filteredEduNotices.map((notice) => (
+                    <div
+                      key={notice.id}
+                      className={`relative flex flex-col justify-between p-5 rounded-3xl border bg-white dark:bg-zinc-900 transition-all hover:shadow-md ${
+                        notice.isUrgent
+                          ? "border-emerald-400 dark:border-emerald-600/80 ring-1 ring-emerald-400/30"
+                          : "border-zinc-200 dark:border-zinc-800 hover:border-zinc-300"
+                      }`}
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-lg truncate max-w-[200px]">
+                            🏛️ {notice.sourceNameBn}
+                          </span>
+                          <span className="text-[11px] font-mono text-zinc-500 font-semibold shrink-0">
+                            📅 {notice.publishDateBn}
+                          </span>
+                        </div>
+
+                        <h4 className="font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-snug">
+                          {notice.titleBn}
+                        </h4>
+                      </div>
+
+                      <div className="pt-4 mt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
+                        <span
+                          className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
+                            notice.category === "hsc"
+                              ? "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
+                              : notice.category === "ssc"
+                              ? "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
+                              : notice.category === "admission"
+                              ? "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300"
+                              : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                          }`}
+                        >
+                          {notice.category.toUpperCase()}
+                        </span>
+
+                        <a
+                          href={notice.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold text-xs transition-colors shadow-xs"
+                        >
+                          <span>{notice.fileUrl.endsWith(".pdf") ? "অফিসিয়াল PDF" : "বিস্তারিত নোটিশ"}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Sub-view C: University Admissions (Upcoming 2026-27 Session) */}
           {eduSubTab === "university" && (
             <div className="space-y-5">
               {/* Trust & Verified Schedule Notice */}
