@@ -108,9 +108,9 @@ export async function GET() {
   const dayInfo = getDhakaDayInfo();
   const marketsToday = getDhakaMarketsToday();
   const closedMallsStr =
-    marketsToday.closedToday.slice(0, 3).map((m) => m.nameBn).join(", ") || "নির্দিষ্ট কিছু মার্কেট";
+    marketsToday.closedMarkets.slice(0, 3).map((m) => m.nameBn).join(", ") || "নির্দিষ্ট কিছু মার্কেট";
   const openMallsStr =
-    marketsToday.openToday.slice(0, 3).map((m) => m.nameBn).join(", ") || "প্রধান শপিং মলসমূহ";
+    marketsToday.openMarkets.slice(0, 3).map((m) => m.nameBn).join(", ") || "প্রধান শপিং মলসমূহ";
   const metro = getMetroSystemStatus(dhakaNow);
   const h = dhakaNow.getHours();
   const m = dhakaNow.getMinutes();
@@ -158,7 +158,7 @@ export async function GET() {
     {
       id: "saradin-market-off",
       titleBn: `আজ ${dayInfo.dayBn}: ${closedMallsStr} বন্ধ এবং খোলা রয়েছে ${openMallsStr}`,
-      summaryBn: `আজ ঢাকা শহরের মোট ${toBnDigit(marketsToday.openToday.length)}টি প্রধান শপিং মল খোলা ও ${toBnDigit(marketsToday.closedToday.length)}টি মল সাপ্তাহিক ছুটিতে রয়েছে।`,
+      summaryBn: `আজ ঢাকা শহরের মোট ${toBnDigit(marketsToday.openMarkets.length)}টি প্রধান শপিং মল খোলা ও ${toBnDigit(marketsToday.closedMarkets.length)}টি মল সাপ্তাহিক ছুটিতে রয়েছে।`,
       category: "market",
       categoryLabelBn: "🛍️ মার্কেট ও বাজার",
       badgeColor: "bg-indigo-600 text-white",
