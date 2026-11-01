@@ -1,8 +1,7 @@
 // app/api/aj-saradin/route.ts - Real-Time "আজ সারাদিন" (Aj Saradin) Live News Headlines & Civic Bulletin API
 import { NextResponse } from "next/server";
-import { getDhakaNow } from "@/lib/openingHours";
-import { getDhakaDayInfo, toBnDigit } from "@/lib/bangladeshDateHelper";
-import { getMetroSystemStatus } from "@/lib/metroData";
+import { getDhakaDayInfo, getDhakaNow, getDhakaMarketsToday, toBnDigit } from "@/lib/bangladeshDateHelper";
+import { getMetroSystemStatus } from "@/lib/metroLiveTracking";
 import { BAJUS_GOLD_SILVER_RATES, BANGLADESH_FOREX_RATES } from "@/lib/forexRatesData";
 import { GOVT_JOB_CIRCULARS, getJobDeadlineCountdown } from "@/lib/citizenGovPulseData";
 
@@ -106,7 +105,12 @@ async function fetchLiveBanglaNewsRss(nowMs: number): Promise<AjSaradinHeadline[
 
 export async function GET() {
   const dhakaNow = getDhakaNow();
-  const dayInfo = getDhakaDayInfo(dhakaNow);
+  const dayInfo = getDhakaDayInfo();
+  const marketsToday = getDhakaMarketsToday();
+  const closedMallsStr =
+    marketsToday.closedToday.slice(0, 3).map((m) => m.nameBn).join(", ") || "নির্দিষ্ট কিছু মার্কেট";
+  const openMallsStr =
+    marketsToday.openToday.slice(0, 3).map((m) => m.nameBn).join(", ") || "প্রধান শপিং মলসমূহ";
   const metro = getMetroSystemStatus(dhakaNow);
   const h = dhakaNow.getHours();
   const m = dhakaNow.getMinutes();
@@ -153,13 +157,13 @@ export async function GET() {
     },
     {
       id: "saradin-market-off",
-      titleBn: `আজ ${dayInfo.dayNameBn}: ${dayInfo.closedFullDayAreasBn} এলাকার শপিং মল পূর্ণদিবস বন্ধ, খোলা রয়েছে অন্যান্য মার্কেট`,
-      summaryBn: `অর্ধদিবস (দুপুর ২টা পর্যন্ত) বন্ধ এলাকা: ${dayInfo.closedHalfDayAreasBn}। বাসা থেকে বের হওয়ার আগে মার্কেট শিডিউল দেখে নিন।`,
+      titleBn: `আজ ${dayInfo.dayBn}: ${closedMallsStr} বন্ধ এবং খোলা রয়েছে ${openMallsStr}`,
+      summaryBn: `আজ ঢাকা শহরের মোট ${toBnDigit(marketsToday.openToday.length)}টি প্রধান শপিং মল খোলা ও ${toBnDigit(marketsToday.closedToday.length)}টি মল সাপ্তাহিক ছুটিতে রয়েছে।`,
       category: "market",
       categoryLabelBn: "🛍️ মার্কেট ও বাজার",
       badgeColor: "bg-indigo-600 text-white",
       sourceBn: "ঢাকা শপিং গাইড",
-      timeAgoBn: `আজ ${dayInfo.dayNameBn}`,
+      timeAgoBn: `আজ ${dayInfo.dayBn}`,
       href: "/market-holidays",
     },
     {
