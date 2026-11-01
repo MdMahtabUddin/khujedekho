@@ -1146,6 +1146,57 @@ export default function HomePage() {
                 );
               })}
             </div>
+
+            {/* Direct Quick-Access Civic Calculators & Portals Strip */}
+            <div className="mt-2 pt-2 border-t border-zinc-100 dark:border-zinc-800/80 px-2 py-1 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span className="font-black text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
+                <span>⚡ দ্রুত টুলস ও রেট:</span>
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Link
+                  href="/forex#gold"
+                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all"
+                >
+                  <span>🥇 আজকের স্বর্ণের দাম (BAJUS)</span>
+                </Link>
+                <Link
+                  href="/forex"
+                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 border border-emerald-300/80 dark:border-emerald-800 px-2.5 py-1 font-black text-emerald-900 dark:text-emerald-200 transition-all"
+                >
+                  <span>💱 প্রবাসী রেমিট্যান্স ও ডলার রেট</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=smart_tools&tool=land"
+                  className="inline-flex items-center gap-1 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 border border-sky-300/80 dark:border-sky-800 px-2.5 py-1 font-black text-sky-900 dark:text-sky-200 transition-all"
+                >
+                  <span>📐 জমির হিসাব (শতক-কাঠা)</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=smart_tools&tool=electricity"
+                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
+                >
+                  <span>⚡ বিদ্যুৎ বিল ও যাকাত</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=prizebond"
+                  className="inline-flex items-center gap-1 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 border border-purple-200 dark:border-purple-800 px-2.5 py-1 font-bold text-purple-900 dark:text-purple-200 transition-all"
+                >
+                  <span>🏆 প্রাইজবন্ড চেকার</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=share_market"
+                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
+                >
+                  <span>📈 শেয়ার বাজার (DSE)</span>
+                </Link>
+                <Link
+                  href="/holidays"
+                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
+                >
+                  <span>📅 সরকারি ছুটি</span>
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Tab Content Display Area with Clean Spacing & Animation */}

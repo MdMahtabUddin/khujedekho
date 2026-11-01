@@ -305,7 +305,15 @@ function GovServicesContent() {
   };
 
   // 4. SMART CIVIC TOOLS (ELECTRICITY, LAND AREA, ZAKAT)
-  const [smartToolTab, setSmartToolTab] = useState<"electricity" | "land" | "zakat">("electricity");
+  const requestedTool = (searchParams?.get("tool") as "electricity" | "land" | "zakat") || "land";
+  const [smartToolTab, setSmartToolTab] = useState<"electricity" | "land" | "zakat">(requestedTool);
+
+  useEffect(() => {
+    const t = searchParams?.get("tool");
+    if (t === "electricity" || t === "land" || t === "zakat") {
+      setSmartToolTab(t);
+    }
+  }, [searchParams]);
 
   // Electricity state
   const [electricUnits, setElectricUnits] = useState<number>(160);
@@ -2225,11 +2233,11 @@ function GovServicesContent() {
       {/* TAB CONTENT 4: SMART CIVIC UTILITY CALCULATORS */}
       {activeTab === "smart_tools" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          {/* Sub-tools Navigation — 3-Column Visible Switcher */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white dark:bg-zinc-900 p-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xs">
+          {/* Sub-tools Navigation — 4-Column Visible Switcher */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-white dark:bg-zinc-900 p-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xs">
             {[
+              { id: "land", label: "📐 জমির হিসাব ও শতক-কাঠা কনভার্টার" },
               { id: "electricity", label: "⚡ বিদ্যুৎ বিল স্ল্যাব ক্যালকুলেটর" },
-              { id: "land", label: "📐 জমির মাপ ও শতক-কাঠা কনভার্টার" },
               { id: "zakat", label: "🪙 যাকাত হিসাব ক্যালকুলেটর" },
             ].map((st) => (
               <button
@@ -2244,6 +2252,13 @@ function GovServicesContent() {
                 {st.label}
               </button>
             ))}
+            <Link
+              href="/forex"
+              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-center bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 hover:bg-amber-100 flex items-center justify-center gap-1.5"
+            >
+              <span>🥇 স্বর্ণের দাম ও রেমিট্যান্স হাব</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+            </Link>
           </div>
 
           {/* Sub-tool 1: Electricity Bill Calculator */}

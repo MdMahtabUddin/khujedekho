@@ -267,19 +267,27 @@ export default function KitchenMarketPage() {
               </div>
             </div>
 
-            {/* Quick Action: Cart Floating Drawer Trigger */}
-            <button
-              onClick={() => setIsCartOpen(!isCartOpen)}
-              className="relative inline-flex items-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer shrink-0"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              <span>বাজারের ফর্দ ও বাজেট</span>
-              {cart.length > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-zinc-950 text-[10px] font-black">
-                  {cart.length}
-                </span>
-              )}
-            </button>
+            {/* Quick Action: Gold/Forex Link + Cart Floating Drawer Trigger */}
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link
+                href="/forex"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-900 dark:text-amber-200 px-3.5 py-2.5 text-xs font-black transition-all shadow-2xs"
+              >
+                <span>🥇 স্বর্ণের দর ও রেমিট্যান্স</span>
+              </Link>
+              <button
+                onClick={() => setIsCartOpen(!isCartOpen)}
+                className="relative inline-flex items-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer shrink-0"
+              >
+                <ShoppingCart className="h-4 w-4" />
+                <span>বাজারের ফর্দ ও বাজেট</span>
+                {cart.length > 0 && (
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-zinc-950 text-[10px] font-black">
+                    {cart.length}
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
 
           {/* ======================================================================= */}
