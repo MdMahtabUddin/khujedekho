@@ -7,6 +7,9 @@ import { Business, OpeningHourSlot } from "@/lib/types";
 import { calculateDistanceKm } from "@/lib/geo";
 import { parseMultiScriptQuery, matchesMultiScript } from "@/lib/searchHelper";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);

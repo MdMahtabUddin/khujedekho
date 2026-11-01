@@ -1,6 +1,24 @@
 // app/api/notices/route.ts
 import { NextResponse } from "next/server";
 import { getDhakaNow } from "@/lib/openingHours";
+import { toBnDigit } from "@/lib/bangladeshDateHelper";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+function formatRelativeTimeBn(isoDate: string): string {
+  const diffMins = Math.max(1, Math.floor((Date.now() - new Date(isoDate).getTime()) / 60000));
+  if (diffMins < 2) return "এইমাত্র";
+  if (diffMins < 60) return `${toBnDigit(diffMins)} মিনিট আগে`;
+  const hrs = Math.floor(diffMins / 60);
+  const remMins = diffMins % 60;
+  if (hrs < 24) {
+    return remMins > 0
+      ? `${toBnDigit(hrs)} ঘণ্টা ${toBnDigit(remMins)} মিনিট আগে`
+      : `${toBnDigit(hrs)} ঘণ্টা আগে`;
+  }
+  return `${toBnDigit(Math.floor(hrs / 24))} দিন আগে`;
+}
 
 interface CommunityNotice {
   id: string;
@@ -74,9 +92,13 @@ let communityNotices: CommunityNotice[] = [
 ];
 
 export async function GET() {
+  const liveNotices = communityNotices.map((n) => ({
+    ...n,
+    timeAgo: formatRelativeTimeBn(n.createdAt),
+  }));
   return NextResponse.json({
     success: true,
-    notices: communityNotices,
+    notices: liveNotices,
   });
 }
 

@@ -2,7 +2,8 @@
 import { NextResponse } from "next/server";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
-export const revalidate = 60; // Auto revalidate every 1 min
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function GET() {
   // Current Bangladesh Standard Time (BST is UTC+6)

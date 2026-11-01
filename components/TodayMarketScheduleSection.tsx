@@ -35,15 +35,23 @@ export function TodayMarketScheduleSection() {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    setDayInfo(getDhakaDayInfo());
-    const data = getDhakaMarketsToday();
-    setMarketData(data);
-    // If there are no closed or half day markets today, default to open tab
-    if (data.closedMarkets.length === 0 && data.halfDayMarkets.length === 0) {
-      setActiveTab("open");
-    } else {
-      setActiveTab("closed");
-    }
+    let initialized = false;
+    const syncMarkets = () => {
+      setDayInfo(getDhakaDayInfo());
+      const data = getDhakaMarketsToday();
+      setMarketData(data);
+      if (!initialized) {
+        initialized = true;
+        if (data.closedMarkets.length === 0 && data.halfDayMarkets.length === 0) {
+          setActiveTab("open");
+        } else {
+          setActiveTab("closed");
+        }
+      }
+    };
+    syncMarkets();
+    const timer = setInterval(syncMarkets, 30000);
+    return () => clearInterval(timer);
   }, []);
 
   const closedAndHalfDay = useMemo(() => {

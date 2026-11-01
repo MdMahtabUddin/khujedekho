@@ -465,8 +465,11 @@ export function getDhakaMarketsToday(customDayBn?: string): {
   isJummahBreak: boolean;
 } {
   const dayInfo = getDhakaDayInfo();
+  const dhakaNow = getDhakaNow();
+  const totalMins = dhakaNow.getHours() * 60 + dhakaNow.getMinutes();
   const todayDayBn = customDayBn || dayInfo.dayBn;
-  const isJummahBreak = isFridayJummahBreakNow();
+  const isTodaySelected = !customDayBn || customDayBn === dayInfo.dayBn;
+  const isJummahBreak = isTodaySelected && isFridayJummahBreakNow();
 
   const closedMarkets: MarketStatusSummary[] = [];
   const halfDayMarkets: MarketStatusSummary[] = [];
@@ -491,8 +494,21 @@ export function getDhakaMarketsToday(customDayBn?: string): {
         statusColor,
       });
     } else if (isHalfDay) {
-      statusBadge = "🟡 আজ অর্ধদিবস খোলা";
-      statusColor = "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800";
+      if (isTodaySelected) {
+        if (totalMins < 840) {
+          statusBadge = "🟡 অর্ধদিবস বন্ধ (দুপুর ২টায় খুলবে)";
+          statusColor = "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800";
+        } else if (totalMins <= 1230) {
+          statusBadge = "🟢 এখন খোলা আছে (দুপুর ২টা থেকে চালু)";
+          statusColor = "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
+        } else {
+          statusBadge = "🌙 আজকের মতো বন্ধ (অর্ধদিবস)";
+          statusColor = "bg-zinc-200 text-zinc-800 border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700";
+        }
+      } else {
+        statusBadge = "🟡 অর্ধদিবস খোলা (দুপুর ২টা থেকে)";
+        statusColor = "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800";
+      }
       halfDayMarkets.push({
         ...m,
         isClosedToday: false,
@@ -501,14 +517,27 @@ export function getDhakaMarketsToday(customDayBn?: string): {
         statusColor,
       });
     } else {
+      if (isTodaySelected) {
+        if (isJummahBreak) {
+          statusBadge = "🕌 জুমার বিরতি (দুপুর ২:১৫-তে খুলবে)";
+          statusColor = "bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800";
+        } else if (totalMins < 600) {
+          statusBadge = "🕒 আজ খোলা (সকাল ১০টায় খুলবে)";
+          statusColor = "bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800";
+        } else if (totalMins <= 1230) {
+          statusBadge = "🟢 এখন খোলা আছে (রাত ৮:৩০ পর্যন্ত)";
+          statusColor = "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
+        } else {
+          statusBadge = "🌙 আজকের মতো বন্ধ (সকাল ১০টায় খুলবে)";
+          statusColor = "bg-zinc-200 text-zinc-800 border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700";
+        }
+      }
       openMarkets.push({
         ...m,
         isClosedToday: false,
         isHalfDayToday: false,
-        statusBadge: isJummahBreak ? "🕌 জুমার বিরতি" : statusBadge,
-        statusColor: isJummahBreak
-          ? "bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800"
-          : statusColor,
+        statusBadge,
+        statusColor,
       });
     }
   }

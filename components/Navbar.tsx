@@ -114,14 +114,23 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    fetch("/api/live-header-telemetry")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.weather && data?.prayer) {
-          setTelemetryData(data);
-        }
-      })
-      .catch(() => {});
+    const syncTelemetry = () => {
+      fetch(`/api/live-header-telemetry?t=${Date.now()}`, { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.weather && data?.prayer) {
+            setTelemetryData(data);
+          }
+        })
+        .catch(() => {});
+    };
+    syncTelemetry();
+    const interval = setInterval(syncTelemetry, 60000);
+    window.addEventListener("focus", syncTelemetry);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("focus", syncTelemetry);
+    };
   }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {

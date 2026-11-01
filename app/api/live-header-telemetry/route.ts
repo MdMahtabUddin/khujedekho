@@ -2,7 +2,8 @@
 import { NextResponse } from "next/server";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
-export const revalidate = 300; // Cache for 5 minutes
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 function formatPrayerTime(time24: string): { bn: string; en: string } {
   if (!time24) return { bn: "", en: "" };
@@ -199,9 +200,28 @@ export async function GET() {
     console.warn("Prayer API fetch warning, fallback active:", err);
   }
 
-  return NextResponse.json({
-    weather: weatherData,
-    prayer: prayerData,
-    updatedAt: new Date().toISOString(),
-  });
+  const nowUtc = new Date();
+  const bstDate = new Date(nowUtc.getTime() + 6 * 60 * 60 * 1000);
+  const bstH = bstDate.getUTCHours();
+  const bstM = bstDate.getUTCMinutes();
+  const h12 = bstH > 12 ? bstH - 12 : bstH === 0 ? 12 : bstH;
+  const ampm = bstH >= 12 ? "PM" : "AM";
+  const mPadded = bstM < 10 ? `0${bstM}` : `${bstM}`;
+  const currentTimeBstBn = `${toBnDigit(h12)}:${toBnDigit(mPadded)} ${ampm}`;
+  const currentTimeBstEn = `${h12}:${mPadded} ${ampm}`;
+
+  return NextResponse.json(
+    {
+      weather: weatherData,
+      prayer: prayerData,
+      currentTimeBstBn,
+      currentTimeBstEn,
+      updatedAt: nowUtc.toISOString(),
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+      },
+    }
+  );
 }
