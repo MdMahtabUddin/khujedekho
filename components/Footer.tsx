@@ -27,6 +27,10 @@ import {
   ShieldAlert,
   Sparkles,
   Trophy,
+  Newspaper,
+  Coins,
+  Calculator,
+  Briefcase,
 } from "lucide-react";
 
 export function Footer() {
@@ -153,8 +157,9 @@ export function Footer() {
             </h4>
             <ul className="space-y-1.5 text-xs">
               {[
-                { label: "বিদ্যুৎ ও লোডশেডিং ট্র্যাকার", href: "/electricity", icon: Zap },
+                { label: "বাজুস স্বর্ণের দাম ও রেমিট্যান্স", href: "/forex", icon: Coins },
                 { label: "আজকের কাঁচাবাজার দর", href: "/bajaar", icon: ShoppingCart },
+                { label: "বিদ্যুৎ ও লোডশেডিং ট্র্যাকার", href: "/electricity", icon: Zap },
                 { label: "টিসিবি সাশ্রয়ী ট্রাক সেল", href: "/tcb-trucks", icon: Truck },
                 { label: "আজ কোন মার্কেট বন্ধ?", href: "/market-holidays", icon: CalendarDays },
                 { label: "তিতাস গ্যাস ও ওয়াসা পানি", href: "/gas-water", icon: Droplet },
@@ -179,15 +184,16 @@ export function Footer() {
           <div className="space-y-2.5">
             <h4 className="text-[11px] font-black uppercase text-emerald-400 tracking-wider flex items-center gap-1.5">
               <ShieldAlert className="h-3.5 w-3.5 text-emerald-400" />
-              <span>নাগরিক ও আইনি সেবা</span>
+              <span>নাগরিক টুলস, শিরোনাম ও সেবা</span>
             </h4>
             <ul className="space-y-1.5 text-xs">
               {[
+                { label: "আজ সারাদিন — সংবাদ শিরোনাম", href: "/aj-saradin", icon: Newspaper },
+                { label: "জমির হিসাব (শতক-কাঠা কনভার্টার)", href: "/gov-services?tab=smart_tools&tool=land", icon: Calculator },
+                { label: "সরকারি চাকরি ও সার্কুলার", href: "/gov-services?tab=jobs", icon: Briefcase },
+                { label: "পাসপোর্ট, এনআইডি ও সরকারি ফি", href: "/gov-services?tab=citizen_fees", icon: ShieldCheck },
                 { label: "অনলাইন জিডি ও পুলিশ সেবা", href: "/police-services", icon: ShieldAlert },
-                { label: "পোস্ট কোড ডিরেক্টরি ও ডাক", href: "/post-codes", icon: Mail },
-                { label: "পাসপোর্ট ও সরকারি ফি তালিকা", href: "/gov-services", icon: ShieldCheck },
                 { label: "সরকারি ছুটির ক্যালেন্ডার", href: "/holidays", icon: CalendarDays },
-                { label: "ব্র্যান্ড কিট ও মিডিয়া", href: "/brand", icon: Sparkles },
               ].map((item) => {
                 const Icon = item.icon;
                 return (

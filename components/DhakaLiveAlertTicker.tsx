@@ -1,9 +1,19 @@
-// components/DhakaLiveAlertTicker.tsx - National Emergency & Toll-Free Citizen Helplines Scrolling Alert Ticker
+// components/DhakaLiveAlertTicker.tsx - Alternating National Toll-Free Helplines & "আজ সারাদিন" Live News Headlines Ticker
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { ChevronRight, ChevronLeft, Phone, ShieldAlert } from "lucide-react";
+import {
+  ChevronRight,
+  ChevronLeft,
+  Phone,
+  ShieldAlert,
+  Newspaper,
+  Radio,
+  ExternalLink,
+  Sparkles,
+} from "lucide-react";
+import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
 interface DhakaLiveAlertTickerProps {
   isNightMode?: boolean;
@@ -24,7 +34,18 @@ export interface HelplineAlertCard {
   };
 }
 
-// Exactly 14 National Helplines with concise, 1-line copy
+export interface SaradinHeadlineItem {
+  id: string;
+  titleBn: string;
+  categoryLabelBn: string;
+  badgeColor: string;
+  sourceBn: string;
+  timeAgoBn: string;
+  href: string;
+  isExternal?: boolean;
+}
+
+// 14 National Toll-Free Helplines
 const ALL_14_HELPLINES: HelplineAlertCard[] = [
   {
     id: "hl-999",
@@ -34,7 +55,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🚨 জরুরি সেবা",
     isTollFree: true,
     colorScheme: {
-      bg: "from-rose-950/90 via-zinc-950 to-rose-950/90",
+      bg: "from-rose-950/95 via-zinc-950 to-rose-950/95",
       border: "border-rose-500/40",
       codeBg: "bg-rose-600 text-white shadow-rose-600/30",
     },
@@ -47,7 +68,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🩺 স্বাস্থ্য",
     isTollFree: true,
     colorScheme: {
-      bg: "from-emerald-950/90 via-zinc-950 to-emerald-950/90",
+      bg: "from-emerald-950/95 via-zinc-950 to-emerald-950/95",
       border: "border-emerald-500/40",
       codeBg: "bg-emerald-600 text-white shadow-emerald-600/30",
     },
@@ -60,7 +81,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🏛️ নাগরিক সেবা",
     isTollFree: true,
     colorScheme: {
-      bg: "from-teal-950/90 via-zinc-950 to-teal-950/90",
+      bg: "from-teal-950/95 via-zinc-950 to-teal-950/95",
       border: "border-teal-500/40",
       codeBg: "bg-teal-600 text-white shadow-teal-600/30",
     },
@@ -73,7 +94,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🛡️ নারী ও শিশু",
     isTollFree: true,
     colorScheme: {
-      bg: "from-purple-950/90 via-zinc-950 to-purple-950/90",
+      bg: "from-purple-950/95 via-zinc-950 to-purple-950/95",
       border: "border-purple-500/40",
       codeBg: "bg-purple-600 text-white shadow-purple-600/30",
     },
@@ -86,7 +107,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "👶 শিশু সহায়তা",
     isTollFree: true,
     colorScheme: {
-      bg: "from-pink-950/90 via-zinc-950 to-pink-950/90",
+      bg: "from-pink-950/95 via-zinc-950 to-pink-950/95",
       border: "border-pink-500/40",
       codeBg: "bg-pink-600 text-white shadow-pink-600/30",
     },
@@ -99,9 +120,9 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🌪️ দুর্যোগ বার্তা",
     isTollFree: true,
     colorScheme: {
-      bg: "from-amber-950/90 via-zinc-950 to-amber-950/90",
+      bg: "from-amber-950/95 via-zinc-950 to-amber-950/95",
       border: "border-amber-500/40",
-      codeBg: "bg-amber-600 text-zinc-950 shadow-amber-600/30",
+      codeBg: "bg-amber-500 text-zinc-950 shadow-amber-500/30",
     },
   },
   {
@@ -112,7 +133,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "📜 ভূমি সেবা",
     isTollFree: true,
     colorScheme: {
-      bg: "from-emerald-950/90 via-zinc-950 to-emerald-950/90",
+      bg: "from-emerald-950/95 via-zinc-950 to-emerald-950/95",
       border: "border-emerald-600/40",
       codeBg: "bg-emerald-700 text-white shadow-emerald-700/30",
     },
@@ -125,7 +146,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🪪 জাতীয় পরিচয়পত্র",
     isTollFree: true,
     colorScheme: {
-      bg: "from-blue-950/90 via-zinc-950 to-blue-950/90",
+      bg: "from-blue-950/95 via-zinc-950 to-blue-950/95",
       border: "border-blue-500/40",
       codeBg: "bg-blue-600 text-white shadow-blue-600/30",
     },
@@ -138,7 +159,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "⚖️ দুদক হটলাইন",
     isTollFree: true,
     colorScheme: {
-      bg: "from-red-950/90 via-zinc-950 to-red-950/90",
+      bg: "from-red-950/95 via-zinc-950 to-red-950/95",
       border: "border-red-600/40",
       codeBg: "bg-red-700 text-white shadow-red-700/30",
     },
@@ -151,7 +172,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🛍️ ভোক্তা অধিকার",
     isTollFree: true,
     colorScheme: {
-      bg: "from-cyan-950/90 via-zinc-950 to-cyan-950/90",
+      bg: "from-cyan-950/95 via-zinc-950 to-cyan-950/95",
       border: "border-cyan-500/40",
       codeBg: "bg-cyan-600 text-white shadow-cyan-600/30",
     },
@@ -164,7 +185,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🌾 কৃষি ও মৎস্য",
     isTollFree: true,
     colorScheme: {
-      bg: "from-lime-950/90 via-zinc-950 to-lime-950/90",
+      bg: "from-lime-950/95 via-zinc-950 to-lime-950/95",
       border: "border-lime-600/40",
       codeBg: "bg-lime-700 text-white shadow-lime-700/30",
     },
@@ -177,7 +198,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "✈️ প্রবাসী কল্যাণ",
     isTollFree: true,
     colorScheme: {
-      bg: "from-sky-950/90 via-zinc-950 to-sky-950/90",
+      bg: "from-sky-950/95 via-zinc-950 to-sky-950/95",
       border: "border-sky-600/40",
       codeBg: "bg-sky-700 text-white shadow-sky-700/30",
     },
@@ -190,7 +211,7 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "⚖️ ফ্রি আইনি সহায়তা",
     isTollFree: true,
     colorScheme: {
-      bg: "from-indigo-950/90 via-zinc-950 to-indigo-950/90",
+      bg: "from-indigo-950/95 via-zinc-950 to-indigo-950/95",
       border: "border-indigo-500/40",
       codeBg: "bg-indigo-600 text-white shadow-indigo-600/30",
     },
@@ -203,132 +224,355 @@ const ALL_14_HELPLINES: HelplineAlertCard[] = [
     badgeBn: "🧠 মানসিক স্বাস্থ্য",
     isTollFree: false,
     colorScheme: {
-      bg: "from-violet-950/90 via-zinc-950 to-violet-950/90",
+      bg: "from-violet-950/95 via-zinc-950 to-violet-950/95",
       border: "border-violet-500/40",
       codeBg: "bg-violet-600 text-white shadow-violet-600/30",
     },
   },
 ];
 
+// Initial fallback headlines before live /api/aj-saradin response arrives
+const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
+  {
+    id: "init-1",
+    titleBn: "মেট্রোরেল MRT-6 উত্তরা-মতিঝিল রুটে চলাচল স্বাভাবিক — এমআরটি ও র‍্যাপিড পাসে ১০% ভাড়া ছাড়",
+    categoryLabelBn: "🚇 ট্রানজিট লাইভ",
+    badgeColor: "bg-teal-600 text-white",
+    sourceBn: "ডিএমটিসিএল",
+    timeAgoBn: "লাইভ আপডেট",
+    href: "/metro",
+  },
+  {
+    id: "init-2",
+    titleBn: "বাজুস স্বর্ণের বাজারদর: ২২ ক্যারেট প্রতি ভরি ৳১,৩৯,৭৯৩ এবং বৈধ রেমিট্যান্সে ২.৫% সরকারি প্রণোদনা",
+    categoryLabelBn: "🥇 স্বর্ণ ও রেমিট্যান্স",
+    badgeColor: "bg-amber-600 text-white",
+    sourceBn: "বাজুস ও বাংলাদেশ ব্যাংক",
+    timeAgoBn: "আজকের দর",
+    href: "/forex",
+  },
+  {
+    id: "init-3",
+    titleBn: "ঢাকা ও বিভাগীয় শহরে টিসিবির ভর্তুকি মূল্যে নিত্যপণ্য বিক্রি চলমান — কাঁচাবাজারের সর্বশেষ দরদাম",
+    categoryLabelBn: "🛒 বাজারদর ও টিসিবি",
+    badgeColor: "bg-emerald-600 text-white",
+    sourceBn: "টিসিবি মনিটরিং",
+    timeAgoBn: "আজ সারাদিন",
+    href: "/bajaar",
+  },
+  {
+    id: "init-4",
+    titleBn: "বিসিএস, ব্যাংক ও সরকারি দপ্তরে চলমান নিয়োগ বিজ্ঞপ্তি — ডেডলাইন কাউন্টডাউন ও অনলাইন আবেদন",
+    categoryLabelBn: "💼 চাকরি ও ক্যারিয়ার",
+    badgeColor: "bg-purple-600 text-white",
+    sourceBn: "বিপিএসসি ও টেলিটক",
+    timeAgoBn: "চলমান",
+    href: "/gov-services?tab=jobs",
+  },
+  {
+    id: "init-5",
+    titleBn: "৬৪ জেলার লাইভ আবহাওয়া রাডার, তাপমাত্রা ও ঢাকার বায়ুমান (AQI) সতর্কবার্তা এক নজরে দেখুন",
+    categoryLabelBn: "⛈️ আবহাওয়া ও বায়ুমান",
+    badgeColor: "bg-sky-600 text-white",
+    sourceBn: "আবহাওয়া অধিদপ্তর",
+    timeAgoBn: "লাইভ রাডার",
+    href: "/weather-aqi",
+  },
+  {
+    id: "init-6",
+    titleBn: "ডিজিটাল ভূমি সেবা ও স্মার্ট ক্যালকুলেটর: শতক, কাঠা, বিঘা জমির হিসাব, বিদ্যুৎ বিল ও যাকাত নির্ণয়",
+    categoryLabelBn: "📐 জমির হিসাব ও টুলস",
+    badgeColor: "bg-emerald-700 text-white",
+    sourceBn: "নাগরিক পোর্টাল",
+    timeAgoBn: "সার্বক্ষণিক",
+    href: "/gov-services?tab=smart_tools&tool=land",
+  },
+];
+
 export function DhakaLiveAlertTicker({
   isNightMode = false,
 }: DhakaLiveAlertTickerProps) {
+  // Mode alternates strictly: "helpline" (1..14) -> "saradin" (1..N) -> "helpline" (1..14)
+  const [tickerMode, setTickerMode] = useState<"helpline" | "saradin">("helpline");
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [headlines, setHeadlines] = useState<SaradinHeadlineItem[]>(INITIAL_SARADIN_HEADLINES);
 
-  // Auto-scroll through all 14 national helplines every 4.8 seconds
+  const loadLiveHeadlines = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/aj-saradin?_t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.headlines) && data.headlines.length > 0) {
+          setHeadlines(data.headlines);
+        }
+      }
+    } catch {
+      // Keep fallback headlines silently
+    }
+  }, []);
+
+  useEffect(() => {
+    loadLiveHeadlines();
+    const poll = setInterval(loadLiveHeadlines, 120000);
+    return () => clearInterval(poll);
+  }, [loadLiveHeadlines]);
+
+  const currentListLength =
+    tickerMode === "helpline" ? ALL_14_HELPLINES.length : headlines.length;
+
+  // Sequential cycle: Helpline 1..14 -> then Aj Saradin 1..N -> then Helpline 1..14
+  const stepForward = useCallback(() => {
+    if (tickerMode === "helpline") {
+      if (activeIndex + 1 < ALL_14_HELPLINES.length) {
+        setActiveIndex(activeIndex + 1);
+      } else {
+        // Helpline finished -> Switch to "আজ সারাদিন" News Headlines!
+        setTickerMode("saradin");
+        setActiveIndex(0);
+      }
+    } else {
+      if (activeIndex + 1 < headlines.length) {
+        setActiveIndex(activeIndex + 1);
+      } else {
+        // "আজ সারাদিন" Headlines finished -> Switch back to Helplines!
+        setTickerMode("helpline");
+        setActiveIndex(0);
+      }
+    }
+  }, [tickerMode, activeIndex, headlines.length]);
+
+  const stepBackward = useCallback(() => {
+    if (tickerMode === "helpline") {
+      if (activeIndex > 0) {
+        setActiveIndex(activeIndex - 1);
+      } else {
+        setTickerMode("saradin");
+        setActiveIndex(Math.max(0, headlines.length - 1));
+      }
+    } else {
+      if (activeIndex > 0) {
+        setActiveIndex(activeIndex - 1);
+      } else {
+        setTickerMode("helpline");
+        setActiveIndex(ALL_14_HELPLINES.length - 1);
+      }
+    }
+  }, [tickerMode, activeIndex, headlines.length]);
+
   useEffect(() => {
     if (isPaused) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % ALL_14_HELPLINES.length);
-    }, 4800);
+    const timer = setInterval(stepForward, 4200);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, stepForward]);
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + ALL_14_HELPLINES.length) % ALL_14_HELPLINES.length);
+  const currentHelpline =
+    ALL_14_HELPLINES[activeIndex % ALL_14_HELPLINES.length] || ALL_14_HELPLINES[0];
+  const currentHeadline =
+    headlines[activeIndex % headlines.length] || headlines[0];
+
+  const toggleModeDirectly = () => {
+    setTickerMode((prev) => (prev === "helpline" ? "saradin" : "helpline"));
+    setActiveIndex(0);
   };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % ALL_14_HELPLINES.length);
-  };
-
-  const current = ALL_14_HELPLINES[activeIndex] || ALL_14_HELPLINES[0];
 
   return (
     <div
       role="region"
-      aria-label="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি"
+      aria-label="জাতীয় জরুরি হেল্পলাইন ও আজ সারাদিন সংবাদ শিরোনাম"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       className={`w-full relative overflow-hidden py-1.5 sm:py-2 transition-all duration-700 select-none border-b ${
         isNightMode
           ? "bg-zinc-950 border-rose-500/30 text-rose-100"
-          : `bg-gradient-to-r ${current.colorScheme.bg} text-white ${current.colorScheme.border}`
+          : tickerMode === "helpline"
+          ? `bg-gradient-to-r ${currentHelpline.colorScheme.bg} text-white ${currentHelpline.colorScheme.border}`
+          : "bg-gradient-to-r from-emerald-950 via-slate-950 to-amber-950/95 text-white border-emerald-500/40"
       }`}
     >
-      {/* Animated subtle shimmer line */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-rose-400/60 to-transparent animate-pulse" />
+      {/* Animated bottom progress/shimmer accent */}
+      <div
+        className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r ${
+          tickerMode === "helpline"
+            ? "from-transparent via-rose-400/70 to-transparent"
+            : "from-transparent via-amber-400/80 to-transparent"
+        } animate-pulse`}
+      />
 
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 text-xs">
-        {/* Left: Compact Label (Proportional to logo) */}
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3 text-xs">
+        {/* Left: Mode Indicator Badge + Direct Navigation */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600" />
-          </span>
-
-          <Link
-            href="/ambulance"
-            className="flex items-center gap-1 text-[11px] font-black text-rose-300 hover:text-white transition-colors cursor-pointer"
-            title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
-          >
-            <ShieldAlert className="h-3.5 w-3.5 text-rose-400 shrink-0" />
-            <span className="hidden sm:inline">জরুরি ও টোল-ফ্রি হেল্পলাইন</span>
-            <span className="sm:hidden font-black">হেল্পলাইন</span>
-          </Link>
+          {tickerMode === "helpline" ? (
+            <Link
+              href="/ambulance"
+              className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 px-2.5 py-0.5 text-[11px] font-black text-rose-200 hover:bg-rose-500/30 hover:text-white transition-all cursor-pointer"
+              title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
+              </span>
+              <ShieldAlert className="h-3.5 w-3.5 text-rose-300 shrink-0" />
+              <span className="hidden md:inline">জরুরি ও টোল-ফ্রি হেল্পলাইন</span>
+              <span className="md:hidden">হেল্পলাইন</span>
+            </Link>
+          ) : (
+            <Link
+              href="/aj-saradin"
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 px-2.5 py-0.5 text-[11px] font-black text-amber-200 hover:bg-amber-500/30 hover:text-white transition-all cursor-pointer shadow-2xs"
+              title="আজ সারাদিন — সবগুলো লাইভ সংবাদ শিরোনাম দেখুন"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+              </span>
+              <Newspaper className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+              <span>আজ সারাদিন</span>
+              <span className="hidden sm:inline text-[10px] text-emerald-300 font-bold">
+                • সংবাদ শিরোনাম
+              </span>
+            </Link>
+          )}
         </div>
 
-        {/* Center: Dynamic Scrolling Helpline Content (Number & Service in 1 Clean Line with Peaceful Transition) */}
+        {/* Center: Dynamic Alternating Content Area (Helplines OR Aj Saradin News Headlines) */}
         <div className="relative overflow-hidden flex-1 min-w-0 h-6 flex items-center">
-          {ALL_14_HELPLINES.map((item, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <div
-                key={item.id}
-                className={`absolute inset-0 flex items-center gap-2 transition-all duration-[1400ms] ease-in-out ${
-                  isActive
-                    ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
-                    : "opacity-0 blur-[2px] -translate-y-1 pointer-events-none"
-                }`}
-                aria-hidden={!isActive}
-              >
-                {/* Dial Number Pill */}
-                <a
-                  href={`tel:${item.shortCode.replace(/-/g, "")}`}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-xs shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer ${item.colorScheme.codeBg}`}
-                  title={`${item.nameBn} ডায়াল করুন: ${item.shortCode}`}
+          {tickerMode === "helpline" ? (
+            ALL_14_HELPLINES.map((item, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <div
+                  key={item.id}
+                  className={`absolute inset-0 flex items-center gap-2 transition-all duration-700 ease-in-out ${
+                    isActive
+                      ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
+                      : "opacity-0 blur-[2px] -translate-y-1 pointer-events-none"
+                  }`}
+                  aria-hidden={!isActive}
                 >
-                  <Phone className="h-2.5 w-2.5 fill-current" />
-                  <span className="font-mono tracking-wider">{item.shortCode}</span>
-                </a>
+                  {/* Dial Number Pill */}
+                  <a
+                    href={`tel:${item.shortCode.replace(/-/g, "")}`}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-xs shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer ${item.colorScheme.codeBg}`}
+                    title={`${item.nameBn} ডায়াল করুন: ${item.shortCode}`}
+                  >
+                    <Phone className="h-2.5 w-2.5 fill-current" />
+                    <span className="font-mono tracking-wider">{item.shortCode}</span>
+                  </a>
 
-                {/* Single-Line Message: Service Name + Why Call (Strictly 1 Line) */}
-                <div className="min-w-0 flex-1 flex items-center gap-1.5 truncate">
-                  <span className="font-black text-white text-xs sm:text-[13px] shrink-0 whitespace-nowrap">
-                    {item.nameBn}:
-                  </span>
-                  <span className="text-zinc-100 text-xs sm:text-[12.5px] truncate font-medium whitespace-nowrap">
-                    {item.whyCallBn}
-                  </span>
+                  {/* Single-Line Message: Service Name + Why Call */}
+                  <div className="min-w-0 flex-1 flex items-center gap-1.5 truncate">
+                    <span className="font-black text-white text-xs sm:text-[13px] shrink-0 whitespace-nowrap">
+                      {item.nameBn}:
+                    </span>
+                    <span className="text-zinc-100 text-xs sm:text-[12.5px] truncate font-medium whitespace-nowrap">
+                      {item.whyCallBn}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })
+          ) : (
+            headlines.map((news, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <div
+                  key={news.id}
+                  className={`absolute inset-0 flex items-center gap-2 transition-all duration-700 ease-in-out ${
+                    isActive
+                      ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
+                      : "opacity-0 blur-[2px] translate-y-1 pointer-events-none"
+                  }`}
+                  aria-hidden={!isActive}
+                >
+                  {/* Category Pill */}
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[10px] sm:text-[11px] shadow-xs shrink-0 ${news.badgeColor}`}
+                  >
+                    <span>{news.categoryLabelBn}</span>
+                  </span>
+
+                  {/* Clickable Headline Link */}
+                  <Link
+                    href={news.isExternal ? "/aj-saradin" : news.href}
+                    className="min-w-0 flex-1 flex items-center gap-2 truncate group"
+                    title={`${news.titleBn} (${news.sourceBn}) — বিস্তারিত দেখুন`}
+                  >
+                    <span className="font-bold text-white group-hover:text-amber-200 text-xs sm:text-[13px] truncate transition-colors">
+                      {news.titleBn}
+                    </span>
+                    <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300/90 bg-white/10 px-2 py-0.2 rounded-full shrink-0">
+                      <span>{news.sourceBn}</span>
+                      <span>•</span>
+                      <span>{news.timeAgoBn}</span>
+                    </span>
+                  </Link>
+                </div>
+              );
+            })
+          )}
         </div>
 
-        {/* Right: Carousel Controls */}
+        {/* Right: Instant Mode Switcher ("আজ সারাদিন" / "হেল্পলাইন"), Portal Link & Carousel Controls */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[10px] font-mono text-zinc-300 hidden sm:inline shrink-0">
-            {activeIndex + 1}/{ALL_14_HELPLINES.length}
+          {/* Quick Mode Toggle Button */}
+          <button
+            type="button"
+            onClick={toggleModeDirectly}
+            className={`hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black border transition-all cursor-pointer ${
+              tickerMode === "helpline"
+                ? "bg-amber-500/20 hover:bg-amber-500/35 border-amber-400/50 text-amber-200"
+                : "bg-rose-500/20 hover:bg-rose-500/35 border-rose-400/50 text-rose-200"
+            }`}
+            title={
+              tickerMode === "helpline"
+                ? "এখনই 'আজ সারাদিন' সংবাদ শিরোনাম দেখুন"
+                : "এখনই জরুরি হেল্পলাইন দেখুন"
+            }
+          >
+            {tickerMode === "helpline" ? (
+              <>
+                <Newspaper className="h-3 w-3 text-amber-300" />
+                <span>আজ সারাদিন শিরোনাম</span>
+              </>
+            ) : (
+              <>
+                <Phone className="h-2.5 w-2.5 text-rose-300" />
+                <span>টোল-ফ্রি হেল্পলাইন</span>
+              </>
+            )}
+          </button>
+
+          {/* Direct Link to /aj-saradin full page */}
+          <Link
+            href="/aj-saradin"
+            className="inline-flex items-center gap-1 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white transition-colors"
+            title="আজ সারাদিন — সকল সংবাদ শিরোনাম পেজে যান"
+          >
+            <span className="hidden xl:inline">সব শিরোনাম</span>
+            <ExternalLink className="h-2.5 w-2.5 text-amber-300" />
+          </Link>
+
+          <span className="text-[10px] font-mono text-zinc-300 hidden md:inline shrink-0 min-w-[34px] text-right">
+            {toBnDigit((activeIndex % currentListLength) + 1)}/{toBnDigit(currentListLength)}
           </span>
 
           <div className="flex items-center gap-0.5">
             <button
               type="button"
-              onClick={handlePrev}
+              onClick={stepBackward}
               className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white transition-colors cursor-pointer"
-              aria-label="পূর্ববর্তী হেল্পলাইন"
-              title="পূর্ববর্তী হেল্পলাইন"
+              aria-label="পূর্ববর্তী"
+              title="পূর্ববর্তী"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
-              onClick={handleNext}
+              onClick={stepForward}
               className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white transition-colors cursor-pointer"
-              aria-label="পরবর্তী হেল্পলাইন"
-              title="পরবর্তী হেল্পলাইন"
+              aria-label="পরবর্তী"
+              title="পরবর্তী"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>

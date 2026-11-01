@@ -1102,6 +1102,72 @@ export default function HomePage() {
                 <span>লাইভ রিফ্রেশ</span>
               </button>
             </div>
+
+            {/* 4 Featured Civic Highlights Cards (Aj Saradin News, BAJUS Gold, Remittance, Land Calculator) */}
+            <div className="mt-3 pt-3 border-t border-emerald-200/60 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <Link
+                href="/aj-saradin"
+                className="group flex items-center justify-between gap-2.5 rounded-2xl bg-gradient-to-r from-rose-500/10 via-amber-500/10 to-white dark:from-rose-950/40 dark:via-zinc-900 dark:to-zinc-900 border border-rose-300/70 dark:border-rose-800/60 p-3 hover:border-rose-500 transition-all shadow-2xs"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
+                    <span className="text-[10px] font-black uppercase text-rose-700 dark:text-rose-300">
+                      📰 আজ সারাদিন • শিরোনাম
+                    </span>
+                  </div>
+                  <p className="text-xs font-black text-zinc-900 dark:text-white truncate mt-0.5 group-hover:text-rose-600 dark:group-hover:text-rose-300">
+                    দেশের লাইভ সংবাদ ও নাগরিক বুলেটিন
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              <Link
+                href="/forex#gold"
+                className="group flex items-center justify-between gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-yellow-500/5 to-white dark:from-amber-950/40 dark:via-zinc-900 dark:to-zinc-900 border border-amber-300/70 dark:border-amber-800/60 p-3 hover:border-amber-500 transition-all shadow-2xs"
+              >
+                <div className="min-w-0">
+                  <span className="text-[10px] font-black uppercase text-amber-800 dark:text-amber-300 block">
+                    🥇 বাজুস স্বর্ণের দাম (২২ ক্যারেট)
+                  </span>
+                  <p className="text-xs font-black font-mono text-zinc-900 dark:text-white truncate mt-0.5 group-hover:text-amber-700 dark:group-hover:text-amber-300">
+                    ৳১,৩৯,৭৯৩ / ভরি • ভরি ক্যালকুলেটর
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              <Link
+                href="/forex"
+                className="group flex items-center justify-between gap-2.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-white dark:from-emerald-950/40 dark:via-zinc-900 dark:to-zinc-900 border border-emerald-300/70 dark:border-emerald-800/60 p-3 hover:border-emerald-500 transition-all shadow-2xs"
+              >
+                <div className="min-w-0">
+                  <span className="text-[10px] font-black uppercase text-emerald-800 dark:text-emerald-300 block">
+                    💱 প্রবাসী রেমিট্যান্স (+২.৫% প্রণোদনা)
+                  </span>
+                  <p className="text-xs font-black font-mono text-zinc-900 dark:text-white truncate mt-0.5 group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
+                    ডলার ৳১২৩.৫১ • সৌদি রিয়াল ৳৩২.৯২
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              <Link
+                href="/gov-services?tab=smart_tools&tool=land"
+                className="group flex items-center justify-between gap-2.5 rounded-2xl bg-gradient-to-r from-sky-500/10 via-indigo-500/5 to-white dark:from-sky-950/40 dark:via-zinc-900 dark:to-zinc-900 border border-sky-300/70 dark:border-sky-800/60 p-3 hover:border-sky-500 transition-all shadow-2xs"
+              >
+                <div className="min-w-0">
+                  <span className="text-[10px] font-black uppercase text-sky-800 dark:text-sky-300 block">
+                    📐 জমির হিসাব ও মাপ কনভার্টার
+                  </span>
+                  <p className="text-xs font-black text-zinc-900 dark:text-white truncate mt-0.5 group-hover:text-sky-700 dark:group-hover:text-sky-300">
+                    শতক, কাঠা, বিঘা ও বিদ্যুৎ বিল হিসাব
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            </div>
           </div>
         </section>
 

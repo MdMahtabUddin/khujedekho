@@ -54,6 +54,7 @@ import {
   Car,
   Mail,
   Trophy,
+  Newspaper,
 } from "lucide-react";
 
 export function Navbar() {
@@ -616,6 +617,19 @@ export function Navbar() {
                     <ul className="space-y-1">
                       <li>
                         <Link
+                          href="/aj-saradin"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 bg-rose-50/80 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 border border-rose-200/80 dark:border-rose-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
+                        >
+                          <Newspaper className="h-4 w-4 text-rose-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-black block text-rose-900 dark:text-rose-200">{lang === "bn" ? "📰 আজ সারাদিন — সংবাদ শিরোনাম" : "📰 Aj Saradin — Live News"}</span>
+                            <span className="text-[10px] text-rose-700 dark:text-rose-400">{lang === "bn" ? "দেশের লাইভ শিরোনাম ও নাগরিক বুলেটিন" : "Live Headlines & Civic Bulletin"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
                           href="/forex"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 bg-amber-50/80 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-950/70 border border-amber-200/80 dark:border-amber-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
@@ -1135,6 +1149,14 @@ export function Navbar() {
               {lang === "bn" ? "🥇 স্বর্ণ, রেমিট্যান্স, জমির হিসাব ও ক্যারিয়ার" : "🥇 Gold, Forex, Land & Career"}
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
+              <Link
+                href="/aj-saradin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-rose-300 bg-rose-50/80 p-2.5 text-rose-950 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
+              >
+                <Newspaper className="h-4 w-4 text-rose-600 shrink-0" />
+                <span className="truncate font-black">{lang === "bn" ? "📰 আজ সারাদিন — লাইভ সংবাদ শিরোনাম" : "📰 Aj Saradin — Live Headlines"}</span>
+              </Link>
               <Link
                 href="/forex"
                 onClick={() => setMobileMenuOpen(false)}
