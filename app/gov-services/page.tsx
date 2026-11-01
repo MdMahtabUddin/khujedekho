@@ -413,9 +413,129 @@ function GovServicesContent() {
   // 8. CITIZEN FEES & RIGHTS SUB-TAB
   const [feeSubTab, setFeeSubTab] = useState<"passport" | "nid" | "brta" | "dncrp" | "legalaid" | "bdris">("passport");
 
+  const SERVICE_MODULES: {
+    id: TabKey;
+    titleBn: string;
+    subtitleBn: string;
+    badgeBn: string;
+    icon: any;
+    activeGrad: string;
+    iconColor: string;
+    heroTitleBn: string;
+    heroDescBn: string;
+  }[] = [
+    {
+      id: "jobs",
+      titleBn: "সরকারি চাকরি ও সার্কুলার",
+      subtitleBn: "বিপিএসসি, ব্যাংক, পেট্রোবাংলা ও টেলিটক",
+      badgeBn: `${activeJobsCount.toLocaleString("bn-BD")}টি চলমান`,
+      icon: Briefcase,
+      activeGrad: "from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/40",
+      iconColor: "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60",
+      heroTitleBn: "সরকারি চাকরির লাইভ সার্কুলার, ডেডলাইন কাউন্টডাউন ও টেলিটক নোটিশ বোর্ড",
+      heroDescBn:
+        "বিসিএস ক্যাডার, সরকারি ব্যাংক, পেট্রোবাংলা, বন্দর ও মন্ত্রণালয়ের চলমান নিয়োগ বিজ্ঞপ্তি, শূন্যপদ, আবেদনের শেষ সময় এবং সরাসরি টেলিটক অনলাইন আবেদন লিংক।",
+    },
+    {
+      id: "education",
+      titleBn: "শিক্ষা বোর্ড ও ভর্তি",
+      subtitleBn: "এসএসসি, এইচএসসি ও বিশ্ববিদ্যালয় ভর্তি",
+      badgeBn: "লাইভ নোটিশ",
+      icon: GraduationCap,
+      activeGrad: "from-blue-600 via-indigo-600 to-blue-700 text-white shadow-lg shadow-blue-600/25 ring-2 ring-blue-500/40",
+      iconColor: "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60",
+      heroTitleBn: "এসএসসি-এইচএসসি বোর্ড ফলাফল, শিক্ষা মন্ত্রণালয় নোটিশ ও বিশ্ববিদ্যালয় ভর্তি গাইড",
+      heroDescBn:
+        "১১টি শিক্ষা বোর্ডের পরীক্ষা ও ফলাফলের লাইভ টাইমলাইন, খাতা পুনর্নিরীক্ষণ নিয়ম, মাউশি নোটিশ স্ট্রিম এবং পাবলিক ও গুচ্ছ বিশ্ববিদ্যালয় ভর্তি তথ্য।",
+    },
+    {
+      id: "prizebond",
+      titleBn: "প্রাইজবন্ড ড্র ও চেকার",
+      subtitleBn: "১০০ টাকা বন্ডের ফলাফল ও নম্বর যাচাই",
+      badgeBn: "১১৭তম ড্র",
+      icon: Award,
+      activeGrad: "from-amber-600 via-orange-600 to-amber-700 text-white shadow-lg shadow-amber-600/25 ring-2 ring-amber-500/40",
+      iconColor: "text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60",
+      heroTitleBn: "বাংলাদেশ ব্যাংক ১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও তাৎক্ষণিক নম্বর যাচাই",
+      heroDescBn:
+        "আপনার ৭ ডিজিটের প্রাইজবন্ড নম্বর লিখে ১ ক্লিকেই যাচাই করুন সর্বশেষ ড্র-সমূহে ৬ লাখ বা ১ লাখ টাকার পুরস্কার জিতেছেন কি না।",
+    },
+    {
+      id: "smart_tools",
+      titleBn: "স্মার্ট নাগরিক ক্যালকুলেটর",
+      subtitleBn: "বিদ্যুৎ বিল, জমির মাপ ও যাকাত হিসাব",
+      badgeBn: "৩টি টুল",
+      icon: Calculator,
+      activeGrad: "from-purple-600 via-violet-600 to-indigo-700 text-white shadow-lg shadow-purple-600/25 ring-2 ring-purple-500/40",
+      iconColor: "text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60",
+      heroTitleBn: "বিইআরসি বিদ্যুৎ বিল স্ল্যাব, জমির শতক-কাঠা কনভার্টার ও যাকাত ক্যালকুলেটর",
+      heroDescBn:
+        "মাসিক ব্যবহৃত ইউনিট থেকে ভ্যাটসহ বিদ্যুৎ বিল হিসাব, শতক-কাঠা-বিঘা-বর্গফুট রূপান্তর এবং স্বর্ণ-রৌপ্য নিসাব অনুযায়ী যাকাত হিসাব করুন।",
+    },
+    {
+      id: "share_market",
+      titleBn: "ডিএসই শেয়ার বাজার লাইভ",
+      subtitleBn: "DSEX সূচক, টার্নওভার ও শীর্ষ শেয়ার",
+      badgeBn: "DSE লাইভ",
+      icon: TrendingUp,
+      activeGrad: "from-sky-600 via-cyan-600 to-blue-700 text-white shadow-lg shadow-sky-600/25 ring-2 ring-sky-500/40",
+      iconColor: "text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60",
+      heroTitleBn: "ঢাকা স্টক এক্সচেঞ্জ (DSE) ও সিএসই পুঁজিবাজার লাইভ সূচক ও লেনদেন চিত্র",
+      heroDescBn:
+        "DSEX, DSE30 ও DSES শরিয়াহ সূচকের রিয়েল-টাইম আপডেট, দৈনিক টার্নওভার এবং শীর্ষ দর বৃদ্ধি ও দর পতনের তালিকা।",
+    },
+    {
+      id: "tax_bills",
+      titleBn: "আয়কর ও ইউটিলিটি বিল",
+      subtitleBn: "NBR ই-রিটার্ন কর স্ল্যাব ও বিল গাইড",
+      badgeBn: "e-Return",
+      icon: Receipt,
+      activeGrad: "from-teal-600 via-emerald-600 to-cyan-700 text-white shadow-lg shadow-teal-600/25 ring-2 ring-teal-500/40",
+      iconColor: "text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60",
+      heroTitleBn: "জাতীয় রাজস্ব বোর্ড (NBR) অনলাইন আয়কর হিসাব ও সরকারি ইউটিলিটি বিল গাইড",
+      heroDescBn:
+        "আপনার বার্ষিক আয় অনুযায়ী করমুক্ত সীমা ও প্রদেয় আয়কর হিসাব করুন এবং বিদ্যুৎ, গ্যাস ও ওয়াসা প্রিপেইড মিটার রিচার্জের নিয়ম জানুন।",
+    },
+    {
+      id: "health_vaccine",
+      titleBn: "স্বাস্থ্য ও ইপিআই টিকাদান",
+      subtitleBn: "শিশু ও কিশোরীদের সরকারি টিকা শিডিউল",
+      badgeBn: `${VACCINATION_SCHEDULE.length}টি টিকা`,
+      icon: HeartPulse,
+      activeGrad: "from-rose-600 via-pink-600 to-rose-700 text-white shadow-lg shadow-rose-600/25 ring-2 ring-rose-500/40",
+      iconColor: "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60",
+      heroTitleBn: "জাতীয় সম্প্রসারিত টিকাদান কর্মসূচি (EPI) ও জরুরি স্বাস্থ্য সহায়তা গাইড",
+      heroDescBn:
+        "নবজাতক থেকে ১৫ মাস বয়সী শিশুদের সরকারি টিকা ও কিশোরীদের জরায়ুমুখ ক্যান্সার (HPV) টিকার বয়স, ডোজ ও স্বাস্থ্য বাতায়ন হেল্পলাইন।",
+    },
+    {
+      id: "citizen_fees",
+      titleBn: "পাসপোর্ট, এনআইডি ও অধিকার",
+      subtitleBn: "ই-পাসপোর্ট, বিআরটিএ ফি ও ভোক্তা অধিকার",
+      badgeBn: "৬টি গাইড",
+      icon: ShieldCheck,
+      activeGrad: "from-indigo-600 via-blue-600 to-violet-700 text-white shadow-lg shadow-indigo-600/25 ring-2 ring-indigo-500/40",
+      iconColor: "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60",
+      heroTitleBn: "ই-পাসপোর্ট, এনআইডি, বিআরটিএ সরকারি ফি চার্ট ও নাগরিক অধিকার পোর্টাল",
+      heroDescBn:
+        "দালালমুক্ত ই-পাসপোর্ট, এনআইডি সংশোধন ও ড্রাইভিং লাইসেন্সের প্রকৃত সরকারি ফি, ভোক্তা অধিকার (২৫% ক্ষতিপূরণ), লিগ্যাল এইড ও জন্ম নিবন্ধন গাইড।",
+    },
+  ];
+
+  const activeModule = SERVICE_MODULES.find((m) => m.id === activeTab) || SERVICE_MODULES[0];
+
+  const handleSelectTab = (tabId: TabKey) => {
+    setActiveTab(tabId);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", tabId);
+      window.history.replaceState(null, "", url.toString());
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-6 sm:py-10 px-4 sm:px-6 lg:px-8 space-y-8">
-      {/* Top Breadcrumb & Live BST Clock */}
+    <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-5 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* Top Breadcrumb & Multi-Service Badge */}
       <div className="mx-auto max-w-7xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <Link
           href="/"
@@ -425,76 +545,128 @@ function GovServicesContent() {
           <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
         </Link>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span>{lang === "bn" ? "বাংলাদেশ জাতীয় নাগরিক ও পাবলিক পালস পোর্টাল" : "Bangladesh National Citizen & Public Pulse"}</span>
+            <span>{lang === "bn" ? "৮-ইন-১ জাতীয় সরকারি ও নাগরিক সেবা সুপার-হাব" : "8-in-1 National Citizen & Govt Service Hub"}</span>
           </span>
         </div>
       </div>
 
-      {/* Hero Header */}
-      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-emerald-200 backdrop-blur-md">
-            <Sparkles className="h-4 w-4 text-amber-300" />
-            <span>{lang === "bn" ? "চাকরি, শিক্ষা, স্বাস্থ্য, কর, ইউটিলিটি ও শেয়ার বাজার" : "Jobs, Education, Health, Tax, Utility & Stocks"}</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-            {lang === "bn"
-              ? "সরকারি চাকরির ডেডলাইন, বোর্ড পরীক্ষার আপডেট, টিকাদান, আয়কর ও শেয়ার বাজার"
-              : "Govt Job Circulars, Education, Vaccines, Income Tax & DSE Share Market"}
-          </h1>
-          <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed max-w-2xl">
-            {lang === "bn"
-              ? "বিসিএস ও সরকারি চাকরির লাইভ ডেডলাইন কাউন্টডাউন, এসএসসি-এইচএসসি রুটিন ও ফলাফল, শিশুদের সরকারি ইপিআই টিকাদান শিডিউল, অনলাইন আয়কর রিটার্ন (e-Return) গাইড এবং ঢাকা স্টক এক্সচেঞ্জ (DSE) রিয়েল-টাইম তথ্য।"
-              : "Track govt job application deadlines with live countdown, SSC/HSC exam routine & results, national EPI child vaccination, income tax slabs, and DSE live market indices."}
-          </p>
-        </div>
-      </div>
+      {/* ========================================================================= */}
+      {/* UNIFIED MULTI-SERVICE COMMAND HUB (HERO + ALL 8 MENUS CLEARLY VISIBLE)     */}
+      {/* ========================================================================= */}
+      <div className="mx-auto max-w-7xl rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg overflow-hidden">
+        {/* Top Compact Dynamic Hero Banner */}
+        <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-5 sm:p-8 relative overflow-hidden">
+          <div className="absolute top-0 right-0 -mt-10 -mr-10 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-emerald-200 backdrop-blur-md border border-white/15">
+                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                <span>সক্রিয় সেবা: {activeModule.titleBn}</span>
+                <span className="rounded-full bg-emerald-500/30 px-2 py-0.2 text-[10px] font-black text-white">
+                  {activeModule.badgeBn}
+                </span>
+              </div>
+              <h1 className="text-xl sm:text-3xl font-black tracking-tight leading-snug">
+                {activeModule.heroTitleBn}
+              </h1>
+              <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                {activeModule.heroDescBn}
+              </p>
+            </div>
 
-      {/* PRIMARY NAVIGATION TABS */}
-      <div className="mx-auto max-w-7xl">
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-zinc-200 dark:border-zinc-800">
-          {[
-            { id: "jobs", labelBn: "সরকারি চাকরির সার্কুলার ও ডেডলাইন", icon: Briefcase, count: GOVT_JOB_CIRCULARS.length },
-            { id: "education", labelBn: "এসএসসি, এইচএসসি ও ভর্তি", icon: GraduationCap },
-            { id: "prizebond", labelBn: "১০০ টাকা প্রাইজবন্ড ড্র ও চেকার", icon: Award },
-            { id: "smart_tools", labelBn: "স্মার্ট নাগরিক ক্যালকুলেটর", icon: Calculator },
-            { id: "share_market", labelBn: "ডিএসই শেয়ার বাজার লাইভ", icon: TrendingUp },
-            { id: "tax_bills", labelBn: "আয়কর ও ইউটিলিটি বিল", icon: Receipt },
-            { id: "health_vaccine", labelBn: "স্বাস্থ্য ও ইপিআই টিকাদান", icon: HeartPulse, count: VACCINATION_SCHEDULE.length },
-            { id: "citizen_fees", labelBn: "পাসপোর্ট ও নাগরিক অধিকার", icon: ShieldCheck },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as TabKey)}
-                className={`flex items-center gap-2 px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                    : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800"
-                }`}
-              >
-                <Icon className={`h-4 w-4 ${isActive ? "text-white" : "text-emerald-600 dark:text-emerald-400"}`} />
-                <span>{tab.labelBn}</span>
-                {tab.count !== undefined && (
-                  <span
-                    className={`ml-1 px-2 py-0.5 rounded-full text-[10px] font-black ${
-                      isActive ? "bg-white/20 text-white" : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
-                    }`}
-                  >
-                    {tab.count}টি
-                  </span>
-                )}
-              </button>
-            );
-          })}
+            {/* Quick Summary Counter Box */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center">
+              <div className="px-2">
+                <p className="text-[10px] font-bold text-emerald-200">মোট নাগরিক সেবা</p>
+                <p className="text-base sm:text-lg font-black text-white">৮টি মডিউল</p>
+              </div>
+              <div className="px-2 border-x border-white/15">
+                <p className="text-[10px] font-bold text-emerald-200">চলমান চাকরি</p>
+                <p className="text-base sm:text-lg font-black text-amber-300">
+                  {activeJobsCount.toLocaleString("bn-BD")}টি
+                </p>
+              </div>
+              <div className="px-2">
+                <p className="text-[10px] font-bold text-emerald-200">ডেটা স্ট্যাটাস</p>
+                <p className="text-xs sm:text-sm font-black text-emerald-300 mt-0.5">১০০% লাইভ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ALL 8 SERVICE MENUS — 4x2 BENTO GRID (100% VISIBLE WITHOUT CUTOFF OR SCROLLING) */}
+        <div className="p-4 sm:p-6 bg-zinc-50/70 dark:bg-zinc-900/90 border-t border-zinc-200/80 dark:border-zinc-800">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-xs font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
+                সকল সরকারি ও নাগরিক সেবা মেনু (যেকোনো সেবা নির্বাচন করুন)
+              </span>
+            </div>
+            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+              ৮টি সেবা এক পাতায়
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            {SERVICE_MODULES.map((mod) => {
+              const Icon = mod.icon;
+              const isActive = activeTab === mod.id;
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onClick={() => handleSelectTab(mod.id)}
+                  className={`group relative flex flex-col justify-between text-left rounded-2xl p-3 sm:p-3.5 transition-all cursor-pointer active:scale-98 ${
+                    isActive
+                      ? `bg-gradient-to-br ${mod.activeGrad} scale-[1.01]`
+                      : "bg-white dark:bg-zinc-850 hover:bg-emerald-50/40 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400/70 shadow-2xs"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2 w-full mb-2">
+                    <div
+                      className={`flex h-9 w-9 items-center justify-center rounded-xl shrink-0 transition-transform group-hover:scale-105 ${
+                        isActive ? "bg-white/20 text-white" : mod.iconColor
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
+                        isActive
+                          ? "bg-white/25 text-white"
+                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                      }`}
+                    >
+                      {mod.badgeBn}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h2
+                      className={`font-black text-xs sm:text-sm leading-snug ${
+                        isActive ? "text-white" : "text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
+                      }`}
+                    >
+                      {mod.titleBn}
+                    </h2>
+                    <p
+                      className={`text-[10px] sm:text-[11px] mt-0.5 line-clamp-1 ${
+                        isActive ? "text-white/85 font-medium" : "text-zinc-500 dark:text-zinc-400"
+                      }`}
+                    >
+                      {mod.subtitleBn}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -1020,9 +1192,9 @@ function GovServicesContent() {
           {/* Status Sub-Filters & Category Filters & Search */}
           <div className="space-y-3 bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
             {/* Top row: Status pills + Search box */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              {/* Status Pills: Live Active is Default */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              {/* Status Pills: Live Active is Default — All visible with flex-wrap */}
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => setJobStatusFilter("active")}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
@@ -1089,8 +1261,8 @@ function GovServicesContent() {
               </div>
             </div>
 
-            {/* Bottom row: Category Filters */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none pt-1 border-t border-zinc-100 dark:border-zinc-800/60">
+            {/* Bottom row: Category Filters — All 9 Categories Visible Simultaneously */}
+            <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/60">
               {[
                 { id: "all", label: "সকল ক্যাটাগরি" },
                 { id: "bcs", label: "বিসিএস ক্যাডার" },
@@ -2053,8 +2225,8 @@ function GovServicesContent() {
       {/* TAB CONTENT 4: SMART CIVIC UTILITY CALCULATORS */}
       {activeTab === "smart_tools" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          {/* Sub-tools Navigation */}
-          <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+          {/* Sub-tools Navigation — 3-Column Visible Switcher */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white dark:bg-zinc-900 p-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xs">
             {[
               { id: "electricity", label: "⚡ বিদ্যুৎ বিল স্ল্যাব ক্যালকুলেটর" },
               { id: "land", label: "📐 জমির মাপ ও শতক-কাঠা কনভার্টার" },
@@ -2063,10 +2235,10 @@ function GovServicesContent() {
               <button
                 key={st.id}
                 onClick={() => setSmartToolTab(st.id as any)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                   smartToolTab === st.id
-                    ? "bg-emerald-600 text-white shadow-xs"
-                    : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "bg-zinc-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                 }`}
               >
                 {st.label}
@@ -2832,22 +3004,22 @@ function GovServicesContent() {
       {/* TAB CONTENT 8: PASSPORT, NID, BRTA & CITIZEN RIGHTS */}
       {activeTab === "citizen_fees" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-zinc-200 dark:border-zinc-800">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-white dark:bg-zinc-900 p-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xs">
             {[
-              { id: "passport", label: "ই-পাসপোর্ট সরকারি ফি তালিকা" },
-              { id: "nid", label: "জাতীয় পরিচয়পত্র (NID) ফি ও সংশোধন" },
-              { id: "brta", label: "বিআরটিএ ড্রাইভিং লাইসেন্স ও ফি" },
-              { id: "dncrp", label: "ভোক্তা অধিকার (জরিমানার ২৫% ক্ষতিপূরণ)" },
-              { id: "legalaid", label: "জাতীয় লিগ্যাল এইড (১৬৪৩০)" },
-              { id: "bdris", label: "জন্ম ও মৃত্যু নিবন্ধন (BDRIS)" },
+              { id: "passport", label: "🛂 ই-পাসপোর্ট সরকারি ফি" },
+              { id: "nid", label: "🪪 জাতীয় পরিচয়পত্র (NID)" },
+              { id: "brta", label: "🚗 বিআরটিএ লাইসেন্স ও ফি" },
+              { id: "dncrp", label: "⚖️ ভোক্তা অধিকার (২৫%)" },
+              { id: "legalaid", label: "🏛️ লিগ্যাল এইড (১৬৪৩০)" },
+              { id: "bdris", label: "📜 জন্ম ও মৃত্যু নিবন্ধন" },
             ].map((sub) => (
               <button
                 key={sub.id}
                 onClick={() => setFeeSubTab(sub.id as any)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
                   feeSubTab === sub.id
-                    ? "bg-emerald-600 text-white shadow-xs"
-                    : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "bg-zinc-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                 }`}
               >
                 {sub.label}
