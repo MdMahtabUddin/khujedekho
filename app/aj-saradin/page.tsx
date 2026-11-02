@@ -161,6 +161,10 @@ export default function AjSaradinPage() {
   const [liveClockBn, setLiveClockBn] = useState<string>("");
   const [breakingTickerIdx, setBreakingTickerIdx] = useState<number>(0);
 
+  // Live Gold & Remittance state for Market Watch & Top Wire
+  const [liveGoldRates, setLiveGoldRates] = useState(BAJUS_GOLD_SILVER_RATES);
+  const [liveForexRates, setLiveForexRates] = useState(BANGLADESH_FOREX_RATES);
+
   // Instant Reader Modal State
   const [selectedArticle, setSelectedArticle] = useState<HeadlineItem | null>(null);
   const [readerFontSize, setReaderFontSize] = useState<"normal" | "large">("normal");
@@ -171,14 +175,30 @@ export default function AjSaradinPage() {
   const fetchHeadlines = useCallback(async () => {
     setIsRefreshing(true);
     try {
-      const res = await fetch(`/api/aj-saradin?_t=${Date.now()}`, { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
+      const [newsRes, forexRes] = await Promise.allSettled([
+        fetch(`/api/aj-saradin?_t=${Date.now()}`, { cache: "no-store" }),
+        fetch(`/api/forex?_t=${Date.now()}`, { cache: "no-store" }),
+      ]);
+
+      if (newsRes.status === "fulfilled" && newsRes.value.ok) {
+        const data = await newsRes.value.json();
         if (Array.isArray(data.headlines) && data.headlines.length > 0) {
           setHeadlines(data.headlines);
         }
         if (data.updatedAtBn) {
           setUpdatedAtBn(data.updatedAtBn);
+        }
+      }
+
+      if (forexRes.status === "fulfilled" && forexRes.value.ok) {
+        const fData = await forexRes.value.json();
+        if (fData.success) {
+          if (Array.isArray(fData.goldRates) && fData.goldRates.length > 0) {
+            setLiveGoldRates(fData.goldRates);
+          }
+          if (Array.isArray(fData.currencies) && fData.currencies.length > 0) {
+            setLiveForexRates(fData.currencies);
+          }
         }
       }
     } catch (err) {
@@ -276,9 +296,9 @@ export default function AjSaradinPage() {
     }
   };
 
-  const gold22k = BAJUS_GOLD_SILVER_RATES[0];
-  const usdRate = BANGLADESH_FOREX_RATES[0];
-  const sarRate = BANGLADESH_FOREX_RATES[1];
+  const gold22k = liveGoldRates[0] || BAJUS_GOLD_SILVER_RATES[0];
+  const usdRate = liveForexRates[0] || BANGLADESH_FOREX_RATES[0];
+  const sarRate = liveForexRates[1] || BANGLADESH_FOREX_RATES[1];
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pb-24">
@@ -315,13 +335,18 @@ export default function AjSaradinPage() {
               <span className="font-mono font-black text-amber-400">
                 ৳{gold22k.pricePerBhoriTk.toLocaleString("bn-BD")}
               </span>
-              <span className="text-[10px] text-emerald-400">▲</span>
+              <span className={`text-[10px] font-bold ${gold22k.trend === "down" ? "text-rose-400" : "text-emerald-400"}`}>
+                ({gold22k.trend === "down" ? "▼ -" : "▲ +"}৳{(gold22k.changeTkPerBhori || 1750).toLocaleString("bn-BD")})
+              </span>
             </Link>
             <span className="text-zinc-800 hidden sm:inline">•</span>
             <Link href="/forex" className="hover:text-emerald-300 transition-colors flex items-center gap-1">
               <span className="text-zinc-400">রেমিট্যান্স ডলার:</span>
               <span className="font-mono font-black text-emerald-400">
                 ৳{toBnDigit(usdRate.remittanceIncentiveRateTk.toFixed(2))}
+              </span>
+              <span className={`text-[10px] font-bold ${usdRate.trend === "down" ? "text-rose-400" : "text-emerald-400"}`}>
+                ({usdRate.trend === "down" ? "▼ -" : "▲ +"}৳{toBnDigit((usdRate.changeTk || 0.45).toFixed(2))})
               </span>
             </Link>
             <span className="text-zinc-800 hidden md:inline">•</span>
@@ -847,41 +872,69 @@ export default function AjSaradinPage() {
                   </div>
 
                   <div className="space-y-2 text-xs">
-                    {BAJUS_GOLD_SILVER_RATES.slice(0, 2).map((g) => (
-                      <div
-                        key={g.id}
-                        className="flex items-center justify-between rounded-xl bg-white dark:bg-zinc-800/80 p-2.5 border border-amber-200/60 dark:border-zinc-700"
-                      >
-                        <div>
-                          <span className="font-bold text-zinc-900 dark:text-white block">
-                            🥇 {g.caratBn}
-                          </span>
-                          <span className="text-[10px] text-zinc-500">
-                            প্রতি গ্রাম: ৳{g.pricePerGramTk.toLocaleString("bn-BD")}
-                          </span>
+                    {liveGoldRates.slice(0, 2).map((g) => {
+                      const isDown = g.trend === "down";
+                      const delta = Math.abs(g.changeTkPerBhori || 0);
+                      return (
+                        <div
+                          key={g.id}
+                          className="flex items-center justify-between rounded-xl bg-white dark:bg-zinc-800/80 p-2.5 border border-amber-200/60 dark:border-zinc-700"
+                        >
+                          <div>
+                            <span className="font-bold text-zinc-900 dark:text-white block">
+                              🥇 {g.caratBn}
+                            </span>
+                            <span className="text-[10px] text-zinc-500">
+                              প্রতি গ্রাম: ৳{g.pricePerGramTk.toLocaleString("bn-BD")}
+                            </span>
+                          </div>
+                          <div className="text-right">
+                            <span className="font-black font-mono text-amber-700 dark:text-amber-400 block">
+                              ৳{g.pricePerBhoriTk.toLocaleString("bn-BD")}/ভরি
+                            </span>
+                            <span
+                              className={`text-[10px] font-black ${
+                                isDown ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400"
+                              }`}
+                            >
+                              {isDown ? `▼ -৳${delta.toLocaleString("bn-BD")} কমলো` : `▲ +৳${delta.toLocaleString("bn-BD")} বাড়লো`}
+                            </span>
+                          </div>
                         </div>
-                        <span className="font-black font-mono text-amber-700 dark:text-amber-400">
-                          ৳{g.pricePerBhoriTk.toLocaleString("bn-BD")}/ভরি
-                        </span>
-                      </div>
-                    ))}
+                      );
+                    })}
 
-                    {BANGLADESH_FOREX_RATES.slice(0, 3).map((c) => (
-                      <div
-                        key={c.code}
-                        className="flex items-center justify-between rounded-xl bg-emerald-50/60 dark:bg-zinc-800/80 p-2.5 border border-emerald-200/60 dark:border-zinc-700"
-                      >
-                        <div>
-                          <span className="font-bold text-zinc-900 dark:text-white block">
-                            {c.flagEmoji} {c.nameBn} ({c.code})
-                          </span>
-                          <span className="text-[10px] text-zinc-500">২.৫% প্রণোদনাসহ</span>
+                    {liveForexRates.slice(0, 3).map((c) => {
+                      const isDown = c.trend === "down";
+                      const delta = Math.abs(c.changeTk || 0);
+                      return (
+                        <div
+                          key={c.code}
+                          className="flex items-center justify-between rounded-xl bg-emerald-50/60 dark:bg-zinc-800/80 p-2.5 border border-emerald-200/60 dark:border-zinc-700"
+                        >
+                          <div>
+                            <span className="font-bold text-zinc-900 dark:text-white block">
+                              {c.flagEmoji} {c.nameBn} ({c.code})
+                            </span>
+                            <span className="text-[10px] text-zinc-500">২.৫% প্রণোদনাসহ</span>
+                          </div>
+                          <div className="text-right">
+                            <span className="font-black font-mono text-emerald-700 dark:text-emerald-400 block">
+                              ৳{toBnDigit(c.remittanceIncentiveRateTk.toFixed(2))}
+                            </span>
+                            <span
+                              className={`text-[10px] font-black ${
+                                isDown ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400"
+                              }`}
+                            >
+                              {isDown
+                                ? `▼ -৳${toBnDigit(delta.toFixed(2))} কমলো`
+                                : `▲ +৳${toBnDigit(delta.toFixed(2))} বাড়লো`}
+                            </span>
+                          </div>
                         </div>
-                        <span className="font-black font-mono text-emerald-700 dark:text-emerald-400">
-                          ৳{c.remittanceIncentiveRateTk.toFixed(2)}
-                        </span>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
 

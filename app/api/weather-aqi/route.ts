@@ -149,11 +149,11 @@ async function fetchCityData(city: (typeof CITIES)[0]): Promise<LiveCityAqiWeath
     const [wRes, aRes] = await Promise.all([
       fetch(
         `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`,
-        { next: { revalidate: 300 }, signal: AbortSignal.timeout(3500) }
+        { cache: "no-store", signal: AbortSignal.timeout(3500) }
       ),
       fetch(
         `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${city.lat}&longitude=${city.lon}&current=us_aqi,pm2_5,pm10`,
-        { next: { revalidate: 300 }, signal: AbortSignal.timeout(3500) }
+        { cache: "no-store", signal: AbortSignal.timeout(3500) }
       ),
     ]);
 
