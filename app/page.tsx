@@ -1042,7 +1042,7 @@ export default function HomePage() {
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
                 <Link
-                  href="/forex#gold"
+                  href="/gold"
                   className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all"
                 >
                   <span>🥇 আজকের স্বর্ণের দাম (BAJUS)</span>

@@ -330,7 +330,7 @@ export default function AjSaradinPage() {
 
           {/* Live Financial & Market Ticker Pills */}
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
-            <Link href="/forex#gold" className="hover:text-amber-300 transition-colors flex items-center gap-1">
+            <Link href="/gold" className="hover:text-amber-300 transition-colors flex items-center gap-1">
               <span className="text-zinc-400">স্বর্ণ (২২ ক্যারেট):</span>
               <span className="font-mono font-black text-amber-400">
                 ৳{gold22k.pricePerBhoriTk.toLocaleString("bn-BD")}

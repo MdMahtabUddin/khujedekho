@@ -644,14 +644,27 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/forex"
+                          href="/gold"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 bg-amber-50/80 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-950/70 border border-amber-200/80 dark:border-amber-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
                         >
                           <Coins className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-black block text-amber-900 dark:text-amber-200">{lang === "bn" ? "🥇 স্বর্ণের দর ও প্রবাসী রেমিট্যান্স" : "🥇 Gold Rate & Remittance"}</span>
-                            <span className="text-[10px] text-amber-700 dark:text-amber-400">{lang === "bn" ? "বাজুস ভরি ক্যালকুলেটর ও ডলার রেট" : "BAJUS Gold & Forex Calculator"}</span>
+                            <span className="font-black block text-amber-900 dark:text-amber-200">{lang === "bn" ? "🥇 আজকের স্বর্ণের দাম (BAJUS)" : "🥇 BAJUS Gold Rate Today"}</span>
+                            <span className="text-[10px] text-amber-700 dark:text-amber-400">{lang === "bn" ? "২২, ২১, ১৮ ক্যারেট ও ভরি ক্যালকুলেটর" : "22K, 21K, 18K & Bhori Calculator"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/forex"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
+                        >
+                          <Coins className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-black block text-emerald-900 dark:text-emerald-200">{lang === "bn" ? "💵 প্রবাসী রেমিট্যান্স ও মুদ্রা দর" : "💵 Forex & Remittance Rates"}</span>
+                            <span className="text-[10px] text-emerald-700 dark:text-emerald-400">{lang === "bn" ? "+২.৫% প্রণোদনা ও কারেন্সি কনভার্টার" : "+2.5% Incentive & Currency Converter"}</span>
                           </div>
                         </Link>
                       </li>
@@ -1172,12 +1185,20 @@ export function Navbar() {
                 <span className="truncate font-black">{lang === "bn" ? "📰 আজ সারাদিন — লাইভ সংবাদ শিরোনাম" : "📰 Aj Saradin — Live Headlines"}</span>
               </Link>
               <Link
-                href="/forex"
+                href="/gold"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50/70 p-2.5 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
               >
                 <Coins className="h-4 w-4 text-amber-600 shrink-0" />
-                <span className="truncate font-bold">{lang === "bn" ? "স্বর্ণের দর ও রেমিট্যান্স" : "Gold Rate & Forex"}</span>
+                <span className="truncate font-bold">{lang === "bn" ? "স্বর্ণের দাম (BAJUS)" : "Gold Price Today"}</span>
+              </Link>
+              <Link
+                href="/forex"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50/70 p-2.5 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+              >
+                <Coins className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span className="truncate font-bold">{lang === "bn" ? "প্রবাসী রেমিট্যান্স" : "Forex & Remittance"}</span>
               </Link>
               <Link
                 href="/gov-services?tab=smart_tools&tool=land"

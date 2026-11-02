@@ -163,7 +163,7 @@ export function DailyMarketAndCivicTools() {
                 <span>🥇 আজকের স্বর্ণের লাইভ দর (BAJUS)</span>
               </span>
               <Link
-                href="/forex#gold"
+                href="/gold"
                 className="text-[11px] font-bold text-amber-600 hover:underline"
               >
                 ভরি ক্যালকুলেটর →
