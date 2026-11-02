@@ -238,6 +238,20 @@ export function Navbar() {
             </span>
           </Link>
 
+          {/* 0.5 "আজ সারাদিন" (Live News Headlines) Direct Navbar Button */}
+          <Link
+            href="/aj-saradin"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-amber-500/15 hover:from-amber-500/25 hover:to-rose-500/20 dark:from-amber-950/70 dark:to-rose-950/60 border border-amber-400/60 dark:border-amber-700/70 px-2.5 sm:px-3.5 h-8 text-xs font-black text-amber-950 dark:text-amber-200 transition-all shadow-2xs hover:shadow-xs active:scale-95 whitespace-nowrap shrink-0"
+            title={lang === "bn" ? "আজ সারাদিন — লাইভ সংবাদ শিরোনাম ও ব্রেকিং নিউজ" : "Aj Saradin — Live News Headlines"}
+          >
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600" />
+            </span>
+            <Newspaper className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+            <span>{lang === "bn" ? "আজ সারাদিন" : "Aj Saradin"}</span>
+          </Link>
+
           {/* 1. Civic Hub (নাগরিক সেবা - ২৪+) Mega Dropdown */}
           <div className="relative shrink-0" ref={dropdownRef}>
             <button
