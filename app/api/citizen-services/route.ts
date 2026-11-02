@@ -1,6 +1,6 @@
 // app/api/citizen-services/route.ts - Real-Time Government e-Service Portals Status, Office Hours & Hourly Telemetry API
 import { NextResponse } from "next/server";
-import { getDhakaDayInfo, getDhakaNow, toBnDigit } from "@/lib/bangladeshDateHelper";
+import { getDhakaDayInfo, getDhakaNow, getNextBangladeshHoliday, toBnDigit } from "@/lib/bangladeshDateHelper";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -22,12 +22,14 @@ export interface LiveGovPortalStatus {
 export async function GET() {
   const dhakaNow = getDhakaNow();
   const dayInfo = getDhakaDayInfo();
+  const nextHoliday = getNextBangladeshHoliday();
+  const isGovtHoliday = nextHoliday.daysRemaining === 0;
   const dayOfWeek = dhakaNow.getDay(); // 0 = Sun ... 4 = Thu, 5 = Fri, 6 = Sat
   const hour24 = dhakaNow.getHours();
   const minute = dhakaNow.getMinutes();
 
   const isWeekend = dayOfWeek === 5 || dayOfWeek === 6; // Friday & Saturday
-  const isPhysicalOfficeOpen = !isWeekend && !dayInfo.isGovtHoliday && hour24 >= 9 && hour24 < 17;
+  const isPhysicalOfficeOpen = !isWeekend && !isGovtHoliday && hour24 >= 9 && hour24 < 17;
 
   const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
   const periodBn =
@@ -51,8 +53,8 @@ export async function GET() {
     ? "সরকারি ফিল্ড অফিস খোলা (সকাল ৯:০০ - বিকাল ৫:০০)"
     : isWeekend
     ? "সাপ্তাহিক ছুটি (শুক্র-শনি ফিল্ড অফিস বন্ধ • অনলাইন পোর্টাল ২৪/৭ খোলা)"
-    : dayInfo.isGovtHoliday
-    ? `সরকারি ছুটি (${dayInfo.holidayNameBn || "ফিল্ড অফিস বন্ধ"} • অনলাইন পোর্টাল ২৪/৭ খোলা)`
+    : isGovtHoliday
+    ? `সরকারি ছুটি (${nextHoliday.nameBn || "ফিল্ড অফিস বন্ধ"} • অনলাইন পোর্টাল ২৪/৭ খোলা)`
     : "ফিল্ড অফিসের সময় সমাপ্ত (রবি-বৃহস্পতি ৯টা-৫টা • অনলাইন পোর্টাল ২৪/৭ খোলা)";
 
   const portals: LiveGovPortalStatus[] = [
