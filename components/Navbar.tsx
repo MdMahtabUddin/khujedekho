@@ -110,7 +110,7 @@ export function Navbar() {
   useEffect(() => {
     const timer = setInterval(() => {
       setTelemetrySlide((p) => (p === 0 ? 1 : 0));
-    }, 4500);
+    }, 10000); // 10 seconds peaceful interval
     return () => clearInterval(timer);
   }, []);
 
@@ -163,72 +163,72 @@ export function Navbar() {
         <div className="flex flex-col items-start justify-center min-w-0 shrink-0 py-0.5">
           <Logo size="md" />
 
-          {/* Dynamic Weather & Prayer Telemetry Ticker (Directly Underneath Logo & Slogan) with Smooth Cross-Dissolve Animation */}
+          {/* Peaceful Eye-Friendly Weather & Prayer Telemetry Micro-Pill (Directly Under Slogan "সঠিক সময়ে সঠিক ঠিকানায়") */}
           <Link
             href="/weather-aqi"
-            className="group relative flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold text-zinc-600 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 transition-colors cursor-pointer select-none overflow-hidden max-w-[210px] xs:max-w-[260px] sm:max-w-[320px] pt-1 pl-10 sm:pl-11"
+            className="group relative inline-flex items-center gap-1.5 rounded-full bg-zinc-100/70 hover:bg-emerald-50/60 dark:bg-zinc-850/60 dark:hover:bg-zinc-800/80 border border-zinc-200/70 dark:border-zinc-800/70 hover:border-emerald-400/50 px-2 py-0.5 text-[9px] sm:text-[9.5px] font-medium text-zinc-600 dark:text-zinc-300 transition-all duration-300 cursor-pointer select-none overflow-hidden max-w-[200px] xs:max-w-[240px] sm:max-w-[290px] mt-0.5 ml-9 sm:ml-10 shadow-2xs hover:shadow-xs"
             title={lang === "bn" ? "লাইভ আবহাওয়া ও নামাজের সময়সূচি দেখুন" : "View Live Weather & Prayer Schedule"}
           >
-            {/* Live Indicator Dynamic Pulse */}
+            {/* Live Indicator Soft Peaceful Pulse */}
             <span className="relative flex h-1.5 w-1.5 shrink-0">
               <span
-                className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-60 transition-colors duration-700 ${
                   telemetrySlide === 0 ? "bg-emerald-400" : "bg-amber-400"
                 }`}
               />
               <span
-                className={`relative inline-flex rounded-full h-1.5 w-1.5 transition-colors duration-500 ${
+                className={`relative inline-flex rounded-full h-1.5 w-1.5 transition-colors duration-700 ${
                   telemetrySlide === 0 ? "bg-emerald-500" : "bg-amber-500"
                 }`}
               />
             </span>
 
-            {/* 2-Phase Cross-Dissolve Animation: Exactly Matching Hero Animation */}
+            {/* 2-Phase Peaceful Eased Cross-Fade Animation (10-Second Gentle Rhythm) */}
             <span className="relative grid flex-1 min-w-0">
               {/* Phase 0: Weather */}
               <span
-                className={`col-start-1 row-start-1 flex items-center gap-1 transition-all duration-[1400ms] ease-in-out ${
+                className={`col-start-1 row-start-1 flex items-center gap-1 transition-all duration-700 ease-out ${
                   telemetrySlide === 0
-                    ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
-                    : "opacity-0 blur-[2px] -translate-y-1 pointer-events-none"
+                    ? "opacity-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 -translate-y-1 pointer-events-none"
                 }`}
                 aria-hidden={telemetrySlide !== 0}
               >
-                <span className="flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-extrabold shrink-0">
+                <span className="flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-bold shrink-0">
                   <MapPin className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span>{lang === "bn" ? telemetryData.weather.locationBn : telemetryData.weather.locationEn}</span>
                 </span>
                 <span className="text-zinc-300 dark:text-zinc-700 text-[8px]">•</span>
-                <span className="shrink-0 text-xs">{telemetryData.weather.icon}</span>
-                <span className="font-mono font-black text-zinc-900 dark:text-white shrink-0">
+                <span className="shrink-0 text-[11px]">{telemetryData.weather.icon}</span>
+                <span className="font-mono font-bold text-zinc-800 dark:text-zinc-100 shrink-0">
                   {lang === "bn" ? telemetryData.weather.tempBn : telemetryData.weather.tempEn}
                 </span>
-                <span className="text-zinc-500 dark:text-zinc-400 truncate font-medium text-[9.5px] sm:text-[10px] hidden xs:inline">
+                <span className="text-zinc-500 dark:text-zinc-400 truncate text-[8.5px] sm:text-[9px] hidden xs:inline">
                   {lang === "bn" ? telemetryData.weather.conditionBn : telemetryData.weather.conditionEn}
                 </span>
               </span>
 
               {/* Phase 1: Prayer Time */}
               <span
-                className={`col-start-1 row-start-1 flex items-center gap-1 transition-all duration-[1400ms] ease-in-out ${
+                className={`col-start-1 row-start-1 flex items-center gap-1 transition-all duration-700 ease-out ${
                   telemetrySlide === 1
-                    ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
-                    : "opacity-0 blur-[2px] translate-y-1 pointer-events-none"
+                    ? "opacity-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 translate-y-1 pointer-events-none"
                 }`}
                 aria-hidden={telemetrySlide !== 1}
               >
-                <span className="flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-extrabold shrink-0">
+                <span className="flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 font-bold shrink-0">
                   <MapPin className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span>{lang === "bn" ? telemetryData.prayer.locationBn : telemetryData.prayer.locationEn}</span>
                 </span>
                 <span className="text-zinc-300 dark:text-zinc-700 text-[8px]">•</span>
-                <span className="shrink-0 text-xs">🕌</span>
-                <span className="font-black text-amber-600 dark:text-amber-400 shrink-0">
+                <span className="shrink-0 text-[10px]">🕌</span>
+                <span className="font-bold text-amber-600 dark:text-amber-400 shrink-0">
                   {lang === "bn"
                     ? `${telemetryData.prayer.nextPrayerNameBn}`
                     : `${telemetryData.prayer.nextPrayerNameEn}`}
                 </span>
-                <span className="font-mono font-bold text-zinc-800 dark:text-zinc-200 shrink-0 text-[9.5px] sm:text-[10px]">
+                <span className="font-mono font-bold text-zinc-800 dark:text-zinc-100 shrink-0 text-[8.5px] sm:text-[9px]">
                   {lang === "bn" ? telemetryData.prayer.nextPrayerTimeBn : telemetryData.prayer.nextPrayerTimeEn}
                 </span>
               </span>
