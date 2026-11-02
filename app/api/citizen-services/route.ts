@@ -23,7 +23,7 @@ export async function GET() {
   const dhakaNow = getDhakaNow();
   const dayInfo = getDhakaDayInfo();
   const nextHoliday = getNextBangladeshHoliday();
-  const isGovtHoliday = nextHoliday.daysRemaining === 0;
+  const isGovtHoliday = nextHoliday?.daysRemaining === 0;
   const dayOfWeek = dhakaNow.getDay(); // 0 = Sun ... 4 = Thu, 5 = Fri, 6 = Sat
   const hour24 = dhakaNow.getHours();
   const minute = dhakaNow.getMinutes();
@@ -54,7 +54,7 @@ export async function GET() {
     : isWeekend
     ? "সাপ্তাহিক ছুটি (শুক্র-শনি ফিল্ড অফিস বন্ধ • অনলাইন পোর্টাল ২৪/৭ খোলা)"
     : isGovtHoliday
-    ? `সরকারি ছুটি (${nextHoliday.nameBn || "ফিল্ড অফিস বন্ধ"} • অনলাইন পোর্টাল ২৪/৭ খোলা)`
+    ? `সরকারি ছুটি (${nextHoliday?.nameBn || "ফিল্ড অফিস বন্ধ"} • অনলাইন পোর্টাল ২৪/৭ খোলা)`
     : "ফিল্ড অফিসের সময় সমাপ্ত (রবি-বৃহস্পতি ৯টা-৫টা • অনলাইন পোর্টাল ২৪/৭ খোলা)";
 
   const portals: LiveGovPortalStatus[] = [
