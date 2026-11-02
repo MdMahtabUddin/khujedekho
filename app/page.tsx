@@ -14,6 +14,7 @@ import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
 import { HealthcarePricingSection } from "@/components/HealthcarePricingSection";
 import { AmbulanceDispatchSection } from "@/components/AmbulanceDispatchSection";
 import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools";
+import { useSectionSettings } from "@/components/SectionSettingsContext";
 import {
   Search,
   MapPin,
@@ -675,6 +676,7 @@ function enrichFallbackWithLiveClock(listings: any[]): any[] {
 }
 
 export default function HomePage() {
+  const { isSectionEnabled } = useSectionSettings();
   const { lang, t } = useLanguage();
   const { userLocation, locationName, detectLocation, detecting } = useUserLocation();
   const router = useRouter();
@@ -810,6 +812,23 @@ export default function HomePage() {
   ];
 
   const displayTotal = stats.total > 0 ? stats.total : POPULAR_FALLBACK_LISTINGS.length;
+
+  const ALL_HOME_TABS = [
+    { id: "transit", labelBn: "🚌 যাতায়াত", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", activeBg: "bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-md shadow-sky-600/30 ring-2 ring-sky-500/30", key: "tabTransit" as const },
+    { id: "markets", labelBn: "🛍️ মার্কেট শিডিউল", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", activeBg: "bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 text-white shadow-md shadow-teal-700/30 ring-2 ring-teal-500/30", key: "tabMarkets" as const },
+    { id: "health", labelBn: "🏥 জরুরি স্বাস্থ্য", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", activeBg: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/30 ring-2 ring-rose-500/30", key: "tabHealth" as const },
+    { id: "directory", labelBn: "🏢 ডিরেক্টরি", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-700/30 ring-2 ring-emerald-500/30", key: "tabDirectory" as const },
+    { id: "bajaar", labelBn: "🛒 কাঁচাবাজার", descBn: "দৈনিক দরদাম ও টিসিবি", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30", key: "tabBajaar" as const },
+    { id: "jobs", labelBn: "🏛️ সরকারি চাকরি", descBn: "পেট্রোবাংলা ও নিয়োগ সার্কুলার", badge: "নতুন", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30", key: "tabGovJobs" as const },
+  ];
+
+  const availableHomeTabs = ALL_HOME_TABS.filter((t) => isSectionEnabled(t.key));
+
+  useEffect(() => {
+    if (availableHomeTabs.length > 0 && !availableHomeTabs.some((t) => t.id === activeHomeTab)) {
+      setActiveHomeTab(availableHomeTabs[0].id as any);
+    }
+  }, [availableHomeTabs, activeHomeTab]);
 
   const NEARBY_TABS = [
     { id: "all", nameBn: `সব প্রতিষ্ঠান (${toBnDigit(displayTotal)}+)`, nameEn: `All Places (${displayTotal}+)`, icon: <Store className="h-3.5 w-3.5" /> },
@@ -983,13 +1002,17 @@ export default function HomePage() {
       isNightMode ? "bg-zinc-950 text-zinc-100" : ""
     }`}>
       {/* 1. NATIONAL EMERGENCY & TOLL-FREE HELPLINE SCROLLING ALERT TICKER */}
-      <DhakaLiveAlertTicker
-        isNightMode={isNightMode}
-        onToggleNightMode={(active) => setIsNightMode(active)}
-      />
+      {isSectionEnabled("alertTicker") && (
+        <DhakaLiveAlertTicker
+          isNightMode={isNightMode}
+          onToggleNightMode={(active) => setIsNightMode(active)}
+        />
+      )}
 
       {/* 2. CLEAN HERO SECTION & SMART SEARCH */}
-      <AnimatedHero stats={{ ...stats, total: displayTotal, openNow: openNowCount }} />
+      {isSectionEnabled("heroSearch") && (
+        <AnimatedHero stats={{ ...stats, total: displayTotal, openNow: openNowCount }} />
+      )}
 
       {/* Main Page Content Sections with Proper Spacing */}
       <div className="flex flex-col gap-6 mt-4 sm:mt-6">
@@ -1000,14 +1023,7 @@ export default function HomePage() {
           {/* Smart Responsive Navigator Strip — All 6 Options Visible Simultaneously */}
           <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl p-1.5 sm:p-2 shadow-lg shadow-zinc-200/40 dark:shadow-none mb-6">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2">
-              {[
-                { id: "transit", labelBn: "🚌 যাতায়াত", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", activeBg: "bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-md shadow-sky-600/30 ring-2 ring-sky-500/30" },
-                { id: "markets", labelBn: "🛍️ মার্কেট শিডিউল", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", activeBg: "bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 text-white shadow-md shadow-teal-700/30 ring-2 ring-teal-500/30" },
-                { id: "health", labelBn: "🏥 জরুরি স্বাস্থ্য", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", activeBg: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/30 ring-2 ring-rose-500/30" },
-                { id: "directory", labelBn: "🏢 ডিরেক্টরি", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-700/30 ring-2 ring-emerald-500/30" },
-                { id: "bajaar", labelBn: "🛒 কাঁচাবাজার", descBn: "দৈনিক দরদাম ও টিসিবি", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30" },
-                { id: "jobs", labelBn: "🏛️ সরকারি চাকরি", descBn: "পেট্রোবাংলা ও নিয়োগ সার্কুলার", badge: "নতুন", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30" },
-              ].map((tab) => {
+              {availableHomeTabs.map((tab) => {
                 const isActive = activeHomeTab === tab.id;
                 return (
                   <button
@@ -1035,8 +1051,8 @@ export default function HomePage() {
               })}
             </div>
 
-            {/* Direct Quick-Access Civic Calculators & Portals Strip */}
-            <div className="mt-2 pt-2 border-t border-zinc-100 dark:border-zinc-800/80 px-2 py-1 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            {isSectionEnabled("quickToolsStrip") && (
+            <div className="mt-3 pt-3 border-t border-zinc-200/60 dark:border-zinc-800/80 px-2 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <span className="font-black text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
                 <span>⚡ দ্রুত টুলস ও রেট:</span>
               </span>
@@ -1085,6 +1101,7 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
+            )}
           </div>
 
           {/* Tab Content Display Area with Clean Spacing & Animation */}
@@ -1117,7 +1134,7 @@ export default function HomePage() {
                 {/* 6. SECTION 5 — 🏢 শহরের প্রধান নাগরিক প্রতিষ্ঠান ডিরেক্টরি (Fix Empty State Bug & Action Buttons) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Night Mode Active Banner Notification */}
-        {isNightMode && (
+        {isSectionEnabled("nightModeBanner") && isNightMode && (
           <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl bg-indigo-950/80 border border-indigo-500/50 p-3.5 text-xs text-indigo-200 shadow-[0_0_20px_rgba(99,102,241,0.25)]">
             <div className="flex items-center gap-2">
               <Moon className="h-4 w-4 text-amber-300 animate-pulse shrink-0" />
@@ -1509,6 +1526,7 @@ export default function HomePage() {
         </section>
 
       {/* 9. HIGH-RANKING SEO FAQ & CIVIC ASSISTANCE SECTION (INTERNATIONAL STANDARD SPLIT-LAYOUT) */}
+      {isSectionEnabled("faqSection") && (
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-16">
         <script
           type="application/ld+json"
@@ -1876,6 +1894,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
       </div>
     </div>
   );

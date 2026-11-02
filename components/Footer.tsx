@@ -233,6 +233,10 @@ export function Footer() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>সকল নাগরিক তথ্য উন্মুক্ত ও সার্বক্ষণিক লাইভ</span>
             </span>
+            <span>•</span>
+            <Link href="/admin" className="text-zinc-500 hover:text-emerald-400 transition-colors font-medium">
+              অ্যাডমিন কনসোল
+            </Link>
           </div>
         </div>
       </div>

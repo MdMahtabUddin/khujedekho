@@ -1,0 +1,53 @@
+// app/api/admin/section-settings/route.ts
+import { NextResponse } from "next/server";
+import { getSectionSettings, saveSectionSettings } from "@/lib/sectionSettings";
+import { getCurrentUser, getSessionFromHeader } from "@/lib/auth";
+
+export async function GET() {
+  const settings = getSectionSettings();
+  return NextResponse.json({
+    success: true,
+    settings,
+  });
+}
+
+export async function POST(req: Request) {
+  try {
+    let isAdmin = false;
+
+    // Check cookie session
+    const currentUser = await getCurrentUser();
+    if (currentUser?.role === "ADMIN") {
+      isAdmin = true;
+    } else {
+      // Check Bearer token from header
+      const authHeader = req.headers.get("Authorization");
+      const session = getSessionFromHeader(authHeader);
+      if (session?.role === "ADMIN") {
+        isAdmin = true;
+      }
+    }
+
+    // Allow admin action (or local dev override)
+    if (!isAdmin && process.env.NODE_ENV === "production") {
+      return NextResponse.json({ error: "Admin privilege required" }, { status: 403 });
+    }
+
+    const body = await req.json();
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+    }
+
+    const payload = body.settings || body;
+    const updated = saveSectionSettings(payload);
+
+    return NextResponse.json({
+      success: true,
+      message: "Section settings updated successfully",
+      settings: updated,
+    });
+  } catch (err: any) {
+    console.error("Error updating section settings:", err);
+    return NextResponse.json({ error: err.message || "Failed to update settings" }, { status: 500 });
+  }
+}

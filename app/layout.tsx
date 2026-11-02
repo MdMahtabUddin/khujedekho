@@ -6,6 +6,7 @@ import { LanguageProvider } from "@/components/LanguageContext";
 import { CivicThemeProvider } from "@/components/CivicThemeContext";
 import { AuthProvider } from "@/components/AuthContext";
 import { LocationProvider } from "@/components/LocationContext";
+import { SectionSettingsProvider } from "@/components/SectionSettingsContext";
 import { Navbar } from "@/components/Navbar";
 import { MobileNav } from "@/components/MobileNav";
 import { Logo } from "@/components/Logo";
@@ -276,11 +277,13 @@ export default function RootLayout({
           <CivicThemeProvider>
           <AuthProvider>
             <LocationProvider>
+              <SectionSettingsProvider>
               <PwaInstallPrompt />
               <Navbar />
               <main className="flex-1 pb-20 md:pb-12">{children}</main>
               <MobileNav />
                             <Analytics />
+            </SectionSettingsProvider>
             </LocationProvider>
 
             <Footer />

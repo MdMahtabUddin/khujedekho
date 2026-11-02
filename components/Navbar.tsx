@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useAuth } from "./AuthContext";
+import { useSectionSettings } from "./SectionSettingsContext";
 import { useCivicTheme } from "./CivicThemeContext";
 import { Logo } from "./Logo";
 import {
@@ -61,6 +62,7 @@ export function Navbar() {
   const { theme } = useCivicTheme();
   const { lang, toggleLang, t } = useLanguage();
   const { user, logout } = useAuth();
+  const { isSectionEnabled } = useSectionSettings();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -164,6 +166,7 @@ export function Navbar() {
           <Logo size="md" />
 
           {/* Peaceful Eye-Friendly Weather & Prayer Telemetry Micro-Pill (Directly Under Slogan "সঠিক সময়ে সঠিক ঠিকানায়") */}
+          {isSectionEnabled("weatherPrayerTicker") && (
           <Link
             href="/weather-aqi"
             className="group relative inline-flex items-center gap-1.5 rounded-full bg-zinc-100/70 hover:bg-emerald-50/60 dark:bg-zinc-850/60 dark:hover:bg-zinc-800/80 border border-zinc-200/70 dark:border-zinc-800/70 hover:border-emerald-400/50 px-2 py-0.5 text-[9px] sm:text-[9.5px] font-medium text-zinc-600 dark:text-zinc-300 transition-all duration-300 cursor-pointer select-none overflow-hidden max-w-[200px] xs:max-w-[240px] sm:max-w-[290px] mt-0.5 ml-9 sm:ml-10 shadow-2xs hover:shadow-xs"
@@ -234,6 +237,7 @@ export function Navbar() {
               </span>
             </span>
           </Link>
+          )}
         </div>
 
         {/* Right side navigation items: Aj Saradin -> Civic Hub -> Emergency -> Lang/Auth */}

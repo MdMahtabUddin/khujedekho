@@ -1,0 +1,95 @@
+// components/SectionSettingsContext.tsx - Client Hook and Context for Section Feature Flags
+"use client";
+
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettings";
+
+interface SectionSettingsContextType {
+  settings: SectionSettings;
+  loading: boolean;
+  isSectionEnabled: (key: keyof SectionSettings) => boolean;
+  refreshSettings: () => Promise<void>;
+  updateSettings: (newSettings: Partial<SectionSettings>) => Promise<boolean>;
+}
+
+const SectionSettingsContext = createContext<SectionSettingsContextType>({
+  settings: DEFAULT_SECTION_SETTINGS,
+  loading: true,
+  isSectionEnabled: () => true,
+  refreshSettings: async () => {},
+  updateSettings: async () => false,
+});
+
+export function SectionSettingsProvider({ children }: { children: React.ReactNode }) {
+  const [settings, setSettings] = useState<SectionSettings>(DEFAULT_SECTION_SETTINGS);
+  const [loading, setLoading] = useState(true);
+
+  const refreshSettings = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/section-settings?_t=" + Date.now());
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && data.settings) {
+          setSettings(data.settings);
+        }
+      }
+    } catch (err) {
+      console.warn("Could not load section settings, using fallback:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const updateSettings = useCallback(async (newSettings: Partial<SectionSettings>) => {
+    try {
+      const res = await fetch("/api/admin/section-settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newSettings),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && data.settings) {
+          setSettings(data.settings);
+          return true;
+        }
+      }
+      return false;
+    } catch (err) {
+      console.error("Failed to update section settings:", err);
+      return false;
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshSettings();
+  }, [refreshSettings]);
+
+  const isSectionEnabled = useCallback(
+    (key: keyof SectionSettings): boolean => {
+      if (settings && typeof settings[key] === "boolean") {
+        return settings[key];
+      }
+      return DEFAULT_SECTION_SETTINGS[key] ?? true;
+    },
+    [settings]
+  );
+
+  return (
+    <SectionSettingsContext.Provider
+      value={{
+        settings,
+        loading,
+        isSectionEnabled,
+        refreshSettings,
+        updateSettings,
+      }}
+    >
+      {children}
+    </SectionSettingsContext.Provider>
+  );
+}
+
+export function useSectionSettings() {
+  return useContext(SectionSettingsContext);
+}
