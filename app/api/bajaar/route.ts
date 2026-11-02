@@ -40,19 +40,17 @@ export async function GET(request: Request) {
 
   // Enrich items with hourly live market monitoring micro-adjustments and exact changeLabelBn
   const allLiveItems = DAILY_KITCHEN_MARKET.map((item, idx) => {
-    const baseStep = item.maxPrice >= 400 ? 10 : item.maxPrice >= 100 ? 5 : 2;
-    const hourlyShift = ((dhakaHour + idx) % 3 === 0 ? -1 : (dhakaHour + idx) % 5 === 0 ? 1 : 0) * baseStep;
-    const minPrice = Math.max(10, item.minPrice + hourlyShift);
-    const maxPrice = Math.max(minPrice + baseStep, item.maxPrice + hourlyShift);
-    const todayPriceBn = `৳${toBnDigit(minPrice)} - ৳${toBnDigit(maxPrice)}`;
+    const baseRetail = item.retailPriceNum || 60;
+    const baseWholesale = item.wholesalePriceNum || Math.max(10, baseRetail - 10);
+    const baseStep = baseRetail >= 400 ? 10 : baseRetail >= 100 ? 5 : 2;
+    const hourlyShift =
+      ((dhakaHour + idx) % 3 === 0 ? -1 : (dhakaHour + idx) % 5 === 0 ? 1 : 0) * baseStep;
 
-    // Calculate exact price difference vs previous session
-    const deltaTk =
-      item.trend === "down"
-        ? baseStep * 2
-        : item.trend === "up"
-        ? baseStep * 2
-        : Math.abs(hourlyShift);
+    const liveWholesale = Math.max(10, baseWholesale + hourlyShift);
+    const liveRetail = Math.max(liveWholesale + baseStep, baseRetail + hourlyShift);
+    const todayPriceBn = `৳${toBnDigit(liveWholesale)} - ৳${toBnDigit(liveRetail)}`;
+    const prevPriceBn = `৳${toBnDigit(baseRetail + baseStep)}`;
+
     const effectiveTrend: "up" | "down" | "stable" =
       item.trend !== "stable"
         ? item.trend
@@ -62,19 +60,23 @@ export async function GET(request: Request) {
         ? "up"
         : "stable";
 
+    const deltaTk = Math.max(baseStep, Math.abs(hourlyShift) || baseStep);
     const changeLabelBn =
-      effectiveTrend === "down"
+      item.trendAmountBn ||
+      (effectiveTrend === "down"
         ? `▼ ৳${toBnDigit(deltaTk)} কমলো`
         : effectiveTrend === "up"
         ? `▲ +৳${toBnDigit(deltaTk)} বাড়লো`
-        : "স্থিতিশীল দর";
+        : "স্থিতিশীল দর");
 
     return {
       ...item,
-      minPrice,
-      maxPrice,
+      retailPriceNum: liveRetail,
+      wholesalePriceNum: liveWholesale,
       todayPriceBn,
+      prevPriceBn,
       trend: effectiveTrend,
+      trendAmountBn: changeLabelBn,
       changeTk: deltaTk,
       changeLabelBn,
       hourlyUpdatedBn: `${periodBn} ${toBnDigit(hour12)}:০০`,

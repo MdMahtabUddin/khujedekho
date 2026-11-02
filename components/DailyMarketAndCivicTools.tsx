@@ -53,15 +53,12 @@ export function DailyMarketAndCivicTools() {
             id: item.id,
             nameBn: item.nameBn,
             unitBn: item.unitBn,
-            fairPriceBn: item.tcbPrice ? `৳${toBnDigit(item.tcbPrice)}` : item.todayPriceBn,
-            generalMarketPriceBn: item.prevPriceBn || `৳${toBnDigit(item.maxPrice)}`,
+            fairPriceBn: item.tcbPrice || item.todayPriceBn || item.retailPrice,
+            generalMarketPriceBn: item.prevPriceBn || item.retailPrice || `৳${toBnDigit(item.retailPriceNum || 60)}`,
             changeSummaryBn:
               item.changeLabelBn ||
-              (item.tcbPrice
-                ? `টিসিবি সাশ্রয় ৳${toBnDigit(item.maxPrice - item.tcbPrice)}`
-                : item.trend === "down"
-                ? "দাম কমেছে"
-                : "দাম বেড়েছে"),
+              item.trendAmountBn ||
+              (item.trend === "down" ? "দাম কমেছে" : "বাজারদর"),
             trend: item.trend,
           }));
           setBajaarItems(previewItems);
