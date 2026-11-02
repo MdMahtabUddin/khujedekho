@@ -65,8 +65,8 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
       sourceUrl: job.applyUrl,
       actionUrl: job.applyUrl,
       pdfUrl: job.circularPdfUrl,
-      publishedISO: job.publishedDate,
-      publishedDateBn: job.publishedDate,
+      publishedISO: job.startDate,
+      publishedDateBn: job.startDate,
       deadlineISO: job.deadlineDate,
       deadlineOrEventDateBn: new Date(job.deadlineDate).toLocaleDateString("bn-BD", {
         day: "numeric",
