@@ -44,6 +44,7 @@ import {
   BRTA_FEES_DATA,
   TRAFFIC_SIGNS_GUIDE,
 } from "@/lib/brtaGuideData";
+import GovOfficialMonitorHub from "@/components/GovOfficialMonitorHub";
 import {
   Briefcase,
   GraduationCap,
@@ -857,6 +858,11 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
             </div>
           </div>
+
+          {/* ============================================================== */}
+          {/* 20 CATEGORIES TO MONITOR & 18 OFFICIAL DATA SOURCES LIVE HUB   */}
+          {/* ============================================================== */}
+          <GovOfficialMonitorHub />
 
           {/* Collapsible Teletalk SMS Application & Payment Format Guide */}
           <div className="rounded-3xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 sm:p-5 transition-all">
