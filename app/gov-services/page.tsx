@@ -28,8 +28,22 @@ import {
   ePassportFeeList,
   nidServiceFeeList,
   brtaFeeList,
+  LAND_MUTATION_FEES,
+  BDRIS_FEE_LIST,
+  PUBLIC_DEMANDED_GOVT_SERVICES,
   consumerRightsGuide,
 } from "@/lib/govCitizenServicesData";
+import {
+  ONLINE_GD_ELIGIBLE_ITEMS,
+  POLICE_CLEARANCE_STEPS,
+  FIR_VS_GD_DIFFERENCES,
+  EMERGENCY_POLICE_HOTLINES,
+} from "@/lib/policeServicesData";
+import {
+  BRTA_LICENSE_STEPS,
+  BRTA_FEES_DATA,
+  TRAFFIC_SIGNS_GUIDE,
+} from "@/lib/brtaGuideData";
 import {
   Briefcase,
   GraduationCap,
@@ -418,8 +432,95 @@ function GovServicesContent() {
     return () => clearInterval(interval);
   }, [fetchLiveShareMarket]);
 
-  // 8. CITIZEN FEES & RIGHTS SUB-TAB
-  const [feeSubTab, setFeeSubTab] = useState<"passport" | "nid" | "brta" | "dncrp" | "legalaid" | "bdris">("passport");
+  // 8. CITIZEN SERVICES, GD, BRTA, PASSPORT, NID, LAND & RIGHTS HUB STATE
+  type CitizenSubTabKey =
+    | "all"
+    | "gd_police"
+    | "brta"
+    | "passport"
+    | "nid"
+    | "land_mutation"
+    | "bdris"
+    | "public_demanded"
+    | "dncrp";
+  const requestedService = (searchParams?.get("service") as CitizenSubTabKey) || "all";
+  const [feeSubTab, setFeeSubTab] = useState<CitizenSubTabKey>(requestedService);
+  const [citizenSearchQuery, setCitizenSearchQuery] = useState<string>("");
+
+  // Interactive GD Draft Generator State inside citizen_fees
+  const [gdApplicantName, setGdApplicantName] = useState<string>("");
+  const [gdThanaName, setGdThanaName] = useState<string>("রমনা");
+  const [gdDistrictName, setGdDistrictName] = useState<string>("ঢাকা");
+  const [gdLostItem, setGdLostItem] = useState<string>("জাতীয় পরিচয়পত্র (NID)");
+  const [gdLostDetails, setGdLostDetails] = useState<string>("");
+  const [gdCopied, setGdCopied] = useState<boolean>(false);
+
+  // Interactive Police Clearance Document Checklist State
+  const [pccChecklist, setPccChecklist] = useState<Record<string, boolean>>({
+    passport: false,
+    attested: false,
+    challan: false,
+    chairmanCert: false,
+    addressMatch: false,
+  });
+
+  // Interactive e-Passport Fee Calculator State
+  const [calcPassportPages, setCalcPassportPages] = useState<48 | 64>(48);
+  const [calcPassportYears, setCalcPassportYears] = useState<5 | 10>(10);
+  const [calcPassportDelivery, setCalcPassportDelivery] = useState<"regular" | "express" | "super">("regular");
+
+  // Interactive BRTA Category Filter
+  const [brtaCategoryFilter, setBrtaCategoryFilter] = useState<string>("all");
+
+  // Live Government e-Services Portal Telemetry (synced hourly & every 60s from /api/citizen-services)
+  const [citizenPortalsTelemetry, setCitizenPortalsTelemetry] = useState<any>(null);
+  const [isSyncingCitizenPortals, setIsSyncingCitizenPortals] = useState<boolean>(false);
+
+  const fetchCitizenServicesLive = useCallback(async () => {
+    setIsSyncingCitizenPortals(true);
+    try {
+      const res = await fetch("/api/citizen-services", { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success) {
+          setCitizenPortalsTelemetry(json);
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load /api/citizen-services:", err);
+    } finally {
+      setIsSyncingCitizenPortals(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchCitizenServicesLive();
+    const interval = setInterval(fetchCitizenServicesLive, 60 * 1000);
+    return () => clearInterval(interval);
+  }, [fetchCitizenServicesLive]);
+
+  const generatedGdDraftText = `বরাবর,
+ভারপ্রাপ্ত কর্মকর্তা (ওসি)
+${gdThanaName || "সংশ্লিষ্ট"} থানা, ${gdDistrictName || "ঢাকা"}।
+
+বিষয়: ${gdLostItem} হারিয়ে যাওয়ার প্রেক্ষিতে সাধারণ ডায়েরি (জিডি) করার আবেদন।
+
+জনাব,
+যথাবিহিত সম্মান প্রদর্শনপূর্বক বিনীত নিবেদন এই যে, আমি ${gdApplicantName || "[আপনার নাম]"}, পিতা/স্বামী: [পিতার নাম], বর্তমান ও স্থায়ী ঠিকানা: [আপনার ঠিকানা]।
+
+গত [তারিখ ও আনুমানিক সময়] ঘটিকায় ${gdThanaName} থানাধীন এলাকা দিয়ে যাওয়ার সময় আমার ${gdLostItem} অসাবধানতাবশত হারিয়ে যায়। হারানো নথির বিবরণ: ${gdLostDetails || "[নম্বর/বিবরণ লিখুন]"}। সম্ভাব্য সকল স্থানে খোঁজাখুঁজি করেও উক্ত নথি/মালামাল পাওয়া যায়নি। ভবিষ্যতে যেকোনো আইনি জটিলতা এড়াতে বিষয়টি সাধারণ ডায়েরিভুক্ত করে আমাকে একটি জিডি এন্ট্রি নম্বর প্রদান করার অনুরোধ জানাচ্ছি।
+
+বিনীত,
+${gdApplicantName || "[আপনার নাম]"}
+তারিখ: ${new Date().toLocaleDateString("bn-BD")}`;
+
+  const matchedPassportPackage = useMemo(() => {
+    return (
+      ePassportFeeList.find(
+        (p) => p.pages === calcPassportPages && p.validityYears === calcPassportYears
+      ) || ePassportFeeList[1]
+    );
+  }, [calcPassportPages, calcPassportYears]);
 
   const SERVICE_MODULES: {
     id: TabKey;
@@ -518,15 +619,15 @@ function GovServicesContent() {
     },
     {
       id: "citizen_fees",
-      titleBn: "পাসপোর্ট, এনআইডি ও অধিকার",
-      subtitleBn: "ই-পাসপোর্ট, বিআরটিএ ফি ও ভোক্তা অধিকার",
-      badgeBn: "৬টি গাইড",
+      titleBn: "জিডি, বিআরটিএ, পাসপোর্ট ও সেবা",
+      subtitleBn: "জিডি, ড্রাইভিং লাইসেন্স, পাসপোর্ট, এনআইডি ও ভূমি",
+      badgeBn: "১০টি সেবা LIVE",
       icon: ShieldCheck,
       activeGrad: "from-indigo-600 via-blue-600 to-violet-700 text-white shadow-lg shadow-indigo-600/25 ring-2 ring-indigo-500/40",
       iconColor: "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60",
-      heroTitleBn: "ই-পাসপোর্ট, এনআইডি, বিআরটিএ সরকারি ফি চার্ট ও নাগরিক অধিকার পোর্টাল",
+      heroTitleBn: "অনলাইন জিডি, বিআরটিএ ড্রাইভিং লাইসেন্স, ই-পাসপোর্ট, এনআইডি, ভূমি নামজারি ও নাগরিক সেবা হাব",
       heroDescBn:
-        "দালালমুক্ত ই-পাসপোর্ট, এনআইডি সংশোধন ও ড্রাইভিং লাইসেন্সের প্রকৃত সরকারি ফি, ভোক্তা অধিকার (২৫% ক্ষতিপূরণ), লিগ্যাল এইড ও জন্ম নিবন্ধন গাইড।",
+        "ঘরে বসে অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স, বিআরটিএ ড্রাইভিং লাইসেন্স ও মোটরযান ফি, ই-পাসপোর্ট, স্মার্ট এনআইডি, ভূমি ই-নামজারি, জন্ম নিবন্ধন ও ই-টিন সেবার লাইভ পোর্টাল স্ট্যাটাস ও সরকারি ফি চার্ট।",
     },
   ];
 
@@ -3016,61 +3117,803 @@ function GovServicesContent() {
         </div>
       )}
 
-      {/* TAB CONTENT 8: PASSPORT, NID, BRTA & CITIZEN RIGHTS */}
+      {/* TAB CONTENT 8: COMPREHENSIVE CITIZEN SERVICES, GD, BRTA, PASSPORT, NID, LAND & RIGHTS HUB */}
       {activeTab === "citizen_fees" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-white dark:bg-zinc-900 p-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xs">
-            {[
-              { id: "passport", label: "🛂 ই-পাসপোর্ট সরকারি ফি" },
-              { id: "nid", label: "🪪 জাতীয় পরিচয়পত্র (NID)" },
-              { id: "brta", label: "🚗 বিআরটিএ লাইসেন্স ও ফি" },
-              { id: "dncrp", label: "⚖️ ভোক্তা অধিকার (২৫%)" },
-              { id: "legalaid", label: "🏛️ লিগ্যাল এইড (১৬৪৩০)" },
-              { id: "bdris", label: "📜 জন্ম ও মৃত্যু নিবন্ধন" },
-            ].map((sub) => (
-              <button
-                key={sub.id}
-                onClick={() => setFeeSubTab(sub.id as any)}
-                className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                  feeSubTab === sub.id
-                    ? "bg-emerald-600 text-white shadow-sm"
-                    : "bg-zinc-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                }`}
-              >
-                {sub.label}
-              </button>
-            ))}
+          {/* ===================================================================== */}
+          {/* 1. LIVE GOVERNMENT PORTAL TELEMETRY & HOURLY SERVER STATUS MONITOR    */}
+          {/* ===================================================================== */}
+          <div className="rounded-3xl border border-indigo-200 dark:border-indigo-900/60 bg-gradient-to-r from-indigo-50/80 via-white to-emerald-50/70 dark:from-indigo-950/35 dark:via-zinc-900 dark:to-zinc-900 p-4 sm:p-5 shadow-xs space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-indigo-100 dark:border-zinc-800 pb-3.5">
+              <div className="flex items-start sm:items-center gap-3">
+                <div className="h-10 w-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Radio className="h-5 w-5 animate-pulse" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
+                      সরকারি ই-সেবা পোর্টাল লাইভ সার্ভার মনিটর ও ফি ডিরেক্টরি
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-0.5 text-[10px] font-black animate-pulse">
+                      {citizenPortalsTelemetry?.hourlySessionBn || "প্রতি ঘণ্টায় LIVE আপডেট"}
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                    {citizenPortalsTelemetry?.physicalOfficeStatusBn ||
+                      "সকল সরকারি অনলাইন পোর্টাল ২৪/৭ সচল • দালালমুক্ত প্রকৃত সরকারি ফি ও সরাসরি আবেদন লিংক"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 self-start lg:self-auto shrink-0">
+                {citizenPortalsTelemetry?.displayTimeBn && (
+                  <span className="text-[11px] font-bold text-zinc-600 dark:text-zinc-300 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                    <span>{citizenPortalsTelemetry.displayTimeBn}</span>
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={fetchCitizenServicesLive}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 text-xs font-black shadow-xs transition-all cursor-pointer active:scale-95"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isSyncingCitizenPortals ? "animate-spin" : ""}`} />
+                  <span>লাইভ সিঙ্ক</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Live Portal Server Ping & Status Cards */}
+            {citizenPortalsTelemetry?.portals && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+                {citizenPortalsTelemetry.portals.map((p: any) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setFeeSubTab(p.serviceTabId as CitizenSubTabKey)}
+                    className={`text-left rounded-2xl p-2.5 border transition-all cursor-pointer ${
+                      feeSubTab === p.serviceTabId
+                        ? "border-indigo-500 bg-indigo-50/90 dark:bg-indigo-950/60 ring-2 ring-indigo-500/30"
+                        : "border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-850 hover:border-indigo-400"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="inline-flex items-center gap-1 text-[9px] font-black text-emerald-700 dark:text-emerald-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
+                        ONLINE
+                      </span>
+                      <span className="text-[9px] font-mono font-bold text-zinc-400">
+                        {p.responsePingBn}
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-black text-zinc-900 dark:text-white truncate mt-1">
+                      {p.nameBn}
+                    </p>
+                    <p className="text-[9px] text-zinc-500 truncate font-mono">{p.domain}</p>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Sub-tab 1: e-Passport */}
-          {feeSubTab === "passport" && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4">
-              <h4 className="font-black text-sm text-zinc-900 dark:text-white">ই-পাসপোর্ট অফিশিয়াল সরকারি ফি চার্ট (১৫% ভ্যাট সহ)</h4>
-              <div className="overflow-x-auto">
+          {/* ===================================================================== */}
+          {/* 2. ORGANIZED 9-ITEM CITIZEN SERVICE BENTO MENU (100% VISIBLE)         */}
+          {/* ===================================================================== */}
+          <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-6 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-3">
+              <div>
+                <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white flex items-center gap-2">
+                  <ShieldCheck className="h-5 w-5 text-indigo-600" />
+                  <span>সকল নাগরিক ও সরকারি সেবা বিভাগ (যেকোনো সেবা নির্বাচন করুন)</span>
+                </h2>
+                <p className="text-xs text-zinc-500">
+                  অনলাইন জিডি, পুলিশ ক্লিয়ারেন্স, বিআরটিএ ড্রাইভিং লাইসেন্স, ই-পাসপোর্ট, স্মার্ট এনআইডি, ভূমি ই-নামজারি, জন্ম নিবন্ধন ও ই-টিন গাইড
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setFeeSubTab("all")}
+                className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${
+                  feeSubTab === "all"
+                    ? "bg-indigo-600 text-white shadow-sm"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-indigo-50"
+                }`}
+              >
+                ✦ সবগুলো সেবা এক নজরে দেখুন (All Services)
+              </button>
+            </div>
+
+            {/* 8 Service Category Bento Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              {[
+                {
+                  id: "gd_police" as CitizenSubTabKey,
+                  emoji: "🚓",
+                  titleBn: "অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স",
+                  subBn: "জিডি দরখাস্ত, এফআইআর ও ক্লিয়ারেন্স",
+                  badge: "১০০% ফ্রি / ৳৫০০",
+                  activeColor: "from-blue-600 to-indigo-700 text-white ring-2 ring-blue-500/40",
+                },
+                {
+                  id: "brta" as CitizenSubTabKey,
+                  emoji: "🚗",
+                  titleBn: "বিআরটিএ ড্রাইভিং লাইসেন্স ও গাড়ি",
+                  subBn: "লার্নার, স্মার্ট কার্ড, রেজিস্ট্রেশন ও সাইন",
+                  badge: "BSP পোর্টাল",
+                  activeColor: "from-sky-600 to-blue-700 text-white ring-2 ring-sky-500/40",
+                },
+                {
+                  id: "passport" as CitizenSubTabKey,
+                  emoji: "🛂",
+                  titleBn: "ই-পাসপোর্ট ফি ও ক্যালকুলেটর",
+                  subBn: "৪৮/৬৪ পৃষ্ঠা ও ৫/১০ বছর মেয়াদ",
+                  badge: "১৫% ভ্যাটসহ",
+                  activeColor: "from-emerald-600 to-teal-700 text-white ring-2 ring-emerald-500/40",
+                },
+                {
+                  id: "nid" as CitizenSubTabKey,
+                  emoji: "🪪",
+                  titleBn: "জাতীয় পরিচয়পত্র (Smart NID)",
+                  subBn: "নতুন ভোটার, সংশোধন ও রি-ইস্যু",
+                  badge: "হটলাইন ১০৫",
+                  activeColor: "from-teal-600 to-emerald-700 text-white ring-2 ring-teal-500/40",
+                },
+                {
+                  id: "land_mutation" as CitizenSubTabKey,
+                  emoji: "🏞️",
+                  titleBn: "ভূমি ই-নামজারি, খতিয়ান ও খাজনা",
+                  subBn: "নামজারি ৳১,১৭০, পর্চা ও মৌজা ম্যাপ",
+                  badge: "হটলাইন ১৬১২২",
+                  activeColor: "from-amber-600 to-orange-700 text-white ring-2 ring-amber-500/40",
+                },
+                {
+                  id: "bdris" as CitizenSubTabKey,
+                  emoji: "📜",
+                  titleBn: "জন্ম ও মৃত্যু নিবন্ধন (BDRIS)",
+                  subBn: "১৭ ডিজিট যাচাই ও অনলাইন সংশোধন",
+                  badge: "ফ্রি - ৳১০০",
+                  activeColor: "from-cyan-600 to-teal-700 text-white ring-2 ring-cyan-500/40",
+                },
+                {
+                  id: "public_demanded" as CitizenSubTabKey,
+                  emoji: "💼",
+                  titleBn: "ই-টিন, ট্রেড লাইসেন্স ও অ্যাপোস্টিল",
+                  subBn: "জিরো রিটার্ন PSR, ওয়ারিশ ও প্রবাসী BMET",
+                  badge: "জনপ্রিয় সেবা",
+                  activeColor: "from-purple-600 to-violet-700 text-white ring-2 ring-purple-500/40",
+                },
+                {
+                  id: "dncrp" as CitizenSubTabKey,
+                  emoji: "⚖️",
+                  titleBn: "ভোক্তা অধিকার (২৫%) ও লিগ্যাল এইড",
+                  subBn: "১৬১২১ অভিযোগ ও ১৬৪৩০ ফ্রি আইনি সেবা",
+                  badge: "নাগরিক অধিকার",
+                  activeColor: "from-rose-600 to-pink-700 text-white ring-2 ring-rose-500/40",
+                },
+              ].map((card) => {
+                const isSelected = feeSubTab === card.id;
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => setFeeSubTab(card.id)}
+                    className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer flex flex-col justify-between ${
+                      isSelected
+                        ? `bg-gradient-to-br ${card.activeColor} shadow-md scale-[1.01]`
+                        : "bg-zinc-50/90 dark:bg-zinc-800/70 hover:bg-indigo-50/50 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-700/80"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 mb-2">
+                      <span className="text-2xl">{card.emoji}</span>
+                      <span
+                        className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                          isSelected
+                            ? "bg-white/25 text-white"
+                            : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                        }`}
+                      >
+                        {card.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3
+                        className={`font-black text-xs sm:text-sm leading-snug ${
+                          isSelected ? "text-white" : "text-zinc-900 dark:text-white"
+                        }`}
+                      >
+                        {card.titleBn}
+                      </h3>
+                      <p
+                        className={`text-[10px] mt-0.5 line-clamp-1 ${
+                          isSelected ? "text-white/85" : "text-zinc-500 dark:text-zinc-400"
+                        }`}
+                      >
+                        {card.subBn}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* ===================================================================== */}
+          {/* MODULE 1: ONLINE GD, FIR & POLICE CLEARANCE (gd_police)               */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "gd_police") && (
+            <div className="rounded-3xl border-2 border-blue-200 dark:border-blue-900/70 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm space-y-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-blue-100 dark:border-zinc-800 pb-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 dark:bg-blue-950 px-3 py-0.5 text-[11px] font-black text-blue-800 dark:text-blue-300">
+                    <span>🚓 বাংলাদেশ পুলিশ ই-সার্ভিস • ১০০% সরকারি ফ্রি জিডি ও ক্লিয়ারেন্স গাইড</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white">
+                    অনলাইন জিডি (Online GD), মামলা (FIR) ও পুলিশ ক্লিয়ারেন্স সার্টিফিকেট পূর্ণাঙ্গ নির্দেশিকা
+                  </h3>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                    থানায় না গিয়ে ঘরে বসেই ৩ মিনিটে হারানো জিনিসের অনলাইন জিডি, দরখাস্ত প্রস্তুতকারক এবং পাসপোর্ট/ভিসার পুলিশ ক্লিয়ারেন্স নিয়মাবলি।
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <a
+                    href="https://gd.police.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 text-xs font-black shadow-xs transition-all"
+                  >
+                    <span>অনলাইন জিডি পোর্টাল</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://pcc.police.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white px-4 py-2.5 text-xs font-black shadow-xs transition-all"
+                  >
+                    <span>পুলিশ ক্লিয়ারেন্স (PCC)</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="tel:999"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2.5 text-xs font-black shadow-xs transition-all"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>৯৯৯ জরুরি</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Eligible Items for Online GD */}
+              <div className="space-y-3">
+                <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                  ১. কী কী বিষয়ে ঘরে বসে অনলাইনে জিডি (gd.police.gov.bd) করতে পারবেন?
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  {ONLINE_GD_ELIGIBLE_ITEMS.map((item) => (
+                    <div
+                      key={item.id}
+                      className="p-3 rounded-2xl bg-blue-50/50 dark:bg-zinc-800/70 border border-blue-200/70 dark:border-zinc-700 flex items-center gap-2.5 text-xs font-bold text-zinc-800 dark:text-zinc-200"
+                    >
+                      <span className="text-xl shrink-0">{item.icon}</span>
+                      <span>{item.labelBn}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 5 Steps of Online GD */}
+              <div className="space-y-3">
+                <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                  ২. অনলাইনে সাধারণ ডায়েরি (GD) করার ৫টি সরকারি ধাপ (সম্পূর্ণ ফ্রি):
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                  {[
+                    {
+                      step: "০১",
+                      title: "পোর্টাল বা অ্যাপ লগইন",
+                      desc: "gd.police.gov.bd ওয়েবসাইট অথবা Google Play থেকে 'Online GD' অ্যাপ ডাউনলোড করে চালু করুন।",
+                    },
+                    {
+                      step: "০২",
+                      title: "NID ও জন্মতারিখ যাচাই",
+                      desc: "আপনার ১০ বা ১৭ ডিজিটের জাতীয় পরিচয়পত্র নম্বর ও জন্মতারিখ দিলে স্বয়ংক্রিয়ভাবে পরিচয় যাচাই হবে।",
+                    },
+                    {
+                      step: "০৩",
+                      title: "লাইভ সেলফি ও OTP",
+                      desc: "মোবাইল ক্যামেরায় মুখমণ্ডলের ছবি তুলুন এবং মোবাইলে আসা ওটিপি (OTP) কোড দিয়ে প্রোফাইল চালু করুন।",
+                    },
+                    {
+                      step: "০৪",
+                      title: "ঘটনার স্থান ও থানা নির্বাচন",
+                      desc: "যে এলাকা থেকে জিনিসটি হারিয়েছে সেই সংশ্লিষ্ট থানা নির্বাচন করে হারানো নথির বিবরণ ও সময় লিখুন।",
+                    },
+                    {
+                      step: "০৫",
+                      title: "কিউআর কোডসহ জিডি কপি",
+                      desc: "সাবমিট করার সাথে সাথেই অনলাইন জিডি ট্র্যাকিং নম্বর ও কিউআর কোডসহ অফিসিয়াল PDF কপি ডাউনলোড করুন।",
+                    },
+                  ].map((s) => (
+                    <div
+                      key={s.step}
+                      className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 space-y-1.5"
+                    >
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-blue-600 text-white font-mono text-xs font-black">
+                        {s.step}
+                      </span>
+                      <h5 className="font-black text-xs text-zinc-900 dark:text-white">{s.title}</h5>
+                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{s.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive GD Application Draft Generator */}
+              <div className="rounded-2xl border border-blue-200 dark:border-zinc-700 bg-blue-50/30 dark:bg-zinc-800/40 p-4 sm:p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-100 dark:border-zinc-700 pb-3">
+                  <div>
+                    <h4 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
+                      📝 স্বয়ংক্রিয় জিডি (GD) দরখাস্ত প্রস্তুতকারক (১ ক্লিকে কপি করুন)
+                    </h4>
+                    <p className="text-xs text-zinc-500">
+                      আপনার নাম, থানা ও হারানো জিনিসের নাম লিখলে নিচে স্বয়ংক্রিয়ভাবে নির্ভুল আইনি জিডি দরখাস্ত তৈরি হবে:
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(generatedGdDraftText);
+                      setGdCopied(true);
+                      setTimeout(() => setGdCopied(false), 2500);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-black shadow-xs cursor-pointer shrink-0"
+                  >
+                    {gdCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                    <span>{gdCopied ? "জিডি দরখাস্ত কপি হয়েছে!" : "দরখাস্ত কপি করুন"}</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">আপনার নাম:</label>
+                    <input
+                      type="text"
+                      value={gdApplicantName}
+                      onChange={(e) => setGdApplicantName(e.target.value)}
+                      placeholder="উদা: মো. আরিফুল ইসলাম"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">থানার নাম:</label>
+                    <input
+                      type="text"
+                      value={gdThanaName}
+                      onChange={(e) => setGdThanaName(e.target.value)}
+                      placeholder="উদা: ধানমন্ডি"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">জেলার নাম:</label>
+                    <input
+                      type="text"
+                      value={gdDistrictName}
+                      onChange={(e) => setGdDistrictName(e.target.value)}
+                      placeholder="উদা: ঢাকা"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">হারানো নথি/বস্তু:</label>
+                    <select
+                      value={gdLostItem}
+                      onChange={(e) => setGdLostItem(e.target.value)}
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 text-zinc-900 dark:text-white"
+                    >
+                      <option value="জাতীয় পরিচয়পত্র (NID)">জাতীয় পরিচয়পত্র (NID)</option>
+                      <option value="পাসপোর্ট">পাসপোর্ট</option>
+                      <option value="মোবাইল ফোন ও সিম">মোবাইল ফোন ও সিম</option>
+                      <option value="ড্রাইভিং লাইসেন্স ও ব্লু-বুক">ড্রাইভিং লাইসেন্স ও ব্লু-বুক</option>
+                      <option value="শিক্ষাগত সনদপত্র">শিক্ষাগত সনদপত্র</option>
+                      <option value="ব্যাংক চেক বই ও কার্ড">ব্যাংক চেক বই ও কার্ড</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">নম্বর / IMEI বিবরণ:</label>
+                    <input
+                      type="text"
+                      value={gdLostDetails}
+                      onChange={(e) => setGdLostDetails(e.target.value)}
+                      placeholder="উদা: NID নং- ১৯৯XXXXXX"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 text-zinc-900 dark:text-white"
+                    />
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3.5 font-mono text-xs text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed">
+                  {generatedGdDraftText}
+                </div>
+              </div>
+
+              {/* Police Clearance 5 Steps & Interactive Document Checklist */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="rounded-2xl border border-teal-200 dark:border-zinc-800 bg-teal-50/30 dark:bg-zinc-800/40 p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                      ৩. পুলিশ ক্লিয়ারেন্স সার্টিফিকেট (PCC) পাওয়ার ৫টি ধাপ:
+                    </h4>
+                    <span className="text-[11px] font-black text-teal-700 dark:text-teal-300 bg-teal-100 dark:bg-teal-950 px-2.5 py-0.5 rounded-full">
+                      চালান ফি: ৳৫০০
+                    </span>
+                  </div>
+                  <div className="space-y-2.5 text-xs">
+                    {POLICE_CLEARANCE_STEPS.map((st) => (
+                      <div
+                        key={st.stepNo}
+                        className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700 flex items-start gap-2.5"
+                      >
+                        <span className="h-5 w-5 rounded-md bg-teal-600 text-white font-mono text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                          {st.stepNo}
+                        </span>
+                        <div>
+                          <span className="font-black text-zinc-900 dark:text-white block">{st.titleBn}</span>
+                          <span className="text-zinc-600 dark:text-zinc-400 text-[11px] leading-relaxed">
+                            {st.descBn}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* GD vs FIR Differences + Police Clearance Checklist */}
+                <div className="space-y-4">
+                  <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-4 sm:p-5 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                        📋 পুলিশ ক্লিয়ারেন্স ডকুমেন্ট চেকলিস্ট (টিক দিন):
+                      </h4>
+                      <span className="text-xs font-mono font-black text-teal-600">
+                        {Object.values(pccChecklist).filter(Boolean).length}/৫ সম্পন্ন
+                      </span>
+                    </div>
+                    <div className="space-y-2 text-xs">
+                      {[
+                        { key: "passport", label: "মূল পাসপোর্টের তথ্য পাতার স্ক্যান কপি (কমপক্ষে ৩ মাস মেয়াদ)" },
+                        { key: "attested", label: "১ম শ্রেণির গেজেটেড কর্মকর্তা কর্তৃক পাসপোর্টের সত্যায়িত কপি" },
+                        { key: "challan", label: "সোনালী ব্যাংক/ই-চালানে ৳৫০০ ফি জমার রসিদ (কোড: ১-২২০১-০০০১-২৬৮১)" },
+                        { key: "chairmanCert", label: "ইউনিয়ন চেয়ারম্যান বা ওয়ার্ড কাউন্সিলর প্রদত্ত নাগরিক/চারিত্রিক সনদ" },
+                        { key: "addressMatch", label: "পাসপোর্টের ঠিকানা ও সংশ্লিষ্ট থানার নামের হুবহু মিল" },
+                      ].map((c) => (
+                        <button
+                          key={c.key}
+                          type="button"
+                          onClick={() =>
+                            setPccChecklist((prev) => ({ ...prev, [c.key]: !prev[c.key] }))
+                          }
+                          className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                            pccChecklist[c.key]
+                              ? "bg-teal-50 dark:bg-teal-950/40 border-teal-400 text-teal-900 dark:text-teal-200 font-bold"
+                              : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300"
+                          }`}
+                        >
+                          <span>{c.label}</span>
+                          <span className="font-mono text-xs">{pccChecklist[c.key] ? "✓" : "○"}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* GD vs FIR Quick Comparison */}
+                  <div className="rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20 p-4 space-y-2 text-xs">
+                    <h5 className="font-black text-rose-900 dark:text-rose-200">
+                      ⚖️ জিডি (GD) বনাম এজাহার/মামলা (FIR) ও আইনি প্রতিকার:
+                    </h5>
+                    <ul className="space-y-1.5 text-zinc-700 dark:text-zinc-300 list-disc list-inside leading-relaxed">
+                      <li>
+                        <strong>সাধারণ ডায়েরি (GD):</strong> নথি হারানো, চুরি বা হুমকির আশঙ্কায় ভবিষ্যৎ নিরাপত্তার জন্য থানায় বা অনলাইনে তথ্য লিপিবদ্ধ রাখা (১০০% ফ্রি)।
+                      </li>
+                      <li>
+                        <strong>মামলা বা এফআইআর (FIR):</strong> চুরি, ডাকাতি, ছিনতাই, মারধর বা গুরুতর অপরাধ ঘটলে সরাসরি থানায় এজাহার দায়ের (১০০% ফ্রি)।
+                      </li>
+                      <li>
+                        <strong>থানা মামলা না নিলে:</strong> পুলিশ সুপার (SP)/ডিসি বরাবর লিখিত অভিযোগ অথবা সরাসরি ম্যাজিস্ট্রেট আদালতে <strong>সিআর (CR) মামলা</strong> দায়ের করুন (ফ্রি সরকারি উকিল হেল্পলাইন: <strong>১৬৪৩০</strong>)।
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ===================================================================== */}
+          {/* MODULE 2: BRTA DRIVING LICENCE, VEHICLE REGISTRATION & SIGNS (brta)   */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "brta") && (
+            <div className="rounded-3xl border-2 border-sky-200 dark:border-sky-900/70 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm space-y-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sky-100 dark:border-zinc-800 pb-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-sky-100 dark:bg-sky-950 px-3 py-0.5 text-[11px] font-black text-sky-800 dark:text-sky-300">
+                    <span>🚗 বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ (BRTA) • বিএসপি পোর্টাল ও অফিশিয়াল ফি</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white">
+                    বিআরটিএ ড্রাইভিং লাইসেন্স, মোটরযান রেজিস্ট্রেশন ফি ও ট্রাফিক সাইন গাইড
+                  </h3>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                    দালাল ছাড়া ঘরে বসে লার্নার ও স্মার্ট কার্ড ড্রাইভিং লাইসেন্স করার ৫টি ধাপ, বাইক/কারের রেজিস্ট্রেশন ফি এবং লিখিত পরীক্ষার ট্রাফিক সাইন।
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <a
+                    href="https://bsp.brta.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-4 py-2.5 text-xs font-black shadow-xs transition-all"
+                  >
+                    <span>বিএসপি পোর্টাল (bsp.brta.gov.bd)</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="tel:16107"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-200 px-3.5 py-2.5 text-xs font-black"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>হেল্পলাইন: ১৬১০৭</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* 5 Steps to Get Smart Card Driving Licence */}
+              <div className="space-y-3">
+                <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                  ১. অনলাইনে ড্রাইভিং লাইসেন্স (Learner থেকে Smart Card) পাওয়ার ৫টি ধাপ:
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+                  {BRTA_LICENSE_STEPS.map((st) => (
+                    <div
+                      key={st.stepNo}
+                      className="p-3.5 rounded-2xl bg-sky-50/50 dark:bg-zinc-800/60 border border-sky-200/70 dark:border-zinc-700 space-y-1.5"
+                    >
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-600 text-white font-mono text-xs font-black">
+                        ০{st.stepNo}
+                      </span>
+                      <h5 className="font-black text-xs text-zinc-900 dark:text-white">{st.titleBn}</h5>
+                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{st.descBn}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Complete BRTA Official Fee Table */}
+              <div className="space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                    ২. বিআরটিএ ড্রাইভিং লাইসেন্স, ডোপ টেস্ট ও যানবাহন রেজিস্ট্রেশন সরকারি ফি তালিকা (১৫% ভ্যাটসহ):
+                  </h4>
+                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                    ✓ বিকাশ/নগদ/ব্যাংক কার্ডে অনলাইন পেমেন্ট সুবিধা
+                  </span>
+                </div>
+
+                <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-zinc-50 dark:bg-zinc-800/70 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 font-black">
+                      <tr>
+                        <th className="py-3 px-4">সেবার নাম ও ক্যাটাগরি</th>
+                        <th className="py-3 px-4">উদ্দেশ্য ও বিবরণ</th>
+                        <th className="py-3 px-4 text-right">সরকারি ফি (৳)</th>
+                        <th className="py-3 px-4">মেয়াদ</th>
+                        <th className="py-3 px-4">প্রয়োজনীয় নথিপত্র ও নোট</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                      {brtaFeeList.map((brta, idx) => (
+                        <tr key={idx} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
+                          <td className="py-3 px-4 font-black text-zinc-900 dark:text-white">
+                            {brta.categoryBn}
+                          </td>
+                          <td className="py-3 px-4 text-zinc-600 dark:text-zinc-300">{brta.purposeBn}</td>
+                          <td className="py-3 px-4 font-mono font-black text-right text-sky-700 dark:text-sky-400 text-sm whitespace-nowrap">
+                            ৳ {brta.feeAmount.toLocaleString("bn-BD")}
+                          </td>
+                          <td className="py-3 px-4 font-bold text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
+                            {brta.validityBn}
+                          </td>
+                          <td className="py-3 px-4 text-zinc-500 text-[11px]">{brta.noteBn}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Traffic Signs Guide & SMS Status Check */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div className="lg:col-span-8 space-y-3">
+                  <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                    ৩. ড্রাইভিং পরীক্ষার গুরুত্বপূর্ণ ট্রাফিক সাইন ও নিয়মাবলি:
+                  </h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {TRAFFIC_SIGNS_GUIDE.map((sign) => (
+                      <div
+                        key={sign.id}
+                        className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 text-center space-y-1"
+                      >
+                        <span className="text-2xl block">{sign.symbol}</span>
+                        <h5 className="font-black text-xs text-zinc-900 dark:text-white">{sign.titleBn}</h5>
+                        <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-snug">{sign.ruleBn}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-4 rounded-2xl border border-sky-200 dark:border-zinc-700 bg-sky-50/40 dark:bg-zinc-800/50 p-4 space-y-3 text-xs">
+                  <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                    📱 এসএমএস স্ট্যাটাস চেক ও সার্কেল অফিস:
+                  </h4>
+                  <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 space-y-1">
+                    <span className="text-[10px] font-black uppercase text-sky-700 dark:text-sky-400">
+                      ড্রাইভিং লাইসেন্স স্ট্যাটাস SMS (২৬৯৬৯ নম্বরে)
+                    </span>
+                    <p className="font-mono font-black text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800 px-2.5 py-1.5 rounded-lg">
+                      DL &lt;space&gt; Reference_No
+                    </p>
+                    <p className="text-[10px] text-zinc-500">
+                      পাঠিয়ে দিন <strong>26969</strong> নম্বরে অথবা বিএসপি অ্যাপে ই-লাইসেন্স দেখুন।
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 text-[11px] text-zinc-600 dark:text-zinc-300">
+                    <p className="font-black text-zinc-900 dark:text-white">ঢাকার ৩টি বিআরটিএ সার্কেল অফিস:</p>
+                    <p>• <strong>মিরপুর সার্কেল-১:</strong> মিরপুর-১৩ (পুলিশ লাইন্স সংলগ্ন)</p>
+                    <p>• <strong>ইকুরিয়া সার্কেল-২:</strong> দক্ষিণ কেরানীগঞ্জ, ঢাকা</p>
+                    <p>• <strong>দিয়াবাড়ী সার্কেল-৩:</strong> সেক্টর-১৫, উত্তরা, ঢাকা</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ===================================================================== */}
+          {/* MODULE 3: e-PASSPORT INTERACTIVE CALCULATOR & FEE CHART (passport)    */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "passport") && (
+            <div className="rounded-3xl border-2 border-emerald-200 dark:border-emerald-900/70 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm space-y-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-100 dark:border-zinc-800 pb-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 dark:bg-emerald-950 px-3 py-0.5 text-[11px] font-black text-emerald-800 dark:text-emerald-300">
+                    <span>🛂 ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর (DIP) • ১৫% ভ্যাটসহ সরকারি ফি</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white">
+                    ই-পাসপোর্ট (e-Passport) ইন্টারেক্টিভ ফি ক্যালকুলেটর ও অফিশিয়াল চার্ট
+                  </h3>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                    ৪৮ বা ৬৪ পৃষ্ঠা এবং ৫ বা ১০ বছর মেয়াদের রেগুলার, এক্সপ্রেস ও সুপার এক্সপ্রেস ডেলিভারি ফি হিসাব করুন।
+                  </p>
+                </div>
+
+                <a
+                  href="https://www.epassport.gov.bd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-black shadow-xs transition-all self-start md:self-auto shrink-0"
+                >
+                  <span>ই-পাসপোর্ট পোর্টাল (epassport.gov.bd)</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+
+              {/* Interactive e-Passport Fee Selector */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center rounded-2xl bg-emerald-50/50 dark:bg-zinc-800/50 border border-emerald-200/80 dark:border-zinc-700 p-4 sm:p-5">
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">পৃষ্ঠা সংখ্যা:</label>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {[48, 64].map((pg) => (
+                        <button
+                          key={pg}
+                          type="button"
+                          onClick={() => setCalcPassportPages(pg as 48 | 64)}
+                          className={`py-2 rounded-xl font-black cursor-pointer border ${
+                            calcPassportPages === pg
+                              ? "bg-emerald-600 text-white border-emerald-600"
+                              : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700"
+                          }`}
+                        >
+                          {pg.toLocaleString("bn-BD")} পৃষ্ঠা
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">পাসপোর্টের মেয়াদ:</label>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {[5, 10].map((yr) => (
+                        <button
+                          key={yr}
+                          type="button"
+                          onClick={() => setCalcPassportYears(yr as 5 | 10)}
+                          className={`py-2 rounded-xl font-black cursor-pointer border ${
+                            calcPassportYears === yr
+                              ? "bg-emerald-600 text-white border-emerald-600"
+                              : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700"
+                          }`}
+                        >
+                          {yr.toLocaleString("bn-BD")} বছর
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1">ডেলিভারির ধরন:</label>
+                    <select
+                      value={calcPassportDelivery}
+                      onChange={(e) => setCalcPassportDelivery(e.target.value as any)}
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 font-bold text-zinc-900 dark:text-white"
+                    >
+                      <option value="regular">রেগুলার (১৫-২১ কর্মদিবস)</option>
+                      <option value="express">এক্সপ্রেস জরুরি (৭-১০ কর্মদিবস)</option>
+                      <option value="super">সুপার এক্সপ্রেস (২ কর্মদিবস)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 rounded-2xl bg-emerald-600 text-white p-4 text-center shadow-md space-y-1">
+                  <span className="text-[11px] font-bold text-emerald-100 block">
+                    নির্ধারিত সরকারি ফি (১৫% ভ্যাটসহ ই-চালান / অনলাইন পেমেন্ট)
+                  </span>
+                  <p className="text-2xl sm:text-3xl font-black font-mono">
+                    ৳{" "}
+                    {(calcPassportDelivery === "regular"
+                      ? matchedPassportPackage.regularFee
+                      : calcPassportDelivery === "express"
+                      ? matchedPassportPackage.expressFee
+                      : matchedPassportPackage.superExpressFee
+                    ).toLocaleString("bn-BD")}
+                  </p>
+                  <span className="text-[11px] text-emerald-100 block">
+                    {calcPassportPages.toLocaleString("bn-BD")} পৃষ্ঠা • {calcPassportYears.toLocaleString("bn-BD")} বছর মেয়াদ •{" "}
+                    {calcPassportDelivery === "regular"
+                      ? matchedPassportPackage.regularDays
+                      : calcPassportDelivery === "express"
+                      ? matchedPassportPackage.expressDays
+                      : matchedPassportPackage.superExpressDays}
+                  </span>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 font-bold">
+                  <thead className="bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 font-black">
                     <tr>
-                      <th className="py-2.5 px-3">পৃষ্ঠা ও মেয়াদ</th>
-                      <th className="py-2.5 px-3">সাধারণ (১৫-২১ দিন)</th>
-                      <th className="py-2.5 px-3">জরুরি (৭-১০ দিন)</th>
-                      <th className="py-2.5 px-3">সুপার এক্সপ্রেস (২ দিন)</th>
+                      <th className="py-3 px-4">পৃষ্ঠা ও মেয়াদ</th>
+                      <th className="py-3 px-4">রেগুলার (১৫-২১ কর্মদিবস)</th>
+                      <th className="py-3 px-4">এক্সপ্রেস জরুরি (৭-১০ দিন)</th>
+                      <th className="py-3 px-4">সুপার এক্সপ্রেস (২ দিন)</th>
+                      <th className="py-3 px-4">যাদের জন্য প্রযোজ্য</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {ePassportFeeList.map((pass, idx) => (
                       <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
-                        <td className="py-2.5 px-3 font-bold text-zinc-900 dark:text-white">
-                          {pass.pages} পৃষ্ঠা • {pass.validityYears} বছর মেয়াদ
+                        <td className="py-3 px-4 font-black text-zinc-900 dark:text-white whitespace-nowrap">
+                          {pass.pages.toLocaleString("bn-BD")} পৃষ্ঠা • {pass.validityYears.toLocaleString("bn-BD")} বছর মেয়াদ
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-black text-emerald-700 dark:text-emerald-400">
+                        <td className="py-3 px-4 font-mono font-black text-emerald-700 dark:text-emerald-400 text-sm">
                           ৳ {pass.regularFee.toLocaleString("bn-BD")}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-black text-blue-700 dark:text-blue-400">
+                        <td className="py-3 px-4 font-mono font-black text-blue-700 dark:text-blue-400 text-sm">
                           ৳ {pass.expressFee.toLocaleString("bn-BD")}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-black text-purple-700 dark:text-purple-400">
+                        <td className="py-3 px-4 font-mono font-black text-purple-700 dark:text-purple-400 text-sm">
                           ৳ {pass.superExpressFee.toLocaleString("bn-BD")}
                         </td>
+                        <td className="py-3 px-4 text-zinc-500 text-[11px]">{pass.noteBn}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -3079,29 +3922,63 @@ function GovServicesContent() {
             </div>
           )}
 
-          {/* Sub-tab 2: NID */}
-          {feeSubTab === "nid" && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4">
-              <h4 className="font-black text-sm text-zinc-900 dark:text-white">জাতীয় পরিচয়পত্র (NID) সংশোধন ও রি-ইস্যু সরকারি ফি তালিকা</h4>
-              <div className="overflow-x-auto">
+          {/* ===================================================================== */}
+          {/* MODULE 4: SMART NID CORRECTION, RE-ISSUE & NEW VOTER (nid)            */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "nid") && (
+            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                <div>
+                  <span className="text-[11px] font-black uppercase text-teal-700 dark:text-teal-300 bg-teal-100 dark:bg-teal-950 px-3 py-0.5 rounded-full">
+                    🪪 বাংলাদেশ নির্বাচন কমিশন (EC) • জাতীয় পরিচয়পত্র অনুবিভাগ
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-1">
+                    জাতীয় পরিচয়পত্র (Smart NID) সংশোধন, নতুন নিবন্ধন ও রি-ইস্যু সরকারি ফি চার্ট
+                  </h3>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href="https://services.nidw.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-black"
+                  >
+                    <span>NID পোর্টাল (services.nidw.gov.bd)</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="tel:105"
+                    className="inline-flex items-center gap-1 rounded-xl border border-teal-300 dark:border-teal-800 px-3 py-2 text-xs font-black text-teal-800 dark:text-teal-300"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>১০৫</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 font-bold">
+                  <thead className="bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 font-black">
                     <tr>
-                      <th className="py-2.5 px-3">সেবার বিবরণ</th>
-                      <th className="py-2.5 px-3">ধরন</th>
-                      <th className="py-2.5 px-3 text-right">মোট ফি (১৫% ভ্যাট সহ)</th>
-                      <th className="py-2.5 px-3">বিতরণের সময়</th>
+                      <th className="py-3 px-4">সেবার বিবরণ</th>
+                      <th className="py-3 px-4">ধরন</th>
+                      <th className="py-3 px-4 text-right">মোট ফি (১৫% ভ্যাটসহ)</th>
+                      <th className="py-3 px-4">সেবা প্রাপ্তির সময়</th>
+                      <th className="py-3 px-4">প্রয়োজনীয় দলিলাদি</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {nidServiceFeeList.map((nid, idx) => (
                       <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
-                        <td className="py-2.5 px-3 font-bold text-zinc-900 dark:text-white">{nid.serviceNameBn}</td>
-                        <td className="py-2.5 px-3 text-zinc-500">{nid.type}</td>
-                        <td className="py-2.5 px-3 font-mono font-black text-right text-emerald-700 dark:text-emerald-400">
-                          ৳ {nid.totalFee.toLocaleString("bn-BD")}
+                        <td className="py-3 px-4 font-black text-zinc-900 dark:text-white">{nid.serviceNameBn}</td>
+                        <td className="py-3 px-4 font-bold text-zinc-500 whitespace-nowrap">{nid.type}</td>
+                        <td className="py-3 px-4 font-mono font-black text-right text-emerald-700 dark:text-emerald-400 text-sm whitespace-nowrap">
+                          {nid.totalFee === 0 ? "ফ্রি (৳০)" : `৳ ${nid.totalFee.toLocaleString("bn-BD")}`}
                         </td>
-                        <td className="py-2.5 px-3 text-zinc-600 dark:text-zinc-300">{nid.deliveryTimeBn}</td>
+                        <td className="py-3 px-4 font-bold text-zinc-600 dark:text-zinc-300 whitespace-nowrap">
+                          {nid.deliveryTimeBn}
+                        </td>
+                        <td className="py-3 px-4 text-zinc-500 text-[11px]">{nid.requiredDocsBn}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -3110,70 +3987,77 @@ function GovServicesContent() {
             </div>
           )}
 
-          {/* Sub-tab 3: BRTA */}
-          {feeSubTab === "brta" && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4">
-              <h4 className="font-black text-sm text-zinc-900 dark:text-white">বিআরটিএ ড্রাইভিং লাইসেন্স ও যানবাহন রেজিস্ট্রেশন ফি</h4>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 font-bold">
-                    <tr>
-                      <th className="py-2.5 px-3">সেবার শ্রেণি</th>
-                      <th className="py-2.5 px-3">উদ্দেশ্য</th>
-                      <th className="py-2.5 px-3 text-right">অফিশিয়াল ফি (৳)</th>
-                      <th className="py-2.5 px-3">মেয়াদ</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
-                    {brtaFeeList.map((brta, idx) => (
-                      <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
-                        <td className="py-2.5 px-3 font-bold text-zinc-900 dark:text-white">{brta.categoryBn}</td>
-                        <td className="py-2.5 px-3 text-zinc-600 dark:text-zinc-300">{brta.purposeBn}</td>
-                        <td className="py-2.5 px-3 font-mono font-black text-right text-amber-700 dark:text-amber-400">
-                          ৳ {brta.feeAmount.toLocaleString("bn-BD")}
-                        </td>
-                        <td className="py-2.5 px-3 text-zinc-500">{brta.validityBn}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-
-          {/* Sub-tab 4: DNCRP */}
-          {feeSubTab === "dncrp" && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-5">
-              <div>
-                <span className="text-xs font-black uppercase text-emerald-700 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
-                  ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯
-                </span>
-                <h4 className="font-black text-base text-zinc-900 dark:text-white mt-1.5">
-                  ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP) অভিযোগ ও জরিমানার ২৫% প্রাপ্তি
-                </h4>
-                <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
-                  কোনো ব্যবসায়ী পণ্যের গায়ের অতিরিক্ত মূল্য নিলে, মেয়াদোত্তীর্ণ বা ভেজাল পণ্য দিলে, ওজনে কম দিলে অভিযোগ করুন—অভিযোগ প্রমাণিত হলে জরিমানার ২৫% অভিযোগকারীকে সরাসরি প্রদান করা হয়।
-                </p>
+          {/* ===================================================================== */}
+          {/* MODULE 5: LAND e-MUTATION, KHATIAN & LD TAX (land_mutation)           */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "land_mutation") && (
+            <div className="rounded-3xl border-2 border-amber-200 dark:border-amber-900/60 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-100 dark:border-zinc-800 pb-4">
+                <div>
+                  <span className="text-[11px] font-black uppercase text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950 px-3 py-0.5 rounded-full">
+                    🏞️ ভূমি মন্ত্রণালয় • স্মার্ট ভূমি সেবা (land.gov.bd)
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-1">
+                    অনলাইন ই-নামজারি (৳১,১৭০ সরকারি ফি), খতিয়ান (পর্চা) ও ভূমি উন্নয়ন কর গাইড
+                  </h3>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href="https://land.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 text-xs font-black"
+                  >
+                    <span>ভূমি সেবা পোর্টাল (land.gov.bd)</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="tel:16122"
+                    className="inline-flex items-center gap-1 rounded-xl border border-amber-300 dark:border-amber-800 px-3 py-2 text-xs font-black text-amber-800 dark:text-amber-300"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>১৬১২২</span>
+                  </a>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                {CITIZEN_RIGHTS_SERVICES.filter((c) => c.id === "dncrp").map((item) => (
-                  <div key={item.id} className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 space-y-3 col-span-2">
-                    <h5 className="font-black text-zinc-900 dark:text-white">অভিযোগ করার প্রয়োজনীয় ধাপসমূহ:</h5>
-                    <ol className="space-y-2 list-decimal list-inside text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                      {item.stepsBn.map((st, i) => (
-                        <li key={i}>{st}</li>
-                      ))}
-                    </ol>
-                    <div className="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-700">
-                      <span>টোল-ফ্রি জাতীয় হটলাইন: <strong>{item.helpline}</strong></span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {LAND_MUTATION_FEES.map((lf) => (
+                  <div
+                    key={lf.id}
+                    className="rounded-2xl border border-amber-200/80 dark:border-zinc-800 bg-amber-50/30 dark:bg-zinc-800/40 p-4 space-y-2.5 flex flex-col justify-between"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-black uppercase bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 px-2.5 py-0.5 rounded-md">
+                          {lf.timelineBn}
+                        </span>
+                        <span className="font-mono font-black text-base text-amber-700 dark:text-amber-400">
+                          {lf.totalFeeTk > 0 ? `৳ ${lf.totalFeeTk.toLocaleString("bn-BD")}` : "অনলাইন দাখিলা"}
+                        </span>
+                      </div>
+                      <h4 className="font-black text-sm text-zinc-900 dark:text-white">{lf.serviceNameBn}</h4>
+                      <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                        ফি বিভাজন: {lf.feeBreakdownBn}
+                      </p>
+                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        <strong>প্রয়োজনীয় নথিপত্র:</strong> {lf.requiredDocsBn}
+                      </p>
+                    </div>
+                    <div className="pt-2 border-t border-amber-200/60 dark:border-zinc-700 flex items-center justify-between text-xs">
+                      <Link
+                        href="/gov-services?tab=smart_tools&tool=land"
+                        className="font-bold text-amber-700 dark:text-amber-400 hover:underline"
+                      >
+                        📐 জমির মাপ ক্যালকুলেটর →
+                      </Link>
                       <a
-                        href={item.officialUrl}
+                        href={lf.portalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                        className="inline-flex items-center gap-1 font-black text-emerald-700 dark:text-emerald-400 hover:underline"
                       >
-                        <span>ডিএনসিআরপি অফিশিয়াল পোর্টাল</span>
+                        <span>সরাসরি আবেদন</span>
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     </div>
@@ -3183,79 +4067,226 @@ function GovServicesContent() {
             </div>
           )}
 
-          {/* Sub-tab 5: Legal Aid */}
-          {feeSubTab === "legalaid" && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-5">
-              <div>
-                <span className="text-xs font-black uppercase text-blue-700 bg-blue-100 dark:bg-blue-950 px-2.5 py-0.5 rounded-full border border-blue-300 dark:border-blue-800">
-                  আইন ও বিচার বিভাগ • গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
-                </span>
-                <h4 className="font-black text-base text-zinc-900 dark:text-white mt-1.5">
-                  জাতীয় আইনগত সহায়তা সংস্থা (সরকারি খরচে বিনামূল্যে আইনি সেবা)
-                </h4>
-                <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
-                  দরিদ্র, অস্বচ্ছল, সহায়-সম্বলহীন নাগরিক এবং নির্যাতিত নারী ও শিশুদের জন্য সরকারি খরচে আদালতে আইনজীবী নিয়োগ ও মামলা পরিচালনার সম্পূর্ণ সেবা।
-                </p>
-              </div>
-
-              <div className="space-y-3 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
-                <h5 className="font-black text-zinc-900 dark:text-white">সরকারি লিগ্যাল এইড পাওয়ার নিয়মাবলী:</h5>
-                <ol className="space-y-2 list-decimal list-inside text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                  <li>টোল-ফ্রি জাতীয় হেল্পলাইন <strong>১৬৪৩০</strong> এ ২৪ ঘণ্টা সরাসরি কল করে প্রাথমিক আইনি পরামর্শ গ্রহণ করুন।</li>
-                  <li>প্রতিটি জেলা জজ আদালত ভবনে অবস্থিত 'জেলা লিগ্যাল এইড অফিসে' জাতীয় পরিচয়পত্র ও নাগরিক সনদের কপি সহ আবেদন ফরম জমা দিন।</li>
-                  <li>পারিবারিক বিরোধ, দেনমোহর, ভরণপোষণ, জমিজমা বিরোধ বা ফৌজদারি মামলায় সম্পূর্ণ সরকারি খরচে আইনজীবী নিয়োগ দেওয়া হয়।</li>
-                  <li>আদালতে যাওয়ার আগেই বিরোধ নিষ্পত্তির জন্য বিনা খরচে বিকল্প বিরোধ নিষ্পত্তি (ADR) সুবিধা।</li>
-                </ol>
-                <div className="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-700">
-                  <span>জাতীয় টোল-ফ্রি হেল্পলাইন: <strong>১৬৪৩০</strong></span>
+          {/* ===================================================================== */}
+          {/* MODULE 6: BDRIS BIRTH & DEATH REGISTRATION (bdris)                    */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "bdris") && (
+            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                <div>
+                  <span className="text-[11px] font-black uppercase text-cyan-700 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-950 px-3 py-0.5 rounded-full">
+                    📜 রেজিস্ট্রার জেনারেলের কার্যালয় • জন্ম ও মৃত্যু নিবন্ধন (BDRIS)
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-1">
+                    ডিজিটাল জন্ম ও মৃত্যু নিবন্ধন ১৭ ডিজিট যাচাই, সংশোধন ও সরকারি ফি চার্ট
+                  </h3>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
                   <a
-                    href="https://legalaid.gov.bd"
+                    href="https://everify.bdris.gov.bd"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white px-3.5 py-2 text-xs font-black"
                   >
-                    <span>লিগ্যাল এইড ওয়েবসাইট</span>
-                    <ExternalLink className="h-3 w-3" />
+                    <span>১৭ ডিজিট জন্ম সনদ যাচাই</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Sub-tab 6: BDRIS Birth Registration */}
-          {feeSubTab === "bdris" && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-5">
-              <div>
-                <span className="text-xs font-black uppercase text-teal-700 bg-teal-100 dark:bg-teal-950 px-2.5 py-0.5 rounded-full border border-teal-300 dark:border-teal-800">
-                  স্থানীয় সরকার বিভাগ (LGD)
-                </span>
-                <h4 className="font-black text-base text-zinc-900 dark:text-white mt-1.5">
-                  জন্ম ও মৃত্যু নিবন্ধন ১৭ ডিজিট যাচাই ও অনলাইন সংশোধন গাইড (BDRIS)
-                </h4>
-                <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
-                  অনলাইন ডাটাবেজে আপনার জন্ম সনদ ডিজিটাল আছে কি না ১৭ ডিজিটের নম্বর দিয়ে সরাসরি যাচাই করুন এবং ভুল সংশোধনের নিয়ম জেনে নিন।
-                </p>
-              </div>
-
-              <div className="space-y-3 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-700">
-                <h5 className="font-black text-zinc-900 dark:text-white">অনলাইনে যাচাই ও সংশোধনের ধাপসমূহ:</h5>
-                <ol className="space-y-2 list-decimal list-inside text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                  <li><strong>bdris.gov.bd</strong> পোর্টালে গিয়ে 'জন্ম তথ্য যাচাই' অপশনে ১৭ ডিজিটের নম্বর ও জন্মতারিখ (YYYY-MM-DD) লিখুন।</li>
-                  <li>অনলাইন ডাটাবেজে তথ্য প্রদর্শিত হলে সনদটি কার্যকর ও ডিজিটাল হিসেবে গণ্য হবে।</li>
-                  <li>কোনো ভুল থাকলে 'জন্ম তথ্য সংশোধন আবেদন' মেন্যুতে গিয়ে সঠিক তথ্য পূরণ করে প্রয়োজনীয় প্রমাণপত্র আপলোড করুন।</li>
-                  <li>আবেদন ফরম প্রিন্ট করে সংশ্লিষ্ট ইউনিয়ন পরিষদ বা ওয়ার্ড কাউন্সিলর কার্যালয়ে জমা দিন।</li>
-                </ol>
-                <div className="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-700">
-                  <span>সরকারি হেল্পলাইন: <strong>১৬১২২</strong></span>
                   <a
                     href="https://bdris.gov.bd"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-300 dark:border-cyan-800 px-3.5 py-2 text-xs font-black text-cyan-800 dark:text-cyan-300"
                   >
-                    <span>BDRIS অফিশিয়াল পোর্টাল</span>
-                    <ExternalLink className="h-3 w-3" />
+                    <span>আবেদন ও সংশোধন</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 font-black">
+                    <tr>
+                      <th className="py-3 px-4">নিবন্ধন বা সংশোধনের ধরন</th>
+                      <th className="py-3 px-4 text-right">দেশে সরকারি ফি</th>
+                      <th className="py-3 px-4 text-right">বিদেশে দূতাবাস ফি</th>
+                      <th className="py-3 px-4">সময়সীমা</th>
+                      <th className="py-3 px-4">প্রয়োজনীয় কাগজপত্র</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                    {BDRIS_FEE_LIST.map((b) => (
+                      <tr key={b.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                        <td className="py-3 px-4 font-black text-zinc-900 dark:text-white">{b.ageOrServiceBn}</td>
+                        <td className="py-3 px-4 font-mono font-black text-right text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                          {b.bdFeeTk === 0 ? "ফ্রি (৳০)" : `৳ ${b.bdFeeTk.toLocaleString("bn-BD")}`}
+                        </td>
+                        <td className="py-3 px-4 font-mono font-bold text-right text-zinc-600 dark:text-zinc-300 whitespace-nowrap">
+                          {b.embassyFeeUsd === 0 ? "ফ্রি ($0)" : `$${b.embassyFeeUsd}`}
+                        </td>
+                        <td className="py-3 px-4 font-bold text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
+                          {b.timelineBn}
+                        </td>
+                        <td className="py-3 px-4 text-zinc-500 text-[11px]">{b.requiredDocsBn}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* ===================================================================== */}
+          {/* MODULE 7: PUBLIC DEMANDED SERVICES (e-TIN, Trade Licence, Apostille)  */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "public_demanded") && (
+            <div className="rounded-3xl border-2 border-purple-200 dark:border-purple-900/60 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+              <div className="border-b border-purple-100 dark:border-zinc-800 pb-4">
+                <span className="text-[11px] font-black uppercase text-purple-800 dark:text-purple-300 bg-purple-100 dark:bg-purple-950 px-3 py-0.5 rounded-full">
+                  💼 সর্বাধিক চাহিদাসম্পন্ন নাগরিক, ব্যবসা ও প্রবাসী সরকারি সেবা
+                </span>
+                <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-1">
+                  ই-টিন ও জিরো রিটার্ন (PSR), ট্রেড লাইসেন্স, ওয়ারিশ সনদ, ই-অ্যাপোস্টিল ও বিএমইটি গাইড
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {PUBLIC_DEMANDED_GOVT_SERVICES.map((srv) => (
+                  <div
+                    key={srv.id}
+                    className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/40 p-5 flex flex-col justify-between space-y-4"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-black uppercase bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 px-2.5 py-0.5 rounded-full">
+                          {srv.categoryBn}
+                        </span>
+                        <span className="text-[10px] font-bold text-zinc-500">হটলাইন: {srv.helpline}</span>
+                      </div>
+                      <h4 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
+                        {srv.titleBn}
+                      </h4>
+                      <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                        সরকারি ফি: {srv.govtFeeBn}
+                      </p>
+                      <ol className="space-y-1.5 list-decimal list-inside text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        {srv.stepsBn.map((st, i) => (
+                          <li key={i}>{st}</li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    <div className="pt-3 border-t border-zinc-200 dark:border-zinc-700 space-y-2 text-xs">
+                      <p className="text-[11px] text-zinc-500">
+                        <strong>প্রয়োজনীয় কাগজ:</strong> {srv.requiredDocsBn.join(", ")}
+                      </p>
+                      <a
+                        href={srv.portalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 w-full rounded-xl bg-purple-600 hover:bg-purple-700 text-white py-2 font-black transition-all"
+                      >
+                        <span>অফিশিয়াল পোর্টাল ({srv.portalName})</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ===================================================================== */}
+          {/* MODULE 8: CONSUMER RIGHTS (25% REWARD) & FREE LEGAL AID (dncrp)       */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "dncrp") && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              {/* DNCRP 25% Reward */}
+              <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4">
+                <div>
+                  <span className="text-xs font-black uppercase text-emerald-700 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
+                    ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ • হটলাইন ১৬১২১
+                  </span>
+                  <h4 className="font-black text-base text-zinc-900 dark:text-white mt-1.5">
+                    ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP) অভিযোগ ও জরিমানার ২৫% প্রাপ্তি
+                  </h4>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
+                    কোনো ব্যবসায়ী পণ্যের গায়ের অতিরিক্ত মূল্য নিলে, মেয়াদোত্তীর্ণ বা ভেজাল পণ্য দিলে অভিযোগ করুন—প্রমাণিত হলে জরিমানার ২৫% অভিযোগকারীকে সরাসরি প্রদান করা হয়।
+                  </p>
+                </div>
+
+                {CITIZEN_RIGHTS_SERVICES.filter((c) => c.id === "dncrp").map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 space-y-3 text-xs"
+                  >
+                    <h5 className="font-black text-zinc-900 dark:text-white">অভিযোগ করার প্রয়োজনীয় ধাপসমূহ:</h5>
+                    <ol className="space-y-1.5 list-decimal list-inside text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                      {item.stepsBn.map((st, i) => (
+                        <li key={i}>{st}</li>
+                      ))}
+                    </ol>
+                    <div className="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-700">
+                      <span>
+                        জাতীয় হটলাইন: <strong>{item.helpline}</strong>
+                      </span>
+                      <a
+                        href={item.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                      >
+                        <span>ডিএনসিআরপি পোর্টাল</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Legal Aid 16430 & ACC 106 */}
+              <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4">
+                <div>
+                  <span className="text-xs font-black uppercase text-blue-700 bg-blue-100 dark:bg-blue-950 px-2.5 py-0.5 rounded-full border border-blue-300 dark:border-blue-800">
+                    আইন ও বিচার বিভাগ • টোল-ফ্রি হেল্পলাইন ১৬৪৩০ ও দুদক ১০৬
+                  </span>
+                  <h4 className="font-black text-base text-zinc-900 dark:text-white mt-1.5">
+                    জাতীয় আইনগত সহায়তা সংস্থা (সরকারি খরচে বিনামূল্যে আইনজীবী ও মামলা পরিচালনা)
+                  </h4>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
+                    অসচ্ছল নাগরিক এবং নির্যাতিত নারী ও শিশুদের জন্য সরকারি খরচে আদালতে আইনজীবী নিয়োগ, পারিবারিক ও জমিজমা বিরোধ নিষ্পত্তির সম্পূর্ণ বিনামূল্যে সেবা।
+                  </p>
+                </div>
+
+                <div className="space-y-3 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-4 rounded-2xl border border-zinc-200 dark:border-zinc-700">
+                  <ol className="space-y-1.5 list-decimal list-inside text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    <li>
+                      টোল-ফ্রি জাতীয় হেল্পলাইন <strong>১৬৪৩০</strong> এ কল করে প্রাথমিক আইনি পরামর্শ নিন।
+                    </li>
+                    <li>
+                      প্রতিটি জেলা জজ আদালত ভবনে অবস্থিত <strong>&lsquo;জেলা লিগ্যাল এইড অফিসে&rsquo;</strong> NID সহ আবেদন করলে সরকারি খরচে উকিল নিয়োগ দেওয়া হয়।
+                    </li>
+                    <li>
+                      যেকোনো সরকারি অফিসে ঘুষ দাবি বা দুর্নীতির শিকার হলে দুর্নীতি দমন কমিশনের (দুদক) টোল-ফ্রি হটলাইন <strong>১০৬</strong>-এ কল করুন।
+                    </li>
+                    <li>
+                      নারী ও শিশু নির্যাতন প্রতিরোধে ২৪ ঘণ্টা সরকারি সহায়তা পেতে কল করুন <strong>১০৯</strong> নম্বরে।
+                    </li>
+                  </ol>
+                  <div className="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-700">
+                    <span>
+                      টোল-ফ্রি হেল্পলাইন: <strong>১৬৪৩০ / ১০৬ / ১০৯</strong>
+                    </span>
+                    <a
+                      href="https://legalaid.gov.bd"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                    >
+                      <span>লিগ্যাল এইড ওয়েবসাইট</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
