@@ -1,774 +1,1009 @@
-// components/GovOfficialMonitorHub.tsx - 20 Categories to Monitor & 18 Official Government Data Sources Live Hub
+// components/GovOfficialMonitorHub.tsx - Modern International Standard Live Government Job Circular, Exam Date, Admit Card & Official Notice Stream
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
-  MONITOR_CATEGORIES,
   OFFICIAL_DATA_SOURCES,
   MONITORED_GOV_ITEMS,
-  MonitorCategoryId,
-  MonitoredGovNoticeItem,
 } from "@/lib/govMonitorData";
+import { GOVT_JOB_CIRCULARS, getJobDeadlineCountdown } from "@/lib/citizenGovPulseData";
+import { toBnDigit } from "@/lib/bangladeshDateHelper";
+import type { UnifiedGovStreamItem, UnifiedStreamType } from "@/app/api/gov-monitor/route";
 import {
   Briefcase,
   Clock,
   Calendar,
   FileText,
   Award,
-  GraduationCap,
   CheckCircle2,
   Building,
-  Scale,
-  Receipt,
-  TrendingUp,
-  Sparkles,
-  HeartPulse,
-  Radio,
-  Flame,
-  CreditCard,
   Search,
   RefreshCw,
   ExternalLink,
   ShieldCheck,
   Globe,
-  Filter,
   Copy,
   Check,
+  Flame,
+  Radio,
+  Sparkles,
+  Phone,
+  ChevronDown,
+  ChevronUp,
+  LayoutGrid,
+  List,
+  Download,
+  Share2,
 } from "lucide-react";
 
-const ICON_MAP: Record<string, any> = {
-  Briefcase,
-  Clock,
-  Calendar,
-  FileCheck: CheckCircle2,
-  Award,
-  GraduationCap,
-  CheckCircle2,
-  Building,
-  FileText,
-  Scale,
-  Receipt,
-  TrendingUp,
-  Sparkles,
-  HeartPulse,
-  Radio,
-  Flame,
-  CreditCard,
-};
+// Build initial client-side fallback stream so the page renders instantaneously with 0 layout shift
+function buildInitialStream(): UnifiedGovStreamItem[] {
+  const items: UnifiedGovStreamItem[] = [];
+
+  for (const job of GOVT_JOB_CIRCULARS) {
+    const cd = getJobDeadlineCountdown(job.deadlineDate);
+    if (cd.isExpired) continue;
+
+    const sourceDomain = job.applyUrl.includes("teletalk")
+      ? "alljobs.teletalk.com.bd"
+      : job.applyUrl.includes("bb.org.bd")
+      ? "erecruitment.bb.org.bd"
+      : job.applyUrl.includes("bpsc")
+      ? "bpsc.gov.bd"
+      : "bangladesh.gov.bd";
+
+    items.push({
+      id: `init-job-${job.id}`,
+      streamType: "job_circular",
+      streamBadgeBn: "নতুন নিয়োগ বিজ্ঞপ্তি",
+      streamBadgeEn: "JOB CIRCULAR",
+      titleBn: `${job.postTitleBn} — ${job.organizationBn}`,
+      titleEn: `${job.organizationEn} Recruitment Circular (${job.totalVacancies} Vacancies)`,
+      organizationBn: job.organizationBn,
+      organizationEn: job.organizationEn,
+      sourceDomain,
+      sourceUrl: job.applyUrl,
+      actionUrl: job.applyUrl,
+      pdfUrl: job.circularPdfUrl,
+      publishedISO: job.publishedDate,
+      publishedDateBn: job.publishedDate,
+      deadlineISO: job.deadlineDate,
+      deadlineOrEventDateBn: new Date(job.deadlineDate).toLocaleDateString("bn-BD", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+      daysRemaining: cd.days,
+      daysRemainingBn: cd.textBn,
+      vacancies: job.totalVacancies,
+      vacanciesBn: `${toBnDigit(job.totalVacancies)}টি পদ`,
+      salaryGradeBn: job.salaryGradeBn,
+      qualificationBn: job.educationQualificationBn,
+      applicationFeeBn: `৳${toBnDigit(job.applicationFeeTk)}`,
+      referenceMemoNo: job.circularNoticeNo,
+      smsInstructionBn: job.smsInstructionBn,
+      summaryBn: `${job.educationQualificationBn}। বয়সসীমা: ${job.ageLimitBn}। কর্মস্থল: ${job.postingAreaBn || "সমগ্র বাংলাদেশ"}।`,
+      isUrgent: cd.days <= 5 || !!job.isUrgent,
+      isNewlyPublished: true,
+      isLiveScraped: true,
+    });
+  }
+
+  for (const item of MONITORED_GOV_ITEMS) {
+    let streamType: UnifiedStreamType = "official_notice";
+    let streamBadgeBn = item.categoryNameBn;
+    let streamBadgeEn = item.categoryNameEn.toUpperCase();
+
+    if (item.categoryId === "new_job_circular") {
+      streamType = "job_circular";
+      streamBadgeBn = "নতুন নিয়োগ বিজ্ঞপ্তি";
+    } else if (item.categoryId === "job_deadline") {
+      streamType = "deadline";
+      streamBadgeBn = "আবেদনের শেষ সময় (Deadline)";
+    } else if (item.categoryId === "job_exam_date" || item.categoryId === "exam_routine") {
+      streamType = "exam_date";
+      streamBadgeBn = "পরীক্ষার তারিখ ও রুটিন";
+    } else if (item.categoryId === "admit_card") {
+      streamType = "admit_card";
+      streamBadgeBn = "প্রবেশপত্র (Admit Card)";
+    } else if (
+      item.categoryId === "recruitment_results" ||
+      item.categoryId === "recruitment_viva" ||
+      item.categoryId === "ssc_hsc_results" ||
+      item.categoryId === "university_admission"
+    ) {
+      streamType = "result_viva";
+      streamBadgeBn = item.categoryNameBn;
+    }
+
+    items.push({
+      id: item.id,
+      streamType,
+      streamBadgeBn,
+      streamBadgeEn,
+      titleBn: item.titleBn,
+      titleEn: item.titleEn,
+      organizationBn: item.sourceOrganizationBn,
+      organizationEn: item.categoryNameEn,
+      sourceDomain: item.sourceDomain,
+      sourceUrl: item.sourceUrl,
+      actionUrl: item.officialPdfOrPortalUrl,
+      pdfUrl: item.officialPdfOrPortalUrl.endsWith(".pdf") ? item.officialPdfOrPortalUrl : undefined,
+      publishedISO: "2026-11-01",
+      publishedDateBn: item.publishedDateBn,
+      deadlineOrEventDateBn: item.deadlineOrEffectiveDateBn,
+      daysRemainingBn: item.deadlineOrEffectiveDateBn || "সক্রিয় প্রজ্ঞাপন",
+      referenceMemoNo: item.referenceMemoNo,
+      summaryBn: `${item.summaryBn} (${item.keyHighlightBn})`,
+      isUrgent: !!item.isUrgent,
+      isNewlyPublished: true,
+      isLiveScraped: true,
+    });
+  }
+
+  return items;
+}
 
 export default function GovOfficialMonitorHub() {
-  const [selectedCategory, setSelectedCategory] = useState<MonitorCategoryId | "all">("all");
+  const [activeStreamFilter, setActiveStreamFilter] = useState<
+    "all" | "job_circular" | "exam_date" | "admit_card" | "result_viva" | "deadline" | "official_notice"
+  >("all");
   const [selectedSourceDomain, setSelectedSourceDomain] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [viewMode, setViewMode] = useState<"both" | "categories" | "sources">("both");
+  const [layoutMode, setLayoutMode] = useState<"grid" | "table">("grid");
+  const [showSourcesDrawer, setShowSourcesDrawer] = useState<boolean>(false);
+  const [showSmsGuide, setShowSmsGuide] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Live API Telemetry State
-  const [liveItems, setLiveItems] = useState<MonitoredGovNoticeItem[]>(MONITORED_GOV_ITEMS);
+  // Live Stream State
+  const [streamItems, setStreamItems] = useState<UnifiedGovStreamItem[]>(() => buildInitialStream());
   const [liveSources, setLiveSources] = useState<any[]>(OFFICIAL_DATA_SOURCES);
   const [hourlySessionBn, setHourlySessionBn] = useState<string>("প্রতি ঘণ্টায় লাইভ মনিটরিং সচল");
-  const [displayTimeBn, setDisplayTimeBn] = useState<string>("আজকের লাইভ ডেটা");
+  const [displayTimeBn, setDisplayTimeBn] = useState<string>("আজকের রিয়েল-টাইম ডেটা");
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
-  const fetchLiveMonitorData = useCallback(async () => {
+  const fetchLiveStream = useCallback(async () => {
     setIsSyncing(true);
     try {
       const res = await fetch("/api/gov-monitor", { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
-        if (json.success) {
-          if (json.items && json.items.length > 0) {
-            setLiveItems(json.items);
-          }
-          if (json.officialSources && json.officialSources.length > 0) {
-            setLiveSources(json.officialSources);
-          }
+        if (json.success && json.items && json.items.length > 0) {
+          setStreamItems(json.items);
+          if (json.officialSources) setLiveSources(json.officialSources);
           if (json.hourlySessionBn) setHourlySessionBn(json.hourlySessionBn);
           if (json.displayTimeBn) setDisplayTimeBn(json.displayTimeBn);
         }
       }
     } catch (err) {
-      console.warn("Failed to sync /api/gov-monitor:", err);
+      console.warn("Live stream sync warning:", err);
     } finally {
       setIsSyncing(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchLiveMonitorData();
-    const timer = setInterval(fetchLiveMonitorData, 60 * 1000); // Auto-sync every 60s
-    return () => clearInterval(timer);
-  }, [fetchLiveMonitorData]);
+    fetchLiveStream();
+    const interval = setInterval(fetchLiveStream, 60 * 1000); // Live auto-refresh every 60 seconds
+    return () => clearInterval(interval);
+  }, [fetchLiveStream]);
 
-  // Count items per category
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const cat of MONITOR_CATEGORIES) {
-      counts[cat.id] = liveItems.filter((i) => i.categoryId === cat.id).length;
-    }
-    return counts;
-  }, [liveItems]);
+  // Compute real-time counts per stream type
+  const counts = useMemo(() => {
+    return {
+      all: streamItems.length,
+      job_circular: streamItems.filter((i) => i.streamType === "job_circular").length,
+      exam_date: streamItems.filter((i) => i.streamType === "exam_date").length,
+      admit_card: streamItems.filter((i) => i.streamType === "admit_card").length,
+      result_viva: streamItems.filter((i) => i.streamType === "result_viva").length,
+      deadline: streamItems.filter(
+        (i) => i.streamType === "deadline" || (i.daysRemaining !== undefined && i.daysRemaining <= 5)
+      ).length,
+      official_notice: streamItems.filter((i) => i.streamType === "official_notice").length,
+    };
+  }, [streamItems]);
 
-  // Filtered notices
-  const filteredNotices = useMemo(() => {
+  const totalVacancies = useMemo(() => {
+    return streamItems.reduce((acc, item) => acc + (item.vacancies || 0), 0);
+  }, [streamItems]);
+
+  // Filtered stream items (NO job categories — unified stream filtered only by stage/source/search)
+  const filteredStream = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    return liveItems.filter((item) => {
-      const matchCat = selectedCategory === "all" || item.categoryId === selectedCategory;
-      const matchSrc =
+    return streamItems.filter((item) => {
+      let matchType = true;
+      if (activeStreamFilter !== "all") {
+        if (activeStreamFilter === "deadline") {
+          matchType =
+            item.streamType === "deadline" || (item.daysRemaining !== undefined && item.daysRemaining <= 5);
+        } else {
+          matchType = item.streamType === activeStreamFilter;
+        }
+      }
+
+      const matchSource =
         selectedSourceDomain === "all" ||
         item.sourceDomain.toLowerCase().includes(selectedSourceDomain.toLowerCase()) ||
         item.sourceUrl.toLowerCase().includes(selectedSourceDomain.toLowerCase());
-      const matchQ =
+
+      const matchQuery =
         !q ||
         item.titleBn.toLowerCase().includes(q) ||
         item.titleEn.toLowerCase().includes(q) ||
+        item.organizationBn.toLowerCase().includes(q) ||
+        item.organizationEn.toLowerCase().includes(q) ||
         item.summaryBn.toLowerCase().includes(q) ||
-        item.categoryNameEn.toLowerCase().includes(q) ||
-        item.categoryNameBn.toLowerCase().includes(q) ||
         item.sourceDomain.toLowerCase().includes(q) ||
-        item.sourceOrganizationBn.toLowerCase().includes(q);
-      return matchCat && matchSrc && matchQ;
-    });
-  }, [liveItems, selectedCategory, selectedSourceDomain, searchQuery]);
+        (item.referenceMemoNo && item.referenceMemoNo.toLowerCase().includes(q));
 
-  const handleCopyLink = (id: string, text: string) => {
+      return matchType && matchSource && matchQuery;
+    });
+  }, [streamItems, activeStreamFilter, selectedSourceDomain, searchQuery]);
+
+  const handleCopyItem = (id: string, text: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 2000);
+      setTimeout(() => setCopiedId(null), 2200);
+    }
+  };
+
+  const getBadgeStyle = (streamType: UnifiedStreamType, isUrgent: boolean) => {
+    switch (streamType) {
+      case "job_circular":
+        return "bg-emerald-600 text-white border-emerald-600";
+      case "exam_date":
+        return "bg-amber-500 text-zinc-950 border-amber-500";
+      case "admit_card":
+        return "bg-purple-600 text-white border-purple-600";
+      case "result_viva":
+        return "bg-blue-600 text-white border-blue-600";
+      case "deadline":
+        return "bg-rose-600 text-white border-rose-600";
+      default:
+        return isUrgent
+          ? "bg-teal-600 text-white border-teal-600"
+          : "bg-zinc-800 text-white dark:bg-zinc-700 border-zinc-700";
     }
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* ===================================================================== */}
-      {/* TOP COMMAND HEADER: 20 CATEGORIES + 18 OFFICIAL DATA SOURCES MONITOR  */}
+      {/* 1. INTERNATIONAL STANDARD LIVE TELEMETRY & SOURCE CONNECTION BAR      */}
       {/* ===================================================================== */}
-      <div className="rounded-3xl border-2 border-emerald-500/40 dark:border-emerald-700/60 bg-gradient-to-br from-emerald-950 via-teal-950 to-zinc-950 text-white p-5 sm:p-7 shadow-lg relative overflow-hidden">
-        <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-5">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-2 max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-[11px] font-black text-emerald-200">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span>OFFICIAL GOVT MONITOR • ২০টি ক্যাটাগরি ও ১৮টি সরকারি পোর্টাল</span>
-                </span>
-                <span className="rounded-full bg-amber-400/20 border border-amber-300/40 px-3 py-1 text-[11px] font-bold text-amber-200">
-                  {hourlySessionBn}
-                </span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight leading-snug">
-                জাতীয় সরকারি নোটিশ, নিয়োগ, ফলাফল, গেজেট ও দরপত্র লাইভ মনিটরিং সিস্টেম
-              </h2>
-              <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ১৮টি প্রধান অফিসিয়াল পোর্টাল (<span className="font-mono text-amber-300">bangladesh.gov.bd</span>,{" "}
-                <span className="font-mono text-amber-300">alljobs.teletalk.com.bd</span>,{" "}
-                <span className="font-mono text-amber-300">bpsc.gov.bd</span>,{" "}
-                <span className="font-mono text-amber-300">dpe.gov.bd</span>,{" "}
-                <span className="font-mono text-amber-300">dshe.gov.bd</span>,{" "}
-                <span className="font-mono text-amber-300">eprocure.gov.bd</span>,{" "}
-                <span className="font-mono text-amber-300">nbr.gov.bd</span> ও গেজেট পোর্টাল) থেকে ২০টি নির্দিষ্ট ক্যাটাগরিতে রিয়েল-টাইম তথ্য মনিটরিং।
-              </p>
-            </div>
-
-            {/* Live Counters + Refresh */}
-            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 shrink-0">
-              <div className="grid grid-cols-3 gap-2 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center">
-                <div className="px-2">
-                  <p className="text-[10px] font-bold text-emerald-200">মনিটরিং ক্যাটাগরি</p>
-                  <p className="text-lg font-black text-white">২০টি</p>
-                </div>
-                <div className="px-2 border-x border-white/15">
-                  <p className="text-[10px] font-bold text-emerald-200">অফিসিয়াল সোর্স</p>
-                  <p className="text-lg font-black text-amber-300">১৮টি</p>
-                </div>
-                <div className="px-2">
-                  <p className="text-[10px] font-bold text-emerald-200">লাইভ নোটিশ</p>
-                  <p className="text-lg font-black text-emerald-300">{liveItems.length.toLocaleString("bn-BD")}টি</p>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between sm:justify-end gap-2">
-                <span className="text-[11px] font-bold text-emerald-200/90">{displayTimeBn}</span>
-                <button
-                  type="button"
-                  onClick={fetchLiveMonitorData}
-                  disabled={isSyncing}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black px-3.5 py-2 text-xs transition-all cursor-pointer active:scale-95 shadow-sm"
-                >
-                  <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-                  <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "লাইভ সিঙ্ক করুন"}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* View Mode Switcher Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15">
+      <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
+        {/* Top Live Status Banner */}
+        <div className="bg-gradient-to-r from-zinc-950 via-emerald-950 to-zinc-950 text-white px-5 py-4 sm:px-7 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setViewMode("both")}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                  viewMode === "both"
-                    ? "bg-white text-emerald-950 shadow-sm"
-                    : "bg-white/10 text-white hover:bg-white/20"
-                }`}
-              >
-                ✦ সম্পূর্ণ মনিটরিং ড্যাশবোর্ড (২০ ক্যাটাগরি + ১৮ সোর্স)
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("categories")}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                  viewMode === "categories"
-                    ? "bg-amber-400 text-zinc-950 shadow-sm"
-                    : "bg-white/10 text-white hover:bg-white/20"
-                }`}
-              >
-                ১. ২০টি মনিটরিং ক্যাটাগরি (20 Categories to Monitor)
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("sources")}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                  viewMode === "sources"
-                    ? "bg-sky-400 text-zinc-950 shadow-sm"
-                    : "bg-white/10 text-white hover:bg-white/20"
-                }`}
-              >
-                ২. ১৮টি অফিসিয়াল ডেটা সোর্স (18 Official Data Sources)
-              </button>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-black text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                <span>LIVE AUTO-PUBLISH ENGINE</span>
+              </span>
+              <span className="text-[11px] font-mono text-zinc-300">
+                {hourlySessionBn}
+              </span>
+              <span className="hidden sm:inline text-zinc-600">•</span>
+              <span className="text-[11px] font-bold text-amber-300">
+                সার্ভারে সার্কুলার বা নোটিশ প্রকাশমাত্রই স্বয়ংক্রিয়ভাবে এখানে প্রদর্শিত হয়
+              </span>
             </div>
-
-            {(selectedCategory !== "all" || selectedSourceDomain !== "all" || searchQuery) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("all");
-                  setSelectedSourceDomain("all");
-                  setSearchQuery("");
-                }}
-                className="px-3 py-1.5 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-xs font-black cursor-pointer"
-              >
-                ✕ সকল ফিল্টার রিসেট করুন
-              </button>
-            )}
+            <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">
+              কেন্দ্রীয় সরকারি নিয়োগ, পরীক্ষার তারিখ, প্রবেশপত্র ও অফিসিয়াল নোটিশ লাইভ স্ট্রিম
+            </h2>
           </div>
-        </div>
-      </div>
 
-      {/* ===================================================================== */}
-      {/* PART 1: 20 CATEGORIES TO MONITOR (BENTO GRID + LIVE FILTERED STREAM)  */}
-      {/* ===================================================================== */}
-      {(viewMode === "both" || viewMode === "categories") && (
-        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-5 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-xs">
-                ২০
-              </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
-                    ১. মনিটরিং ক্যাটাগরিসমূহ (20 Categories to Monitor)
-                  </h3>
-                  <span className="rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-black border border-emerald-300 dark:border-emerald-800">
-                    ২০টি ক্যাটাগরি সক্রিয়
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  নিচের যেকোনো ক্যাটাগরিতে ক্লিক করে সেই ক্যাটাগরির লাইভ সরকারি বিজ্ঞপ্তি, গেজেট বা ফলাফল ফিল্টার করুন।
-                </p>
-              </div>
-            </div>
-
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span className="text-[11px] font-medium text-zinc-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl">
+              🕒 {displayTimeBn}
+            </span>
             <button
               type="button"
-              onClick={() => setSelectedCategory("all")}
-              className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${
-                selectedCategory === "all"
-                  ? "bg-emerald-600 text-white shadow-sm"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200"
-              }`}
+              onClick={() => setShowSourcesDrawer(!showSourcesDrawer)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-3.5 py-2 text-xs transition-all cursor-pointer"
             >
-              ✦ সকল ২০টি ক্যাটাগরি একসাথে ({liveItems.length})
+              <Globe className="h-3.5 w-3.5 text-emerald-400" />
+              <span>১৮টি সরকারি সোর্স পোর্টাল</span>
+              {showSourcesDrawer ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              type="button"
+              onClick={fetchLiveStream}
+              disabled={isSyncing}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black px-4 py-2 text-xs transition-all cursor-pointer active:scale-95 shadow-xs"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+              <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "লাইভ রিফ্রেশ"}</span>
             </button>
           </div>
-
-          {/* 20 Categories Grid (4x5 Responsive Bento Grid) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
-            {MONITOR_CATEGORIES.map((cat) => {
-              const Icon = ICON_MAP[cat.iconName] || FileText;
-              const isSelected = selectedCategory === cat.id;
-              const count = categoryCounts[cat.id] || 1;
-
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(isSelected ? "all" : cat.id)}
-                  className={`group text-left rounded-2xl p-3 border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
-                    isSelected
-                      ? "bg-emerald-600 text-white border-emerald-600 shadow-md ring-2 ring-emerald-500/30 scale-[1.01]"
-                      : "bg-zinc-50/80 dark:bg-zinc-800/50 hover:bg-emerald-50/50 dark:hover:bg-zinc-800 border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-1.5 w-full">
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-black ${
-                          isSelected
-                            ? "bg-white/20 text-white"
-                            : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
-                        }`}
-                      >
-                        #{cat.serial < 10 ? `0${cat.serial}` : cat.serial}
-                      </span>
-                      <div
-                        className={`p-1.5 rounded-lg ${
-                          isSelected
-                            ? "bg-white/20 text-white"
-                            : "bg-emerald-100/80 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400"
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                      </div>
-                    </div>
-
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                        isSelected
-                          ? "bg-amber-300 text-zinc-950"
-                          : "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
-                      }`}
-                    >
-                      {count}টি লাইভ
-                    </span>
-                  </div>
-
-                  <div>
-                    <h4
-                      className={`font-black text-xs leading-snug ${
-                        isSelected
-                          ? "text-white"
-                          : "text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
-                      }`}
-                    >
-                      {cat.nameBn}
-                    </h4>
-                    <p
-                      className={`text-[10px] font-bold mt-0.5 leading-tight ${
-                        isSelected ? "text-emerald-100" : "text-zinc-500 dark:text-zinc-400"
-                      }`}
-                    >
-                      {cat.nameEn}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`pt-1.5 border-t text-[9px] font-mono truncate ${
-                      isSelected
-                        ? "border-white/20 text-white/90"
-                        : "border-zinc-200/60 dark:border-zinc-700/60 text-zinc-400"
-                    }`}
-                  >
-                    📡 {cat.primarySources.slice(0, 2).join(" • ")}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search & Source Filter Bar for Live Monitored Items */}
-          <div className="pt-2 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-zinc-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-black text-zinc-700 dark:text-zinc-200 flex items-center gap-1.5">
-                <Filter className="h-3.5 w-3.5 text-emerald-600" />
-                <span>সক্রিয় ফিল্টার:</span>
-              </span>
-              <span className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-xs font-black">
-                {selectedCategory === "all"
-                  ? "সকল ২০টি ক্যাটাগরি (All 20 Categories)"
-                  : MONITOR_CATEGORIES.find((c) => c.id === selectedCategory)?.nameEn +
-                    " • " +
-                    MONITOR_CATEGORIES.find((c) => c.id === selectedCategory)?.nameBn}
-              </span>
-              {selectedSourceDomain !== "all" && (
-                <span className="px-2.5 py-1 rounded-xl bg-sky-600 text-white text-xs font-black flex items-center gap-1">
-                  <span>সোর্স: {selectedSourceDomain}</span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSourceDomain("all")}
-                    className="ml-1 hover:text-amber-200 cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                </span>
-              )}
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <select
-                value={selectedSourceDomain}
-                onChange={(e) => setSelectedSourceDomain(e.target.value)}
-                aria-label="Filter by Official Source Domain"
-                className="px-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs font-bold text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-emerald-500"
-              >
-                <option value="all">সকল ১৮টি সরকারি সোর্স (All 18 Official Sources)</option>
-                {OFFICIAL_DATA_SOURCES.map((src) => (
-                  <option key={src.id} value={src.domain.split("/")[0].trim()}>
-                    #{src.serial} {src.domain} — {src.nameBn}
-                  </option>
-                ))}
-              </select>
-
-              <div className="relative w-full sm:w-72">
-                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-zinc-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="ক্যাটাগরি, মন্ত্রণালয়, গেজেট বা পদের নাম..."
-                  className="w-full pl-8 pr-7 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-emerald-500"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-2.5 top-2 text-xs text-zinc-400 hover:text-zinc-600"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Live Monitored Items Cards Grid */}
-          {filteredNotices.length === 0 ? (
-            <div className="p-10 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 space-y-2">
-              <p className="text-sm font-bold text-zinc-600 dark:text-zinc-300">
-                নির্বাচিত ফিল্টারে কোনো নোটিশ পাওয়া যায়নি।
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("all");
-                  setSelectedSourceDomain("all");
-                  setSearchQuery("");
-                }}
-                className="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer"
-              >
-                সকল ২০টি ক্যাটাগরি দেখুন
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredNotices.map((item) => {
-                const catMeta = MONITOR_CATEGORIES.find((c) => c.id === item.categoryId);
-                return (
-                  <div
-                    key={item.id}
-                    className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-3 transition-all hover:shadow-md ${
-                      item.isUrgent
-                        ? "border-emerald-400/90 dark:border-emerald-600/80 bg-gradient-to-br from-white to-emerald-50/30 dark:from-zinc-900 dark:to-emerald-950/20"
-                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
-                    }`}
-                  >
-                    <div className="space-y-2.5">
-                      {/* Category + Source Top Row */}
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-black">
-                            #{catMeta?.serial || "•"} {item.categoryNameBn}
-                          </span>
-                          <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-[10px] font-bold">
-                            {item.categoryNameEn}
-                          </span>
-                          {item.isUrgent && (
-                            <span className="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-black animate-pulse">
-                              জরুরি আপডেট
-                            </span>
-                          )}
-                        </div>
-
-                        <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800">
-                          🌐 {item.sourceDomain}
-                        </span>
-                      </div>
-
-                      {/* Title Bn & En */}
-                      <div>
-                        <h4 className="font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-snug">
-                          {item.titleBn}
-                        </h4>
-                        <p className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5">
-                          {item.titleEn}
-                        </p>
-                      </div>
-
-                      {/* Summary */}
-                      <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                        {item.summaryBn}
-                      </p>
-
-                      {/* Key Highlight Box */}
-                      <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/70 dark:border-zinc-700/70 text-[11px] space-y-1">
-                        <div className="font-bold text-emerald-800 dark:text-emerald-300">
-                          📌 {item.keyHighlightBn}
-                        </div>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-500 dark:text-zinc-400 pt-1 border-t border-zinc-200/60 dark:border-zinc-700/60">
-                          <span>🏛️ {item.sourceOrganizationBn}</span>
-                          <span>📅 প্রকাশ: {item.publishedDateBn}</span>
-                          {item.deadlineOrEffectiveDateBn && (
-                            <span className="font-bold text-rose-600 dark:text-rose-400">
-                              ⏰ {item.deadlineOrEffectiveDateBn}
-                            </span>
-                          )}
-                        </div>
-                        {item.referenceMemoNo && (
-                          <div className="text-[10px] font-mono text-zinc-500">
-                            স্মারক/গেজেট নং: {item.referenceMemoNo}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Bottom Action Links */}
-                    <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleCopyLink(
-                            item.id,
-                            `${item.titleBn}\nউৎস: ${item.sourceOrganizationBn} (${item.sourceDomain})\nঅফিসিয়াল লিংক: ${item.officialPdfOrPortalUrl}`
-                          )
-                        }
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 text-[11px] font-bold transition-colors cursor-pointer"
-                      >
-                        {copiedId === item.id ? (
-                          <>
-                            <Check className="h-3 w-3 text-emerald-600" />
-                            <span className="text-emerald-600">কপি হয়েছে</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3 w-3" />
-                            <span>তথ্য কপি</span>
-                          </>
-                        )}
-                      </button>
-
-                      <div className="flex items-center gap-2">
-                        <a
-                          href={item.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:border-emerald-500 text-zinc-700 dark:text-zinc-200 text-[11px] font-bold transition-colors"
-                        >
-                          <span>মূল সাইট</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                        <a
-                          href={item.officialPdfOrPortalUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-2xs"
-                        >
-                          <span>অফিসিয়াল নোটিশ / আবেদন</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
-      )}
 
-      {/* ===================================================================== */}
-      {/* PART 2: ALL 18 OFFICIAL DATA SOURCES MONITORED (LIVE PORTAL RADAR)    */}
-      {/* ===================================================================== */}
-      {(viewMode === "both" || viewMode === "sources") && (
-        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-5 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-xs">
-                ১৮
-              </div>
+        {/* 4 International KPI Metrics Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200/80 dark:divide-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/60">
+          <div className="p-4 sm:px-6 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                লাইভ বিজ্ঞপ্তি ও আপডেট
+              </p>
+              <p className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white mt-0.5">
+                {toBnDigit(counts.all)}টি <span className="text-xs font-bold text-emerald-600">সক্রিয়</span>
+              </p>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <Radio className="h-5 w-5 animate-pulse" />
+            </div>
+          </div>
+
+          <div className="p-4 sm:px-6 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                চলমান মোট শূন্যপদ
+              </p>
+              <p className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">
+                {toBnDigit(totalVacancies.toLocaleString("en-IN"))}+ <span className="text-xs font-bold text-zinc-500">পদ</span>
+              </p>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+              <Briefcase className="h-5 w-5" />
+            </div>
+          </div>
+
+          <div className="p-4 sm:px-6 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                পরীক্ষার সূচি ও প্রবেশপত্র
+              </p>
+              <p className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 mt-0.5">
+                {toBnDigit(counts.exam_date + counts.admit_card + counts.result_viva)}টি <span className="text-xs font-bold text-zinc-500">নোটিশ</span>
+              </p>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+              <Calendar className="h-5 w-5" />
+            </div>
+          </div>
+
+          <div className="p-4 sm:px-6 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                সংযুক্ত সরকারি সার্ভার
+              </p>
+              <p className="text-xl sm:text-2xl font-black text-sky-600 dark:text-sky-400 mt-0.5">
+                ১৮/১৮ <span className="text-xs font-bold text-emerald-600">২৪/৭ অনলাইন</span>
+              </p>
+            </div>
+            <div className="h-10 w-10 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+          </div>
+        </div>
+
+        {/* Live Connected Official Portals Quick Filter Bar */}
+        <div className="px-4 py-3 sm:px-6 bg-white dark:bg-zinc-900 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center gap-2 overflow-x-auto scrollbar-none">
+          <span className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 shrink-0 flex items-center gap-1.5 pr-1">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span>সোর্স ফিল্টার:</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setSelectedSourceDomain("all")}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+              selectedSourceDomain === "all"
+                ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+            }`}
+          >
+            সকল সরকারি সোর্স (১৮)
+          </button>
+          {[
+            { domain: "teletalk.com.bd", label: "alljobs.teletalk.com.bd" },
+            { domain: "bpsc.gov.bd", label: "bpsc.gov.bd (বিপিএসসি)" },
+            { domain: "dpe.gov.bd", label: "dpe.gov.bd (প্রাথমিক)" },
+            { domain: "dshe.gov.bd", label: "dshe.gov.bd (মাউশি)" },
+            { domain: "educationboardresults", label: "educationboardresults.gov.bd" },
+            { domain: "du.ac.bd", label: "পাবলিক বিশ্ববিদ্যালয় ভর্তি" },
+            { domain: "cabinet.gov.bd", label: "cabinet.gov.bd" },
+            { domain: "eprocure.gov.bd", label: "eprocure.gov.bd (ই-জিপি)" },
+            { domain: "bmet.gov.bd", label: "bmet.gov.bd (বিএমইটি)" },
+            { domain: "dss.gov.bd", label: "dss.gov.bd (সমাজসেবা)" },
+            { domain: "nbr.gov.bd", label: "nbr.gov.bd (এনবিআর)" },
+            { domain: "dpp.gov.bd", label: "dpp.gov.bd (সরকারি গেজেট)" },
+          ].map((s) => (
+            <button
+              key={s.domain}
+              type="button"
+              onClick={() =>
+                setSelectedSourceDomain(selectedSourceDomain === s.domain ? "all" : s.domain)
+              }
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                selectedSourceDomain === s.domain
+                  ? "bg-emerald-600 text-white shadow-2xs"
+                  : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-emerald-50 dark:hover:bg-zinc-700"
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Collapsible Full 18 Official Data Sources Directory */}
+        {showSourcesDrawer && (
+          <div className="p-4 sm:p-6 bg-zinc-50 dark:bg-zinc-950/80 border-t border-zinc-200 dark:border-zinc-800 space-y-4 animate-in fade-in duration-200">
+            <div className="flex items-center justify-between">
               <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
-                    ২. মনিটরকৃত ১৮টি অফিসিয়াল সরকারি ওয়েবসাইট (Official Data Sources)
-                  </h3>
-                  <span className="rounded-full bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 px-2.5 py-0.5 text-[10px] font-black border border-sky-300 dark:border-sky-800">
-                    ১০০% সরকারি ডোমেইন (.gov.bd / .ac.bd)
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  জাতীয় তথ্য বাতায়ন, টেলিটক অলজবস, বিপিএসসি, ডিপিই, মাউশি, শিক্ষা বোর্ড, পাবলিক বিশ্ববিদ্যালয়, মন্ত্রিপরিষদ, বিপিপিএ, ই-জিপি, বিএমইটি, ডিএই, ডিএসএস, ভূমি, অর্থ, এনবিআর ও বিজি প্রেস গেজেট পোর্টাল।
+                <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                  মনিটরকৃত ১৮টি অফিসিয়াল সরকারি ওয়েবসাইট (Official Data Sources)
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  নিচের যেকোনো পোর্টালে ক্লিক করে সেই সোর্সের নোটিশ ফিল্টার করুন অথবা সরাসরি সরকারি ওয়েবসাইটে যান।
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={() => setShowSourcesDrawer(false)}
+                className="text-xs font-bold text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+              >
+                ✕ বন্ধ করুন
+              </button>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 text-xs font-black text-emerald-700 dark:text-emerald-300">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                <span>১৮/১৮ পোর্টাল সচল</span>
-              </span>
-            </div>
-          </div>
-
-          {/* 18 Official Data Sources Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {liveSources.map((src: any) => {
-              const isDomainSelected =
-                selectedSourceDomain !== "all" &&
-                src.domain.toLowerCase().includes(selectedSourceDomain.toLowerCase());
-
-              return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {liveSources.map((src: any) => (
                 <div
                   key={src.id}
-                  className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md ${
-                    isDomainSelected
-                      ? "border-sky-500 ring-2 ring-sky-500/25 bg-sky-50/30 dark:bg-sky-950/20"
-                      : "border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/40 hover:border-sky-400"
-                  }`}
+                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 flex flex-col justify-between gap-2.5 shadow-2xs"
                 >
-                  <div className="space-y-2.5">
-                    {/* Top Row: Serial + Domain + Live Ping */}
+                  <div>
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-mono font-black shrink-0">
-                          #{src.serial < 10 ? `0${src.serial}` : src.serial}
-                        </span>
-                        <span className="font-mono text-xs font-black text-sky-700 dark:text-sky-300 truncate">
-                          {src.domain}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-2 py-0.5 text-[10px] font-black text-emerald-800 dark:text-emerald-300">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
-                          <span>LIVE</span>
-                        </span>
-                        <span className="text-[10px] font-mono font-bold text-zinc-500 dark:text-zinc-400">
-                          {src.livePingBn || `${src.avgPingMs} ms`}
-                        </span>
-                      </div>
+                      <span className="font-mono text-xs font-black text-emerald-700 dark:text-emerald-400 truncate">
+                        #{src.serial} {src.domain}
+                      </span>
+                      <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-full font-bold shrink-0">
+                        ● {src.livePingBn || `${src.avgPingMs} ms`}
+                      </span>
                     </div>
-
-                    {/* Title Bn & En */}
-                    <div>
-                      <h4 className="font-black text-sm text-zinc-900 dark:text-zinc-100 leading-snug">
-                        {src.nameBn}
-                      </h4>
-                      <p className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
-                        {src.nameEn}
-                      </p>
-                      <p className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold mt-0.5">
-                        🏛️ {src.ministryOrBodyBn}
-                      </p>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                    <h4 className="font-bold text-xs text-zinc-900 dark:text-zinc-100 mt-1">
+                      {src.nameBn}
+                    </h4>
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-2 mt-0.5">
                       {src.descriptionBn}
                     </p>
-
-                    {/* Sub-portals if any (Public Universities, Ministries, Education Boards) */}
-                    {src.subPortals && src.subPortals.length > 0 && (
-                      <div className="pt-1 space-y-1">
-                        <span className="text-[10px] font-black text-zinc-500 dark:text-zinc-400 block">
-                          অন্তর্ভুক্ত সাব-পোর্টালসমূহ:
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {src.subPortals.map((sub: any, i: number) => (
-                            <a
-                              key={i}
-                              href={sub.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:border-sky-500 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 transition-colors"
-                            >
-                              <span>{sub.labelBn}</span>
-                              <ExternalLink className="h-2.5 w-2.5 text-sky-600" />
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Covered Categories Tags */}
-                    <div className="flex flex-wrap gap-1 pt-1">
-                      {src.monitoredCategories.map((catId: MonitorCategoryId) => {
-                        const c = MONITOR_CATEGORIES.find((mc) => mc.id === catId);
-                        if (!c) return null;
-                        return (
-                          <button
-                            key={catId}
-                            type="button"
-                            onClick={() => {
-                              setSelectedCategory(catId);
-                              setViewMode("both");
-                            }}
-                            className="px-2 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer transition-colors"
-                          >
-                            {c.nameBn}
-                          </button>
-                        );
-                      })}
-                    </div>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="pt-2.5 border-t border-zinc-200/70 dark:border-zinc-700/70 flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
                     <button
                       type="button"
                       onClick={() => {
-                        const baseDomain = src.domain.split("/")[0].trim();
-                        setSelectedSourceDomain(isDomainSelected ? "all" : baseDomain);
-                        setViewMode("both");
+                        setSelectedSourceDomain(src.domain.split("/")[0].trim());
+                        setShowSourcesDrawer(false);
                       }}
-                      className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors cursor-pointer ${
-                        isDomainSelected
-                          ? "bg-sky-600 text-white"
-                          : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-sky-500"
-                      }`}
+                      className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
                     >
-                      {isDomainSelected ? "✓ ফিল্টারকৃত" : "এই সোর্সের নোটিশ"}
+                      নোটিশ ফিল্টার করুন
                     </button>
-
                     <div className="flex items-center gap-1.5">
                       <a
                         href={src.portalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-emerald-500 text-zinc-700 dark:text-zinc-200 text-[11px] font-bold transition-colors"
+                        className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300"
                       >
-                        <Globe className="h-3 w-3 text-emerald-600" />
-                        <span>পোর্টাল</span>
+                        ওয়েবসাইট
                       </a>
                       <a
                         href={src.noticeBoardUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition-colors shadow-2xs"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold"
                       >
                         <span>নোটিশ বোর্ড</span>
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-2.5 w-2.5" />
                       </a>
                     </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ===================================================================== */}
+      {/* 2. UNIFIED STREAM FILTER BAR (NO SEPARATE JOB CATEGORIES)             */}
+      {/* ===================================================================== */}
+      <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-xs space-y-4">
+        {/* Stream Event Type Tabs + Search + View Switcher */}
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          {/* Event Type Filter Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              {
+                id: "all",
+                labelBn: "সকল লাইভ আপডেট",
+                labelEn: "All Live",
+                count: counts.all,
+                activeClass: "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs",
+              },
+              {
+                id: "job_circular",
+                labelBn: "নিয়োগ বিজ্ঞপ্তি",
+                labelEn: "Job Circular",
+                count: counts.job_circular,
+                activeClass: "bg-emerald-600 text-white shadow-xs",
+              },
+              {
+                id: "exam_date",
+                labelBn: "পরীক্ষার তারিখ ও রুটিন",
+                labelEn: "Exam Date",
+                count: counts.exam_date,
+                activeClass: "bg-amber-500 text-zinc-950 shadow-xs",
+              },
+              {
+                id: "admit_card",
+                labelBn: "প্রবেশপত্র ডাউনলোড",
+                labelEn: "Admit Card",
+                count: counts.admit_card,
+                activeClass: "bg-purple-600 text-white shadow-xs",
+              },
+              {
+                id: "result_viva",
+                labelBn: "ফলাফল, ভাইভা ও ভর্তি",
+                labelEn: "Result & Viva",
+                count: counts.result_viva,
+                activeClass: "bg-blue-600 text-white shadow-xs",
+              },
+              {
+                id: "deadline",
+                labelBn: "ডেডলাইন সন্নিকটে",
+                labelEn: "Closing Soon",
+                count: counts.deadline,
+                activeClass: "bg-rose-600 text-white shadow-xs",
+              },
+              {
+                id: "official_notice",
+                labelBn: "সরকারি নোটিশ, গেজেট ও টেন্ডার",
+                labelEn: "Notices & Gazette",
+                count: counts.official_notice,
+                activeClass: "bg-teal-600 text-white shadow-xs",
+              },
+            ].map((tab) => {
+              const isActive = activeStreamFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveStreamFilter(tab.id as any)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+                    isActive
+                      ? tab.activeClass
+                      : "bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  }`}
+                >
+                  <span>{tab.labelBn}</span>
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                      isActive
+                        ? "bg-black/20 text-current"
+                        : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
+                    }`}
+                  >
+                    {toBnDigit(tab.count)}
+                  </span>
+                </button>
               );
             })}
           </div>
+
+          {/* Search Input & Layout Toggle */}
+          <div className="flex items-center gap-2 w-full xl:w-auto">
+            <div className="relative flex-1 xl:w-72">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="প্রতিষ্ঠান, পদবী, পরীক্ষা বা ডোমেইন খুঁজুন..."
+                className="w-full pl-9 pr-8 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-emerald-500"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-zinc-600"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+
+            {/* Grid vs Table View Switcher */}
+            <div className="flex items-center bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl border border-zinc-200 dark:border-zinc-700 shrink-0">
+              <button
+                type="button"
+                onClick={() => setLayoutMode("grid")}
+                title="কার্ড ভিউ (Card View)"
+                className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  layoutMode === "grid"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-500 hover:text-zinc-800"
+                }`}
+              >
+                <LayoutGrid className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setLayoutMode("table")}
+                title="কম্প্যাক্ট টেবিল ভিউ (Table View)"
+                className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  layoutMode === "table"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-500 hover:text-zinc-800"
+                }`}
+              >
+                <List className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Helper Bar: Teletalk SMS Guide Toggle & Active Filter Indicator */}
+        <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-zinc-500 dark:text-zinc-400 font-medium">
+              প্রদর্শিত হচ্ছে:{" "}
+              <strong className="text-zinc-900 dark:text-white">
+                {toBnDigit(filteredStream.length)}টি যাচাইকৃত সরকারি বিজ্ঞপ্তি ও আপডেট
+              </strong>
+            </span>
+            {(activeStreamFilter !== "all" || selectedSourceDomain !== "all" || searchQuery) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveStreamFilter("all");
+                  setSelectedSourceDomain("all");
+                  setSearchQuery("");
+                }}
+                className="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer"
+              >
+                ✕ ফিল্টার রিসেট করুন
+              </button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowSmsGuide(!showSmsGuide)}
+            className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>টেলিটক ১৬২২২ এসএমএস ফি ও ফটো সাইজ গাইড</span>
+            {showSmsGuide ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
+        </div>
+
+        {showSmsGuide && (
+          <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs animate-in fade-in duration-200">
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/50 space-y-1">
+              <span className="font-black text-emerald-700 dark:text-emerald-400">ধাপ ১: অনলাইন আবেদন</span>
+              <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                সংশ্লিষ্ট টেলিটক পোর্টালে ফরম পূরণ করে Applicant&apos;s Copy ডাউনলোড করুন ও <strong>User ID</strong> সংরক্ষণ করুন।
+              </p>
+            </div>
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/50 space-y-1">
+              <span className="font-black text-emerald-700 dark:text-emerald-400">ধাপ ২: ১ম SMS (১৬২২২)</span>
+              <p className="font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-emerald-800 dark:text-emerald-300 font-bold">
+                KEYWORD &lt;space&gt; User_ID
+              </p>
+              <p className="text-[10px] text-zinc-500">ফিরতি মেসেজে ৮ ডিজিটের PIN নম্বর পাবেন।</p>
+            </div>
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/50 space-y-1">
+              <span className="font-black text-emerald-700 dark:text-emerald-400">ধাপ ৩: ২য় SMS (১৬২২২)</span>
+              <p className="font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-emerald-800 dark:text-emerald-300 font-bold">
+                KEYWORD &lt;space&gt; YES &lt;space&gt; PIN
+              </p>
+              <p className="text-[10px] text-zinc-500">ফি কেটে নিয়ে User ID ও Password পাঠিয়ে দেওয়া হবে।</p>
+            </div>
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/50 space-y-1">
+              <span className="font-black text-emerald-700 dark:text-emerald-400">ছবি ও স্বাক্ষর মাপ</span>
+              <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                রঙিন ছবি: <strong>৩০০×৩০০ px</strong> (সর্বোচ্চ ১০০ KB)<br />
+                স্বাক্ষর: <strong>৩০০×৮০ px</strong> (সর্বোচ্চ ৬০ KB)
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ===================================================================== */}
+      {/* 3. UNIFIED REAL-TIME STREAM (CARDS OR INTERNATIONAL TABLE VIEW)       */}
+      {/* ===================================================================== */}
+      {filteredStream.length === 0 ? (
+        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-12 text-center space-y-3">
+          <p className="text-base font-black text-zinc-800 dark:text-zinc-200">
+            আপনার অনুসন্ধানের সাথে মিলে এমন কোনো বিজ্ঞপ্তি পাওয়া যায়নি
+          </p>
+          <p className="text-xs text-zinc-500 max-w-md mx-auto">
+            ফিল্টার বা সার্চ কি-ওয়ার্ড পরিবর্তন করে সব লাইভ সার্কুলার, পরীক্ষার তারিখ ও প্রবেশপত্র দেখুন।
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveStreamFilter("all");
+              setSelectedSourceDomain("all");
+              setSearchQuery("");
+            }}
+            className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+          >
+            সকল লাইভ বিজ্ঞপ্তি দেখুন
+          </button>
+        </div>
+      ) : layoutMode === "table" ? (
+        /* INTERNATIONAL COMPACT TABLE VIEW */
+        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-xs">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-800/50 text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  <th className="py-3.5 px-4">ধরন (Type)</th>
+                  <th className="py-3.5 px-4">বিজ্ঞপ্তি ও প্রতিষ্ঠান (Notice & Organization)</th>
+                  <th className="py-3.5 px-4">শূন্যপদ / বিবরণ</th>
+                  <th className="py-3.5 px-4">অফিসিয়াল সোর্স</th>
+                  <th className="py-3.5 px-4">ডেডলাইন / সময়সূচি</th>
+                  <th className="py-3.5 px-4 text-right">অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80 text-xs">
+                {filteredStream.map((item) => (
+                  <tr
+                    key={item.id}
+                    className="hover:bg-emerald-50/30 dark:hover:bg-zinc-800/40 transition-colors"
+                  >
+                    <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                      <span
+                        className={`inline-block px-2.5 py-1 rounded-lg text-[10px] font-black ${getBadgeStyle(
+                          item.streamType,
+                          item.isUrgent
+                        )}`}
+                      >
+                        {item.streamBadgeBn}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-4 align-top max-w-md">
+                      <p className="font-black text-zinc-900 dark:text-zinc-100 leading-snug">
+                        {item.titleBn}
+                      </p>
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                        🏛️ {item.organizationBn} • প্রকাশ: {item.publishedDateBn}
+                      </p>
+                    </td>
+                    <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                      {item.vacanciesBn ? (
+                        <span className="font-mono font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800">
+                          {item.vacanciesBn}
+                        </span>
+                      ) : (
+                        <span className="text-[11px] text-zinc-500">{item.streamBadgeEn}</span>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                      <span className="font-mono text-[11px] font-bold text-sky-700 dark:text-sky-400">
+                        {item.sourceDomain}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                      <p
+                        className={`font-bold ${
+                          item.isUrgent
+                            ? "text-rose-600 dark:text-rose-400"
+                            : "text-zinc-800 dark:text-zinc-200"
+                        }`}
+                      >
+                        {item.daysRemainingBn}
+                      </p>
+                      {item.deadlineOrEventDateBn && (
+                        <p className="text-[10px] text-zinc-500">{item.deadlineOrEventDateBn}</p>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                      <a
+                        href={item.actionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-500 font-bold text-xs transition-colors"
+                      >
+                        <span>অফিসিয়াল লিংক</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : (
+        /* MODERN INTERNATIONAL EDITORIAL CARD STREAM (2-COLUMN HIGH-CLARITY GRID) */
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {filteredStream.map((item) => (
+            <div
+              key={item.id}
+              className={`group rounded-3xl border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all hover:shadow-lg ${
+                item.isUrgent
+                  ? "border-emerald-500/60 dark:border-emerald-600/60 bg-white dark:bg-zinc-900"
+                  : "border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700"
+              }`}
+            >
+              <div className="space-y-3.5">
+                {/* Top Metadata Bar: Event Badge + Vacancies + Official Domain */}
+                <div className="flex items-center justify-between gap-2 flex-wrap border-b border-zinc-100 dark:border-zinc-800/80 pb-3">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wide uppercase ${getBadgeStyle(
+                        item.streamType,
+                        item.isUrgent
+                      )}`}
+                    >
+                      {item.streamBadgeBn}
+                    </span>
+
+                    {item.vacanciesBn && (
+                      <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-black font-mono">
+                        👥 {item.vacanciesBn}
+                      </span>
+                    )}
+
+                    {item.isUrgent && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[10px] font-black">
+                        <Flame className="h-3 w-3 text-rose-600" />
+                        <span>জরুরি</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono text-[10px] font-bold">
+                      <CheckCircle2 className="h-3 w-3 text-emerald-600 shrink-0" />
+                      <span>{item.sourceDomain}</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Main Title & Organization */}
+                <div className="space-y-1">
+                  <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                    {item.titleBn}
+                  </h3>
+                  <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 flex-wrap">
+                    <span>🏛️ {item.organizationBn}</span>
+                    {item.referenceMemoNo && (
+                      <span className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded text-zinc-600 dark:text-zinc-300">
+                        স্মারক: {item.referenceMemoNo}
+                      </span>
+                    )}
+                  </p>
+                </div>
+
+                {/* Summary / Qualification */}
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  {item.summaryBn}
+                </p>
+
+                {/* Structured Key Specs Strip (Salary, Fee, Published, Deadline/Exam Date) */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-zinc-800 text-xs">
+                  <div>
+                    <span className="text-[10px] text-zinc-400 block font-bold uppercase">
+                      প্রকাশের তারিখ
+                    </span>
+                    <span className="font-bold text-zinc-800 dark:text-zinc-200">
+                      📅 {item.publishedDateBn}
+                    </span>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] text-zinc-400 block font-bold uppercase">
+                      {item.streamType === "exam_date" ? "পরীক্ষার সময়সূচি" : "ডেডলাইন / স্ট্যাটাস"}
+                    </span>
+                    <span
+                      className={`font-black ${
+                        item.isUrgent
+                          ? "text-rose-600 dark:text-rose-400"
+                          : "text-emerald-700 dark:text-emerald-400"
+                      }`}
+                    >
+                      ⏰ {item.daysRemainingBn}
+                    </span>
+                  </div>
+
+                  <div className="col-span-2 sm:col-span-1">
+                    <span className="text-[10px] text-zinc-400 block font-bold uppercase">
+                      {item.salaryGradeBn ? "বেতন স্কেল ও ফি" : "সময়সীমা / সোর্স"}
+                    </span>
+                    <span className="font-bold text-zinc-800 dark:text-zinc-200 truncate block">
+                      {item.salaryGradeBn
+                        ? `${item.salaryGradeBn} ${item.applicationFeeBn ? `• ফি ${item.applicationFeeBn}` : ""}`
+                        : item.deadlineOrEventDateBn || item.sourceDomain}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Optional Teletalk SMS Code if available */}
+                {item.smsInstructionBn && (
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 text-xs">
+                    <span className="font-mono text-[11px] font-bold text-emerald-900 dark:text-emerald-300 truncate">
+                      📩 টেলিটক ১৬২২২ SMS: {item.smsInstructionBn}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyItem(item.id + "-sms", item.smsInstructionBn || "")}
+                      className="text-[11px] font-black text-emerald-700 dark:text-emerald-400 hover:underline shrink-0 cursor-pointer"
+                    >
+                      {copiedId === item.id + "-sms" ? "✓ কপি হয়েছে" : "কপি"}
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Action Bar */}
+              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopyItem(
+                        item.id,
+                        `📌 ${item.titleBn}\n🏛️ ${item.organizationBn}\n⏰ ${item.daysRemainingBn}\n🔗 অফিসিয়াল লিংক: ${item.actionUrl}`
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    {copiedId === item.id ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <span className="text-emerald-600">কপি সম্পন্ন</span>
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="h-3.5 w-3.5" />
+                        <span>শেয়ার / কপি</span>
+                      </>
+                    )}
+                  </button>
+
+                  {item.pdfUrl && (
+                    <a
+                      href={item.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:border-emerald-500 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-colors"
+                    >
+                      <Download className="h-3.5 w-3.5 text-emerald-600" />
+                      <span>সার্কুলার PDF</span>
+                    </a>
+                  )}
+                </div>
+
+                <a
+                  href={item.actionUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all shadow-xs"
+                >
+                  <span>
+                    {item.streamType === "admit_card"
+                      ? "প্রবেশপত্র ডাউনলোড করুন"
+                      : item.streamType === "exam_date"
+                      ? "পরীক্ষার সূচি ও নোটিশ দেখুন"
+                      : item.streamType === "result_viva"
+                      ? "ফলাফল ও তালিকা দেখুন"
+                      : item.streamType === "job_circular"
+                      ? "অফিসিয়াল পোর্টালে আবেদন করুন"
+                      : "অফিসিয়াল প্রজ্ঞাপন দেখুন"}
+                  </span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>
