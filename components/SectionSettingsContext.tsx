@@ -68,9 +68,10 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
   const isSectionEnabled = useCallback(
     (key: keyof SectionSettings): boolean => {
       if (settings && typeof settings[key] === "boolean") {
-        return settings[key];
+        return settings[key] as boolean;
       }
-      return DEFAULT_SECTION_SETTINGS[key] ?? true;
+      const def = DEFAULT_SECTION_SETTINGS[key];
+      return typeof def === "boolean" ? def : true;
     },
     [settings]
   );

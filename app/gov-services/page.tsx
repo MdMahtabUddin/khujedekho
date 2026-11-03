@@ -7,6 +7,8 @@ import React, { useState, useEffect, useMemo, useCallback, Suspense } from "reac
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLanguage } from "@/components/LanguageContext";
+import { useSectionSettings } from "@/components/SectionSettingsContext";
+import type { SectionSettings } from "@/lib/sectionSettingsTypes";
 import {
   GOVT_JOB_CIRCULARS,
   getJobDeadlineCountdown,
@@ -94,6 +96,7 @@ import {
 
 function GovServicesContent() {
   const { lang } = useLanguage();
+  const { isSectionEnabled } = useSectionSettings();
   const searchParams = useSearchParams();
 
   // Tab state (7 Live Stream Modules + 10 Dedicated Citizen Services)
@@ -820,11 +823,32 @@ ${gdApplicantName || "[আপনার নাম]"}
     }
   };
 
+    const modKeyMap: Record<string, keyof SectionSettings> = {
+    jobs: "govModJobs",
+    education: "govModEducation",
+    prizebond: "govModPrizebond",
+    smart_tools: "govModSmartTools",
+    share_market: "govModShareMarket",
+    tax_bills: "govModTaxBills",
+    health_vaccine: "govModHealthVaccine",
+    nid: "govModNid",
+    brta: "govModBrta",
+    passport: "govModPassport",
+    gd_police: "govModGdPolice",
+    land_mutation: "govModLandMutation",
+    bdris: "govModBdris",
+    public_demanded: "govModPublicDemanded",
+    dncrp: "govModDncrp",
+    bmet: "govModBmet",
+    citizen_fees: "govModCitizenFees",
+  };
+
   const displayedModules = useMemo(() => {
-    if (menuFilter === "citizen") return SERVICE_MODULES.filter((m) => m.category === "citizen");
-    if (menuFilter === "stream") return SERVICE_MODULES.filter((m) => m.category === "stream");
-    return SERVICE_MODULES;
-  }, [menuFilter]);
+    let mods = SERVICE_MODULES;
+    if (menuFilter === "citizen") mods = SERVICE_MODULES.filter((m) => m.category === "citizen");
+    else if (menuFilter === "stream") mods = SERVICE_MODULES.filter((m) => m.category === "stream");
+    return mods.filter((m) => !modKeyMap[m.id] || isSectionEnabled(modKeyMap[m.id]));
+  }, [menuFilter, isSectionEnabled]);
 
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-5 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6">

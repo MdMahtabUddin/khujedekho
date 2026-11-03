@@ -62,7 +62,7 @@ export function Navbar() {
   const { theme } = useCivicTheme();
   const { lang, toggleLang, t } = useLanguage();
   const { user, logout } = useAuth();
-  const { isSectionEnabled } = useSectionSettings();
+  const { settings, isSectionEnabled } = useSectionSettings();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -157,6 +157,24 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl shadow-xs dark:border-zinc-800/80 dark:bg-zinc-950/95 overflow-visible transition-all">
+      {settings?.announcementActive && (
+        <div className="bg-gradient-to-r from-rose-700 via-amber-600 to-rose-700 text-white px-4 py-2 text-xs font-bold shadow-inner">
+          <div className="mx-auto max-w-7xl flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 truncate">
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+              </span>
+              <span className="truncate">{settings.announcementText || "জরুরি নোটিশ"}</span>
+            </div>
+            {settings.announcementLink && (
+              <Link href={settings.announcementLink} className="underline font-black shrink-0 hover:text-amber-200">
+                {lang === "bn" ? "বিস্তারিত দেখুন →" : "Learn More →"}
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
       {/* Top micro neon beam accent */}
       <div className={`h-[2px] w-full bg-gradient-to-r ${theme.beamGradient} transition-all duration-1000`} />
 
@@ -243,7 +261,8 @@ export function Navbar() {
         {/* Right side navigation items: Aj Saradin -> Civic Hub -> Emergency -> Lang/Auth */}
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0">
           {/* 0.5 "আজ সারাদিন" (Live News Headlines) Direct Navbar Button */}
-          <Link
+          {isSectionEnabled("menuAjSaradin") && (
+            <Link
             href="/aj-saradin"
             className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-amber-500/15 hover:from-amber-500/25 hover:to-rose-500/20 dark:from-amber-950/70 dark:to-rose-950/60 border border-amber-400/60 dark:border-amber-700/70 px-2.5 sm:px-3.5 h-8 text-xs font-black text-amber-950 dark:text-amber-200 transition-all shadow-2xs hover:shadow-xs active:scale-95 whitespace-nowrap shrink-0"
             title={lang === "bn" ? "আজ সারাদিন — লাইভ সংবাদ শিরোনাম ও ব্রেকিং নিউজ" : "Aj Saradin — Live News Headlines"}
@@ -255,6 +274,7 @@ export function Navbar() {
             <Newspaper className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
             <span>{lang === "bn" ? "আজ সারাদিন" : "Aj Saradin"}</span>
           </Link>
+          )}
 
           {/* 1. Civic Hub (নাগরিক সেবা - ২৪+) Mega Dropdown */}
           <div className="relative shrink-0" ref={dropdownRef}>
@@ -432,7 +452,8 @@ export function Navbar() {
                         </Link>
                       </li>
                       <li>
-                        <Link
+                        {isSectionEnabled("menuEmergency") && (
+            <Link
                           href="/ambulance"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
@@ -443,6 +464,7 @@ export function Navbar() {
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "২৪/৭ জেলাভিত্তিক হটলাইন" : "24/7 District Hotline"}</span>
                           </div>
                         </Link>
+          )}
                       </li>
                       <li>
                         <Link

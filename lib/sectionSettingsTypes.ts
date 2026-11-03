@@ -1,13 +1,24 @@
 // lib/sectionSettingsTypes.ts - Types and defaults safe for client & server components
 export interface SectionSettings {
-  // Global & Header Elements
+  // 1. Global & Header Elements
   weatherPrayerTicker: boolean;    // Weather & prayer time ticker under logo
   alertTicker: boolean;            // Top national emergency & news ticker (DhakaLiveAlertTicker)
   heroSearch: boolean;             // Animated Hero & Search box
   quickToolsStrip: boolean;        // ⚡ দ্রুত টুলস ও রেট strip
   nightModeBanner: boolean;        // Night mode banner & auto toggle
 
-  // Homepage Segmented Tabs
+  // 2. Navigation & Header Menus (Navbar Controls)
+  menuAjSaradin: boolean;          // আজ সারাদিন (Live News Headlines)
+  menuCivicHub: boolean;           // নাগরিক সেবা (Civic Mega Dropdown)
+  menuBajaar: boolean;             // কাঁচাবাজার (Bajaar)
+  menuForex: boolean;              // ফরেক্স ও রেমিট্যান্স (Forex)
+  menuGold: boolean;               // স্বর্ণ ও রূপার দর (Gold)
+  menuGovServices: boolean;        // সরকারি সেবা পোর্টাল (Gov Services)
+  menuEmergency: boolean;          // জরুরি রক্ত ও অ্যাম্বুলেন্স (Emergency)
+  menuLiveTracking: boolean;       // ঢাকা লাইভ ট্র্যাকিং (Live Tracking)
+  menuAddBusiness: boolean;        // প্রতিষ্ঠান যুক্ত করুন (Add Business)
+
+  // 3. Homepage Segmented Tabs
   tabTransit: boolean;             // 🚌 যাতায়াত (Transit & Metro)
   tabMarkets: boolean;             // 🛍️ মার্কেট শিডিউল (Open/Closed today)
   tabHealth: boolean;              // 🏥 জরুরি স্বাস্থ্য ও ৯৯৯
@@ -15,18 +26,56 @@ export interface SectionSettings {
   tabBajaar: boolean;              // 🛒 কাঁচাবাজার ও নিত্যপণ্যের দরদাম
   tabGovJobs: boolean;             // 🏛️ সরকারি চাকরি ও মেগা সার্কুলার
 
-  // Bottom & Auxiliary Sections
+  // 4. Auxiliary & Content Sections
   civicToolsWidget: boolean;       // Daily Market & Civic Tools rates widget
   faqSection: boolean;             // High-Ranking SEO FAQ section
+
+  // 5. Government Services 17 Individual Modules Control
+  govModJobs: boolean;             // সরকারি চাকরি, পরীক্ষা ও নোটিশ
+  govModEducation: boolean;        // শিক্ষা বোর্ড ও বিশ্ববিদ্যালয় ভর্তি
+  govModPrizebond: boolean;        // প্রাইজবন্ড ড্র ও চেকার
+  govModSmartTools: boolean;       // স্মার্ট নাগরিক ক্যালকুলেটর
+  govModShareMarket: boolean;      // ডিএসই শেয়ার বাজার লাইভ
+  govModTaxBills: boolean;         // আয়কর ও ইউটিলিটি বিল
+  govModHealthVaccine: boolean;    // স্বাস্থ্য ও ইপিআই টিকাদান
+  govModNid: boolean;              // স্মার্ট জাতীয় পরিচয়পত্র (Smart NID)
+  govModBrta: boolean;             // বিআরটিএ ড্রাইভিং লাইসেন্স
+  govModPassport: boolean;         // ই-পাসপোর্ট ফি ও ক্যালকুলেটর
+  govModGdPolice: boolean;         // অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স
+  govModLandMutation: boolean;     // ভূমি ই-নামজারি, খতিয়ান ও খাজনা
+  govModBdris: boolean;            // জন্ম ও মৃত্যু নিবন্ধন (BDRIS)
+  govModPublicDemanded: boolean;   // ই-টিন, ট্রেড লাইসেন্স ও PSR
+  govModDncrp: boolean;            // ভোক্তা অধিকার ও লিগ্যাল এইড
+  govModBmet: boolean;             // প্রবাসী কল্যাণ ও BMET কার্ড
+  govModCitizenFees: boolean;      // সকল নাগরিক সেবা ও ফি ডিরেক্টরি
+
+  // 6. Broadcast Announcement & Maintenance
+  announcementActive: boolean;     // কাস্টম লাইভ জরুরি ব্রডকাস্ট ব্যানার
+  announcementText: string;        // ব্যানারের কাস্টম বার্তা
+  announcementLink: string;        // ব্যানারের লিংক
+  maintenanceMode: boolean;        // মেইনটেন্যান্স মোড
 }
 
 export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
+  // Global & Header Elements
   weatherPrayerTicker: true,
   alertTicker: true,
   heroSearch: true,
   quickToolsStrip: true,
   nightModeBanner: true,
 
+  // Navigation Menus
+  menuAjSaradin: true,
+  menuCivicHub: true,
+  menuBajaar: true,
+  menuForex: true,
+  menuGold: true,
+  menuGovServices: true,
+  menuEmergency: true,
+  menuLiveTracking: true,
+  menuAddBusiness: true,
+
+  // Homepage Tabs
   tabTransit: true,
   tabMarkets: true,
   tabHealth: true,
@@ -34,6 +83,32 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   tabBajaar: true,
   tabGovJobs: true,
 
+  // Auxiliary Sections
   civicToolsWidget: true,
   faqSection: true,
+
+  // Government Services Modules
+  govModJobs: true,
+  govModEducation: true,
+  govModPrizebond: true,
+  govModSmartTools: true,
+  govModShareMarket: true,
+  govModTaxBills: true,
+  govModHealthVaccine: true,
+  govModNid: true,
+  govModBrta: true,
+  govModPassport: true,
+  govModGdPolice: true,
+  govModLandMutation: true,
+  govModBdris: true,
+  govModPublicDemanded: true,
+  govModDncrp: true,
+  govModBmet: true,
+  govModCitizenFees: true,
+
+  // Broadcast & Maintenance
+  announcementActive: false,
+  announcementText: "জরুরি নোটিশ: কারিগরি উন্নয়ন কাজের জন্য সাময়িক ট্রাফিকের রুট পরিবর্তন করা হয়েছে।",
+  announcementLink: "/aj-saradin",
+  maintenanceMode: false,
 };
