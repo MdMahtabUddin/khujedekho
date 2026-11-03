@@ -853,7 +853,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       {/* ========================================================================= */}
       <div className="mx-auto max-w-7xl rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg overflow-hidden">
         {/* Top Compact Dynamic Hero Banner */}
-        <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-5 sm:p-8 relative overflow-hidden">
+        <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-4 sm:p-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 -mt-10 -mr-10 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="max-w-3xl space-y-2">
