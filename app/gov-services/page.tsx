@@ -84,13 +84,18 @@ import {
   Download,
   MapPin,
   Radio,
+  Car,
+  Plane,
+  Globe,
+  Landmark,
+  FileBadge,
 } from "lucide-react";
 
 function GovServicesContent() {
   const { lang } = useLanguage();
   const searchParams = useSearchParams();
 
-  // Tab state
+  // Tab state (7 Live Stream Modules + 10 Dedicated Citizen Services)
   type TabKey =
     | "jobs"
     | "education"
@@ -99,14 +104,40 @@ function GovServicesContent() {
     | "share_market"
     | "tax_bills"
     | "health_vaccine"
+    | "nid"
+    | "brta"
+    | "passport"
+    | "gd_police"
+    | "land_mutation"
+    | "bdris"
+    | "public_demanded"
+    | "dncrp"
+    | "bmet"
     | "citizen_fees";
   const requestedTab = (searchParams?.get("tab") as TabKey) || "jobs";
   const [activeTab, setActiveTab] = useState<TabKey>(requestedTab);
+  const [menuFilter, setMenuFilter] = useState<"all" | "citizen" | "stream">("all");
 
   // Sync with query param if it changes
   useEffect(() => {
-    if (searchParams?.get("tab")) {
-      setActiveTab(searchParams.get("tab") as TabKey);
+    const t = searchParams?.get("tab") as TabKey | null;
+    if (t) {
+      setActiveTab(t);
+      if ([
+        "nid",
+        "brta",
+        "passport",
+        "gd_police",
+        "land_mutation",
+        "bdris",
+        "public_demanded",
+        "dncrp",
+        "bmet",
+      ].includes(t)) {
+        setFeeSubTab(t as CitizenSubTabKey);
+      } else if (t === "citizen_fees") {
+        setFeeSubTab("all");
+      }
     }
   }, [searchParams]);
 
@@ -435,7 +466,7 @@ function GovServicesContent() {
     return () => clearInterval(interval);
   }, [fetchLiveShareMarket]);
 
-  // 8. CITIZEN SERVICES, GD, BRTA, PASSPORT, NID, LAND & RIGHTS HUB STATE
+  // 8. CITIZEN SERVICES, GD, BRTA, PASSPORT, NID, LAND, BMET & RIGHTS HUB STATE
   type CitizenSubTabKey =
     | "all"
     | "gd_police"
@@ -445,7 +476,8 @@ function GovServicesContent() {
     | "land_mutation"
     | "bdris"
     | "public_demanded"
-    | "dncrp";
+    | "dncrp"
+    | "bmet";
   const requestedService = (searchParams?.get("service") as CitizenSubTabKey) || "all";
   const [feeSubTab, setFeeSubTab] = useState<CitizenSubTabKey>(requestedService);
   const [citizenSearchQuery, setCitizenSearchQuery] = useState<string>("");
@@ -535,6 +567,7 @@ ${gdApplicantName || "[আপনার নাম]"}
     iconColor: string;
     heroTitleBn: string;
     heroDescBn: string;
+    category: "stream" | "citizen";
   }[] = [
     {
       id: "jobs",
@@ -547,6 +580,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "সরকারি চাকরির সার্কুলার, পরীক্ষার তারিখ, প্রবেশপত্র ও অফিসিয়াল নোটিশ লাইভ স্ট্রিম",
       heroDescBn:
         "১৮টি অফিসিয়াল সরকারি ওয়েবসাইট (alljobs.teletalk.com.bd, bpsc.gov.bd, dpe.gov.bd, dshe.gov.bd, eprocure.gov.bd ও গেজেট পোর্টাল) থেকে কোনো আলাদা ক্যাটাগরি ছাড়াই প্রকাশমাত্রই সরাসরি লাইভ আপডেট।",
+      category: "stream",
     },
     {
       id: "education",
@@ -559,6 +593,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "এসএসসি-এইচএসসি বোর্ড ফলাফল, শিক্ষা মন্ত্রণালয় নোটিশ ও বিশ্ববিদ্যালয় ভর্তি গাইড",
       heroDescBn:
         "১১টি শিক্ষা বোর্ডের পরীক্ষা ও ফলাফলের লাইভ টাইমলাইন, খাতা পুনর্নিরীক্ষণ নিয়ম, মাউশি নোটিশ স্ট্রিম এবং পাবলিক ও গুচ্ছ বিশ্ববিদ্যালয় ভর্তি তথ্য।",
+      category: "stream",
     },
     {
       id: "prizebond",
@@ -571,6 +606,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "বাংলাদেশ ব্যাংক ১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও তাৎক্ষণিক নম্বর যাচাই",
       heroDescBn:
         "আপনার ৭ ডিজিটের প্রাইজবন্ড নম্বর লিখে ১ ক্লিকেই যাচাই করুন সর্বশেষ ড্র-সমূহে ৬ লাখ বা ১ লাখ টাকার পুরস্কার জিতেছেন কি না।",
+      category: "stream",
     },
     {
       id: "smart_tools",
@@ -583,6 +619,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "বিইআরসি বিদ্যুৎ বিল স্ল্যাব, জমির শতক-কাঠা কনভার্টার ও যাকাত ক্যালকুলেটর",
       heroDescBn:
         "মাসিক ব্যবহৃত ইউনিট থেকে ভ্যাটসহ বিদ্যুৎ বিল হিসাব, শতক-কাঠা-বিঘা-বর্গফুট রূপান্তর এবং স্বর্ণ-রৌপ্য নিসাব অনুযায়ী যাকাত হিসাব করুন।",
+      category: "stream",
     },
     {
       id: "share_market",
@@ -595,6 +632,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "ঢাকা স্টক এক্সচেঞ্জ (DSE) ও সিএসই পুঁজিবাজার লাইভ সূচক ও লেনদেন চিত্র",
       heroDescBn:
         "DSEX, DSE30 ও DSES শরিয়াহ সূচকের রিয়েল-টাইম আপডেট, দৈনিক টার্নওভার এবং শীর্ষ দর বৃদ্ধি ও দর পতনের তালিকা।",
+      category: "stream",
     },
     {
       id: "tax_bills",
@@ -607,6 +645,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "জাতীয় রাজস্ব বোর্ড (NBR) অনলাইন আয়কর হিসাব ও সরকারি ইউটিলিটি বিল গাইড",
       heroDescBn:
         "আপনার বার্ষিক আয় অনুযায়ী করমুক্ত সীমা ও প্রদেয় আয়কর হিসাব করুন এবং বিদ্যুৎ, গ্যাস ও ওয়াসা প্রিপেইড মিটার রিচার্জের নিয়ম জানুন।",
+      category: "stream",
     },
     {
       id: "health_vaccine",
@@ -619,18 +658,138 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "জাতীয় সম্প্রসারিত টিকাদান কর্মসূচি (EPI) ও জরুরি স্বাস্থ্য সহায়তা গাইড",
       heroDescBn:
         "নবজাতক থেকে ১৫ মাস বয়সী শিশুদের সরকারি টিকা ও কিশোরীদের জরায়ুমুখ ক্যান্সার (HPV) টিকার বয়স, ডোজ ও স্বাস্থ্য বাতায়ন হেল্পলাইন।",
+      category: "stream",
+    },
+    // 10 DEDICATED FIRST-CLASS CITIZEN SERVICE MODULES
+    {
+      id: "nid",
+      titleBn: "জাতীয় পরিচয়পত্র (Smart NID)",
+      subtitleBn: "নতুন ভোটার, সংশোধন, রি-ইস্যু ও হটলাইন ১০৫",
+      badgeBn: "হটলাইন ১০৫",
+      icon: CreditCard,
+      activeGrad: "from-teal-600 via-emerald-600 to-teal-700 text-white shadow-lg shadow-teal-600/25 ring-2 ring-teal-500/40",
+      iconColor: "text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60",
+      heroTitleBn: "বাংলাদেশ নির্বাচন কমিশন জাতীয় পরিচয়পত্র (Smart NID) ও সংশোধন গাইড",
+      heroDescBn:
+        "নতুন ভোটার আবেদন, এনআইডি সংশোধন, রি-ইস্যু ফি স্ল্যাব ও হটলাইন ১০৫ সেবা সরাসরি জানুন।",
+      category: "citizen",
+    },
+    {
+      id: "brta",
+      titleBn: "বিআরটিএ ড্রাইভিং লাইসেন্স ও গাড়ি",
+      subtitleBn: "লার্নার, স্মার্ট কার্ড, ফি ও BSP পোর্টাল",
+      badgeBn: "BSP পোর্টাল",
+      icon: Car,
+      activeGrad: "from-sky-600 via-blue-600 to-indigo-700 text-white shadow-lg shadow-sky-600/25 ring-2 ring-sky-500/40",
+      iconColor: "text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60",
+      heroTitleBn: "বিআরটিএ ড্রাইভিং লাইসেন্স, মোটরযান ফি ও ট্রাফিক সাইন পূর্ণাঙ্গ গাইড",
+      heroDescBn:
+        "BSP পোর্টালে লার্নার লাইসেন্স আবেদন, স্মার্ট কার্ড ফি, লিখিত-প্র্যাকটিক্যাল পরীক্ষার ধাপ ও ট্রাফিক সাইন নির্দেশিকা।",
+      category: "citizen",
+    },
+    {
+      id: "passport",
+      titleBn: "ই-পাসপোর্ট ফি ও ক্যালকুলেটর",
+      subtitleBn: "৪৮/৬৪ পৃষ্ঠা ও ৫/১০ বছর মেয়াদ ফি",
+      badgeBn: "১৫% ভ্যাটসহ",
+      icon: Plane,
+      activeGrad: "from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/40",
+      iconColor: "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60",
+      heroTitleBn: "ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর (DIP) সরকারি ই-পাসপোর্ট ফি ও ক্যালকুলেটর",
+      heroDescBn:
+        "৪৮ ও ৬৪ পৃষ্ঠা এবং ৫ ও ১০ বছর মেয়াদে নিয়মিত, জরুরি ও অতীব জরুরি ই-পাসপোর্টের ১৫% ভ্যাটসহ সঠিক ফি গণনা করুন।",
+      category: "citizen",
+    },
+    {
+      id: "gd_police",
+      titleBn: "অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স",
+      subtitleBn: "জিডি দরখাস্ত, এফআইআর ও ক্লিয়ারেন্স সনদ",
+      badgeBn: "১০০% ফ্রি / ৳৫০০",
+      icon: ShieldCheck,
+      activeGrad: "from-blue-600 via-indigo-600 to-blue-700 text-white shadow-lg shadow-blue-600/25 ring-2 ring-blue-500/40",
+      iconColor: "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60",
+      heroTitleBn: "বাংলাদেশ পুলিশ অনলাইন জিডি ড্রাফট জেনারেটর ও পুলিশ ক্লিয়ারেন্স সার্টিফিকেট গাইড",
+      heroDescBn:
+        "হারানো ও সংক্রান্ত ঘটনার তাৎক্ষণিক অনলাইন জিডি ড্রাফট তৈরি, এফআইআর পার্থক্য ও ৫০০ টাকা চালানে ক্লিয়ারেন্স আবেদন।",
+      category: "citizen",
+    },
+    {
+      id: "land_mutation",
+      titleBn: "ভূমি ই-নামজারি, খতিয়ান ও খাজনা",
+      subtitleBn: "নামজারি ৳১,১৭০, পর্চা ও ১৬১২২",
+      badgeBn: "হটলাইন ১৬১২২",
+      icon: Landmark,
+      activeGrad: "from-amber-600 via-orange-600 to-amber-700 text-white shadow-lg shadow-amber-600/25 ring-2 ring-amber-500/40",
+      iconColor: "text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60",
+      heroTitleBn: "ভূমি মন্ত্রণালয় ই-নামজারি, খতিয়ান পর্চা ও উন্নয়ন কর (খাজনা) নির্দেশিকা",
+      heroDescBn:
+        "দালালমুক্ত নির্দিষ্ট সরকারি ফি ৳১,১৭০-এ ২৮ দিনের ই-নামজারি, মৌজা ম্যাপ ও হটলাইন ১৬১২২ সেবা।",
+      category: "citizen",
+    },
+    {
+      id: "bdris",
+      titleBn: "জন্ম ও মৃত্যু নিবন্ধন (BDRIS)",
+      subtitleBn: "১৭ ডিজিট অনলাইন যাচাই ও সংশোধন",
+      badgeBn: "ফ্রি - ৳১০০",
+      icon: FileText,
+      activeGrad: "from-cyan-600 via-teal-600 to-emerald-700 text-white shadow-lg shadow-cyan-600/25 ring-2 ring-cyan-500/40",
+      iconColor: "text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60",
+      heroTitleBn: "রেজিস্ট্রার জেনারেলের কার্যালয় জন্ম ও মৃত্যু নিবন্ধন (BDRIS) অনলাইন ভেরিফিকেশন",
+      heroDescBn:
+        "১৭ ডিজিটের অনলাইন জন্ম নিবন্ধন নম্বর ও জন্ম তারিখ যাচাই, সংশোধন ফি স্ল্যাব ও প্রবাসীদের দূতাবাস সেবা।",
+      category: "citizen",
+    },
+    {
+      id: "public_demanded",
+      titleBn: "ই-টিন, ট্রেড লাইসেন্স ও PSR",
+      subtitleBn: "জিরো রিটার্ন PSR ও ব্যবসা লাইসেন্স",
+      badgeBn: "জনপ্রিয় সেবা",
+      icon: Briefcase,
+      activeGrad: "from-purple-600 via-violet-600 to-indigo-700 text-white shadow-lg shadow-purple-600/25 ring-2 ring-purple-500/40",
+      iconColor: "text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60",
+      heroTitleBn: "ই-টিন (e-TIN), জিরো রিটার্ন (PSR), ই-ট্রেড লাইসেন্স ও ওয়ারিশ সনদ গাইড",
+      heroDescBn:
+        "ব্যাংক লোন ও ট্রেড লাইসেন্সের জন্য ফ্রি ই-টিন ও জিরো রিটার্ন দাখিল এবং পৌরসভা/সিটি কর্পোরেশন সনদ প্রক্রিয়া।",
+      category: "citizen",
+    },
+    {
+      id: "dncrp",
+      titleBn: "ভোক্তা অধিকার (২৫%) ও লিগ্যাল এইড",
+      subtitleBn: "১৬১২১ অভিযোগ ও ১৬৪৩০ ফ্রি আইনি সেবা",
+      badgeBn: "নাগরিক অধিকার",
+      icon: Scale,
+      activeGrad: "from-rose-600 via-pink-600 to-rose-700 text-white shadow-lg shadow-rose-600/25 ring-2 ring-rose-500/40",
+      iconColor: "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60",
+      heroTitleBn: "জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP) ও সরকারি লিগ্যাল এইড গাইড",
+      heroDescBn:
+        "অতিরিক্ত দাম, ওজনে কারচুপি বা ভেজাল পণ্যের বিরুদ্ধে অভিযোগ করে জরিমানার ২৫% তাৎক্ষণিক ক্ষতিপূরণ এবং ফ্রি আইনি পরামর্শ।",
+      category: "citizen",
+    },
+    {
+      id: "bmet",
+      titleBn: "প্রবাসী কল্যাণ ও BMET কার্ড",
+      subtitleBn: "আমি প্রবাসী, স্মার্ট কার্ড ও প্রবাসী বাতায়ন",
+      badgeBn: "প্রবাসী বন্ধু",
+      icon: Globe,
+      activeGrad: "from-indigo-600 via-violet-600 to-blue-700 text-white shadow-lg shadow-indigo-600/25 ring-2 ring-indigo-500/40",
+      iconColor: "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60",
+      heroTitleBn: "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় এবং BMET স্মার্ট কার্ড হাব",
+      heroDescBn:
+        "আমি প্রবাসী অ্যাপে নিবন্ধন, প্রাক-বহির্গমন ওরিয়েন্টেশন (PDO), ৩ লাখ টাকার কল্যাণ বীমা ও প্রবাসী বাতায়ন ১৬১৩৫ সেবা।",
+      category: "citizen",
     },
     {
       id: "citizen_fees",
-      titleBn: "জিডি, বিআরটিএ, পাসপোর্ট ও সেবা",
-      subtitleBn: "জিডি, ড্রাইভিং লাইসেন্স, পাসপোর্ট, এনআইডি ও ভূমি",
+      titleBn: "সকল নাগরিক সেবা ও ফি ডিরেক্টরি",
+      subtitleBn: "১০টি সরকারি ই-সেবা সমন্বিত হাব",
       badgeBn: "১০টি সেবা LIVE",
-      icon: ShieldCheck,
-      activeGrad: "from-indigo-600 via-blue-600 to-violet-700 text-white shadow-lg shadow-indigo-600/25 ring-2 ring-indigo-500/40",
-      iconColor: "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60",
-      heroTitleBn: "অনলাইন জিডি, বিআরটিএ ড্রাইভিং লাইসেন্স, ই-পাসপোর্ট, এনআইডি, ভূমি নামজারি ও নাগরিক সেবা হাব",
+      icon: FileBadge,
+      activeGrad: "from-zinc-800 via-zinc-700 to-zinc-900 text-white shadow-lg shadow-zinc-800/25 ring-2 ring-zinc-600/40",
+      iconColor: "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800",
+      heroTitleBn: "সরকারি অনলাইন সেবা সার্ভার মনিটর ও সমন্বিত নাগরিক ফি ডিরেক্টরি",
       heroDescBn:
-        "ঘরে বসে অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স, বিআরটিএ ড্রাইভিং লাইসেন্স ও মোটরযান ফি, ই-পাসপোর্ট, স্মার্ট এনআইডি, ভূমি ই-নামজারি, জন্ম নিবন্ধন ও ই-টিন সেবার লাইভ পোর্টাল স্ট্যাটাস ও সরকারি ফি চার্ট।",
+        "সকল সরকারি ই-সেবা পোর্টালের ২৪/৭ লাইভ সার্ভার রেসপন্স, দালালমুক্ত ফি তালিকা ও সরাসরি সরকারি গেটওয়ে।",
+      category: "citizen",
     },
   ];
 
@@ -638,12 +797,33 @@ ${gdApplicantName || "[আপনার নাম]"}
 
   const handleSelectTab = (tabId: TabKey) => {
     setActiveTab(tabId);
+    if ([
+      "nid",
+      "brta",
+      "passport",
+      "gd_police",
+      "land_mutation",
+      "bdris",
+      "public_demanded",
+      "dncrp",
+      "bmet",
+    ].includes(tabId)) {
+      setFeeSubTab(tabId as CitizenSubTabKey);
+    } else if (tabId === "citizen_fees") {
+      setFeeSubTab("all");
+    }
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
       url.searchParams.set("tab", tabId);
       window.history.replaceState(null, "", url.toString());
     }
   };
+
+  const displayedModules = useMemo(() => {
+    if (menuFilter === "citizen") return SERVICE_MODULES.filter((m) => m.category === "citizen");
+    if (menuFilter === "stream") return SERVICE_MODULES.filter((m) => m.category === "stream");
+    return SERVICE_MODULES;
+  }, [menuFilter]);
 
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-5 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6">
@@ -662,13 +842,13 @@ ${gdApplicantName || "[আপনার নাম]"}
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span>{lang === "bn" ? "৮-ইন-১ জাতীয় সরকারি ও নাগরিক সেবা সুপার-হাব" : "8-in-1 National Citizen & Govt Service Hub"}</span>
+            <span>{lang === "bn" ? "১৭-ইন-১ জাতীয় সরকারি ও নাগরিক সেবা সুপার-হাব" : "17-in-1 National Citizen & Govt Service Hub"}</span>
           </span>
         </div>
       </div>
 
       {/* ========================================================================= */}
-      {/* UNIFIED MULTI-SERVICE COMMAND HUB (HERO + ALL 8 MENUS CLEARLY VISIBLE)     */}
+      {/* UNIFIED MULTI-SERVICE COMMAND HUB (HERO + ALL 17 MENUS CLEARLY VISIBLE)    */}
       {/* ========================================================================= */}
       <div className="mx-auto max-w-7xl rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg overflow-hidden">
         {/* Top Compact Dynamic Hero Banner */}
@@ -694,8 +874,8 @@ ${gdApplicantName || "[আপনার নাম]"}
             {/* Quick Summary Counter Box */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center">
               <div className="px-2">
-                <p className="text-[10px] font-bold text-emerald-200">মোট নাগরিক সেবা</p>
-                <p className="text-base sm:text-lg font-black text-white">৮টি মডিউল</p>
+                <p className="text-[10px] font-bold text-emerald-200">মোট সরকারি সেবা</p>
+                <p className="text-base sm:text-lg font-black text-white">১৭টি সেবা</p>
               </div>
               <div className="px-2 border-x border-white/15">
                 <p className="text-[10px] font-bold text-emerald-200">চলমান চাকরি</p>
@@ -711,22 +891,58 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
         </div>
 
-        {/* ALL 8 SERVICE MENUS — 4x2 BENTO GRID (100% VISIBLE WITHOUT CUTOFF OR SCROLLING) */}
+        {/* ALL 17 SERVICE MENUS — RESPONSIVE BENTO GRID WITH FAST CATEGORY FILTERS */}
         <div className="p-4 sm:p-6 bg-zinc-50/70 dark:bg-zinc-900/90 border-t border-zinc-200/80 dark:border-zinc-800">
-          <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
                 সকল সরকারি ও নাগরিক সেবা মেনু (যেকোনো সেবা নির্বাচন করুন)
               </span>
             </div>
-            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
-              ৮টি সেবা এক পাতায়
-            </span>
+
+            {/* Fast Category Filter Chips */}
+            <div className="flex items-center gap-1.5 bg-zinc-200/80 dark:bg-zinc-800/90 p-1 rounded-2xl self-start md:self-auto text-[11px] font-bold">
+              <button
+                type="button"
+                onClick={() => setMenuFilter("all")}
+                className={`px-3 py-1 rounded-xl transition-all cursor-pointer ${
+                  menuFilter === "all"
+                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                }`}
+              >
+                সব সেবা ({toBnDigit(17)}টি)
+              </button>
+              <button
+                type="button"
+                onClick={() => setMenuFilter("citizen")}
+                className={`px-3 py-1 rounded-xl transition-all cursor-pointer flex items-center gap-1 ${
+                  menuFilter === "citizen"
+                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                }`}
+              >
+                <span>১০টি নাগরিক ই-সেবা</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setMenuFilter("stream")}
+                className={`px-3 py-1 rounded-xl transition-all cursor-pointer flex items-center gap-1 ${
+                  menuFilter === "stream"
+                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                }`}
+              >
+                <span>লাইভ স্ট্রিম ({toBnDigit(7)}টি)</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-            {SERVICE_MODULES.map((mod) => {
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            {displayedModules.map((mod) => {
               const Icon = mod.icon;
               const isActive = activeTab === mod.id;
               return (
@@ -2517,8 +2733,19 @@ ${gdApplicantName || "[আপনার নাম]"}
         </div>
       )}
 
-      {/* TAB CONTENT 8: COMPREHENSIVE CITIZEN SERVICES, GD, BRTA, PASSPORT, NID, LAND & RIGHTS HUB */}
-      {activeTab === "citizen_fees" && (
+      {/* TAB CONTENT: COMPREHENSIVE CITIZEN SERVICES (NID, BRTA, PASSPORT, GD, LAND, BDRIS, TIN/TRADE, DNCRP, BMET & ALL FEES) */}
+      {[
+        "citizen_fees",
+        "nid",
+        "brta",
+        "passport",
+        "gd_police",
+        "land_mutation",
+        "bdris",
+        "public_demanded",
+        "dncrp",
+        "bmet",
+      ].includes(activeTab) && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
           {/* ===================================================================== */}
           {/* 1. LIVE GOVERNMENT PORTAL TELEMETRY & HOURLY SERVER STATUS MONITOR    */}
@@ -2613,9 +2840,9 @@ ${gdApplicantName || "[আপনার নাম]"}
 
               <button
                 type="button"
-                onClick={() => setFeeSubTab("all")}
+                onClick={() => handleSelectTab("citizen_fees")}
                 className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${
-                  feeSubTab === "all"
+                  activeTab === "citizen_fees" && feeSubTab === "all"
                     ? "bg-indigo-600 text-white shadow-sm"
                     : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-indigo-50"
                 }`}
@@ -2624,16 +2851,16 @@ ${gdApplicantName || "[আপনার নাম]"}
               </button>
             </div>
 
-            {/* 8 Service Category Bento Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            {/* 9 Dedicated Citizen Service Category Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-3">
               {[
                 {
-                  id: "gd_police" as CitizenSubTabKey,
-                  emoji: "🚓",
-                  titleBn: "অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স",
-                  subBn: "জিডি দরখাস্ত, এফআইআর ও ক্লিয়ারেন্স",
-                  badge: "১০০% ফ্রি / ৳৫০০",
-                  activeColor: "from-blue-600 to-indigo-700 text-white ring-2 ring-blue-500/40",
+                  id: "nid" as CitizenSubTabKey,
+                  emoji: "🪪",
+                  titleBn: "জাতীয় পরিচয়পত্র (Smart NID)",
+                  subBn: "নতুন ভোটার, সংশোধন ও রি-ইস্যু",
+                  badge: "হটলাইন ১০৫",
+                  activeColor: "from-teal-600 to-emerald-700 text-white ring-2 ring-teal-500/40",
                 },
                 {
                   id: "brta" as CitizenSubTabKey,
@@ -2652,12 +2879,12 @@ ${gdApplicantName || "[আপনার নাম]"}
                   activeColor: "from-emerald-600 to-teal-700 text-white ring-2 ring-emerald-500/40",
                 },
                 {
-                  id: "nid" as CitizenSubTabKey,
-                  emoji: "🪪",
-                  titleBn: "জাতীয় পরিচয়পত্র (Smart NID)",
-                  subBn: "নতুন ভোটার, সংশোধন ও রি-ইস্যু",
-                  badge: "হটলাইন ১০৫",
-                  activeColor: "from-teal-600 to-emerald-700 text-white ring-2 ring-teal-500/40",
+                  id: "gd_police" as CitizenSubTabKey,
+                  emoji: "🚓",
+                  titleBn: "অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স",
+                  subBn: "জিডি দরখাস্ত, এফআইআর ও ক্লিয়ারেন্স",
+                  badge: "১০০% ফ্রি / ৳৫০০",
+                  activeColor: "from-blue-600 to-indigo-700 text-white ring-2 ring-blue-500/40",
                 },
                 {
                   id: "land_mutation" as CitizenSubTabKey,
@@ -2678,8 +2905,8 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {
                   id: "public_demanded" as CitizenSubTabKey,
                   emoji: "💼",
-                  titleBn: "ই-টিন, ট্রেড লাইসেন্স ও অ্যাপোস্টিল",
-                  subBn: "জিরো রিটার্ন PSR, ওয়ারিশ ও প্রবাসী BMET",
+                  titleBn: "ই-টিন, ট্রেড লাইসেন্স ও PSR",
+                  subBn: "জিরো রিটার্ন PSR ও ব্যবসা লাইসেন্স",
                   badge: "জনপ্রিয় সেবা",
                   activeColor: "from-purple-600 to-violet-700 text-white ring-2 ring-purple-500/40",
                 },
@@ -2691,13 +2918,21 @@ ${gdApplicantName || "[আপনার নাম]"}
                   badge: "নাগরিক অধিকার",
                   activeColor: "from-rose-600 to-pink-700 text-white ring-2 ring-rose-500/40",
                 },
+                {
+                  id: "bmet" as CitizenSubTabKey,
+                  emoji: "✈️",
+                  titleBn: "প্রবাসী কল্যাণ ও BMET কার্ড",
+                  subBn: "আমি প্রবাসী, স্মার্ট কার্ড ও প্রবাসী বাতায়ন",
+                  badge: "প্রবাসী বন্ধু",
+                  activeColor: "from-indigo-600 to-violet-700 text-white ring-2 ring-indigo-500/40",
+                },
               ].map((card) => {
-                const isSelected = feeSubTab === card.id;
+                const isSelected = activeTab === card.id || (activeTab === "citizen_fees" && feeSubTab === card.id);
                 return (
                   <button
                     key={card.id}
                     type="button"
-                    onClick={() => setFeeSubTab(card.id)}
+                    onClick={() => handleSelectTab(card.id as TabKey)}
                     className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
                         ? `bg-gradient-to-br ${card.activeColor} shadow-md scale-[1.01]`
@@ -3686,6 +3921,149 @@ ${gdApplicantName || "[আপনার নাম]"}
                       <span>লিগ্যাল এইড ওয়েবসাইট</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ===================================================================== */}
+          {/* MODULE 9: PROBASHI KALYAN & BMET SMART CARD (bmet)                    */}
+          {/* ===================================================================== */}
+          {(feeSubTab === "all" || feeSubTab === "bmet" || activeTab === "bmet") && (
+            <div className="rounded-3xl border-2 border-indigo-200 dark:border-indigo-900/60 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-100 dark:border-zinc-800 pb-4">
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[11px] font-black uppercase text-indigo-800 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-950 px-3 py-0.5 rounded-full">
+                      ✈️ প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান হাব
+                    </span>
+                    <span className="text-[10px] font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2.5 py-0.5 rounded-full">
+                      হটলাইন ১৬১৩৫ (প্রবাসী বাতায়ন)
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-1.5">
+                    আমি প্রবাসী অ্যাপ, BMET স্মার্ট কার্ড, পিডিও (PDO) ট্রেনিং ও প্রবাসী সুরক্ষা বীমা গাইড
+                  </h3>
+                  <p className="text-xs text-zinc-500 mt-0.5">
+                    জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো (BMET) এবং ওয়েজ আর্নার্স কল্যাণ বোর্ড (WEWB) অফিসিয়াল নির্দেশিকা
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href="https://amiprobashi.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 text-xs font-black shadow-xs transition-all"
+                  >
+                    <span>আমি প্রবাসী পোর্টাল</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://bmet.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 px-3.5 py-2 text-xs font-black border border-zinc-200 dark:border-zinc-700 transition-all"
+                  >
+                    <span>BMET অফিসিয়াল</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* 3 Step-by-Step Practical Guides */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* 1. Ami Probashi & BMET Registration */}
+                <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="h-8 w-8 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-black text-sm flex items-center justify-center">
+                        ১
+                      </span>
+                      <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                        ফি: ৳৩০০ (রেজিস্ট্রেশন)
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                        &lsquo;আমি প্রবাসী&rsquo; ডাটাবেজ রেজিস্ট্রেশন
+                      </h4>
+                      <p className="text-[11px] text-zinc-500 mt-0.5">
+                        পাসপোর্ট ও NID দিয়ে অনলাইন ডাটা এন্ট্রি
+                      </p>
+                    </div>
+                    <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300 list-disc list-inside leading-relaxed">
+                      <li>গুগল প্লে স্টোর থেকে &lsquo;Ami Probashi&rsquo; অ্যাপ ডাউনলোড করুন।</li>
+                      <li>মোবাইল নম্বর ও বৈধ পাসপোর্টের তথ্য স্ক্যান করে ৫ মিনিটে ভেরিফিকেশন সম্পন্ন করুন।</li>
+                      <li>বিকাশ/নগদ-এ সরকারি ফি ৩শ টাকা পরিশোধ করে BMET রেজিস্ট্রেশন নম্বর সংগ্রহ করুন।</li>
+                      <li>নিকটস্থ জেলা কর্মসংস্থান অফিসে ফিঙ্গারপ্রিন্ট বা বায়োমেট্রিক প্রদান করুন।</li>
+                    </ul>
+                  </div>
+                  <div className="pt-3 border-t border-zinc-200 dark:border-zinc-700 text-[11px] text-zinc-500 font-medium">
+                    প্রয়োজন: মূল পাসপোর্ট (ন্যূনতম ৬ মাস মেয়াদ) ও NID
+                  </div>
+                </div>
+
+                {/* 2. PDO Training & Clearance Card */}
+                <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="h-8 w-8 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-black text-sm flex items-center justify-center">
+                        ২
+                      </span>
+                      <span className="text-[10px] font-black text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
+                        ৩ দিনের বাধ্যতামূলক কোর্স
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                        PDO ওরিয়েন্টেশন ও স্মার্ট কার্ড
+                      </h4>
+                      <p className="text-[11px] text-zinc-500 mt-0.5">
+                        প্রাক-বহির্গমন ব্রিফিং ও ইমিগ্রেশন ক্লিয়ারেন্স
+                      </p>
+                    </div>
+                    <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300 list-disc list-inside leading-relaxed">
+                      <li>টিটিসি (TTC) সেন্টারে ৩ দিনের পিডিও (PDO) ট্রেনিংয়ের জন্য অনলাইন স্লট বুক করুন।</li>
+                      <li>গন্তব্য দেশের আইনকানুন, কর্মপরিবেশ ও প্রাথমিক ভাষা শিক্ষা সম্পন্ন করে সনদ নিন।</li>
+                      <li>ভিসা পাওয়ার পর BMET ইমিগ্রেশন ক্লিয়ারেন্স ও স্মার্ট কার্ড আবেদন করুন।</li>
+                      <li>বিমানবন্দরে বহির্গমনের সময় ডিজিটাল কিউআর কোডযুক্ত স্মার্ট কার্ড স্ক্যান বাধ্যতামূলক।</li>
+                    </ul>
+                  </div>
+                  <div className="pt-3 border-t border-zinc-200 dark:border-zinc-700 text-[11px] text-zinc-500 font-medium">
+                    প্রয়োজন: ভিসা কপি, মেডিকেল ফিটনেস ও টিটিসি সনদ
+                  </div>
+                </div>
+
+                {/* 3. WEWB Financial Assistance & Welfare */}
+                <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="h-8 w-8 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 font-black text-sm flex items-center justify-center">
+                        ৩
+                      </span>
+                      <span className="text-[10px] font-black text-purple-700 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2.5 py-0.5 rounded-full border border-purple-200 dark:border-purple-800">
+                        ৳৪ লাখ পর্যন্ত আর্থিক সুরক্ষা
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-sm text-zinc-900 dark:text-white">
+                        ওয়েজ আর্নার্স কল্যাণ তহবিল সুবিধা
+                      </h4>
+                      <p className="text-[11px] text-zinc-500 mt-0.5">
+                        প্রবাসী কর্মী ও পরিবারের সরকারি সহায়তা
+                      </p>
+                    </div>
+                    <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300 list-disc list-inside leading-relaxed">
+                      <li>বিদেশে কর্মরত অবস্থায় মৃত্যু হলে পরিবারকে ৪ লাখ টাকা পর্যন্ত আর্থিক অনুদান ও বীমা প্রদান।</li>
+                      <li>বিমানবন্দর থেকে মরদেহ পরিবহন ও তাৎক্ষণিক দাফন খরচ বাবদ ৩৫,০০০ টাকার চেক প্রদান।</li>
+                      <li>অসুস্থ ও প্রত্যাগত প্রবাসীদের জন্য প্রবাসী কল্যাণ ব্যাংক থেকে সহজ শর্তে পুনর্বাসন ঋণ।</li>
+                      <li>প্রবাসীদের মেধাবী সন্তানদের জন্য এসএসসি/এইচএসসি স্তরে বাৎসরিক বিশেষ শিক্ষাবৃত্তি।</li>
+                    </ul>
+                  </div>
+                  <div className="pt-3 border-t border-zinc-200 dark:border-zinc-700 text-[11px] text-zinc-500 font-medium">
+                    প্রবাসী বাতায়ন হেল্পলাইন: ১৬১৩৫ (টোল ফ্রি) / +৮৮০ ৯৬১০১০২০৩০
                   </div>
                 </div>
               </div>
