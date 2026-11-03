@@ -2,7 +2,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettings";
+import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettingsTypes";
 
 interface SectionSettingsContextType {
   settings: SectionSettings;

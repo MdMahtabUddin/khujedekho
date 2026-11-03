@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { useAuth } from "@/components/AuthContext";
 import { useSectionSettings } from "@/components/SectionSettingsContext";
-import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettings";
+import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettingsTypes";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
   ShieldCheck,
