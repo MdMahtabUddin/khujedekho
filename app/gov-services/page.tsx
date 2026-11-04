@@ -851,122 +851,135 @@ ${gdApplicantName || "[আপনার নাম]"}
   }, [menuFilter, isSectionEnabled]);
 
   return (
-    <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-5 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6">
-      {/* Top Breadcrumb & Multi-Service Badge */}
-      <div className="mx-auto max-w-7xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
-        >
-          <ArrowRight className="h-4 w-4 rotate-180" />
-          <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
-        </Link>
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span>{lang === "bn" ? "১৭-ইন-১ জাতীয় সরকারি ও নাগরিক সেবা সুপার-হাব" : "17-in-1 National Citizen & Govt Service Hub"}</span>
-          </span>
-        </div>
-      </div>
+    <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
+      {/* ========================================================================= */}
+      {/* COMPACT INTERNATIONAL STANDARD EXECUTIVE COMMAND HUB & 17-SERVICE NAV     */}
+      {/* ========================================================================= */}
+      <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-md overflow-hidden">
+        {/* Sleek Dynamic Command Bar */}
+        <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-3.5 sm:p-5 relative overflow-hidden">
+          <div className="absolute top-0 right-0 -mt-8 -mr-8 h-48 w-48 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none" />
 
-      {/* ========================================================================= */}
-      {/* UNIFIED MULTI-SERVICE COMMAND HUB (HERO + ALL 17 MENUS CLEARLY VISIBLE)    */}
-      {/* ========================================================================= */}
-      <div className="mx-auto max-w-7xl rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg overflow-hidden">
-        {/* Top Compact Dynamic Hero Banner */}
-        <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-4 sm:p-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 -mt-10 -mr-10 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-emerald-200 backdrop-blur-md border border-white/15">
-                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-                <span>সক্রিয় সেবা: {activeModule.titleBn}</span>
-                <span className="rounded-full bg-emerald-500/30 px-2 py-0.2 text-[10px] font-black text-white">
+          {/* Top Row: Back to Home + Portal Identity + Live Telemetry */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-white/10 text-xs">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 hover:text-white transition-colors"
+              >
+                <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+                <span>{lang === "bn" ? "মূল পাতা" : "Home"}</span>
+              </Link>
+              <span className="text-white/30">•</span>
+              <span className="text-[11px] font-bold text-emerald-100/90">
+                🏛️ {lang === "bn" ? "বাংলাদেশ জাতীয় নাগরিক ও সরকারি সেবা সুপার-হাব" : "National Citizen & Govt Service Hub"}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-black text-emerald-300 border border-emerald-500/30">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                </span>
+                <span>১৮টি পোর্টাল লাইভ সিঙ্ক • ১০০% লাইভ</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Main Command Bar Content */}
+          <div className="relative z-10 pt-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-emerald-200">
+                  সক্রিয় সেবা: {activeModule.titleBn}
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-emerald-500/30 text-[10px] font-black text-white">
                   {activeModule.badgeBn}
                 </span>
               </div>
-              <h1 className="text-xl sm:text-3xl font-black tracking-tight leading-snug">
+              <h1 className="text-base sm:text-xl font-black tracking-tight leading-snug">
                 {activeModule.heroTitleBn}
               </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+              <p className="text-[11px] sm:text-xs text-emerald-100/80 leading-relaxed line-clamp-1">
                 {activeModule.heroDescBn}
               </p>
             </div>
 
-            {/* Quick Summary Counter Box */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center">
-              <div className="px-2">
-                <p className="text-[10px] font-bold text-emerald-200">মোট সরকারি সেবা</p>
-                <p className="text-base sm:text-lg font-black text-white">১৭টি সেবা</p>
+            {/* Compact 3-Metric Mini Strip */}
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3 py-1.5 text-center self-start md:self-auto">
+              <div>
+                <span className="text-[9px] font-bold text-emerald-200 block">মোট সেবা</span>
+                <span className="text-xs sm:text-sm font-black text-white">১৭টি সেবা</span>
               </div>
-              <div className="px-2 border-x border-white/15">
-                <p className="text-[10px] font-bold text-emerald-200">চলমান চাকরি</p>
-                <p className="text-base sm:text-lg font-black text-amber-300">
+              <div className="h-6 w-px bg-white/20" />
+              <div>
+                <span className="text-[9px] font-bold text-emerald-200 block">চলমান চাকরি</span>
+                <span className="text-xs sm:text-sm font-black text-amber-300 font-mono">
                   {activeJobsCount.toLocaleString("bn-BD")}টি
-                </p>
+                </span>
               </div>
-              <div className="px-2">
-                <p className="text-[10px] font-bold text-emerald-200">ডেটা স্ট্যাটাস</p>
-                <p className="text-xs sm:text-sm font-black text-emerald-300 mt-0.5">১০০% লাইভ</p>
+              <div className="h-6 w-px bg-white/20" />
+              <div>
+                <span className="text-[9px] font-bold text-emerald-200 block">সার্ভিস স্ট্যাটাস</span>
+                <span className="text-xs sm:text-sm font-black text-emerald-300">১০০% সচল</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ALL 17 SERVICE MENUS — RESPONSIVE BENTO GRID WITH FAST CATEGORY FILTERS */}
-        <div className="p-4 sm:p-6 bg-zinc-50/70 dark:bg-zinc-900/90 border-t border-zinc-200/80 dark:border-zinc-800">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
-                সকল সরকারি ও নাগরিক সেবা মেনু (যেকোনো সেবা নির্বাচন করুন)
+        {/* COMPACT HIGH-DENSITY 17-SERVICE NAVIGATOR */}
+        <div className="p-3 sm:p-4 bg-zinc-50/80 dark:bg-zinc-900/90 border-t border-zinc-200/80 dark:border-zinc-800 space-y-2.5">
+          {/* Filter Chips Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[11px] font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
+                সকল সরকারি ও নাগরিক সেবা মেনু ({toBnDigit(displayedModules.length)}টি সেবা)
               </span>
             </div>
 
-            {/* Fast Category Filter Chips */}
-            <div className="flex items-center gap-1.5 bg-zinc-200/80 dark:bg-zinc-800/90 p-1 rounded-2xl self-start md:self-auto text-[11px] font-bold">
+            <div className="flex items-center gap-1 bg-zinc-200/80 dark:bg-zinc-800/90 p-1 rounded-xl text-[10px] font-bold">
               <button
                 type="button"
                 onClick={() => setMenuFilter("all")}
-                className={`px-3 py-1 rounded-xl transition-all cursor-pointer ${
+                className={`px-2.5 py-0.5 rounded-lg transition-all cursor-pointer ${
                   menuFilter === "all"
                     ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
                 }`}
               >
                 সব সেবা ({toBnDigit(17)}টি)
               </button>
               <button
                 type="button"
-                onClick={() => setMenuFilter("citizen")}
-                className={`px-3 py-1 rounded-xl transition-all cursor-pointer flex items-center gap-1 ${
-                  menuFilter === "citizen"
-                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
-                }`}
-              >
-                <span>১০টি নাগরিক ই-সেবা</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-              </button>
-              <button
-                type="button"
                 onClick={() => setMenuFilter("stream")}
-                className={`px-3 py-1 rounded-xl transition-all cursor-pointer flex items-center gap-1 ${
+                className={`px-2.5 py-0.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
                   menuFilter === "stream"
                     ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
                 }`}
               >
                 <span>লাইভ স্ট্রিম ({toBnDigit(7)}টি)</span>
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               </button>
+              <button
+                type="button"
+                onClick={() => setMenuFilter("citizen")}
+                className={`px-2.5 py-0.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                  menuFilter === "citizen"
+                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+                }`}
+              >
+                <span>১০টি নাগরিক ই-সেবা</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+              </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          {/* High-Density Compact Grid of Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
             {displayedModules.map((mod) => {
               const Icon = mod.icon;
               const isActive = activeTab === mod.id;
@@ -975,25 +988,25 @@ ${gdApplicantName || "[আপনার নাম]"}
                   key={mod.id}
                   type="button"
                   onClick={() => handleSelectTab(mod.id)}
-                  className={`group relative flex flex-col justify-between text-left rounded-2xl p-3 sm:p-3.5 transition-all cursor-pointer active:scale-98 ${
+                  className={`group relative flex flex-col justify-between text-left rounded-xl p-2.5 transition-all cursor-pointer active:scale-98 ${
                     isActive
-                      ? `bg-gradient-to-br ${mod.activeGrad} scale-[1.01]`
-                      : "bg-white dark:bg-zinc-850 hover:bg-emerald-50/40 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400/70 shadow-2xs"
+                      ? `bg-gradient-to-br ${mod.activeGrad} scale-[1.01] shadow-sm`
+                      : "bg-white dark:bg-zinc-850 hover:bg-emerald-50/50 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400/70 shadow-2xs"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-2 w-full mb-2">
+                  <div className="flex items-center justify-between gap-1 w-full mb-1">
                     <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-xl shrink-0 transition-transform group-hover:scale-105 ${
+                      className={`flex h-7 w-7 items-center justify-center rounded-lg shrink-0 transition-transform group-hover:scale-105 ${
                         isActive ? "bg-white/20 text-white" : mod.iconColor
                       }`}
                     >
-                      <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                      <Icon className="h-3.5 w-3.5" />
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
+                      className={`px-1.5 py-0.2 rounded-md text-[9px] font-black shrink-0 ${
                         isActive
                           ? "bg-white/25 text-white"
-                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
                       }`}
                     >
                       {mod.badgeBn}
@@ -1002,14 +1015,14 @@ ${gdApplicantName || "[আপনার নাম]"}
 
                   <div>
                     <h2
-                      className={`font-black text-xs sm:text-sm leading-snug ${
+                      className={`font-black text-xs leading-tight truncate ${
                         isActive ? "text-white" : "text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
                       }`}
                     >
                       {mod.titleBn}
                     </h2>
                     <p
-                      className={`text-[10px] sm:text-[11px] mt-0.5 line-clamp-1 ${
+                      className={`text-[9.5px] mt-0.5 truncate ${
                         isActive ? "text-white/85 font-medium" : "text-zinc-500 dark:text-zinc-400"
                       }`}
                     >
