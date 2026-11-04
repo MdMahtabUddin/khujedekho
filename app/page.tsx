@@ -819,7 +819,7 @@ export default function HomePage() {
     { id: "health", labelBn: "🏥 জরুরি স্বাস্থ্য", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", activeBg: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/30 ring-2 ring-rose-500/30", key: "tabHealth" as const },
     { id: "directory", labelBn: "🏢 ডিরেক্টরি", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-700/30 ring-2 ring-emerald-500/30", key: "tabDirectory" as const },
     { id: "bajaar", labelBn: "🛒 কাঁচাবাজার", descBn: "দৈনিক দরদাম ও টিসিবি", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30", key: "tabBajaar" as const },
-    { id: "jobs", labelBn: "🏛️ সরকারি সেবা ও চাকরি", descBn: "১৭টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৭টি সেবা", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30", key: "tabGovJobs" as const },
+    { id: "jobs", labelBn: "🏛️ সরকারি সেবা ও চাকরি", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬টি সেবা", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30", key: "tabGovJobs" as const },
   ];
 
   const availableHomeTabs = ALL_HOME_TABS.filter((t) => isSectionEnabled(t.key));
@@ -1467,10 +1467,10 @@ export default function HomePage() {
                       <div>
                         <div className="flex items-center gap-2">
                           <h3 className="font-black text-base sm:text-lg text-zinc-900 dark:text-zinc-100">
-                            জাতীয় সরকারি সেবা ও চাকরি সুপার-হাব (১৭টি সেবা)
+                            জাতীয় সরকারি সেবা ও চাকরি সুপার-হাব (১৬টি সেবা)
                           </h3>
                           <span className="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-full font-black animate-pulse">
-                            ১৭-ইন-১ LIVE
+                            ১৬-ইন-১ LIVE
                           </span>
                         </div>
                         <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
@@ -1483,7 +1483,7 @@ export default function HomePage() {
                       href="/gov-services"
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white text-xs font-black transition-all shadow-md shadow-emerald-700/25 active:scale-95 shrink-0 self-start sm:self-auto cursor-pointer"
                     >
-                      <span>🏛️ মূল পোর্টালে ১৭টি সেবা দেখুন</span>
+                      <span>🏛️ মূল পোর্টালে ১৬টি সেবা দেখুন</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>

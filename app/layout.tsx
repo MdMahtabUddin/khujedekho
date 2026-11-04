@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageContext";
+import { ThemeAndLayoutProvider } from "@/components/ThemeAndLayoutContext";
+import { LayoutPreferencesModal } from "@/components/LayoutPreferencesModal";
 import { CivicThemeProvider } from "@/components/CivicThemeContext";
 import { AuthProvider } from "@/components/AuthContext";
 import { LocationProvider } from "@/components/LocationContext";
@@ -259,12 +261,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`}>
+    <html lang="bn" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`}>
       <head>
         <meta name="google-site-verification" content="googlef72a5cfacf6143ad" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/logo-icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/logo-app-icon.jpg" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("kholaache_theme");var isDark=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;if(isDark){r.classList.add("dark");r.classList.remove("light");}else{r.classList.remove("dark");r.classList.add("light");}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
@@ -273,6 +280,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-zinc-50/50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 overflow-x-hidden w-full max-w-full">
         <GoogleAnalytics />
         <PwaRegister />
+        <ThemeAndLayoutProvider>
         <LanguageProvider>
           <CivicThemeProvider>
           <AuthProvider>
@@ -280,6 +288,7 @@ export default function RootLayout({
               <SectionSettingsProvider>
               <PwaInstallPrompt />
               <Navbar />
+              <LayoutPreferencesModal />
               <main className="flex-1 pb-20 md:pb-12">{children}</main>
               <MobileNav />
                             <Analytics />
@@ -290,6 +299,7 @@ export default function RootLayout({
           </AuthProvider>
           </CivicThemeProvider>
         </LanguageProvider>
+        </ThemeAndLayoutProvider>
       </body>
     </html>
   );

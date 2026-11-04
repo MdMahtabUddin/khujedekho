@@ -1,7 +1,7 @@
 // components/TransitFourTabsHub.tsx - 4 Interactive Transit Tabs: Metro/Bus, Trains/Launches, Flights, Civic Documents
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import {
   Train,
@@ -16,11 +16,20 @@ import {
   ChevronDown,
   ChevronUp,
   Radio,
+  Search,
+  MapPin,
+  Sparkles,
+  Ticket,
+  Calendar,
+  Zap,
+  Info,
 } from "lucide-react";
 import { getMetroSystemStatus, getBstDate, MetroSystemLiveStatus } from "@/lib/metroLiveTracking";
 import { CITIZEN_CHECKLIST_DATA } from "@/lib/healthcarePricingData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
+import { BANGLADESH_INTERCITY_TRAINS, LiveTrain } from "@/lib/trainLiveTracking";
+import { BANGLADESH_LAUNCH_DATABASE } from "@/lib/launchLiveTracking";
 
 export function TransitFourTabsHub() {
   type TransitTab = "metro_bus" | "train_launch" | "flight" | "civic_fees";
@@ -30,86 +39,226 @@ export function TransitFourTabsHub() {
   const [metroStatus, setMetroStatus] = useState<MetroSystemLiveStatus | null>(null);
   const [bstTotalMins, setBstTotalMins] = useState<number>(720);
   const [bstDay, setBstDay] = useState<number>(0);
+  const [bstTimeStr, setBstTimeStr] = useState<string>("");
+
+  // Filters & Search for Trains and Launches
+  const [trainFilter, setTrainFilter] = useState<string>("all");
+  const [trainSearch, setTrainSearch] = useState<string>("");
+  const [launchFilter, setLaunchFilter] = useState<string>("all");
+  const [launchSearch, setLaunchSearch] = useState<string>("");
+  const [showAllTrains, setShowAllTrains] = useState<boolean>(false);
+  const [showAllLaunches, setShowAllLaunches] = useState<boolean>(false);
 
   useEffect(() => {
     const syncLiveTransit = () => {
       const bst = getBstDate();
       setMetroStatus(getMetroSystemStatus(bst));
-      setBstTotalMins(bst.getHours() * 60 + bst.getMinutes());
+      const hours = bst.getHours();
+      const mins = bst.getMinutes();
+      setBstTotalMins(hours * 60 + mins);
       setBstDay(bst.getDay());
+      const h12 = hours > 12 ? hours - 12 : hours === 0 ? 12 : hours;
+      const ampm = hours >= 12 ? "PM" : "AM";
+      const mStr = mins < 10 ? `0${mins}` : `${mins}`;
+      setBstTimeStr(`${toBnDigit(h12)}:${toBnDigit(mStr)} ${ampm}`);
     };
     syncLiveTransit();
     const timer = setInterval(syncLiveTransit, 15000);
     return () => clearInterval(timer);
   }, []);
 
-  // Helper to compute live train/launch status badge based on current BST time
-  const getLiveDepartureStatus = (depHour: number, depMin: number, offDayIndex?: number) => {
-    if (offDayIndex !== undefined && bstDay === offDayIndex) {
+  // Helper to compute live departure status badge based on current BST time
+  const getLiveDepartureStatus = (depHour: number, depMin: number, offDayBn?: string) => {
+    const dayNameBnMap = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+    const currentDayBn = dayNameBnMap[bstDay];
+
+    if (offDayBn && offDayBn !== "নেই (দৈনিক)" && offDayBn.includes(currentDayBn)) {
       return {
         label: "🔴 আজ সাপ্তাহিক বন্ধ",
-        cls: "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300",
+        cls: "bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-300 dark:border-rose-800",
+        diffMins: 9999,
+        isOff: true,
       };
     }
+
     const depMins = depHour * 60 + depMin;
-    const diff = depMins - bstTotalMins;
+    let diff = depMins - bstTotalMins;
+
+    // If it departed more than 5 hours ago, consider it for tomorrow
+    if (diff < -300) {
+      diff += 24 * 60;
+    }
+
     if (diff > 60) {
       const hrs = Math.floor(diff / 60);
       const mins = diff % 60;
       return {
         label: `🕒 আর ${toBnDigit(hrs)} ঘণ্টা ${toBnDigit(mins)} মি. পর ছাড়বে`,
-        cls: "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300",
+        cls: "bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-300 dark:border-sky-800",
+        diffMins: diff,
+        isOff: false,
       };
     }
     if (diff > 0 && diff <= 60) {
       return {
         label: `🟡 বোর্ডিং চলছে (${toBnDigit(diff)} মি. বাকি)`,
-        cls: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 animate-pulse",
+        cls: "bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-200 border border-amber-400 dark:border-amber-700 animate-pulse font-black",
+        diffMins: diff,
+        isOff: false,
       };
     }
     if (diff <= 0 && diff >= -300) {
+      const passed = Math.abs(diff);
       return {
-        label: "🟢 যাত্রাপথে সচল (On Route)",
-        cls: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+        label: `🟢 যাত্রাপথে সচল (${toBnDigit(passed)} মি. আগে ছেড়েছে)`,
+        cls: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800",
+        diffMins: diff,
+        isOff: false,
       };
     }
     return {
       label: "✔️ আজকের ট্রিপ সম্পন্ন",
-      cls: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+      cls: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700",
+      diffMins: diff,
+      isOff: false,
     };
   };
+
+  // 1. Process All Trains & Compute Real-Time Schedules
+  const processedTrains = useMemo(() => {
+    return BANGLADESH_INTERCITY_TRAINS.map((train) => {
+      const [depH, depM] = (train.departureTime || "08:00").split(":").map(Number);
+      const status = getLiveDepartureStatus(depH, depM, train.offDayBn);
+      const sortWeight = status.isOff ? 50000 : status.diffMins < 0 ? status.diffMins + 1440 : status.diffMins;
+
+      return {
+        ...train,
+        depH,
+        depM,
+        liveStatus: status,
+        sortWeight,
+      };
+    }).sort((a, b) => a.sortWeight - b.sortWeight);
+  }, [bstTotalMins, bstDay]);
+
+  // Top 3 Real-time Upcoming Trains (Departing next right now!)
+  const top3RealtimeTrains = useMemo(() => {
+    const activeUpcoming = processedTrains.filter((t) => !t.liveStatus.isOff);
+    return activeUpcoming.slice(0, 3);
+  }, [processedTrains]);
+
+  // Filtered All Trains
+  const filteredAllTrains = useMemo(() => {
+    return processedTrains.filter((t) => {
+      const matchesFilter =
+        trainFilter === "all" ||
+        (trainFilter === "ctg" && (t.destinationBn.includes("চট্টগ্রাম") || t.destinationBn.includes("কক্সবাজার"))) ||
+        (trainFilter === "sylhet" && t.destinationBn.includes("সিলেট")) ||
+        (trainFilter === "rajshahi" && t.destinationBn.includes("রাজশাহী")) ||
+        (trainFilter === "khulna" && (t.destinationBn.includes("খুলনা") || t.destinationBn.includes("বেনাপোল"))) ||
+        (trainFilter === "north" && (t.destinationBn.includes("পঞ্চগড়") || t.destinationBn.includes("কুড়িগ্রাম")));
+
+      const q = trainSearch.trim().toLowerCase();
+      const matchesSearch =
+        !q ||
+        t.nameBn.toLowerCase().includes(q) ||
+        t.trainNo.includes(q) ||
+        t.destinationBn.toLowerCase().includes(q);
+
+      return matchesFilter && matchesSearch;
+    });
+  }, [processedTrains, trainFilter, trainSearch]);
+
+  // 2. Process All Launches & Compute Real-Time Schedules
+  const processedLaunches = useMemo(() => {
+    return BANGLADESH_LAUNCH_DATABASE.map((launch) => {
+      const baseHour = launch.baseDepartureHour || 20.0;
+      const depH = Math.floor(baseHour);
+      const depM = Math.round((baseHour - depH) * 60);
+      const status = getLiveDepartureStatus(depH, depM);
+      const sortWeight = status.diffMins < 0 ? status.diffMins + 1440 : status.diffMins;
+
+      const formatTime = (h: number, m: number) => {
+        const h12 = h > 12 ? h - 12 : h === 0 ? 12 : h;
+        const ampm = h >= 12 ? "PM" : "AM";
+        const mStr = m < 10 ? `0${m}` : `${m}`;
+        return `${toBnDigit(h12)}:${toBnDigit(mStr)} ${ampm}`;
+      };
+
+      const fareSummary =
+        launch.cabins?.[3]?.fareBn
+          ? `ডেক: ${launch.cabins[3].fareBn} | কেবিন: ${launch.cabins[1]?.fareBn || "১,২০০ ৳"}`
+          : "ডেক: ৩৫০ ৳ | এসি কেবিন: ১,২০০+ ৳";
+
+      return {
+        ...launch,
+        depH,
+        depM,
+        departureTimeFormatted: formatTime(depH, depM),
+        liveStatus: status,
+        fareSummary,
+        sortWeight,
+      };
+    }).sort((a, b) => a.sortWeight - b.sortWeight);
+  }, [bstTotalMins, bstDay]);
+
+  // Top 3 Real-time Upcoming Launches (Departing next right now!)
+  const top3RealtimeLaunches = useMemo(() => {
+    return processedLaunches.slice(0, 3);
+  }, [processedLaunches]);
+
+  // Filtered All Launches
+  const filteredAllLaunches = useMemo(() => {
+    return processedLaunches.filter((l) => {
+      const matchesFilter =
+        launchFilter === "all" ||
+        (launchFilter === "barishal" && l.destinationBn.includes("বরিশাল")) ||
+        (launchFilter === "chandpur" && l.destinationBn.includes("চাঁদপুর")) ||
+        (launchFilter === "bhola" && (l.destinationBn.includes("ভোলা") || l.destinationBn.includes("ইলিশা"))) ||
+        (launchFilter === "south" && (l.destinationBn.includes("পটুয়াখালী") || l.destinationBn.includes("হাতিয়া") || l.destinationBn.includes("মনপুরা")));
+
+      const q = launchSearch.trim().toLowerCase();
+      const matchesSearch =
+        !q ||
+        l.vesselNameBn.toLowerCase().includes(q) ||
+        l.destinationBn.toLowerCase().includes(q) ||
+        l.routeBn.toLowerCase().includes(q);
+
+      return matchesFilter && matchesSearch;
+    });
+  }, [processedLaunches, launchFilter, launchSearch]);
 
   // Collapsible document checklist state
   const [expandedChecklistId, setExpandedChecklistId] = useState<string | null>("chk-passport");
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="rounded-3xl border border-sky-200 dark:border-sky-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-8 shadow-sm space-y-6">
-        {/* Header */}
+    <section className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+      <div className="rounded-3xl border border-sky-200/90 dark:border-sky-900/60 bg-white dark:bg-zinc-900 p-4 sm:p-7 shadow-md space-y-6">
+        {/* Header Strip */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-4">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="h-2.5 w-2.5 rounded-full bg-sky-500 animate-pulse" />
               <span className="text-xs font-black uppercase tracking-wider text-sky-700 dark:text-sky-300">
                 স্মার্ট ট্রানজিট ও নাগরিক যাতায়াত হাব
               </span>
-              {metroStatus?.currentBstTimeStr && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:text-sky-300">
-                  <Radio className="h-2.5 w-2.5 text-emerald-500 animate-pulse" />
-                  BST {toBnDigit(metroStatus.currentBstTimeStr)} লাইভ
+              {bstTimeStr && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 dark:bg-sky-950/80 border border-sky-300 dark:border-sky-800 px-2.5 py-0.5 text-[11px] font-black text-sky-800 dark:text-sky-300">
+                  <Radio className="h-3 w-3 text-emerald-500 animate-pulse" />
+                  BST {bstTimeStr} লাইভ ট্র্যাকিং
                 </span>
               )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white mt-1">
-              🚌 যাতায়াত, মেট্রো, বাস রুট ও সরকারি ফি গাইড
+            <h2 className="text-lg sm:text-2xl font-black text-zinc-900 dark:text-white mt-1">
+              🚌 মেট্রোরেল, বাস রুট, আন্তঃনগর ট্রেন ও লঞ্চ লাইভ শিডিউল
             </h2>
           </div>
 
           {/* 4 Interactive Segmented Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none bg-zinc-100 dark:bg-zinc-800 p-1 rounded-2xl">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none bg-zinc-100 dark:bg-zinc-800 p-1.5 rounded-2xl">
             {[
               { id: "metro_bus", labelBn: "🚇 মেট্রোরেল ও বাস", icon: Bus },
-              { id: "train_launch", labelBn: "🚆 ট্রেন ও লঞ্চ", icon: Train },
+              { id: "train_launch", labelBn: "🚆 ট্রেন ও লঞ্চ শিডিউল", icon: Train },
               { id: "flight", labelBn: "✈️ ফ্লাইট ও বিমানবন্দর", icon: Plane },
               { id: "civic_fees", labelBn: "🛂 পাসপোর্ট ও সরকারি ফি", icon: FileText },
             ].map((tab) => {
@@ -121,8 +270,8 @@ export function TransitFourTabsHub() {
                   onClick={() => setActiveTab(tab.id as TransitTab)}
                   className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-sky-600 text-white shadow-xs"
-                      : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900"
+                      ? "bg-sky-600 text-white shadow-md shadow-sky-600/25 font-black"
+                      : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -133,195 +282,511 @@ export function TransitFourTabsHub() {
           </div>
         </div>
 
-        {/* TAB 1: METRO RAIL & BUS ROUTE FINDER */}
+        {/* TAB 1: MODERN INTERNATIONAL STANDARD METRO RAIL & LOCAL BUS FINDER */}
         {activeTab === "metro_bus" && (
           <div className="space-y-6 animate-in fade-in duration-200">
-            {/* Metro Quick Status Bar */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-black text-sky-700 dark:text-sky-300">
-                    MRT Line-6 লাইভ স্ট্যাটাস
-                  </span>
-                  {metroStatus?.isOpen && (
-                    <span className="text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 rounded-full">
-                      {toBnDigit(metroStatus.activeTrainsCount)}টি ট্রেন লাইনে সচল
+            {/* 1. Modern International MRT Line-6 Command Center */}
+            <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-zinc-950 text-white p-4 sm:p-6 shadow-xl border border-emerald-800/40 relative overflow-hidden">
+              <div className="absolute top-0 right-0 -mt-8 -mr-8 h-48 w-48 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none" />
+
+              <div className="relative z-10 space-y-4">
+                {/* Metro Header Row */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-lg shadow-emerald-500/30">
+                      <Train className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-300 border border-emerald-400/40">
+                          MRT Line-6 লাইভ
+                        </span>
+                        <span className="text-xs text-emerald-200/80 font-medium">
+                          দিয়াবাড়ি (উত্তরা উত্তর) ⇋ মতিঝিল
+                        </span>
+                      </div>
+                      <h3 className="text-base sm:text-xl font-black text-white mt-0.5">
+                        ঢাকা মেট্রোরেল রিয়েল-টাইম ট্রাফিক ও স্টেশন রাডার
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Status Pill */}
+                  <div className="flex items-center gap-2 self-start md:self-auto">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md px-3.5 py-1.5 text-xs font-black text-white border border-white/15">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                      </span>
+                      <span>
+                        {metroStatus?.isOpen
+                          ? `${toBnDigit(metroStatus.activeTrainsCount)}টি ট্রেন লাইনে সচল • স্বাভাবিক`
+                          : "মেট্রোরেল এই মুহূর্তে বন্ধ"}
+                      </span>
                     </span>
-                  )}
+                  </div>
                 </div>
-                <p className="font-black text-sm text-sky-950 dark:text-white">
-                  {metroStatus?.isOpen
-                    ? "🟢 ট্রেন চলাচল স্বাভাবিক (উত্তরা ⇋ মতিঝিল)"
-                    : "🔴 মেট্রোরেল এই মুহূর্তে বন্ধ"}
-                </p>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                  {metroStatus?.isOpen
-                    ? `হেডওয়ে: প্রতি ${toBnDigit(metroStatus.headwayMinutes)} মিনিট পরপর (${
-                        metroStatus.currentMode === "PEAK" ? "পিক আওয়ার" : "অফ-পিক আওয়ার"
-                      })`
-                    : metroStatus?.operatingHoursNoticeBn || "সকাল ৭:১০ টা থেকে রাত ৯:৪০ টা"}
-                </p>
-              </div>
 
-              <div className="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 space-y-1">
-                <span className="text-[10px] uppercase font-black text-indigo-700 dark:text-indigo-300">
-                  সর্বশেষ ট্রেন শিডিউল
-                </span>
-                <p className="font-black text-sm text-indigo-950 dark:text-white">
-                  মতিঝিল থেকে রাত ৯:৪০ টা • উত্তরা থেকে ৯:০০ টা
-                </p>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                  এমআরটি পাসে ১০% সরকারি ছাড় প্রযোজ্য
-                </p>
-              </div>
+                {/* International Visual Transit Line Map (Uttara ⇋ Motijheel) */}
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-bold text-emerald-300 flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                      <span>উত্তরা উত্তর (দিয়াবাড়ি)</span>
+                    </span>
+                    <span className="text-[11px] text-white/60 hidden sm:inline">
+                      ১৬টি স্টেশন • সম্পূর্ণ এলিভেটেড রুট • শীতাতপ নিয়ন্ত্রিত
+                    </span>
+                    <span className="font-bold text-emerald-300 flex items-center gap-1.5">
+                      <span>মতিঝিল (শাপলা চত্বর)</span>
+                      <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                    </span>
+                  </div>
 
-              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-1">
-                <span className="text-[10px] uppercase font-black text-emerald-700 dark:text-emerald-400">
-                  মেট্রো এক্সিট গেট ও লাইভ রাডার
-                </span>
-                <p className="font-black text-sm text-emerald-950 dark:text-white">
-                  ১৬টি স্টেশনের দিকনির্দেশক ও পরবর্তী ট্রেন
-                </p>
-                <Link
-                  href="/metro"
-                  className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 underline inline-flex items-center gap-1"
-                >
-                  <span>পূর্ণাঙ্গ এক্সিট গেট ম্যাপ ও লাইভ ট্র্যাকার দেখুন</span>
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
+                  {/* Graphical Transit Line */}
+                  <div className="relative flex items-center justify-between py-2 px-2">
+                    <div className="absolute left-3 right-3 h-1.5 bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 rounded-full" />
+                    {[
+                      "উত্তরা উত্তর",
+                      "পল্লবী",
+                      "মিরপুর-১০",
+                      "কাজীপাড়া",
+                      "ফার্মগেট",
+                      "কারওয়ান বাজার",
+                      "শাহবাগ",
+                      "মতিঝিল",
+                    ].map((stn, idx) => (
+                      <div key={idx} className="relative z-10 flex flex-col items-center">
+                        <div className="h-4 w-4 rounded-full bg-white border-2 border-emerald-600 shadow-sm flex items-center justify-center">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                        </div>
+                        <span className="text-[9.5px] font-bold text-emerald-100/90 mt-1 hidden md:block whitespace-nowrap">
+                          {stn}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 3 Executive Metro Highlights */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div className="p-3 rounded-2xl bg-white/10 border border-white/15 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-emerald-300 block">
+                      ⏱️ হেডওয়ে ও ট্রিপ ফ্রিকোয়েন্সি
+                    </span>
+                    <p className="text-sm font-black text-white">
+                      {metroStatus?.isOpen
+                        ? `প্রতি ${toBnDigit(metroStatus.headwayMinutes)} মিনিট পরপর ট্রেন`
+                        : "সকাল ৭:১০ - রাত ৯:৪০"}
+                    </p>
+                    <p className="text-[11px] text-emerald-100/75">
+                      পিক আওয়ারে প্রতি ৫-৮ মিনিট এবং অফ-পিক আওয়ারে প্রতি ১০-১২ মিনিট পরপর ট্রেন ছাড়ে।
+                    </p>
+                  </div>
+
+                  <div className="p-3 rounded-2xl bg-white/10 border border-white/15 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-emerald-300 block">
+                      💳 ভাড়া ও ১০% ছাড়
+                    </span>
+                    <p className="text-sm font-black text-white">
+                      সর্বনিম্ন ৳২০ • সর্বোচ্চ ৳১০০
+                    </p>
+                    <p className="text-[11px] text-emerald-100/75">
+                      এমআরটি পাস (MRT Pass) বা র‍্যাপিড পাস ব্যবহারকারীদের জন্য স্বয়ংক্রিয় ১০% সরকারি ছাড়।
+                    </p>
+                  </div>
+
+                  <div className="p-3 rounded-2xl bg-white/10 border border-white/15 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-emerald-300 block">
+                      🗺️ পূর্ণাঙ্গ স্টেশন এক্সিট ও রাডার
+                    </span>
+                    <p className="text-sm font-black text-white">
+                      লিফট, এস্কেলেটর ও গেট ম্যাপ
+                    </p>
+                    <Link
+                      href="/metro"
+                      className="text-[11px] font-black text-amber-300 hover:text-white underline inline-flex items-center gap-1 mt-0.5"
+                    >
+                      <span>মেট্রো লাইভ পেজে সম্পূর্ণ বিস্তারিত দেখুন</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* A-to-B Bus Route & Fare Finder */}
-            <DhakaLocalBusFinder />
+            {/* 2. Modern Dhaka Local Bus Route & Fare Finder */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Bus className="h-4 w-4 text-sky-600" />
+                  <h3 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
+                    ঢাকা লোকাল বাস রুট, স্টপেজ ও বিআরটিএ ভাড়ার তালিকা
+                  </h3>
+                </div>
+                <Link
+                  href="/buses"
+                  className="text-xs font-bold text-sky-600 hover:underline inline-flex items-center gap-1"
+                >
+                  <span>সকল বাস ডিরেক্টরি</span>
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+
+              <DhakaLocalBusFinder />
+            </div>
           </div>
         )}
 
-        {/* TAB 2: INTERCITY TRAINS & LAUNCH SCHEDULE */}
+        {/* TAB 2: REAL-TIME INTERCITY TRAINS & LAUNCH DEPARTURES (COMPREHENSIVE) */}
         {activeTab === "train_launch" && (
-          <div className="space-y-4 animate-in fade-in duration-200">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Trains Card */}
-              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-3 bg-zinc-50/40 dark:bg-zinc-850">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Train className="h-4 w-4 text-emerald-600" />
-                    <h3 className="font-black text-sm text-zinc-900 dark:text-white">
-                      ঢাকা থেকে প্রধান আন্তঃনগর ট্রেন (লাইভ স্ট্যাটাস)
-                    </h3>
+          <div className="space-y-6 animate-in fade-in duration-200">
+            {/* SECTION A: BANGLADESH RAILWAY REAL-TIME TRAIN DEPARTURES */}
+            <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-850/60 p-4 sm:p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200/80 dark:border-zinc-700/80 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25">
+                    <Train className="h-5 w-5" />
                   </div>
-                  <Link href="/trains" className="text-xs font-bold text-emerald-600 hover:underline">
-                    সব ট্রেন ➔
-                  </Link>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-black text-base sm:text-lg text-zinc-900 dark:text-white">
+                        আন্তঃনগর ট্রেন লাইভ ট্র্যাকিং ও তাৎক্ষণিক শিডিউল
+                      </h3>
+                      <span className="text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
+                        ১৫টি ট্রেন লাইভ
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                      কমলাপুর রেলওয়ে স্টেশন থেকে বর্তমান ঘড়ির সময়ের সাথে সিঙ্ক করা পরবর্তী ৩টি আসন্ন ট্রেন
+                    </p>
+                  </div>
                 </div>
 
-                <div className="space-y-2 text-xs">
-                  {[
-                    {
-                      name: "পারাবত এক্সপ্রেস (৭০৯)",
-                      route: "ঢাকা ➔ সিলেট • ছাড়ে সকাল ৬:২০",
-                      fare: "শোভন: ৳ ৩৭৫",
-                      depH: 6,
-                      depM: 20,
-                      offDay: 2, // Tuesday
-                    },
-                    {
-                      name: "সুবর্ণ এক্সপ্রেস (৭০১)",
-                      route: "ঢাকা ➔ চট্টগ্রাম • ছাড়ে বিকাল ৪:৩০",
-                      fare: "স্নিগ্ধা: ৳ ৭২৫",
-                      depH: 16,
-                      depM: 30,
-                      offDay: 1, // Monday
-                    },
-                    {
-                      name: "কক্সবাজার এক্সপ্রেস (৮১৩)",
-                      route: "ঢাকা ➔ কক্সবাজার • ছাড়ে রাত ১০:৩০",
-                      fare: "শোভন: ৳ ৬৯৫",
-                      depH: 22,
-                      depM: 30,
-                      offDay: 1, // Monday
-                    },
-                  ].map((tr, i) => {
-                    const st = getLiveDepartureStatus(tr.depH, tr.depM, tr.offDay);
-                    return (
-                      <div
-                        key={i}
-                        className="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-2"
-                      >
-                        <div>
-                          <p className="font-black text-zinc-900 dark:text-white">{tr.name}</p>
-                          <p className="text-[10px] text-zinc-500">{tr.route}</p>
-                        </div>
-                        <div className="flex flex-col items-end gap-1 shrink-0">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}`}>
-                            {st.label}
-                          </span>
-                          <span className="text-[10px] font-semibold text-zinc-500">{tr.fare}</span>
-                        </div>
-                      </div>
-                    );
-                  })}
+                <div className="flex items-center gap-2">
+                  <a
+                    href="https://eticket.railway.gov.bd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-xs transition-all"
+                  >
+                    <span>অনলাইন টিকিট ক্রয়</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <Link
+                    href="/trains"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
+                  >
+                    <span>সম্পূর্ণ হাব</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
 
-              {/* Launches Card */}
-              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-3 bg-zinc-50/40 dark:bg-zinc-850">
-                <div className="flex items-center justify-between">
+              {/* 3 Real-time Upcoming Hero Train Cards */}
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-black uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
+                  ⚡ এখন থেকে পরবর্তী ৩টি আসন্ন ট্রেনের লাইভ কাউন্টডাউন:
+                </span>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {top3RealtimeTrains.map((tr) => (
+                    <div
+                      key={tr.id}
+                      className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-200/90 dark:border-emerald-800/80 shadow-xs hover:border-emerald-500 transition-all space-y-2.5 relative overflow-hidden group"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block">
+                            ট্রেন নং {tr.trainNo}
+                          </span>
+                          <h4 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white leading-tight">
+                            {tr.nameBn}
+                          </h4>
+                          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                            {tr.originBn} ➔ {tr.destinationBn}
+                          </p>
+                        </div>
+
+                        <span className="text-xs font-mono font-black px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 shrink-0">
+                          {toBnDigit(tr.departureTime)}
+                        </span>
+                      </div>
+
+                      {/* Live Status Pill */}
+                      <div className="pt-1 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${tr.liveStatus.cls}`}>
+                          {tr.liveStatus.label}
+                        </span>
+
+                        <span className="text-[11px] font-bold text-zinc-600 dark:text-zinc-300">
+                          শোভন: ৳ {toBnDigit(tr.fare?.shovonChair || 375)}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Collapsible / Expandable Complete List of 15 Trains */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAllTrains(!showAllTrains)}
+                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-750 text-xs font-black text-zinc-800 dark:text-zinc-200 hover:bg-emerald-50/50 dark:hover:bg-zinc-800 transition-all cursor-pointer shadow-2xs"
+                >
                   <div className="flex items-center gap-2">
-                    <Ship className="h-4 w-4 text-sky-600" />
-                    <h3 className="font-black text-sm text-zinc-900 dark:text-white">
-                      সদরঘাট লঞ্চ টার্মিনাল (লাইভ স্ট্যাটাস)
-                    </h3>
+                    <Train className="h-4 w-4 text-emerald-600" />
+                    <span>সকল ১৫টি আন্তঃনগর ট্রেনের সময়সূচী, ভাড়া ও সাপ্তাহিক বন্ধ তালিকা</span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px]">
+                      {showAllTrains ? "লুকান" : "ক্লিক করে দেখুন"}
+                    </span>
                   </div>
-                  <Link href="/launches" className="text-xs font-bold text-sky-600 hover:underline">
-                    সব লঞ্চ ➔
-                  </Link>
+                  {showAllTrains ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                </button>
+
+                {showAllTrains && (
+                  <div className="mt-3 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3 animate-in fade-in duration-150">
+                    {/* Filters & Search */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none text-[11px]">
+                        {[
+                          { id: "all", label: "সব রুট (১৫টি)" },
+                          { id: "ctg", label: "চট্টগ্রাম ও কক্সবাজার" },
+                          { id: "sylhet", label: "সিলেট" },
+                          { id: "rajshahi", label: "রাজশাহী" },
+                          { id: "khulna", label: "খুলনা ও বেনাপোল" },
+                          { id: "north", label: "উত্তরবঙ্গ" },
+                        ].map((btn) => (
+                          <button
+                            key={btn.id}
+                            type="button"
+                            onClick={() => setTrainFilter(btn.id)}
+                            className={`px-2.5 py-1 rounded-lg font-bold transition-all whitespace-nowrap cursor-pointer ${
+                              trainFilter === btn.id
+                                ? "bg-emerald-600 text-white shadow-2xs font-black"
+                                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900"
+                            }`}
+                          >
+                            {btn.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="relative w-full sm:w-56">
+                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                        <input
+                          type="text"
+                          value={trainSearch}
+                          onChange={(e) => setTrainSearch(e.target.value)}
+                          placeholder="ট্রেন বা গন্তব্য খুঁজুন..."
+                          className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100"
+                        />
+                      </div>
+                    </div>
+
+                    {/* All Trains Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+                      {filteredAllTrains.map((tr) => (
+                        <div
+                          key={tr.id}
+                          className="p-3 rounded-xl bg-zinc-50/70 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 space-y-1.5 text-xs hover:border-emerald-400 transition-colors"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-black text-zinc-900 dark:text-white">
+                              {tr.nameBn} ({tr.trainNo})
+                            </span>
+                            <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                              {toBnDigit(tr.departureTime)}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                            {tr.originBn} ➔ {tr.destinationBn}
+                          </p>
+                          <div className="flex items-center justify-between text-[10px] text-zinc-500 pt-1 border-t border-zinc-200/50 dark:border-zinc-700/50">
+                            <span>বন্ধ: {tr.offDayBn}</span>
+                            <span className={`px-1.5 py-0.2 rounded-md ${tr.liveStatus.cls}`}>
+                              {tr.liveStatus.label}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* SECTION B: SADARGHAT LAUNCH TERMINAL REAL-TIME DEPARTURES */}
+            <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-850/60 p-4 sm:p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200/80 dark:border-zinc-700/80 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-md shadow-sky-600/25">
+                    <Ship className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-black text-base sm:text-lg text-zinc-900 dark:text-white">
+                        সদরঘাট লঞ্চ টার্মিনাল লাইভ শিডিউল ও কেবিন ভাড়া
+                      </h3>
+                      <span className="text-[10px] font-black bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 px-2 py-0.5 rounded-full border border-sky-300 dark:border-sky-800">
+                        ৪৩টি নৌযান লাইভ
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                      সদরঘাট নদীবন্দর থেকে বর্তমান ঘড়ির সময়ের সাথে সিঙ্ক করা পরবর্তী ৩টি আসন্ন লঞ্চ
+                    </p>
+                  </div>
                 </div>
 
-                <div className="space-y-2 text-xs">
-                  {[
-                    {
-                      name: "ময়ূর-৭ / রফ রফ-২",
-                      route: "ঢাকা ➔ চাঁদপুর • সকাল ৭:০০ থেকে প্রতি ঘণ্টায়",
-                      fare: "চেয়ার: ৳ ১৫০",
-                      depH: Math.min(22, Math.max(7, Math.floor(bstTotalMins / 60) + 1)),
-                      depM: 0,
-                    },
-                    {
-                      name: "কর্ণফুলী-১১ / প্রিন্স অব আওলাদ",
-                      route: "ঢাকা ➔ ভোলা (ইলিশা) • ছাড়ে রাত ৮:০০",
-                      fare: "ডেক: ৳ ৩৫০",
-                      depH: 20,
-                      depM: 0,
-                    },
-                    {
-                      name: "এমভি মানামী / সুন্দরবন-১৬",
-                      route: "ঢাকা ➔ বরিশাল • ছাড়ে রাত ৮:৪৫ - ৯:০০",
-                      fare: "ডেক: ৳ ৩৫০ | কেবিন: ৳ ১৫০০+",
-                      depH: 20,
-                      depM: 45,
-                    },
-                  ].map((ln, i) => {
-                    const st = getLiveDepartureStatus(ln.depH, ln.depM);
-                    return (
-                      <div
-                        key={i}
-                        className="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-2"
-                      >
-                        <div>
-                          <p className="font-black text-zinc-900 dark:text-white">{ln.name}</p>
-                          <p className="text-[10px] text-zinc-500">{ln.route}</p>
-                        </div>
-                        <div className="flex flex-col items-end gap-1 shrink-0">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}`}>
-                            {st.label}
-                          </span>
-                          <span className="text-[10px] font-semibold text-zinc-500">{ln.fare}</span>
-                        </div>
-                      </div>
-                    );
-                  })}
+                <div className="flex items-center gap-2">
+                  <a
+                    href="https://shohoz.com/launch-tickets"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black shadow-xs transition-all"
+                  >
+                    <span>অনলাইন কেবিন বুকিং</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <Link
+                    href="/launches"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-sky-700 dark:text-sky-400 hover:underline"
+                  >
+                    <span>সম্পূর্ণ হাব</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
+              </div>
+
+              {/* 3 Real-time Upcoming Hero Launch Cards */}
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-black uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
+                  ⚡ এখন থেকে পরবর্তী ৩টি আসন্ন লঞ্চের লাইভ কাউন্টডাউন:
+                </span>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {top3RealtimeLaunches.map((ln) => (
+                    <div
+                      key={ln.id}
+                      className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-sky-200/90 dark:border-sky-800/80 shadow-xs hover:border-sky-500 transition-all space-y-2.5 relative overflow-hidden group"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="text-[10px] font-black uppercase tracking-wider text-sky-700 dark:text-sky-400 block">
+                            {ln.departurePointBn}
+                          </span>
+                          <h4 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white leading-tight">
+                            {ln.vesselNameBn}
+                          </h4>
+                          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                            {ln.routeBn}
+                          </p>
+                        </div>
+
+                        <span className="text-xs font-mono font-black px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 shrink-0">
+                          {ln.departureTimeFormatted}
+                        </span>
+                      </div>
+
+                      {/* Live Status Pill */}
+                      <div className="pt-1 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${ln.liveStatus.cls}`}>
+                          {ln.liveStatus.label}
+                        </span>
+
+                        <span className="text-[11px] font-bold text-zinc-600 dark:text-zinc-300">
+                          {ln.fareSummary}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Collapsible / Expandable Complete List of Launches */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAllLaunches(!showAllLaunches)}
+                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-750 text-xs font-black text-zinc-800 dark:text-zinc-200 hover:bg-sky-50/50 dark:hover:bg-zinc-800 transition-all cursor-pointer shadow-2xs"
+                >
+                  <div className="flex items-center gap-2">
+                    <Ship className="h-4 w-4 text-sky-600" />
+                    <span>সদরঘাট টার্মিনালের সকল প্রধান লঞ্চের লাইভ শিডিউল ও কেবিন ভাড়া</span>
+                    <span className="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-[10px]">
+                      {showAllLaunches ? "লুকান" : "ক্লিক করে দেখুন"}
+                    </span>
+                  </div>
+                  {showAllLaunches ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                </button>
+
+                {showAllLaunches && (
+                  <div className="mt-3 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3 animate-in fade-in duration-150">
+                    {/* Filters & Search */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none text-[11px]">
+                        {[
+                          { id: "all", label: "সব রুট" },
+                          { id: "barishal", label: "বরিশাল" },
+                          { id: "chandpur", label: "চাঁদপুর" },
+                          { id: "bhola", label: "ভোলা ও ইলিশা" },
+                          { id: "south", label: "পটুয়াখালী ও হাতিয়া" },
+                        ].map((btn) => (
+                          <button
+                            key={btn.id}
+                            type="button"
+                            onClick={() => setLaunchFilter(btn.id)}
+                            className={`px-2.5 py-1 rounded-lg font-bold transition-all whitespace-nowrap cursor-pointer ${
+                              launchFilter === btn.id
+                                ? "bg-sky-600 text-white shadow-2xs font-black"
+                                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900"
+                            }`}
+                          >
+                            {btn.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="relative w-full sm:w-56">
+                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                        <input
+                          type="text"
+                          value={launchSearch}
+                          onChange={(e) => setLaunchSearch(e.target.value)}
+                          placeholder="লঞ্চ বা রুট খুঁজুন..."
+                          className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100"
+                        />
+                      </div>
+                    </div>
+
+                    {/* All Launches Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+                      {filteredAllLaunches.map((ln) => (
+                        <div
+                          key={ln.id}
+                          className="p-3 rounded-xl bg-zinc-50/70 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 space-y-1.5 text-xs hover:border-sky-400 transition-colors"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-black text-zinc-900 dark:text-white">
+                              {ln.vesselNameBn}
+                            </span>
+                            <span className="font-mono font-bold text-sky-600 dark:text-sky-400">
+                              {ln.departureTimeFormatted}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                            {ln.routeBn}
+                          </p>
+                          <div className="flex items-center justify-between text-[10px] text-zinc-500 pt-1 border-t border-zinc-200/50 dark:border-zinc-700/50">
+                            <span>{ln.fareSummary}</span>
+                            <span className={`px-1.5 py-0.2 rounded-md ${ln.liveStatus.cls}`}>
+                              {ln.liveStatus.label}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

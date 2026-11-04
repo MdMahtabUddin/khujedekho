@@ -783,19 +783,7 @@ ${gdApplicantName || "[আপনার নাম]"}
         "আমি প্রবাসী অ্যাপে নিবন্ধন, প্রাক-বহির্গমন ওরিয়েন্টেশন (PDO), ৩ লাখ টাকার কল্যাণ বীমা ও প্রবাসী বাতায়ন ১৬১৩৫ সেবা।",
       category: "citizen",
     },
-    {
-      id: "citizen_fees",
-      titleBn: "সকল নাগরিক সেবা ও ফি ডিরেক্টরি",
-      subtitleBn: "১০টি সরকারি ই-সেবা সমন্বিত হাব",
-      badgeBn: "১০টি সেবা LIVE",
-      icon: FileBadge,
-      activeGrad: "from-zinc-800 via-zinc-700 to-zinc-900 text-white shadow-lg shadow-zinc-800/25 ring-2 ring-zinc-600/40",
-      iconColor: "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800",
-      heroTitleBn: "সরকারি অনলাইন সেবা সার্ভার মনিটর ও সমন্বিত নাগরিক ফি ডিরেক্টরি",
-      heroDescBn:
-        "সকল সরকারি ই-সেবা পোর্টালের ২৪/৭ লাইভ সার্ভার রেসপন্স, দালালমুক্ত ফি তালিকা ও সরাসরি সরকারি গেটওয়ে।",
-      category: "citizen",
-    },
+
   ];
 
   const activeModule = SERVICE_MODULES.find((m) => m.id === activeTab) || SERVICE_MODULES[0];
@@ -890,7 +878,7 @@ ${gdApplicantName || "[আপনার নাম]"}
             </div>
             <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/90 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
               <Sparkles className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-              <span>{toBnDigit(17)}টি সেবা এক পাতায়</span>
+              <span>{toBnDigit(16)}টি সেবা এক পাতায়</span>
             </span>
           </div>
 
@@ -922,7 +910,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               >
                 <span>সব সেবা</span>
                 <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                  {toBnDigit(17)}
+                  {toBnDigit(16)}
                 </span>
               </button>
               <button
@@ -953,9 +941,9 @@ ${gdApplicantName || "[আপনার নাম]"}
                 }`}
               >
                 <span className="h-2 w-2 rounded-full bg-indigo-500" />
-                <span>১০টি নাগরিক ই-সেবা</span>
+                <span>৯টি নাগরিক ই-সেবা</span>
                 <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                  {toBnDigit(10)}
+                  {toBnDigit(9)}
                 </span>
               </button>
             </div>
@@ -1120,7 +1108,7 @@ ${gdApplicantName || "[আপনার নাম]"}
             <div className="flex items-center gap-3 sm:gap-4 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2 text-center self-start md:self-auto shadow-md">
               <div>
                 <span className="text-[10px] font-bold text-emerald-200 block">মোট সেবা</span>
-                <span className="text-xs sm:text-sm font-black text-white">১৭টি সেবা</span>
+                <span className="text-xs sm:text-sm font-black text-white">১৬টি সেবা</span>
               </div>
               <div className="h-7 w-px bg-white/20" />
               <div>
