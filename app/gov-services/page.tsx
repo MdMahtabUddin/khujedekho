@@ -853,83 +853,41 @@ ${gdApplicantName || "[আপনার নাম]"}
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
       {/* ========================================================================= */}
-      {/* COMPACT INTERNATIONAL STANDARD EXECUTIVE COMMAND HUB & 17-SERVICE NAV     */}
+      {/* 1. TOP 17-SERVICE NAVIGATION MENU (PLACED ON TOP AS REQUESTED)            */}
       {/* ========================================================================= */}
       <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-md overflow-hidden">
-        {/* Sleek Dynamic Command Bar */}
-        <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-3.5 sm:p-5 relative overflow-hidden">
-          <div className="absolute top-0 right-0 -mt-8 -mr-8 h-48 w-48 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none" />
-
-          {/* Top Row: Back to Home + Portal Identity + Live Telemetry */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-white/10 text-xs">
-            <div className="flex items-center gap-2 flex-wrap">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 hover:text-white transition-colors"
-              >
-                <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-                <span>{lang === "bn" ? "মূল পাতা" : "Home"}</span>
-              </Link>
-              <span className="text-white/30">•</span>
-              <span className="text-[11px] font-bold text-emerald-100/90">
-                🏛️ {lang === "bn" ? "বাংলাদেশ জাতীয় নাগরিক ও সরকারি সেবা সুপার-হাব" : "National Citizen & Govt Service Hub"}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-black text-emerald-300 border border-emerald-500/30">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-                </span>
-                <span>১৮টি পোর্টাল লাইভ সিঙ্ক • ১০০% লাইভ</span>
-              </span>
-            </div>
+        {/* Top Header Bar: Breadcrumb + Portal Identity + Live Telemetry */}
+        <div className="p-3 sm:px-5 sm:py-3.5 bg-zinc-100/80 dark:bg-zinc-850/90 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
+            >
+              <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+              <span>{lang === "bn" ? "মূল পাতা" : "Home"}</span>
+            </Link>
+            <span className="text-zinc-300 dark:text-zinc-700">•</span>
+            <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+              🏛️ {lang === "bn" ? "বাংলাদেশ জাতীয় সরকারি ও নাগরিক সেবা পোর্টাল" : "Bangladesh National Citizen & Govt Service Portal"}
+            </span>
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              {toBnDigit(17)}টি সেবা এক পাতায়
+            </span>
           </div>
 
-          {/* Main Command Bar Content */}
-          <div className="relative z-10 pt-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-emerald-200">
-                  সক্রিয় সেবা: {activeModule.titleBn}
-                </span>
-                <span className="px-2 py-0.5 rounded-md bg-emerald-500/30 text-[10px] font-black text-white">
-                  {activeModule.badgeBn}
-                </span>
-              </div>
-              <h1 className="text-base sm:text-xl font-black tracking-tight leading-snug">
-                {activeModule.heroTitleBn}
-              </h1>
-              <p className="text-[11px] sm:text-xs text-emerald-100/80 leading-relaxed line-clamp-1">
-                {activeModule.heroDescBn}
-              </p>
-            </div>
-
-            {/* Compact 3-Metric Mini Strip */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3 py-1.5 text-center self-start md:self-auto">
-              <div>
-                <span className="text-[9px] font-bold text-emerald-200 block">মোট সেবা</span>
-                <span className="text-xs sm:text-sm font-black text-white">১৭টি সেবা</span>
-              </div>
-              <div className="h-6 w-px bg-white/20" />
-              <div>
-                <span className="text-[9px] font-bold text-emerald-200 block">চলমান চাকরি</span>
-                <span className="text-xs sm:text-sm font-black text-amber-300 font-mono">
-                  {activeJobsCount.toLocaleString("bn-BD")}টি
-                </span>
-              </div>
-              <div className="h-6 w-px bg-white/20" />
-              <div>
-                <span className="text-[9px] font-bold text-emerald-200 block">সার্ভিস স্ট্যাটাস</span>
-                <span className="text-xs sm:text-sm font-black text-emerald-300">১০০% সচল</span>
-              </div>
-            </div>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+              </span>
+              <span>১৮টি সরকারি পোর্টাল লাইভ সিঙ্ক • ১০০% লাইভ</span>
+            </span>
           </div>
         </div>
 
-        {/* COMPACT HIGH-DENSITY 17-SERVICE NAVIGATOR */}
-        <div className="p-3 sm:p-4 bg-zinc-50/80 dark:bg-zinc-900/90 border-t border-zinc-200/80 dark:border-zinc-800 space-y-2.5">
+        {/* 17-SERVICE NAVIGATOR MENU (ON TOP) */}
+        <div className="p-3 sm:p-4 space-y-2.5">
           {/* Filter Chips Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
@@ -939,7 +897,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               </span>
             </div>
 
-            <div className="flex items-center gap-1 bg-zinc-200/80 dark:bg-zinc-800/90 p-1 rounded-xl text-[10px] font-bold">
+            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl text-[10px] font-bold border border-zinc-200/70 dark:border-zinc-700/70">
               <button
                 type="button"
                 onClick={() => setMenuFilter("all")}
@@ -978,7 +936,7 @@ ${gdApplicantName || "[আপনার নাম]"}
             </div>
           </div>
 
-          {/* High-Density Compact Grid of Cards */}
+          {/* High-Density Compact Grid of Cards (17 Cards on Top) */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
             {displayedModules.map((mod) => {
               const Icon = mod.icon;
@@ -1032,6 +990,52 @@ ${gdApplicantName || "[আপনার নাম]"}
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* 2. DYNAMIC ACTIVE SERVICE EXECUTIVE BANNER (NOW BELOW 17 MENU)            */}
+        {/* ========================================================================= */}
+        <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-3.5 sm:p-5 relative overflow-hidden border-t border-zinc-200/80 dark:border-zinc-800">
+          <div className="absolute top-0 right-0 -mt-8 -mr-8 h-48 w-48 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-emerald-200">
+                  সক্রিয় সেবা: {activeModule.titleBn}
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-emerald-500/30 text-[10px] font-black text-white">
+                  {activeModule.badgeBn}
+                </span>
+              </div>
+              <h1 className="text-base sm:text-xl font-black tracking-tight leading-snug">
+                {activeModule.heroTitleBn}
+              </h1>
+              <p className="text-[11px] sm:text-xs text-emerald-100/80 leading-relaxed line-clamp-1">
+                {activeModule.heroDescBn}
+              </p>
+            </div>
+
+            {/* Compact 3-Metric Mini Strip */}
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3 py-1.5 text-center self-start md:self-auto">
+              <div>
+                <span className="text-[9px] font-bold text-emerald-200 block">মোট সেবা</span>
+                <span className="text-xs sm:text-sm font-black text-white">১৭টি সেবা</span>
+              </div>
+              <div className="h-6 w-px bg-white/20" />
+              <div>
+                <span className="text-[9px] font-bold text-emerald-200 block">চলমান চাকরি</span>
+                <span className="text-xs sm:text-sm font-black text-amber-300 font-mono">
+                  {activeJobsCount.toLocaleString("bn-BD")}টি
+                </span>
+              </div>
+              <div className="h-6 w-px bg-white/20" />
+              <div>
+                <span className="text-[9px] font-bold text-emerald-200 block">সার্ভিস স্ট্যাটাস</span>
+                <span className="text-xs sm:text-sm font-black text-emerald-300">১০০% সচল</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
