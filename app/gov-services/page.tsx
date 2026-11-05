@@ -94,692 +94,6 @@ import {
   FileBadge,
 } from "lucide-react";
 
-
-interface SectionHighlightItem {
-  id: string;
-  numberPrefix: string;
-  title: string;
-  badge: string;
-  desc: string;
-  actionLabel: string;
-  actionHref?: string;
-  badgeColorClass: string;
-  borderColorClass: string;
-}
-
-const SECTION_HIGHLIGHTS: Record<string, {
-  officialPortalUrl: string;
-  officialPortalName: string;
-  hotline?: string;
-  highlightsTitle: string;
-  highlights: SectionHighlightItem[];
-}> = {
-  jobs: {
-    officialPortalUrl: "https://alljobs.teletalk.com.bd",
-    officialPortalName: "Teletalk AllJobs ও BPSC পোর্টাল",
-    hotline: "হটলাইন ১২১",
-    highlightsTitle: "শীর্ষ চলমান সরকারি চাকরির মেগা সার্কুলার ও লাইভ স্ট্রিম:",
-    highlights: [
-      {
-        id: "job-1",
-        numberPrefix: "১.",
-        title: "পেট্রোবাংলা (Petrobangla)",
-        badge: "৭৫৩ পদ",
-        desc: "৩৬টি ক্যাটাগরি • ডেডলাইন ১৭ নভেম্বর",
-        actionLabel: "সার্কুলার ও আবেদন লিংক →",
-        actionHref: "https://petrobangla.org.bd",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "job-2",
-        numberPrefix: "২.",
-        title: "চট্টগ্রাম বন্দর কর্তৃপক্ষ (CPA)",
-        badge: "৩৯৩ পদ",
-        desc: "২২টি ক্যাটাগরি • ডেডলাইন ৮ ডিসেম্বর",
-        actionLabel: "সার্কুলার ও আবেদন লিংক →",
-        actionHref: "https://cpa.gov.bd",
-        badgeColorClass: "bg-sky-600 text-white",
-        borderColorClass: "border-sky-300 dark:border-sky-800",
-      },
-      {
-        id: "job-3",
-        numberPrefix: "৩.",
-        title: "বিসিআইসি (BCIC)",
-        badge: "৩১০ পদ",
-        desc: "১৯টি ক্যাটাগরি • ডেডলাইন ১২ নভেম্বর",
-        actionLabel: "সার্কুলার ও আবেদন লিংক →",
-        actionHref: "https://bcic.gov.bd",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-    ],
-  },
-  education: {
-    officialPortalUrl: "http://www.educationboardresults.gov.bd",
-    officialPortalName: "শিক্ষা মন্ত্রণালয় ও বোর্ড রেজাল্ট পোর্টাল",
-    hotline: "মাউশি হেল্পলাইন ১৬০০০",
-    highlightsTitle: "শিক্ষা বোর্ড, লাইভ নোটিশ ও বিশ্ববিদ্যালয় ভর্তি আপডেট:",
-    highlights: [
-      {
-        id: "edu-1",
-        numberPrefix: "১.",
-        title: "১১টি শিক্ষা বোর্ড রেজাল্ট পোর্টাল",
-        badge: "এসএসসি / এইচএসসি",
-        desc: "অনলাইনে মার্কশিট, পুনঃনিরীক্ষণ ও মূল রেজাল্ট যাচাই",
-        actionLabel: "রেজাল্ট পোর্টাল দেখুন →",
-        actionHref: "http://www.educationboardresults.gov.bd",
-        badgeColorClass: "bg-blue-600 text-white",
-        borderColorClass: "border-blue-300 dark:border-blue-800",
-      },
-      {
-        id: "edu-2",
-        numberPrefix: "২.",
-        title: "শিক্ষা মন্ত্রণালয় ও মাউশি লাইভ ফিড",
-        badge: "রিয়েল-টাইম নোটিশ",
-        desc: "ছুটির তালিকা, রুটিন ও অফিসিয়াল গেজেট লাইভ স্ট্রিম",
-        actionLabel: "নোটিশ স্ট্রিম দেখুন →",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "edu-3",
-        numberPrefix: "৩.",
-        title: "পাবলিক বিশ্ববিদ্যালয় ভর্তি ২০২৬",
-        badge: "জিএসটি ও ঢাবি/রাবি",
-        desc: "ইউনিটভিত্তিক যোগ্যতা, সিট সংখ্যা ও আবেদন ট্র্যাকার",
-        actionLabel: "ভর্তি ট্র্যাকার দেখুন →",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-    ],
-  },
-  nid: {
-    officialPortalUrl: "https://services.nidw.gov.bd",
-    officialPortalName: "নির্বাচন কমিশন NID সেবা পোর্টাল",
-    hotline: "টোল-ফ্রি ১০৫",
-    highlightsTitle: "স্মার্ট এনআইডি কার্ড, তথ্য সংশোধন ও আবেদন সেবা:",
-    highlights: [
-      {
-        id: "nid-1",
-        numberPrefix: "১.",
-        title: "নতুন ভোটার নিবন্ধন ও স্মার্ট কার্ড",
-        badge: "১০০% ফ্রি",
-        desc: "অনলাইন ফরম পূরণ, স্লিপ ডাউনলোড ও বায়োমেট্রিক শিডিউল",
-        actionLabel: "আবেদন নির্দেশিকা দেখুন →",
-        actionHref: "https://services.nidw.gov.bd",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "nid-2",
-        numberPrefix: "২.",
-        title: "এনআইডি তথ্য ও নাম সংশোধন ফি",
-        badge: "৳২৩০ - ৳৪৬০",
-        desc: "নিজের নাম, পিতা-মাতা, জন্ম তারিখ সংশোধন সরকারি ফি",
-        actionLabel: "ফি তালিকা ও হিসাব →",
-        badgeColorClass: "bg-amber-600 text-white",
-        borderColorClass: "border-amber-300 dark:border-amber-800",
-      },
-      {
-        id: "nid-3",
-        numberPrefix: "৩.",
-        title: "হারানো এনআইডি পুনঃমুদ্রণ",
-        badge: "জরুরি ৳৩৪৫",
-        desc: "জিডি ছাড়া অনলাইনে আবেদন করে পিডিএফ কপি ডাউনলোড",
-        actionLabel: "পুনঃমুদ্রণ নিয়ম দেখুন →",
-        actionHref: "https://services.nidw.gov.bd",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-    ],
-  },
-  passport: {
-    officialPortalUrl: "https://epassport.gov.bd",
-    officialPortalName: "ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর (DIP)",
-    hotline: "কল সেন্টার ০২-৮১৮১০৩৩",
-    highlightsTitle: "ই-পাসপোর্ট ফি, মেয়াদ ও অনলাইন ডেলিভারি টাইমলাইন:",
-    highlights: [
-      {
-        id: "pass-1",
-        numberPrefix: "১.",
-        title: "৫ বছর মেয়াদি ৪৮ পৃষ্ঠা পাসপোর্ট",
-        badge: "১৫% ভ্যাটসহ",
-        desc: "নিয়মিত ৳৪,০২৫ (১৫ দিন) | জরুরি ৳৬,৩২৫ (৭ দিন)",
-        actionLabel: "ফি ক্যালকুলেটরে দেখুন →",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "pass-2",
-        numberPrefix: "২.",
-        title: "১০ বছর মেয়াদি ৪৮/৬৪ পৃষ্ঠা",
-        badge: "সর্বাধিক জনপ্রিয়",
-        desc: "৪৮ পৃষ্ঠা নিয়মিত ৳৫,৭৫০ | অতীব জরুরি ৳১০,৩৫০ (২ দিন)",
-        actionLabel: "পূর্ণাঙ্গ ফি তালিকা →",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-      {
-        id: "pass-3",
-        numberPrefix: "৩.",
-        title: "অনলাইন ই-পাসপোর্ট স্লট বুকিং",
-        badge: "epassport.gov.bd",
-        desc: "কোনো প্রকার সত্যায়ন ছাড়া সরাসরি অনলাইন আবেদন ও স্লট",
-        actionLabel: "সরাসরি DIP পোর্টালে যান ↗",
-        actionHref: "https://epassport.gov.bd",
-        badgeColorClass: "bg-sky-600 text-white",
-        borderColorClass: "border-sky-300 dark:border-sky-800",
-      },
-    ],
-  },
-  brta: {
-    officialPortalUrl: "https://bsp.brta.gov.bd",
-    officialPortalName: "BRTA সার্ভিস পোর্টাল (BSP)",
-    hotline: "হটলাইন ১৬১০৭",
-    highlightsTitle: "বিআরটিএ ড্রাইভিং লাইসেন্স, ফি ও যানবাহন সেবা:",
-    highlights: [
-      {
-        id: "brta-1",
-        numberPrefix: "১.",
-        title: "স্মার্ট ড্রাইভিং লাইসেন্স ফি",
-        badge: "১০ ও ৫ বছর",
-        desc: "অপেশাদার ১০ বছর ৳৪,৫৫১ | পেশাদার ৫ বছর ৳২,৮২৭",
-        actionLabel: "লাইসেন্স নির্দেশিকা →",
-        badgeColorClass: "bg-blue-600 text-white",
-        borderColorClass: "border-blue-300 dark:border-blue-800",
-      },
-      {
-        id: "brta-2",
-        numberPrefix: "২.",
-        title: "অনলাইন লার্নার ড্রাইভিং পারমিট",
-        badge: "ঘরে বসেই পরীক্ষা",
-        desc: "BSP পোর্টালে ১ ক্যাটাগরি ৳৫৮০ ও ২ ক্যাটাগরি ৳৮৮০",
-        actionLabel: "লার্নার আবেদন লিংক →",
-        actionHref: "https://bsp.brta.gov.bd",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "brta-3",
-        numberPrefix: "৩.",
-        title: "১০০+ অফিসিয়াল ট্রাফিক সাইন",
-        badge: "টেস্ট প্রস্তুতি",
-        desc: "বাধ্যতামূলক, সতর্কতামূলক ও তথ্যমূলক ট্রাফিক চিহ্নের গাইড",
-        actionLabel: "ট্রাফিক সাইন লাইব্রেরি →",
-        badgeColorClass: "bg-amber-600 text-white",
-        borderColorClass: "border-amber-300 dark:border-amber-800",
-      },
-    ],
-  },
-  gd_police: {
-    officialPortalUrl: "https://gd.police.gov.bd",
-    officialPortalName: "বাংলাদেশ পুলিশ অনলাইন জিডি পোর্টাল",
-    hotline: "ইমার্জেন্সি ৯৯৯",
-    highlightsTitle: "অনলাইন জিডি, এফআইআর ও পুলিশ ক্লিয়ারেন্স সনদ:",
-    highlights: [
-      {
-        id: "gd-1",
-        numberPrefix: "১.",
-        title: "অনলাইন জিডি ড্রাফট জেনারেটর",
-        badge: "১০০% ফ্রি",
-        desc: "হারানো সার্টিফিকেট, এনআইডি ও মোবাইলের তাৎক্ষণিক দরখাস্ত",
-        actionLabel: "জিডি ড্রাফট প্রস্তুত করুন →",
-        actionHref: "https://gd.police.gov.bd",
-        badgeColorClass: "bg-blue-600 text-white",
-        borderColorClass: "border-blue-300 dark:border-blue-800",
-      },
-      {
-        id: "gd-2",
-        numberPrefix: "২.",
-        title: "পুলিশ ক্লিয়ারেন্স সার্টিফিকেট",
-        badge: "সরকারি ফি ৳৫০০",
-        desc: "ভিসা ও চাকরির জন্য সোনালী ব্যাংকের ১-২২০১ কোডে চালান",
-        actionLabel: "ক্লিয়ারেন্স আবেদন লিংক →",
-        actionHref: "https://pcc.police.gov.bd",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-      {
-        id: "gd-3",
-        numberPrefix: "৩.",
-        title: "জিডি বনাম এফআইআর (মামলা)",
-        badge: "আইনি পার্থক্য",
-        desc: "অ-আমলযোগ্য ঘটনার জন্য জিডি এবং আমলযোগ্য অপরাধে এফআইআর",
-        actionLabel: "আইনি গাইড দেখুন →",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-    ],
-  },
-  land_mutation: {
-    officialPortalUrl: "https://mutation.land.gov.bd",
-    officialPortalName: "ভূমি মন্ত্রণালয় ই-নামজারি ও সেবা পোর্টাল",
-    hotline: "টোল-ফ্রি ১৬১২২",
-    highlightsTitle: "ভূমি ই-নামজারি, খতিয়ান পর্চা ও উন্নয়ন কর (খাজনা):",
-    highlights: [
-      {
-        id: "land-1",
-        numberPrefix: "১.",
-        title: "দালালমুক্ত ই-নামজারি আবেদন",
-        badge: "নির্দিষ্ট ফি ৳১,১৭০",
-        desc: "২৮ কার্যদিবসের মধ্যে নামজারি নিশ্চিতকরণ সরকারি গেজেট",
-        actionLabel: "নামজারি পোর্টাল →",
-        actionHref: "https://mutation.land.gov.bd",
-        badgeColorClass: "bg-amber-600 text-white",
-        borderColorClass: "border-amber-300 dark:border-amber-800",
-      },
-      {
-        id: "land-2",
-        numberPrefix: "২.",
-        title: "অনলাইন খতিয়ান (পর্চা) ও মৌজা ম্যাপ",
-        badge: "ডাকযোগে ডেলিভারি",
-        desc: "CS, SA, RS, BS ও সিটি জরিপ খতিয়ানের অনলাইন সার্টিফাইড কপি",
-        actionLabel: "পর্চা আবেদন লিংক →",
-        actionHref: "https://eporcha.gov.bd",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "land-3",
-        numberPrefix: "৩.",
-        title: "ভূমি সেবা কল সেন্টার ১৬১২২",
-        badge: "২৪/৭ সাপোর্ট",
-        desc: "ভূমি উন্নয়ন কর, মিস-কেস ও খতিয়ান সংক্রান্ত সরাসরি সমাধান",
-        actionLabel: "১৬১২২ ডায়াল করুন →",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-    ],
-  },
-  bdris: {
-    officialPortalUrl: "https://bdris.gov.bd",
-    officialPortalName: "জন্ম ও মৃত্যু নিবন্ধন রেজিস্ট্রার জেনারেল পোর্টাল",
-    hotline: "হেল্পলাইন ০২-৫৫১৩৮৮৫৯",
-    highlightsTitle: "১৭ ডিজিট অনলাইন জন্ম নিবন্ধন যাচাই ও সংশোধন:",
-    highlights: [
-      {
-        id: "bdris-1",
-        numberPrefix: "১.",
-        title: "অনলাইন ১৭ ডিজিট জন্ম নিবন্ধন যাচাই",
-        badge: "ইনস্ট্যান্ট ভেরিফাই",
-        desc: "জন্ম তারিখ ও ১৭ ডিজিটের নম্বর দিয়ে অফিশিয়াল ডাটাবেজ ম্যাচ",
-        actionLabel: "BDRIS পোর্টালে যাচাই →",
-        actionHref: "https://everify.bdris.gov.bd",
-        badgeColorClass: "bg-cyan-600 text-white",
-        borderColorClass: "border-cyan-300 dark:border-cyan-800",
-      },
-      {
-        id: "bdris-2",
-        numberPrefix: "২.",
-        title: "নাম ও জন্ম তারিখ সংশোধন ফি",
-        badge: "৳৫০ - ৳১০০",
-        desc: "বাংলা/ইংরেজি নাম ও পিতা-মাতার এনআইডি সিঙ্ক ফি স্ল্যাব",
-        actionLabel: "সংশোধন নির্দেশিকা →",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-      {
-        id: "bdris-3",
-        numberPrefix: "৩.",
-        title: "প্রবাসীদের দূতাবাস নিবন্ধন সেবা",
-        badge: "ইউএসডি $১ - $২",
-        desc: "বিদেশে জন্ম নেওয়া শিশুদের বাংলাদেশ দূতাবাসে নিবন্ধন নিয়ম",
-        actionLabel: "দূতাবাস সেবা গাইড →",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-    ],
-  },
-  share_market: {
-    officialPortalUrl: "https://www.dsebd.org",
-    officialPortalName: "ঢাকা স্টক এক্সচেঞ্জ (DSE) লাইভ পোর্টাল",
-    hotline: "DSE হেল্পডেস্ক ০২-৯৫৬৪৬০৩",
-    highlightsTitle: "ডিএসই ও সিএসই শেয়ার বাজার, সূচক ও সেক্টরাল হিটম্যাপ:",
-    highlights: [
-      {
-        id: "stock-1",
-        numberPrefix: "১.",
-        title: "DSEX প্রধান সূচক ও দৈনিক লেনদেন",
-        badge: "রিয়েল-টাইম সেশন",
-        desc: "সকাল ১০টা থেকে দুপুর ২:২০ পর্যন্ত লাইভ মার্কেট ডাটা ফিড",
-        actionLabel: "লাইভ স্টক টেবিল দেখুন →",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "stock-2",
-        numberPrefix: "২.",
-        title: "শীর্ষ দরবৃদ্ধি ও দরপতন (Gainers/Losers)",
-        badge: "টপ পারফর্মার",
-        desc: "দিনের সর্বোচ্চ লাভজনক ও সক্রিয় শেয়ারের ভলিউম ও টার্নওভার",
-        actionLabel: "গেইনার তালিকা দেখুন →",
-        badgeColorClass: "bg-sky-600 text-white",
-        borderColorClass: "border-sky-300 dark:border-sky-800",
-      },
-      {
-        id: "stock-3",
-        numberPrefix: "৩.",
-        title: "বিএসইসি (BSEC) বিনিয়োগকারী নিরাপত্তা",
-        badge: "CDBL ফ্রি অ্যালার্ট",
-        desc: "মার্জিন ঋণ সতর্কতা, পি/ই রেশিও ও বিও অ্যাকাউন্ট সুরক্ষা বিধি",
-        actionLabel: "নিরাপত্তা গাইড দেখুন →",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-    ],
-  },
-  prizebond: {
-    officialPortalUrl: "https://www.bb.org.bd",
-    officialPortalName: "বাংলাদেশ ব্যাংক প্রাইজবন্ড সেল",
-    hotline: "বাংলাদেশ ব্যাংক ১৬২৩৬",
-    highlightsTitle: "প্রাইজবন্ড ড্র রেজাল্ট, একক/সিরিজ ও অফলাইন চেকার:",
-    highlights: [
-      {
-        id: "pb-1",
-        numberPrefix: "১.",
-        title: "১১৪তম ড্র পর্যন্ত অফিসিয়াল ফলাফল",
-        badge: "বাংলাদেশ ব্যাংক",
-        desc: "১ম পুরস্কার ৳ ৬ লাখ, ২য় পুরস্কার ৳ ৩.২৫ লাখ প্রতি সিরিজে",
-        actionLabel: "ড্র চেকার ব্যবহার করুন →",
-        badgeColorClass: "bg-amber-600 text-white",
-        borderColorClass: "border-amber-300 dark:border-amber-800",
-      },
-      {
-        id: "pb-2",
-        numberPrefix: "২.",
-        title: "ইনস্ট্যান্ট একক ও সিরিজ চেকার",
-        badge: "১০০% নিরাপদ",
-        desc: "এক ক্লিকে আপনার ১০০ টাকার প্রাইজবন্ড বিজয়ী হয়েছে কিনা যাচাই",
-        actionLabel: "নম্বর যাচাই করুন →",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "pb-3",
-        numberPrefix: "৩.",
-        title: "পুরস্কার দাবি ও কর কর্তন বিধিমালা",
-        badge: "২০% সরকারি উৎসে কর",
-        desc: "ড্র অনুষ্ঠিত হওয়ার ২ বছরের মধ্যে বাংলাদেশ ব্যাংকে দাবি পেশ",
-        actionLabel: "পুরস্কার দাবি নিয়ম →",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-    ],
-  },
-  smart_tools: {
-    officialPortalUrl: "#",
-    officialPortalName: "জাতীয় নাগরিক ইউটিলিটি টুলস",
-    hotline: "ইন-ব্রাউজার নিরাপদ",
-    highlightsTitle: "স্মার্ট ইউটিলিটি ক্যালকুলেটর ও নির্ভুল কনভার্টার:",
-    highlights: [
-      {
-        id: "tool-1",
-        numberPrefix: "১.",
-        title: "ভূমি পরিমাপ রূপান্তরক (Land Area)",
-        badge: "শতাংশ / কাঠা / বিঘা",
-        desc: "স্কয়ার ফিট, শতাংশ, কাঠা, বিঘা ও একরের তাৎক্ষণিক নির্ভুল হিসাব",
-        actionLabel: "ভূমি ক্যালকুলেটর →",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "tool-2",
-        numberPrefix: "২.",
-        title: "বিদ্যুৎ বিল হিসাবক (NESCO/DPDC)",
-        badge: "আবাসিক ধাপ ১-৬",
-        desc: "ইউনিট ইনপুট দিয়ে ডিমান্ড চার্জ ও ভ্যাটসহ মোট বিল গণনা",
-        actionLabel: "বিদ্যুৎ বিল হিসাব →",
-        badgeColorClass: "bg-amber-600 text-white",
-        borderColorClass: "border-amber-300 dark:border-amber-800",
-      },
-      {
-        id: "tool-3",
-        numberPrefix: "৩.",
-        title: "স্বর্ণের মান ও যাকাত ক্যালকুলেটর",
-        badge: "২২/২১/১৮ ক্যারেট",
-        desc: "বর্তমান বাজারমূল্য অনুযায়ী নিসাব ও ২.৫% যাকাত হিসাব",
-        actionLabel: "যাকাত ক্যালকুলেটর →",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-    ],
-  },
-  tax_bills: {
-    officialPortalUrl: "https://etaxnbr.gov.bd",
-    officialPortalName: "জাতীয় রাজস্ব বোর্ড (NBR) ই-ট্যাক্স পোর্টাল",
-    hotline: "আয়কর হেল্পলাইন ০৯৬১২৭১৭১৭১",
-    highlightsTitle: "২০২৪-২৫ আয়কর স্ল্যাব, রেয়াত ও ইউটিলিটি বিল নির্দেশিকা:",
-    highlights: [
-      {
-        id: "tax-1",
-        numberPrefix: "১.",
-        title: "২০২৪-২৫ করমুক্ত বার্ষিক আয়সীমা",
-        badge: "৳ ৩,৫০,০০০+",
-        desc: "সাধারণ করদাতা ৳ ৩.৫ লাখ, নারী ও প্রবীণ করদাতা ৳ ৪ লাখ",
-        actionLabel: "কর স্ল্যাব টেবিল →",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "tax-2",
-        numberPrefix: "২.",
-        title: "কর রেয়াত ও অনুমোদিত বিনিয়োগ",
-        badge: "সর্বোচ্চ ১৫%",
-        desc: "ডিপিএস (অনূর্ধ্ব ৳ ১.২ লাখ), জীবন বীমা ও সঞ্চয়পত্রে রেয়াত",
-        actionLabel: "রেয়াত নিয়মাবলী →",
-        badgeColorClass: "bg-sky-600 text-white",
-        borderColorClass: "border-sky-300 dark:border-sky-800",
-      },
-      {
-        id: "tax-3",
-        numberPrefix: "৩.",
-        title: "অনলাইন ই-রিটার্ন দাখিল পোর্টাল",
-        badge: "etaxnbr.gov.bd",
-        desc: "কাগজবিহীন অনলাইন রিটার্ন জমা দিয়ে তাৎক্ষণিক ট্যাক্স সার্টিফিকেট",
-        actionLabel: "ই-রিটার্ন পোর্টালে যান ↗",
-        actionHref: "https://etaxnbr.gov.bd",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-    ],
-  },
-  health_vaccine: {
-    officialPortalUrl: "https://dghs.gov.bd",
-    officialPortalName: "স্বাস্থ্য অধিদপ্তর (DGHS) ইপিআই উইং",
-    hotline: "স্বাস্থ্য বাতায়ন ১৬২৬৩",
-    highlightsTitle: "ইপিআই শিশু টিকাদান, এইচপিভি ভ্যাকসিন ও স্বাস্থ্য সহায়তা:",
-    highlights: [
-      {
-        id: "vac-1",
-        numberPrefix: "১.",
-        title: "জাতীয় ইপিআই শিশু টিকাদান শিডিউল",
-        badge: "১০টি রোগের টিকা",
-        desc: "বিসিজি, পেন্টাভ্যালেন্ট, পোলিও ও এমআর টিকার বয়সভিত্তিক সূচি",
-        actionLabel: "টিকা শিডিউল দেখুন →",
-        badgeColorClass: "bg-rose-600 text-white",
-        borderColorClass: "border-rose-300 dark:border-rose-800",
-      },
-      {
-        id: "vac-2",
-        numberPrefix: "২.",
-        title: "কিশোরীদের এইচপিভি (HPV) ভ্যাকসিন",
-        badge: "১ ডোজ বিনামূল্যে",
-        desc: "১০-১৪ বছর বয়সী কিশোরীদের জরায়ুমুখ ক্যান্সার প্রতিরোধী টিকা",
-        actionLabel: "রেজিস্ট্রেশন নিয়ম →",
-        actionHref: "https://vaxepi.gov.bd",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-      {
-        id: "vac-3",
-        numberPrefix: "৩.",
-        title: "সরকারি স্বাস্থ্য বাতায়ন ১৬২৬৩",
-        badge: "২৪/৭ ফ্রি কল",
-        desc: "এমবিবিএস ডাক্তারের পরামর্শ, সরকারি অ্যাম্বুলেন্স ও হাসপাতাল তথ্য",
-        actionLabel: "১৬২৬৩ ডায়াল করুন →",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-    ],
-  },
-  public_demanded: {
-    officialPortalUrl: "https://secure.incometax.gov.bd",
-    officialPortalName: "এনবিআর ই-টিন ও পৌরসভা লাইসেন্স পোর্টাল",
-    hotline: "হেল্পলাইন ০৯৬১২৭১৭১৭১",
-    highlightsTitle: "ফ্রি ই-টিন (e-TIN), জিরো রিটার্ন (PSR) ও ট্রেড লাইসেন্স:",
-    highlights: [
-      {
-        id: "pub-1",
-        numberPrefix: "১.",
-        title: "৩ মিনিটে ফ্রি ই-টিন (e-TIN) তৈরি",
-        badge: "১০০% অনলাইন",
-        desc: "এনআইডি ও মোবাইল নম্বর দিয়ে ঘরে বসেই টিন সার্টিফিকেট ডাউনলোড",
-        actionLabel: "ই-টিন পোর্টাল →",
-        actionHref: "https://secure.incometax.gov.bd",
-        badgeColorClass: "bg-purple-600 text-white",
-        borderColorClass: "border-purple-300 dark:border-purple-800",
-      },
-      {
-        id: "pub-2",
-        numberPrefix: "২.",
-        title: "এক পাতায় জিরো রিটার্ন (PSR) দাখিল",
-        badge: "ব্যাংক লোন ও লাইসেন্স",
-        desc: "যাদের আয় করযোগ্য সীমার নিচে তাদের রিটার্ন জমার স্লিপ প্রাপ্তি",
-        actionLabel: "পিএসআর নিয়মাবলী →",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-      {
-        id: "pub-3",
-        numberPrefix: "৩.",
-        title: "পৌরসভা ও সিটি কর্পোরেশন ট্রেড লাইসেন্স",
-        badge: "ব্যবসা সনদ",
-        desc: "ভাড়ার চুক্তিপত্র, এনআইডি ও হোল্ডিং ট্যাক্স দাখিলে ট্রেড লাইসেন্স",
-        actionLabel: "ট্রেড লাইসেন্স গাইড →",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-    ],
-  },
-  dncrp: {
-    officialPortalUrl: "https://dncrp.gov.bd",
-    officialPortalName: "জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর",
-    hotline: "ভোক্তা হটলাইন ১৬১২১",
-    highlightsTitle: "ভোক্তা অধিকার অভিযোগ (২৫% পুরস্কার) ও ফ্রি লিগ্যাল এইড:",
-    highlights: [
-      {
-        id: "dncrp-1",
-        numberPrefix: "১.",
-        title: "ভোক্তা অধিকারে অভিযোগ দায়ের",
-        badge: "জরিমানার ২৫% পুরস্কার",
-        desc: "অতিরিক্ত দাম, ওজনে কারচুপি বা ভেজাল পণ্যে ৩০ দিনের মধ্যে অভিযোগ",
-        actionLabel: "অভিযোগ ড্রাফট ও নিয়ম →",
-        actionHref: "https://dncrp.gov.bd",
-        badgeColorClass: "bg-rose-600 text-white",
-        borderColorClass: "border-rose-300 dark:border-rose-800",
-      },
-      {
-        id: "dncrp-2",
-        numberPrefix: "২.",
-        title: "ভোক্তা অধিকার হটলাইন ১৬১২১",
-        badge: "সরাসরি অভিযোগ",
-        desc: "ক্যাশ মেমো বা রসিদ যুক্ত করে তাৎক্ষণিক মোবাইল কোর্ট পরিচালনা",
-        actionLabel: "১৬১২১ ডায়াল করুন →",
-        badgeColorClass: "bg-amber-600 text-white",
-        borderColorClass: "border-amber-300 dark:border-amber-800",
-      },
-      {
-        id: "dncrp-3",
-        numberPrefix: "৩.",
-        title: "সরকারি লিগ্যাল এইড ১৬৪৩০",
-        badge: "১০০% ফ্রি সরকারি আইনজীবী",
-        desc: "অসচ্ছল নাগরিকদের জেলা লিগ্যাল এইড অফিসের মাধ্যমে ফ্রি আইনি মামলা",
-        actionLabel: "লিগ্যাল এইড গাইড →",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-    ],
-  },
-  bmet: {
-    officialPortalUrl: "https://www.amiprobashi.com",
-    officialPortalName: "আমি প্রবাসী ও প্রবাসী কল্যাণ বাতায়ন",
-    hotline: "প্রবাসী বাতায়ন ১৬১৩৫",
-    highlightsTitle: "আমি প্রবাসী, BMET স্মার্ট কার্ড ও ৩ লাখ টাকার কল্যাণ বীমা:",
-    highlights: [
-      {
-        id: "bmet-1",
-        numberPrefix: "১.",
-        title: "আমি প্রবাসী অ্যাপে নিবন্ধন ও ডাটাবেজ",
-        badge: "সরকারি অনুমোদন",
-        desc: "ঘরে বসেই পাসপোর্ট স্ক্যান করে BMET ডাটাবেজ অন্তর্ভুক্তি ও ভেরিফিকেশন",
-        actionLabel: "আমি প্রবাসী অ্যাপ লিংক →",
-        actionHref: "https://www.amiprobashi.com",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-      {
-        id: "bmet-2",
-        numberPrefix: "২.",
-        title: "প্রাক-বহির্গমন ওরিয়েন্টেশন (PDO) বুকিং",
-        badge: "বাধ্যতামূলক প্রশিক্ষণ",
-        desc: "বিদেশ গমনের পূর্বে সরকারি ৩ দিনের কর্মশালা ও ফিঙ্গারপ্রিন্ট স্লট",
-        actionLabel: "পিডিও বুকিং নিয়ম →",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-      {
-        id: "bmet-3",
-        numberPrefix: "৩.",
-        title: "প্রবাসী কল্যাণ বীমা (৩ লাখ টাকা)",
-        badge: "১৬১৩৫ হটলাইন",
-        desc: "প্রবাসী কল্যাণ ব্যাংক থেকে ঋণ ও প্রবাসীদের জন্য তাৎক্ষণিক সুরক্ষা কভার",
-        actionLabel: "কল্যাণ বাতায়ন ১৬১৩৫ →",
-        badgeColorClass: "bg-sky-600 text-white",
-        borderColorClass: "border-sky-300 dark:border-sky-800",
-      },
-    ],
-  },
-  citizen_fees: {
-    officialPortalUrl: "https://bangladesh.gov.bd",
-    officialPortalName: "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
-    hotline: "জাতীয় কল সেন্টার ৩৩৩",
-    highlightsTitle: "সকল নাগরিক সেবার সরকারি হালনাগাদ ফি ও চালান কোড:",
-    highlights: [
-      {
-        id: "fee-1",
-        numberPrefix: "১.",
-        title: "ই-পাসপোর্ট, এনআইডি ও বিআরটিএ ফি",
-        badge: "১৫% ভ্যাটসহ",
-        desc: "সকল নাগরিক সনদের সরকারি নির্ধারিত চালান ও অনলাইন পেমেন্ট",
-        actionLabel: "ফি নির্দেশিকা দেখুন →",
-        badgeColorClass: "bg-emerald-600 text-white",
-        borderColorClass: "border-emerald-300 dark:border-emerald-800",
-      },
-      {
-        id: "fee-2",
-        numberPrefix: "২.",
-        title: "ভূমি ই-নামজারি ও পুলিশ ক্লিয়ারেন্স",
-        badge: "দালালমুক্ত ৳১,১৭০ ও ৳৫০০",
-        desc: "সরাসরি সরকারি সোনালী সেবা চালানের কোড ও পেমেন্ট পদ্ধতি",
-        actionLabel: "চালান কোড দেখুন →",
-        badgeColorClass: "bg-teal-600 text-white",
-        borderColorClass: "border-teal-300 dark:border-teal-800",
-      },
-      {
-        id: "fee-3",
-        numberPrefix: "৩.",
-        title: "জন্ম নিবন্ধন ও ট্রেড লাইসেন্স ফি",
-        badge: "পৌরসভা ও সিটি কর্পোরেশন",
-        desc: "সংশোধন ফি ৳৫০-৳১০০ ও ট্রেড লাইসেন্স ক্যাটাগরি অনুযায়ী ফি স্ল্যাব",
-        actionLabel: "পূর্ণাঙ্গ ফি গাইড →",
-        badgeColorClass: "bg-indigo-600 text-white",
-        borderColorClass: "border-indigo-300 dark:border-indigo-800",
-      },
-    ],
-  },
-};
-
 function GovServicesContent() {
   const { lang } = useLanguage();
   const { isSectionEnabled } = useSectionSettings();
@@ -1601,209 +915,294 @@ ${gdApplicantName || "[আপনার নাম]"}
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
       {/* ========================================================================= */}
-      {/* 1. UNIFIED INTERNATIONAL STANDARD 16-SERVICE EXECUTIVE SUPER-HUB CARD     */}
+      {/* 1. TOP 17-SERVICE EXECUTIVE DIRECTORY (MODERN INTERNATIONAL STANDARD)     */}
       {/* ========================================================================= */}
-      <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
-        <div className="rounded-3xl bg-gradient-to-br from-emerald-500/10 via-teal-500/10 to-indigo-500/10 dark:from-zinc-950 dark:via-zinc-900 dark:to-emerald-950/80 border-2 border-emerald-300/80 dark:border-emerald-700/60 p-5 sm:p-7 space-y-6 shadow-xl relative overflow-hidden group">
-          {/* Ambient Lighting Orbs */}
-          <div className="absolute top-0 right-0 -mt-16 -mr-16 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none group-hover:bg-emerald-500/25 transition-all duration-700" />
-          <div className="absolute bottom-0 left-1/3 -mb-16 h-56 w-56 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
+      <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-xl shadow-zinc-200/50 dark:shadow-none overflow-hidden backdrop-blur-md">
+        
+        {/* Top Header Bar: Breadcrumb + Portal Identity + Live Telemetry */}
+        <div className="p-3.5 sm:px-6 sm:py-4 bg-gradient-to-r from-emerald-50/80 via-teal-50/40 to-indigo-50/60 dark:from-zinc-900 dark:via-zinc-850 dark:to-zinc-900 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 text-[11px] font-black text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-zinc-700 transition-all shadow-2xs"
+            >
+              <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+              <span>{lang === "bn" ? "মূল পাতা" : "Home"}</span>
+            </Link>
+            <span className="text-zinc-300 dark:text-zinc-700">•</span>
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white text-xs shadow-xs">
+                🏛️
+              </span>
+              <span className="text-xs sm:text-sm font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
+                {lang === "bn" ? "বাংলাদেশ জাতীয় সরকারি ও নাগরিক সেবা পোর্টাল" : "Bangladesh National Citizen & Govt Service Portal"}
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/90 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+              <Sparkles className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+              <span>{toBnDigit(16)}টি সেবা এক পাতায়</span>
+            </span>
+          </div>
 
-          {/* Executive Header Strip */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-200/80 dark:border-emerald-900/50 pb-5 relative z-10">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-lg shadow-emerald-600/30 shrink-0">
-                <Landmark className="h-6 w-6" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="font-black text-lg sm:text-xl md:text-2xl text-zinc-900 dark:text-zinc-100 tracking-tight leading-snug">
-                    জাতীয় সরকারি সেবা ও চাকরি সুপার-হাব (১৬টি সেবা)
-                  </h1>
-                  <span className="text-[10px] bg-emerald-600 text-white px-2.5 py-0.5 rounded-full font-black animate-pulse flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                    <span>১৬-ইন-১ LIVE</span>
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 font-normal">
-                  ১৮টি অফিশিয়াল সোর্স থেকে সরকারি চাকরি, বিআরটিএ, পাসপোর্ট, স্মার্ট এনআইডি ও সমন্বিত নাগরিক সেবা
-                </p>
-              </div>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100/70 dark:bg-emerald-950/80 px-3 py-1 text-[11px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span>১৮টি অফিশিয়াল পোর্টাল লাইভ সিঙ্ক • ১০০% সচল</span>
+            </span>
+          </div>
+        </div>
+
+        {/* 17-SERVICE NAVIGATOR MENU (ON TOP) */}
+        <div className="p-3.5 sm:p-6 space-y-4">
+          {/* Controls Bar: Category Segmented Switcher + Instant Search */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            {/* Category Segmented Control */}
+            <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800/90 p-1.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-700/80 self-start md:self-auto overflow-x-auto max-w-full">
+              <button
+                type="button"
+                onClick={() => setMenuFilter("all")}
+                className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                  menuFilter === "all"
+                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
+                }`}
+              >
+                <span>সব সেবা</span>
+                <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
+                  {toBnDigit(16)}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMenuFilter("stream")}
+                className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                  menuFilter === "stream"
+                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
+                }`}
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                <span>লাইভ স্ট্রিম</span>
+                <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
+                  {toBnDigit(7)}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMenuFilter("citizen")}
+                className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                  menuFilter === "citizen"
+                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
+                }`}
+              >
+                <span className="h-2 w-2 rounded-full bg-indigo-500" />
+                <span>৯টি নাগরিক ই-সেবা</span>
+                <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
+                  {toBnDigit(9)}
+                </span>
+              </button>
             </div>
 
-            <div className="flex items-center gap-2.5 flex-wrap shrink-0 self-start sm:self-auto">
-              {SECTION_HIGHLIGHTS[activeTab]?.hotline && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-zinc-800 border border-emerald-200 dark:border-emerald-800 text-xs font-black text-emerald-800 dark:text-emerald-300 shadow-2xs">
-                  <Phone className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>{SECTION_HIGHLIGHTS[activeTab].hotline}</span>
-                </span>
-              )}
-              {SECTION_HIGHLIGHTS[activeTab]?.officialPortalUrl && SECTION_HIGHLIGHTS[activeTab].officialPortalUrl !== "#" ? (
-                <a
-                  href={SECTION_HIGHLIGHTS[activeTab].officialPortalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white text-xs font-black transition-all shadow-md shadow-emerald-700/25 active:scale-95 cursor-pointer"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  <span>অফিশিয়াল পোর্টাল</span>
-                </a>
-              ) : (
+            {/* Instant Filter Search Bar */}
+            <div className="relative w-full md:w-72 lg:w-80">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+              <input
+                type="text"
+                value={menuSearch}
+                onChange={(e) => setMenuSearch(e.target.value)}
+                placeholder="সেবা খুঁজুন (পাসপোর্ট, এনআইডি, চাকরি...)"
+                className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400"
+              />
+              {menuSearch && (
                 <button
                   type="button"
-                  onClick={() => {
-                    const el = document.getElementById("active-service-details");
-                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white text-xs font-black transition-all shadow-md shadow-emerald-700/25 active:scale-95 cursor-pointer"
+                  onClick={() => setMenuSearch("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs font-bold"
                 >
-                  <span>নিচে বিস্তারিত দেখুন</span>
-                  <ChevronDown className="h-3.5 w-3.5" />
+                  ✕
                 </button>
               )}
             </div>
           </div>
 
-          {/* Active Section Headline & 3 Highlight Cards */}
-          <div className="space-y-3 relative z-10">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs sm:text-sm font-black uppercase text-zinc-800 dark:text-zinc-200 tracking-wider flex items-center gap-1.5">
-                <span className="text-emerald-600 dark:text-emerald-400">📌</span>
-                <span>{SECTION_HIGHLIGHTS[activeTab]?.highlightsTitle || `${activeModule.titleBn} - শীর্ষ গুরুত্বপূর্ণ তথ্য ও সেবা:`}</span>
-              </span>
-              <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hidden sm:inline-flex items-center gap-1">
-                <span>সক্রিয় বিভাগ: {activeModule.titleBn}</span>
-              </span>
+          {/* Modern International Standard 17-Service Grid */}
+          {displayedModules.length === 0 ? (
+            <div className="text-center py-8 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700">
+              <p className="text-sm font-bold text-zinc-600 dark:text-zinc-400">
+                "{menuSearch}" দিয়ে কোনো সরকারি সেবা খুঁজে পাওয়া যায়নি।
+              </p>
+              <button
+                type="button"
+                onClick={() => setMenuSearch("")}
+                className="mt-2 text-xs font-black text-emerald-600 dark:text-emerald-400 hover:underline"
+              >
+                সব সেবা পুনরায় দেখুন
+              </button>
             </div>
-
-            {/* 3 Interactive Highlight Cards for the Active Section */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {(SECTION_HIGHLIGHTS[activeTab]?.highlights || []).map((hl) => {
-                const CardContent = (
-                  <div className={`p-4 rounded-2xl bg-white/90 dark:bg-zinc-800/90 border ${hl.borderColorClass} space-y-2.5 shadow-2xs hover:shadow-md hover:border-emerald-500 dark:hover:border-emerald-400 transition-all duration-200 relative overflow-hidden group/card flex flex-col justify-between h-full`}>
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs sm:text-[13px] font-black text-zinc-900 dark:text-zinc-100 group-hover/card:text-emerald-700 dark:group-hover/card:text-emerald-400 transition-colors">
-                          {hl.numberPrefix} {hl.title}
-                        </span>
-                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black shrink-0 ${hl.badgeColorClass} shadow-2xs`}>
-                          {hl.badge}
-                        </span>
-                      </div>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-300 font-medium leading-relaxed">
-                        {hl.desc}
-                      </p>
-                    </div>
-
-                    <div className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                      <span>{hl.actionLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5 group-hover/card:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                );
-
-                if (hl.actionHref && hl.actionHref !== "#") {
-                  return (
-                    <a
-                      key={hl.id}
-                      href={hl.actionHref}
-                      target={hl.actionHref.startsWith("http") ? "_blank" : undefined}
-                      rel="noopener noreferrer"
-                      className="block cursor-pointer"
-                    >
-                      {CardContent}
-                    </a>
-                  );
-                }
-
-                return (
-                  <button
-                    key={hl.id}
-                    type="button"
-                    onClick={() => {
-                      const el = document.getElementById("active-service-details");
-                      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }}
-                    className="block text-left w-full cursor-pointer"
-                  >
-                    {CardContent}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 16 Citizen Services Interactive Switcher Grid */}
-          <div className="pt-4 border-t border-emerald-200/60 dark:border-emerald-900/50 space-y-3 relative z-10">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="text-xs font-black uppercase text-zinc-800 dark:text-zinc-200 tracking-wider flex items-center gap-1.5">
-                <span className="text-amber-500">⚡</span>
-                <span>অন্যান্য শীর্ষ সরকারি নাগরিক সেবা (এক ক্লিকে প্রবেশ করুন):</span>
-              </span>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
-                যেকোনো সেবায় ক্লিক করলেই তার কার্ড ও বিস্তারিত নিচে খুলে যাবে
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-              {SERVICE_MODULES.filter((m) => m.id !== "citizen_fees").map((mod) => {
-                const isSelected = activeTab === mod.id;
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
+              {displayedModules.map((mod) => {
                 const Icon = mod.icon;
+                const isActive = activeTab === mod.id;
                 return (
                   <button
                     key={mod.id}
                     type="button"
-                    onClick={() => {
-                      handleSelectTab(mod.id);
-                      // Smooth scroll down to the card and details
-                      const el = document.getElementById("active-service-details");
-                      if (el) {
-                        setTimeout(() => {
-                          el.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }, 50);
-                      }
-                    }}
-                    className={`p-2.5 rounded-2xl text-left transition-all duration-200 cursor-pointer relative overflow-hidden group flex flex-col justify-between ${
-                      isSelected
-                        ? "bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-lg shadow-emerald-700/30 ring-2 ring-emerald-400 scale-[1.02]"
-                        : "bg-white/90 dark:bg-zinc-800/80 hover:bg-emerald-50 dark:hover:bg-zinc-800 border border-emerald-200/70 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-emerald-400 hover:shadow-sm hover:-translate-y-0.5"
+                    onClick={() => handleSelectTab(mod.id)}
+                    className={`group relative flex flex-col justify-between text-left rounded-2xl p-4 transition-all duration-200 cursor-pointer active:scale-98 overflow-hidden ${
+                      isActive
+                        ? "bg-gradient-to-br from-emerald-50 via-teal-50/40 to-white dark:from-emerald-950/60 dark:via-zinc-850 dark:to-zinc-900 border-2 border-emerald-600 dark:border-emerald-400 shadow-lg shadow-emerald-600/10 ring-2 ring-emerald-500/20 scale-[1.01]"
+                        : "bg-white dark:bg-zinc-850/90 hover:bg-zinc-50/90 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1 mb-1.5">
-                      <span className={`flex h-7 w-7 items-center justify-center rounded-xl ${isSelected ? "bg-white/20 text-white" : `${mod.iconColor} shadow-2xs`}`}>
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      {isSelected ? (
-                        <span className="text-[9px] font-black bg-white/25 text-white px-1.5 py-0.2 rounded-full">
-                          সক্রিয়
-                        </span>
-                      ) : (
-                        <span className="text-[9px] font-bold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-850 px-1 py-0.2 rounded-md truncate max-w-[55px]">
-                          {mod.badgeBn}
-                        </span>
-                      )}
+                    {/* Active Accent Top Indicator */}
+                    {isActive && (
+                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600" />
+                    )}
+
+                    {/* Top Row: Icon + Badge + Active Indicator */}
+                    <div className="flex items-start justify-between gap-2 w-full mb-3">
+                      <div
+                        className={`flex h-11 w-11 items-center justify-center rounded-2xl shrink-0 transition-transform duration-200 group-hover:scale-105 ${
+                          isActive
+                            ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
+                            : `${mod.iconColor} shadow-2xs`
+                        }`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </div>
+
+                      <div className="flex flex-col items-end gap-1">
+                        {isActive ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow-xs">
+                            <CheckCircle2 className="h-3 w-3" />
+                            <span>সক্রিয় সেবা</span>
+                          </span>
+                        ) : (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/70 dark:border-zinc-700">
+                            {mod.badgeBn}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <div>
-                      <span className={`text-[11px] font-black leading-tight truncate block ${isSelected ? "text-white" : "text-zinc-900 dark:text-zinc-100"}`}>
-                        {mod.titleBn.split(" ")[0]} {mod.titleBn.split(" ")[1] || ""}
+
+                    {/* Middle: Title & Subtitle */}
+                    <div className="space-y-1 mb-3">
+                      <h3
+                        className={`font-black text-sm sm:text-[15px] leading-snug tracking-tight transition-colors line-clamp-1 ${
+                          isActive
+                            ? "text-emerald-950 dark:text-emerald-300 font-black"
+                            : "text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
+                        }`}
+                      >
+                        {mod.titleBn}
+                      </h3>
+                      <p
+                        className={`text-xs leading-relaxed line-clamp-2 ${
+                          isActive
+                            ? "text-zinc-700 dark:text-zinc-300 font-medium"
+                            : "text-zinc-500 dark:text-zinc-400"
+                        }`}
+                      >
+                        {mod.subtitleBn}
+                      </p>
+                    </div>
+
+                    {/* Bottom Row: Category Pill + Action Arrow */}
+                    <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] w-full">
+                      <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">
+                        {mod.category === "stream" ? "🔴 লাইভ স্ট্রিম" : "🏛️ নাগরিক ই-সেবা"}
                       </span>
-                      <span className={`text-[9px] truncate block mt-0.5 ${isSelected ? "text-emerald-100" : "text-zinc-500 dark:text-zinc-400"}`}>
-                        {mod.subtitleBn.split(" ")[0]} {mod.subtitleBn.split(" ")[1] || ""}
+
+                      <span
+                        className={`inline-flex items-center gap-1 font-black transition-all ${
+                          isActive
+                            ? "text-emerald-600 dark:text-emerald-400 font-black"
+                            : "text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-1"
+                        }`}
+                      >
+                        <span>{isActive ? "চলমান" : "প্রবেশ করুন"}</span>
+                        <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>
                   </button>
                 );
               })}
             </div>
+          )}
+        </div>
+
+              </div>
+
+      {/* ========================================================================= */}
+      {/* 2. UNIFIED MODERN INTERNATIONAL STANDARD ACTIVE SERVICE EXECUTIVE HERO CARD */}
+      {/* ========================================================================= */}
+      <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
+        <div className="rounded-3xl border border-zinc-800/80 bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950/90 text-white p-6 sm:p-8 shadow-2xl relative overflow-hidden group">
+          {/* Ambient Lighting Orbs */}
+          <div className="absolute top-0 right-0 -mt-16 -mr-16 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none group-hover:bg-emerald-500/25 transition-all duration-700" />
+          <div className="absolute bottom-0 left-1/3 -mb-16 h-56 w-56 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            {/* Left Content Area */}
+            <div className="space-y-3.5 max-w-3xl">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-black uppercase tracking-wider text-emerald-300">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                  </span>
+                  <span>{activeModule.category === "stream" ? "LIVE STREAM" : "VERIFIED CIVIC PORTAL"}</span>
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-zinc-300 border border-white/10">
+                  সক্রিয় সেবা: {activeModule.titleBn}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-emerald-500/30 text-[11px] font-black text-emerald-200 border border-emerald-400/30">
+                  {activeModule.badgeBn}
+                </span>
+                <span className="text-[11px] font-mono text-zinc-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>ঢাকা, বাংলাদেশ • {dhakaDateStr}</span>
+                </span>
+              </div>
+
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight leading-snug">
+                {activeModule.heroTitleBn}
+              </h1>
+
+              <p className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed font-normal">
+                {activeModule.heroDescBn}
+              </p>
+            </div>
+
+            {/* Right: Dynamic Context-Aware Metrics Strip */}
+            <div className="shrink-0 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 sm:p-5 shadow-2xl min-w-[260px] lg:min-w-[280px]">
+              <div className="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4 divide-y sm:divide-y-0 lg:divide-y divide-white/10">
+                {getSectionMetrics(activeTab).map((m, idx) => (
+                  <div key={idx} className={idx > 0 ? "pt-2.5 lg:pt-3" : ""}>
+                    <span className="text-[10px] font-bold text-zinc-400 block uppercase tracking-wider">
+                      {m.label}
+                    </span>
+                    <p className={`text-sm sm:text-base font-black font-mono mt-0.5 ${m.color}`}>
+                      {m.value}
+                    </p>
+                    <span className="text-[10px] text-zinc-400 font-medium block">
+                      {m.sub}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
-      {/* ========================================================================= */}
-      {/* 2. ACTIVE SERVICE IN-DEPTH DETAILS CONTAINER (REVEALED IMMEDIATELY BELOW)  */}
-      {/* ========================================================================= */}
-      <div id="active-service-details" className="space-y-6 scroll-mt-6">
-
 
       {/* TAB CONTENT 1: MODERN INTERNATIONAL STANDARD UNIFIED LIVE STREAM (JOB CIRCULARS, EXAM DATES, ADMIT CARDS, RESULTS & NOTICES) */}
       {activeTab === "jobs" && (
@@ -4633,7 +4032,6 @@ ${gdApplicantName || "[আপনার নাম]"}
           )}
         </div>
       )}
-      </div>
     </div>
   );
 }

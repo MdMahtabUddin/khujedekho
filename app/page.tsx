@@ -32,6 +32,19 @@ import {
   ShieldAlert,
   ShoppingBag,
   Landmark,
+  ExternalLink,
+  Globe,
+  Scale,
+  FileText,
+  FileBadge,
+  CreditCard,
+  HeartPulse,
+  Receipt,
+  TrendingUp,
+  Calculator,
+  Gift,
+  GraduationCap,
+  Briefcase,
   Wrench,
   Building2,
   Pill,
@@ -48,6 +61,7 @@ import {
   Mail,
   Car,
   PhoneCall,
+  Phone,
   RefreshCw,
   Radio,
   Activity,
@@ -1570,18 +1584,19 @@ export default function HomePage() {
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 space-y-5">
                 <div className="rounded-3xl bg-gradient-to-br from-emerald-500/10 via-teal-500/10 to-indigo-500/10 border-2 border-emerald-300/80 dark:border-emerald-700/60 p-5 sm:p-7 space-y-5 shadow-sm">
                   {/* Executive Header Strip */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-200/80 dark:border-emerald-900/50 pb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-200/80 dark:border-emerald-900/50 pb-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-md shadow-emerald-600/30">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-lg shadow-emerald-600/30 shrink-0">
                         <Landmark className="h-6 w-6" />
                       </div>
                       <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className="font-black text-base sm:text-lg text-zinc-900 dark:text-zinc-100">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="font-black text-lg sm:text-xl md:text-2xl text-zinc-900 dark:text-zinc-100 tracking-tight leading-snug">
                             জাতীয় সরকারি সেবা ও চাকরি সুপার-হাব (১৬টি সেবা)
                           </h3>
-                          <span className="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-full font-black animate-pulse">
-                            ১৬-ইন-১ LIVE
+                          <span className="text-[10px] bg-emerald-600 text-white px-2.5 py-0.5 rounded-full font-black animate-pulse flex items-center gap-1">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                            <span>১৬-ইন-১ LIVE</span>
                           </span>
                         </div>
                         <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
@@ -1590,115 +1605,328 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <Link
-                      href="/gov-services"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white text-xs font-black transition-all shadow-md shadow-emerald-700/25 active:scale-95 shrink-0 self-start sm:self-auto cursor-pointer"
-                    >
-                      <span>🏛️ মূল পোর্টালে ১৬টি সেবা দেখুন</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
+                    <div className="flex items-center gap-2.5 flex-wrap shrink-0 self-start sm:self-auto">
+                      <a
+                        href="tel:121"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-zinc-800 border border-emerald-200 dark:border-emerald-800 text-xs font-black text-emerald-800 dark:text-emerald-300 shadow-2xs hover:bg-emerald-50 transition-colors"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <span>হটলাইন ১২১</span>
+                      </a>
+                      <a
+                        href="https://alljobs.teletalk.com.bd"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all shadow-md shadow-emerald-700/25 active:scale-95 cursor-pointer"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        <span>অফিসিয়াল পোর্টাল</span>
+                      </a>
+                      <Link
+                        href="/gov-services"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-teal-700 to-indigo-700 hover:from-teal-600 hover:to-indigo-600 text-white text-xs font-black transition-all shadow-md shadow-indigo-700/25 active:scale-95 cursor-pointer"
+                      >
+                        <span>মূল পোর্টাল</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </div>
 
                   {/* Row 1: Top 3 Mega Job Circulars */}
-                  <div className="space-y-2">
-                    <span className="text-[11px] font-black uppercase text-zinc-700 dark:text-zinc-300 tracking-wider block">
-                      📌 শীর্ষ চলমান সরকারি চাকরির মেগা সার্কুলার:
-                    </span>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-xs sm:text-sm font-black uppercase text-zinc-800 dark:text-zinc-200 tracking-wider flex items-center gap-1.5">
+                        <span className="text-emerald-600 dark:text-emerald-400">📌</span>
+                        <span>শীর্ষ চলমান সরকারি চাকরির মেগা সার্কুলার ও লাইভ স্ট্রিম:</span>
+                      </span>
+                      <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                        সক্রিয় বিভাগ: সরকারি চাকরি, পরীক্ষা ও নোটিশ
+                      </span>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                      <div className="p-4 rounded-2xl bg-white dark:bg-zinc-800/90 border border-emerald-200 dark:border-emerald-800/50 space-y-2 shadow-2xs hover:border-emerald-400 transition-colors">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-emerald-900 dark:text-emerald-300">১. পেট্রোবাংলা</span>
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black">৭৫৩ পদ</span>
+                      <div className="p-4 rounded-2xl bg-white/95 dark:bg-zinc-800/90 border border-emerald-300 dark:border-emerald-800/60 space-y-2 shadow-2xs hover:border-emerald-500 hover:shadow-md transition-all duration-200 group flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs sm:text-[13px] font-black text-emerald-950 dark:text-emerald-300">
+                              ১. পেট্রোবাংলা (Petrobangla)
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black shrink-0">
+                              ৭৫৩ পদ
+                            </span>
+                          </div>
+                          <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 font-medium">
+                            ৩৬টি ক্যাটাগরি • ডেডলাইন ১৭ নভেম্বর
+                          </p>
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-300">৩৬টি ক্যাটাগরি • ডেডলাইন ১৭ নভেম্বর</p>
-                        <Link href="/gov-services?tab=jobs" className="text-xs font-bold text-emerald-600 hover:underline block pt-1">
-                          সার্কুলার ও আবেদন লিংক →
+                        <Link
+                          href="/gov-services?tab=jobs"
+                          className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+                        >
+                          <span>সার্কুলার ও আবেদন লিংক</span>
+                          <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-white dark:bg-zinc-800/90 border border-sky-200 dark:border-sky-800/50 space-y-2 shadow-2xs hover:border-sky-400 transition-colors">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-sky-900 dark:text-sky-300">২. চট্টগ্রাম বন্দর কর্তৃপক্ষ</span>
-                          <span className="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-black">৩৯৩ পদ</span>
+                      <div className="p-4 rounded-2xl bg-white/95 dark:bg-zinc-800/90 border border-sky-300 dark:border-sky-800/60 space-y-2 shadow-2xs hover:border-sky-500 hover:shadow-md transition-all duration-200 group flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs sm:text-[13px] font-black text-sky-950 dark:text-sky-300">
+                              ২. চট্টগ্রাম বন্দর কর্তৃপক্ষ (CPA)
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-black shrink-0">
+                              ৩৯৩ পদ
+                            </span>
+                          </div>
+                          <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 font-medium">
+                            ২২টি ক্যাটাগরি • ডেডলাইন ৮ ডিসেম্বর
+                          </p>
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-300">২২টি ক্যাটাগরি • ডেডলাইন ৮ ডিসেম্বর</p>
-                        <Link href="/gov-services?tab=jobs" className="text-xs font-bold text-sky-600 hover:underline block pt-1">
-                          সার্কুলার ও আবেদন লিংক →
+                        <Link
+                          href="/gov-services?tab=jobs"
+                          className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
+                        >
+                          <span>সার্কুলার ও আবেদন লিংক</span>
+                          <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-white dark:bg-zinc-800/90 border border-teal-200 dark:border-teal-800/50 space-y-2 shadow-2xs hover:border-teal-400 transition-colors">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-teal-900 dark:text-teal-300">৩. বিসিআইসি (BCIC)</span>
-                          <span className="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[11px] font-black">৩৯০ পদ</span>
+                      <div className="p-4 rounded-2xl bg-white/95 dark:bg-zinc-800/90 border border-teal-300 dark:border-teal-800/60 space-y-2 shadow-2xs hover:border-teal-500 hover:shadow-md transition-all duration-200 group flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs sm:text-[13px] font-black text-teal-950 dark:text-teal-300">
+                              ৩. বিসিআইসি (BCIC)
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[11px] font-black shrink-0">
+                              ৩১০ পদ
+                            </span>
+                          </div>
+                          <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 font-medium">
+                            ১৯টি ক্যাটাগরি • ডেডলাইন ১২ নভেম্বর
+                          </p>
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-300">১৯টি ক্যাটাগরি • ডেডলাইন ১২ নভেম্বর</p>
-                        <Link href="/gov-services?tab=jobs" className="text-xs font-bold text-teal-600 hover:underline block pt-1">
-                          সার্কুলার ও আবেদন লিংক →
+                        <Link
+                          href="/gov-services?tab=jobs"
+                          className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-teal-600 dark:text-teal-400 hover:underline"
+                        >
+                          <span>সার্কুলার ও আবেদন লিংক</span>
+                          <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </div>
                     </div>
                   </div>
 
-                  {/* Row 2: Direct Quick Chips to Other Demanded Citizen Services */}
-                  <div className="pt-2 border-t border-emerald-200/60 dark:border-emerald-900/40 space-y-2">
-                    <span className="text-[11px] font-black uppercase text-zinc-700 dark:text-zinc-300 tracking-wider block">
-                      ⚡ অন্যান্য শীর্ষ সরকারি নাগরিক সেবা (এক ক্লিকে প্রবেশ করুন):
-                    </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                      <Link
-                        href="/gov-services?tab=nid"
-                        className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-800/80 hover:bg-emerald-50 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 text-left transition-colors"
-                      >
-                        <span className="text-base block mb-0.5">🪪</span>
-                        <span className="text-xs font-bold block text-zinc-900 dark:text-zinc-100 truncate">স্মার্ট NID সেবা</span>
-                        <span className="text-[10px] text-zinc-400 block truncate">হটলাইন ১০৫</span>
-                      </Link>
+                  {/* Row 2: All 16 Citizen Services Direct Links Grid */}
+                  <div className="pt-4 border-t border-emerald-200/60 dark:border-emerald-900/50 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <span className="text-xs font-black uppercase text-zinc-800 dark:text-zinc-200 tracking-wider flex items-center gap-1.5">
+                        <span className="text-amber-500">⚡</span>
+                        <span>অন্যান্য শীর্ষ সরকারি নাগরিক সেবা (এক ক্লিকে প্রবেশ করুন):</span>
+                      </span>
+                      <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
+                        যেকোনো সেবায় ক্লিক করলেই সরাসরি ওই পেইজে নিয়ে যাবে
+                      </span>
+                    </div>
 
-                      <Link
-                        href="/gov-services?tab=brta"
-                        className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-800/80 hover:bg-sky-50 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 text-left transition-colors"
-                      >
-                        <span className="text-base block mb-0.5">🚗</span>
-                        <span className="text-xs font-bold block text-zinc-900 dark:text-zinc-100 truncate">বিআরটিএ লাইসেন্স</span>
-                        <span className="text-[10px] text-zinc-400 block truncate">BSP পোর্টাল</span>
-                      </Link>
-
-                      <Link
-                        href="/gov-services?tab=passport"
-                        className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-800/80 hover:bg-teal-50 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 text-left transition-colors"
-                      >
-                        <span className="text-base block mb-0.5">🛂</span>
-                        <span className="text-xs font-bold block text-zinc-900 dark:text-zinc-100 truncate">ই-পাসপোর্ট ফি</span>
-                        <span className="text-[10px] text-zinc-400 block truncate">১৫% ভ্যাটসহ ক্যালকুলেটর</span>
-                      </Link>
-
-                      <Link
-                        href="/gov-services?tab=gd_police"
-                        className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-800/80 hover:bg-indigo-50 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 text-left transition-colors"
-                      >
-                        <span className="text-base block mb-0.5">🚓</span>
-                        <span className="text-xs font-bold block text-zinc-900 dark:text-zinc-100 truncate">অনলাইন জিডি</span>
-                        <span className="text-[10px] text-zinc-400 block truncate">ক্লিয়ারেন্স সার্টিফিকেট</span>
-                      </Link>
-
-                      <Link
-                        href="/gov-services?tab=land_mutation"
-                        className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-800/80 hover:bg-amber-50 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 text-left transition-colors"
-                      >
-                        <span className="text-base block mb-0.5">🏞️</span>
-                        <span className="text-xs font-bold block text-zinc-900 dark:text-zinc-100 truncate">ভূমি ই-নামজারি</span>
-                        <span className="text-[10px] text-zinc-400 block truncate">হটলাইন ১৬১২২</span>
-                      </Link>
-
-                      <Link
-                        href="/gov-services?tab=share_market"
-                        className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-800/80 hover:bg-emerald-50 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 text-left transition-colors"
-                      >
-                        <span className="text-base block mb-0.5">📈</span>
-                        <span className="text-xs font-bold block text-zinc-900 dark:text-zinc-100 truncate">ডিএসই শেয়ার বাজার</span>
-                        <span className="text-[10px] text-zinc-400 block truncate">DSEX লাইভ</span>
-                      </Link>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+                      {[
+                        {
+                          id: "jobs",
+                          tab: "jobs",
+                          title: "সরকারি চাকরি",
+                          subtitle: "সার্কুলার, পরীক্ষার",
+                          badge: "সক্রিয়",
+                          icon: Briefcase,
+                          iconColor: "text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60",
+                          isActive: true,
+                        },
+                        {
+                          id: "education",
+                          tab: "education",
+                          title: "শিক্ষা বোর্ড",
+                          subtitle: "এসএসসি, এইচএসসি",
+                          badge: "লাইভ...",
+                          icon: GraduationCap,
+                          iconColor: "text-blue-600 bg-blue-50 dark:bg-blue-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "prizebond",
+                          tab: "prizebond",
+                          title: "প্রাইজবন্ড ড্র",
+                          subtitle: "১০০ টাকা",
+                          badge: "১১৪তম ড্র",
+                          icon: Gift,
+                          iconColor: "text-amber-600 bg-amber-50 dark:bg-amber-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "smart_tools",
+                          tab: "smart_tools",
+                          title: "স্মার্ট নাগরিক",
+                          subtitle: "বিদ্যুৎ বিল,",
+                          badge: "৪টি টুল",
+                          icon: Calculator,
+                          iconColor: "text-teal-600 bg-teal-50 dark:bg-teal-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "share_market",
+                          tab: "share_market",
+                          title: "ডিএসই শেয়ার",
+                          subtitle: "DSEX সূচক,",
+                          badge: "DSE লাইভ",
+                          icon: TrendingUp,
+                          iconColor: "text-cyan-600 bg-cyan-50 dark:bg-cyan-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "tax_bills",
+                          tab: "tax_bills",
+                          title: "আয়কর ও",
+                          subtitle: "NBR ই-রিটার্ন",
+                          badge: "e-Return",
+                          icon: Receipt,
+                          iconColor: "text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "health_vaccine",
+                          tab: "health_vaccine",
+                          title: "স্বাস্থ্য ও",
+                          subtitle: "শিশু ও",
+                          badge: "১০টি টিকা",
+                          icon: HeartPulse,
+                          iconColor: "text-rose-600 bg-rose-50 dark:bg-rose-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "nid",
+                          tab: "nid",
+                          title: "জাতীয় পরিচয়পত্র",
+                          subtitle: "নতুন ভোটার,",
+                          badge: "হটলাইন ১০৫",
+                          icon: CreditCard,
+                          iconColor: "text-purple-600 bg-purple-50 dark:bg-purple-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "brta",
+                          tab: "brta",
+                          title: "বিআরটিএ ড্রাইভিং",
+                          subtitle: "লাইসেন্স ও ফি",
+                          badge: "BSP পোর্টাল",
+                          icon: Car,
+                          iconColor: "text-sky-600 bg-sky-50 dark:bg-sky-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "passport",
+                          tab: "passport",
+                          title: "ই-পাসপোর্ট ফি",
+                          subtitle: "ক্যালকুলেটর",
+                          badge: "১৫% ভ্যাট",
+                          icon: FileBadge,
+                          iconColor: "text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "gd_police",
+                          tab: "gd_police",
+                          title: "অনলাইন জিডি",
+                          subtitle: "ও ক্লিয়ারেন্স",
+                          badge: "১০০% ফ্রি",
+                          icon: ShieldCheck,
+                          iconColor: "text-blue-600 bg-blue-50 dark:bg-blue-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "land_mutation",
+                          tab: "land_mutation",
+                          title: "ভূমি ই-নামজারি,",
+                          subtitle: "খতিয়ান ও",
+                          badge: "হটলাইন ১৬১২২",
+                          icon: Landmark,
+                          iconColor: "text-amber-600 bg-amber-50 dark:bg-amber-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "bdris",
+                          tab: "bdris",
+                          title: "জন্ম ও",
+                          subtitle: "মৃত্যু নিবন্ধন",
+                          badge: "ফি - ৳১০০",
+                          icon: FileText,
+                          iconColor: "text-teal-600 bg-teal-50 dark:bg-teal-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "public_demanded",
+                          tab: "public_demanded",
+                          title: "ই-টিন, ট্রেড",
+                          subtitle: "লাইসেন্স ও",
+                          badge: "জনপ্রিয়",
+                          icon: Store,
+                          iconColor: "text-purple-600 bg-purple-50 dark:bg-purple-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "dncrp",
+                          tab: "dncrp",
+                          title: "ভোক্তা অধিকার",
+                          subtitle: "অভিযোগ ও",
+                          badge: "নাগরিক...",
+                          icon: Scale,
+                          iconColor: "text-rose-600 bg-rose-50 dark:bg-rose-950/60",
+                          isActive: false,
+                        },
+                        {
+                          id: "bmet",
+                          tab: "bmet",
+                          title: "প্রবাসী কল্যাণ",
+                          subtitle: "ও স্মার্ট কার্ড",
+                          badge: "আমি প্রবাসী",
+                          icon: Globe,
+                          iconColor: "text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60",
+                          isActive: false,
+                        },
+                      ].map((seba) => {
+                        const Icon = seba.icon;
+                        return (
+                          <Link
+                            key={seba.id}
+                            href={`/gov-services?tab=${seba.tab}`}
+                            className={`p-2.5 rounded-2xl text-left transition-all duration-200 cursor-pointer relative overflow-hidden group flex flex-col justify-between ${
+                              seba.isActive
+                                ? "bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-lg shadow-emerald-700/30 ring-2 ring-emerald-400 scale-[1.02]"
+                                : "bg-white/90 dark:bg-zinc-800/80 hover:bg-emerald-50 dark:hover:bg-zinc-800 border border-emerald-200/70 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-emerald-400 hover:shadow-sm hover:-translate-y-0.5"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-1 mb-1.5">
+                              <span className={`flex h-7 w-7 items-center justify-center rounded-xl ${seba.isActive ? "bg-white/20 text-white" : `${seba.iconColor} shadow-2xs`}`}>
+                                <Icon className="h-4 w-4" />
+                              </span>
+                              {seba.isActive ? (
+                                <span className="text-[9px] font-black bg-white/25 text-white px-1.5 py-0.2 rounded-full">
+                                  সক্রিয়
+                                </span>
+                              ) : (
+                                <span className="text-[9px] font-bold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-850 px-1 py-0.2 rounded-md truncate max-w-[55px]">
+                                  {seba.badge}
+                                </span>
+                              )}
+                            </div>
+                            <div>
+                              <span className={`text-[11px] font-black leading-tight truncate block ${seba.isActive ? "text-white" : "text-zinc-900 dark:text-zinc-100"}`}>
+                                {seba.title}
+                              </span>
+                              <span className={`text-[9px] truncate block mt-0.5 ${seba.isActive ? "text-emerald-100" : "text-zinc-500 dark:text-zinc-400"}`}>
+                                {seba.subtitle}
+                              </span>
+                            </div>
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
