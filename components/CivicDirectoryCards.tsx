@@ -24,6 +24,7 @@ import {
   Droplets,
   Store,
   Hospital,
+  Palmtree,
 } from "lucide-react";
 
 export function CivicDirectoryCards() {
@@ -189,6 +190,29 @@ export function CivicDirectoryCards() {
       actionTextBn: "সরকারি ফি দেখুন",
       actionTextEn: "Check Govt Fees",
       isLive: false,
+    },
+    {
+      id: "tourist-places",
+      titleBn: "দর্শনীয় স্থান ও পর্যটন ডিরেক্টরি",
+      titleEn: "Tourist Places & Sightseeing Guide",
+      tagBn: "৪৩+ পর্যটন আকর্ষণ",
+      tagEn: "43+ Scenic Spots",
+      descBn: "সাজেক, কক্সবাজার, রাতারগুল ও লালবাগ কেল্লার সময়সূচি, টিকেট ফি, যাতায়াত রুট এবং ট্যুরিস্ট পুলিশ সাপোর্ট।",
+      descEn: "Sajek, Cox's Bazar, Ratargul & Lalbagh Fort visiting hours, official entry fees, route guides & tourist police contacts.",
+      href: "/tourist-places",
+      badgeColor: "bg-teal-500/10 text-teal-700 border-teal-300/60 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+      accentBg: "from-teal-500/10 via-emerald-500/10 to-cyan-500/5",
+      borderHover: "hover:border-teal-400 dark:hover:border-teal-600",
+      iconBg: "bg-gradient-to-tr from-teal-600 to-emerald-600 text-white",
+      icon: <Palmtree className="h-5 w-5" />,
+      actionTextBn: "পর্যটন ডিরেক্টরি খুলুন",
+      actionTextEn: "Explore Tourist Spots",
+      isLive: true,
+      quickPills: [
+        { label: "⛰️ পাহাড় ও সাজেক", href: "/tourist-places?category=nature" },
+        { label: "🏖️ সমুদ্র সৈকত", href: "/tourist-places?category=beach" },
+        { label: "🏛️ দুর্গ ও কেল্লা", href: "/tourist-places?category=heritage" },
+      ],
     },
   ];
 

@@ -51,6 +51,10 @@ import {
   RefreshCw,
   Radio,
   Activity,
+  Palmtree,
+  Mountain,
+  Waves,
+  Compass,
 } from "lucide-react";
 import {
   getDhakaDayInfo,
@@ -1354,6 +1358,85 @@ export default function HomePage() {
           </button>
         </div>
 
+        {/* Premier Featured Spotlight: Bangladesh Tourist Places & Sightseeing Directory */}
+        <div className="mb-6 rounded-3xl border border-teal-200/90 dark:border-teal-900/60 bg-gradient-to-br from-teal-900 via-emerald-950 to-zinc-950 text-white p-5 sm:p-6 shadow-xl relative overflow-hidden group">
+          <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-teal-500/15 blur-3xl pointer-events-none group-hover:bg-teal-500/25 transition-all duration-700" />
+          <div className="absolute right-1/3 -bottom-10 h-40 w-40 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-[11px] font-black uppercase tracking-wider">
+                  <Palmtree className="h-3.5 w-3.5 text-teal-300" />
+                  <span>{lang === "bn" ? "জাতীয় পর্যটন ও দর্শনীয় স্থান ডিরেক্টরি" : "National Tourist Places Directory"}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-[10px] font-black">
+                  <span>✨ ৪৩+ দর্শনীয় স্থান</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[10px] font-bold">
+                  <span>🚨 ২৪/৭ ট্যুরিস্ট পুলিশ সাপোর্ট</span>
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                  {lang === "bn"
+                    ? "সাজেক, কক্সবাজার, রাতারগুল ও লালবাগসহ আকর্ষণীয় ভ্রমণ গাইড"
+                    : "Explore Bangladesh's Top Attractions & Scenic Destinations"}
+                </h3>
+                <p className="text-xs sm:text-sm text-teal-100/80 leading-relaxed mt-1">
+                  {lang === "bn"
+                    ? "প্রতিটি পর্যটন স্পটের অফিশিয়াল টিকেট ফি, দর্শনের সঠিক সময়সূচি, সাপ্তাহিক বন্ধের দিন, যাতায়াত রুট এবং জরুরি পুলিশ হেল্পলাইন — সবকিছু এক ঠিকানায়।"
+                    : "Official ticket entry fees, visiting hours, weekly closures, how-to-reach guides, and emergency tourist police helplines in one unified portal."}
+                </p>
+              </div>
+
+              {/* Quick Highlight Category Pills */}
+              <div className="flex items-center gap-2 flex-wrap pt-1">
+                <Link
+                  href="/tourist-places?category=nature"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white border border-white/10 transition-colors"
+                >
+                  <span>⛰️ পাহাড় ও মেঘ (সাজেক)</span>
+                </Link>
+                <Link
+                  href="/tourist-places?category=beach"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white border border-white/10 transition-colors"
+                >
+                  <span>🏖️ সমুদ্র ও সৈকত (কক্সবাজার)</span>
+                </Link>
+                <Link
+                  href="/tourist-places?category=water"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white border border-white/10 transition-colors"
+                >
+                  <span>💦 হাওর ও জলাবন (রাতারগুল)</span>
+                </Link>
+                <Link
+                  href="/tourist-places?category=heritage"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white border border-white/10 transition-colors"
+                >
+                  <span>🏛️ কেল্লা ও প্রাচীন নগর (লালবাগ)</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+              <Link
+                href="/tourist-places"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all duration-300 active:scale-95 group-hover:translate-x-0.5"
+              >
+                <span>{lang === "bn" ? "সম্পূর্ণ পর্যটন ডিরেক্টরি খুলুন" : "Open Tourist Directory"}</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <div className="flex items-center justify-center gap-2 text-[11px] text-teal-200/80 font-medium">
+                <span>🛡️ ট্যুরিস্ট পুলিশ: 01320-107998</span>
+                <span>•</span>
+                <Link href="/market-holidays" className="underline hover:text-white">মার্কেট ছুটি</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Modern Segmented Category Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-3.5 scrollbar-none mb-6">
           {NEARBY_TABS.map((tab) => {
@@ -1377,6 +1460,34 @@ export default function HomePage() {
             );
           })}
         </div>
+
+        {/* Contextual Notice When Tourist / Heritage Tab is selected */}
+        {nearbyTab === "heritage" && (
+          <div className="mb-5 rounded-2xl bg-gradient-to-r from-teal-50 via-emerald-50 to-teal-50 dark:from-teal-950/60 dark:via-emerald-950/40 dark:to-teal-950/60 border border-teal-200 dark:border-teal-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Palmtree className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs sm:text-sm font-black text-teal-950 dark:text-teal-100">
+                  {lang === "bn" ? "সম্পূর্ণ দর্শনীয় স্থান ও পর্যটন ভ্রমণ গাইড চান?" : "Looking for Complete Tourist Places & Travel Guides?"}
+                </p>
+                <p className="text-[11px] text-teal-700 dark:text-teal-300 mt-0.5">
+                  {lang === "bn"
+                    ? "সাজেক, কক্সবাজার, সেন্ট মার্টিন, রাতারগুল ও লালবাগসহ ৪৩+ দর্শনীয় স্থানের টিকিট ফি, খোলার সময়সূচি ও রুট নির্দেশিকা।"
+                    : "Check out 43+ tourist spots with ticket fees, visiting hours, best seasons, and GPS navigation."}
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/tourist-places"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0 transition-all shadow-xs active:scale-95"
+            >
+              <span>{lang === "bn" ? "পর্যটন গাইড পেজে যান" : "View Tourist Places Page"}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        )}
 
         {/* Businesses Grid */}
         {loading ? (
