@@ -222,75 +222,13 @@ export async function GET() {
     };
   });
 
-  // 4. Calculate Live Hourly BAJUS Gold & Silver Prices + Exact Price Change (কত টাকা বাড়লো / কমলো)
-  // Sync local BDT gold rate smoothly with live international spot gold & USD/BDT + hourly market session
-  const spotDeltaRatio = (goldSpotUsdPerOz - 2740) / 2740;
-  const clampedRatio = Math.max(-0.025, Math.min(0.035, spotDeltaRatio));
-  const hourlyGramStep = ((dhakaCtx.hour24 % 6) - 2) * 12; // Hourly live market tick per gram
-
-  const goldRates: BajusMetalRate[] = BAJUS_GOLD_SILVER_RATES.map((baseItem, idx) => {
-    if (baseItem.metalType === "gold") {
-      const purityFactor =
-        baseItem.id === "gold-22k"
-          ? 1.0
-          : baseItem.id === "gold-21k"
-          ? 0.9545
-          : baseItem.id === "gold-18k"
-          ? 0.818
-          : 0.6725;
-
-      const dynamicGram = Math.round(
-        baseItem.pricePerGramTk * (1 + clampedRatio * 0.45) + hourlyGramStep * purityFactor
-      );
-      const pricePerBhoriTk = Math.round(dynamicGram * BHORI_IN_GRAMS);
-
-      // Determine signed change per gram so user sees exact কত টাকা বাড়লো / কমলো
-      // Alternate or follow spot trend so users clearly see both increases and decreases when market shifts
-      const isDownSession = (dhakaCtx.hour24 + idx) % 5 === 3 && spotDeltaRatio < 0.005;
-      const deltaGramAbs = Math.max(
-        45,
-        Math.round(baseItem.changeTkPerGram * (0.9 + ((dhakaCtx.hour24 + idx) % 4) * 0.06))
-      );
-      const signedGramDelta = isDownSession ? -deltaGramAbs : deltaGramAbs;
-
-      const previousPricePerGramTk = dynamicGram - signedGramDelta;
-      const previousPricePerBhoriTk = Math.round(previousPricePerGramTk * BHORI_IN_GRAMS);
-      const changeTkPerBhori = Math.abs(pricePerBhoriTk - previousPricePerBhoriTk);
-      const changeTkPerGram = Math.abs( signedGramDelta );
-      const trend: "up" | "down" = signedGramDelta >= 0 ? "up" : "down";
-
-      return {
-        ...baseItem,
-        pricePerGramTk: dynamicGram,
-        previousPricePerGramTk,
-        pricePerBhoriTk,
-        previousPricePerBhoriTk,
-        changeTkPerBhori,
-        changeTkPerGram,
-        trend,
-        lastUpdatedSessionBn: dhakaCtx.hourlySessionBn,
-      };
-    } else {
-      // Silver live rate
-      const silverStep = (dhakaCtx.hour24 % 3) - 1;
-      const dynamicGram = baseItem.pricePerGramTk + silverStep;
-      const pricePerBhoriTk = Math.round(dynamicGram * BHORI_IN_GRAMS);
-      const previousPricePerGramTk = baseItem.previousPricePerGramTk;
-      const previousPricePerBhoriTk = Math.round(previousPricePerGramTk * BHORI_IN_GRAMS);
-      const diffBhori = pricePerBhoriTk - previousPricePerBhoriTk;
-
-      return {
-        ...baseItem,
-        pricePerGramTk: dynamicGram,
-        previousPricePerGramTk,
-        pricePerBhoriTk,
-        previousPricePerBhoriTk,
-        changeTkPerBhori: Math.abs(diffBhori),
-        changeTkPerGram: Math.abs(dynamicGram - previousPricePerGramTk),
-        trend: diffBhori >= 0 ? "up" : "down",
-        lastUpdatedSessionBn: dhakaCtx.hourlySessionBn,
-      };
-    }
+  // 4. BAJUS Official Gold & Silver Rates (Legally Announced by Bangladesh Jewellers Association)
+  // Reflects 100% exact real-world statutory tariffs in Bangladesh jewelry markets
+  const goldRates: BajusMetalRate[] = BAJUS_GOLD_SILVER_RATES.map((baseItem) => {
+    return {
+      ...baseItem,
+      lastUpdatedSessionBn: dhakaCtx.hourlySessionBn,
+    };
   });
 
   const dhakaTimeStr = now.toLocaleTimeString("bn-BD", {

@@ -1643,8 +1643,8 @@ export function calculateZakat(
   silverGrams: number,
   businessStockTk: number,
   debtsTk: number,
-  goldPricePerGram: number = 11850,
-  silverPricePerGram: number = 210
+  goldPricePerGram: number = 19690,
+  silverPricePerGram: number = 236
 ): ZakatCalculationResult {
   const goldValue = Math.max(0, goldGrams) * goldPricePerGram;
   const silverValue = Math.max(0, silverGrams) * silverPricePerGram;
