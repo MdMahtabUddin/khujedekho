@@ -17,6 +17,7 @@ import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { BondhuChatbot } from "@/components/BondhuChatbot";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -290,6 +291,7 @@ export default function RootLayout({
               <Navbar />
               <LayoutPreferencesModal />
               <main className="flex-1 pb-20 md:pb-12">{children}</main>
+              <BondhuChatbot />
               <MobileNav />
                             <Analytics />
             </SectionSettingsProvider>
