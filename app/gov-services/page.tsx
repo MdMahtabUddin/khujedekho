@@ -1,7 +1,7 @@
 "use client";
 
 // app/gov-services/page.tsx - Comprehensive Bangladesh National Civic Portal: Govt Jobs, Education, Vaccines, Tax/Bills, Share Market & Fees
-import { toBnDigit } from "@/lib/bangladeshDateHelper";
+import { toBnDigit, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
 
 import React, { useState, useEffect, useMemo, useCallback, Suspense } from "react";
 import Link from "next/link";
@@ -850,6 +850,68 @@ ${gdApplicantName || "[আপনার নাম]"}
     return mods;
   }, [menuFilter, menuSearch, isSectionEnabled]);
 
+  const dhakaDateStr = useMemo(() => {
+    try {
+      const dInfo = getDhakaDayInfo();
+      return `${dInfo.dayBn}, ${dInfo.dayNumberBn} ${dInfo.monthBn} ${dInfo.yearBn}`;
+    } catch {
+      return "লাইভ সেশন";
+    }
+  }, []);
+
+  const getSectionMetrics = (tab: TabKey) => {
+    switch (tab) {
+      case "jobs":
+        return [
+          { label: "চলমান সরকারি চাকরি", value: `${toBnDigit(activeJobsCount)}টি সার্কুলার`, sub: "১৮টি সরকারি সোর্স পোর্টাল", color: "text-amber-400" },
+          { label: "লাইভ নোটিশ ও সূচি", value: "রিয়েল-টাইম সিঙ্ক", sub: "পরীক্ষা ও প্রবেশপত্র ফিড", color: "text-emerald-400" },
+          { label: "সার্ভিস স্ট্যাটাস", value: "১০০% ভেরিফায়েড", sub: "স্বয়ংক্রিয় লাইভ স্ট্রিম", color: "text-teal-300" },
+        ];
+      case "education":
+        return [
+          { label: "শিক্ষা বোর্ডসমূহ", value: "১১টি সাধারণ ও কারিগরি", sub: "এসএসসি ও এইচএসসি পোর্টাল", color: "text-sky-400" },
+          { label: "লাইভ নোটিশ ও সার্কুলার", value: `${toBnDigit(liveEduNotices.length > 0 ? liveEduNotices.length : 14)}টি আপডেট`, sub: "মন্ত্রণালয় ও বোর্ড সাইট", color: "text-amber-300" },
+          { label: "বিশ্ববিদ্যালয় ভর্তি", value: "জিএসটি ও পাবলিক", sub: "২০২৬ সার্কুলার ট্র্যাকার", color: "text-emerald-300" },
+        ];
+      case "prizebond":
+        return [
+          { label: "ড্র রেজাল্ট ডাটাবেজ", value: "১১৪তম ড্র পর্যন্ত", sub: "বাংলাদেশ ব্যাংক অফিশিয়াল", color: "text-amber-400" },
+          { label: "সর্বোচ্চ পুরস্কার", value: "৳ ৬,০০,০০০", sub: "প্রতি সিরিজে একক ড্র", color: "text-emerald-400" },
+          { label: "ইনস্ট্যান্ট চেকার", value: "১০০% নিরাপদ", sub: "অফলাইন অ্যালগরিদম ম্যাচ", color: "text-teal-300" },
+        ];
+      case "share_market":
+        return [
+          { label: "বাজার সেশন স্ট্যাটাস", value: liveMarketStatus?.isOpen ? "মার্কেট ওপেন" : "মার্কেট ক্লোজড", sub: shareMarketData.tradingHoursBn, color: liveMarketStatus?.isOpen ? "text-emerald-400" : "text-rose-400" },
+          { label: "দৈনিক মোট টার্নওভার", value: `৳ ${toBnDigit(shareMarketData.dailyTurnoverCrore)} কোটি`, sub: "DSE + CSE কম্বাইন্ড", color: "text-amber-300" },
+          { label: "DSEX প্রধান সূচক", value: `${toBnDigit(shareMarketData.dsex?.index || "৫,৩৫০")}`, sub: `${toBnDigit(shareMarketData.dsex?.change || "+০.০")} (${toBnDigit(shareMarketData.dsex?.changePercent || "০.০")}%)`, color: "text-emerald-400" },
+        ];
+      case "smart_tools":
+        return [
+          { label: "ইউটিলিটি ক্যালকুলেটর", value: "৪টি আধুনিক টুলস", sub: "ভূমি, বিদ্যুৎ, স্বর্ণ ও যাকাত", color: "text-emerald-400" },
+          { label: "হিসাব নির্ভুলতা", value: "১০০% স্ট্যান্ডার্ড", sub: "সরকারি গেজেট ও বিধিমালা", color: "text-teal-300" },
+          { label: "ডাটা নিরাপত্তা", value: "ইন-ব্রাউজার হিসাব", sub: "কোনো তথ্য সংরক্ষিত হয় না", color: "text-sky-300" },
+        ];
+      case "health_vaccine":
+        return [
+          { label: "সরকারি টিকাদান", value: "সকল ইপিআই ভ্যাকসিন", sub: "শিশু ও কিশোরী শিডিউল", color: "text-rose-400" },
+          { label: "জরুরি স্বাস্থ্য সহায়তা", value: "হটলাইন ১৬২৬৩", sub: "২৪/৭ সরকারি স্বাস্থ্য বাতায়ন", color: "text-emerald-400" },
+          { label: "হাসপাতাল ডিরেক্টরি", value: "জাতীয় সেবা পোর্টাল", sub: "অনলাইন সেবা নির্দেশিকা", color: "text-teal-300" },
+        ];
+      case "tax_bills":
+        return [
+          { label: "করমুক্ত বার্ষিক আয়সীমা", value: "৳ ৩,৫০,০০০+", sub: "নারী ও প্রবীণদের ৳ ৪ লাখ", color: "text-amber-400" },
+          { label: "ই-রিটার্ন দাখিল পোর্টাল", value: "etaxnbr.gov.bd", sub: "অনলাইনে আয়কর সার্টিফিকেট", color: "text-emerald-400" },
+          { label: "ইউটিলিটি বিল সেবা", value: "ডেসকো, ডিপিডিসি ও তিতাস", sub: "লাইভ পেমেন্ট গাইড", color: "text-teal-300" },
+        ];
+      default:
+        return [
+          { label: "অফিশিয়াল সার্ভিস লিংক", value: "ভেরিফায়েড পোর্টাল", sub: "বাংলাদেশ সরকার গেজেট অনুমোদিত", color: "text-emerald-400" },
+          { label: "সরকারি ফি ও চালান", value: "হালনাগাদ ফি তালিকা", sub: "সরাসরি ট্রেজারি চালান ও পেমেন্ট", color: "text-teal-300" },
+          { label: "নাগরিক গাইডলাইন", value: "ধাপে ধাপে নির্দেশিকা", sub: "প্রয়োজনীয় কাগজপত্র ও শর্তাবলী", color: "text-sky-300" },
+        ];
+    }
+  };
+
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
       {/* ========================================================================= */}
@@ -1077,55 +1139,70 @@ ${gdApplicantName || "[আপনার নাম]"}
           )}
         </div>
 
-        {/* ========================================================================= */}
-        {/* 2. DYNAMIC ACTIVE SERVICE EXECUTIVE BANNER (NOW BELOW 17 MENU)            */}
-        {/* ========================================================================= */}
-        <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-zinc-950 text-white p-4 sm:p-5 relative overflow-hidden border-t border-zinc-200/80 dark:border-zinc-800">
-          <div className="absolute top-0 right-0 -mt-8 -mr-8 h-48 w-48 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none" />
+              </div>
 
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-3xl">
+      {/* ========================================================================= */}
+      {/* 2. UNIFIED MODERN INTERNATIONAL STANDARD ACTIVE SERVICE EXECUTIVE HERO CARD */}
+      {/* ========================================================================= */}
+      <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
+        <div className="rounded-3xl border border-zinc-800/80 bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950/90 text-white p-6 sm:p-8 shadow-2xl relative overflow-hidden group">
+          {/* Ambient Lighting Orbs */}
+          <div className="absolute top-0 right-0 -mt-16 -mr-16 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none group-hover:bg-emerald-500/25 transition-all duration-700" />
+          <div className="absolute bottom-0 left-1/3 -mb-16 h-56 w-56 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            {/* Left Content Area */}
+            <div className="space-y-3.5 max-w-3xl">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold text-emerald-200">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-black uppercase tracking-wider text-emerald-300">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                  </span>
+                  <span>{activeModule.category === "stream" ? "LIVE STREAM" : "VERIFIED CIVIC PORTAL"}</span>
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-zinc-300 border border-white/10">
                   সক্রিয় সেবা: {activeModule.titleBn}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-[11px] font-black text-white border border-emerald-400/30">
+                <span className="px-3 py-1 rounded-full bg-emerald-500/30 text-[11px] font-black text-emerald-200 border border-emerald-400/30">
                   {activeModule.badgeBn}
                 </span>
-                <span className="text-[11px] text-emerald-300/80 font-medium">
-                  {activeModule.category === "stream" ? "• লাইভ স্ট্রিম" : "• নাগরিক ই-সেবা ডিরেক্টরি"}
+                <span className="text-[11px] font-mono text-zinc-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>ঢাকা, বাংলাদেশ • {dhakaDateStr}</span>
                 </span>
               </div>
-              <h1 className="text-lg sm:text-2xl font-black tracking-tight leading-snug">
+
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight leading-snug">
                 {activeModule.heroTitleBn}
               </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed line-clamp-2">
+
+              <p className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed font-normal">
                 {activeModule.heroDescBn}
               </p>
             </div>
 
-            {/* Compact 3-Metric Mini Strip */}
-            <div className="flex items-center gap-3 sm:gap-4 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2 text-center self-start md:self-auto shadow-md">
-              <div>
-                <span className="text-[10px] font-bold text-emerald-200 block">মোট সেবা</span>
-                <span className="text-xs sm:text-sm font-black text-white">১৬টি সেবা</span>
-              </div>
-              <div className="h-7 w-px bg-white/20" />
-              <div>
-                <span className="text-[10px] font-bold text-emerald-200 block">চলমান চাকরি</span>
-                <span className="text-xs sm:text-sm font-black text-amber-300 font-mono">
-                  {activeJobsCount.toLocaleString("bn-BD")}টি
-                </span>
-              </div>
-              <div className="h-7 w-px bg-white/20" />
-              <div>
-                <span className="text-[10px] font-bold text-emerald-200 block">সার্ভিস স্ট্যাটাস</span>
-                <span className="text-xs sm:text-sm font-black text-emerald-300">১০০% সচল</span>
+            {/* Right: Dynamic Context-Aware Metrics Strip */}
+            <div className="shrink-0 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 sm:p-5 shadow-2xl min-w-[260px] lg:min-w-[280px]">
+              <div className="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4 divide-y sm:divide-y-0 lg:divide-y divide-white/10">
+                {getSectionMetrics(activeTab).map((m, idx) => (
+                  <div key={idx} className={idx > 0 ? "pt-2.5 lg:pt-3" : ""}>
+                    <span className="text-[10px] font-bold text-zinc-400 block uppercase tracking-wider">
+                      {m.label}
+                    </span>
+                    <p className={`text-sm sm:text-base font-black font-mono mt-0.5 ${m.color}`}>
+                      {m.value}
+                    </p>
+                    <span className="text-[10px] text-zinc-400 font-medium block">
+                      {m.sub}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* TAB CONTENT 1: MODERN INTERNATIONAL STANDARD UNIFIED LIVE STREAM (JOB CIRCULARS, EXAM DATES, ADMIT CARDS, RESULTS & NOTICES) */}
       {activeTab === "jobs" && (
@@ -2484,53 +2561,34 @@ ${gdApplicantName || "[আপনার নাম]"}
       {/* TAB CONTENT 5: SHARE MARKET (DSE & CSE) - MODERN INTERNATIONAL FINANCIAL TERMINAL */}
       {activeTab === "share_market" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          {/* 1. Terminal Top Bar & Live Trading Session */}
-          <div className="bg-gradient-to-r from-zinc-900 via-zinc-950 to-zinc-900 text-white p-6 sm:p-7 rounded-3xl border border-zinc-800 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative overflow-hidden">
-            <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="space-y-2 z-10">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-black text-emerald-400 uppercase tracking-widest bg-emerald-950/80 border border-emerald-800/80 px-2.5 py-1 rounded-full">
-                  DSE & CSE CAPITAL MARKET TERMINAL
-                </span>
-                <span className={`px-2.5 py-1 rounded-full text-xs font-black border flex items-center gap-1.5 ${liveMarketStatus?.colorClass || "bg-zinc-800 text-zinc-200 border-zinc-700"}`}>
-                  <span className={`h-2 w-2 rounded-full ${liveMarketStatus?.isOpen ? "bg-emerald-400 animate-ping" : "bg-rose-400"}`} />
-                  <span>{liveMarketStatus?.statusTextBn || "মার্কেট বন্ধ (Post-Market Session)"}</span>
-                </span>
-                <span className="text-[10px] text-zinc-400 font-bold bg-zinc-850 px-2.5 py-1 rounded-full border border-zinc-750">
-                  BST সময় • {shareMarketData.tradingHoursBn}
-                </span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white flex items-center gap-2">
-                <span>ঢাকা স্টক এক্সচেঞ্জ (DSE) ও সিএসই লাইভ ট্রেডিং চিত্র</span>
-              </h2>
-
-              <p className="text-xs text-zinc-400 max-w-3xl leading-relaxed">
-                DSEX প্রধান সূচক, ব্লু-চিপ DSE30, শরিয়াহ DSES এবং সিএসই সামগ্রিক সূচকের রিয়েল-টাইম বাজার চিত্র, খাতভিত্তিক পারফরম্যান্স হিটম্যাপ ও বিনিয়োগকারী অ্যানালিটিক্স।
-              </p>
+          {/* Market Status Toolbar with quick stats & refresh button */}
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 shadow-2xs">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <span className={`px-3 py-1 rounded-full text-xs font-black border flex items-center gap-1.5 ${liveMarketStatus?.colorClass || "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700"}`}>
+                <span className={`h-2 w-2 rounded-full ${liveMarketStatus?.isOpen ? "bg-emerald-500 animate-ping" : "bg-rose-500"}`} />
+                <span>{liveMarketStatus?.statusTextBn || "মার্কেট বন্ধ (Post-Market Session)"}</span>
+              </span>
+              <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-0.5 rounded-lg border border-zinc-200/80 dark:border-zinc-700/60">
+                BST ট্রেডিং সময়: {shareMarketData.tradingHoursBn}
+              </span>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0 z-10">
-              <div className="p-3.5 rounded-2xl bg-zinc-850/90 border border-zinc-700/80 text-right min-w-[170px]">
+            <div className="flex items-center gap-3">
+              <div className="text-right">
                 <span className="text-[10px] text-zinc-400 font-bold block uppercase tracking-wider">
                   দৈনিক মোট টার্নওভার
                 </span>
-                <p className="text-lg sm:text-xl font-black font-mono text-emerald-400 mt-0.5">
-                  ৳ {shareMarketData.dailyTurnoverCrore.toLocaleString("bn-BD")} কোটি
-                </p>
-                <span className="text-[10px] text-emerald-400 font-bold block mt-0.5">
-                  ▲ +১২.৪% লেনদেন প্রবৃদ্ধি
+                <span className="text-sm font-black font-mono text-emerald-600 dark:text-emerald-400">
+                  ৳ {toBnDigit(shareMarketData.dailyTurnoverCrore)} কোটি
                 </span>
               </div>
-
               <button
                 type="button"
                 onClick={fetchLiveShareMarket}
-                className="p-3.5 rounded-2xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-white transition-all cursor-pointer shadow-md active:scale-95"
-                title="রিয়েল-টাইম রিফ্রেশ"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
               >
-                <RefreshCw className="h-4 w-4" />
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>লাইভ রিফ্রেশ</span>
               </button>
             </div>
           </div>

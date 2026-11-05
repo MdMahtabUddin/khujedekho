@@ -273,37 +273,31 @@ export default function GovOfficialMonitorHub() {
       {/* 1. INTERNATIONAL STANDARD LIVE TELEMETRY & SOURCE CONNECTION BAR      */}
       {/* ===================================================================== */}
       <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
-        {/* Top Live Status Banner */}
-        <div className="bg-gradient-to-r from-zinc-950 via-emerald-950 to-zinc-950 text-white px-5 py-4 sm:px-7 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-black text-emerald-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                <span>LIVE AUTO-PUBLISH ENGINE</span>
-              </span>
-              <span className="text-[11px] font-mono text-zinc-300">
-                {hourlySessionBn}
-              </span>
-              <span className="hidden sm:inline text-zinc-600">•</span>
-              <span className="text-[11px] font-bold text-amber-300">
-                সার্ভারে সার্কুলার বা নোটিশ প্রকাশমাত্রই স্বয়ংক্রিয়ভাবে এখানে প্রদর্শিত হয়
-              </span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">
-              কেন্দ্রীয় সরকারি নিয়োগ, পরীক্ষার তারিখ, প্রবেশপত্র ও অফিসিয়াল নোটিশ লাইভ স্ট্রিম
-            </h2>
+        {/* Sleek Action Toolbar: Source Portal Filter Drawer & Live Sync Button */}
+        <div className="px-5 py-3 sm:px-6 bg-zinc-50 dark:bg-zinc-850/80 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span className="text-xs font-black text-zinc-800 dark:text-zinc-200">
+              লাইভ নিয়োগ, পরীক্ষার তারিখ ও নোটিশ ফিড
+            </span>
+            <span className="text-[11px] text-zinc-500 font-mono hidden sm:inline">
+              ({hourlySessionBn})
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <span className="text-[11px] font-medium text-zinc-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 hidden md:inline">
               🕒 {displayTimeBn}
             </span>
             <button
               type="button"
               onClick={() => setShowSourcesDrawer(!showSourcesDrawer)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-3.5 py-2 text-xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold px-3 py-1.5 text-xs transition-all cursor-pointer shadow-2xs"
             >
-              <Globe className="h-3.5 w-3.5 text-emerald-400" />
+              <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>১৮টি সরকারি সোর্স পোর্টাল</span>
               {showSourcesDrawer ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
             </button>
@@ -311,7 +305,7 @@ export default function GovOfficialMonitorHub() {
               type="button"
               onClick={fetchLiveStream}
               disabled={isSyncing}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black px-4 py-2 text-xs transition-all cursor-pointer active:scale-95 shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3.5 py-1.5 text-xs transition-all cursor-pointer active:scale-95 shadow-xs"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
               <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "লাইভ রিফ্রেশ"}</span>
