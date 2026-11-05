@@ -120,6 +120,7 @@ function GovServicesContent() {
     | "citizen_fees";
   const requestedTab = (searchParams?.get("tab") as TabKey) || "jobs";
   const [activeTab, setActiveTab] = useState<TabKey>(requestedTab);
+  const [showAllServicesGrid, setShowAllServicesGrid] = useState<boolean>(false);
   const [menuFilter, setMenuFilter] = useState<"all" | "citizen" | "stream">("all");
   const [menuSearch, setMenuSearch] = useState("");
 
@@ -786,7 +787,96 @@ ${gdApplicantName || "[আপনার নাম]"}
 
   ];
 
+  const MODULE_PORTAL_INFO: Record<string, { portalUrl: string; portalName: string; hotline?: string }> = {
+    jobs: {
+      portalUrl: "https://alljobs.teletalk.com.bd",
+      portalName: "Teletalk AllJobs ও BPSC পোর্টাল",
+      hotline: "১২১",
+    },
+    education: {
+      portalUrl: "http://www.educationboardresults.gov.bd",
+      portalName: "শিক্ষা বোর্ড রেজাল্ট পোর্টাল",
+      hotline: "১৬০০০",
+    },
+    prizebond: {
+      portalUrl: "https://www.bb.org.bd",
+      portalName: "বাংলাদেশ ব্যাংক প্রাইজবন্ড পোর্টাল",
+      hotline: "১৬২৩৬",
+    },
+    smart_tools: {
+      portalUrl: "https://minland.gov.bd",
+      portalName: "জাতীয় স্মার্ট নাগরিক টুলস পোর্টাল",
+      hotline: "১৬১২২",
+    },
+    share_market: {
+      portalUrl: "https://dsebd.org",
+      portalName: "ঢাকা স্টক এক্সচেঞ্জ (DSE) অফিসিয়াল",
+      hotline: "০২-৯৫৬৪৬০১",
+    },
+    tax_bills: {
+      portalUrl: "https://etaxnbr.gov.bd",
+      portalName: "জাতীয় রাজস্ব বোর্ড (NBR) ই-রিটার্ন",
+      hotline: "০৯৬১২-৭১৭১৭১",
+    },
+    health_vaccine: {
+      portalUrl: "https://dghs.gov.bd",
+      portalName: "স্বাস্থ্য অধিদপ্তর ও ইপিআই টিকাদান পোর্টাল",
+      hotline: "১৬২৬৩",
+    },
+    nid: {
+      portalUrl: "https://services.nidw.gov.bd",
+      portalName: "নির্বাচন কমিশন NID উইং পোর্টাল",
+      hotline: "১০৫",
+    },
+    brta: {
+      portalUrl: "https://bsp.brta.gov.bd",
+      portalName: "বিআরটিএ সার্ভিস পোর্টাল (BSP)",
+      hotline: "১৬১০৭",
+    },
+    passport: {
+      portalUrl: "https://www.epassport.gov.bd",
+      portalName: "ই-পাসপোর্ট অনলাইন রেজিস্ট্রেশন পোর্টাল",
+      hotline: "১৬৪৪৫",
+    },
+    gd_police: {
+      portalUrl: "https://gd.police.gov.bd",
+      portalName: "বাংলাদেশ পুলিশ অনলাইন জিডি পোর্টাল",
+      hotline: "৯৯৯",
+    },
+    land_mutation: {
+      portalUrl: "https://mutation.land.gov.bd",
+      portalName: "ভূমি মন্ত্রণালয় ই-নামজারি পোর্টাল",
+      hotline: "১৬১২২",
+    },
+    bdris: {
+      portalUrl: "https://bdris.gov.bd",
+      portalName: "রেজিস্ট্রার জেনারেলের কার্যালয় BDRIS",
+      hotline: "১৬১২২",
+    },
+    public_demanded: {
+      portalUrl: "https://secure.incometax.gov.bd/TINHome",
+      portalName: "জাতীয় রাজস্ব বোর্ড e-TIN পোর্টাল",
+      hotline: "৩৩৩",
+    },
+    dncrp: {
+      portalUrl: "https://dncrp.gov.bd",
+      portalName: "ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর",
+      hotline: "১৬১২১",
+    },
+    bmet: {
+      portalUrl: "https://amiprobashi.com",
+      portalName: "প্রবাসী কল্যাণ ও 'আমি প্রবাসী' পোর্টাল",
+      hotline: "১৬১৩৫",
+    },
+  };
+
   const activeModule = SERVICE_MODULES.find((m) => m.id === activeTab) || SERVICE_MODULES[0];
+  const ActiveIcon = activeModule.icon;
+  const portalInfo = MODULE_PORTAL_INFO[activeTab] || {
+    portalUrl: "https://bangladesh.gov.bd",
+    portalName: "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+    hotline: "৩৩৩",
+  };
 
   const handleSelectTab = (tabId: TabKey) => {
     setActiveTab(tabId);
@@ -915,12 +1005,12 @@ ${gdApplicantName || "[আপনার নাম]"}
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
       {/* ========================================================================= */}
-      {/* 1. TOP 17-SERVICE EXECUTIVE DIRECTORY (MODERN INTERNATIONAL STANDARD)     */}
+      {/* 1. TOP 16-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
       {/* ========================================================================= */}
-      <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-xl shadow-zinc-200/50 dark:shadow-none overflow-hidden backdrop-blur-md">
+      <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-md shadow-zinc-200/40 dark:shadow-none overflow-hidden backdrop-blur-md">
         
-        {/* Top Header Bar: Breadcrumb + Portal Identity + Live Telemetry */}
-        <div className="p-3.5 sm:px-6 sm:py-4 bg-gradient-to-r from-emerald-50/80 via-teal-50/40 to-indigo-50/60 dark:from-zinc-900 dark:via-zinc-850 dark:to-zinc-900 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+        {/* Top Header Bar: Breadcrumb + Portal Identity + Live Telemetry + View All Services Toggle */}
+        <div className="p-3.5 sm:px-6 sm:py-3.5 bg-gradient-to-r from-emerald-50/80 via-teal-50/40 to-indigo-50/60 dark:from-zinc-900 dark:via-zinc-850 dark:to-zinc-900 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5 flex-wrap">
             <Link
               href="/"
@@ -938,214 +1028,265 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {lang === "bn" ? "বাংলাদেশ জাতীয় সরকারি ও নাগরিক সেবা পোর্টাল" : "Bangladesh National Citizen & Govt Service Portal"}
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/90 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-              <Sparkles className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-              <span>{toBnDigit(16)}টি সেবা এক পাতায়</span>
-            </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100/70 dark:bg-emerald-950/80 px-3 py-1 text-[11px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-emerald-100/70 dark:bg-emerald-950/80 px-3 py-1 text-[11px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>১৮টি অফিশিয়াল পোর্টাল লাইভ সিঙ্ক • ১০০% সচল</span>
+              <span>১৮টি অফিশিয়াল সোর্স লাইভ</span>
             </span>
+            <button
+              type="button"
+              onClick={() => setShowAllServicesGrid((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer shadow-2xs active:scale-95 ${
+                showAllServicesGrid
+                  ? "bg-emerald-600 text-white border border-emerald-500"
+                  : "bg-white dark:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-emerald-50 dark:hover:bg-zinc-700"
+              }`}
+            >
+              {showAllServicesGrid ? (
+                <>
+                  <ChevronUp className="h-3.5 w-3.5" />
+                  <span>১৬টি সেবার গ্রিড লুকান</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>সকল ১৬টি সেবার গ্রিড দেখুন</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
 
-        {/* 17-SERVICE NAVIGATOR MENU (ON TOP) */}
-        <div className="p-3.5 sm:p-6 space-y-4">
-          {/* Controls Bar: Category Segmented Switcher + Instant Search */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            {/* Category Segmented Control */}
-            <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800/90 p-1.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-700/80 self-start md:self-auto overflow-x-auto max-w-full">
-              <button
-                type="button"
-                onClick={() => setMenuFilter("all")}
-                className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
-                  menuFilter === "all"
-                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
-                }`}
-              >
-                <span>সব সেবা</span>
-                <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                  {toBnDigit(16)}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setMenuFilter("stream")}
-                className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
-                  menuFilter === "stream"
-                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
-                }`}
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span>লাইভ স্ট্রিম</span>
-                <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                  {toBnDigit(7)}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setMenuFilter("citizen")}
-                className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
-                  menuFilter === "citizen"
-                    ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
-                }`}
-              >
-                <span className="h-2 w-2 rounded-full bg-indigo-500" />
-                <span>৯টি নাগরিক ই-সেবা</span>
-                <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                  {toBnDigit(9)}
-                </span>
-              </button>
+        {/* 16-SERVICE HORIZONTAL PILLS SELECTOR (1-CLICK SWITCHER) */}
+        <div className="px-3.5 py-3 sm:px-6 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-2 min-w-max">
+            <span className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
+              <span>বিভাগ পরিবর্তন:</span>
+            </span>
+            {SERVICE_MODULES.map((mod) => {
+              const Icon = mod.icon;
+              const isActive = activeTab === mod.id;
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onClick={() => {
+                    handleSelectTab(mod.id);
+                  }}
+                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
+                    isActive
+                      ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-md shadow-emerald-700/25 ring-2 ring-emerald-400"
+                      : "bg-white dark:bg-zinc-850 text-zinc-700 dark:text-zinc-300 border border-zinc-200/90 dark:border-zinc-750 hover:border-emerald-400 dark:hover:border-emerald-600 hover:bg-emerald-50/60 dark:hover:bg-zinc-800"
+                  }`}
+                >
+                  <span className={`flex h-4.5 w-4.5 items-center justify-center rounded-lg ${isActive ? "bg-white/20 text-white" : mod.iconColor}`}>
+                    <Icon className="h-3 w-3" />
+                  </span>
+                  <span>{mod.titleBn}</span>
+                  {isActive ? (
+                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* OPTIONAL EXPANDABLE FULL 16-SERVICE GRID (ONLY WHEN EXPLICITLY TOGGLED) */}
+        {showAllServicesGrid && (
+          <div className="p-3.5 sm:p-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
+            {/* Controls Bar: Category Segmented Switcher + Instant Search */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800/90 p-1.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-700/80 self-start md:self-auto overflow-x-auto max-w-full">
+                <button
+                  type="button"
+                  onClick={() => setMenuFilter("all")}
+                  className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                    menuFilter === "all"
+                      ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
+                  }`}
+                >
+                  <span>সব সেবা</span>
+                  <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
+                    {toBnDigit(16)}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMenuFilter("stream")}
+                  className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                    menuFilter === "stream"
+                      ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
+                  }`}
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <span>লাইভ স্ট্রিম</span>
+                  <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
+                    {toBnDigit(7)}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMenuFilter("citizen")}
+                  className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                    menuFilter === "citizen"
+                      ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
+                  }`}
+                >
+                  <span className="h-2 w-2 rounded-full bg-indigo-500" />
+                  <span>৯টি নাগরিক ই-সেবা</span>
+                  <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
+                    {toBnDigit(9)}
+                  </span>
+                </button>
+              </div>
+
+              {/* Instant Filter Search Bar */}
+              <div className="relative w-full md:w-72 lg:w-80">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+                <input
+                  type="text"
+                  value={menuSearch}
+                  onChange={(e) => setMenuSearch(e.target.value)}
+                  placeholder="সেবা খুঁজুন (পাসপোর্ট, এনআইডি, চাকরি...)"
+                  className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400"
+                />
+                {menuSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setMenuSearch("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs font-bold"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
             </div>
 
-            {/* Instant Filter Search Bar */}
-            <div className="relative w-full md:w-72 lg:w-80">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-              <input
-                type="text"
-                value={menuSearch}
-                onChange={(e) => setMenuSearch(e.target.value)}
-                placeholder="সেবা খুঁজুন (পাসপোর্ট, এনআইডি, চাকরি...)"
-                className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400"
-              />
-              {menuSearch && (
+            {/* 16-Service Grid */}
+            {displayedModules.length === 0 ? (
+              <div className="text-center py-8 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700">
+                <p className="text-sm font-bold text-zinc-600 dark:text-zinc-400">
+                  "{menuSearch}" দিয়ে কোনো সরকারি সেবা খুঁজে পাওয়া যায়নি।
+                </p>
                 <button
                   type="button"
                   onClick={() => setMenuSearch("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs font-bold"
+                  className="mt-2 text-xs font-black text-emerald-600 dark:text-emerald-400 hover:underline"
                 >
-                  ✕
+                  সব সেবা পুনরায় দেখুন
                 </button>
-              )}
-            </div>
-          </div>
-
-          {/* Modern International Standard 17-Service Grid */}
-          {displayedModules.length === 0 ? (
-            <div className="text-center py-8 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700">
-              <p className="text-sm font-bold text-zinc-600 dark:text-zinc-400">
-                "{menuSearch}" দিয়ে কোনো সরকারি সেবা খুঁজে পাওয়া যায়নি।
-              </p>
-              <button
-                type="button"
-                onClick={() => setMenuSearch("")}
-                className="mt-2 text-xs font-black text-emerald-600 dark:text-emerald-400 hover:underline"
-              >
-                সব সেবা পুনরায় দেখুন
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
-              {displayedModules.map((mod) => {
-                const Icon = mod.icon;
-                const isActive = activeTab === mod.id;
-                return (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    onClick={() => handleSelectTab(mod.id)}
-                    className={`group relative flex flex-col justify-between text-left rounded-2xl p-4 transition-all duration-200 cursor-pointer active:scale-98 overflow-hidden ${
-                      isActive
-                        ? "bg-gradient-to-br from-emerald-50 via-teal-50/40 to-white dark:from-emerald-950/60 dark:via-zinc-850 dark:to-zinc-900 border-2 border-emerald-600 dark:border-emerald-400 shadow-lg shadow-emerald-600/10 ring-2 ring-emerald-500/20 scale-[1.01]"
-                        : "bg-white dark:bg-zinc-850/90 hover:bg-zinc-50/90 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5"
-                    }`}
-                  >
-                    {/* Active Accent Top Indicator */}
-                    {isActive && (
-                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600" />
-                    )}
-
-                    {/* Top Row: Icon + Badge + Active Indicator */}
-                    <div className="flex items-start justify-between gap-2 w-full mb-3">
-                      <div
-                        className={`flex h-11 w-11 items-center justify-center rounded-2xl shrink-0 transition-transform duration-200 group-hover:scale-105 ${
-                          isActive
-                            ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
-                            : `${mod.iconColor} shadow-2xs`
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </div>
-
-                      <div className="flex flex-col items-end gap-1">
-                        {isActive ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow-xs">
-                            <CheckCircle2 className="h-3 w-3" />
-                            <span>সক্রিয় সেবা</span>
-                          </span>
-                        ) : (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/70 dark:border-zinc-700">
-                            {mod.badgeBn}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Middle: Title & Subtitle */}
-                    <div className="space-y-1 mb-3">
-                      <h3
-                        className={`font-black text-sm sm:text-[15px] leading-snug tracking-tight transition-colors line-clamp-1 ${
-                          isActive
-                            ? "text-emerald-950 dark:text-emerald-300 font-black"
-                            : "text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
-                        }`}
-                      >
-                        {mod.titleBn}
-                      </h3>
-                      <p
-                        className={`text-xs leading-relaxed line-clamp-2 ${
-                          isActive
-                            ? "text-zinc-700 dark:text-zinc-300 font-medium"
-                            : "text-zinc-500 dark:text-zinc-400"
-                        }`}
-                      >
-                        {mod.subtitleBn}
-                      </p>
-                    </div>
-
-                    {/* Bottom Row: Category Pill + Action Arrow */}
-                    <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] w-full">
-                      <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">
-                        {mod.category === "stream" ? "🔴 লাইভ স্ট্রিম" : "🏛️ নাগরিক ই-সেবা"}
-                      </span>
-
-                      <span
-                        className={`inline-flex items-center gap-1 font-black transition-all ${
-                          isActive
-                            ? "text-emerald-600 dark:text-emerald-400 font-black"
-                            : "text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-1"
-                        }`}
-                      >
-                        <span>{isActive ? "চলমান" : "প্রবেশ করুন"}</span>
-                        <ArrowRight className="h-3 w-3" />
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
               </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
+                {displayedModules.map((mod) => {
+                  const Icon = mod.icon;
+                  const isActive = activeTab === mod.id;
+                  return (
+                    <button
+                      key={mod.id}
+                      type="button"
+                      onClick={() => {
+                        handleSelectTab(mod.id);
+                        setShowAllServicesGrid(false);
+                      }}
+                      className={`group relative flex flex-col justify-between text-left rounded-2xl p-4 transition-all duration-200 cursor-pointer active:scale-98 overflow-hidden ${
+                        isActive
+                          ? "bg-gradient-to-br from-emerald-50 via-teal-50/40 to-white dark:from-emerald-950/60 dark:via-zinc-850 dark:to-zinc-900 border-2 border-emerald-600 dark:border-emerald-400 shadow-lg shadow-emerald-600/10 ring-2 ring-emerald-500/20 scale-[1.01]"
+                          : "bg-white dark:bg-zinc-850/90 hover:bg-zinc-50/90 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5"
+                      }`}
+                    >
+                      {isActive && (
+                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600" />
+                      )}
+
+                      <div className="flex items-start justify-between gap-2 w-full mb-3">
+                        <div
+                          className={`flex h-11 w-11 items-center justify-center rounded-2xl shrink-0 transition-transform duration-200 group-hover:scale-105 ${
+                            isActive
+                              ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
+                              : `${mod.iconColor} shadow-2xs`
+                          }`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </div>
+
+                        <div className="flex flex-col items-end gap-1">
+                          {isActive ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow-xs">
+                              <CheckCircle2 className="h-3 w-3" />
+                              <span>সক্রিয় সেবা</span>
+                            </span>
+                          ) : (
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/70 dark:border-zinc-700">
+                              {mod.badgeBn}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="space-y-1 mb-3">
+                        <h3
+                          className={`font-black text-sm sm:text-[15px] leading-snug tracking-tight transition-colors line-clamp-1 ${
+                            isActive
+                              ? "text-emerald-950 dark:text-emerald-300 font-black"
+                              : "text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
+                          }`}
+                        >
+                          {mod.titleBn}
+                        </h3>
+                        <p
+                          className={`text-xs leading-relaxed line-clamp-2 ${
+                            isActive
+                              ? "text-zinc-700 dark:text-zinc-300 font-medium"
+                              : "text-zinc-500 dark:text-zinc-400"
+                          }`}
+                        >
+                          {mod.subtitleBn}
+                        </p>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] w-full">
+                        <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">
+                          {mod.category === "stream" ? "🔴 লাইভ স্ট্রিম" : "🏛️ নাগরিক ই-সেবা"}
+                        </span>
+
+                        <span
+                          className={`inline-flex items-center gap-1 font-black transition-all ${
+                            isActive
+                              ? "text-emerald-600 dark:text-emerald-400 font-black"
+                              : "text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-1"
+                          }`}
+                        >
+                          <span>{isActive ? "চলমান" : "প্রবেশ করুন"}</span>
+                          <ArrowRight className="h-3 w-3" />
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* ========================================================================= */}
-      {/* 2. UNIFIED MODERN INTERNATIONAL STANDARD ACTIVE SERVICE EXECUTIVE HERO CARD */}
+      {/* 2. UNIFIED MODERN INTERNATIONAL STANDARD ACTIVE SERVICE CARD             */}
       {/* ========================================================================= */}
       <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
-        <div className="rounded-3xl border border-zinc-800/80 bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950/90 text-white p-6 sm:p-8 shadow-2xl relative overflow-hidden group">
+        <div className="rounded-3xl border border-zinc-800/80 bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950/90 text-white p-5 sm:p-7 shadow-2xl relative overflow-hidden group">
           {/* Ambient Lighting Orbs */}
           <div className="absolute top-0 right-0 -mt-16 -mr-16 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none group-hover:bg-emerald-500/25 transition-all duration-700" />
           <div className="absolute bottom-0 left-1/3 -mb-16 h-56 w-56 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
@@ -1161,8 +1302,9 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </span>
                   <span>{activeModule.category === "stream" ? "LIVE STREAM" : "VERIFIED CIVIC PORTAL"}</span>
                 </span>
-                <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-zinc-300 border border-white/10">
-                  সক্রিয় সেবা: {activeModule.titleBn}
+                <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-zinc-300 border border-white/10 flex items-center gap-1.5">
+                  <ActiveIcon className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>সক্রিয় বিভাগ: {activeModule.titleBn}</span>
                 </span>
                 <span className="px-3 py-1 rounded-full bg-emerald-500/30 text-[11px] font-black text-emerald-200 border border-emerald-400/30">
                   {activeModule.badgeBn}
@@ -1180,6 +1322,30 @@ ${gdApplicantName || "[আপনার নাম]"}
               <p className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed font-normal">
                 {activeModule.heroDescBn}
               </p>
+
+              {/* Action Buttons: Hotline & Official Portal Link */}
+              <div className="pt-1 flex items-center gap-2.5 flex-wrap">
+                {portalInfo.hotline && (
+                  <a
+                    href={`tel:${portalInfo.hotline.replace(/[^0-9]/g, "")}`}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-black text-white transition-all shadow-xs active:scale-95"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>হটলাইন {portalInfo.hotline}</span>
+                  </a>
+                )}
+                {portalInfo.portalUrl && (
+                  <a
+                    href={portalInfo.portalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition-all shadow-md shadow-emerald-700/30 active:scale-95"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>{portalInfo.portalName}</span>
+                  </a>
+                )}
+              </div>
             </div>
 
             {/* Right: Dynamic Context-Aware Metrics Strip */}
