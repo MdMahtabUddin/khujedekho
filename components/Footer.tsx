@@ -234,7 +234,7 @@ export function Footer() {
               <span>সকল নাগরিক তথ্য উন্মুক্ত ও সার্বক্ষণিক লাইভ</span>
             </span>
             <span>•</span>
-            <Link href="/admin" className="text-zinc-500 hover:text-emerald-400 transition-colors font-medium">
+            <Link href="/sentu" className="text-zinc-500 hover:text-emerald-400 transition-colors font-medium">
               অ্যাডমিন কনসোল
             </Link>
           </div>

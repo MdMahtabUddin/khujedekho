@@ -7,12 +7,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
       {
         userAgent: "Googlebot-Image",
@@ -22,27 +22,27 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "Bingbot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
       {
         userAgent: "Applebot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
       {
         userAgent: "DuckDuckBot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
       {
         userAgent: "YandexBot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
       {
         userAgent: "GPTBot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/owner/dashboard", "/login"],
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
     ],
     sitemap: "https://khujedekho.vercel.app/sitemap.xml",

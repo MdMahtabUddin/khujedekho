@@ -2,16 +2,17 @@
   "users": [
     {
       "id": "usr-admin-1",
-      "name": "Admin KholaAche",
-      "email": "admin@kholaache.com",
-      "passwordHash": "$2b$10$to5GX3u9vpnJeTP/Y1sa3eZCrysMB7dEFAiIdOwIaulIl1O20oiv2",
+      "name": "Mahtab (Admin)",
+      "email": "mahtab@kholaache.com",
+      "passwordHash": "$2b$10$zsYUDVGHoRLmK.Zl2a2Bpucoudg644KTXccDmkNx61Ds3Rcx23aQi",
       "role": "ADMIN",
       "phone": "01711000000",
       "avatar": "/avatars/admin.png",
       "contributionCount": 154,
       "reputationScore": 100,
       "isVerified": true,
-      "createdAt": "2026-01-01T00:00:00.000Z"
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "username": "mahtab"
     },
     {
       "id": "usr-owner-1",

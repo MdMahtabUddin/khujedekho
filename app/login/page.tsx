@@ -24,7 +24,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
 
   if (user) {
-    router.push(user.role === "ADMIN" ? "/admin" : user.role === "OWNER" ? "/owner/dashboard" : "/");
+    router.push(user.role === "ADMIN" ? "/sentu" : user.role === "OWNER" ? "/owner/dashboard" : "/");
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -49,7 +49,7 @@ export default function LoginPage() {
 
       await refreshUser();
       if (data.user?.role === "ADMIN") {
-        router.push("/admin");
+        router.push("/sentu");
       } else if (data.user?.role === "OWNER") {
         router.push("/owner/dashboard");
       } else {

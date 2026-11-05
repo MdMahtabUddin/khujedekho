@@ -882,7 +882,7 @@ export function Navbar() {
 
                 {user.role === "ADMIN" && (
                   <Link
-                    href="/admin"
+                    href="/sentu"
                     className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                   >
                     <ShieldCheck className="h-4 w-4 text-emerald-600" />

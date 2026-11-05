@@ -10,9 +10,10 @@ export function hashPass(password: string): string {
 export const initialUsers: User[] = [
   {
     id: "usr-admin-1",
-    name: "Admin KholaAche",
-    email: "admin@kholaache.com",
-    passwordHash: hashPass("admin123"),
+    name: "Mahtab (Admin)",
+    email: "mahtab@kholaache.com",
+    username: "mahtab",
+    passwordHash: hashPass("7845"),
     role: "ADMIN",
     phone: "01711000000",
     avatar: "/avatars/admin.png",

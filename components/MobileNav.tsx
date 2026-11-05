@@ -40,9 +40,9 @@ export function MobileNav() {
     },
     {
       label: user?.role === "ADMIN" ? "Admin" : user?.role === "OWNER" ? "Owner" : t.navProfile,
-      href: user?.role === "ADMIN" ? "/admin" : user?.role === "OWNER" ? "/owner/dashboard" : user ? "/favorites" : "/login",
+      href: user?.role === "ADMIN" ? "/sentu" : user?.role === "OWNER" ? "/owner/dashboard" : user ? "/favorites" : "/login",
       icon: user?.role === "ADMIN" ? ShieldCheck : user?.role === "OWNER" ? Store : User,
-      isActive: pathname === "/login" || pathname === "/admin" || pathname.startsWith("/owner"),
+      isActive: pathname === "/login" || pathname === "/sentu" || pathname.startsWith("/owner"),
     },
   ];
 
