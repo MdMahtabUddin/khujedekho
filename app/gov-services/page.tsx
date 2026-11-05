@@ -1381,56 +1381,87 @@ ${gdApplicantName || "[আপনার নাম]"}
       {activeTab === "education" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
           {/* Sub-tab Navigation */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs">
-            <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 shadow-sm">
+            <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 lg:pb-0">
               <button
+                type="button"
                 onClick={() => setEduSubTab("board")}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
                   eduSubTab === "board"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                    ? "bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white shadow-md shadow-blue-600/25 scale-[1.02]"
+                    : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
-                এসএসসি ও এইচএসসি বোর্ড আপডেট ({EDUCATION_BOARD_UPDATES.length})
+                <span>🎓</span>
+                <span>এসএসসি ও এইচএসসি ফলাফল ও মার্কশিট</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                    eduSubTab === "board"
+                      ? "bg-white/20 text-white"
+                      : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
+                  }`}
+                >
+                  {toBnDigit(EDUCATION_BOARD_UPDATES.length)}
+                </span>
               </button>
+
               <button
+                type="button"
                 onClick={() => setEduSubTab("live_notices")}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
                   eduSubTab === "live_notices"
-                    ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/30"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                    ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-600/25 scale-[1.02]"
+                    : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
                 <Radio className="h-3.5 w-3.5 animate-pulse text-amber-300" />
                 <span>বোর্ড ও মন্ত্রণালয় লাইভ নোটিশ ফিড</span>
                 {liveEduNotices.length > 0 && (
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-bold">
-                    {liveEduNotices.length}
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                      eduSubTab === "live_notices"
+                        ? "bg-white/20 text-white"
+                        : "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
+                    }`}
+                  >
+                    {toBnDigit(liveEduNotices.length)}
                   </span>
                 )}
               </button>
+
               <button
+                type="button"
                 onClick={() => setEduSubTab("university")}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
                   eduSubTab === "university"
-                    ? "bg-blue-600 text-white shadow-sm ring-2 ring-blue-500/30"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                    ? "bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-700 text-white shadow-md shadow-purple-600/25 scale-[1.02]"
+                    : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
-                পাবলিক ও জাতীয় বিশ্ববিদ্যালয় ভর্তি ২০২৬-২৭ ({UNIVERSITY_ADMISSIONS.length})
+                <span>🏛️</span>
+                <span>পাবলিক বিশ্ববিদ্যালয় ভর্তি ২০২৬-২৭</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                    eduSubTab === "university"
+                      ? "bg-white/20 text-white"
+                      : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
+                  }`}
+                >
+                  {toBnDigit(UNIVERSITY_ADMISSIONS.length)}
+                </span>
               </button>
             </div>
 
             {eduSubTab === "live_notices" && (
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <div className="relative w-full sm:w-64">
+              <div className="flex items-center gap-2 w-full lg:w-auto">
+                <div className="relative flex-1 lg:w-64">
                   <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
                   <input
                     type="text"
                     value={eduNoticeSearchQuery}
                     onChange={(e) => setEduNoticeSearchQuery(e.target.value)}
                     placeholder="নোটিশ খুঁজুন..."
-                    className="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
                 <button
@@ -1438,7 +1469,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   onClick={fetchEduNotices}
                   disabled={isFetchingEduNotices}
                   title="রিফ্রেশ করুন"
-                  className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 transition-colors cursor-pointer"
+                  className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 transition-colors cursor-pointer shrink-0"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${isFetchingEduNotices ? "animate-spin text-emerald-600" : ""}`} />
                 </button>
@@ -1446,14 +1477,14 @@ ${gdApplicantName || "[আপনার নাম]"}
             )}
 
             {eduSubTab === "university" && (
-              <div className="relative w-full sm:w-72">
+              <div className="relative w-full lg:w-72">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
                 <input
                   type="text"
                   value={univSearchQuery}
                   onChange={(e) => setUnivSearchQuery(e.target.value)}
                   placeholder="বিশ্ববিদ্যালয় বা গুচ্ছ খুঁজুন..."
-                  className="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             )}
@@ -1463,183 +1494,223 @@ ${gdApplicantName || "[আপনার নাম]"}
           {eduSubTab === "board" && (
             <div className="space-y-6">
               {/* Trust & Verified Board Results Header */}
-              <div className="p-4 rounded-3xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-xs">
+              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-blue-50/90 dark:from-blue-950/40 dark:via-zinc-900 dark:to-blue-950/40 border border-blue-200/90 dark:border-blue-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
-                    <ShieldCheck className="h-4 w-4" />
+                  <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/30">
+                    <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="font-black text-blue-950 dark:text-blue-200">
-                      ৯টি সাধারণ, মাদ্রাসা ও কারিগরি শিক্ষা বোর্ড ভেরিফাইড পোর্টাল:
+                    <span className="font-black text-sm text-blue-950 dark:text-blue-100 flex items-center gap-1.5">
+                      <span>৯টি সাধারণ, মাদ্রাসা ও কারিগরি শিক্ষা বোর্ড ভেরিফাইড পোর্টাল:</span>
                     </span>
-                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                      ফলাফল ও অনলাইন মার্কশিট educationboardresults.gov.bd-তে, এসএমএসে ফল 16140 নম্বরে, খাতা পুনর্নিরীক্ষণ rescrutiny.eduboardresults.gov.bd-তে।
+                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
+                      অনলাইন মার্কশিট educationboardresults.gov.bd-তে, এসএমএসে ফল 16140 নম্বরে, খাতা পুনর্নিরীক্ষণ rescrutiny.eduboardresults.gov.bd-তে।
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-2.5 py-1 rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold text-[10px] border border-blue-300 dark:border-blue-800">
+                  <span className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black text-[11px] shadow-xs">
                     ✓ শিক্ষা বোর্ডের অফিশিয়াল পোর্টাল
                   </span>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {liveEduUpdates.map((edu) => (
-                <div
-                  key={edu.id}
-                  className={`rounded-3xl border bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-6 ${
-                    edu.isResultToday
-                      ? "border-emerald-400 ring-2 ring-emerald-400/30 dark:border-emerald-600"
-                      : "border-zinc-200 dark:border-zinc-800"
-                  }`}
-                >
-                  <div className="border-b border-zinc-100 dark:border-zinc-800 pb-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-black ${
-                          edu.liveStatusType === "result_out"
-                            ? "bg-emerald-600 text-white"
-                            : edu.liveStatusType === "re_scrutiny"
-                            ? "bg-amber-500 text-zinc-950"
-                            : "bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300"
-                        }`}
-                      >
-                        {edu.liveStatusBadgeBn}
-                      </span>
-                      {eduNow && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-2 py-0.5 text-[10px] font-black text-rose-700 dark:text-rose-300">
-                          <span className="relative flex h-1.5 w-1.5">
-                            <span className="absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-60 animate-ping" />
-                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose-600" />
-                          </span>
-                          লাইভ
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-100 mt-2">
-                      {edu.titleBn}
-                    </h3>
-                    <span className="text-xs text-zinc-400 block mt-1">
-                      {edu.resultPublishedISO ? "ফল প্রকাশ" : "হালনাগাদ"}: {edu.announcementDateBn} • ঢাকা শিক্ষা বোর্ড কন্ট্রোল রুম
-                    </span>
-                  </div>
+                {liveEduUpdates.map((edu) => (
+                  <div
+                    key={edu.id}
+                    className={`group rounded-3xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl hover:-translate-y-1 ${
+                      edu.isResultToday
+                        ? "border-emerald-500/80 ring-2 ring-emerald-500/20 dark:border-emerald-500"
+                        : "border-zinc-200/90 dark:border-zinc-800 hover:border-blue-400 dark:hover:border-blue-600"
+                    }`}
+                  >
+                    {/* Accent Top Ribbon */}
+                    <div
+                      className={`h-1.5 w-full bg-gradient-to-r ${
+                        edu.liveStatusType === "result_out"
+                          ? "from-emerald-500 via-teal-500 to-emerald-600"
+                          : edu.liveStatusType === "re_scrutiny"
+                          ? "from-amber-500 via-orange-500 to-amber-600"
+                          : "from-blue-600 via-indigo-600 to-blue-700"
+                      }`}
+                    />
 
-                  {/* Official result statistics (shown once published) */}
-                  {edu.resultStats && (edu.liveStatusType === "result_out" || edu.liveStatusType === "re_scrutiny") && (
-                    <div className="grid grid-cols-3 gap-2.5">
-                      {[
-                        { label: "পাসের হার", value: edu.resultStats.passRateBn, sub: "১১টি বোর্ড" },
-                        { label: "জিপিএ-৫", value: edu.resultStats.gpa5Bn, sub: "সারা দেশে" },
-                        { label: "মোট পাস", value: edu.resultStats.totalPassedBn, sub: "শিক্ষার্থী" },
-                      ].map((s) => (
-                        <div
-                          key={s.label}
-                          className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 p-3 text-center"
-                        >
-                          <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">{s.label}</p>
-                          <p className="text-base sm:text-lg font-black text-emerald-950 dark:text-emerald-100 leading-tight mt-0.5">
-                            {s.value}
-                          </p>
-                          <p className="text-[10px] text-zinc-500">{s.sub}</p>
-                        </div>
-                      ))}
-                      {edu.resultStats.generalBoardPassRateBn && (
-                        <p className="col-span-3 text-[11px] text-zinc-500 dark:text-zinc-400">
-                          ৯টি সাধারণ শিক্ষা বোর্ডে পাসের হার {edu.resultStats.generalBoardPassRateBn}
-                          {edu.sourceBn ? ` • সূত্র: ${edu.sourceBn}` : ""}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Timeline progression */}
-                  <div className="space-y-3">
-                    <h4 className="text-xs font-black text-zinc-500 uppercase tracking-wider">পরীক্ষা ও ফলাফলের ধাপসমূহ:</h4>
-                    <div className="space-y-2.5">
-                      {edu.liveTimeline.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className={`flex items-start gap-3 p-3 rounded-2xl text-xs ${
-                            item.isActive
-                              ? "bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800"
-                              : item.isCompleted
-                              ? "bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80"
-                              : "bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800"
-                          }`}
-                        >
-                          <div className="mt-0.5">
-                            {item.isActive ? (
-                              <span className="relative flex h-4 w-4 items-center justify-center">
-                                <span className="absolute inline-flex h-3 w-3 rounded-full bg-amber-400 opacity-60 animate-ping" />
-                                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" />
+                    <div className="p-5 sm:p-6 space-y-5">
+                      {/* Header */}
+                      <div className="border-b border-zinc-100 dark:border-zinc-800/80 pb-4">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span
+                              className={`rounded-full px-3 py-1 text-xs font-black shadow-2xs flex items-center gap-1.5 ${
+                                edu.liveStatusType === "result_out"
+                                  ? "bg-emerald-600 text-white"
+                                  : edu.liveStatusType === "re_scrutiny"
+                                  ? "bg-amber-500 text-zinc-950 font-black"
+                                  : "bg-blue-100 text-blue-950 dark:bg-blue-950 dark:text-blue-300"
+                              }`}
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                              <span>{edu.liveStatusBadgeBn}</span>
+                            </span>
+                            {eduNow && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 px-2.5 py-0.5 text-[10px] font-black text-rose-700 dark:text-rose-300 animate-pulse">
+                                <span className="h-1.5 w-1.5 rounded-full bg-rose-600" />
+                                <span>লাইভ</span>
                               </span>
-                            ) : item.isCompleted ? (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                            ) : (
-                              <Clock className="h-4 w-4 text-zinc-400" />
                             )}
                           </div>
-                          <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                            <span className={`font-bold ${item.isActive ? "text-amber-950 dark:text-amber-200" : item.isCompleted ? "text-emerald-950 dark:text-emerald-200" : "text-zinc-700 dark:text-zinc-300"}`}>
-                              {item.eventBn}
-                              {item.isActive && <span className="ml-1.5 text-[10px] font-black text-amber-700 dark:text-amber-300">(এখন চলছে)</span>}
-                            </span>
-                            <span className="text-[11px] font-mono text-zinc-500 font-semibold">{item.dateBn}</span>
-                          </div>
+
+                          <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-1 rounded-xl">
+                            {edu.resultPublishedISO ? "ফল প্রকাশ" : "হালনাগাদ"}: {edu.announcementDateBn}
+                          </span>
                         </div>
-                      ))}
-                    </div>
-                  </div>
 
-                  {/* SMS Result Checking Rule */}
-                  <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                        <Phone className="h-3.5 w-3.5" />
-                        এসএমএসে ফল ও খাতা পুনর্নিরীক্ষণ ফরম্যাট:
-                      </span>
-                      <button
-                        onClick={() => handleCopy(edu.id, edu.smsRuleBn)}
-                        className="inline-flex items-center gap-1 text-[11px] font-black text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
-                      >
-                        {copiedId === edu.id ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
-                        <span>{copiedId === edu.id ? "কপি হয়েছে!" : "কপি করুন"}</span>
-                      </button>
-                    </div>
-                    <p className="font-mono text-xs font-bold text-zinc-800 dark:text-zinc-200 bg-white/80 dark:bg-zinc-900/80 p-2 rounded-xl border border-amber-100 dark:border-amber-900">
-                      {edu.smsRuleBn}
-                    </p>
-                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                      খাতা পুনর্নিরীক্ষণের ফি প্রতি বিষয়: ৳ {edu.reScrutinyFeePerSubject} টাকা।
-                    </p>
-                  </div>
+                        <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 leading-snug mt-3">
+                          {edu.titleBn}
+                        </h3>
+                        <span className="text-xs text-zinc-500 dark:text-zinc-400 block mt-1 font-medium">
+                          🏛️ ঢাকা শিক্ষা বোর্ড ও জাতীয় শিক্ষা নিয়ন্ত্রণ কেন্দ্র
+                        </span>
+                      </div>
 
-                  {/* Direct Action Link */}
-                  <div className="flex flex-col sm:flex-row items-stretch gap-3 pt-2">
-                    <a
-                      href={edu.resultPortalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold py-3 px-4 text-xs transition-colors shadow-xs"
-                    >
-                      <span>অফিশিয়াল রেজাল্ট পোর্টালে যান</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                    {edu.reScrutinyPortalUrl && (edu.liveStatusType === "result_out" || edu.liveStatusType === "re_scrutiny") && (
+                      {/* Official result statistics (shown once published) */}
+                      {edu.resultStats &&
+                        (edu.liveStatusType === "result_out" || edu.liveStatusType === "re_scrutiny") && (
+                          <div className="grid grid-cols-3 gap-2.5">
+                            {[
+                              { label: "পাসের হার", value: edu.resultStats.passRateBn, sub: "১১টি বোর্ড" },
+                              { label: "জিপিএ-৫", value: edu.resultStats.gpa5Bn, sub: "সারা দেশে" },
+                              { label: "মোট পাস", value: edu.resultStats.totalPassedBn, sub: "শিক্ষার্থী" },
+                            ].map((s) => (
+                              <div
+                                key={s.label}
+                                className="rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/50 dark:from-emerald-950/50 dark:to-zinc-850 border border-emerald-200/80 dark:border-emerald-800/60 p-3 text-center shadow-2xs"
+                              >
+                                <p className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
+                                  {s.label}
+                                </p>
+                                <p className="text-base sm:text-lg font-black text-emerald-950 dark:text-emerald-100 leading-tight mt-0.5 font-mono">
+                                  {s.value}
+                                </p>
+                                <p className="text-[10px] text-zinc-500 font-medium">{s.sub}</p>
+                              </div>
+                            ))}
+                            {edu.resultStats.generalBoardPassRateBn && (
+                              <p className="col-span-3 text-[11px] text-zinc-500 dark:text-zinc-400 font-medium pt-1">
+                                ৯টি সাধারণ শিক্ষা বোর্ডে পাসের হার:{" "}
+                                <strong className="text-zinc-800 dark:text-zinc-200 font-bold">
+                                  {edu.resultStats.generalBoardPassRateBn}
+                                </strong>
+                                {edu.sourceBn ? ` • সূত্র: ${edu.sourceBn}` : ""}
+                              </p>
+                            )}
+                          </div>
+                        )}
+
+                      {/* Timeline progression */}
+                      <div className="space-y-3">
+                        <h4 className="text-[11px] font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+                          পরীক্ষা ও ফলাফলের ধাপসমূহ:
+                        </h4>
+                        <div className="space-y-2">
+                          {edu.liveTimeline.map((item, idx) => (
+                            <div
+                              key={idx}
+                              className={`flex items-start gap-3 p-3 rounded-2xl text-xs transition-all ${
+                                item.isActive
+                                  ? "bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 shadow-2xs"
+                                  : item.isCompleted
+                                  ? "bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60"
+                                  : "bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-800"
+                              }`}
+                            >
+                              <div className="mt-0.5">
+                                {item.isActive ? (
+                                  <span className="relative flex h-4 w-4 items-center justify-center">
+                                    <span className="absolute inline-flex h-3 w-3 rounded-full bg-amber-400 opacity-60 animate-ping" />
+                                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" />
+                                  </span>
+                                ) : item.isCompleted ? (
+                                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                                ) : (
+                                  <Clock className="h-4 w-4 text-zinc-400" />
+                                )}
+                              </div>
+                              <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <span
+                                  className={`font-bold ${
+                                    item.isActive
+                                      ? "text-amber-950 dark:text-amber-200 font-black"
+                                      : item.isCompleted
+                                      ? "text-emerald-950 dark:text-emerald-200"
+                                      : "text-zinc-700 dark:text-zinc-300"
+                                  }`}
+                                >
+                                  {item.eventBn}
+                                  {item.isActive && (
+                                    <span className="ml-1.5 text-[10px] font-black text-amber-700 dark:text-amber-300">
+                                      (এখন চলছে)
+                                    </span>
+                                  )}
+                                </span>
+                                <span className="text-[11px] font-mono text-zinc-500 font-semibold">{item.dateBn}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* SMS Result Checking Rule */}
+                      <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50/40 to-amber-50 dark:from-amber-950/30 dark:via-zinc-850 dark:to-amber-950/30 border border-amber-200/90 dark:border-amber-800/70 space-y-2.5 shadow-2xs">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-black text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
+                            <Phone className="h-3.5 w-3.5 text-amber-600" />
+                            <span>এসএমএসে ফল ও খাতা পুনর্নিরীক্ষণ ফরম্যাট:</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(edu.id, edu.smsRuleBn)}
+                            className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-zinc-950 font-black text-[11px] transition-colors cursor-pointer shadow-2xs"
+                          >
+                            {copiedId === edu.id ? "✓ কপি হয়েছে!" : "কপি করুন"}
+                          </button>
+                        </div>
+                        <p className="font-mono text-xs font-black text-zinc-900 dark:text-zinc-100 bg-white/90 dark:bg-zinc-900/90 p-2.5 rounded-xl border border-amber-200/60 dark:border-amber-900/60">
+                          {edu.smsRuleBn}
+                        </p>
+                        <p className="text-[11px] text-zinc-600 dark:text-zinc-400 font-medium">
+                          খাতা পুনর্নিরীক্ষণের নির্দিষ্ট সরকারি ফি প্রতি বিষয়: <strong>৳ {edu.reScrutinyFeePerSubject} টাকা</strong>।
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Direct Action Link Footer */}
+                    <div className="p-4 sm:px-6 bg-zinc-50/80 dark:bg-zinc-850/60 border-t border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row items-stretch gap-3">
                       <a
-                        href={edu.reScrutinyPortalUrl}
+                        href={edu.resultPortalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold py-3 px-4 text-xs transition-colors shadow-xs"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black py-3 px-4 text-xs transition-all shadow-md shadow-blue-600/25 active:scale-95"
                       >
-                        <span>পুনর্নিরীক্ষণ আবেদন (প্রতি পত্র ৳{edu.reScrutinyFeePerSubject})</span>
+                        <span>অফিশিয়াল রেজাল্ট পোর্টালে যান</span>
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
-                    )}
+                      {edu.reScrutinyPortalUrl &&
+                        (edu.liveStatusType === "result_out" || edu.liveStatusType === "re_scrutiny") && (
+                          <a
+                            href={edu.reScrutinyPortalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-zinc-950 font-black py-3 px-4 text-xs transition-all shadow-md shadow-amber-500/25 active:scale-95"
+                          >
+                            <span>পুনর্নিরীক্ষণ আবেদন (প্রতি পত্র ৳{edu.reScrutinyFeePerSubject})</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
               </div>
             </div>
           )}
@@ -1648,9 +1719,9 @@ ${gdApplicantName || "[আপনার নাম]"}
           {eduSubTab === "live_notices" && (
             <div className="space-y-5 animate-in fade-in duration-200">
               {/* Telemetry Header */}
-              <div className="p-4 rounded-3xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/90 dark:border-emerald-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-xs">
+              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-50/90 via-teal-50/50 to-emerald-50/90 dark:from-emerald-950/40 dark:via-zinc-900 dark:to-emerald-950/40 border border-emerald-200/90 dark:border-emerald-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-600/30">
                     <Radio className="h-5 w-5 animate-pulse" />
                   </div>
                   <div>
@@ -1658,7 +1729,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                       <span className="font-black text-emerald-950 dark:text-emerald-100 text-sm">
                         শিক্ষা বোর্ড ও শিক্ষা মন্ত্রণালয় সরাসরি লাইভ নোটিশ ফিড
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white font-black text-[10px] animate-pulse">
+                      <span className="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-black text-[10px] animate-pulse">
                         LIVE SYNC
                       </span>
                     </div>
@@ -1671,9 +1742,10 @@ ${gdApplicantName || "[আপনার নাম]"}
                 <div className="flex items-center gap-2 shrink-0 text-[11px] text-emerald-800 dark:text-emerald-300 font-bold">
                   {eduNoticesLastSync && <span>সর্বশেষ সিঙ্ক: {eduNoticesLastSync}</span>}
                   <button
+                    type="button"
                     onClick={fetchEduNotices}
                     disabled={isFetchingEduNotices}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all shadow-xs cursor-pointer active:scale-95 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black transition-all shadow-md shadow-emerald-700/25 cursor-pointer active:scale-95 disabled:opacity-50"
                   >
                     <RefreshCw className={`h-3 w-3 ${isFetchingEduNotices ? "animate-spin" : ""}`} />
                     <span>{isFetchingEduNotices ? "সিঙ্ক হচ্ছে..." : "এখনই রিফ্রেশ"}</span>
@@ -1693,11 +1765,12 @@ ${gdApplicantName || "[আপনার নাম]"}
                 ].map((c) => (
                   <button
                     key={c.id}
+                    type="button"
                     onClick={() => setEduNoticeCategory(c.id)}
-                    className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl font-black whitespace-nowrap transition-all cursor-pointer ${
                       eduNoticeCategory === c.id
                         ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
-                        : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50"
+                        : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                     }`}
                   >
                     {c.label}
@@ -1722,36 +1795,40 @@ ${gdApplicantName || "[আপনার নাম]"}
                   {filteredEduNotices.map((notice) => (
                     <div
                       key={notice.id}
-                      className={`relative flex flex-col justify-between p-5 rounded-3xl border bg-white dark:bg-zinc-900 transition-all hover:shadow-md ${
+                      className={`group rounded-3xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 ${
                         notice.isUrgent
-                          ? "border-emerald-400 dark:border-emerald-600/80 ring-1 ring-emerald-400/30"
-                          : "border-zinc-200 dark:border-zinc-800 hover:border-zinc-300"
+                          ? "border-emerald-500/70 dark:border-emerald-500/60 ring-1 ring-emerald-500/20"
+                          : "border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400 dark:hover:border-emerald-600"
                       }`}
                     >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-lg truncate max-w-[200px]">
-                            🏛️ {notice.sourceNameBn}
+                      {/* Top Accent Stripe */}
+                      <div className="h-1 w-full bg-gradient-to-r from-emerald-500 to-teal-600 absolute top-0 left-0 right-0" />
+
+                      <div className="space-y-3.5">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-xl truncate max-w-[220px] border border-zinc-200/60 dark:border-zinc-700/60 flex items-center gap-1.5">
+                            <span>🏛️</span>
+                            <span>{notice.sourceNameBn}</span>
                           </span>
-                          <span className="text-[11px] font-mono text-zinc-500 font-semibold shrink-0">
+                          <span className="text-[11px] font-mono text-zinc-500 font-bold shrink-0 bg-zinc-50 dark:bg-zinc-800/60 px-2.5 py-1 rounded-lg">
                             📅 {notice.publishDateBn}
                           </span>
                         </div>
 
-                        <h4 className="font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-snug">
+                        <h4 className="font-black text-base sm:text-lg text-zinc-900 dark:text-zinc-50 leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                           {notice.titleBn}
                         </h4>
                       </div>
 
-                      <div className="pt-4 mt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
+                      <div className="pt-4 mt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 flex-wrap">
                         <span
-                          className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
+                          className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-lg ${
                             notice.category === "hsc"
-                              ? "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
+                              ? "bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-900"
                               : notice.category === "ssc"
-                              ? "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
+                              ? "bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200 dark:border-blue-900"
                               : notice.category === "admission"
-                              ? "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300"
+                              ? "bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200 dark:border-purple-900"
                               : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                           }`}
                         >
@@ -1762,7 +1839,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                           href={notice.fileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold text-xs transition-colors shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs transition-all shadow-md shadow-emerald-700/25 active:scale-95"
                         >
                           <span>{notice.fileUrl.endsWith(".pdf") ? "অফিসিয়াল PDF" : "বিস্তারিত নোটিশ"}</span>
                           <ExternalLink className="h-3 w-3" />
@@ -1779,22 +1856,22 @@ ${gdApplicantName || "[আপনার নাম]"}
           {eduSubTab === "university" && (
             <div className="space-y-5">
               {/* Trust & Verified Schedule Notice */}
-              <div className="p-4 rounded-3xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-xs">
+              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-blue-50/90 dark:from-blue-950/40 dark:via-zinc-900 dark:to-blue-950/40 border border-blue-200/90 dark:border-blue-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
-                    <GraduationCap className="h-4 w-4" />
+                  <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/30">
+                    <GraduationCap className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="font-black text-blue-950 dark:text-blue-200">
+                    <span className="font-black text-sm text-blue-950 dark:text-blue-100">
                       আসন্ন ২০২৬-২০২৭ শিক্ষাবর্ষ স্নাতক ভর্তি পরীক্ষা নির্দেশিকা:
                     </span>
-                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
                       সকল বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট, কেন্দ্রীয় ভর্তি সেল ও অ্যাকাডেমিক কাউন্সিলের অনুমোদিত সময়সূচি অনুসারে যাচাইকৃত।
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-2.5 py-1 rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold text-[10px] border border-blue-300 dark:border-blue-800">
+                  <span className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black text-[11px] shadow-xs">
                     সেশন: ২০২৬-২৭ (আপকামিং)
                   </span>
                 </div>
@@ -1804,9 +1881,12 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {filteredUniversities.map((uni) => (
                   <div
                     key={uni.id}
-                    className="group rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs flex flex-col justify-between space-y-4 hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-lg transition-all"
+                    className="group rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm hover:border-blue-500 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
                   >
-                    <div className="space-y-3">
+                    {/* Top Accent Ribbon */}
+                    <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 absolute top-0 left-0 right-0" />
+
+                    <div className="space-y-3 pt-1">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 bg-blue-50 dark:bg-blue-950/80 px-2.5 py-1 rounded-full border border-blue-200 dark:border-blue-800">
@@ -1816,40 +1896,40 @@ ${gdApplicantName || "[আপনার নাম]"}
                             {uni.sessionBn || "২০২৬-২৭ সেশন"}
                           </span>
                         </div>
-                        <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md shrink-0">
+                        <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-md border border-emerald-200/60 shrink-0">
                           {uni.statusBadgeBn}
                         </span>
                       </div>
 
                       <div>
-                        <h4 className="text-base font-black text-zinc-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        <h4 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           {uni.universityNameBn}
                         </h4>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-medium">
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-bold">
                           {uni.unitNameBn}
                         </p>
                       </div>
 
-                      <div className="space-y-2 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+                      <div className="space-y-2 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl border border-zinc-200/60 dark:border-zinc-800">
                         <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">আবেদনের শেষ তারিখ:</span>
-                          <span className="font-bold text-rose-600 dark:text-rose-400">{uni.applicationDeadlineBn}</span>
+                          <span className="text-zinc-500">📅 আবেদনের শেষ তারিখ:</span>
+                          <span className="font-black text-rose-600 dark:text-rose-400">{uni.applicationDeadlineBn}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">পরীক্ষার সময়সূচি:</span>
+                          <span className="text-zinc-500">⏰ পরীক্ষার সময়সূচি:</span>
                           <span className="font-bold text-zinc-800 dark:text-zinc-200">{uni.examDateBn}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">ন্যূনতম জিপিএ:</span>
+                          <span className="text-zinc-500">🎯 ন্যূনতম জিপিএ:</span>
                           <span className="font-bold text-zinc-800 dark:text-zinc-200">{uni.minGpaBn}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">মোট আসন সংখ্যা:</span>
-                          <span className="font-mono font-bold text-emerald-600">{uni.seatCountBn}</span>
+                          <span className="text-zinc-500">👥 মোট আসন সংখ্যা:</span>
+                          <span className="font-mono font-black text-emerald-600 dark:text-emerald-400">{uni.seatCountBn}</span>
                         </div>
                       </div>
 
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed bg-zinc-50 dark:bg-zinc-800/30 p-2.5 rounded-xl border border-zinc-100 dark:border-zinc-800/60">
+                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed bg-blue-50/50 dark:bg-zinc-850 p-2.5 rounded-xl border border-blue-100 dark:border-zinc-800">
                         💡 {uni.notesBn}
                       </p>
 
@@ -1865,7 +1945,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                       href={uni.applyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 text-xs transition-colors shadow-xs"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-black py-2.5 px-4 text-xs transition-all shadow-md shadow-blue-600/25 active:scale-95"
                     >
                       <span>অনলাইন ভর্তি পোর্টালে যান</span>
                       <ExternalLink className="h-3.5 w-3.5" />
