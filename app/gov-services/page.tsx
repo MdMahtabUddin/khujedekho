@@ -49,6 +49,7 @@ import {
   TRAFFIC_SIGNS_GUIDE,
 } from "@/lib/brtaGuideData";
 import GovOfficialMonitorHub from "@/components/GovOfficialMonitorHub";
+import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import {
   Briefcase,
   GraduationCap,
@@ -1179,6 +1180,15 @@ ${gdApplicantName || "[আপনার নাম]"}
   };
 
   const handleSelectTab = (tabId: TabKey) => {
+    const settingKey = modKeyMap[tabId];
+    if (settingKey && !isSectionEnabled(settingKey)) {
+      const mod = SERVICE_MODULES.find((m) => m.id === tabId);
+      showMaintenanceWarning(
+        mod ? mod.titleBn : "এই সরকারি সেবাটি",
+        "কারিগরি উন্নয়ন ও ডাটাবেজ সুরক্ষার কাজ চলছে। সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি।"
+      );
+      return;
+    }
     setActiveTab(tabId);
     if ([
       "nid",
@@ -1226,7 +1236,6 @@ ${gdApplicantName || "[আপনার নাম]"}
     let mods = SERVICE_MODULES;
     if (menuFilter === "citizen") mods = SERVICE_MODULES.filter((m) => m.category === "citizen");
     else if (menuFilter === "stream") mods = SERVICE_MODULES.filter((m) => m.category === "stream");
-    mods = mods.filter((m) => !modKeyMap[m.id] || isSectionEnabled(modKeyMap[m.id]));
     if (menuSearch.trim()) {
       const q = menuSearch.trim().toLowerCase();
       mods = mods.filter(
@@ -1238,7 +1247,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       );
     }
     return mods;
-  }, [menuFilter, menuSearch, isSectionEnabled]);
+  }, [menuFilter, menuSearch]);
 
   const dhakaDateStr = useMemo(() => {
     try {
@@ -1371,6 +1380,7 @@ ${gdApplicantName || "[আপনার নাম]"}
             {SERVICE_MODULES.map((mod) => {
               const Icon = mod.icon;
               const isActive = activeTab === mod.id;
+              const isUnderMaintenance = Boolean(modKeyMap[mod.id] && !isSectionEnabled(modKeyMap[mod.id]));
               return (
                 <button
                   key={mod.id}
@@ -1379,7 +1389,9 @@ ${gdApplicantName || "[আপনার নাম]"}
                     handleSelectTab(mod.id);
                   }}
                   className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
-                    isActive
+                    isUnderMaintenance
+                      ? "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800"
+                      : isActive
                       ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-md shadow-emerald-700/25 ring-2 ring-emerald-400"
                       : "bg-white dark:bg-zinc-850 text-zinc-700 dark:text-zinc-300 border border-zinc-200/90 dark:border-zinc-750 hover:border-emerald-400 dark:hover:border-emerald-600 hover:bg-emerald-50/60 dark:hover:bg-zinc-800"
                   }`}
@@ -1388,7 +1400,9 @@ ${gdApplicantName || "[আপনার নাম]"}
                     <Icon className="h-3 w-3" />
                   </span>
                   <span>{mod.titleBn}</span>
-                  {isActive ? (
+                  {isUnderMaintenance ? (
+                    <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-amber-500 text-zinc-950 font-black">আপগ্রেড</span>
+                  ) : isActive ? (
                     <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
                   ) : null}
                 </button>
@@ -1493,16 +1507,19 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {displayedModules.map((mod) => {
                   const Icon = mod.icon;
                   const isActive = activeTab === mod.id;
+                  const isUnderMaintenance = Boolean(modKeyMap[mod.id] && !isSectionEnabled(modKeyMap[mod.id]));
                   return (
                     <button
                       key={mod.id}
                       type="button"
                       onClick={() => {
                         handleSelectTab(mod.id);
-                        setShowAllServicesGrid(false);
+                        if (!isUnderMaintenance) setShowAllServicesGrid(false);
                       }}
                       className={`group relative flex flex-col justify-between text-left rounded-2xl p-4 transition-all duration-200 cursor-pointer active:scale-98 overflow-hidden ${
-                        isActive
+                        isUnderMaintenance
+                          ? "bg-amber-50/50 dark:bg-amber-950/20 border border-amber-300/80 dark:border-amber-800/60 hover:border-amber-400"
+                          : isActive
                           ? "bg-gradient-to-br from-emerald-50 via-teal-50/40 to-white dark:from-emerald-950/60 dark:via-zinc-850 dark:to-zinc-900 border-2 border-emerald-600 dark:border-emerald-400 shadow-lg shadow-emerald-600/10 ring-2 ring-emerald-500/20 scale-[1.01]"
                           : "bg-white dark:bg-zinc-850/90 hover:bg-zinc-50/90 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5"
                       }`}
@@ -1514,7 +1531,9 @@ ${gdApplicantName || "[আপনার নাম]"}
                       <div className="flex items-start justify-between gap-2 w-full mb-3">
                         <div
                           className={`flex h-11 w-11 items-center justify-center rounded-2xl shrink-0 transition-transform duration-200 group-hover:scale-105 ${
-                            isActive
+                            isUnderMaintenance
+                              ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
+                              : isActive
                               ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
                               : `${mod.iconColor} shadow-2xs`
                           }`}
@@ -1523,7 +1542,12 @@ ${gdApplicantName || "[আপনার নাম]"}
                         </div>
 
                         <div className="flex flex-col items-end gap-1">
-                          {isActive ? (
+                          {isUnderMaintenance ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/60 text-[10px] font-black shadow-xs">
+                              <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+                              <span>আপগ্রেড চলছে</span>
+                            </span>
+                          ) : isActive ? (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow-xs">
                               <CheckCircle2 className="h-3 w-3" />
                               <span>সক্রিয় সেবা</span>
@@ -1539,7 +1563,9 @@ ${gdApplicantName || "[আপনার নাম]"}
                       <div className="space-y-1 mb-3">
                         <h3
                           className={`font-black text-sm sm:text-[15px] leading-snug tracking-tight transition-colors line-clamp-1 ${
-                            isActive
+                            isUnderMaintenance
+                              ? "text-zinc-900 dark:text-zinc-100"
+                              : isActive
                               ? "text-emerald-950 dark:text-emerald-300 font-black"
                               : "text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
                           }`}
@@ -1559,17 +1585,23 @@ ${gdApplicantName || "[আপনার নাম]"}
 
                       <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] w-full">
                         <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">
-                          {mod.category === "stream" ? "🔴 লাইভ স্ট্রিম" : "🏛️ নাগরিক ই-সেবা"}
+                          {isUnderMaintenance
+                            ? "🛠️ রক্ষণাবেক্ষণ নোটিশ"
+                            : mod.category === "stream"
+                            ? "🔴 লাইভ স্ট্রিম"
+                            : "🏛️ নাগরিক ই-সেবা"}
                         </span>
 
                         <span
                           className={`inline-flex items-center gap-1 font-black transition-all ${
-                            isActive
+                            isUnderMaintenance
+                              ? "text-amber-600 dark:text-amber-400"
+                              : isActive
                               ? "text-emerald-600 dark:text-emerald-400 font-black"
                               : "text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-1"
                           }`}
                         >
-                          <span>{isActive ? "চলমান" : "প্রবেশ করুন"}</span>
+                          <span>{isUnderMaintenance ? "নোটিশ দেখুন" : isActive ? "চলমান" : "প্রবেশ করুন"}</span>
                           <ArrowRight className="h-3 w-3" />
                         </span>
                       </div>

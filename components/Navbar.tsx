@@ -7,9 +7,11 @@ import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useAuth } from "./AuthContext";
 import { useSectionSettings } from "./SectionSettingsContext";
+import { SectionSettings } from "@/lib/sectionSettingsTypes";
 import { useCivicTheme } from "./CivicThemeContext";
 import { useThemeAndLayout } from "./ThemeAndLayoutContext";
 import { Logo } from "./Logo";
+import { showMaintenanceWarning } from "./MaintenanceWarningModal";
 import {
   Search,
   Bookmark,
@@ -148,6 +150,23 @@ export function Navbar() {
     }
   };
 
+  // Safe Navigation Click with Empathetic Maintenance Warning Interceptor
+  const handleNavClick = (
+    e: React.MouseEvent,
+    titleBn: string,
+    settingKey?: keyof SectionSettings
+  ) => {
+    if (settingKey && !isSectionEnabled(settingKey)) {
+      e.preventDefault();
+      setCivicMenuOpen(false);
+      setMobileMenuOpen(false);
+      showMaintenanceWarning(
+        titleBn,
+        "সার্ভার ডাটাবেজ ও এপিআই আধুনিকায়নের কাজ চলছে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি।"
+      );
+    }
+  };
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -265,10 +284,18 @@ export function Navbar() {
         {/* Right side navigation items: Aj Saradin -> Civic Hub -> Emergency -> Lang/Auth */}
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0">
           {/* 0.5 "আজ সারাদিন" (Live News Headlines) Direct Navbar Button */}
-          {isSectionEnabled("menuAjSaradin") && (
-            <Link
+          <Link
             href="/aj-saradin"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-amber-500/15 hover:from-amber-500/25 hover:to-rose-500/20 dark:from-amber-950/70 dark:to-rose-950/60 border border-amber-400/60 dark:border-amber-700/70 px-2.5 sm:px-3.5 h-8 text-xs font-black text-amber-950 dark:text-amber-200 transition-all shadow-2xs hover:shadow-xs active:scale-95 whitespace-nowrap shrink-0"
+            onClick={(e) => {
+              if (!isSectionEnabled("menuAjSaradin")) {
+                handleNavClick(e, "আজ সারাদিন — লাইভ সংবাদ বুলেটিন", "menuAjSaradin");
+              }
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3.5 h-8 text-xs font-black transition-all shadow-2xs hover:shadow-xs active:scale-95 whitespace-nowrap shrink-0 ${
+              !isSectionEnabled("menuAjSaradin")
+                ? "bg-amber-100 dark:bg-amber-950/70 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 cursor-pointer"
+                : "bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-amber-500/15 hover:from-amber-500/25 hover:to-rose-500/20 dark:from-amber-950/70 dark:to-rose-950/60 border-amber-400/60 dark:border-amber-700/70 text-amber-950 dark:text-amber-200"
+            }`}
             title={lang === "bn" ? "আজ সারাদিন — লাইভ সংবাদ শিরোনাম ও ব্রেকিং নিউজ" : "Aj Saradin — Live News Headlines"}
           >
             <span className="relative flex h-2 w-2 shrink-0">
@@ -277,8 +304,12 @@ export function Navbar() {
             </span>
             <Newspaper className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
             <span>{lang === "bn" ? "আজ সারাদিন" : "Aj Saradin"}</span>
+            {!isSectionEnabled("menuAjSaradin") && (
+              <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-500 text-zinc-950 rounded-full">
+                আপগ্রেড
+              </span>
+            )}
           </Link>
-          )}
 
           {/* 1. Civic Hub (নাগরিক সেবা - ২৪+) Mega Dropdown */}
           <div className="relative shrink-0" ref={dropdownRef}>
@@ -580,12 +611,23 @@ export function Navbar() {
                       <li>
                         <Link
                           href="/bajaar"
-                          onClick={() => setCivicMenuOpen(false)}
+                          onClick={(e) => {
+                            if (!isSectionEnabled("menuBajaar")) {
+                              handleNavClick(e, "কাঁচাবাজারের দরদাম", "menuBajaar");
+                            } else {
+                              setCivicMenuOpen(false);
+                            }
+                          }}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
                         >
                           <ShoppingCart className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "কাঁচাবাজারের দরদাম" : "Kitchen Market Prices"}</span>
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "কাঁচাবাজারের দরদাম" : "Kitchen Market Prices"}</span>
+                              {!isSectionEnabled("menuBajaar") && (
+                                <span className="text-[9px] font-black px-1 py-0.2 bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 rounded border border-amber-300">আপগ্রেড</span>
+                              )}
+                            </div>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "টিসিবি ও পাইকারি বাজার দর" : "Wholesale & Daily Rates"}</span>
                           </div>
                         </Link>
@@ -707,12 +749,23 @@ export function Navbar() {
                       <li>
                         <Link
                           href="/gold"
-                          onClick={() => setCivicMenuOpen(false)}
+                          onClick={(e) => {
+                            if (!isSectionEnabled("menuGold")) {
+                              handleNavClick(e, "আজকের স্বর্ণের দাম (BAJUS)", "menuGold");
+                            } else {
+                              setCivicMenuOpen(false);
+                            }
+                          }}
                           className="flex items-start gap-2 rounded-xl p-1.5 bg-amber-50/80 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-950/70 border border-amber-200/80 dark:border-amber-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
                         >
                           <Coins className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-black block text-amber-900 dark:text-amber-200">{lang === "bn" ? "🥇 আজকের স্বর্ণের দাম (BAJUS)" : "🥇 BAJUS Gold Rate Today"}</span>
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-black block text-amber-900 dark:text-amber-200">{lang === "bn" ? "🥇 আজকের স্বর্ণের দাম (BAJUS)" : "🥇 BAJUS Gold Rate Today"}</span>
+                              {!isSectionEnabled("menuGold") && (
+                                <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 rounded border border-amber-400">আপগ্রেড</span>
+                              )}
+                            </div>
                             <span className="text-[10px] text-amber-700 dark:text-amber-400">{lang === "bn" ? "২২, ২১, ১৮ ক্যারেট ও ভরি ক্যালকুলেটর" : "22K, 21K, 18K & Bhori Calculator"}</span>
                           </div>
                         </Link>
@@ -720,12 +773,23 @@ export function Navbar() {
                       <li>
                         <Link
                           href="/forex"
-                          onClick={() => setCivicMenuOpen(false)}
+                          onClick={(e) => {
+                            if (!isSectionEnabled("menuForex")) {
+                              handleNavClick(e, "প্রবাসী রেমিট্যান্স ও মুদ্রা দর", "menuForex");
+                            } else {
+                              setCivicMenuOpen(false);
+                            }
+                          }}
                           className="flex items-start gap-2 rounded-xl p-1.5 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
                         >
                           <Coins className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-black block text-emerald-900 dark:text-emerald-200">{lang === "bn" ? "💵 প্রবাসী রেমিট্যান্স ও মুদ্রা দর" : "💵 Forex & Remittance Rates"}</span>
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-black block text-emerald-900 dark:text-emerald-200">{lang === "bn" ? "💵 প্রবাসী রেমিট্যান্স ও মুদ্রা দর" : "💵 Forex & Remittance Rates"}</span>
+                              {!isSectionEnabled("menuForex") && (
+                                <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 rounded border border-amber-400">আপগ্রেড</span>
+                              )}
+                            </div>
                             <span className="text-[10px] text-emerald-700 dark:text-emerald-400">{lang === "bn" ? "+২.৫% প্রণোদনা ও কারেন্সি কনভার্টার" : "+2.5% Incentive & Currency Converter"}</span>
                           </div>
                         </Link>
@@ -1239,11 +1303,26 @@ export function Navbar() {
               </Link>
               <Link
                 href="/bajaar"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+                onClick={(e) => {
+                  if (!isSectionEnabled("menuBajaar")) {
+                    handleNavClick(e, "কাঁচাবাজারের দর", "menuBajaar");
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
+                className={`flex items-center justify-between rounded-xl border p-2.5 transition-all ${
+                  !isSectionEnabled("menuBajaar")
+                    ? "border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                    : "border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
+                }`}
               >
-                <ShoppingCart className="h-4 w-4 text-teal-600 shrink-0" />
-                <span className="truncate">{lang === "bn" ? "কাঁচাবাজারের দর" : "Kitchen Market"}</span>
+                <div className="flex items-center gap-2 truncate">
+                  <ShoppingCart className="h-4 w-4 text-teal-600 shrink-0" />
+                  <span className="truncate">{lang === "bn" ? "কাঁচাবাজারের দর" : "Kitchen Market"}</span>
+                </div>
+                {!isSectionEnabled("menuBajaar") && (
+                  <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-500 text-zinc-950 rounded-full">আপগ্রেড</span>
+                )}
               </Link>
               <Link
                 href="/market-holidays"
@@ -1296,27 +1375,72 @@ export function Navbar() {
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               <Link
                 href="/aj-saradin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-rose-300 bg-rose-50/80 p-2.5 text-rose-950 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
+                onClick={(e) => {
+                  if (!isSectionEnabled("menuAjSaradin")) {
+                    handleNavClick(e, "আজ সারাদিন — সংবাদ শিরোনাম", "menuAjSaradin");
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
+                className={`col-span-2 flex items-center justify-between gap-2 rounded-xl border p-2.5 ${
+                  !isSectionEnabled("menuAjSaradin")
+                    ? "border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                    : "border-rose-300 bg-rose-50/80 text-rose-950 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
+                }`}
               >
-                <Newspaper className="h-4 w-4 text-rose-600 shrink-0" />
-                <span className="truncate font-black">{lang === "bn" ? "📰 আজ সারাদিন — লাইভ সংবাদ শিরোনাম" : "📰 Aj Saradin — Live Headlines"}</span>
+                <div className="flex items-center gap-2 truncate">
+                  <Newspaper className="h-4 w-4 text-rose-600 shrink-0" />
+                  <span className="truncate font-black">{lang === "bn" ? "📰 আজ সারাদিন — লাইভ সংবাদ শিরোনাম" : "📰 Aj Saradin — Live Headlines"}</span>
+                </div>
+                {!isSectionEnabled("menuAjSaradin") && (
+                  <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-500 text-zinc-950 rounded-full">আপগ্রেড</span>
+                )}
               </Link>
               <Link
                 href="/gold"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50/70 p-2.5 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                onClick={(e) => {
+                  if (!isSectionEnabled("menuGold")) {
+                    handleNavClick(e, "স্বর্ণের দাম (BAJUS)", "menuGold");
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
+                className={`flex items-center justify-between rounded-xl border p-2.5 ${
+                  !isSectionEnabled("menuGold")
+                    ? "border-amber-400 bg-amber-100/70 text-amber-950 dark:border-amber-700 dark:bg-amber-950/70 dark:text-amber-200"
+                    : "border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                }`}
               >
-                <Coins className="h-4 w-4 text-amber-600 shrink-0" />
-                <span className="truncate font-bold">{lang === "bn" ? "স্বর্ণের দাম (BAJUS)" : "Gold Price Today"}</span>
+                <div className="flex items-center gap-2 truncate">
+                  <Coins className="h-4 w-4 text-amber-600 shrink-0" />
+                  <span className="truncate font-bold">{lang === "bn" ? "স্বর্ণের দাম (BAJUS)" : "Gold Price Today"}</span>
+                </div>
+                {!isSectionEnabled("menuGold") && (
+                  <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-500 text-zinc-950 rounded-full">আপগ্রেড</span>
+                )}
               </Link>
               <Link
                 href="/forex"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50/70 p-2.5 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+                onClick={(e) => {
+                  if (!isSectionEnabled("menuForex")) {
+                    handleNavClick(e, "প্রবাসী রেমিট্যান্স", "menuForex");
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
+                className={`flex items-center justify-between rounded-xl border p-2.5 ${
+                  !isSectionEnabled("menuForex")
+                    ? "border-amber-400 bg-amber-100/70 text-amber-950 dark:border-amber-700 dark:bg-amber-950/70 dark:text-amber-200"
+                    : "border-emerald-300 bg-emerald-50/70 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+                }`}
               >
-                <Coins className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span className="truncate font-bold">{lang === "bn" ? "প্রবাসী রেমিট্যান্স" : "Forex & Remittance"}</span>
+                <div className="flex items-center gap-2 truncate">
+                  <Coins className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span className="truncate font-bold">{lang === "bn" ? "প্রবাসী রেমিট্যান্স" : "Forex & Remittance"}</span>
+                </div>
+                {!isSectionEnabled("menuForex") && (
+                  <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-500 text-zinc-950 rounded-full">আপগ্রেড</span>
+                )}
               </Link>
               <Link
                 href="/gov-services?tab=smart_tools&tool=land"

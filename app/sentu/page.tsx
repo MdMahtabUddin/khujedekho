@@ -7,6 +7,7 @@ import { useLanguage } from "@/components/LanguageContext";
 import { useAuth } from "@/components/AuthContext";
 import { useSectionSettings } from "@/components/SectionSettingsContext";
 import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettingsTypes";
+import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
   ShieldCheck,
@@ -133,11 +134,27 @@ export default function SentuAdminPage() {
   const [announcementLink, setAnnouncementLink] = useState(localSettings.announcementLink || "/aj-saradin");
   const [announcementActive, setAnnouncementActive] = useState(localSettings.announcementActive || false);
 
+  // Maintenance Notice state editor
+  const [maintenanceNoticeActive, setMaintenanceNoticeActive] = useState(localSettings.maintenanceNoticeActive || false);
+  const [maintenanceNoticeText, setMaintenanceNoticeText] = useState(
+    localSettings.maintenanceNoticeText ||
+      "সার্ভার আপগ্রেডেশন ও সিস্টেম আধুনিকায়নের কাজ চলছে। সাময়িক অসুবিধার জন্য আন্তরিক দুঃখ প্রকাশ করছি। জরুরি সেবা সচল রয়েছে।"
+  );
+  const [maintenanceAffectedModules, setMaintenanceAffectedModules] = useState(
+    localSettings.maintenanceAffectedModules || ""
+  );
+
   useEffect(() => {
     setLocalSettings(settings);
     setAnnouncementText(settings.announcementText || "");
     setAnnouncementLink(settings.announcementLink || "/aj-saradin");
     setAnnouncementActive(settings.announcementActive || false);
+    setMaintenanceNoticeActive(settings.maintenanceNoticeActive || false);
+    setMaintenanceNoticeText(
+      settings.maintenanceNoticeText ||
+        "সার্ভার আপগ্রেডেশন ও সিস্টেম আধুনিকায়নের কাজ চলছে। সাময়িক অসুবিধার জন্য আন্তরিক দুঃখ প্রকাশ করছি। জরুরি সেবা সচল রয়েছে।"
+    );
+    setMaintenanceAffectedModules(settings.maintenanceAffectedModules || "");
   }, [settings]);
 
   // Load Admin Data (Businesses, Claims, Stats)
@@ -231,6 +248,22 @@ export default function SentuAdminPage() {
     const success = await updateSettings(updates);
     if (success) {
       setActionMsg("জরুরি ব্রডকাস্ট ব্যানার সেটিংস সফলভাবে সেভ করা হয়েছে!");
+      setTimeout(() => setActionMsg(""), 3500);
+    }
+    setSavingSettings(false);
+  };
+
+  // Save Maintenance & Upgrade Notice Settings
+  const handleSaveMaintenanceNotice = async () => {
+    setSavingSettings(true);
+    const updates: Partial<SectionSettings> = {
+      maintenanceNoticeActive,
+      maintenanceNoticeText,
+      maintenanceAffectedModules,
+    };
+    const success = await updateSettings(updates);
+    if (success) {
+      setActionMsg("✅ আপগ্রেড ও রক্ষণাবেক্ষণ স্ক্রলিং নোটিশ সফলভাবে সেভ করা হয়েছে!");
       setTimeout(() => setActionMsg(""), 3500);
     }
     setSavingSettings(false);
@@ -1922,6 +1955,110 @@ export default function SentuAdminPage() {
                       className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md shadow-emerald-600/25 transition-all cursor-pointer active:scale-95 disabled:opacity-60"
                     >
                       {savingSettings ? "সংরক্ষণ করা হচ্ছে..." : "ব্যানার সেটিংস সংরক্ষণ করুন"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* MAINTENANCE & UPGRADE NOTICE CONTROL CARD */}
+              <div className="rounded-3xl border border-amber-300 dark:border-amber-900/60 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                  <div>
+                    <h2 className="text-base sm:text-lg font-black text-zinc-950 dark:text-white flex items-center gap-2">
+                      <Wrench className="h-5 w-5 text-amber-600" />
+                      <span>সাইট-ব্যাপী আপগ্রেড ও রক্ষণাবেক্ষণ স্ক্রলিং নোটিশ (Maintenance & Upgrade Bar)</span>
+                    </h2>
+                    <p className="text-xs text-zinc-500 mt-1">
+                      ওয়েবসাইটে কোনো মেনু, মডিউল বা সার্ভারে আপগ্রেডের কাজ চললে পুরো ওয়েবসাইটের শীর্ষ স্ক্রলিং বারে ক্ষমা প্রার্থনাসহ নোটিশ প্রচার করুন।
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setMaintenanceNoticeActive(!maintenanceNoticeActive)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition-all ${
+                        maintenanceNoticeActive
+                          ? "bg-amber-600 text-zinc-950 shadow-md shadow-amber-600/30"
+                          : "bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                      }`}
+                    >
+                      {maintenanceNoticeActive ? "নোটিশ সচল (LIVE)" : "নোটিশ বন্ধ (OFF)"}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-4 max-w-3xl">
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
+                      স্ক্রলিং নোটিশের বার্তা (বাংলায় ক্ষমা প্রার্থনাসহ লিখুন)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={maintenanceNoticeText}
+                      onChange={(e) => setMaintenanceNoticeText(e.target.value)}
+                      placeholder="যেমন: সার্ভার আপগ্রেডেশন ও সিস্টেম আধুনিকায়নের কাজ চলছে। সাময়িক অসুবিধার জন্য আমরা আন্তরিক দুঃখ প্রকাশ করছি..."
+                      className="w-full rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 p-3.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
+                      যে যে মডিউলে কাজ চলছে (কমা দিয়ে আলাদা করুন, অপশনাল)
+                    </label>
+                    <input
+                      type="text"
+                      value={maintenanceAffectedModules}
+                      onChange={(e) => setMaintenanceAffectedModules(e.target.value)}
+                      placeholder="jobs, brta, nid, passport"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
+                    />
+                  </div>
+
+                  {/* Live Preview of Maintenance Banner */}
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-500 mb-2">
+                      লাইভ স্ক্রলিং বার প্রিভিউ:
+                    </label>
+                    <div className="rounded-2xl bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-zinc-950 p-3 sm:px-4 flex items-center justify-between gap-3 shadow-md">
+                      <div className="flex items-center gap-2 text-xs font-bold truncate">
+                        <span className="relative flex h-2 w-2 shrink-0">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-zinc-950" />
+                        </span>
+                        <span className="bg-zinc-950 text-amber-300 px-2 py-0.5 rounded-full text-[10px] font-black shrink-0">
+                          ⚠️ জরুরি আপগ্রেড বিজ্ঞপ্তি
+                        </span>
+                        <span className="truncate text-white font-bold">{maintenanceNoticeText || "সার্ভার আপগ্রেডের কাজ চলছে..."}</span>
+                      </div>
+                      <span className="text-[11px] font-black bg-white/90 px-2 py-0.5 rounded-lg shrink-0">
+                        বিস্তারিত দেখুন ↗
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={handleSaveMaintenanceNotice}
+                      disabled={savingSettings}
+                      className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-zinc-950 text-xs font-black shadow-md shadow-amber-600/25 transition-all cursor-pointer active:scale-95 disabled:opacity-60"
+                    >
+                      {savingSettings ? "সংরক্ষণ করা হচ্ছে..." : "আপগ্রেড নোটিশ সংরক্ষণ করুন"}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        showMaintenanceWarning(
+                          "বিআরটিএ ও ড্রাইভিং লাইসেন্স হাব",
+                          "সার্ভার ডাটাবেজ আধুনিকায়ন ও উচ্চগতির নতুন সিকিউরিটি প্যাচ ইন্সটল করার কাজ চলছে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি।"
+                        )
+                      }
+                      className="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-bold border border-zinc-200 dark:border-zinc-700 transition-all cursor-pointer flex items-center gap-1.5"
+                    >
+                      <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                      <span>মডাল প্রিভিউ টেস্ট করুন</span>
                     </button>
                   </div>
                 </div>

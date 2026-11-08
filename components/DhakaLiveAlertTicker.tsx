@@ -14,6 +14,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
+import { useSectionSettings } from "@/components/SectionSettingsContext";
+import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 
 interface DhakaLiveAlertTickerProps {
   isNightMode?: boolean;
@@ -292,11 +294,32 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
 export function DhakaLiveAlertTicker({
   isNightMode = false,
 }: DhakaLiveAlertTickerProps) {
+  const { settings } = useSectionSettings();
   // Mode alternates strictly: "helpline" (1..14) -> "saradin" (1..N) -> "helpline" (1..14)
   const [tickerMode, setTickerMode] = useState<"helpline" | "saradin">("helpline");
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [headlines, setHeadlines] = useState<SaradinHeadlineItem[]>(INITIAL_SARADIN_HEADLINES);
+
+  const effectiveHeadlines: SaradinHeadlineItem[] = React.useMemo(() => {
+    if (settings?.maintenanceNoticeActive) {
+      return [
+        {
+          id: "maint-live-ticker-alert",
+          titleBn:
+            settings.maintenanceNoticeText ||
+            "সার্ভার আপগ্রেডেশন ও সিস্টেম আধুনিকায়নের কাজ চলছে। সাময়িক অসুবিধার জন্য আন্তরিক দুঃখ প্রকাশ করছি। জরুরি সেবা সচল রয়েছে।",
+          categoryLabelBn: "🛠️ আপগ্রেড নোটিশ",
+          badgeColor: "bg-amber-500 text-zinc-950 font-black",
+          sourceBn: "খুঁজেদেখো সাপোর্ট",
+          timeAgoBn: "এখনই",
+          href: "#maintenance",
+        },
+        ...headlines,
+      ];
+    }
+    return headlines;
+  }, [settings?.maintenanceNoticeActive, settings?.maintenanceNoticeText, headlines]);
 
   const loadLiveHeadlines = useCallback(async () => {
     try {
@@ -319,7 +342,7 @@ export function DhakaLiveAlertTicker({
   }, [loadLiveHeadlines]);
 
   const currentListLength =
-    tickerMode === "helpline" ? ALL_14_HELPLINES.length : headlines.length;
+    tickerMode === "helpline" ? ALL_14_HELPLINES.length : effectiveHeadlines.length;
 
   // Sequential cycle: Helpline 1..14 -> then Aj Saradin 1..N -> then Helpline 1..14
   const stepForward = useCallback(() => {
@@ -332,7 +355,7 @@ export function DhakaLiveAlertTicker({
         setActiveIndex(0);
       }
     } else {
-      if (activeIndex + 1 < headlines.length) {
+      if (activeIndex + 1 < effectiveHeadlines.length) {
         setActiveIndex(activeIndex + 1);
       } else {
         // "আজ সারাদিন" Headlines finished -> Switch back to Helplines!
@@ -340,7 +363,7 @@ export function DhakaLiveAlertTicker({
         setActiveIndex(0);
       }
     }
-  }, [tickerMode, activeIndex, headlines.length]);
+  }, [tickerMode, activeIndex, effectiveHeadlines.length]);
 
   const stepBackward = useCallback(() => {
     if (tickerMode === "helpline") {
@@ -348,7 +371,7 @@ export function DhakaLiveAlertTicker({
         setActiveIndex(activeIndex - 1);
       } else {
         setTickerMode("saradin");
-        setActiveIndex(Math.max(0, headlines.length - 1));
+        setActiveIndex(Math.max(0, effectiveHeadlines.length - 1));
       }
     } else {
       if (activeIndex > 0) {
@@ -358,7 +381,7 @@ export function DhakaLiveAlertTicker({
         setActiveIndex(ALL_14_HELPLINES.length - 1);
       }
     }
-  }, [tickerMode, activeIndex, headlines.length]);
+  }, [tickerMode, activeIndex, effectiveHeadlines.length]);
 
   useEffect(() => {
     if (isPaused) return;
@@ -369,7 +392,7 @@ export function DhakaLiveAlertTicker({
   const currentHelpline =
     ALL_14_HELPLINES[activeIndex % ALL_14_HELPLINES.length] || ALL_14_HELPLINES[0];
   const currentHeadline =
-    headlines[activeIndex % headlines.length] || headlines[0];
+    effectiveHeadlines[activeIndex % effectiveHeadlines.length] || effectiveHeadlines[0];
 
   const toggleModeDirectly = () => {
     setTickerMode((prev) => (prev === "helpline" ? "saradin" : "helpline"));
@@ -377,19 +400,52 @@ export function DhakaLiveAlertTicker({
   };
 
   return (
-    <div
-      role="region"
-      aria-label="জাতীয় জরুরি হেল্পলাইন ও আজ সারাদিন সংবাদ শিরোনাম"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className={`w-full relative overflow-hidden py-1.5 sm:py-2 transition-all duration-700 select-none border-b ${
-        isNightMode
-          ? "bg-zinc-950 border-rose-500/30 text-rose-100"
-          : tickerMode === "helpline"
-          ? `bg-gradient-to-r ${currentHelpline.colorScheme.bg} text-white ${currentHelpline.colorScheme.border}`
-          : "bg-gradient-to-r from-emerald-950 via-slate-950 to-amber-950/95 text-white border-emerald-500/40"
-      }`}
-    >
+    <>
+      {/* ⚠️ LIVE SYSTEM UPGRADE & MAINTENANCE BROADCAST NOTICE */}
+      {settings?.maintenanceNoticeActive && (
+        <div
+          onClick={() =>
+            showMaintenanceWarning(
+              "ওয়েবসাইট আপগ্রেড ও রক্ষণাবেক্ষণ",
+              settings?.maintenanceNoticeText ||
+                "সার্ভার ও ডাটাবেজ আপগ্রেডের কাজ চলমান থাকায় সাময়িকভাবে কয়েকটি সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি।"
+            )
+          }
+          className="w-full bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-zinc-950 px-3 sm:px-6 py-2 text-xs font-black flex items-center justify-between gap-2 shadow-inner border-b border-amber-400/40 cursor-pointer hover:bg-amber-500 transition-colors select-none"
+        >
+          <div className="mx-auto max-w-7xl w-full flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 truncate">
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-90" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-zinc-950" />
+              </span>
+              <span className="bg-zinc-950 text-amber-300 px-2 py-0.5 rounded-full text-[10px] font-black shrink-0">
+                ⚠️ জরুরি আপগ্রেড বিজ্ঞপ্তি
+              </span>
+              <span className="truncate text-white font-bold text-xs sm:text-[13px]">
+                {settings?.maintenanceNoticeText}
+              </span>
+            </div>
+            <span className="shrink-0 text-[10px] font-black text-zinc-950 bg-white/95 px-2.5 py-1 rounded-lg hover:bg-white shadow-2xs">
+              বিস্তারিত দেখুন ↗
+            </span>
+          </div>
+        </div>
+      )}
+
+      <div
+        role="region"
+        aria-label="জাতীয় জরুরি হেল্পলাইন ও আজ সারাদিন সংবাদ শিরোনাম"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        className={`w-full relative overflow-hidden py-1.5 sm:py-2 transition-all duration-700 select-none border-b ${
+          isNightMode
+            ? "bg-zinc-950 border-rose-500/30 text-rose-100"
+            : tickerMode === "helpline"
+            ? `bg-gradient-to-r ${currentHelpline.colorScheme.bg} text-white ${currentHelpline.colorScheme.border}`
+            : "bg-gradient-to-r from-emerald-950 via-slate-950 to-amber-950/95 text-white border-emerald-500/40"
+        }`}
+      >
       {/* Animated bottom progress/shimmer accent */}
       <div
         className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r ${
@@ -473,8 +529,9 @@ export function DhakaLiveAlertTicker({
               );
             })
           ) : (
-            headlines.map((news, index) => {
+            effectiveHeadlines.map((news, index) => {
               const isActive = index === activeIndex;
+              const isMaintenanceItem = news.id === "maint-live-ticker-alert";
               return (
                 <div
                   key={news.id}
@@ -493,20 +550,41 @@ export function DhakaLiveAlertTicker({
                   </span>
 
                   {/* Clickable Headline Link */}
-                  <Link
-                    href={news.isExternal ? "/aj-saradin" : news.href}
-                    className="min-w-0 flex-1 flex items-center gap-2 truncate group"
-                    title={`${news.titleBn} (${news.sourceBn}) — বিস্তারিত দেখুন`}
-                  >
-                    <span className="font-bold text-white group-hover:text-amber-200 text-xs sm:text-[13px] truncate transition-colors">
-                      {news.titleBn}
-                    </span>
-                    <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300/90 bg-white/10 px-2 py-0.2 rounded-full shrink-0">
-                      <span>{news.sourceBn}</span>
-                      <span>•</span>
-                      <span>{news.timeAgoBn}</span>
-                    </span>
-                  </Link>
+                  {isMaintenanceItem ? (
+                    <div
+                      onClick={() =>
+                        showMaintenanceWarning(
+                          "ওয়েবসাইট আপগ্রেড ও রক্ষণাবেক্ষণ",
+                          settings?.maintenanceNoticeText ||
+                            "সার্ভার ও ডাটাবেজ আপগ্রেডের কাজ চলমান থাকায় সাময়িকভাবে কয়েকটি সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি।"
+                        )
+                      }
+                      className="min-w-0 flex-1 flex items-center gap-2 truncate cursor-pointer group"
+                      title="আপগ্রেড বিজ্ঞপ্তি — বিস্তারিত জানতে ক্লিক করুন"
+                    >
+                      <span className="font-black text-amber-200 group-hover:underline text-xs sm:text-[13px] truncate">
+                        {news.titleBn}
+                      </span>
+                      <span className="hidden sm:inline-block text-[10px] bg-white/20 text-white px-2 py-0.2 rounded-full font-bold">
+                        বিস্তারিত ↗
+                      </span>
+                    </div>
+                  ) : (
+                    <Link
+                      href={news.isExternal ? "/aj-saradin" : news.href}
+                      className="min-w-0 flex-1 flex items-center gap-2 truncate group"
+                      title={`${news.titleBn} (${news.sourceBn}) — বিস্তারিত দেখুন`}
+                    >
+                      <span className="font-bold text-white group-hover:text-amber-200 text-xs sm:text-[13px] truncate transition-colors">
+                        {news.titleBn}
+                      </span>
+                      <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300/90 bg-white/10 px-2 py-0.2 rounded-full shrink-0">
+                        <span>{news.sourceBn}</span>
+                        <span>•</span>
+                        <span>{news.timeAgoBn}</span>
+                      </span>
+                    </Link>
+                  )}
                 </div>
               );
             })
@@ -580,5 +658,6 @@ export function DhakaLiveAlertTicker({
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -15,6 +15,7 @@ import { HealthcarePricingSection } from "@/components/HealthcarePricingSection"
 import { AmbulanceDispatchSection } from "@/components/AmbulanceDispatchSection";
 import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools";
 import { useSectionSettings } from "@/components/SectionSettingsContext";
+import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import {
   Search,
   MapPin,
@@ -694,7 +695,7 @@ function enrichFallbackWithLiveClock(listings: any[]): any[] {
 }
 
 export default function HomePage() {
-  const { isSectionEnabled } = useSectionSettings();
+  const { isSectionEnabled, settings } = useSectionSettings();
   const { lang, t } = useLanguage();
   const { userLocation, locationName, detectLocation, detecting } = useUserLocation();
   const router = useRouter();
@@ -1904,23 +1905,62 @@ export default function HomePage() {
                         },
                       ].map((seba) => {
                         const Icon = seba.icon;
+                        const GOV_MODULE_KEY_MAP: Record<string, string> = {
+                          jobs: "govModJobs",
+                          education: "govModEducation",
+                          prizebond: "govModPrizebond",
+                          smart_tools: "govModSmartTools",
+                          share_market: "govModShareMarket",
+                          tax_bills: "govModTaxBills",
+                          health_vaccine: "govModHealthVaccine",
+                          nid: "govModNid",
+                          brta: "govModBrta",
+                          passport: "govModPassport",
+                          gd_police: "govModGdPolice",
+                          land_mutation: "govModLandMutation",
+                          bdris: "govModBdris",
+                          public_demanded: "govModPublicDemanded",
+                          dncrp: "govModDncrp",
+                          bmet: "govModBmet",
+                        };
+                        const settingKey = GOV_MODULE_KEY_MAP[seba.tab];
+                        const isModuleDisabled = settingKey ? !isSectionEnabled(settingKey as any) : false;
+                        const isModuleInMaintenance =
+                          isModuleDisabled ||
+                          Boolean(settings?.maintenanceAffectedModules && settings.maintenanceAffectedModules.includes(seba.tab));
+
                         return (
                           <Link
                             key={seba.id}
                             href={`/gov-services?tab=${seba.tab}`}
+                            onClick={(e) => {
+                              if (isModuleInMaintenance) {
+                                e.preventDefault();
+                                showMaintenanceWarning(
+                                  `${seba.title} ${seba.subtitle}`,
+                                  "সার্ভার ডাটাবেজ আধুনিকায়ন ও সিস্টেম আপগ্রেডের কাজ চলছে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি।"
+                                );
+                              }
+                            }}
                             className={`p-2.5 rounded-2xl text-left transition-all duration-200 cursor-pointer relative overflow-hidden group flex flex-col justify-between ${
                               seba.isActive
                                 ? "bg-gradient-to-br from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-lg shadow-emerald-700/30 ring-2 ring-emerald-400 scale-[1.02]"
+                                : isModuleInMaintenance
+                                ? "bg-amber-50/50 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800 text-zinc-800 dark:text-zinc-200 hover:border-amber-500 hover:shadow-sm"
                                 : "bg-white/90 dark:bg-zinc-800/80 hover:bg-emerald-50 dark:hover:bg-zinc-800 border border-emerald-200/70 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-emerald-400 hover:shadow-sm hover:-translate-y-0.5"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1 mb-1.5">
-                              <span className={`flex h-7 w-7 items-center justify-center rounded-xl ${seba.isActive ? "bg-white/20 text-white" : `${seba.iconColor} shadow-2xs`}`}>
+                              <span className={`flex h-7 w-7 items-center justify-center rounded-xl ${seba.isActive ? "bg-white/20 text-white" : isModuleInMaintenance ? "text-amber-600 bg-amber-100 dark:bg-amber-950" : `${seba.iconColor} shadow-2xs`}`}>
                                 <Icon className="h-4 w-4" />
                               </span>
                               {seba.isActive ? (
                                 <span className="text-[9px] font-black bg-white/25 text-white px-1.5 py-0.2 rounded-full">
                                   সক্রিয়
+                                </span>
+                              ) : isModuleInMaintenance ? (
+                                <span className="text-[9px] font-black text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 border border-amber-300 dark:border-amber-800 px-1 py-0.2 rounded-md">
+                                  🛠️ আপগ্রেড
                                 </span>
                               ) : (
                                 <span className="text-[9px] font-bold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-850 px-1 py-0.2 rounded-md truncate max-w-[55px]">
@@ -1932,8 +1972,8 @@ export default function HomePage() {
                               <span className={`text-[11px] font-black leading-tight truncate block ${seba.isActive ? "text-white" : "text-zinc-900 dark:text-zinc-100"}`}>
                                 {seba.title}
                               </span>
-                              <span className={`text-[9px] truncate block mt-0.5 ${seba.isActive ? "text-emerald-100" : "text-zinc-500 dark:text-zinc-400"}`}>
-                                {seba.subtitle}
+                              <span className={`text-[9px] truncate block mt-0.5 ${seba.isActive ? "text-emerald-100" : isModuleInMaintenance ? "text-amber-600 dark:text-amber-400" : "text-zinc-500 dark:text-zinc-400"}`}>
+                                {isModuleInMaintenance ? "আপগ্রেডের কাজ চলছে" : seba.subtitle}
                               </span>
                             </div>
                           </Link>

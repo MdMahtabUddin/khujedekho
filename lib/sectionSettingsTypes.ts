@@ -54,6 +54,9 @@ export interface SectionSettings {
   announcementText: string;        // ব্যানারের কাস্টম বার্তা
   announcementLink: string;        // ব্যানারের লিংক
   maintenanceMode: boolean;        // মেইনটেন্যান্স মোড
+  maintenanceNoticeActive: boolean; // স্ক্রলিং নোটিশ বারে আপগ্রেড/রক্ষণাবেক্ষণ এলার্ট দেখাবে কি না
+  maintenanceNoticeText: string;   // স্ক্রলিং নোটিশের কাস্টম টেক্সট
+  maintenanceAffectedModules: string; // যে যে মডিউলে আপগ্রেডের কাজ চলছে (কমা দিয়ে আলাদা করা)
 }
 
 export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
@@ -111,4 +114,7 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   announcementText: "জরুরি নোটিশ: কারিগরি উন্নয়ন কাজের জন্য সাময়িক ট্রাফিকের রুট পরিবর্তন করা হয়েছে।",
   announcementLink: "/aj-saradin",
   maintenanceMode: false,
+  maintenanceNoticeActive: false,
+  maintenanceNoticeText: "জরুরি রক্ষণাবেক্ষণ ও সিস্টেম আপগ্রেডের কাজ চলমান থাকায় সাময়িকভাবে কয়েকটি সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি। জরুরি সহায়তায় কল করুন: ৩৩৩ বা ১৬২৬৩ (টোল-ফ্রি)।",
+  maintenanceAffectedModules: "",
 };
