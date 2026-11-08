@@ -1793,9 +1793,9 @@ export default function HomePage() {
                         {
                           id: "health_vaccine",
                           tab: "health_vaccine",
-                          title: "স্বাস্থ্য ও",
-                          subtitle: "শিশু ও",
-                          badge: "১০টি টিকা",
+                          title: "স্বাস্থ্যসেবা ও",
+                          subtitle: "মেডিকেল খরচ",
+                          badge: "স্বাস্থ্য গাইড",
                           icon: HeartPulse,
                           iconColor: "text-rose-600 bg-rose-50 dark:bg-rose-950/60",
                           isActive: false,
