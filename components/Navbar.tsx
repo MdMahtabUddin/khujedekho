@@ -296,18 +296,50 @@ export function Navbar() {
 
             {/* Mega Menu Dropdown (Structured 4-Column Layout — All Services & Calculators Visible) */}
             {civicMenuOpen && (
-              <div className="absolute right-0 mt-2 w-[920px] xl:w-[980px] max-w-[96vw] rounded-3xl border border-zinc-200/90 bg-white/98 p-5 sm:p-6 shadow-2xl dark:border-zinc-800/90 dark:bg-zinc-900/98 backdrop-blur-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150">
-                <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
-                  <span className="text-xs font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>{lang === "bn" ? "বাংলাদেশ ট্রানজিট, স্বর্ণের দর, রেমিট্যান্স, জমির হিসাব ও নাগরিক ডিরেক্টরি" : "Bangladesh Transit, Gold/Forex, Calculators & Civic Directory"}</span>
-                  </span>
-                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
-                    {lang === "bn" ? "সব সেবা ও ক্যালকুলেটর লাইভ" : "All Services Live"}
-                  </span>
-                </div>
+              <>
+                {/* Backdrop Overlay for Focus & Click Outside */}
+                <div
+                  className="fixed inset-0 z-40 bg-black/30 dark:bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-150"
+                  onClick={() => setCivicMenuOpen(false)}
+                />
 
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                {/* Perfectly Centered, Solid Opaque Mega Menu Dropdown */}
+                <div className="fixed left-1/2 -translate-x-1/2 top-14 sm:top-16 w-[min(1080px,calc(100vw-24px))] max-h-[calc(100vh-76px)] overflow-y-auto rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-2xl z-50 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
+                    <div className="flex items-center gap-2">
+                      <div className="h-7 w-7 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                        <Sparkles className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="text-xs sm:text-sm font-black text-zinc-900 dark:text-zinc-100 leading-snug">
+                          {lang === "bn"
+                            ? "বাংলাদেশ ট্রানজিট, জরুরি সেবা, ইউটিলিটি ও নাগরিক ডিরেক্টরি"
+                            : "Bangladesh Transit, Emergency, Utilities & Civic Directory"}
+                        </h3>
+                        <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                          {lang === "bn"
+                            ? "২৪+ নাগরিক ই-সেবা, লাইভ ট্র্যাকার ও ক্যালকুলেটর এক প্ল্যাটফর্মে"
+                            : "24+ civic services, live trackers & calculators in one place"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-[10px] text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 hidden sm:inline-block">
+                        {lang === "bn" ? "সব সেবা ও ক্যালকুলেটর লাইভ" : "All Services Live"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setCivicMenuOpen(false)}
+                        className="p-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+                        title={lang === "bn" ? "বন্ধ করুন" : "Close"}
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 text-xs">
                   {/* Column 1: যাতায়াত ও ট্রানজিট */}
                   <div className="space-y-2">
                     <div className="text-[11px] font-black uppercase text-sky-700 dark:text-sky-400 tracking-wider flex items-center gap-1">
@@ -780,19 +812,20 @@ export function Navbar() {
                   </div>
                 </div>
 
-                {/* Dropdown Footer Strip */}
-                <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-                  <span>💡 {lang === "bn" ? "সঠিক সময়ে সঠিক ঠিকানায় — যাওয়ার আগে দেখে নিন।" : "Know before you go — right time, right place."}</span>
-                  <Link
-                    href="/search"
-                    onClick={() => setCivicMenuOpen(false)}
-                    className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-0.5"
-                  >
-                    <span>{lang === "bn" ? "সব প্রতিষ্ঠান খুঁজুন" : "Explore All"}</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
+                  {/* Dropdown Footer Strip */}
+                  <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <span>💡 {lang === "bn" ? "সঠিক সময়ে সঠিক ঠিকানায় — যাওয়ার আগে দেখে নিন।" : "Know before you go — right time, right place."}</span>
+                    <Link
+                      href="/search"
+                      onClick={() => setCivicMenuOpen(false)}
+                      className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      <span>{lang === "bn" ? "সব প্রতিষ্ঠান খুঁজুন" : "Explore All"}</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </>
             )}
           </div>
 
