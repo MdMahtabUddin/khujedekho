@@ -1,4 +1,4 @@
-// app/post-codes/page.tsx - Bangladesh Postal Codes Directory & Postage Calculator
+// app/post-codes/page.tsx - Comprehensive Bangladesh 64-District Postal Codes & Upazila Directory
 "use client";
 
 import React, { useState, useMemo } from "react";
@@ -7,8 +7,10 @@ import { useLanguage } from "@/components/LanguageContext";
 import {
   POST_CODES_DATA,
   BANGLADESH_DIVISIONS,
+  ALL_64_DISTRICTS,
   POSTAGE_RATES_GUIDE,
   PostCodeItem,
+  DistrictSummary,
 } from "@/lib/postCodesData";
 import {
   Mail,
@@ -25,21 +27,66 @@ import {
   Phone,
   Clock,
   Sparkles,
+  Zap,
+  Droplet,
+  Compass,
+  CheckCircle2,
+  ChevronRight,
+  Filter,
 } from "lucide-react";
 
 export default function PostCodesPage() {
   const { lang } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDivision, setSelectedDivision] = useState<string>("all");
+  const [selectedDistrict, setSelectedDistrict] = useState<string>("ঢাকা");
+  const [selectedUpazilaFilter, setSelectedUpazilaFilter] = useState<string>("all");
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
-  // Fast filter memoization
-  const filteredCodes = useMemo(() => {
+  // Copy handler with visual feedback
+  const handleCopy = (code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopiedCode(code);
+    setTimeout(() => setCopiedCode(null), 2000);
+  };
+
+  // Filter districts list based on division
+  const filteredDistricts = useMemo(() => {
+    if (selectedDivision === "all") return ALL_64_DISTRICTS;
+    return ALL_64_DISTRICTS.filter((d) => d.divisionBn === selectedDivision);
+  }, [selectedDivision]);
+
+  // Selected district metadata
+  const currentDistrictInfo = useMemo(() => {
+    return ALL_64_DISTRICTS.find((d) => d.districtBn === selectedDistrict) || ALL_64_DISTRICTS[0];
+  }, [selectedDistrict]);
+
+  // All post codes under the selected district
+  const districtPostCodes = useMemo(() => {
+    return POST_CODES_DATA.filter((item) => item.districtBn === selectedDistrict);
+  }, [selectedDistrict]);
+
+  // Unique upazilas/thanas under the selected district
+  const districtUpazilas = useMemo(() => {
+    const set = new Set<string>();
+    districtPostCodes.forEach((item) => set.add(item.upazilaOrThanaBn));
+    return Array.from(set);
+  }, [districtPostCodes]);
+
+  // Post codes filtered by upazila within the selected district
+  const displayDistrictCodes = useMemo(() => {
+    if (selectedUpazilaFilter === "all") return districtPostCodes;
+    return districtPostCodes.filter((item) => item.upazilaOrThanaBn === selectedUpazilaFilter);
+  }, [districtPostCodes, selectedUpazilaFilter]);
+
+  // Global search across all post codes in Bangladesh
+  const isSearching = searchQuery.trim().length > 0;
+  const searchResults = useMemo(() => {
+    if (!isSearching) return [];
     const q = searchQuery.toLowerCase().trim();
     return POST_CODES_DATA.filter((item) => {
       const matchDiv = selectedDivision === "all" || item.divisionBn === selectedDivision;
       const matchSearch =
-        !q ||
         item.postCode.includes(q) ||
         item.postOfficeBn.toLowerCase().includes(q) ||
         item.upazilaOrThanaBn.toLowerCase().includes(q) ||
@@ -48,17 +95,11 @@ export default function PostCodesPage() {
 
       return matchDiv && matchSearch;
     });
-  }, [searchQuery, selectedDivision]);
-
-  const handleCopy = (code: string) => {
-    navigator.clipboard.writeText(code);
-    setCopiedCode(code);
-    setTimeout(() => setCopiedCode(null), 2000);
-  };
+  }, [searchQuery, isSearching, selectedDivision]);
 
   return (
     <div className="min-h-screen bg-zinc-50/70 dark:bg-zinc-950 py-6 sm:py-10 px-4 sm:px-6 lg:px-8 space-y-8 font-sans">
-      {/* Top Breadcrumb & Live Banner */}
+      {/* Top Breadcrumb & Live Notice */}
       <div className="mx-auto max-w-7xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <Link
           href="/"
@@ -68,180 +109,564 @@ export default function PostCodesPage() {
           <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
         </Link>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+        <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-bold text-amber-900 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-300 shadow-2xs">
           <Mail className="h-3.5 w-3.5 text-amber-600" />
-          <span>বাংলাদেশ ডাক বিভাগ (বিপিও) সকল জেলা পোস্ট কোড ডিরেক্টরি</span>
+          <span>বাংলাদেশ ডাক বিভাগ (BPO) ভেরিফাইড ৬৪ জেলা পোস্ট কোড হাব</span>
         </div>
       </div>
 
-      {/* Main Hero Header */}
-      <div className="mx-auto max-w-7xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-black shadow-2xs">
-              <Mail className="h-3.5 w-3.5 text-amber-600" />
-              <span>৬৪ জেলা ও সকল প্রধান পোস্ট অফিস কোড</span>
+      {/* Main Hero Header Banner */}
+      <div className="mx-auto max-w-7xl bg-gradient-to-br from-amber-950 via-zinc-900 to-zinc-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden border border-zinc-800">
+        <div className="absolute top-0 right-0 -mt-16 -mr-16 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 -mb-16 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>৬৪ জেলা • ৮ বিভাগ • সকল উপজেলা ও থানা</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-zinc-900 dark:text-white tracking-tight">
-              বাংলাদেশ পোস্ট কোড ও ডাক মাশুল নির্দেশিকা
+            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
+              বাংলাদেশ পোস্ট কোড ও উপজেলা ডাকঘর নির্দেশিকা
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              পাসপোর্ট, এনআইডি, ব্যাংক অ্যাকাউন্ট, কুরিয়ার পার্সেল বা অনলাইন অর্ডারের সঠিক ৪ ডিজিটের পোস্ট কোড খুঁজুন এবং ১ ক্লিকে কপি করুন।
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
+              যেকোনো জেলায় ক্লিক করে তার অধীনস্থ সকল উপজেলা, থানা ও পোস্ট অফিসের ৪-সংখ্যার পোস্ট কোড দেখুন। পাসপোর্ট, এনআইডি, কুরিয়ার পার্সেল বা ব্যাংক ফর্মের জন্য ১-ক্লিকে কপি করুন।
             </p>
+
+            <div className="pt-1 flex items-center gap-3 flex-wrap text-xs">
+              <a
+                href="tel:16124"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-black transition-colors"
+              >
+                <Phone className="h-3.5 w-3.5 text-amber-400" />
+                <span>ডাক হেল্পলাইন ১৬১২৪</span>
+              </a>
+              <a
+                href="http://www.bdpost.gov.bd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black transition-colors shadow-xs"
+              >
+                <span>বিপিও ট্র্যাকিং পোর্টাল</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
           </div>
 
+          {/* Quick Metrics */}
           <div className="grid grid-cols-2 gap-3 shrink-0">
-            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 text-center">
-              <span className="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400 block font-mono">
-                ১০০০
+            <div className="p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center min-w-[125px]">
+              <span className="text-2xl sm:text-3xl font-black text-amber-400 block font-mono">
+                ৬৪
               </span>
-              <span className="text-[11px] text-zinc-500 font-bold">ঢাকা জিপিও কোড</span>
+              <span className="text-[11px] text-zinc-300 font-bold">জেলায় পূর্ণ তালিকা</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 text-center">
-              <span className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 block font-mono">
-                ৳২.০০
+            <div className="p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center min-w-[125px]">
+              <span className="text-2xl sm:text-3xl font-black text-emerald-400 block font-mono">
+                ৳ ২.০০
               </span>
-              <span className="text-[11px] text-zinc-500 font-bold">সাধারণ চিঠি সরকারি ডাক মাশুল</span>
+              <span className="text-[11px] text-zinc-300 font-bold">চিঠির সরকারি মাশুল</span>
             </div>
           </div>
         </div>
 
-        {/* Live Search & Filter Bar */}
-        <div className="mt-8 space-y-4">
-          <div className="relative max-w-xl">
-            <Search className="absolute left-4 top-3 h-5 w-5 text-zinc-400" />
+        {/* Search Input Bar */}
+        <div className="relative z-10 mt-6 pt-5 border-t border-white/10">
+          <div className="relative max-w-2xl">
+            <Search className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="এলাকা, থানা, জেলা বা পোস্ট কোড লিখে খুঁজুন (উদা: ধানমন্ডি, ১২০৫, চট্টগ্রাম)..."
-              className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 py-3 pl-11 pr-4 text-sm font-bold text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-amber-500 shadow-xs"
+              placeholder="এলাকা, থানা, উপজেলা, জেলা বা ৪ সংখ্যার পোস্ট কোড লিখুন (যেমন: ধানমন্ডি, ১২০৫, সাভার, চট্টগ্রাম)..."
+              className="w-full rounded-2xl border border-zinc-700 bg-zinc-900/90 py-3 pl-11 pr-4 text-xs sm:text-sm font-bold text-white placeholder:text-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-amber-500 shadow-inner"
             />
-          </div>
-
-          {/* Division Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
-            <button
-              onClick={() => setSelectedDivision("all")}
-              className={`px-3.5 py-1.5 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
-                selectedDivision === "all"
-                  ? "bg-amber-600 text-white shadow-xs"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200"
-              }`}
-            >
-              সব বিভাগ
-            </button>
-            {BANGLADESH_DIVISIONS.map((div) => (
+            {isSearching && (
               <button
-                key={div}
-                onClick={() => setSelectedDivision(div)}
-                className={`px-3.5 py-1.5 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
-                  selectedDivision === div
-                    ? "bg-amber-600 text-white shadow-xs"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200"
-                }`}
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3.5 top-3 text-xs text-zinc-400 hover:text-white font-bold px-2 py-0.5 rounded-md bg-zinc-800"
               >
-                {div} বিভাগ
+                মুছুন
               </button>
-            ))}
+            )}
           </div>
         </div>
       </div>
 
-      {/* Main Grid: Search Results */}
-      <div className="mx-auto max-w-7xl space-y-4">
-        <div className="flex items-center justify-between text-xs font-bold text-zinc-500">
-          <span>মোট {filteredCodes.length}টি পোস্ট কোড পাওয়া গেছে</span>
-          <span>পোস্ট কোডে ক্লিক করে কপি করুন</span>
+      {/* ========================================================================= */}
+      {/* ⚡ দ্রুত সহায়ক ও ইউটিলিটি টুলস (QUICK CIVIC TOOLS) STRIP                 */}
+      {/* ========================================================================= */}
+      <div className="mx-auto max-w-7xl bg-white dark:bg-zinc-900 p-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-2.5">
+        <div className="flex items-center justify-between text-xs font-black text-zinc-700 dark:text-zinc-300">
+          <span className="flex items-center gap-1.5">
+            <Zap className="h-4 w-4 text-amber-500" />
+            <span>⚡ দ্রুত সহায়ক নাগরিক টুলস ও লাইভ রেট:</span>
+          </span>
+          <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+            এক ক্লিকে প্রবেশ করুন
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
-          {filteredCodes.map((item) => {
-            const isJustCopied = copiedCode === item.postCode;
-            return (
-              <div
-                key={item.id}
-                onClick={() => handleCopy(item.postCode)}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2 group select-none ${
-                  isJustCopied
-                    ? "border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30"
-                    : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-amber-400 hover:shadow-xs"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-md">
-                      {item.districtBn} • {item.upazilaOrThanaBn}
-                    </span>
-                    {item.isHeadOffice && (
-                      <span className="text-[9px] font-bold bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-600 dark:text-zinc-400">
-                        প্রধান ডাকঘর
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-black text-sm text-zinc-900 dark:text-white group-hover:text-amber-600 transition-colors">
-                    {item.postOfficeBn}
-                  </h3>
-                </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {/* 1. Electricity & Load shedding */}
+          <Link
+            href="/electricity"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-950/80 border border-amber-300/80 dark:border-amber-800 text-amber-950 dark:text-amber-200 font-black transition-all shadow-2xs hover:scale-102"
+          >
+            <Zap className="h-3.5 w-3.5 text-amber-600" />
+            <span>বিদ্যুৎ ও লোডশেডিং ৩-ইন-১</span>
+          </Link>
 
-                <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xl font-black font-mono tracking-wider text-zinc-900 dark:text-white">
-                      {item.postCode}
-                    </span>
-                  </div>
+          {/* 2. Gas & WASA Water */}
+          <Link
+            href="/gas-water"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 dark:bg-cyan-950/50 dark:hover:bg-cyan-950/80 border border-cyan-300/80 dark:border-cyan-800 text-cyan-950 dark:text-cyan-200 font-black transition-all shadow-2xs hover:scale-102"
+          >
+            <Droplet className="h-3.5 w-3.5 text-cyan-600" />
+            <span>গ্যাস ও ওয়াসা পানি সাপ্লাই</span>
+          </Link>
 
-                  <span
-                    className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-xl transition-all ${
+          {/* 3. Gold Rates */}
+          <Link
+            href="/gold"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-yellow-50 hover:bg-yellow-100 dark:bg-yellow-950/40 dark:hover:bg-yellow-950/70 border border-yellow-300/80 dark:border-yellow-800 text-yellow-950 dark:text-yellow-200 font-black transition-all shadow-2xs"
+          >
+            <span>🥇 আজকের স্বর্ণের দাম (BAJUS)</span>
+          </Link>
+
+          {/* 4. Forex & Remittance */}
+          <Link
+            href="/forex"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/70 border border-emerald-300/80 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200 font-black transition-all shadow-2xs"
+          >
+            <span>💱 প্রবাসী রেমিট্যান্স ও মুদ্রা দর</span>
+          </Link>
+
+          {/* 5. Land Area Calculator */}
+          <Link
+            href="/gov-services?tab=smart_tools&tool=land"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-950/70 border border-sky-300/80 dark:border-sky-800 text-sky-950 dark:text-sky-200 font-black transition-all shadow-2xs"
+          >
+            <span>📐 জমির হিসাব ও পরিমাপ</span>
+          </Link>
+
+          {/* 6. Medical Costs & Healthcare */}
+          <Link
+            href="/gov-services?tab=health_vaccine"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black transition-all shadow-2xs"
+          >
+            <span>🏥 স্বাস্থ্যসেবা ও মেডিকেল ফি</span>
+          </Link>
+
+          {/* 7. All Civic Services 16-in-1 */}
+          <Link
+            href="/gov-services"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold transition-all"
+          >
+            <span>🏛️ ১৬টি সরকারি সেবা হাব</span>
+            <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
+      </div>
+
+      {/* ========================================================================= */}
+      {/* IF SEARCHING: SHOW LIVE SEARCH RESULTS ACROSS BANGLADESH                  */}
+      {/* ========================================================================= */}
+      {isSearching ? (
+        <div className="mx-auto max-w-7xl space-y-4 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between text-xs font-bold text-zinc-600 dark:text-zinc-400 bg-amber-50 dark:bg-amber-950/30 p-3.5 rounded-2xl border border-amber-200 dark:border-amber-900">
+            <span className="flex items-center gap-1.5">
+              <Search className="h-4 w-4 text-amber-600" />
+              <span>&ldquo;{searchQuery}&rdquo; অনুসন্ধানের ফলাফল: মোট {searchResults.length}টি পোস্ট কোড পাওয়া গেছে</span>
+            </span>
+            <button
+              onClick={() => setSearchQuery("")}
+              className="text-amber-700 dark:text-amber-400 hover:underline font-black cursor-pointer"
+            >
+              জেলা ভিত্তিক তালিকায় ফিরুন ✕
+            </button>
+          </div>
+
+          {searchResults.length === 0 ? (
+            <div className="p-12 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
+              <span className="text-4xl block">🔍</span>
+              <h3 className="text-lg font-black text-zinc-900 dark:text-white">কোনো পোস্ট কোড পাওয়া যায়নি</h3>
+              <p className="text-xs text-zinc-500 max-w-md mx-auto">
+                বানানটি সঠিকভাবে লিখুন অথবা নিচে জেলা তালিকায় ক্লিক করে সংশ্লিষ্ট উপজেলার পোস্ট কোড খুঁজুন।
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+              {searchResults.map((item) => {
+                const isJustCopied = copiedCode === item.postCode;
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => handleCopy(item.postCode)}
+                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 group select-none ${
                       isJustCopied
-                        ? "bg-emerald-600 text-white"
-                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 group-hover:bg-amber-600 group-hover:text-white"
+                        ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20"
+                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-amber-400 hover:shadow-md"
                     }`}
                   >
-                    {isJustCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                    <span>{isJustCopied ? "কপি হয়েছে!" : "কপি"}</span>
+                    <div>
+                      <div className="flex items-center justify-between gap-1 mb-1.5">
+                        <span className="text-[10px] font-black uppercase text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/70 px-2 py-0.5 rounded-md border border-amber-200/60 dark:border-amber-900">
+                          {item.divisionBn} • {item.districtBn}
+                        </span>
+                        {item.isHeadOffice && (
+                          <span className="text-[9px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.5 rounded">
+                            প্রধান ডাকঘর
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[11px] font-bold text-zinc-500 block">
+                        উপজেলা/থানা: {item.upazilaOrThanaBn}
+                      </span>
+                      <h3 className="font-black text-sm text-zinc-900 dark:text-white group-hover:text-amber-600 transition-colors mt-0.5">
+                        {item.postOfficeBn}
+                      </h3>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                      <span className="text-xl font-black font-mono tracking-wider text-zinc-900 dark:text-white">
+                        {item.postCode}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-xl transition-all ${
+                          isJustCopied
+                            ? "bg-emerald-600 text-white shadow-xs"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 group-hover:bg-amber-600 group-hover:text-white"
+                        }`}
+                      >
+                        {isJustCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                        <span>{isJustCopied ? "কপি হয়েছে!" : "কপি"}</span>
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ) : (
+        /* ========================================================================= */
+        /* DEFAULT VIEW: INTERACTIVE 64-DISTRICT SELECTOR & UPAZILA DRILLDOWN       */
+        /* ========================================================================= */
+        <div className="mx-auto max-w-7xl space-y-6">
+          {/* Division Selector Pills */}
+          <div className="bg-white dark:bg-zinc-900 p-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-black text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
+                <Compass className="h-4 w-4 text-amber-600" />
+                <span>বিভাগ নির্বাচন করুন:</span>
+              </span>
+              <span className="text-[11px] font-bold text-zinc-500">
+                মোট ৬৪টি জেলা ভেরিফাইড
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs font-bold">
+              <button
+                onClick={() => {
+                  setSelectedDivision("all");
+                  setSelectedUpazilaFilter("all");
+                }}
+                className={`px-3.5 py-1.5 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
+                  selectedDivision === "all"
+                    ? "bg-amber-600 text-white shadow-xs"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                }`}
+              >
+                সকল বিভাগ (৬৪ জেলা)
+              </button>
+              {BANGLADESH_DIVISIONS.map((div) => {
+                const count = ALL_64_DISTRICTS.filter((d) => d.divisionBn === div).length;
+                return (
+                  <button
+                    key={div}
+                    onClick={() => {
+                      setSelectedDivision(div);
+                      setSelectedUpazilaFilter("all");
+                      // Automatically select first district of this division
+                      const firstInDiv = ALL_64_DISTRICTS.find((d) => d.divisionBn === div);
+                      if (firstInDiv) setSelectedDistrict(firstInDiv.districtBn);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
+                      selectedDivision === div
+                        ? "bg-amber-600 text-white shadow-xs"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                    }`}
+                  >
+                    {div} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 64 Districts Clickable Pills / Cards Grid */}
+          <div className="bg-white dark:bg-zinc-900 p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span className="text-xs font-black text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-emerald-600" />
+                <span>জেলা বেছে নিন (ক্লিক করলে নিচের সব উপজেলার পোস্ট কোড দেখতে পাবেন):</span>
+              </span>
+              <span className="text-[11px] text-zinc-500 font-medium">
+                বর্তমান নির্বাচিত: <strong className="text-amber-600 font-black">{selectedDistrict}</strong> জেলা
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {filteredDistricts.map((dist) => {
+                const isSelected = selectedDistrict === dist.districtBn;
+                return (
+                  <button
+                    key={dist.districtBn}
+                    onClick={() => {
+                      setSelectedDistrict(dist.districtBn);
+                      setSelectedUpazilaFilter("all");
+                    }}
+                    className={`px-3.5 py-2 rounded-2xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${
+                      isSelected
+                        ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-md shadow-amber-600/25 scale-102"
+                        : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 border border-zinc-200/60 dark:border-zinc-700/60"
+                    }`}
+                  >
+                    <span>{dist.districtBn}</span>
+                    <span
+                      className={`text-[10px] font-mono px-1.5 py-0.2 rounded-md ${
+                        isSelected
+                          ? "bg-amber-800 text-amber-100"
+                          : "bg-white dark:bg-zinc-700 text-zinc-500 dark:text-zinc-300"
+                      }`}
+                    >
+                      {dist.headPostCode}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* ========================================================================= */}
+          {/* ACTIVE DISTRICT DETAIL SPOTLIGHT & ALL UPAZILAS VIEW                      */}
+          {/* ========================================================================= */}
+          <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-6">
+            {/* Spotlight District Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-5">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900 text-xs font-black">
+                    {currentDistrictInfo.divisionBn} বিভাগ
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 text-xs font-black">
+                    ✓ ৬৪ জেলা ডিরেক্টরি
                   </span>
                 </div>
+                <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white flex items-center gap-2">
+                  <MapPin className="h-6 w-6 text-amber-600 shrink-0" />
+                  <span>{selectedDistrict} জেলা — সকল উপজেলা, থানা ও পোস্ট কোড</span>
+                </h2>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  প্রধান ডাকঘর: <strong>{currentDistrictInfo.headPostOfficeBn}</strong> • পোস্ট কোড: <strong className="font-mono text-amber-600 font-black">{currentDistrictInfo.headPostCode}</strong>
+                </p>
               </div>
-            );
-          })}
-        </div>
-      </div>
 
-      {/* Postage Rates Guide */}
-      <div className="mx-auto max-w-7xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <Calculator className="h-5 w-5 text-amber-600" />
-          <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
-            বাংলাদেশ ডাক বিভাগ অফিসিয়াল ডাক মাশুল ও পার্সেল চার্জ চার্ট
-          </h3>
-        </div>
-        <p className="text-xs text-zinc-500">
-          সাধারণ চিঠি, রেজিস্ট্রি ডাক ও জিইপি এক্সপ্রেস পার্সেল পাঠানোর সরকারি নির্ধারিত খরচ:
-        </p>
+              {/* Head Office 1-Click Copy Box */}
+              <div
+                onClick={() => handleCopy(currentDistrictInfo.headPostCode)}
+                className="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 flex items-center justify-between gap-4 cursor-pointer hover:shadow-xs transition-all shrink-0"
+              >
+                <div>
+                  <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 block">
+                    {selectedDistrict} জেলা প্রধান কোড
+                  </span>
+                  <span className="text-2xl font-black font-mono text-amber-950 dark:text-amber-200">
+                    {currentDistrictInfo.headPostCode}
+                  </span>
+                </div>
+                <span className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs flex items-center gap-1 shadow-2xs">
+                  {copiedCode === currentDistrictInfo.headPostCode ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copiedCode === currentDistrictInfo.headPostCode ? "কপি হয়েছে!" : "কপি"}</span>
+                </span>
+              </div>
+            </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+            {/* Upazila Filter Chips inside selected District */}
+            {districtUpazilas.length > 1 && (
+              <div className="space-y-2">
+                <span className="text-xs font-black text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                  <Filter className="h-3.5 w-3.5 text-zinc-400" />
+                  <span>উপজেলা / থানা অনুসারে দেখুন:</span>
+                </span>
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs font-bold">
+                  <button
+                    onClick={() => setSelectedUpazilaFilter("all")}
+                    className={`px-3 py-1 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
+                      selectedUpazilaFilter === "all"
+                        ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                    }`}
+                  >
+                    সকল উপজেলা ও থানা ({displayDistrictCodes.length})
+                  </button>
+                  {districtUpazilas.map((upa) => {
+                    const count = districtPostCodes.filter((item) => item.upazilaOrThanaBn === upa).length;
+                    return (
+                      <button
+                        key={upa}
+                        onClick={() => setSelectedUpazilaFilter(upa)}
+                        className={`px-3 py-1 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
+                          selectedUpazilaFilter === upa
+                            ? "bg-amber-600 text-white shadow-xs"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
+                        }`}
+                      >
+                        {upa} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Grid of All Upazilas, Thanas & Sub-offices in Selected District */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {displayDistrictCodes.map((item) => {
+                const isJustCopied = copiedCode === item.postCode;
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => handleCopy(item.postCode)}
+                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 group select-none ${
+                      isJustCopied
+                        ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20"
+                        : "border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-850/60 hover:bg-white dark:hover:bg-zinc-800 hover:border-amber-400 hover:shadow-md hover:-translate-y-0.5"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1 mb-1.5">
+                        <span className="text-[10px] font-black uppercase text-amber-800 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-950/80 px-2 py-0.5 rounded-md">
+                          উপজেলা: {item.upazilaOrThanaBn}
+                        </span>
+                        {item.isHeadOffice ? (
+                          <span className="text-[9px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.5 rounded">
+                            প্রধান ডাকঘর
+                          </span>
+                        ) : (
+                          <span className="text-[9px] font-medium text-zinc-400">
+                            উপ-ডাকঘর
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="font-black text-sm text-zinc-900 dark:text-white group-hover:text-amber-600 transition-colors leading-snug">
+                        {item.postOfficeBn}
+                      </h4>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-between">
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-xl font-black font-mono tracking-wider text-zinc-900 dark:text-white">
+                          {item.postCode}
+                        </span>
+                      </div>
+
+                      <span
+                        className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-xl transition-all ${
+                          isJustCopied
+                            ? "bg-emerald-600 text-white shadow-xs"
+                            : "bg-white dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-amber-600 group-hover:text-white shadow-2xs"
+                        }`}
+                      >
+                        {isJustCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                        <span>{isJustCopied ? "কপি হয়েছে!" : "কপি"}</span>
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* POSTAGE RATES & OFFICIAL PARCEL CHARGES GUIDE                             */}
+      {/* ========================================================================= */}
+      <div className="mx-auto max-w-7xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-xs space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+          <div className="space-y-1">
+            <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white flex items-center gap-2">
+              <Calculator className="h-5 w-5 text-amber-600" />
+              <span>বাংলাদেশ ডাক বিভাগ অফিসিয়াল ডাক মাশুল ও পার্সেল চার্জ চার্ট</span>
+            </h3>
+            <p className="text-xs text-zinc-500">
+              সাধারণ চিঠি, রেজিস্ট্রি ডাক ও জিইপি এক্সপ্রেস পার্সেল পাঠানোর সরকারি নির্ধারিত অফিসিয়াল খরচ:
+            </p>
+          </div>
+
+          <a
+            href="http://www.bdpost.gov.bd"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline shrink-0"
+          >
+            <span>অফিসিয়াল গ্যাজেট রেট</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
           {POSTAGE_RATES_GUIDE.map((rate, i) => (
             <div
               key={i}
-              className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80 space-y-2 flex flex-col justify-between"
+              className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-850 border border-zinc-200/80 dark:border-zinc-700/80 space-y-2.5 flex flex-col justify-between"
             >
               <div className="space-y-1">
                 <span className="text-[10px] font-black uppercase text-amber-600 tracking-wider">
                   {rate.weightBn}
                 </span>
                 <h4 className="font-black text-sm text-zinc-900 dark:text-white">{rate.typeBn}</h4>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">{rate.descBn}</p>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">{rate.descBn}</p>
               </div>
 
               <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700 flex items-center justify-between text-xs">
                 <span className="font-mono font-black text-emerald-600 dark:text-emerald-400 text-sm">
                   {rate.govtFeeBn}
                 </span>
-                <span className="text-zinc-500 text-[11px]">{rate.deliveryTimeBn}</span>
+                <span className="text-zinc-500 text-[11px] font-medium">{rate.deliveryTimeBn}</span>
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Postal Guidelines & Instructions Strip */}
+      <div className="mx-auto max-w-7xl rounded-3xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/60 p-5 sm:p-6 text-xs text-zinc-700 dark:text-zinc-300 space-y-3">
+        <h4 className="font-black text-sm text-amber-950 dark:text-amber-200 flex items-center gap-2">
+          <Info className="h-4 w-4 text-amber-600" />
+          <span>চিঠি বা পার্সেল পাঠানোর সময় সঠিক ঠিকানা লেখার নিয়ম:</span>
+        </h4>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div className="space-y-1">
+            <strong className="text-zinc-900 dark:text-white block">১. পোস্ট কোডের গুরুত্ব</strong>
+            <p className="text-zinc-600 dark:text-zinc-400">
+              খামের ঠিকানার সর্বশেষে ৪ সংখ্যার পোস্ট কোড স্পষ্ট করে লিখুন (যেমন: ঢাকা-১২০৫)। ভুল পোস্ট কোড লিখলে চিঠি পৌঁছাতে বিলম্ব হতে পারে।
+            </p>
+          </div>
+          <div className="space-y-1">
+            <strong className="text-zinc-900 dark:text-white block">২. প্রাপক ও প্রেরকের অবস্থান</strong>
+            <p className="text-zinc-600 dark:text-zinc-400">
+              খামের ডান পাশে প্রাপকের নাম ও বিস্তারিত ঠিকানা এবং বাম পাশে প্রেরকের নাম ও ঠিকানা লিখতে হয়। রেজিস্ট্রি ডাকে মোবাইল নম্বর দিন।
+            </p>
+          </div>
+          <div className="space-y-1">
+            <strong className="text-zinc-900 dark:text-white block">৩. পোস্টাল স্ট্যাম্প যুক্ত করা</strong>
+            <p className="text-zinc-600 dark:text-zinc-400">
+              খামের ওপরের ডান কোনায় নির্ধারিত মূল্যের ডাকটিকিট লাগান। ওজন ২০ গ্রামের বেশি হলে অতিরিক্ত প্রতি ২০ গ্রামের জন্য ৳২ টিকিট দিতে হয়।
+            </p>
+          </div>
         </div>
       </div>
     </div>

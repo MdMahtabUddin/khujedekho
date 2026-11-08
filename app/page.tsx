@@ -1094,6 +1094,18 @@ export default function HomePage() {
                   <span>📐 জমির হিসাব (শতক-কাঠা)</span>
                 </Link>
                 <Link
+                  href="/electricity"
+                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all"
+                >
+                  <span>⚡ বিদ্যুৎ ও লোডশেডিং</span>
+                </Link>
+                <Link
+                  href="/gas-water"
+                  className="inline-flex items-center gap-1 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 hover:bg-cyan-100 border border-cyan-300/80 dark:border-cyan-800 px-2.5 py-1 font-black text-cyan-900 dark:text-cyan-200 transition-all"
+                >
+                  <span>💧 গ্যাস ও ওয়াসা পানি</span>
+                </Link>
+                <Link
                   href="/gov-services?tab=smart_tools&tool=electricity"
                   className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
                 >
