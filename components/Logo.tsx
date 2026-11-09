@@ -1,12 +1,12 @@
 // components/Logo.tsx - Official Dynamic & Animated KhujeDekho Identity
 // Visual Motif: Precision Location Pin + Search Magnifier + Live Clock Dial ("সঠিক সময়ে সঠিক ঠিকানায়")
-// Feature: Multi-color theme shifting signifying "সব নাগরিক সেবা এক প্ল্যাটফর্মে"
+// Feature: Multi-color theme shifting signifying "সব নাগরিক সেবা এক প্ল্যাটফর্মে" with International-grade Smooth Cross-fading
 "use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
-import { useCivicTheme } from "./CivicThemeContext";
+import { useCivicTheme, CIVIC_THEMES } from "./CivicThemeContext";
 
 interface LogoProps {
   size?: "sm" | "md" | "lg" | "xl" | "hero";
@@ -17,50 +17,6 @@ interface LogoProps {
   variant?: "default" | "dark" | "light" | "white" | "hero";
 }
 
-// 5 Dynamic Civic Themes (Changes color on interval to represent that KhujeDekho has EVERYTHING)
-const CIVIC_THEMES = [
-  {
-    name: "নাগরিক সেবা",
-    pinGradFrom: "#059669",
-    pinGradTo: "#0d9488",
-    accent: "#10b981",
-    textGradient: "from-emerald-600 via-teal-600 to-emerald-700",
-    darkTextGradient: "from-emerald-400 via-teal-300 to-emerald-300",
-  },
-  {
-    name: "যাতায়াত ও ট্রানজিট",
-    pinGradFrom: "#0284c7",
-    pinGradTo: "#2563eb",
-    accent: "#38bdf8",
-    textGradient: "from-sky-600 via-blue-600 to-indigo-600",
-    darkTextGradient: "from-sky-400 via-blue-300 to-cyan-300",
-  },
-  {
-    name: "জরুরি ও স্বাস্থ্য",
-    pinGradFrom: "#e11d48",
-    pinGradTo: "#f43f5e",
-    accent: "#fb7185",
-    textGradient: "from-rose-600 via-pink-600 to-rose-700",
-    darkTextGradient: "from-rose-400 via-pink-300 to-rose-300",
-  },
-  {
-    name: "কাঁচাবাজার ও দরদাম",
-    pinGradFrom: "#d97706",
-    pinGradTo: "#f59e0b",
-    accent: "#fbbf24",
-    textGradient: "from-amber-600 via-orange-600 to-amber-700",
-    darkTextGradient: "from-amber-400 via-orange-300 to-yellow-300",
-  },
-  {
-    name: "সরকারি চাকরি ও সেবা",
-    pinGradFrom: "#7c3aed",
-    pinGradTo: "#6366f1",
-    accent: "#a78bfa",
-    textGradient: "from-purple-600 via-indigo-600 to-violet-700",
-    darkTextGradient: "from-purple-400 via-indigo-300 to-violet-300",
-  },
-];
-
 export function Logo({
   size = "md",
   showTagline = true,
@@ -69,8 +25,17 @@ export function Logo({
   asLink = true,
   variant = "default",
 }: LogoProps) {
-  // Dynamic color rotation every 4.5 seconds to showcase "সব সেবা এক প্ল্যাটফর্মে"
   const { themeIndex, theme: activeTheme } = useCivicTheme();
+  const [currentThemeIndex, setCurrentThemeIndex] = useState(themeIndex);
+  const [prevThemeIndex, setPrevThemeIndex] = useState(themeIndex);
+
+  // Smooth international-standard cross-fading when themeIndex shifts
+  useEffect(() => {
+    if (themeIndex !== currentThemeIndex) {
+      setPrevThemeIndex(currentThemeIndex);
+      setCurrentThemeIndex(themeIndex);
+    }
+  }, [themeIndex, currentThemeIndex]);
 
   const iconSizes = {
     sm: "h-8 w-7",
@@ -104,6 +69,12 @@ export function Logo({
       {/* 1. DYNAMIC & ANIMATED LOGO EMBLEM: PIN + SEARCH MAGNIFIER + CLOCK DIAL   */}
       {/* ========================================================================= */}
       <div className={`relative ${iconSizes[size]} shrink-0 transition-transform duration-300 group-hover:scale-105 select-none`}>
+        {/* Ambient Living Halo / Aura Glow behind pin */}
+        <div
+          className="absolute -inset-1 rounded-full blur-md opacity-40 transition-colors duration-1000 -z-10 animate-logo-aura"
+          style={{ backgroundColor: activeTheme.accent }}
+        />
+
         <svg
           viewBox="0 0 100 120"
           fill="none"
@@ -111,11 +82,21 @@ export function Logo({
           className="h-full w-full overflow-visible"
         >
           <defs>
-            {/* Dynamic Animated Gradient for the Location Pin */}
-            <linearGradient id={`pin-grad-${themeIndex}`} x1="16" y1="12" x2="84" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor={activeTheme.pinGradFrom} />
-              <stop offset="100%" stopColor={activeTheme.pinGradTo} />
-            </linearGradient>
+            {/* Pre-define all 10 linear gradients so SVG rendering is rock solid without flickering */}
+            {CIVIC_THEMES.map((t, idx) => (
+              <linearGradient
+                key={t.id}
+                id={`pin-grad-${idx}`}
+                x1="16"
+                y1="12"
+                x2="84"
+                y2="100"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor={t.pinGradFrom} />
+                <stop offset="100%" stopColor={t.pinGradTo} />
+              </linearGradient>
+            ))}
 
             {/* Lens Glass Shadow */}
             <filter id="lens-shadow" x="20" y="16" width="60" height="60" filterUnits="userSpaceOnUse">
@@ -123,7 +104,7 @@ export function Logo({
             </filter>
           </defs>
 
-          {/* 1. Soft Oval Ground Shadow */}
+          {/* 1. Soft Oval Ground Shadow with smooth color interpolation */}
           <ellipse
             cx="50"
             cy="110"
@@ -133,12 +114,21 @@ export function Logo({
             className="transition-colors duration-1000 opacity-25"
           />
 
-          {/* 2. Location Pin Body (সঠিক ঠিকানায়) with Smooth Dynamic Color Transition */}
-          <path
-            d="M 50 100 C 42 86, 15 64, 15 42 A 35 35 0 1 1 85 42 C 85 64, 58 86, 50 100 Z"
-            fill={`url(#pin-grad-${themeIndex})`}
-            className="transition-all duration-1000"
-          />
+          {/* 2. Dual Cross-fading Location Pin Body (সঠিক ঠিকানায়) */}
+          {CIVIC_THEMES.map((t, idx) => {
+            const isCurrent = idx === currentThemeIndex;
+            const isPrev = idx === prevThemeIndex;
+            if (!isCurrent && !isPrev) return null;
+            return (
+              <path
+                key={t.id}
+                d="M 50 100 C 42 86, 15 64, 15 42 A 35 35 0 1 1 85 42 C 85 64, 58 86, 50 100 Z"
+                fill={`url(#pin-grad-${idx})`}
+                className="transition-opacity duration-1000 ease-in-out"
+                style={{ opacity: isCurrent ? 1 : 0 }}
+              />
+            );
+          })}
 
           {/* Subtle Top Inner Gloss Curve on Pin */}
           <path
@@ -159,7 +149,13 @@ export function Logo({
             className="drop-shadow-sm"
           />
           {/* Handle Accent Tip */}
-          <circle cx="73" cy="73" r="3.2" fill="#F59E0B" />
+          <circle
+            cx="73"
+            cy="73"
+            r="3.2"
+            fill={activeTheme.accent}
+            className="transition-colors duration-1000"
+          />
 
           {/* Circular Lens Glass */}
           <circle
@@ -227,11 +223,18 @@ export function Logo({
               y1="42"
               x2="48"
               y2="26"
-              stroke="#F59E0B"
+              stroke={activeTheme.accent}
               strokeWidth="2.2"
               strokeLinecap="round"
+              className="transition-colors duration-1000"
             />
-            <circle cx="48" cy="25.5" r="1.5" fill="#F59E0B" />
+            <circle
+              cx="48"
+              cy="25.5"
+              r="1.5"
+              fill={activeTheme.accent}
+              className="transition-colors duration-1000"
+            />
           </g>
         </svg>
       </div>
@@ -254,18 +257,39 @@ export function Logo({
               khuje
             </span>
 
-            {/* "dekho" - Dynamic Gradient that shifts with active civic category */}
-            <span
-              className={`bg-gradient-to-r ${
-                isDark ? activeTheme.darkTextGradient : activeTheme.textGradient
-              } bg-clip-text text-transparent font-black tracking-tight font-sans transition-all duration-1000`}
-            >
-              dekho
+            {/* "dekho" - Zero-snap seamless cross-fading text gradient stack with continuous chroma wave */}
+            <span className="relative inline-block ml-0.5">
+              {/* Invisible anchor text to preserve typography metrics */}
+              <span className="invisible select-none font-black tracking-tight font-sans">
+                dekho
+              </span>
+
+              {/* Cross-fading gradient layers for each theme */}
+              {CIVIC_THEMES.map((themeItem, idx) => {
+                const isCurrent = idx === currentThemeIndex;
+                const isPrev = idx === prevThemeIndex;
+                if (!isCurrent && !isPrev) return null;
+                return (
+                  <span
+                    key={themeItem.id}
+                    className={`absolute inset-0 bg-gradient-to-r ${
+                      isDark ? themeItem.darkTextGradient : themeItem.textGradient
+                    } bg-clip-text text-transparent font-black tracking-tight font-sans animate-logo-chroma transition-opacity duration-1000 ease-in-out select-none`}
+                    style={{
+                      opacity: isCurrent ? 1 : 0,
+                      pointerEvents: "none",
+                    }}
+                  >
+                    dekho
+                  </span>
+                );
+              })}
             </span>
 
-            {/* Micro Live Sparkle */}
+            {/* Micro Live Sparkle with dynamic accent tint */}
             <Sparkles
-              className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-amber-400 animate-pulse shrink-0 ml-1"
+              className="h-3 w-3 sm:h-3.5 sm:w-3.5 animate-pulse shrink-0 ml-1 transition-colors duration-1000"
+              style={{ color: activeTheme.accent }}
             />
           </div>
 
