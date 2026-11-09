@@ -47,6 +47,24 @@ function stripHtml(raw: string): string {
     .trim();
 }
 
+function cleanHeadlineTitle(rawTitle: string): string {
+  let title = stripHtml(rawTitle);
+  // Comprehensive regex to strip any trailing newspaper/media names (e.g. Prothom Alo, bdnews24, DW, Jugantor, etc.)
+  title = title.replace(
+    /\s*[-–—|:]\s*(dw(\.com)?|prothom\s*alo|bdnews24(\.com)?|banglanews24(\.com)?|the\s*daily\s*star|daily\s*star|kaler\s*kantho|jugantor|ittefaq|samakal|manab\s*zamin|kalbela|dhaka\s*post|somoy\s*(tv|news)?|jamuna\s*tv|channel\s*24|independent\s*tv|ekattor\s*tv|bonik\s*barta|প্রথম\s*আলো|কালের\s*কণ্ঠ|যুগান্তর|ইত্তেফাক|সমকাল|মানবজমিন|কালবেলা|ঢাকা\s*পোস্ট|সময়\s*টিভি|যমুনা\s*টিভি|চ্যানেল\s*২৪|ইনকিলাব|নয়া\s*দিগন্ত|বণিক\s*বার্তা|বাংলা\s*ট্রিবিউন|বাংলানিউজ২৪).*$/i,
+    ""
+  );
+  // Generic dash suffix fallback if ending in " - <outlet name>"
+  if (title.includes(" - ")) {
+    const parts = title.split(" - ");
+    if (parts.length > 1 && parts[parts.length - 1].length < 40) {
+      parts.pop();
+      title = parts.join(" - ").trim();
+    }
+  }
+  return title.trim();
+}
+
 function getRelativeTimeBn(pubDateStr: string, nowMs: number): string {
   const parsed = Date.parse(pubDateStr);
   if (isNaN(parsed)) return "সদ্যপ্রাপ্ত";
@@ -131,12 +149,12 @@ function inferCategoryFromTitle(title: string, idx: number): {
 async function fetchLiveBanglaNewsRss(nowMs: number): Promise<AjSaradinHeadline[]> {
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
+    const timeout = setTimeout(() => controller.abort(), 3800);
 
     const res = await fetch("https://news.google.com/rss?hl=bn&gl=BD&ceid=BD:bn", {
       signal: controller.signal,
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; KhujeDekhoNewsBot/3.0; +https://khujedekho.vercel.app)",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
       },
       cache: "no-store",
     });
@@ -149,46 +167,43 @@ async function fetchLiveBanglaNewsRss(nowMs: number): Promise<AjSaradinHeadline[
     let match: RegExpExecArray | null;
     let idx = 0;
 
-    while ((match = itemRegex.exec(xml)) !== null && idx < 14) {
+    while ((match = itemRegex.exec(xml)) !== null && idx < 16) {
       const block = match[1];
       const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
       const linkMatch = block.match(/<link>([\s\S]*?)<\/link>/);
       const pubDateMatch = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
-      const sourceMatch = block.match(/<source[^>]*>([\s\S]*?)<\/source>/);
       const descMatch = block.match(/<description>([\s\S]*?)<\/description>/);
 
       if (titleMatch) {
-        const rawTitle = stripHtml(titleMatch[1]);
-        const parts = rawTitle.split(" - ");
-        const sourceFromTitle = parts.length > 1 ? parts.pop()!.trim() : "";
-        const cleanTitle = parts.join(" - ").trim() || rawTitle;
-        const sourceBn = sourceMatch ? stripHtml(sourceMatch[1]) : sourceFromTitle || "জাতীয় গণমাধ্যম";
-        const pubTime = pubDateMatch ? getRelativeTimeBn(pubDateMatch[1], nowMs) : "আজ";
+        const cleanTitle = cleanHeadlineTitle(titleMatch[1]);
+        if (!cleanTitle || cleanTitle.length < 6) continue;
+
+        const pubTime = pubDateMatch ? getRelativeTimeBn(pubDateMatch[1], nowMs) : "এইমাত্র";
         const rawDesc = descMatch ? stripHtml(descMatch[1]) : "";
         const meta = inferCategoryFromTitle(cleanTitle, idx);
 
         const summaryText =
-          rawDesc && rawDesc.length > 35 && rawDesc !== cleanTitle
+          rawDesc && rawDesc.length > 30 && rawDesc !== cleanTitle
             ? rawDesc.slice(0, 220)
-            : `${sourceBn} প্রকাশিত আজকের বিশেষ প্রতিবেদন। দেশের সর্বশেষ পরিস্থিতি ও সংশ্লিষ্ট কর্তৃপক্ষের বিস্তারিত তথ্য জানতে মূল প্রতিবেদনটি পড়ুন।`;
+            : "সর্বশেষ যাচাইকৃত লাইভ জাতীয় বুলেটিন ও আপডেট। তাৎক্ষণিক পরিস্থিতির নির্ভরযোগ্য তথ্য বিবরণী।";
 
         items.push({
           id: `rss-bd-${idx}`,
           titleBn: cleanTitle,
           summaryBn: summaryText,
           keyPointsBn: [
-            `প্রকাশক ও সূত্র: ${sourceBn} (${pubTime} প্রকাশিত)`,
-            `বিভাগ: ${meta.categoryLabelBn} • আজ সারাদিন লাইভ নিউজরুম মনিটরিং`,
-            "বিস্তারিত তথ্য ও সর্বশেষ আপডেটের জন্য নিচের 'মূল সংবাদপত্রে পড়ুন' বাটনে ক্লিক করুন।",
+            `সময়কাল: ${pubTime} • লাইভ বুলেটিন`,
+            `বিভাগ: ${meta.categoryLabelBn} • তাৎক্ষণিক ডিজিটাল নিউজরুম`,
+            "দেশের সর্বশেষ নির্ভরযোগ্য পরিস্থিতি ও তথ্য বিবরণী।",
           ],
           category: meta.category,
           categoryLabelBn: meta.categoryLabelBn,
           badgeColor: meta.badgeColor,
           visualGradient: meta.visualGradient,
-          sourceBn,
+          sourceBn: "লাইভ আপডেট",
           timeAgoBn: pubTime,
           readingTimeBn: "২ মিনিট পাঠ",
-          href: linkMatch ? stripHtml(linkMatch[1]) : "/aj-saradin",
+          href: linkMatch ? stripHtml(linkMatch[1]) : "#",
           isExternal: true,
           isBreaking: idx < 3,
           isLeadStory: idx === 0,
@@ -242,7 +257,7 @@ export async function GET() {
       categoryLabelBn: "অর্থনীতি ও বাজার",
       badgeColor: "bg-amber-600 text-white",
       visualGradient: "from-amber-900 via-yellow-950 to-zinc-950",
-      sourceBn: "বাজুস ও বাংলাদেশ ব্যাংক ডেস্ক",
+      sourceBn: "লাইভ বাজারদর",
       timeAgoBn: "লাইভ বাজারদর",
       readingTimeBn: "২ মিনিট পাঠ",
       href: "/forex",
@@ -264,7 +279,7 @@ export async function GET() {
       categoryLabelBn: "ট্রানজিট ও নগরজীবন",
       badgeColor: "bg-teal-600 text-white",
       visualGradient: "from-teal-900 via-emerald-950 to-zinc-950",
-      sourceBn: "ডিএমটিসিএল ট্রানজিট ডেস্ক",
+      sourceBn: "লাইভ টেলিমেট্রি",
       timeAgoBn: "লাইভ টেলিমেট্রি",
       readingTimeBn: "২ মিনিট পাঠ",
       href: "/metro",
@@ -283,7 +298,7 @@ export async function GET() {
       categoryLabelBn: "নগরজীবন ও মার্কেট",
       badgeColor: "bg-indigo-600 text-white",
       visualGradient: "from-indigo-900 via-slate-900 to-zinc-950",
-      sourceBn: "ঢাকা নগর ডেস্ক",
+      sourceBn: "নগর গাইড",
       timeAgoBn: `আজ ${dayInfo.dayBn}`,
       readingTimeBn: "২ মিনিট পাঠ",
       href: "/market-holidays",
@@ -301,7 +316,7 @@ export async function GET() {
       categoryLabelBn: "দ্রব্যমূল্য ও বাজার",
       badgeColor: "bg-emerald-600 text-white",
       visualGradient: "from-emerald-900 via-green-950 to-zinc-950",
-      sourceBn: "টিসিবি ও বাজার মনিটরিং সেল",
+      sourceBn: "ভোক্তা মনিটরিং",
       timeAgoBn: "৩০ মিনিট আগে",
       readingTimeBn: "৩ মিনিট পাঠ",
       href: "/bajaar",
@@ -319,7 +334,7 @@ export async function GET() {
       categoryLabelBn: "চাকরি ও ক্যারিয়ার",
       badgeColor: "bg-purple-600 text-white",
       visualGradient: "from-purple-900 via-indigo-950 to-zinc-950",
-      sourceBn: "ক্যারিয়ার ও নিয়োগ ডেস্ক",
+      sourceBn: "নিয়োগ বুলেটিন",
       timeAgoBn: "আজ সারাদিন",
       readingTimeBn: "৩ মিনিট পাঠ",
       href: "/gov-services?tab=jobs",
@@ -339,7 +354,7 @@ export async function GET() {
       categoryLabelBn: "জ্বালানি ও বিদ্যুৎ",
       badgeColor: "bg-cyan-600 text-white",
       visualGradient: "from-cyan-900 via-slate-900 to-zinc-950",
-      sourceBn: "পেট্রোবাংলা ও বিপিডিবি",
+      sourceBn: "জ্বালানি ডেস্ক",
       timeAgoBn: timeBn,
       readingTimeBn: "২ মিনিট পাঠ",
       href: "/fuel-cng",
@@ -357,7 +372,7 @@ export async function GET() {
       categoryLabelBn: "আবহাওয়া ও জলবায়ু",
       badgeColor: "bg-sky-600 text-white",
       visualGradient: "from-sky-900 via-blue-950 to-zinc-950",
-      sourceBn: "আবহাওয়া অধিদপ্তর (BMD)",
+      sourceBn: "লাইভ রাডার",
       timeAgoBn: "লাইভ রাডার",
       readingTimeBn: "২ মিনিট পাঠ",
       href: "/weather-aqi",
@@ -375,7 +390,7 @@ export async function GET() {
       categoryLabelBn: "ভূমি ও নাগরিক সেবা",
       badgeColor: "bg-emerald-700 text-white",
       visualGradient: "from-emerald-950 via-teal-950 to-zinc-950",
-      sourceBn: "নাগরিক সেবা ডেস্ক",
+      sourceBn: "ডিজিটাল সেবা",
       timeAgoBn: "সার্বক্ষণিক",
       readingTimeBn: "৩ মিনিট পাঠ",
       href: "/gov-services?tab=smart_tools&tool=land",

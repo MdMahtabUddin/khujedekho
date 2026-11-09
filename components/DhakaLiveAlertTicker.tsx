@@ -242,8 +242,8 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     titleBn: "মেট্রোরেল MRT-6 উত্তরা-মতিঝিল রুটে চলাচল স্বাভাবিক — এমআরটি ও র‍্যাপিড পাসে ১০% ভাড়া ছাড়",
     categoryLabelBn: "🚇 ট্রানজিট লাইভ",
     badgeColor: "bg-teal-600 text-white",
-    sourceBn: "ডিএমটিসিএল",
-    timeAgoBn: "লাইভ আপডেট",
+    sourceBn: "লাইভ আপডেট",
+    timeAgoBn: "লাইভ টেলিমেট্রি",
     href: "/metro",
   },
   {
@@ -251,7 +251,7 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     titleBn: "বাজুস স্বর্ণের বাজারদর: ২২ ক্যারেট প্রতি ভরি ৳১,৩৯,৭৯৩ এবং বৈধ রেমিট্যান্সে ২.৫% সরকারি প্রণোদনা",
     categoryLabelBn: "🥇 স্বর্ণ ও রেমিট্যান্স",
     badgeColor: "bg-amber-600 text-white",
-    sourceBn: "বাজুস ও বাংলাদেশ ব্যাংক",
+    sourceBn: "লাইভ আপডেট",
     timeAgoBn: "আজকের দর",
     href: "/forex",
   },
@@ -260,7 +260,7 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     titleBn: "ঢাকা ও বিভাগীয় শহরে টিসিবির ভর্তুকি মূল্যে নিত্যপণ্য বিক্রি চলমান — কাঁচাবাজারের সর্বশেষ দরদাম",
     categoryLabelBn: "🛒 বাজারদর ও টিসিবি",
     badgeColor: "bg-emerald-600 text-white",
-    sourceBn: "টিসিবি মনিটরিং",
+    sourceBn: "লাইভ আপডেট",
     timeAgoBn: "আজ সারাদিন",
     href: "/bajaar",
   },
@@ -269,7 +269,7 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     titleBn: "বিসিএস, ব্যাংক ও সরকারি দপ্তরে চলমান নিয়োগ বিজ্ঞপ্তি — ডেডলাইন কাউন্টডাউন ও অনলাইন আবেদন",
     categoryLabelBn: "💼 চাকরি ও ক্যারিয়ার",
     badgeColor: "bg-purple-600 text-white",
-    sourceBn: "বিপিএসসি ও টেলিটক",
+    sourceBn: "লাইভ আপডেট",
     timeAgoBn: "চলমান",
     href: "/gov-services?tab=jobs",
   },
@@ -278,7 +278,7 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     titleBn: "৬৪ জেলার লাইভ আবহাওয়া রাডার, তাপমাত্রা ও ঢাকার বায়ুমান (AQI) সতর্কবার্তা এক নজরে দেখুন",
     categoryLabelBn: "⛈️ আবহাওয়া ও বায়ুমান",
     badgeColor: "bg-sky-600 text-white",
-    sourceBn: "আবহাওয়া অধিদপ্তর",
+    sourceBn: "লাইভ আপডেট",
     timeAgoBn: "লাইভ রাডার",
     href: "/weather-aqi",
   },
@@ -287,7 +287,7 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     titleBn: "ডিজিটাল ভূমি সেবা ও স্মার্ট ক্যালকুলেটর: শতক, কাঠা, বিঘা জমির হিসাব, বিদ্যুৎ বিল ও যাকাত নির্ণয়",
     categoryLabelBn: "📐 জমির হিসাব ও টুলস",
     badgeColor: "bg-emerald-700 text-white",
-    sourceBn: "নাগরিক পোর্টাল",
+    sourceBn: "লাইভ আপডেট",
     timeAgoBn: "সার্বক্ষণিক",
     href: "/gov-services?tab=smart_tools&tool=land",
   },
@@ -339,7 +339,7 @@ export function DhakaLiveAlertTicker({
 
   useEffect(() => {
     loadLiveHeadlines();
-    const poll = setInterval(loadLiveHeadlines, 120000);
+    const poll = setInterval(loadLiveHeadlines, 45000);
     return () => clearInterval(poll);
   }, [loadLiveHeadlines]);
 
@@ -445,15 +445,15 @@ export function DhakaLiveAlertTicker({
             ? "bg-zinc-950 border-rose-500/30 text-rose-100"
             : tickerMode === "helpline"
             ? `bg-gradient-to-r ${currentHelpline.colorScheme.bg} text-white ${currentHelpline.colorScheme.border}`
-            : "bg-zinc-950/95 dark:bg-black/95 text-white border-zinc-800/80 backdrop-blur-md"
+            : "bg-zinc-950/95 dark:bg-black/95 text-white border-zinc-800/80 backdrop-blur-xl"
         }`}
       >
       {/* Animated bottom progress/shimmer accent */}
       <div
         className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r ${
           tickerMode === "helpline"
-            ? "from-transparent via-amber-400/80 to-transparent"
-            : "from-transparent via-rose-500/80 to-transparent"
+            ? "from-transparent via-amber-400 via-yellow-300 to-transparent"
+            : "from-transparent via-red-500 via-rose-400 to-transparent"
         } animate-pulse`}
       />
 
@@ -463,28 +463,28 @@ export function DhakaLiveAlertTicker({
           {tickerMode === "helpline" ? (
             <Link
               href="/ambulance"
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-950/80 border border-amber-500/40 px-2.5 py-1 text-[11px] font-black text-amber-200 hover:bg-amber-900/90 transition-all cursor-pointer shadow-xs select-none"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-950/90 via-yellow-950/80 to-zinc-950/90 border border-amber-500/40 px-2.5 py-1 text-[11px] font-black text-amber-200 hover:bg-amber-900/90 transition-all cursor-pointer shadow-xs select-none"
               title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-80" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-90" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
               </span>
               <ShieldAlert className="h-3.5 w-3.5 text-amber-400 shrink-0" />
               <span className="tracking-tight text-white font-black">জরুরি হেল্পলাইন</span>
-              <span className="hidden sm:inline-block text-[9px] font-black uppercase tracking-wider bg-amber-500/30 text-amber-200 px-1.5 py-0.2 rounded-full border border-amber-500/40">
+              <span className="hidden sm:inline-block text-[9px] font-black uppercase tracking-wider bg-amber-500 text-zinc-950 px-1.5 py-0.2 rounded font-black shadow-xs shadow-amber-500/40">
                 ২৪/৭
               </span>
             </Link>
           ) : (
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-950/80 border border-rose-500/40 px-2.5 py-1 text-[11px] font-black text-rose-200 shadow-xs select-none">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-red-950/90 via-rose-950/80 to-zinc-950/90 border border-red-500/40 px-2.5 py-1 text-[11px] font-black text-rose-200 shadow-xs select-none">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-80" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-90" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
               </span>
               <Radio className="h-3.5 w-3.5 text-rose-400 shrink-0 animate-pulse" />
               <span className="text-white font-black tracking-tight">সংবাদ শিরোনাম</span>
-              <span className="hidden sm:inline-block text-[9px] font-black uppercase tracking-wider bg-rose-500/30 text-rose-200 px-1.5 py-0.2 rounded-full border border-rose-500/40">
+              <span className="hidden sm:inline-block text-[9px] font-black uppercase tracking-wider bg-red-600 text-white px-1.5 py-0.2 rounded shadow-xs shadow-red-600/40 font-extrabold">
                 LIVE
               </span>
             </div>
@@ -569,33 +569,62 @@ export function DhakaLiveAlertTicker({
                         বিস্তারিত ↗
                       </span>
                     </div>
+                  ) : news.href && news.href.startsWith("http") ? (
+                    <a
+                      href={news.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-w-0 flex-1 flex items-center gap-2 truncate group"
+                      title={`${news.titleBn} (${news.timeAgoBn})`}
+                    >
+                      <span className="font-medium sm:font-semibold text-zinc-100 group-hover:text-amber-200 text-xs sm:text-[13px] truncate transition-colors">
+                        {news.titleBn}
+                      </span>
+                      <span className="hidden lg:inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-semibold text-zinc-300 bg-white/10 hover:bg-white/15 px-2.5 py-0.5 rounded-full border border-white/10 shrink-0 select-none transition-colors">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80" />
+                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                        </span>
+                        <span>{news.timeAgoBn}</span>
+                        <span className="text-zinc-500">•</span>
+                        <span className="text-emerald-400 font-bold tracking-wider uppercase text-[9.5px]">লাইভ</span>
+                      </span>
+                    </a>
                   ) : news.href && !news.href.includes("aj-saradin") && news.href !== "#" ? (
                     <Link
                       href={news.href}
                       className="min-w-0 flex-1 flex items-center gap-2 truncate group"
-                      title={`${news.titleBn} (${news.sourceBn})`}
+                      title={`${news.titleBn} (${news.timeAgoBn})`}
                     >
-                      <span className="font-semibold text-white group-hover:text-amber-300 text-xs sm:text-[13px] truncate transition-colors">
+                      <span className="font-medium sm:font-semibold text-zinc-100 group-hover:text-amber-200 text-xs sm:text-[13px] truncate transition-colors">
                         {news.titleBn}
                       </span>
-                      <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-300 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 shrink-0">
-                        <span>{news.sourceBn}</span>
-                        <span>•</span>
+                      <span className="hidden lg:inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-semibold text-zinc-300 bg-white/10 hover:bg-white/15 px-2.5 py-0.5 rounded-full border border-white/10 shrink-0 select-none transition-colors">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80" />
+                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                        </span>
                         <span>{news.timeAgoBn}</span>
+                        <span className="text-zinc-500">•</span>
+                        <span className="text-emerald-400 font-bold tracking-wider uppercase text-[9.5px]">লাইভ</span>
                       </span>
                     </Link>
                   ) : (
                     <div
                       className="min-w-0 flex-1 flex items-center gap-2 truncate group"
-                      title={`${news.titleBn} (${news.sourceBn})`}
+                      title={`${news.titleBn} (${news.timeAgoBn})`}
                     >
-                      <span className="font-semibold text-white group-hover:text-amber-300 text-xs sm:text-[13px] truncate transition-colors">
+                      <span className="font-medium sm:font-semibold text-zinc-100 group-hover:text-amber-200 text-xs sm:text-[13px] truncate transition-colors">
                         {news.titleBn}
                       </span>
-                      <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-300 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 shrink-0">
-                        <span>{news.sourceBn}</span>
-                        <span>•</span>
+                      <span className="hidden lg:inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-semibold text-zinc-300 bg-white/10 hover:bg-white/15 px-2.5 py-0.5 rounded-full border border-white/10 shrink-0 select-none transition-colors">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80" />
+                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                        </span>
                         <span>{news.timeAgoBn}</span>
+                        <span className="text-zinc-500">•</span>
+                        <span className="text-emerald-400 font-bold tracking-wider uppercase text-[9.5px]">লাইভ</span>
                       </span>
                     </div>
                   )}
@@ -613,13 +642,13 @@ export function DhakaLiveAlertTicker({
             onClick={toggleModeDirectly}
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] sm:text-[11px] font-black border transition-all cursor-pointer shadow-xs active:scale-95 ${
               tickerMode === "helpline"
-                ? "bg-rose-950/70 hover:bg-rose-900 border-rose-500/40 text-rose-200"
-                : "bg-amber-950/70 hover:bg-amber-900 border-amber-500/40 text-amber-200"
+                ? "bg-rose-950/80 hover:bg-rose-900 border-rose-500/40 text-rose-200"
+                : "bg-amber-950/80 hover:bg-amber-900 border-amber-500/40 text-amber-200"
             }`}
             title={
               tickerMode === "helpline"
                 ? "সংবাদ শিরোনাম দেখুন"
-                : "টোল-ফ্রি হেল্পলাইন দেখুন"
+                : "জরুরি হেল্পলাইন দেখুন"
             }
           >
             {tickerMode === "helpline" ? (
@@ -630,7 +659,7 @@ export function DhakaLiveAlertTicker({
             ) : (
               <>
                 <Phone className="h-2.5 w-2.5 text-amber-400" />
-                <span>টোল-ফ্রি হেল্পলাইন</span>
+                <span>জরুরি হেল্পলাইন</span>
               </>
             )}
           </button>
@@ -639,7 +668,7 @@ export function DhakaLiveAlertTicker({
           <button
             type="button"
             onClick={() => setIsPaused((prev) => !prev)}
-            className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+            className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white transition-colors cursor-pointer active:scale-90"
             title={isPaused ? "শিরোনাম চালু করুন (Play)" : "শিরোনাম পজ করুন (Pause)"}
             aria-label={isPaused ? "Play" : "Pause"}
           >
@@ -651,7 +680,7 @@ export function DhakaLiveAlertTicker({
           </button>
 
           {/* Counter */}
-          <span className="text-[10px] font-mono text-zinc-300 font-bold bg-white/10 px-2 py-0.5 rounded-md border border-white/10 hidden md:inline shrink-0 min-w-[36px] text-center">
+          <span className="text-[10px] font-mono text-zinc-300 font-bold bg-white/10 px-2 py-0.5 rounded-md border border-white/10 hidden md:inline shrink-0 min-w-[38px] text-center">
             {toBnDigit((activeIndex % currentListLength) + 1)}/{toBnDigit(currentListLength)}
           </span>
 
@@ -660,7 +689,7 @@ export function DhakaLiveAlertTicker({
             <button
               type="button"
               onClick={stepBackward}
-              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white transition-colors cursor-pointer active:scale-95"
+              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white transition-colors cursor-pointer active:scale-90"
               aria-label="পূর্ববর্তী"
               title="পূর্ববর্তী"
             >
@@ -669,7 +698,7 @@ export function DhakaLiveAlertTicker({
             <button
               type="button"
               onClick={stepForward}
-              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white transition-colors cursor-pointer active:scale-90"
               aria-label="পরবর্তী"
               title="পরবর্তী"
             >
