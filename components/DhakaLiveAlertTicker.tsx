@@ -12,6 +12,8 @@ import {
   Radio,
   ExternalLink,
   Sparkles,
+  Play,
+  Pause,
 } from "lucide-react";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { useSectionSettings } from "@/components/SectionSettingsContext";
@@ -435,7 +437,7 @@ export function DhakaLiveAlertTicker({
 
       <div
         role="region"
-        aria-label="জাতীয় জরুরি হেল্পলাইন ও আজ সারাদিন সংবাদ শিরোনাম"
+        aria-label="জাতীয় জরুরি হেল্পলাইন ও সংবাদ শিরোনাম"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         className={`w-full relative overflow-hidden py-1.5 sm:py-2 transition-all duration-700 select-none border-b ${
@@ -443,51 +445,49 @@ export function DhakaLiveAlertTicker({
             ? "bg-zinc-950 border-rose-500/30 text-rose-100"
             : tickerMode === "helpline"
             ? `bg-gradient-to-r ${currentHelpline.colorScheme.bg} text-white ${currentHelpline.colorScheme.border}`
-            : "bg-gradient-to-r from-emerald-950 via-slate-950 to-amber-950/95 text-white border-emerald-500/40"
+            : "bg-zinc-950/95 dark:bg-black/95 text-white border-zinc-800/80 backdrop-blur-md"
         }`}
       >
       {/* Animated bottom progress/shimmer accent */}
       <div
         className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r ${
           tickerMode === "helpline"
-            ? "from-transparent via-rose-400/70 to-transparent"
-            : "from-transparent via-amber-400/80 to-transparent"
+            ? "from-transparent via-amber-400/80 to-transparent"
+            : "from-transparent via-rose-500/80 to-transparent"
         } animate-pulse`}
       />
 
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3 text-xs">
-        {/* Left: Mode Indicator Badge + Direct Navigation */}
+        {/* Left: Mode Indicator Badge */}
         <div className="flex items-center gap-1.5 shrink-0">
           {tickerMode === "helpline" ? (
             <Link
               href="/ambulance"
-              className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 px-2.5 py-0.5 text-[11px] font-black text-rose-200 hover:bg-rose-500/30 hover:text-white transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-950/80 border border-amber-500/40 px-2.5 py-1 text-[11px] font-black text-amber-200 hover:bg-amber-900/90 transition-all cursor-pointer shadow-xs select-none"
               title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-80" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
               </span>
-              <ShieldAlert className="h-3.5 w-3.5 text-rose-300 shrink-0" />
-              <span className="hidden md:inline">জরুরি ও টোল-ফ্রি হেল্পলাইন</span>
-              <span className="md:hidden">হেল্পলাইন</span>
+              <ShieldAlert className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <span className="tracking-tight text-white font-black">জরুরি হেল্পলাইন</span>
+              <span className="hidden sm:inline-block text-[9px] font-black uppercase tracking-wider bg-amber-500/30 text-amber-200 px-1.5 py-0.2 rounded-full border border-amber-500/40">
+                ২৪/৭
+              </span>
             </Link>
           ) : (
-            <Link
-              href="/aj-saradin"
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 px-2.5 py-0.5 text-[11px] font-black text-amber-200 hover:bg-amber-500/30 hover:text-white transition-all cursor-pointer shadow-2xs"
-              title="আজ সারাদিন — সবগুলো লাইভ সংবাদ শিরোনাম দেখুন"
-            >
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-950/80 border border-rose-500/40 px-2.5 py-1 text-[11px] font-black text-rose-200 shadow-xs select-none">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-80" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
               </span>
-              <Newspaper className="h-3.5 w-3.5 text-amber-300 shrink-0" />
-              <span>আজ সারাদিন</span>
-              <span className="hidden sm:inline text-[10px] text-emerald-300 font-bold">
-                • সংবাদ শিরোনাম
+              <Radio className="h-3.5 w-3.5 text-rose-400 shrink-0 animate-pulse" />
+              <span className="text-white font-black tracking-tight">সংবাদ শিরোনাম</span>
+              <span className="hidden sm:inline-block text-[9px] font-black uppercase tracking-wider bg-rose-500/30 text-rose-200 px-1.5 py-0.2 rounded-full border border-rose-500/40">
+                LIVE
               </span>
-            </Link>
+            </div>
           )}
         </div>
 
@@ -549,7 +549,7 @@ export function DhakaLiveAlertTicker({
                     <span>{news.categoryLabelBn}</span>
                   </span>
 
-                  {/* Clickable Headline Link */}
+                  {/* Clickable Headline */}
                   {isMaintenanceItem ? (
                     <div
                       onClick={() =>
@@ -569,21 +569,35 @@ export function DhakaLiveAlertTicker({
                         বিস্তারিত ↗
                       </span>
                     </div>
-                  ) : (
+                  ) : news.href && !news.href.includes("aj-saradin") && news.href !== "#" ? (
                     <Link
-                      href={news.isExternal ? "/aj-saradin" : news.href}
+                      href={news.href}
                       className="min-w-0 flex-1 flex items-center gap-2 truncate group"
-                      title={`${news.titleBn} (${news.sourceBn}) — বিস্তারিত দেখুন`}
+                      title={`${news.titleBn} (${news.sourceBn})`}
                     >
-                      <span className="font-bold text-white group-hover:text-amber-200 text-xs sm:text-[13px] truncate transition-colors">
+                      <span className="font-semibold text-white group-hover:text-amber-300 text-xs sm:text-[13px] truncate transition-colors">
                         {news.titleBn}
                       </span>
-                      <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300/90 bg-white/10 px-2 py-0.2 rounded-full shrink-0">
+                      <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-300 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 shrink-0">
                         <span>{news.sourceBn}</span>
                         <span>•</span>
                         <span>{news.timeAgoBn}</span>
                       </span>
                     </Link>
+                  ) : (
+                    <div
+                      className="min-w-0 flex-1 flex items-center gap-2 truncate group"
+                      title={`${news.titleBn} (${news.sourceBn})`}
+                    >
+                      <span className="font-semibold text-white group-hover:text-amber-300 text-xs sm:text-[13px] truncate transition-colors">
+                        {news.titleBn}
+                      </span>
+                      <span className="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-300 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 shrink-0">
+                        <span>{news.sourceBn}</span>
+                        <span>•</span>
+                        <span>{news.timeAgoBn}</span>
+                      </span>
+                    </div>
                   )}
                 </div>
               );
@@ -591,55 +605,62 @@ export function DhakaLiveAlertTicker({
           )}
         </div>
 
-        {/* Right: Instant Mode Switcher ("আজ সারাদিন" / "হেল্পলাইন"), Portal Link & Carousel Controls */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        {/* Right: Instant Mode Switcher, Pause/Play & Carousel Controls */}
+        <div className="flex items-center gap-2 shrink-0">
           {/* Quick Mode Toggle Button */}
           <button
             type="button"
             onClick={toggleModeDirectly}
-            className={`hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black border transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] sm:text-[11px] font-black border transition-all cursor-pointer shadow-xs active:scale-95 ${
               tickerMode === "helpline"
-                ? "bg-amber-500/20 hover:bg-amber-500/35 border-amber-400/50 text-amber-200"
-                : "bg-rose-500/20 hover:bg-rose-500/35 border-rose-400/50 text-rose-200"
+                ? "bg-rose-950/70 hover:bg-rose-900 border-rose-500/40 text-rose-200"
+                : "bg-amber-950/70 hover:bg-amber-900 border-amber-500/40 text-amber-200"
             }`}
             title={
               tickerMode === "helpline"
-                ? "এখনই 'আজ সারাদিন' সংবাদ শিরোনাম দেখুন"
-                : "এখনই জরুরি হেল্পলাইন দেখুন"
+                ? "সংবাদ শিরোনাম দেখুন"
+                : "টোল-ফ্রি হেল্পলাইন দেখুন"
             }
           >
             {tickerMode === "helpline" ? (
               <>
-                <Newspaper className="h-3 w-3 text-amber-300" />
-                <span>আজ সারাদিন শিরোনাম</span>
+                <Radio className="h-3 w-3 text-rose-400 animate-pulse" />
+                <span>সংবাদ শিরোনাম</span>
               </>
             ) : (
               <>
-                <Phone className="h-2.5 w-2.5 text-rose-300" />
+                <Phone className="h-2.5 w-2.5 text-amber-400" />
                 <span>টোল-ফ্রি হেল্পলাইন</span>
               </>
             )}
           </button>
 
-          {/* Direct Link to /aj-saradin full page */}
-          <Link
-            href="/aj-saradin"
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white transition-colors"
-            title="আজ সারাদিন — সকল সংবাদ শিরোনাম পেজে যান"
+          {/* Pause / Play Button */}
+          <button
+            type="button"
+            onClick={() => setIsPaused((prev) => !prev)}
+            className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+            title={isPaused ? "শিরোনাম চালু করুন (Play)" : "শিরোনাম পজ করুন (Pause)"}
+            aria-label={isPaused ? "Play" : "Pause"}
           >
-            <span className="hidden xl:inline">সব শিরোনাম</span>
-            <ExternalLink className="h-2.5 w-2.5 text-amber-300" />
-          </Link>
+            {isPaused ? (
+              <Play className="h-3 w-3 text-emerald-400" />
+            ) : (
+              <Pause className="h-3 w-3 text-amber-300" />
+            )}
+          </button>
 
-          <span className="text-[10px] font-mono text-zinc-300 hidden md:inline shrink-0 min-w-[34px] text-right">
+          {/* Counter */}
+          <span className="text-[10px] font-mono text-zinc-300 font-bold bg-white/10 px-2 py-0.5 rounded-md border border-white/10 hidden md:inline shrink-0 min-w-[36px] text-center">
             {toBnDigit((activeIndex % currentListLength) + 1)}/{toBnDigit(currentListLength)}
           </span>
 
+          {/* Chevrons */}
           <div className="flex items-center gap-0.5">
             <button
               type="button"
               onClick={stepBackward}
-              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white transition-colors cursor-pointer active:scale-95"
               aria-label="পূর্ববর্তী"
               title="পূর্ববর্তী"
             >

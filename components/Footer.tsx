@@ -188,7 +188,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-1.5 text-xs">
               {[
-                { label: "আজ সারাদিন — সংবাদ শিরোনাম", href: "/aj-saradin", icon: Newspaper },
+                { label: "মেট্রোরেল ও ট্রানজিট শিডিউল", href: "/metro", icon: Train },
                 { label: "জমির হিসাব (শতক-কাঠা কনভার্টার)", href: "/gov-services?tab=smart_tools&tool=land", icon: Calculator },
                 { label: "সরকারি চাকরি ও সার্কুলার", href: "/gov-services?tab=jobs", icon: Briefcase },
                 { label: "পাসপোর্ট, এনআইডি ও সরকারি ফি", href: "/gov-services?tab=citizen_fees", icon: ShieldCheck },

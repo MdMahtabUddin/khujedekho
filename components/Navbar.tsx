@@ -281,36 +281,8 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Right side navigation items: Aj Saradin -> Civic Hub -> Emergency -> Lang/Auth */}
+        {/* Right side navigation items: Civic Hub -> Emergency -> Lang/Auth */}
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0">
-          {/* 0.5 "আজ সারাদিন" (Live News Headlines) Direct Navbar Button */}
-          <Link
-            href="/aj-saradin"
-            onClick={(e) => {
-              if (!isSectionEnabled("menuAjSaradin")) {
-                handleNavClick(e, "আজ সারাদিন — লাইভ সংবাদ বুলেটিন", "menuAjSaradin");
-              }
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3.5 h-8 text-xs font-black transition-all shadow-2xs hover:shadow-xs active:scale-95 whitespace-nowrap shrink-0 ${
-              !isSectionEnabled("menuAjSaradin")
-                ? "bg-amber-100 dark:bg-amber-950/70 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 cursor-pointer"
-                : "bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-amber-500/15 hover:from-amber-500/25 hover:to-rose-500/20 dark:from-amber-950/70 dark:to-rose-950/60 border-amber-400/60 dark:border-amber-700/70 text-amber-950 dark:text-amber-200"
-            }`}
-            title={lang === "bn" ? "আজ সারাদিন — লাইভ সংবাদ শিরোনাম ও ব্রেকিং নিউজ" : "Aj Saradin — Live News Headlines"}
-          >
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600" />
-            </span>
-            <Newspaper className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-            <span>{lang === "bn" ? "আজ সারাদিন" : "Aj Saradin"}</span>
-            {!isSectionEnabled("menuAjSaradin") && (
-              <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-500 text-zinc-950 rounded-full">
-                আপগ্রেড
-              </span>
-            )}
-          </Link>
-
           {/* 1. Civic Hub (নাগরিক সেবা - ২৪+) Mega Dropdown */}
           <div className="relative shrink-0" ref={dropdownRef}>
             <button
@@ -733,19 +705,6 @@ export function Navbar() {
                       <span>{lang === "bn" ? "স্বর্ণ, রেমিট্যান্স, জমি ও ক্যারিয়ার" : "Gold, Forex, Land & Career"}</span>
                     </div>
                     <ul className="space-y-1">
-                      <li>
-                        <Link
-                          href="/aj-saradin"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 bg-rose-50/80 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 border border-rose-200/80 dark:border-rose-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
-                        >
-                          <Newspaper className="h-4 w-4 text-rose-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-black block text-rose-900 dark:text-rose-200">{lang === "bn" ? "📰 আজ সারাদিন — সংবাদ শিরোনাম" : "📰 Aj Saradin — Live News"}</span>
-                            <span className="text-[10px] text-rose-700 dark:text-rose-400">{lang === "bn" ? "দেশের লাইভ শিরোনাম ও নাগরিক বুলেটিন" : "Live Headlines & Civic Bulletin"}</span>
-                          </div>
-                        </Link>
-                      </li>
                       <li>
                         <Link
                           href="/gold"
@@ -1373,29 +1332,6 @@ export function Navbar() {
               {lang === "bn" ? "🥇 স্বর্ণ, রেমিট্যান্স, জমির হিসাব ও ক্যারিয়ার" : "🥇 Gold, Forex, Land & Career"}
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
-              <Link
-                href="/aj-saradin"
-                onClick={(e) => {
-                  if (!isSectionEnabled("menuAjSaradin")) {
-                    handleNavClick(e, "আজ সারাদিন — সংবাদ শিরোনাম", "menuAjSaradin");
-                  } else {
-                    setMobileMenuOpen(false);
-                  }
-                }}
-                className={`col-span-2 flex items-center justify-between gap-2 rounded-xl border p-2.5 ${
-                  !isSectionEnabled("menuAjSaradin")
-                    ? "border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
-                    : "border-rose-300 bg-rose-50/80 text-rose-950 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
-                }`}
-              >
-                <div className="flex items-center gap-2 truncate">
-                  <Newspaper className="h-4 w-4 text-rose-600 shrink-0" />
-                  <span className="truncate font-black">{lang === "bn" ? "📰 আজ সারাদিন — লাইভ সংবাদ শিরোনাম" : "📰 Aj Saradin — Live Headlines"}</span>
-                </div>
-                {!isSectionEnabled("menuAjSaradin") && (
-                  <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-500 text-zinc-950 rounded-full">আপগ্রেড</span>
-                )}
-              </Link>
               <Link
                 href="/gold"
                 onClick={(e) => {
