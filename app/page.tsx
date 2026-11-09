@@ -1386,9 +1386,10 @@ export default function HomePage() {
         </div>
 
         {/* Premier Featured Spotlight: Bangladesh Tourist Places & Sightseeing Directory */}
-        <div className="mb-6 rounded-3xl border border-teal-200/90 dark:border-teal-900/60 bg-gradient-to-br from-teal-900 via-emerald-950 to-zinc-950 text-white p-5 sm:p-6 shadow-xl relative overflow-hidden group">
-          <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-teal-500/15 blur-3xl pointer-events-none group-hover:bg-teal-500/25 transition-all duration-700" />
-          <div className="absolute right-1/3 -bottom-10 h-40 w-40 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none" />
+        <div className="mb-6 rounded-3xl border border-teal-500/30 hover:border-teal-400/50 bg-gradient-to-br from-teal-900 via-emerald-950 to-zinc-950 text-white p-5 sm:p-6 shadow-xl relative overflow-hidden group transition-all duration-500">
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-teal-400 via-emerald-300 to-transparent animate-beam-shimmer pointer-events-none" />
+          <div className="absolute -right-10 -top-10 h-64 w-64 rounded-full bg-teal-500/20 blur-3xl pointer-events-none animate-aurora-glow" />
+          <div className="absolute right-1/3 -bottom-10 h-52 w-52 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none animate-pulse-subtle" />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-3 max-w-2xl">

@@ -1618,30 +1618,34 @@ ${gdApplicantName || "[আপনার নাম]"}
       {/* 2. UNIFIED MODERN INTERNATIONAL STANDARD ACTIVE SERVICE CARD             */}
       {/* ========================================================================= */}
       <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
-        <div className="rounded-3xl border border-zinc-800/80 bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950/90 text-white p-5 sm:p-7 shadow-2xl relative overflow-hidden group">
-          {/* Ambient Lighting Orbs */}
-          <div className="absolute top-0 right-0 -mt-16 -mr-16 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none group-hover:bg-emerald-500/25 transition-all duration-700" />
-          <div className="absolute bottom-0 left-1/3 -mb-16 h-56 w-56 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
+        <div className="rounded-3xl border border-zinc-800/80 hover:border-emerald-500/40 bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950/90 text-white p-5 sm:p-7 shadow-2xl relative overflow-hidden group transition-all duration-500 hover:shadow-emerald-950/30">
+          {/* Animated Traveling Border Beam (International Standard) */}
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
+
+          {/* Ambient Lighting Orbs with Silky Multi-layer Animation */}
+          <div className="absolute top-0 right-0 -mt-16 -mr-16 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none animate-aurora-glow" />
+          <div className="absolute bottom-0 left-1/3 -mb-16 h-64 w-64 rounded-full bg-teal-500/15 blur-3xl pointer-events-none animate-pulse-subtle" />
+          <div className="absolute -top-12 -left-12 h-48 w-48 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none animate-orbit-glow" />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* Left Content Area */}
             <div className="space-y-3.5 max-w-3xl">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-black uppercase tracking-wider text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-black uppercase tracking-wider text-emerald-300 shadow-xs">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                   </span>
                   <span>{activeModule.category === "stream" ? "LIVE STREAM" : "VERIFIED CIVIC PORTAL"}</span>
                 </span>
-                <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-zinc-300 border border-white/10 flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-zinc-300 border border-white/10 flex items-center gap-1.5 backdrop-blur-xs">
                   <ActiveIcon className="h-3.5 w-3.5 text-emerald-400" />
                   <span>সক্রিয় বিভাগ: {activeModule.titleBn}</span>
                 </span>
                 <span className="px-3 py-1 rounded-full bg-emerald-500/30 text-[11px] font-black text-emerald-200 border border-emerald-400/30">
                   {activeModule.badgeBn}
                 </span>
-                <span className="text-[11px] font-mono text-zinc-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full flex items-center gap-1.5">
+                <span className="text-[11px] font-mono text-zinc-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-xs">
                   <Clock className="h-3.5 w-3.5 text-emerald-400" />
                   <span>ঢাকা, বাংলাদেশ • {dhakaDateStr}</span>
                 </span>
@@ -1680,8 +1684,8 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
             </div>
 
-            {/* Right: Dynamic Context-Aware Metrics Strip */}
-            <div className="shrink-0 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 sm:p-5 shadow-2xl min-w-[260px] lg:min-w-[280px]">
+            {/* Right: Dynamic Context-Aware Metrics Strip with Glassmorphism */}
+            <div className="shrink-0 bg-white/5 backdrop-blur-md border border-white/10 hover:border-emerald-400/30 hover:bg-white/[0.08] rounded-2xl p-4 sm:p-5 shadow-2xl min-w-[260px] lg:min-w-[280px] transition-all duration-300">
               <div className="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4 divide-y sm:divide-y-0 lg:divide-y divide-white/10">
                 {getSectionMetrics(activeTab).map((m, idx) => (
                   <div key={idx} className={idx > 0 ? "pt-2.5 lg:pt-3" : ""}>

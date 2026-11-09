@@ -824,8 +824,10 @@ export default function TcbTrucksPage() {
         {activeMainTab === "compare" && (
           <div className="space-y-6">
             {/* Header Banner */}
-            <div className="rounded-3xl bg-linear-to-r from-indigo-950 via-slate-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
-              <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+            <div className="rounded-3xl bg-linear-to-r from-indigo-950 via-slate-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-indigo-500/20 hover:border-indigo-500/40 transition-all duration-500">
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-400 via-emerald-300 to-transparent animate-beam-shimmer pointer-events-none" />
+              <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl animate-aurora-glow" />
+              <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl animate-pulse-subtle" />
               <div className="relative z-10 max-w-3xl space-y-3">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-indigo-200 backdrop-blur-md">
                   <Scale className="h-4 w-4 text-indigo-300" />
@@ -989,8 +991,10 @@ export default function TcbTrucksPage() {
         {activeMainTab === "calculator" && (
           <div className="space-y-6 max-w-4xl mx-auto">
             {/* Calculator Hero */}
-            <div className="rounded-3xl bg-linear-to-r from-amber-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
-              <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl" />
+            <div className="rounded-3xl bg-linear-to-r from-amber-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-amber-500/20 hover:border-amber-500/40 transition-all duration-500">
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 via-emerald-300 to-transparent animate-beam-shimmer pointer-events-none" />
+              <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-amber-500/20 blur-3xl animate-aurora-glow" />
+              <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl animate-pulse-subtle" />
               <div className="relative z-10 space-y-3">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-200 backdrop-blur-md">
                   <Calculator className="h-4 w-4 text-amber-300" />

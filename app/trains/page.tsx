@@ -239,9 +239,12 @@ export default function TrainsSchedulePage() {
 
       {/* Hero Banner with Railway Motion Visualizer */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white p-6 sm:p-10 shadow-2xl relative overflow-hidden border border-emerald-500/20">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 right-10 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white p-6 sm:p-10 shadow-2xl relative overflow-hidden border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-500">
+          {/* Animated Traveling Border Beam */}
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
+
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-aurora-glow" />
+          <div className="absolute bottom-0 right-10 w-80 h-80 bg-teal-500/15 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
 
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="max-w-2xl space-y-4">
@@ -341,9 +344,13 @@ export default function TrainsSchedulePage() {
       {/* 🔴 LIVE COUNTDOWN: NEXT 3 UPCOMING TRAINS (এখন থেকে পরবর্তী ৩টি ট্রেন)     */}
       {/* ========================================================================= */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950 text-white p-5 sm:p-7 border border-emerald-500/30 shadow-xl space-y-4 relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950 text-white p-5 sm:p-7 border border-emerald-500/30 hover:border-emerald-500/50 shadow-xl space-y-4 relative overflow-hidden transition-all duration-500">
+          {/* Animated Traveling Border Beam */}
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-rose-500 via-amber-400 to-transparent animate-beam-shimmer pointer-events-none" />
+
           {/* Subtle Glow Background Accent */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-aurora-glow" />
+          <div className="absolute bottom-0 left-10 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
 
           {/* Countdown Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-3">

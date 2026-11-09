@@ -161,8 +161,10 @@ export default function SpecializedHospitalsPage() {
       </div>
 
       {/* Hero Header */}
-      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-r from-rose-950 via-zinc-900 to-teal-950 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-r from-rose-950 via-zinc-900 to-teal-950 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden border border-rose-500/20 hover:border-rose-500/40 transition-all duration-500">
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-rose-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/15 rounded-full blur-3xl pointer-events-none animate-aurora-glow" />
+        <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-rose-200 backdrop-blur-md">
             <Hospital className="h-4 w-4 text-rose-300" />

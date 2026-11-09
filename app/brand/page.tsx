@@ -80,7 +80,10 @@ export default function BrandIdentityPage() {
       </div>
 
       {/* Hero Header */}
-      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-r from-emerald-950 via-teal-950 to-zinc-900 text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-r from-emerald-950 via-teal-950 to-zinc-900 text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-500">
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
+        <div className="pointer-events-none absolute -top-16 -right-16 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl animate-aurora-glow" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-teal-500/15 blur-3xl animate-pulse-subtle" />
         <div className="relative z-10 max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-emerald-200 backdrop-blur-md">
             <Compass className="h-4 w-4" />

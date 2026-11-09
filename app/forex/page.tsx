@@ -167,8 +167,10 @@ export default function ForexRatesPage() {
         {/* ========================================================================= */}
         {/* 2. HERO COMMAND BANNER                                                    */}
         {/* ========================================================================= */}
-        <div className="rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950 via-teal-950 to-zinc-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 -mt-10 -mr-10 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
+        <div className="rounded-3xl border border-emerald-500/30 hover:border-emerald-500/50 bg-gradient-to-br from-emerald-950 via-teal-950 to-zinc-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden transition-all duration-500">
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
+          <div className="absolute top-0 right-0 -mt-10 -mr-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none animate-aurora-glow" />
+          <div className="absolute bottom-0 left-1/4 -mb-10 h-64 w-64 rounded-full bg-teal-500/15 blur-3xl pointer-events-none animate-pulse-subtle" />
           
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">

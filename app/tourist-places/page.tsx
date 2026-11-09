@@ -879,7 +879,10 @@ export default function TouristPlacesPage() {
           5. TOURIST SAFETY & TRAVEL ADVISORY SECTION (World-Class Guidelines)
           ========================================================================= */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-        <div className="rounded-3xl border border-teal-200/90 dark:border-teal-900/60 bg-gradient-to-br from-teal-900 via-emerald-950 to-zinc-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+        <div className="rounded-3xl border border-teal-500/30 hover:border-teal-500/60 bg-gradient-to-br from-teal-900 via-emerald-950 to-zinc-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden transition-all duration-500">
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-teal-400 via-emerald-300 to-transparent animate-beam-shimmer pointer-events-none" />
+          <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-teal-500/20 blur-3xl animate-aurora-glow" />
+          <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl animate-pulse-subtle" />
           <div className="relative z-10 space-y-6">
             <div className="flex items-center gap-2.5">
               <div className="h-10 w-10 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300">

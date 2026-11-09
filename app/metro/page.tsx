@@ -135,7 +135,10 @@ export default function MetroPage() {
         {/* ============================================================== */}
         {/* 1. REAL-TIME NEXT TRAIN ARRIVAL COUNTDOWN HERO */}
         {/* ============================================================== */}
-        <div className="rounded-3xl border border-teal-200 bg-linear-to-br from-teal-900 via-zinc-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6">
+        <div className="rounded-3xl border border-teal-500/30 hover:border-teal-500/60 bg-linear-to-br from-teal-900 via-zinc-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6 transition-all duration-500">
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-teal-400 via-emerald-300 to-transparent animate-beam-shimmer pointer-events-none" />
+          <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-teal-500/20 blur-3xl animate-aurora-glow" />
+          <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl animate-pulse-subtle" />
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-teal-200 backdrop-blur-md mb-2">

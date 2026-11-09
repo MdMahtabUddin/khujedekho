@@ -334,7 +334,9 @@ export default function GovOfficialMonitorHub() {
       {/* ===================================================================== */}
       {/* 1. INTERNATIONAL STANDARD LIVE TELEMETRY & SOURCE CONNECTION BAR      */}
       {/* ===================================================================== */}
-      <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
+      <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/40 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden transition-all duration-300 relative">
+        {/* Animated Traveling Border Beam */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
         {/* Sleek Action Toolbar: Source Portal Filter Drawer & Live Sync Button */}
         <div className="px-5 py-3 sm:px-6 bg-zinc-50 dark:bg-zinc-850/80 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">

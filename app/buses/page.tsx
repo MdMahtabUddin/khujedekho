@@ -542,10 +542,10 @@ export default function BusRoutesPage() {
       </div>
 
       {/* 2. HERO BANNER: HIGHWAY EXPRESSWAY CORRIDOR & LIVE TRANSIT TRACKER */}
-      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-br from-stone-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-10 shadow-2xl relative overflow-hidden border border-emerald-500/25">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-emerald-500 opacity-60" />
+      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-br from-stone-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-10 shadow-2xl relative overflow-hidden border border-emerald-500/25 hover:border-emerald-500/45 transition-all duration-500">
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-amber-300 to-transparent animate-beam-shimmer pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-aurora-glow" />
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
 
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl space-y-4">
@@ -2232,8 +2232,10 @@ export default function BusRoutesPage() {
       {activeTab === "travel_places" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-fade-in">
           {/* Hero Header */}
-          <div className="rounded-3xl bg-linear-to-r from-rose-950 via-zinc-900 to-indigo-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-rose-500/20">
-            <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-rose-500/15 blur-3xl" />
+          <div className="rounded-3xl bg-linear-to-r from-rose-950 via-zinc-900 to-indigo-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-rose-500/20 hover:border-rose-500/40 transition-all duration-500">
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-rose-400 via-indigo-300 to-transparent animate-beam-shimmer pointer-events-none" />
+            <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-rose-500/20 blur-3xl animate-aurora-glow" />
+            <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-indigo-500/15 blur-3xl animate-pulse-subtle" />
             <div className="relative z-10 max-w-3xl space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-rose-200 backdrop-blur-md">
                 <Compass className="h-4 w-4 text-rose-300 animate-spin-slow" />
@@ -2411,8 +2413,10 @@ export default function BusRoutesPage() {
       {activeTab === "all_districts" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-fade-in">
           {/* Hero Header */}
-          <div className="rounded-3xl bg-linear-to-r from-indigo-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-indigo-500/20">
-            <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-indigo-500/15 blur-3xl" />
+          <div className="rounded-3xl bg-linear-to-r from-indigo-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-indigo-500/20 hover:border-indigo-500/40 transition-all duration-500">
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-400 via-emerald-300 to-transparent animate-beam-shimmer pointer-events-none" />
+            <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl animate-aurora-glow" />
+            <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl animate-pulse-subtle" />
             <div className="relative z-10 max-w-3xl space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-indigo-200 backdrop-blur-md">
                 <MapPin className="h-4 w-4 text-indigo-300" />
@@ -2599,8 +2603,10 @@ export default function BusRoutesPage() {
       {activeTab === "tolls" && (
         <div className="mx-auto max-w-7xl space-y-8 animate-fade-in">
           {/* Toll Hero Banner */}
-          <div className="rounded-3xl bg-linear-to-r from-amber-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-amber-500/20">
-            <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl" />
+          <div className="rounded-3xl bg-linear-to-r from-amber-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-amber-500/20 hover:border-amber-500/40 transition-all duration-500">
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 via-emerald-300 to-transparent animate-beam-shimmer pointer-events-none" />
+            <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-amber-500/20 blur-3xl animate-aurora-glow" />
+            <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl animate-pulse-subtle" />
             <div className="relative z-10 max-w-3xl space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-200 backdrop-blur-md">
                 <Radio className="h-4 w-4 text-amber-300 animate-pulse" />
