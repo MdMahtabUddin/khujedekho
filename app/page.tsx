@@ -1658,18 +1658,18 @@ export default function HomePage() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                      <div className="p-4 rounded-2xl bg-white/95 dark:bg-zinc-800/90 border border-emerald-300 dark:border-emerald-800/60 space-y-2 shadow-2xs hover:border-emerald-500 hover:shadow-md transition-all duration-200 group flex flex-col justify-between">
+                      <div className="p-4 rounded-2xl bg-white/95 dark:bg-zinc-800/90 border border-emerald-400 dark:border-emerald-700/80 space-y-2 shadow-2xs hover:border-emerald-500 hover:shadow-md transition-all duration-200 group flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs sm:text-[13px] font-black text-emerald-950 dark:text-emerald-300">
-                              ১. পেট্রোবাংলা (Petrobangla)
+                              ১. সিএজি (CAG) অডিট
                             </span>
-                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black shrink-0">
-                              ৭৫৩ পদ
+                            <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[10px] font-black shrink-0">
+                              🔥 ৩৪৭ পদ (নতুন)
                             </span>
                           </div>
                           <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 font-medium">
-                            ৩৬টি ক্যাটাগরি • ডেডলাইন ১৭ নভেম্বর
+                            ৪টি ক্যাটাগরি • ডেডলাইন ২৫ নভেম্বর
                           </p>
                         </div>
                         <Link
@@ -1685,14 +1685,14 @@ export default function HomePage() {
                         <div>
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs sm:text-[13px] font-black text-sky-950 dark:text-sky-300">
-                              ২. চট্টগ্রাম বন্দর কর্তৃপক্ষ (CPA)
+                              ২. পেট্রোবাংলা (Petrobangla)
                             </span>
                             <span className="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-black shrink-0">
-                              ৩৯৩ পদ
+                              ৭৫৩ পদ
                             </span>
                           </div>
                           <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 font-medium">
-                            ২২টি ক্যাটাগরি • ডেডলাইন ৮ ডিসেম্বর
+                            ৩৬টি ক্যাটাগরি • ডেডলাইন ১৭ নভেম্বর
                           </p>
                         </div>
                         <Link
@@ -1704,14 +1704,14 @@ export default function HomePage() {
                         </Link>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-white/95 dark:bg-zinc-800/90 border border-teal-300 dark:border-teal-800/60 space-y-2 shadow-2xs hover:border-teal-500 hover:shadow-md transition-all duration-200 group flex flex-col justify-between">
+                      <div className="p-4 rounded-2xl bg-white/95 dark:bg-zinc-800/90 border border-rose-300 dark:border-rose-800/60 space-y-2 shadow-2xs hover:border-rose-500 hover:shadow-md transition-all duration-200 group flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs sm:text-[13px] font-black text-teal-950 dark:text-teal-300">
+                            <span className="text-xs sm:text-[13px] font-black text-rose-950 dark:text-rose-300">
                               ৩. বিসিআইসি (BCIC)
                             </span>
-                            <span className="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[11px] font-black shrink-0">
-                              ৩১০ পদ
+                            <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black shrink-0 animate-pulse">
+                              ⏳ ৩৯০ পদ (শেষ সময়)
                             </span>
                           </div>
                           <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 font-medium">
@@ -1720,7 +1720,7 @@ export default function HomePage() {
                         </div>
                         <Link
                           href="/gov-services?tab=jobs"
-                          className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-teal-600 dark:text-teal-400 hover:underline"
+                          className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline"
                         >
                           <span>সার্কুলার ও আবেদন লিংক</span>
                           <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />

@@ -268,24 +268,82 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
         : "bangladesh.gov.bd";
 
       let titleBn = cleanTitle;
-      if (cleanTitle.includes("Petrobangla") || cleanTitle.includes("BOGMC")) {
-        titleBn = `পেট্রোবাংলা (Petrobangla) কেন্দ্রীয় নিয়োগ বিজ্ঞপ্তি — ${cleanTitle}`;
+      let organizationBn = org ? `${source} • ${org}` : source;
+
+      if (cleanTitle.includes("DSCC") || cleanTitle.includes("Dhaka South City")) {
+        titleBn = `ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) — বিভিন্ন পদে নিয়োগ ২০২৬`;
+        organizationBn = `ঢাকা দক্ষিণ সিটি কর্পোরেশন (স্থানীয় সরকার বিভাগ)`;
+      } else if (cleanTitle.includes("CAG") || cleanTitle.includes("Comptroller and Auditor")) {
+        titleBn = `মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রকের কার্যালয় (CAG) — ৩৪৭ পদে বিশাল নিয়োগ`;
+        organizationBn = `সিএজি অডিট অধিদপ্তর (অর্থ মন্ত্রণালয়)`;
+      } else if (cleanTitle.includes("ITIIU") || cleanTitle.includes("Income Tax Intelligence")) {
+        titleBn = `কর গোয়েন্দা ও তদন্ত ইউনিট (ITIIU) — ৩৫ পদে নিয়োগ ২০২৬`;
+        organizationBn = `জাতীয় রাজস্ব বোর্ড (এনবিআর)`;
+      } else if (cleanTitle.includes("APSCL") || cleanTitle.includes("Ashuganj Power")) {
+        titleBn = `আশুগঞ্জ পাওয়ার স্টেশন কোম্পানি লি. (APSCL) — ৯০ পদে প্রকৌশলী ও কারিগরি নিয়োগ`;
+        organizationBn = `বিদ্যুৎ বিভাগ / বাংলাদেশ বিদ্যুৎ উন্নয়ন বোর্ড`;
+      } else if (cleanTitle.includes("CPGCBL") || cleanTitle.includes("Coal Power Generation")) {
+        titleBn = `কোল পাওয়ার জেনারেশন কোম্পানি (CPGCBL) — ২২ পদে সরাসরি নিয়োগ`;
+        organizationBn = `বিদ্যুৎ ও জ্বালানি মন্ত্রণালয়`;
+      } else if (cleanTitle.includes("DGMS") || cleanTitle.includes("Medical Service")) {
+        titleBn = `সামরিক চিকিৎসা মহাপরিদপ্তর (DGMS) — ৩০ পদে নিয়োগ ২০২৬`;
+        organizationBn = `প্রতিরক্ষা মন্ত্রণালয় / ডিজিএমএস`;
+      } else if (cleanTitle.includes("DCJAMALPUR") || cleanTitle.includes("Jamalpur")) {
+        titleBn = `জেলা প্রশাসকের কার্যালয়, জামালপুর — ৬৭ পদে বিশাল নিয়োগ ২০২৬`;
+        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস জামালপুর`;
+      } else if (cleanTitle.includes("DCRAJBARI") || cleanTitle.includes("Rajbari")) {
+        titleBn = `জেলা প্রশাসকের কার্যালয়, রাজবাড়ী — বিভিন্ন রাজস্ব পদে নিয়োগ`;
+        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস রাজবাড়ী`;
+      } else if (cleanTitle.includes("dcjhenaidah") || cleanTitle.includes("Jhenaidah")) {
+        titleBn = `জেলা প্রশাসকের কার্যালয়, ঝিনাইদহ — ১১ পদে সরাসরি নিয়োগ`;
+        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস ঝিনাইদহ`;
+      } else if (cleanTitle.includes("DCNETROKONA") || cleanTitle.includes("Netrokona")) {
+        titleBn = `জেলা প্রশাসকের কার্যালয়, নেত্রকোণা — ৮৬ পদে জরুরি নিয়োগ (সময় শেষ হচ্ছে)`;
+        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস নেত্রকোণা`;
+      } else if (cleanTitle.includes("DCCHUADANGA") || cleanTitle.includes("Chuadanga")) {
+        titleBn = `জেলা প্রশাসকের কার্যালয়, চুয়াডাঙ্গা — ২৭ পদে সরাসরি নিয়োগ`;
+        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস চুয়াডাঙ্গা`;
+      } else if (cleanTitle.includes("DCNARAIL") || cleanTitle.includes("Narail")) {
+        titleBn = `জেলা প্রশাসকের কার্যালয়, নড়াইল — ১৬ পদে সরাসরি নিয়োগ`;
+        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস নড়াইল`;
+      } else if (cleanTitle.includes("TAX19") || cleanTitle.includes("Zone-19")) {
+        titleBn = `কর অঞ্চল-১৯, ঢাকা — রাজস্ব খাতভুক্ত ৬০ পদে সরাসরি নিয়োগ ২০২৬`;
+        organizationBn = `জাতীয় রাজস্ব বোর্ড (এনবিআর)`;
+      } else if (cleanTitle.includes("TAXNAR") || cleanTitle.includes("Zone-Narayanganj")) {
+        titleBn = `কর অঞ্চল-নারায়ণগঞ্জ — রাজস্ব খাতভুক্ত ৪৫ পদে নিয়োগ ২০২৬`;
+        organizationBn = `জাতীয় রাজস্ব বোর্ড (এনবিআর)`;
+      } else if (cleanTitle.includes("NSD") || cleanTitle.includes("National Savings")) {
+        titleBn = `জাতীয় সঞ্চয় অধিদপ্তর (NSD) — ৯৫ পদে বিশাল নিয়োগ বিজ্ঞপ্তি`;
+        organizationBn = `অভ্যন্তরীণ সম্পদ বিভাগ / অর্থ মন্ত্রণালয়`;
+      } else if (cleanTitle.includes("BASB") || cleanTitle.includes("Armed Services Board")) {
+        titleBn = `বাংলাদেশ সশস্ত্র বাহিনী বোর্ড (BASB) — নিয়োগ বিজ্ঞপ্তি ২০২৬`;
+        organizationBn = `প্রতিরক্ষা মন্ত্রণালয়`;
+      } else if (cleanTitle.includes("HBRI") || cleanTitle.includes("Building Research")) {
+        titleBn = `গৃহায়ন ও গণপূর্ত গবেষণা ইনস্টিটিউট (HBRI) — ১৭ পদে নিয়োগ`;
+        organizationBn = `গৃহায়ন ও গণপূর্ত মন্ত্রণালয়`;
+      } else if (cleanTitle.includes("Petrobangla") || cleanTitle.includes("BOGMC")) {
+        titleBn = `পেট্রোবাংলা (Petrobangla) কেন্দ্রীয় নিয়োগ বিজ্ঞপ্তি — ৭৫৩ পদে নিয়োগ`;
+        organizationBn = `বাংলাদেশ তৈল, গ্যাস ও খনিজ সম্পদ কর্পোরেশন`;
       } else if (cleanTitle.includes("BCIC") || cleanTitle.includes("Chemical Industries")) {
-        titleBn = `বাংলাদেশ কেমিক্যাল ইন্ডাস্ট্রিজ কর্পোরেশন (BCIC) — ${cleanTitle}`;
+        titleBn = `বাংলাদেশ কেমিক্যাল ইন্ডাস্ট্রিজ কর্পোরেশন (BCIC) — ৩৯০ পদে নিয়োগ (শেষ সময়)`;
+        organizationBn = `শিল্প মন্ত্রণালয় / বিসিআইসি`;
       } else if (cleanTitle.includes("Deputy Commissioner") || cleanTitle.includes("DC Office")) {
         titleBn = `জেলা প্রশাসকের কার্যালয় (DC Office) নিয়োগ — ${cleanTitle}`;
       } else if (cleanTitle.includes("Bangladesh Bank") || source.toLowerCase().includes("bank")) {
         titleBn = `বাংলাদেশ ব্যাংক (কেন্দ্রীয় ব্যাংক রিক্রুটমেন্ট) — ${cleanTitle}`;
+        organizationBn = `বাংলাদেশ ব্যাংক (কেন্দ্রীয় ব্যাংক)`;
       }
+
+      const isNewlyPublished = Boolean(published && published.startsWith("2026-11"));
 
       results.push({
         id: `live-tt-${i}-${published || i}`,
         streamType: finalStreamType,
-        streamBadgeBn: finalBadgeBn,
+        streamBadgeBn: isNewlyPublished && finalStreamType === "job_circular" ? "🔥 এই মাসের নতুন নিয়োগ" : finalBadgeBn,
         streamBadgeEn: finalBadgeEn,
         titleBn,
         titleEn: cleanTitle,
-        organizationBn: org ? `${source} • ${org}` : source,
+        organizationBn,
         organizationEn: org || source,
         sourceDomain,
         sourceUrl: link,
@@ -299,9 +357,9 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
         daysRemainingBn,
         vacancies: vacancies > 0 ? vacancies : undefined,
         vacanciesBn: vacancies > 0 ? `${toBnDigit(vacancies)}টি পদ` : undefined,
-        summaryBn: `${source} পোর্টালে প্রকাশিত অফিসিয়াল বিজ্ঞপ্তি (${org || "সরাসরি অনলাইন আবেদন ও বিস্তারিত তথ্যের জন্য অফিসিয়াল লিংকে ক্লিক করুন"})।`,
+        summaryBn: `${organizationBn}-এ বিভিন্ন শূন্যপদে সরাসরি অনলাইন আবেদন ও বিজ্ঞপ্তি। সার্কুলার ও টেলিটক আবেদন লিংকে ক্লিক করে বিস্তারিত দেখুন।`,
         isUrgent,
-        isNewlyPublished: i < 8,
+        isNewlyPublished,
         isLiveScraped: true,
       });
     }
@@ -560,8 +618,8 @@ export async function GET(request: Request) {
       scrapeOfficialGovBdPortals(nowMs),
     ]);
 
-    // Merge and deduplicate
-    const combined = [...structuredJobItems, ...monitoredStreamItems, ...scrapedGovBd, ...scrapedBoard];
+    // Merge: Put freshly scraped live items from board.akibh.dev & structured job circulars first!
+    const combined = [...scrapedBoard, ...structuredJobItems, ...monitoredStreamItems, ...scrapedGovBd];
     const seenTitles = new Set<string>();
     const deduped: UnifiedGovStreamItem[] = [];
 
@@ -571,6 +629,29 @@ export async function GET(request: Request) {
       seenTitles.add(normKey);
       deduped.push(item);
     }
+
+    // Sort deduped: prioritize November 2026 circulars, urgent deadlines, and newest publication date
+    deduped.sort((a, b) => {
+      // 1. November 2026 circulars first
+      const aIsNov = Boolean(a.publishedISO && a.publishedISO.startsWith("2026-11"));
+      const bIsNov = Boolean(b.publishedISO && b.publishedISO.startsWith("2026-11"));
+      if (aIsNov && !bIsNov) return -1;
+      if (!aIsNov && bIsNov) return 1;
+
+      // 2. Urgent items (days remaining <= 5)
+      const aIsUrgent = a.daysRemaining !== undefined && a.daysRemaining <= 5;
+      const bIsUrgent = b.daysRemaining !== undefined && b.daysRemaining <= 5;
+      if (aIsUrgent && !bIsUrgent) return -1;
+      if (!aIsUrgent && bIsUrgent) return 1;
+
+      // 3. Newest publication date
+      const aTime = a.publishedISO ? new Date(a.publishedISO).getTime() : 0;
+      const bTime = b.publishedISO ? new Date(b.publishedISO).getTime() : 0;
+      if (bTime !== aTime) return bTime - aTime;
+
+      // 4. Highest vacancies
+      return (b.vacancies || 0) - (a.vacancies || 0);
+    });
 
     cachedStreamItems = deduped;
     lastScrapeTimestamp = nowMs;
@@ -593,6 +674,9 @@ export async function GET(request: Request) {
   // Stream Type Counts
   const streamCounts = {
     all: allUnifiedItems.length,
+    new_this_month: allUnifiedItems.filter(
+      (i) => i.streamType === "job_circular" && (i.isNewlyPublished || (i.publishedISO && i.publishedISO.startsWith("2026-11")))
+    ).length,
     job_circular: allUnifiedItems.filter((i) => i.streamType === "job_circular").length,
     exam_date: allUnifiedItems.filter((i) => i.streamType === "exam_date").length,
     admit_card: allUnifiedItems.filter((i) => i.streamType === "admit_card").length,
@@ -610,7 +694,11 @@ export async function GET(request: Request) {
   const filteredItems = allUnifiedItems.filter((item) => {
     let matchType = true;
     if (streamFilter !== "all") {
-      if (streamFilter === "deadline") {
+      if (streamFilter === "new_this_month") {
+        matchType =
+          item.streamType === "job_circular" &&
+          (Boolean(item.isNewlyPublished) || Boolean(item.publishedISO && item.publishedISO.startsWith("2026-11")));
+      } else if (streamFilter === "deadline") {
         matchType =
           item.streamType === "deadline" || (item.daysRemaining !== undefined && item.daysRemaining <= 5);
       } else {
@@ -635,6 +723,17 @@ export async function GET(request: Request) {
 
     return matchType && matchSource && matchQuery;
   });
+
+  const sortParam = searchParams.get("sort") || "newest";
+  if (sortParam === "deadline_asc") {
+    filteredItems.sort((a, b) => {
+      const aDays = a.daysRemaining !== undefined ? a.daysRemaining : 999;
+      const bDays = b.daysRemaining !== undefined ? b.daysRemaining : 999;
+      return aDays - bDays;
+    });
+  } else if (sortParam === "vacancies_desc") {
+    filteredItems.sort((a, b) => (b.vacancies || 0) - (a.vacancies || 0));
+  }
 
   return NextResponse.json(
     {

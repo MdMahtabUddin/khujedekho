@@ -36,6 +36,22 @@ import {
   Share2,
 } from "lucide-react";
 
+// Helper to format ISO date ("2026-11-05") to Bengali ("৫ নভেম্বর ২০২৬")
+function formatIsoToBnDate(iso?: string): string {
+  if (!iso) return "সদ্য প্রকাশিত";
+  const clean = iso.split("T")[0];
+  const parts = clean.split("-");
+  if (parts.length < 3) return iso;
+  const monthNames = [
+    "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+    "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+  ];
+  const m = parseInt(parts[1], 10) - 1;
+  const d = parseInt(parts[2], 10);
+  const y = parts[0];
+  return `${toBnDigit(d)} ${monthNames[m] || parts[1]} ${toBnDigit(y)}`;
+}
+
 // Build initial client-side fallback stream so the page renders instantaneously with 0 layout shift
 function buildInitialStream(): UnifiedGovStreamItem[] {
   const items: UnifiedGovStreamItem[] = [];
@@ -52,10 +68,13 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
       ? "bpsc.gov.bd"
       : "bangladesh.gov.bd";
 
+    const isNewlyPublished = Boolean(job.startDate && job.startDate.startsWith("2026-11"));
+    const isUrgent = cd.days <= 5 || !!job.isUrgent;
+
     items.push({
       id: `init-job-${job.id}`,
       streamType: "job_circular",
-      streamBadgeBn: "নতুন নিয়োগ বিজ্ঞপ্তি",
+      streamBadgeBn: isNewlyPublished ? "🔥 এই মাসের নতুন নিয়োগ" : "নতুন নিয়োগ বিজ্ঞপ্তি",
       streamBadgeEn: "JOB CIRCULAR",
       titleBn: `${job.postTitleBn} — ${job.organizationBn}`,
       titleEn: `${job.organizationEn} Recruitment Circular (${job.totalVacancies} Vacancies)`,
@@ -66,13 +85,9 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
       actionUrl: job.applyUrl,
       pdfUrl: job.circularPdfUrl,
       publishedISO: job.startDate,
-      publishedDateBn: job.startDate,
+      publishedDateBn: formatIsoToBnDate(job.startDate),
       deadlineISO: job.deadlineDate,
-      deadlineOrEventDateBn: new Date(job.deadlineDate).toLocaleDateString("bn-BD", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }),
+      deadlineOrEventDateBn: formatIsoToBnDate(job.deadlineDate),
       daysRemaining: cd.days,
       daysRemainingBn: cd.textBn,
       vacancies: job.totalVacancies,
@@ -83,8 +98,8 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
       referenceMemoNo: job.circularNoticeNo,
       smsInstructionBn: job.smsInstructionBn,
       summaryBn: `${job.educationQualificationBn}। বয়সসীমা: ${job.ageLimitBn}। কর্মস্থল: ${job.postingAreaBn || "সমগ্র বাংলাদেশ"}।`,
-      isUrgent: cd.days <= 5 || !!job.isUrgent,
-      isNewlyPublished: true,
+      isUrgent,
+      isNewlyPublished,
       isLiveScraped: true,
     });
   }
@@ -141,16 +156,34 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
     });
   }
 
+  // Sort initial items: November 2026 circulars first, then urgent deadlines, then newest date
+  items.sort((a, b) => {
+    const aIsNov = Boolean(a.publishedISO && a.publishedISO.startsWith("2026-11"));
+    const bIsNov = Boolean(b.publishedISO && b.publishedISO.startsWith("2026-11"));
+    if (aIsNov && !bIsNov) return -1;
+    if (!aIsNov && bIsNov) return 1;
+
+    const aIsUrgent = a.daysRemaining !== undefined && a.daysRemaining <= 5;
+    const bIsUrgent = b.daysRemaining !== undefined && b.daysRemaining <= 5;
+    if (aIsUrgent && !bIsUrgent) return -1;
+    if (!aIsUrgent && bIsUrgent) return 1;
+
+    const aTime = a.publishedISO ? new Date(a.publishedISO).getTime() : 0;
+    const bTime = b.publishedISO ? new Date(b.publishedISO).getTime() : 0;
+    return bTime - aTime;
+  });
+
   return items;
 }
 
 export default function GovOfficialMonitorHub() {
   const [activeStreamFilter, setActiveStreamFilter] = useState<
-    "all" | "job_circular" | "exam_date" | "admit_card" | "result_viva" | "deadline" | "official_notice"
+    "all" | "new_this_month" | "job_circular" | "exam_date" | "admit_card" | "result_viva" | "deadline" | "official_notice"
   >("all");
   const [selectedSourceDomain, setSelectedSourceDomain] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [layoutMode, setLayoutMode] = useState<"grid" | "table">("grid");
+  const [sortBy, setSortBy] = useState<"newest" | "deadline_asc" | "vacancies_desc">("newest");
   const [showSourcesDrawer, setShowSourcesDrawer] = useState<boolean>(false);
   const [showSmsGuide, setShowSmsGuide] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -192,6 +225,9 @@ export default function GovOfficialMonitorHub() {
   const counts = useMemo(() => {
     return {
       all: streamItems.length,
+      new_this_month: streamItems.filter(
+        (i) => i.streamType === "job_circular" && (i.isNewlyPublished || (i.publishedISO && i.publishedISO.startsWith("2026-11")))
+      ).length,
       job_circular: streamItems.filter((i) => i.streamType === "job_circular").length,
       exam_date: streamItems.filter((i) => i.streamType === "exam_date").length,
       admit_card: streamItems.filter((i) => i.streamType === "admit_card").length,
@@ -207,13 +243,17 @@ export default function GovOfficialMonitorHub() {
     return streamItems.reduce((acc, item) => acc + (item.vacancies || 0), 0);
   }, [streamItems]);
 
-  // Filtered stream items (NO job categories — unified stream filtered only by stage/source/search)
+  // Filtered & Sorted stream items
   const filteredStream = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    return streamItems.filter((item) => {
+    const list = streamItems.filter((item) => {
       let matchType = true;
       if (activeStreamFilter !== "all") {
-        if (activeStreamFilter === "deadline") {
+        if (activeStreamFilter === "new_this_month") {
+          matchType =
+            item.streamType === "job_circular" &&
+            (Boolean(item.isNewlyPublished) || Boolean(item.publishedISO && item.publishedISO.startsWith("2026-11")));
+        } else if (activeStreamFilter === "deadline") {
           matchType =
             item.streamType === "deadline" || (item.daysRemaining !== undefined && item.daysRemaining <= 5);
         } else {
@@ -238,7 +278,29 @@ export default function GovOfficialMonitorHub() {
 
       return matchType && matchSource && matchQuery;
     });
-  }, [streamItems, activeStreamFilter, selectedSourceDomain, searchQuery]);
+
+    if (sortBy === "deadline_asc") {
+      return [...list].sort((a, b) => {
+        const aDays = a.daysRemaining !== undefined ? a.daysRemaining : 999;
+        const bDays = b.daysRemaining !== undefined ? b.daysRemaining : 999;
+        return aDays - bDays;
+      });
+    } else if (sortBy === "vacancies_desc") {
+      return [...list].sort((a, b) => (b.vacancies || 0) - (a.vacancies || 0));
+    } else {
+      // "newest": November 2026 items first, then by publishedISO descending
+      return [...list].sort((a, b) => {
+        const aIsNov = Boolean(a.publishedISO && a.publishedISO.startsWith("2026-11"));
+        const bIsNov = Boolean(b.publishedISO && b.publishedISO.startsWith("2026-11"));
+        if (aIsNov && !bIsNov) return -1;
+        if (!aIsNov && bIsNov) return 1;
+
+        const aTime = a.publishedISO ? new Date(a.publishedISO).getTime() : 0;
+        const bTime = b.publishedISO ? new Date(b.publishedISO).getTime() : 0;
+        return bTime - aTime;
+      });
+    }
+  }, [streamItems, activeStreamFilter, selectedSourceDomain, searchQuery, sortBy]);
 
   const handleCopyItem = (id: string, text: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -519,43 +581,50 @@ export default function GovOfficialMonitorHub() {
                 activeClass: "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs",
               },
               {
+                id: "new_this_month",
+                labelBn: "🔥 এই মাসের নতুন সার্কুলার",
+                labelEn: "Nov 2026 New",
+                count: counts.new_this_month,
+                activeClass: "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs ring-2 ring-emerald-400",
+              },
+              {
+                id: "deadline",
+                labelBn: "⏳ ডেডলাইন শেষ হচ্ছে",
+                labelEn: "Closing Soon",
+                count: counts.deadline,
+                activeClass: "bg-rose-600 text-white shadow-xs ring-2 ring-rose-400",
+              },
+              {
                 id: "job_circular",
-                labelBn: "নিয়োগ বিজ্ঞপ্তি",
+                labelBn: "💼 সকল চাকরি বিজ্ঞপ্তি",
                 labelEn: "Job Circular",
                 count: counts.job_circular,
-                activeClass: "bg-emerald-600 text-white shadow-xs",
+                activeClass: "bg-emerald-700 text-white shadow-xs",
               },
               {
                 id: "exam_date",
-                labelBn: "পরীক্ষার তারিখ ও রুটিন",
+                labelBn: "📅 পরীক্ষার তারিখ ও সূচি",
                 labelEn: "Exam Date",
                 count: counts.exam_date,
                 activeClass: "bg-amber-500 text-zinc-950 shadow-xs",
               },
               {
                 id: "admit_card",
-                labelBn: "প্রবেশপত্র ডাউনলোড",
+                labelBn: "🎟️ প্রবেশপত্র (Admit Card)",
                 labelEn: "Admit Card",
                 count: counts.admit_card,
                 activeClass: "bg-purple-600 text-white shadow-xs",
               },
               {
                 id: "result_viva",
-                labelBn: "ফলাফল, ভাইভা ও ভর্তি",
+                labelBn: "📋 ফলাফল ও ভাইভা",
                 labelEn: "Result & Viva",
                 count: counts.result_viva,
                 activeClass: "bg-blue-600 text-white shadow-xs",
               },
               {
-                id: "deadline",
-                labelBn: "ডেডলাইন সন্নিকটে",
-                labelEn: "Closing Soon",
-                count: counts.deadline,
-                activeClass: "bg-rose-600 text-white shadow-xs",
-              },
-              {
                 id: "official_notice",
-                labelBn: "সরকারি নোটিশ, গেজেট ও টেন্ডার",
+                labelBn: "সরকারি নোটিশ ও গেজেট",
                 labelEn: "Notices & Gazette",
                 count: counts.official_notice,
                 activeClass: "bg-teal-600 text-white shadow-xs",
@@ -567,7 +636,7 @@ export default function GovOfficialMonitorHub() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveStreamFilter(tab.id as any)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                     isActive
                       ? tab.activeClass
                       : "bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
@@ -588,9 +657,9 @@ export default function GovOfficialMonitorHub() {
             })}
           </div>
 
-          {/* Search Input & Layout Toggle */}
-          <div className="flex items-center gap-2 w-full xl:w-auto">
-            <div className="relative flex-1 xl:w-72">
+          {/* Search Input, Sort Order & Layout Toggle */}
+          <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto">
+            <div className="relative flex-1 min-w-[200px] xl:w-64">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
               <input
                 type="text"
@@ -608,6 +677,46 @@ export default function GovOfficialMonitorHub() {
                   ✕
                 </button>
               )}
+            </div>
+
+            {/* Sort Toggle */}
+            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl border border-zinc-200 dark:border-zinc-700 shrink-0 text-xs">
+              <button
+                type="button"
+                onClick={() => setSortBy("newest")}
+                title="সদ্য প্রকাশিত বিজ্ঞপ্তি আগে"
+                className={`px-2 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  sortBy === "newest"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+                }`}
+              >
+                📅 সদ্য প্রকাশিত
+              </button>
+              <button
+                type="button"
+                onClick={() => setSortBy("deadline_asc")}
+                title="দ্রুত ডেডলাইন শেষ হবে এমন সার্কুলার আগে"
+                className={`px-2 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  sortBy === "deadline_asc"
+                    ? "bg-white dark:bg-zinc-900 text-rose-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+                }`}
+              >
+                ⏳ দ্রুত শেষ
+              </button>
+              <button
+                type="button"
+                onClick={() => setSortBy("vacancies_desc")}
+                title="সর্বোচ্চ পদসংখ্যা আগে"
+                className={`px-2 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  sortBy === "vacancies_desc"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+                }`}
+              >
+                👥 পদসংখ্যা
+              </button>
             </div>
 
             {/* Grid vs Table View Switcher */}
@@ -863,6 +972,13 @@ export default function GovOfficialMonitorHub() {
                       </span>
                     )}
 
+                    {item.isNewlyPublished && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[11px] font-black shadow-xs">
+                        <span>🔥</span>
+                        <span>এই মাসের নতুন</span>
+                      </span>
+                    )}
+
                     {item.isUrgent && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800 text-[11px] font-black animate-pulse">
                         <Flame className="h-3 w-3 text-rose-600" />
@@ -947,6 +1063,25 @@ export default function GovOfficialMonitorHub() {
                     </span>
                   </div>
                 </div>
+
+                {/* Urgent Deadline Countdown Callout Box */}
+                {(item.isUrgent || (item.daysRemaining !== undefined && item.daysRemaining <= 5)) && (
+                  <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50/50 to-rose-50 dark:from-rose-950/40 dark:via-zinc-850 dark:to-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs shadow-2xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="h-6 w-6 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 text-xs shadow-2xs animate-pulse">
+                        ⚠️
+                      </span>
+                      <span className="font-bold text-rose-900 dark:text-rose-200">
+                        আবেদনের সময় শেষ হতে চলেছে: <strong className="text-rose-700 dark:text-rose-300">{item.daysRemainingBn}</strong>
+                      </span>
+                    </div>
+                    {item.deadlineOrEventDateBn && (
+                      <span className="text-[11px] font-mono font-bold text-rose-700 dark:text-rose-300 bg-white/90 dark:bg-zinc-800 px-2 py-0.5 rounded-lg border border-rose-200 dark:border-rose-800 shrink-0">
+                        ডেডলাইন: {item.deadlineOrEventDateBn}
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 {/* Optional Teletalk SMS Code Box */}
                 {item.smsInstructionBn && (
