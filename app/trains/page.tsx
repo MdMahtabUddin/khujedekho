@@ -4,6 +4,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
+import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
   BANGLADESH_INTERCITY_TRAINS,
   LiveTrain,
@@ -31,17 +32,22 @@ import {
   Compass,
   Radio,
   Eye,
+  Flame,
+  Zap,
 } from "lucide-react";
 
 export default function TrainsSchedulePage() {
   const { lang } = useLanguage();
   const [search, setSearch] = useState("");
   const [selectedDest, setSelectedDest] = useState("all");
+  const [timeFilter, setTimeFilter] = useState<"all" | "morning" | "afternoon" | "night">("all");
+  const [zoneFilter, setZoneFilter] = useState<"all" | "eastern" | "western">("all");
+  const [sortBy, setSortBy] = useState<"dep_time" | "duration" | "seats">("dep_time");
   const [currentTime, setCurrentTime] = useState<string>("");
   const [autoRefreshSecs, setAutoRefreshSecs] = useState<number>(15);
   const [selectedTrain, setSelectedTrain] = useState<LiveTrain | null>(null);
 
-  // Live Clock & 15-second Refresh
+  // Live Clock & 1-second Refresh
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
@@ -65,36 +71,130 @@ export default function TrainsSchedulePage() {
     return () => clearInterval(interval);
   }, []);
 
+  // Real-time Next 3 Upcoming Trains Countdown Calculation (Updated Every Second)
+  const upcomingTrainsCountdown = useMemo(() => {
+    const now = new Date();
+    const dhakaNowStr = now.toLocaleTimeString("en-US", {
+      timeZone: "Asia/Dhaka",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const [h, m, s] = dhakaNowStr.split(":").map(Number);
+    const nowSecs = (h || 0) * 3600 + (m || 0) * 60 + (s || 0);
+
+    const dhakaDayStr = now.toLocaleDateString("en-US", { timeZone: "Asia/Dhaka", weekday: "long" });
+    const dayNameBnMap: Record<string, string> = {
+      Sunday: "রবিবার",
+      Monday: "সোমবার",
+      Tuesday: "মঙ্গলবার",
+      Wednesday: "বুধবার",
+      Thursday: "বৃহস্পতিবার",
+      Friday: "শুক্রবার",
+      Saturday: "শনিবার",
+    };
+    const todayBn = dayNameBnMap[dhakaDayStr] || "";
+
+    const candidates = BANGLADESH_INTERCITY_TRAINS.map((train) => {
+      const [depH, depM] = train.departureTime.split(":").map(Number);
+      const depSecs = depH * 3600 + depM * 60;
+      let diffSec = depSecs - nowSecs;
+      let departsTomorrow = false;
+
+      if (diffSec <= 0) {
+        // Already departed today, next run is tomorrow
+        diffSec += 24 * 3600;
+        departsTomorrow = true;
+      }
+
+      const isOffToday = train.offDayBn.includes(todayBn);
+
+      return {
+        train,
+        diffSec,
+        departsTomorrow,
+        isOffToday,
+        hours: Math.floor(diffSec / 3600),
+        mins: Math.floor((diffSec % 3600) / 60),
+        secs: diffSec % 60,
+      };
+    });
+
+    // Sort by diffSec ascending (soonest departure first)
+    candidates.sort((a, b) => a.diffSec - b.diffSec);
+
+    // Return the top 3 upcoming trains
+    return candidates.slice(0, 3);
+  }, [currentTime]);
+
   const destinations = useMemo(
     () => [
-      { id: "all", nameBn: "সব গন্তব্য", nameEn: "All Routes" },
+      { id: "all", nameBn: "সব গন্তব্য (৪১টি ট্রেন)", nameEn: "All Routes" },
       { id: "চট্টগ্রাম", nameBn: "চট্টগ্রাম", nameEn: "Chattogram" },
       { id: "কক্সবাজার", nameBn: "কক্সবাজার", nameEn: "Cox's Bazar" },
       { id: "সিলেট", nameBn: "সিলেট", nameEn: "Sylhet" },
       { id: "রাজশাহী", nameBn: "রাজশাহী", nameEn: "Rajshahi" },
       { id: "খুলনা", nameBn: "খুলনা", nameEn: "Khulna" },
-      { id: "বেনাপোল", nameBn: "বেনাপোল", nameEn: "Benapole" },
+      { id: "রংপুর", nameBn: "রংপুর", nameEn: "Rangpur" },
       { id: "পঞ্চগড়", nameBn: "পঞ্চগড়", nameEn: "Panchagarh" },
-      { id: "কুড়িগ্রাম", nameBn: "কুড়িগ্রাম", nameEn: "Kurigram" },
+      { id: "চিলাহাটি", nameBn: "চিলাহাটি (নীলফামারী)", nameEn: "Chilahati" },
+      { id: "দেওয়ানগঞ্জ", nameBn: "দেওয়ানগঞ্জ", nameEn: "Dewanganj" },
+      { id: "তারাকান্দি", nameBn: "তারাকান্দি", nameEn: "Tarakandi" },
+      { id: "ময়মনসিংহ", nameBn: "ময়মনসিংহ/জামালপুর", nameEn: "Mymensingh" },
+      { id: "মোহনগঞ্জ", nameBn: "মোহনগঞ্জ (নেত্রকোণা)", nameEn: "Mohanganj" },
       { id: "কিশোরগঞ্জ", nameBn: "কিশোরগঞ্জ", nameEn: "Kishoreganj" },
+      { id: "লালমনিরহাট", nameBn: "লালমনিরহাট", nameEn: "Lalmonirhat" },
+      { id: "বেনাপোল", nameBn: "বেনাপোল", nameEn: "Benapole" },
+      { id: "চাঁদপুর", nameBn: "চাঁদপুর", nameEn: "Chandpur" },
+      { id: "পাবনা", nameBn: "পাবনা/ঢালারচর", nameEn: "Pabna" },
     ],
     []
   );
 
-  const filteredTrains = BANGLADESH_INTERCITY_TRAINS.filter((t) => {
-    if (selectedDest !== "all" && !t.destinationBn.includes(selectedDest)) return false;
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      return (
-        t.nameBn.toLowerCase().includes(q) ||
-        t.nameEn.toLowerCase().includes(q) ||
-        t.destinationBn.toLowerCase().includes(q) ||
-        t.destinationEn.toLowerCase().includes(q) ||
-        t.trainNo.includes(q)
+  const filteredTrains = useMemo(() => {
+    const list = BANGLADESH_INTERCITY_TRAINS.filter((t) => {
+      if (selectedDest !== "all" && !t.destinationBn.includes(selectedDest) && !t.originBn.includes(selectedDest)) {
+        return false;
+      }
+
+      if (zoneFilter === "eastern" && t.zone !== "পূর্বাঞ্চল") return false;
+      if (zoneFilter === "western" && t.zone !== "পশ্চিমাঞ্চল") return false;
+
+      const [h] = t.departureTime.split(":").map(Number);
+      if (timeFilter === "morning" && (h < 6 || h >= 12)) return false;
+      if (timeFilter === "afternoon" && (h < 12 || h >= 18)) return false;
+      if (timeFilter === "night" && (h >= 6 && h < 18)) return false;
+
+      if (search.trim()) {
+        const q = search.toLowerCase();
+        return (
+          t.nameBn.toLowerCase().includes(q) ||
+          t.nameEn.toLowerCase().includes(q) ||
+          t.destinationBn.toLowerCase().includes(q) ||
+          t.destinationEn.toLowerCase().includes(q) ||
+          t.originBn.toLowerCase().includes(q) ||
+          t.originEn.toLowerCase().includes(q) ||
+          t.trainNo.includes(q)
+        );
+      }
+      return true;
+    });
+
+    if (sortBy === "duration") {
+      return [...list].sort((a, b) => a.totalDurationMin - b.totalDurationMin);
+    } else if (sortBy === "seats") {
+      return [...list].sort(
+        (a, b) =>
+          b.ticketAvailability.shovonSeats +
+          b.ticketAvailability.snigdhaSeats -
+          (a.ticketAvailability.shovonSeats + a.ticketAvailability.snigdhaSeats)
       );
+    } else {
+      // dep_time
+      return [...list].sort((a, b) => a.departureTime.localeCompare(b.departureTime));
     }
-    return true;
-  });
+  }, [selectedDest, zoneFilter, timeFilter, search, sortBy]);
 
   const selectedTrainLive = selectedTrain ? getTrainLiveState(selectedTrain) : null;
 
@@ -237,6 +337,150 @@ export default function TrainsSchedulePage() {
         </div>
       </div>
 
+      {/* ========================================================================= */}
+      {/* 🔴 LIVE COUNTDOWN: NEXT 3 UPCOMING TRAINS (এখন থেকে পরবর্তী ৩টি ট্রেন)     */}
+      {/* ========================================================================= */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950 text-white p-5 sm:p-7 border border-emerald-500/30 shadow-xl space-y-4 relative overflow-hidden">
+          {/* Subtle Glow Background Accent */}
+          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+
+          {/* Countdown Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-3">
+            <div className="flex items-center gap-2.5">
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500" />
+              </span>
+              <div>
+                <h2 className="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-2">
+                  <span>পরবর্তী ৩টি আসন্ন ট্রেনের লাইভ কাউন্টডাউন</span>
+                  <span className="text-[10px] bg-rose-600/90 text-white px-2 py-0.5 rounded-full font-mono uppercase tracking-wider font-bold">
+                    LIVE
+                  </span>
+                </h2>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  বাংলাদেশ রেলওয়ে বর্তমান সময় ({currentTime || "লাইভ"}) অনুযায়ী পরবর্তী ৩টি ট্রেনের ছাড়ার সঠিক সময়ের লাইভ টাইমার
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs">
+              <span className="bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 font-mono px-3 py-1 rounded-full font-bold flex items-center gap-1.5">
+                <Radio className="h-3.5 w-3.5 text-emerald-400 animate-pulse" />
+                <span>প্রতি সেকেন্ডে রিয়েল-টাইম রিফ্রেশ</span>
+              </span>
+            </div>
+          </div>
+
+          {/* The 3 Upcoming Train Live Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {upcomingTrainsCountdown.map(({ train, diffSec, departsTomorrow, isOffToday, hours, mins, secs }, idx) => (
+              <div
+                key={train.id}
+                className="rounded-2xl bg-zinc-950/70 border border-zinc-800 hover:border-emerald-500/60 transition-all p-4.5 space-y-3.5 relative overflow-hidden group shadow-lg flex flex-col justify-between"
+              >
+                {/* Top Train Meta */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-black">
+                      <Flame className="h-3 w-3 text-amber-400" />
+                      <span>আসন্ন ট্রেন #{toBnDigit(idx + 1)}</span>
+                    </span>
+
+                    <span className="text-[11px] font-mono font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20">
+                      {departsTomorrow ? "আগামীকাল " : "আজ "}
+                      {train.departureTimeFormatted}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-black text-white group-hover:text-emerald-300 transition-colors">
+                      {train.nameBn}
+                    </h3>
+                    <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono mt-0.5">
+                      <span>নং {train.trainNo}</span>
+                      <span>•</span>
+                      <span>{train.typeBn}</span>
+                      <span>•</span>
+                      <span className="text-emerald-400">{train.zone}</span>
+                    </div>
+                  </div>
+
+                  {/* Route Corridor */}
+                  <div className="flex items-center justify-between text-xs font-bold pt-1 text-zinc-200">
+                    <span className="truncate max-w-[110px] text-zinc-300">{train.originBn}</span>
+                    <span className="text-emerald-400 px-1 font-mono">➔</span>
+                    <span className="truncate max-w-[120px] text-emerald-300 text-right">{train.destinationBn}</span>
+                  </div>
+                </div>
+
+                {/* Digital Countdown Clock Box */}
+                <div className="p-3 rounded-xl bg-zinc-900/90 border border-emerald-500/30 space-y-1.5 text-center">
+                  <span className="text-[10px] uppercase tracking-wider text-emerald-400 font-black block">
+                    {departsTomorrow ? "ছাড়তে বাকি (আগামীকাল যাত্রা)" : "ছাড়ার সময় বাকি:"}
+                  </span>
+
+                  <div className="grid grid-cols-3 gap-1.5 font-mono">
+                    <div className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800">
+                      <span className="text-lg font-black text-white block">
+                        {toBnDigit(String(hours).padStart(2, "0"))}
+                      </span>
+                      <span className="text-[9px] text-zinc-400 uppercase">ঘণ্টা</span>
+                    </div>
+                    <div className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800">
+                      <span className="text-lg font-black text-emerald-400 block">
+                        {toBnDigit(String(mins).padStart(2, "0"))}
+                      </span>
+                      <span className="text-[9px] text-zinc-400 uppercase">মিনিট</span>
+                    </div>
+                    <div className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800">
+                      <span className="text-lg font-black text-amber-400 block animate-pulse">
+                        {toBnDigit(String(secs).padStart(2, "0"))}
+                      </span>
+                      <span className="text-[9px] text-zinc-400 uppercase">সেকেন্ড</span>
+                    </div>
+                  </div>
+
+                  {isOffToday && (
+                    <span className="text-[10px] text-amber-300 block font-bold pt-0.5">
+                      ⚠️ আজ সাপ্তাহিক বন্ধ (পরবর্তী শিডিউল দেখানো হচ্ছে)
+                    </span>
+                  )}
+                </div>
+
+                {/* Seat Preview & Booking Links */}
+                <div className="space-y-2 pt-1 border-t border-zinc-800 text-xs">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-400 font-mono">
+                    <span>শোভন: <strong className="text-emerald-300 font-bold">{toBnDigit(train.ticketAvailability.shovonSeats)}</strong></span>
+                    <span>স্নিগ্ধা: <strong className="text-sky-300 font-bold">{toBnDigit(train.ticketAvailability.snigdhaSeats)}</strong></span>
+                    <span>এসি: <strong className="text-purple-300 font-bold">{toBnDigit(train.ticketAvailability.acSeats)}</strong></span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTrain(train)}
+                      className="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition-colors cursor-pointer text-center"
+                    >
+                      স্টপেজ দেখুন
+                    </button>
+                    <a
+                      href={train.ticketAvailability.bookingUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition-colors text-center shadow-xs"
+                    >
+                      ই-টিকিট বুকিং →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Control & Search Bar */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
         <div className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
@@ -261,6 +505,132 @@ export default function TrainsSchedulePage() {
                   {lang === "bn" ? d.nameBn : d.nameEn}
                 </button>
               ))}
+            </div>
+          </div>
+
+          {/* Time of Day, Zone & Sort Filters */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-xs">
+            {/* Time of Day Tabs */}
+            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700 shrink-0">
+              <button
+                type="button"
+                onClick={() => setTimeFilter("all")}
+                className={`px-3 py-1 rounded-xl font-bold transition-all ${
+                  timeFilter === "all"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                সব সময়
+              </button>
+              <button
+                type="button"
+                onClick={() => setTimeFilter("morning")}
+                className={`px-3 py-1 rounded-xl font-bold transition-all ${
+                  timeFilter === "morning"
+                    ? "bg-white dark:bg-zinc-900 text-amber-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                🌅 সকাল (০৬-১২)
+              </button>
+              <button
+                type="button"
+                onClick={() => setTimeFilter("afternoon")}
+                className={`px-3 py-1 rounded-xl font-bold transition-all ${
+                  timeFilter === "afternoon"
+                    ? "bg-white dark:bg-zinc-900 text-sky-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                ☀️ দুপুর (১২-১৮)
+              </button>
+              <button
+                type="button"
+                onClick={() => setTimeFilter("night")}
+                className={`px-3 py-1 rounded-xl font-bold transition-all ${
+                  timeFilter === "night"
+                    ? "bg-white dark:bg-zinc-900 text-purple-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                🌙 রাত (১৮-০৬)
+              </button>
+            </div>
+
+            {/* Zone Filter */}
+            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700 shrink-0">
+              <button
+                type="button"
+                onClick={() => setZoneFilter("all")}
+                className={`px-3 py-1 rounded-xl font-bold transition-all ${
+                  zoneFilter === "all"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                সব জোন
+              </button>
+              <button
+                type="button"
+                onClick={() => setZoneFilter("eastern")}
+                className={`px-3 py-1 rounded-xl font-bold transition-all ${
+                  zoneFilter === "eastern"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                পূর্বাঞ্চল
+              </button>
+              <button
+                type="button"
+                onClick={() => setZoneFilter("western")}
+                className={`px-3 py-1 rounded-xl font-bold transition-all ${
+                  zoneFilter === "western"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                পশ্চিমাঞ্চল
+              </button>
+            </div>
+
+            {/* Sort Filter */}
+            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700 shrink-0">
+              <span className="text-[10px] text-zinc-400 px-1 font-bold">সাজান:</span>
+              <button
+                type="button"
+                onClick={() => setSortBy("dep_time")}
+                className={`px-2.5 py-1 rounded-xl font-bold transition-all ${
+                  sortBy === "dep_time"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                ⏰ সময়সূচি
+              </button>
+              <button
+                type="button"
+                onClick={() => setSortBy("duration")}
+                className={`px-2.5 py-1 rounded-xl font-bold transition-all ${
+                  sortBy === "duration"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                ⚡ দ্রুততম
+              </button>
+              <button
+                type="button"
+                onClick={() => setSortBy("seats")}
+                className={`px-2.5 py-1 rounded-xl font-bold transition-all ${
+                  sortBy === "seats"
+                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
+                    : "text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                🎫 আসন প্রাপ্যতা
+              </button>
             </div>
           </div>
 
