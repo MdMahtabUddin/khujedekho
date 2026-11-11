@@ -48,7 +48,7 @@ export interface DynamicLaunchTracking {
   stoppages: LaunchLiveStop[];
   cabins: LaunchCabinInfo[];
   onlineBookingUrl: string;
-  serviceCategory: "night_luxury" | "day_highspeed" | "biwtc_steamer";
+  serviceCategory: "night_luxury" | "day_highspeed" | "biwtc_steamer" | "tourist_cruise";
   direction: "up" | "down";
   directionNameBn: string;
   directionNameEn: string;
@@ -1392,6 +1392,375 @@ export const BANGLADESH_LAUNCH_DATABASE = [
       { nameBn: "ঝালকাঠি", nameEn: "Jhalakathi", km: 210 },
       { nameBn: "পিরোজপুর হুলারহাট", nameEn: "Hularhat", km: 255 },
       { nameBn: "মোরেলগঞ্জ ঘাট", nameEn: "Morelganj Ghat", km: 310 },
+    ]
+  },
+
+  // 44. Karnafuly Express - Saint Martin Island Sea Cruise
+  {
+    id: "karnafuly-express",
+    vesselNameBn: "কর্ণফুলী এক্সপ্রেস (সেন্টমার্টিন সি-ক্রুজ)",
+    vesselNameEn: "Karnafuly Express (Saint Martin Sea Cruise)",
+    routeBn: "কক্সবাজার (নুনিয়ারছড়া বিআইডব্লিউটিএ ঘাট) ⇋ সেন্টমার্টিন দ্বীপ",
+    routeEn: "Cox's Bazar (Nuniyarchhara BIWTA Ghat) ⇋ Saint Martin Island",
+    departurePointBn: "কক্সবাজার নুনিয়ারছড়া বিআইডব্লিউটিএ ঘাট",
+    departurePointEn: "Cox's Bazar Nuniyarchhara BIWTA Ghat",
+    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
+    destinationEn: "Saint Martin Island Jetty",
+    baseDepartureHour: 7.0, // 7:00 AM
+    durationHours: 5.5,
+    passengerCapacity: 550,
+    contactNumber: "01870-739660, 01870-739661",
+    onlineBookingUrl: "https://karnafullyexpress.com",
+    serviceCategory: "tourist_cruise" as const,
+    cabins: [
+      { typeBn: "ভিআইপি কেবিন (লাক্সারি)", typeEn: "VIP Luxury Cabin", fareBn: "৫,০০০ ৳", fareEn: "৳ 5,000", availabilityBn: "সীমিত আসন" as const, availabilityEn: "Limited Seats" as const, colorClass: "text-amber-600" },
+      { typeBn: "বিজনেস ক্লাস এসি চেয়ার", typeEn: "Business Class AC Chair", fareBn: "২,৫০০ ৳", fareEn: "৳ 2,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "ইকোনমি ক্লাস চেয়ার", typeEn: "Economy Class Chair", fareBn: "২,০০০ ৳", fareEn: "৳ 2,000", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "ওপেন ডেক ভিউ সিট", typeEn: "Open Deck View Seat", fareBn: "১,৮০০ ৳", fareEn: "৳ 1,800", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
+    ],
+    routeStops: [
+      { nameBn: "কক্সবাজার নুনিয়ারছড়া ঘাট", nameEn: "Cox's Bazar Nuniyarchhara Ghat", km: 0 },
+      { nameBn: "মহেশখালী চ্যানেল মোহনা", nameEn: "Moheshkhali Channel", km: 15 },
+      { nameBn: "ইনানী উপকূল জলসীমা", nameEn: "Inani Coastal Waters", km: 38 },
+      { nameBn: "শাহপরীর দ্বীপ মোহনা", nameEn: "Shah Porir Dwip Estuary", km: 75 },
+      { nameBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট", nameEn: "Saint Martin Island Jetty", km: 95 },
+    ]
+  },
+
+  // 45. MV Bay Cruise 1 - Teknaf to Saint Martin
+  {
+    id: "mv-bay-cruise",
+    vesselNameBn: "এমভি বে ক্রুজ-১ (টেকনাফ-সেন্টমার্টিন হাই-স্পিড)",
+    vesselNameEn: "MV Bay Cruise 1 (Teknaf-Saint Martin High-Speed)",
+    routeBn: "টেকনাফ (দমদমিয়া ঘাট) ⇋ সেন্টমার্টিন দ্বীপ",
+    routeEn: "Teknaf (Damdamia Ghat) ⇋ Saint Martin Island",
+    departurePointBn: "টেকনাফ দমদমিয়া জেটিঘাট",
+    departurePointEn: "Teknaf Damdamia Jetty",
+    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
+    destinationEn: "Saint Martin Island Jetty",
+    baseDepartureHour: 9.5, // 9:30 AM
+    durationHours: 2.25,
+    passengerCapacity: 350,
+    contactNumber: "01817-211720, 01819-011222",
+    onlineBookingUrl: "https://shohoz.com/launch-tickets",
+    serviceCategory: "tourist_cruise" as const,
+    cabins: [
+      { typeBn: "প্রিমিয়াম আপার ডেক এসি", typeEn: "Premium Upper Deck AC", fareBn: "২,২০০ ৳", fareEn: "৳ 2,200", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "মেইন ডেক এসি চেয়ার", typeEn: "Main Deck AC Chair", fareBn: "১,৮০০ ৳", fareEn: "৳ 1,800", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+    ],
+    routeStops: [
+      { nameBn: "টেকনাফ দমদমিয়া জেটিঘাট", nameEn: "Teknaf Damdamia Jetty", km: 0 },
+      { nameBn: "নাফ নদী মোহনা", nameEn: "Naf River Estuary", km: 12 },
+      { nameBn: "বঙ্গোপসাগর কোস্টাল চ্যানেল", nameEn: "Bay of Bengal Channel", km: 22 },
+      { nameBn: "সেন্টমার্টিন দ্বীপ জেটি", nameEn: "Saint Martin Island Jetty", km: 34 },
+    ]
+  },
+
+  // 46. MV Baro Aulia - Saint Martin Cruise Liner
+  {
+    id: "mv-baro-aulia",
+    vesselNameBn: "এমভি বারো আউলিয়া (সেন্টমার্টিন মেগা ক্রুজ)",
+    vesselNameEn: "MV Baro Aulia (Saint Martin Mega Cruise)",
+    routeBn: "টেকনাফ (দমদমিয়া) ⇋ সেন্টমার্টিন দ্বীপ",
+    routeEn: "Teknaf (Damdamia) ⇋ Saint Martin Island",
+    departurePointBn: "টেকনাফ দমদমিয়া জেটি",
+    departurePointEn: "Teknaf Damdamia Jetty",
+    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
+    destinationEn: "Saint Martin Island Jetty",
+    baseDepartureHour: 9.75, // 9:45 AM
+    durationHours: 2.5,
+    passengerCapacity: 850,
+    contactNumber: "01819-011222, 01811-414141",
+    onlineBookingUrl: "https://shohoz.com/launch-tickets",
+    serviceCategory: "tourist_cruise" as const,
+    cabins: [
+      { typeBn: "ভিআইপি লাউঞ্জ সিট", typeEn: "VIP Lounge Seat", fareBn: "২,৫০০ ৳", fareEn: "৳ 2,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "বিজনেস্ ক্লাস এসি চেয়ার", typeEn: "Business Class AC Chair", fareBn: "১,৯৫০ ৳", fareEn: "৳ 1,950", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "ইকোনমি ক্লাস চেয়ার", typeEn: "Economy Class Chair", fareBn: "১,৬৫০ ৳", fareEn: "৳ 1,650", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
+    ],
+    routeStops: [
+      { nameBn: "টেকনাফ দমদমিয়া জেটি", nameEn: "Teknaf Damdamia Jetty", km: 0 },
+      { nameBn: "নাফ নদী সীমান্ত চ্যানেল", nameEn: "Naf Border Channel", km: 14 },
+      { nameBn: "সেন্টমার্টিন দ্বীপ উত্তর জেটি", nameEn: "Saint Martin North Jetty", km: 34 },
+    ]
+  },
+
+  // 47. Keari Sindbad - Saint Martin Luxury Sea Liner
+  {
+    id: "keari-sindbad",
+    vesselNameBn: "কেয়ারী সিন্দাবাদ ও ক্রুজ ডাইন (সেন্টমার্টিন লাক্সারি)",
+    vesselNameEn: "Keari Sindbad & Cruise Dine (Saint Martin Luxury)",
+    routeBn: "টেকনাফ কেয়ারী ঘাট ⇋ সেন্টমার্টিন দ্বীপ",
+    routeEn: "Teknaf Keari Ghat ⇋ Saint Martin Island",
+    departurePointBn: "টেকনাফ কেয়ারী ঘাট",
+    departurePointEn: "Teknaf Keari Ghat",
+    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
+    destinationEn: "Saint Martin Island Jetty",
+    baseDepartureHour: 9.25, // 9:15 AM
+    durationHours: 2.5,
+    passengerCapacity: 450,
+    contactNumber: "01817-142491, 01817-210424",
+    onlineBookingUrl: "https://kearitours.com",
+    serviceCategory: "tourist_cruise" as const,
+    cabins: [
+      { typeBn: "লাক্সারি লাউঞ্জ সিট", typeEn: "Luxury Lounge Seat", fareBn: "২,২০০ ৳", fareEn: "৳ 2,200", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি চেয়ার", typeEn: "AC Chair", fareBn: "১,৮০০ ৳", fareEn: "৳ 1,800", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "নন-এসি ডেক চেয়ার", typeEn: "Non-AC Deck Chair", fareBn: "১,৫০০ ৳", fareEn: "৳ 1,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
+    ],
+    routeStops: [
+      { nameBn: "টেকনাফ কেয়ারী ঘাট", nameEn: "Teknaf Keari Ghat", km: 0 },
+      { nameBn: "নাফ মোহনা", nameEn: "Naf Estuary", km: 12 },
+      { nameBn: "সেন্টমার্টিন জেটিঘাট", nameEn: "Saint Martin Jetty", km: 34 },
+    ]
+  },
+
+  // 48. Green Line Water Bus - Saint Martin High-Speed Catamaran
+  {
+    id: "green-line-saint-martin",
+    vesselNameBn: "গ্রিন লাইন ওয়াটার বাস (সেন্টমার্টিন হাই-স্পিড ক্যাটামারান)",
+    vesselNameEn: "Green Line Water Bus (Saint Martin High-Speed Catamaran)",
+    routeBn: "টেকনাফ জেটিঘাট ⇋ সেন্টমার্টিন দ্বীপ",
+    routeEn: "Teknaf Jetty ⇋ Saint Martin Island",
+    departurePointBn: "টেকনাফ গ্রিন লাইন জেটিঘাট",
+    departurePointEn: "Teknaf Green Line Jetty",
+    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
+    destinationEn: "Saint Martin Island Jetty",
+    baseDepartureHour: 9.5, // 9:30 AM
+    durationHours: 2.0,
+    passengerCapacity: 280,
+    contactNumber: "01711-454555, 01970-004455",
+    onlineBookingUrl: "https://greenlinebd.com",
+    serviceCategory: "tourist_cruise" as const,
+    cabins: [
+      { typeBn: "রয়েল বিজনেস ক্লাস এসি", typeEn: "Royal Business Class AC", fareBn: "২,৪০০ ৳", fareEn: "৳ 2,400", availabilityBn: "সীমিত আসন" as const, availabilityEn: "Limited Seats" as const, colorClass: "text-amber-600" },
+      { typeBn: "এক্সিকিউটিভ এসি চেয়ার", typeEn: "Executive AC Chair", fareBn: "১,৯৫০ ৳", fareEn: "৳ 1,950", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+    ],
+    routeStops: [
+      { nameBn: "টেকনাফ জেটিঘাট", nameEn: "Teknaf Jetty", km: 0 },
+      { nameBn: "নাফ চ্যানেল ও বঙ্গোপসাগর সংযোগ", nameEn: "Naf & Sea Junction", km: 15 },
+      { nameBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট", nameEn: "Saint Martin Jetty", km: 34 },
+    ]
+  },
+
+  // 49. ML Bawali - Sundarban Eco Safari Cruise
+  {
+    id: "ml-bawali-sundarban",
+    vesselNameBn: "এমএল বাওয়ালী (সুন্দরবন ইকো-ট্যুরিজম সাফারি ক্রুজ)",
+    vesselNameEn: "ML Bawali (Sundarban Eco Safari Cruise)",
+    routeBn: "মোংলা পোর্ট ⇋ করমজল ⇋ হারবাড়িয়া ⇋ কটকা অভয়ারণ্য",
+    routeEn: "Mongla Port ⇋ Karamjal ⇋ Harbaria ⇋ Kotka Sanctuary",
+    departurePointBn: "মোংলা বিআইডব্লিউটিএ ফরেস্ট জেটিঘাট",
+    departurePointEn: "Mongla BIWTA Forest Jetty",
+    destinationBn: "সুন্দরবন কটকা ও হিরণ পয়েন্ট",
+    destinationEn: "Sundarban Kotka & Hiron Point",
+    baseDepartureHour: 8.0, // 8:00 AM
+    durationHours: 7.0,
+    passengerCapacity: 120,
+    contactNumber: "01711-923344, 01911-384455",
+    onlineBookingUrl: "https://sundarbantours.com",
+    serviceCategory: "tourist_cruise" as const,
+    cabins: [
+      { typeBn: "ভিআইপি ফ্যামিলি স্যুট (৩ দিন ২ রাত প্যাকেজ)", typeEn: "VIP Family Suite (3D2N)", fareBn: "২৫,০০০ ৳", fareEn: "৳ 25,000", availabilityBn: "সীমিত আসন" as const, availabilityEn: "Limited Seats" as const, colorClass: "text-amber-600" },
+      { typeBn: "ডিলাক্স টুইন কেবিন প্যাকেজ", typeEn: "Deluxe Twin Cabin Package", fareBn: "১৮,০০০ ৳", fareEn: "৳ 18,000", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "একদিনের ইকো ডে-ট্যুর (করমজল-হারবাড়িয়া)", typeEn: "1-Day Eco Tour (Karamjal-Harbaria)", fareBn: "২,৫০০ ৳", fareEn: "৳ 2,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+    ],
+    routeStops: [
+      { nameBn: "মোংলা বিআইডব্লিউটিএ জেটি", nameEn: "Mongla BIWTA Jetty", km: 0 },
+      { nameBn: "করমজল কুমির ও হরিণ প্রজনন কেন্দ্র", nameEn: "Karamjal Wildlife Center", km: 12 },
+      { nameBn: "হারবাড়িয়া ইকো-ট্যুরিজম স্পট", nameEn: "Harbaria Eco Spot", km: 35 },
+      { nameBn: "কটকা বন্যপ্রাণী অভয়ারণ্য", nameEn: "Kotka Wildlife Sanctuary", km: 85 },
+      { nameBn: "হিরণ পয়েন্ট ফরেস্ট রেঞ্জ", nameEn: "Hiron Point Forest Range", km: 110 },
+    ]
+  },
+
+  // 50. Silver Cruise Sundarbans - Premium Wildlife Cruise
+  {
+    id: "silver-cruise-sundarban",
+    vesselNameBn: "সিলভার ক্রুজ (খুলনা-সুন্দরবন প্রিমিয়াম সাফারি ক্রুজ)",
+    vesselNameEn: "Silver Cruise (Khulna-Sundarbans Premium Safari)",
+    routeBn: "খুলনা বিআইডব্লিউটিএ ঘাট ⇋ মোংলা ⇋ সুন্দরবন হিরণ পয়েন্ট",
+    routeEn: "Khulna BIWTA Ghat ⇋ Mongla ⇋ Sundarbans Hiron Point",
+    departurePointBn: "খুলনা ফরেস্ট ঘাট / বিআইডব্লিউটিএ টার্মিনাল",
+    departurePointEn: "Khulna Forest Ghat / BIWTA Terminal",
+    destinationBn: "সুন্দরবন হিরণ পয়েন্ট ও দুবলার চর",
+    destinationEn: "Sundarban Hiron Point & Dublar Char",
+    baseDepartureHour: 7.5, // 7:30 AM
+    durationHours: 9.0,
+    passengerCapacity: 95,
+    contactNumber: "01712-887766, 01819-445566",
+    onlineBookingUrl: "https://silvercruises.com",
+    serviceCategory: "tourist_cruise" as const,
+    cabins: [
+      { typeBn: "রয়েল রিভার স্যুট (৩ দিন প্যাকেজ)", typeEn: "Royal River Suite (3D2N)", fareBn: "২৮,০০০ ৳", fareEn: "৳ 28,000", availabilityBn: "সীমিত আসন" as const, availabilityEn: "Limited Seats" as const, colorClass: "text-amber-600" },
+      { typeBn: "ডিলাক্স কাপল কেবিন", typeEn: "Deluxe Couple Cabin", fareBn: "১৯,৫০০ ৳", fareEn: "৳ 19,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "সুন্দরবন প্রিমিয়াম লাউঞ্জ সিট", typeEn: "Sundarban Premium Lounge Seat", fareBn: "৩,২০০ ৳", fareEn: "৳ 3,200", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+    ],
+    routeStops: [
+      { nameBn: "খুলনা বিআইডব্লিউটিএ টার্মিনাল", nameEn: "Khulna BIWTA Terminal", km: 0 },
+      { nameBn: "রূপসা ও পশুর নদী মোহনা", nameEn: "Rupsha-Poshur Junction", km: 22 },
+      { nameBn: "মোংলা বন্দর চ্যানেল", nameEn: "Mongla Port Channel", km: 55 },
+      { nameBn: "করমজল ও হাড়বাড়িয়া", nameEn: "Karamjal & Harbaria", km: 85 },
+      { nameBn: "দুবলার চর ও হিরণ পয়েন্ট", nameEn: "Dublar Char & Hiron Point", km: 145 },
+    ]
+  },
+
+  // 51. MV Farhan 3 - Monpura Island Express
+  {
+    id: "mv-farhan-3-monpura",
+    vesselNameBn: "এমভি ফারহান-৩ (ঢাকা-মনপুরা আইল্যান্ড এক্সপ্রেস)",
+    vesselNameEn: "MV Farhan 3 (Dhaka-Monpura Island Express)",
+    routeBn: "ঢাকা (সদরঘাট) ⇋ চাঁদপুর ⇋ তজুমদ্দিন ⇋ মনপুরা (রামনেওয়াজ ঘাট)",
+    routeEn: "Dhaka (Sadarghat) ⇋ Chandpur ⇋ Tajumuddin ⇋ Monpura (Ramnewaz)",
+    departurePointBn: "সদরঘাট টার্মিনাল ৫ নং পন্টুন",
+    departurePointEn: "Sadarghat Terminal Pontoon 5",
+    destinationBn: "মনপুরা রামনেওয়াজ লঞ্চ ঘাট",
+    destinationEn: "Monpura Ramnewaz Launch Ghat",
+    baseDepartureHour: 17.5, // 5:30 PM
+    durationHours: 12.5,
+    passengerCapacity: 1100,
+    contactNumber: "01712-345678, 01720-998877",
+    onlineBookingUrl: "https://shohoz.com/launch-tickets",
+    serviceCategory: "night_luxury" as const,
+    cabins: [
+      { typeBn: "ভিআইপি এসি কেবিন", typeEn: "VIP AC Cabin", fareBn: "৫,৫০০ ৳", fareEn: "৳ 5,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি ডাবল কেবিন", typeEn: "AC Double Cabin", fareBn: "২,৬০০ ৳", fareEn: "৳ 2,600", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি সিঙ্গেল কেবিন", typeEn: "AC Single Cabin", fareBn: "১,৪০০ ৳", fareEn: "৳ 1,400", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "ডেক সাধারণ টিকিট", typeEn: "Deck Ticket", fareBn: "৪০০ ৳", fareEn: "৳ 400", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
+    ],
+    routeStops: [
+      { nameBn: "সদরঘাট (ঢাকা)", nameEn: "Sadarghat (Dhaka)", km: 0 },
+      { nameBn: "মুন্সীগঞ্জ ও ধলেশ্বরী মোহনা", nameEn: "Dhaleshwari Junction", km: 28 },
+      { nameBn: "চাঁদপুর সংকেত বয়া", nameEn: "Chandpur Buoy", km: 68 },
+      { nameBn: "ভোলার তজুমদ্দিন ঘাট", nameEn: "Tajumuddin Ghat (Bhola)", km: 185 },
+      { nameBn: "মনপুরা রামনেওয়াজ লঞ্চ ঘাট", nameEn: "Monpura Ramnewaz Ghat", km: 230 },
+    ]
+  },
+
+  // 52. MV Farhan 4 - Monpura Hajirhat Island Liner
+  {
+    id: "mv-farhan-4-monpura",
+    vesselNameBn: "এমভি ফারহান-৪ (মনপুরা হাজিরহাট আইল্যান্ড লাইনার)",
+    vesselNameEn: "MV Farhan 4 (Monpura Hajirhat Island Liner)",
+    routeBn: "ঢাকা ⇋ চাঁদপুর ⇋ মনপুরা (রামনেওয়াজ ও হাজিরহাট ঘাট)",
+    routeEn: "Dhaka ⇋ Chandpur ⇋ Monpura (Ramnewaz & Hajirhat)",
+    departurePointBn: "সদরঘাট টার্মিনাল ৫ নং পন্টুন",
+    departurePointEn: "Sadarghat Terminal Pontoon 5",
+    destinationBn: "মনপুরা হাজিরহাট ঘাট",
+    destinationEn: "Monpura Hajirhat Ghat",
+    baseDepartureHour: 18.0, // 6:00 PM
+    durationHours: 13.0,
+    passengerCapacity: 1050,
+    contactNumber: "01711-667788, 01713-889900",
+    onlineBookingUrl: "https://shohoz.com/launch-tickets",
+    serviceCategory: "night_luxury" as const,
+    cabins: [
+      { typeBn: "ভিআইপি কেবিন", typeEn: "VIP Cabin", fareBn: "৫,৫০০ ৳", fareEn: "৳ 5,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি ডাবল কেবিন", typeEn: "AC Double Cabin", fareBn: "২,৬০০ ৳", fareEn: "৳ 2,600", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি সিঙ্গেল কেবিন", typeEn: "AC Single Cabin", fareBn: "১,৪০০ ৳", fareEn: "৳ 1,400", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "ডেক সাধারণ টিকিট", typeEn: "General Deck", fareBn: "৪০০ ৳", fareEn: "৳ 400", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
+    ],
+    routeStops: [
+      { nameBn: "সদরঘাট (ঢাকা)", nameEn: "Sadarghat (Dhaka)", km: 0 },
+      { nameBn: "চাঁদপুর মাদ্রাসা ঘাট", nameEn: "Chandpur Ghat", km: 68 },
+      { nameBn: "তজুমদ্দিন ঘাট", nameEn: "Tajumuddin Ghat", km: 185 },
+      { nameBn: "মনপুরা রামনেওয়াজ ঘাট", nameEn: "Monpura Ramnewaz Ghat", km: 230 },
+      { nameBn: "মনপুরা হাজিরহাট ঘাট", nameEn: "Monpura Hajirhat Ghat", km: 245 },
+    ]
+  },
+
+  // 53. MV Sonar Tori - Dhaka to Monpura Island
+  {
+    id: "mv-sonar-tori-monpura",
+    vesselNameBn: "এমভি সোনার তরী (ঢাকা-মনপুরা সুপার ফাস্ট)",
+    vesselNameEn: "MV Sonar Tori (Dhaka-Monpura Super Fast)",
+    routeBn: "ঢাকা (সদরঘাট) ⇋ তজুমদ্দিন ⇋ মনপুরা দ্বীপ",
+    routeEn: "Dhaka (Sadarghat) ⇋ Tajumuddin ⇋ Monpura Island",
+    departurePointBn: "সদরঘাট টার্মিনাল ৫ নং পন্টুন",
+    departurePointEn: "Sadarghat Terminal Pontoon 5",
+    destinationBn: "মনপুরা রামনেওয়াজ ঘাট",
+    destinationEn: "Monpura Ramnewaz Ghat",
+    baseDepartureHour: 17.75, // 5:45 PM
+    durationHours: 12.5,
+    passengerCapacity: 980,
+    contactNumber: "01714-556677, 01815-334455",
+    onlineBookingUrl: "https://shohoz.com/launch-tickets",
+    serviceCategory: "night_luxury" as const,
+    cabins: [
+      { typeBn: "ভিআইপি কেবিন", typeEn: "VIP Cabin", fareBn: "৫,০০০ ৳", fareEn: "৳ 5,000", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি ডাবল কেবিন", typeEn: "AC Double Cabin", fareBn: "২,৫০০ ৳", fareEn: "৳ 2,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি সিঙ্গেল কেবিন", typeEn: "AC Single Cabin", fareBn: "১,৩৫০ ৳", fareEn: "৳ 1,350", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "ডেক সাধারণ টিকিট", typeEn: "Deck", fareBn: "৪০০ ৳", fareEn: "৳ 400", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
+    ],
+    routeStops: [
+      { nameBn: "সদরঘাট (ঢাকা)", nameEn: "Sadarghat (Dhaka)", km: 0 },
+      { nameBn: "চাঁদপুর", nameEn: "Chandpur", km: 68 },
+      { nameBn: "তজুমদ্দিন", nameEn: "Tajumuddin", km: 185 },
+      { nameBn: "মনপুরা রামনেওয়াজ", nameEn: "Monpura Ramnewaz", km: 230 },
+    ]
+  },
+
+  // 54. MV Farhan 10 - Hatiya & Nijhum Dwip
+  {
+    id: "mv-farhan-10-nijhum-dwip",
+    vesselNameBn: "এমভি ফারহান-১০ (হাতিয়া ও নিঝুম দ্বীপ স্পেশাল)",
+    vesselNameEn: "MV Farhan 10 (Hatiya & Nijhum Dwip Special)",
+    routeBn: "ঢাকা ⇋ চাঁদপুর ⇋ হাতিয়া (নলচিরা) ⇋ নিঝুম দ্বীপ সংযোগ",
+    routeEn: "Dhaka ⇋ Chandpur ⇋ Hatiya (Nalchira) ⇋ Nijhum Dwip Link",
+    departurePointBn: "সদরঘাট টার্মিনাল ৫ নং পন্টুন",
+    departurePointEn: "Sadarghat Terminal Pontoon 5",
+    destinationBn: "হাতিয়া নলচিরা ও মোক্তারিয়া ঘাট (নিঝুম দ্বীপ ট্রলার সংযোগ)",
+    destinationEn: "Hatiya Nalchira & Moktaria Ghat (Nijhum Dwip)",
+    baseDepartureHour: 17.0, // 5:00 PM
+    durationHours: 14.5,
+    passengerCapacity: 1150,
+    contactNumber: "01715-998811, 01816-778899",
+    onlineBookingUrl: "https://shohoz.com/launch-tickets",
+    serviceCategory: "night_luxury" as const,
+    cabins: [
+      { typeBn: "ভিআইপি ফ্যামিলি কেবিন", typeEn: "VIP Family Cabin", fareBn: "৬,০০০ ৳", fareEn: "৳ 6,000", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি ডাবল কেবিন", typeEn: "AC Double Cabin", fareBn: "২,৭০০ ৳", fareEn: "৳ 2,700", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "এসি সিঙ্গেল কেবিন", typeEn: "AC Single Cabin", fareBn: "১,৪৫০ ৳", fareEn: "৳ 1,450", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "সাধারণ ডেক টিকিট", typeEn: "Deck Ticket", fareBn: "৪২০ ৳", fareEn: "৳ 420", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
+    ],
+    routeStops: [
+      { nameBn: "সদরঘাট (ঢাকা)", nameEn: "Sadarghat (Dhaka)", km: 0 },
+      { nameBn: "চাঁদপুর", nameEn: "Chandpur", km: 68 },
+      { nameBn: "মনপুরা চ্যানেল", nameEn: "Monpura Channel", km: 210 },
+      { nameBn: "হাতিয়া নলচিরা ঘাট", nameEn: "Hatiya Nalchira Ghat", km: 255 },
+      { nameBn: "মোক্তারিয়া ঘাট (নিঝুম দ্বীপ সংযোগ)", nameEn: "Moktaria Ghat (Nijhum Dwip Link)", km: 285 },
+    ]
+  },
+
+  // 55. MV Modhumoti - BIWTC Heritage Cruise Steamer
+  {
+    id: "mv-modhumoti-biwtc",
+    vesselNameBn: "এমভি মধুমতী (বিআইডব্লিউটিসি ক্রুজ স্টিমার)",
+    vesselNameEn: "MV Modhumoti (BIWTC Cruise Steamer)",
+    routeBn: "ঢাকা (সদরঘাট) ⇋ চাঁদপুর ⇋ বরিশাল ⇋ মোরেলগঞ্জ ⇋ মোংলা (সুন্দরবন গেটওয়ে)",
+    routeEn: "Dhaka (Sadarghat) ⇋ Chandpur ⇋ Barishal ⇋ Morelganj ⇋ Mongla (Sundarban)",
+    departurePointBn: "সদরঘাট বিআইডব্লিউটিসি ঘাট",
+    departurePointEn: "Sadarghat BIWTC Terminal",
+    destinationBn: "মোংলা বন্দর ঘাট (সুন্দরবন গেটওয়ে)",
+    destinationEn: "Mongla Port Ghat (Sundarban Gateway)",
+    baseDepartureHour: 18.5, // 6:30 PM
+    durationHours: 16.0,
+    passengerCapacity: 800,
+    contactNumber: "02-9559779, 16111",
+    onlineBookingUrl: "https://biwtc.gov.bd",
+    serviceCategory: "biwtc_steamer" as const,
+    cabins: [
+      { typeBn: "ভিআইপি সুইট (প্রেসিডেন্সিয়াল)", typeEn: "VIP Presidential Suite", fareBn: "৮,০০০ ৳", fareEn: "৳ 8,000", availabilityBn: "সীমিত আসন" as const, availabilityEn: "Limited Seats" as const, colorClass: "text-amber-600" },
+      { typeBn: "প্রথম শ্রেণি এসি ডাবল", typeEn: "1st Class AC Double", fareBn: "৪,৫০০ ৳", fareEn: "৳ 4,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "দ্বিতীয় শ্রেণি কেবিন", typeEn: "2nd Class Cabin", fareBn: "২,২০০ ৳", fareEn: "৳ 2,200", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
+      { typeBn: "ডেক সাধারণ টিকিট", typeEn: "Deck Ticket", fareBn: "৩৮০ ৳", fareEn: "৳ 380", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
+    ],
+    routeStops: [
+      { nameBn: "সদরঘাট (ঢাকা)", nameEn: "Sadarghat (Dhaka)", km: 0 },
+      { nameBn: "চাঁদপুর", nameEn: "Chandpur", km: 68 },
+      { nameBn: "বরিশাল নদীবন্দর", nameEn: "Barishal River Port", km: 175 },
+      { nameBn: "পিরোজপুর হুলারহাট", nameEn: "Pirojpur Hularhat", km: 255 },
+      { nameBn: "মোরেলগঞ্জ ঘাট", nameEn: "Morelganj Ghat", km: 310 },
+      { nameBn: "মোংলা বন্দর ঘাট (সুন্দরবন)", nameEn: "Mongla Port Ghat", km: 350 },
     ]
   },
 ];
