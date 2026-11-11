@@ -160,6 +160,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/gold`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.96,
+    },
+    {
+      url: `${baseUrl}/fuel-cng`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/brta-guide`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.94,
+    },
+    {
+      url: `${baseUrl}/police-services`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.93,
+    },
+    {
+      url: `${baseUrl}/post-codes`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/gov-monitor`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.94,
+    },
+    {
       url: `${baseUrl}/add-business`,
       lastModified: now,
       changeFrequency: "monthly",

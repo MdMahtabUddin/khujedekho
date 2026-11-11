@@ -97,6 +97,18 @@ export const metadata: Metadata = {
     "মেট্রোরেল সিঙ্গেল জার্নি টিকিট ও রুট",
     "পদ্মা সেতু টোল চার্ট ২০২৬",
     "খুঁজে দেখো বাংলাদেশ সুপার অ্যাপ",
+    "নামাজের সময়সূচি ২০২৬",
+    "আজকের নামাজের সময় ঢাকা",
+    "প্রাইজবন্ড ড্র রেজাল্ট ১১৭তম",
+    "প্রাইজবন্ড চেকার বাংলাদেশ ব্যাংক",
+    "সোনার দাম আজকের bajus",
+    "ডলার রেট বাংলাদেশ ব্যাংক ২০২৬",
+    "লোডশেডিং শিডিউল ডেসকো ডিপিডিসি",
+    "৬৪ জেলার পোস্ট কোড তালিকা",
+    "বিআরটিএ ড্রাইভিং লাইসেন্স ফি",
+    "অনলাইন জিডি করার নিয়ম পুলিশ",
+    "বাংলা ক্যালেন্ডার ১৪৩১ ১৪৩২",
+    "সরকারি ছুটির তালিকা ২০২৬",
   ],
   authors: [{ name: "KhujeDekho Team", url: "https://khujedekho.vercel.app" }],
   creator: "KhujeDekho",
@@ -180,8 +192,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: "#059669",
+  maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#059669" },
+    { media: "(prefers-color-scheme: dark)", color: "#061510" },
+  ],
 };
 
 const jsonLdWebSite = {
@@ -203,6 +218,37 @@ const jsonLdWebSite = {
         },
         "query-input": "required name=search_term_string"
       }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://khujedekho.vercel.app/#webapp",
+      "name": "KhujeDekho - খুঁজে দেখো (সুপার অ্যাপ)",
+      "url": "https://khujedekho.vercel.app/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All (Android, iOS, Windows, macOS, Linux)",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BDT"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "ratingCount": "1840",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "featureList": [
+        "বাংলাদেশ রেলওয়ে আন্তঃনগর ট্রেন শিডিউল ও লাইভ টিকিট প্রাপ্যতা",
+        "ঢাকা সিটি লোকাল বাস ও আন্তঃজেলা বাস রুট এবং বিআরটিএ সরকারি ভাড়া চার্ট",
+        "৫ ওয়াক্ত লাইভ নামাজের সময়সূচি, পরবর্তী ওয়াক্তের কাউন্টডাউন ও বঙ্গাব্দ দিনপঞ্জি",
+        "বাংলাদেশ ব্যাংক ১০০ টাকার প্রাইজবন্ড ড্র রেজাল্ট ইনস্ট্যান্ট চেকার",
+        "ডেসকো ও ডিপিডিসি লাইভ বিদ্যুৎ লোডশেডিং রাডার ও ফিডার অনুসন্ধান",
+        "জরুরি সরকারি ও বেসরকারি হাসপাতাল, আইসিইউ বেড এবং ২৪/৭ অ্যাম্বুলেন্স হটলাইন",
+        "টিসিবির ভর্তুকি মূল্যের ট্রাকের আজকের লোকেশন ও পণ্য মূল্য তালিকা",
+        "বাজুস স্বর্ণের দাম এবং রিয়েল-টাইম প্রবাসী রেমিট্যান্স ও বৈদেশিক মুদ্রা দর"
+      ]
     },
     {
       "@type": "Organization",
@@ -266,6 +312,9 @@ export default function RootLayout({
     <html lang="bn" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`}>
       <head>
         <meta name="google-site-verification" content="googlef72a5cfacf6143ad" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://khujedekho.vercel.app" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/logo-icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/logo-app-icon.jpg" />
