@@ -49,9 +49,9 @@ function stripHtml(raw: string): string {
 
 function cleanHeadlineTitle(rawTitle: string): string {
   let title = stripHtml(rawTitle);
-  // Comprehensive regex to strip any trailing newspaper/media names (e.g. Prothom Alo, bdnews24, DW, Jugantor, etc.)
+  // Comprehensive regex to strip any trailing newspaper/media names (e.g. Prothom Alo, bdnews24, DW, BBC, Jugantor, etc.)
   title = title.replace(
-    /\s*[-–—|:]\s*(dw(\.com)?|prothom\s*alo|bdnews24(\.com)?|banglanews24(\.com)?|the\s*daily\s*star|daily\s*star|kaler\s*kantho|jugantor|ittefaq|samakal|manab\s*zamin|kalbela|dhaka\s*post|somoy\s*(tv|news)?|jamuna\s*tv|channel\s*24|independent\s*tv|ekattor\s*tv|bonik\s*barta|প্রথম\s*আলো|কালের\s*কণ্ঠ|যুগান্তর|ইত্তেফাক|সমকাল|মানবজমিন|কালবেলা|ঢাকা\s*পোস্ট|সময়\s*টিভি|যমুনা\s*টিভি|চ্যানেল\s*২৪|ইনকিলাব|নয়া\s*দিগন্ত|বণিক\s*বার্তা|বাংলা\s*ট্রিবিউন|বাংলানিউজ২৪).*$/i,
+    /\s*[-–—|:]\s*(dw(\.com)?|prothom\s*alo|bdnews24(\.com)?|banglanews24(\.com)?|the\s*daily\s*star|daily\s*star|kaler\s*kantho|jugantor|ittefaq|samakal|manab\s*zamin|kalbela|dhaka\s*post|somoy\s*(tv|news)?|jamuna\s*tv|channel\s*24|independent\s*tv|ekattor\s*tv|bonik\s*barta|প্রথম\s*আলো|কালের\s*কণ্ঠ|যুগান্তর|ইত্তেফাক|সমকাল|মানবজমিন|কালবেলা|ঢাকা\s*পোস্ট|সময়\s*টিভি|যমুনা\s*টিভি|চ্যানেল\s*২৪|ইনকিলাব|নয়া\s*দিগন্ত|বণিক\s*বার্তা|বাংলা\s*ট্রিবিউন|বাংলানিউজ২৪|বিবিসি\s*বাংলা|bbc(\.com)?(\s*bangla)?).*$/i,
     ""
   );
   // Generic dash suffix fallback if ending in " - <outlet name>"

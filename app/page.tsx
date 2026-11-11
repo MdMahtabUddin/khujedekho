@@ -14,6 +14,8 @@ import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
 import { HealthcarePricingSection } from "@/components/HealthcarePricingSection";
 import { AmbulanceDispatchSection } from "@/components/AmbulanceDispatchSection";
 import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools";
+import { BangladeshPrayerTimesHub } from "@/components/BangladeshPrayerTimesHub";
+import { PrizeBondCheckerWidget } from "@/components/PrizeBondCheckerWidget";
 import { useSectionSettings } from "@/components/SectionSettingsContext";
 import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import {
@@ -707,7 +709,7 @@ export default function HomePage() {
   const [onlyOpenNow, setOnlyOpenNow] = useState(false);
   const [visibleCount, setVisibleCount] = useState<number>(12);
   const [businesses, setBusinesses] = useState<any[]>(POPULAR_FALLBACK_LISTINGS);
-  type HomeMainTab = "transit" | "markets" | "health" | "directory" | "bajaar" | "jobs";
+  type HomeMainTab = "transit" | "prayer" | "markets" | "health" | "directory" | "bajaar" | "jobs";
   const [activeHomeTab, setActiveHomeTab] = useState<HomeMainTab>("transit");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [faqCategory, setFaqCategory] = useState<string>("all");
@@ -834,10 +836,11 @@ export default function HomePage() {
 
   const ALL_HOME_TABS = [
     { id: "transit", labelBn: "🚌 যাতায়াত", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", activeBg: "bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-md shadow-sky-600/30 ring-2 ring-sky-500/30", key: "tabTransit" as const },
+    { id: "prayer", labelBn: "🕌 নামাজের সময়সূচি", descBn: "লাইভ ওয়াক্ত ও বঙ্গাব্দ দিনপঞ্জি", badge: "ওয়াক্ত", activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 text-white shadow-md shadow-emerald-600/30 ring-2 ring-emerald-500/30", key: "tabPrayer" as const },
     { id: "markets", labelBn: "🛍️ মার্কেট শিডিউল", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", activeBg: "bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 text-white shadow-md shadow-teal-700/30 ring-2 ring-teal-500/30", key: "tabMarkets" as const },
     { id: "health", labelBn: "🏥 জরুরি স্বাস্থ্য", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", activeBg: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/30 ring-2 ring-rose-500/30", key: "tabHealth" as const },
     { id: "directory", labelBn: "🏢 ডিরেক্টরি", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-700/30 ring-2 ring-emerald-500/30", key: "tabDirectory" as const },
-    { id: "bajaar", labelBn: "🛒 কাঁচাবাজার", descBn: "দৈনিক দরদাম ও টিসিবি", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30", key: "tabBajaar" as const },
+    { id: "bajaar", labelBn: "🛒 কাঁচাবাজার ও টুলস", descBn: "দৈনিক দরদাম ও প্রাইজবন্ড", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30", key: "tabBajaar" as const },
     { id: "jobs", labelBn: "🏛️ সরকারি সেবা ও চাকরি", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬টি সেবা", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30", key: "tabGovJobs" as const },
   ];
 
@@ -1039,9 +1042,9 @@ export default function HomePage() {
         {/* 3. CIVIC SUPER-APP UNIFIED HUB (CLEAN SEGMENTED NAVIGATOR)               */}
         {/* ========================================================================= */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
-          {/* Smart Responsive Navigator Strip — All 6 Options Visible Simultaneously */}
+          {/* Smart Responsive Navigator Strip — All 7 Options Visible Simultaneously */}
           <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl p-1.5 sm:p-2 shadow-lg shadow-zinc-200/40 dark:shadow-none mb-6">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2">
               {availableHomeTabs.map((tab) => {
                 const isActive = activeHomeTab === tab.id;
                 return (
@@ -1076,6 +1079,13 @@ export default function HomePage() {
                 <span>⚡ দ্রুত টুলস ও রেট:</span>
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setActiveHomeTab("prayer")}
+                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 border border-emerald-300/80 dark:border-emerald-800 px-2.5 py-1 font-black text-emerald-900 dark:text-emerald-200 transition-all cursor-pointer"
+                >
+                  <span>🕌 নামাজের সময় ও বঙ্গাব্দ</span>
+                </button>
                 <Link
                   href="/gold"
                   className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all"
@@ -1141,6 +1151,13 @@ export default function HomePage() {
             {activeHomeTab === "transit" && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-200">
                 <TransitFourTabsHub />
+              </div>
+            )}
+
+            {/* Tab: Prayer Times & Bengali San Calendar */}
+            {activeHomeTab === "prayer" && (
+              <div className="animate-in fade-in slide-in-from-bottom-2 duration-200">
+                <BangladeshPrayerTimesHub />
               </div>
             )}
 
@@ -1588,8 +1605,9 @@ export default function HomePage() {
 
             {/* Tab 5: Bajaar & Tools */}
             {activeHomeTab === "bajaar" && (
-              <div className="animate-in fade-in slide-in-from-bottom-2 duration-200">
+              <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 space-y-6">
                 <DailyMarketAndCivicTools />
+                {isSectionEnabled("prizeBondChecker") && <PrizeBondCheckerWidget />}
               </div>
             )}
 

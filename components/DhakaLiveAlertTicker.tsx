@@ -659,7 +659,7 @@ export function DhakaLiveAlertTicker({
             ) : (
               <>
                 <Phone className="h-2.5 w-2.5 text-amber-400" />
-                <span>জরুরি হেল্পলাইন</span>
+                <span>টোল-ফ্রি হেল্পলাইন</span>
               </>
             )}
           </button>

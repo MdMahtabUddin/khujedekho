@@ -880,7 +880,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       id: "jobs",
       titleBn: "সরকারি চাকরি, পরীক্ষা ও নোটিশ",
       subtitleBn: "সার্কুলার, পরীক্ষার তারিখ, প্রবেশপত্র ও ফলাফল",
-      badgeBn: "LIVE STREAM",
+      badgeBn: "৩০টি সার্কুলার",
       icon: Briefcase,
       activeGrad: "from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/40",
       iconColor: "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60",
@@ -1642,9 +1642,11 @@ ${gdApplicantName || "[আপনার নাম]"}
                   <ActiveIcon className="h-3.5 w-3.5 text-emerald-400" />
                   <span>সক্রিয় বিভাগ: {activeModule.titleBn}</span>
                 </span>
-                <span className="px-3 py-1 rounded-full bg-emerald-500/30 text-[11px] font-black text-emerald-200 border border-emerald-400/30">
-                  {activeModule.badgeBn}
-                </span>
+                {activeModule.badgeBn && activeModule.badgeBn !== "LIVE STREAM" && (
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/30 text-[11px] font-black text-emerald-200 border border-emerald-400/30">
+                    {activeModule.badgeBn}
+                  </span>
+                )}
                 <span className="text-[11px] font-mono text-zinc-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-xs">
                   <Clock className="h-3.5 w-3.5 text-emerald-400" />
                   <span>ঢাকা, বাংলাদেশ • {dhakaDateStr}</span>

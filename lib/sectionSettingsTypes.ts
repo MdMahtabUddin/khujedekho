@@ -25,9 +25,11 @@ export interface SectionSettings {
   tabDirectory: boolean;           // 🏢 ডিরেক্টরি (২৮ জেলার প্রতিষ্ঠান)
   tabBajaar: boolean;              // 🛒 কাঁচাবাজার ও নিত্যপণ্যের দরদাম
   tabGovJobs: boolean;             // 🏛️ সরকারি চাকরি ও মেগা সার্কুলার
+  tabPrayer: boolean;              // 🕌 নামাজের সময়সূচি ও বঙ্গাব্দ দিনপঞ্জি
 
   // 4. Auxiliary & Content Sections
   civicToolsWidget: boolean;       // Daily Market & Civic Tools rates widget
+  prizeBondChecker: boolean;       // ১০০ টাকার প্রাইজবন্ড ড্র রেজাল্ট চেকার
   faqSection: boolean;             // High-Ranking SEO FAQ section
 
   // 5. Government Services 17 Individual Modules Control
@@ -85,9 +87,11 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   tabDirectory: true,
   tabBajaar: true,
   tabGovJobs: true,
+  tabPrayer: true,
 
   // Auxiliary Sections
   civicToolsWidget: true,
+  prizeBondChecker: true,
   faqSection: true,
 
   // Government Services Modules
