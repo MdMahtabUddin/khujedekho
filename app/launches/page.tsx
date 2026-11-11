@@ -350,6 +350,63 @@ export default function LaunchSchedulePage() {
       </header>
 
       {/* ========================================================================= */}
+      {/* 1.5. LIVE SCROLLING STREAM TICKER: BIWTC FERRY GHAT QUEUE RADAR           */}
+      {/* ========================================================================= */}
+      <section className="border-b border-cyan-800/60 bg-gradient-to-r from-cyan-950 via-teal-950 to-slate-950 text-cyan-100 text-[11px] overflow-hidden py-2 shadow-inner">
+        <div className="mx-auto max-w-7xl px-4 flex items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0 bg-cyan-900/80 border border-cyan-700/60 rounded-lg px-2.5 py-1 shadow-xs">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
+            <span className="font-black text-white uppercase tracking-wider text-[10px] whitespace-nowrap">
+              লাইভ ফিড
+            </span>
+            <span className="text-cyan-500 hidden sm:inline">•</span>
+            <span className="text-cyan-200 font-bold hidden sm:inline whitespace-nowrap">
+              বিআইডব্লিউটিসি ফেরিঘাট লাইভ কিউ রাডার
+            </span>
+          </div>
+
+          <div className="overflow-hidden flex-1 relative">
+            <div className="animate-live-ticker flex items-center gap-3 whitespace-nowrap text-xs font-semibold py-0.5">
+              {[
+                { name: "পাটুরিয়া-দৌলতদিয়া", ferries: "৭টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ১১৫ • বাস ২০", wait: "১.২ ঘণ্টা", status: "স্বাভাবিক", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "শিমুলিয়া-মাঝিরকান্দি", ferries: "৪টি ফেরি সচল", vehicles: "অপেক্ষমাণ বাস ৩৫ • ছোট গাড়ি ৫০", wait: "৪০ মিনিট", status: "সক্রিয়", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "হরিণা-আলুবাজার (চাঁদপুর)", ferries: "৫টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ৭০", wait: "৪৫ মিনিট", status: "স্বাভাবিক", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "আরিচা-কাজিরহাট (পাবনা)", ferries: "৩টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ৯০", wait: "১ ঘণ্টা", status: "ধীরগতি", color: "bg-amber-500/20 text-amber-300" },
+                { name: "লাহারহাট-ভেদুরিয়া (ভোলা)", ferries: "৪টি ফেরি সচল", vehicles: "অপেক্ষমাণ বাস ২৫", wait: "৩০ মিনিট", status: "ক্লিয়ার", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "চিলমারী-রৌমারী (কুড়িগ্রাম)", ferries: "২টি ফেরি সচল", vehicles: "নদী চ্যানেল স্বাভাবিক", wait: "স্বাভাবিক", status: "সচল", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "সেন্টমার্টিন সি-ক্রুজ", ferries: "কর্ণফুলী ও বে ক্রুজ", vehicles: "কক্সবাজার ও টেকনাফ জেটিঘাট", wait: "সকাল ৯:৩০", status: "বোর্ডিং প্রস্তুত", color: "bg-cyan-500/20 text-cyan-300" },
+                { name: "সুন্দরবন সাফারি ক্রুজ", ferries: "এমএল বাওয়ালী ও সিলভার", vehicles: "মোংলা বন্দর ফরেস্ট জেটি", wait: "সকাল ৮:০০", status: "সাফারি রুট ক্লিয়ার", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "মনপুরা আইল্যান্ড এক্সপ্রেস", ferries: "ফারহান ৩ ও ৪, সোনার তরী", vehicles: "সদরঘাট ৫ নং পন্টুন", wait: "সন্ধ্যা ৫:৩০", status: "অন-টাইম", color: "bg-teal-500/20 text-teal-300" },
+                { name: "বিআইডব্লিউটিএ কন্ট্রোল রুম", ferries: "১৬১১১ টোল-ফ্রি", vehicles: "সার্বক্ষণিক জরুরি নদীবন্দর সেবা", wait: "২৪/৭", status: "লাইভ সক্রিয়", color: "bg-emerald-500/20 text-emerald-300" },
+                // Duplicate for seamless infinite loop
+                { name: "পাটুরিয়া-দৌলতদিয়া", ferries: "৭টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ১১৫ • বাস ২০", wait: "১.২ ঘণ্টা", status: "স্বাভাবিক", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "শিমুলিয়া-মাঝিরকান্দি", ferries: "৪টি ফেরি সচল", vehicles: "অপেক্ষমাণ বাস ৩৫ • ছোট গাড়ি ৫০", wait: "৪০ মিনিট", status: "সক্রিয়", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "হরিণা-আলুবাজার (চাঁদপুর)", ferries: "৫টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ৭০", wait: "৪৫ মিনিট", status: "স্বাভাবিক", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "আরিচা-কাজিরহাট (পাবনা)", ferries: "৩টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ৯০", wait: "১ ঘণ্টা", status: "ধীরগতি", color: "bg-amber-500/20 text-amber-300" },
+                { name: "লাহারহাট-ভেদুরিয়া (ভোলা)", ferries: "৪টি ফেরি সচল", vehicles: "অপেক্ষমাণ বাস ২৫", wait: "৩০ মিনিট", status: "ক্লিয়ার", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "চিলমারী-রৌমারী (কুড়িগ্রাম)", ferries: "২টি ফেরি সচল", vehicles: "নদী চ্যানেল স্বাভাবিক", wait: "স্বাভাবিক", status: "সচল", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "সেন্টমার্টিন সি-ক্রুজ", ferries: "কর্ণফুলী ও বে ক্রুজ", vehicles: "কক্সবাজার ও টেকনাফ জেটিঘাট", wait: "সকাল ৯:৩০", status: "বোর্ডিং প্রস্তুত", color: "bg-cyan-500/20 text-cyan-300" },
+                { name: "সুন্দরবন সাফারি ক্রুজ", ferries: "এমএল বাওয়ালী ও সিলভার", vehicles: "মোংলা বন্দর ফরেস্ট জেটি", wait: "সকাল ৮:০০", status: "সাফারি রুট ক্লিয়ার", color: "bg-emerald-500/20 text-emerald-300" },
+                { name: "মনপুরা আইল্যান্ড এক্সপ্রেস", ferries: "ফারহান ৩ ও ৪, সোনার তরী", vehicles: "সদরঘাট ৫ নং পন্টুন", wait: "সন্ধ্যা ৫:৩০", status: "অন-টাইম", color: "bg-teal-500/20 text-teal-300" },
+                { name: "বিআইডব্লিউটিএ কন্ট্রোল রুম", ferries: "১৬১১১ টোল-ফ্রি", vehicles: "সার্বক্ষণিক জরুরি নদীবন্দর সেবা", wait: "২৪/৭", status: "লাইভ সক্রিয়", color: "bg-emerald-500/20 text-emerald-300" },
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-lg bg-cyan-950/80 border border-cyan-800/80 shadow-xs">
+                  <span className="text-zinc-200 font-bold">{item.name}:</span>
+                  <span className="font-mono text-cyan-300 font-black">{item.ferries}</span>
+                  <span className="text-cyan-600">•</span>
+                  <span className="text-amber-300 font-mono text-[11px]">{item.vehicles}</span>
+                  <span className="text-cyan-600">•</span>
+                  <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${item.color}`}>
+                    {item.status} ({item.wait})
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
       {/* 2. BMD RIVER PORT WARNING DRAWER / ADVISORY (COLLAPSIBLE) */}
       {/* ========================================================================= */}
       {isRiverWarningOpen && (

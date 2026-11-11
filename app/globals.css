@@ -258,6 +258,27 @@ body {
   animation: soundwaveRipple 1.4s infinite;
 }
 
+/* Continuous Smooth Live Feed Ribbon Marquee */
+@keyframes liveTickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-live-ticker {
+  display: flex;
+  width: max-content;
+  animation: liveTickerScroll 42s linear infinite;
+}
+
+.animate-live-ticker:hover {
+  animation-play-state: paused;
+}
+
+
 .animate-float-gently {
   animation: floatGently 4s ease-in-out infinite;
 }

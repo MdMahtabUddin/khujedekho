@@ -494,6 +494,59 @@ export default function BusRoutesPage() {
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-8 px-4 sm:px-6 lg:px-8 space-y-8 font-sans">
+      {/* ========================================================================= */}
+      {/* 0. LIVE SCROLLING STREAM TICKER: HIGHWAY EXPRESS BUS TRANSIT              */}
+      {/* ========================================================================= */}
+      <section className="border-b border-emerald-800/60 bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-950 text-emerald-100 text-[11px] overflow-hidden py-2 shadow-inner -mx-4 sm:-mx-6 lg:-mx-8 -mt-8 mb-4">
+        <div className="mx-auto max-w-7xl px-4 flex items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0 bg-emerald-900/80 border border-emerald-700/60 rounded-lg px-2.5 py-1 shadow-xs">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
+            <span className="font-black text-white uppercase tracking-wider text-[10px] whitespace-nowrap">
+              লাইভ ফিড
+            </span>
+            <span className="text-emerald-500 hidden sm:inline">•</span>
+            <span className="text-emerald-200 font-bold hidden sm:inline whitespace-nowrap">
+              আন্তঃজেলা ও এক্সপ্রেস বাস ট্রানজিট
+            </span>
+          </div>
+
+          <div className="overflow-hidden flex-1 relative">
+            <div className="animate-live-ticker flex items-center gap-3 whitespace-nowrap text-xs font-semibold py-0.5">
+              {[
+                { route: "মহাখালী ⇄ চট্টগ্রাম / কক্সবাজার", status: "কাউন্টার ও ট্রাফিক স্বাভাবিক", headway: "প্রতি ২০ মিনিট", color: "bg-emerald-500/20 text-emerald-300" },
+                { route: "ঢাকা-চট্টগ্রাম এক্সপ্রেসওয়ে", status: "মেঘনা ও গোমতী টোল প্লাজা ক্লিয়ার", headway: "নিরবচ্ছিন্ন", color: "bg-emerald-500/20 text-emerald-300" },
+                { route: "পদ্মা সেতু করিডোর (সায়েদাবাদ ⇄ খুলনা/বরিশাল)", status: "টোল প্লাজা স্বাভাবিক", headway: "কোনো জট নেই", color: "bg-teal-500/20 text-teal-300" },
+                { route: "বঙ্গবন্ধু সেতু (গাবতলী ⇄ উত্তরবঙ্গ)", status: "ফাস্টট্র্যাক ও নগদ লেন সচল", headway: "স্বাভাবিক চলাচল", color: "bg-emerald-500/20 text-emerald-300" },
+                { route: "বিআরটিএ কিলোমিটার প্রতি সরকারি ভাড়া", status: "দূরপাল্লা ২.১৫ ৳ • নন-এসি চেয়ার", headway: "অফিসিয়াল রেট", color: "bg-amber-500/20 text-amber-300" },
+                { route: "অনলাইন বাস টিকিট (সহজ / বিডিটিকেটস)", status: "সকল প্রধান অপারেটরের টিকিট উপলব্ধ", headway: "২৪/৭ খোলা", color: "bg-cyan-500/20 text-cyan-300" },
+                { route: "ট্যুরিস্ট রুট (সেন্টমার্টিন / কক্সবাজার)", status: "গ্রিন লাইন, সেন্টমার্টিন ও হানিফ স্লিপার", headway: "সন্ধ্যা ৭:৩০ - ১১:৩০", color: "bg-purple-500/20 text-purple-300" },
+                { route: "বিআরটিএ যাত্রী হেল্পলাইন", status: "১৬১০৭ • অভিযোগ ও তথ্য সেবা", headway: "টোল-ফ্রি", color: "bg-emerald-500/20 text-emerald-300" },
+                { route: "হাইওয়ে পুলিশ জরুরি হটলাইন", status: "৯৯৯ / ০১৩২০-১৮২০৫৫ (২৪ ঘণ্টা)", headway: "জরুরি সেবা", color: "bg-rose-500/20 text-rose-300" },
+                // Duplicate for seamless infinite loop
+                { route: "মহাখালী ⇄ চট্টগ্রাম / কক্সবাজার", status: "কাউন্টার ও ট্রাফিক স্বাভাবিক", headway: "প্রতি ২০ মিনিট", color: "bg-emerald-500/20 text-emerald-300" },
+                { route: "ঢাকা-চট্টগ্রাম এক্সপ্রেসওয়ে", status: "মেঘনা ও গোমতী টোল প্লাজা ক্লিয়ার", headway: "নিরবচ্ছিন্ন", color: "bg-emerald-500/20 text-emerald-300" },
+                { route: "পদ্মা সেতু করিডোর (সায়েদাবাদ ⇄ খুলনা/বরিশাল)", status: "টোল প্লাজা স্বাভাবিক", headway: "কোনো জট নেই", color: "bg-teal-500/20 text-teal-300" },
+                { route: "বঙ্গবন্ধু সেতু (গাবতলী ⇄ উত্তরবঙ্গ)", status: "ফাস্টট্র্যাক ও নগদ লেন সচল", headway: "স্বাভাবিক চলাচল", color: "bg-emerald-500/20 text-emerald-300" },
+                { route: "বিআরটিএ কিলোমিটার প্রতি সরকারি ভাড়া", status: "দূরপাল্লা ২.১৫ ৳ • নন-এসি চেয়ার", headway: "অফিসিয়াল রেট", color: "bg-amber-500/20 text-amber-300" },
+                { route: "অনলাইন বাস টিকিট (সহজ / বিডিটিকেটস)", status: "সকল প্রধান অপারেটরের টিকিট উপলব্ধ", headway: "২৪/৭ খোলা", color: "bg-cyan-500/20 text-cyan-300" },
+                { route: "ট্যুরিস্ট রুট (সেন্টমার্টিন / কক্সবাজার)", status: "গ্রিন লাইন, সেন্টমার্টিন ও হানিফ স্লিপার", headway: "সন্ধ্যা ৭:৩০ - ১১:৩০", color: "bg-purple-500/20 text-purple-300" },
+                { route: "বিআরটিএ যাত্রী হেল্পলাইন", status: "১৬১০৭ • অভিযোগ ও তথ্য সেবা", headway: "টোল-ফ্রি", color: "bg-emerald-500/20 text-emerald-300" },
+                { route: "হাইওয়ে পুলিশ জরুরি হটলাইন", status: "৯৯৯ / ০১৩২০-১৮২০৫৫ (২৪ ঘণ্টা)", headway: "জরুরি সেবা", color: "bg-rose-500/20 text-rose-300" },
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-800/80 shadow-xs">
+                  <span className="text-zinc-200 font-bold">{item.route}:</span>
+                  <span className="text-emerald-300 font-medium text-[11px]">{item.status}</span>
+                  <span className="text-emerald-600">•</span>
+                  <span className={`text-[10px] font-black px-1.5 py-0.2 rounded ${item.color}`}>
+                    {item.headway}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 1. TOP BREADCRUMB & LIVE BST TIME BAR */}
       <div className="mx-auto max-w-7xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <Link
