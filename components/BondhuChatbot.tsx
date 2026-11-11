@@ -250,62 +250,42 @@ export function BondhuChatbot() {
   return (
     <>
       {/* ===================================================================== */}
-      {/* 1. FLOATING ACTION TRIGGER BUTTON (BOTTOM-RIGHT)                      */}
+      {/* 1. FLOATING ACTION TRIGGER BUTTON (PERFECT POSITION & COMPACT DESIGN) */}
       {/* ===================================================================== */}
-      <div className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end">
-        {/* Proactive Floating Bubble (desktop/tablet only when closed) */}
-        {!isOpen && showWelcomeBubble && !hasOpenedBefore && (
-          <div className="hidden sm:flex items-center gap-2.5 mb-2.5 p-3.5 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-emerald-500/50 rounded-2xl shadow-xl shadow-emerald-600/15 text-xs font-bold text-zinc-900 dark:text-zinc-100 animate-in fade-in slide-in-from-bottom-2 duration-300 max-w-sm">
-            <span className="flex h-2.5 w-2.5 relative shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-            </span>
-            <span className="leading-snug">
-              👋 হাই! আমি <strong className="text-emerald-700 dark:text-emerald-400 font-black">বন্ধু AI</strong>। আজকের বাজার দর, স্বর্ণের রেট বা সরকারি সেবা জানতে ক্লিক করুন!
-            </span>
-            <button
-              onClick={() => setShowWelcomeBubble(false)}
-              className="ml-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-0.5 rounded-lg cursor-pointer shrink-0"
-              title="বন্ধ করুন"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-
-        {/* Trigger Button with Glowing Ring */}
+      <div className="fixed bottom-[4.25rem] md:bottom-6 right-3.5 sm:right-6 z-40 flex flex-col items-end">
+        {/* Trigger Button with Glowing Ring & Compact Sleek Design */}
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className={`group relative flex items-center gap-2.5 px-4 sm:px-4.5 py-3 rounded-full shadow-2xl transition-all duration-300 cursor-pointer active:scale-95 ${
+          className={`group relative flex items-center gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-full shadow-2xl transition-all duration-300 cursor-pointer active:scale-95 ${
             isOpen
-              ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 ring-4 ring-zinc-500/30"
-              : "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white ring-4 ring-emerald-500/30 hover:ring-emerald-400/50 hover:shadow-emerald-600/40 hover:scale-105"
+              ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 ring-2 ring-zinc-500/30"
+              : "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white ring-2 ring-emerald-400/40 hover:ring-emerald-300/70 hover:shadow-emerald-600/50 hover:scale-105"
           }`}
           aria-label={isOpen ? "বন্ধু চ্যাটবট বন্ধ করুন" : "বন্ধু চ্যাটবট খুলুন"}
         >
           {isOpen ? (
             <>
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
               <span className="text-xs font-black tracking-wide">বন্ধ করুন</span>
             </>
           ) : (
             <>
               <div className="relative">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 backdrop-blur-xs shadow-inner">
-                  <Bot className="h-4.5 w-4.5 text-white" />
+                <div className="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-white/20 backdrop-blur-xs shadow-inner">
+                  <Bot className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-white" />
                 </div>
-                <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
+                <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2 sm:h-2.5 sm:w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-80" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-400 ring-2 ring-emerald-700" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-amber-400 ring-1 ring-emerald-700" />
                 </span>
               </div>
-              <div className="flex flex-col text-left">
-                <span className="text-xs font-black tracking-wide leading-tight flex items-center gap-1">
+              <div className="flex items-center gap-1.5 text-left">
+                <span className="text-xs sm:text-[13px] font-black tracking-wide leading-tight flex items-center gap-1">
                   <span>বন্ধু AI</span>
                   <Sparkles className="h-3 w-3 text-amber-300 animate-pulse" />
                 </span>
-                <span className="text-[10px] text-emerald-100 font-bold leading-none">
-                  সহকারী • লাইভ
+                <span className="hidden sm:inline-block text-[9.5px] bg-emerald-500/30 text-emerald-100 font-bold px-1.5 py-0.2 rounded-full border border-emerald-400/30">
+                  লাইভ
                 </span>
               </div>
             </>
@@ -314,16 +294,37 @@ export function BondhuChatbot() {
       </div>
 
       {/* ===================================================================== */}
-      {/* 2. CHATBOT WINDOW MODAL / DRAWER                                      */}
+      {/* 2. MOBILE BACKDROP OVERLAY                                            */}
       {/* ===================================================================== */}
       {isOpen && (
-        <div className="fixed bottom-36 md:bottom-22 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[440px] max-h-[78vh] sm:max-h-[640px] h-[600px] bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 backdrop-blur-md">
+        <div
+          onClick={() => setIsOpen(false)}
+          className="sm:hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 animate-in fade-in duration-200"
+          aria-hidden="true"
+        />
+      )}
+
+      {/* ===================================================================== */}
+      {/* 3. CHATBOT WINDOW (MOBILE BOTTOM SHEET & DESKTOP FLOATING WIDGET)     */}
+      {/* ===================================================================== */}
+      {isOpen && (
+        <div className="fixed inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-6 sm:right-6 z-50 w-full sm:w-[420px] lg:w-[440px] h-[86vh] sm:h-[600px] max-h-[90vh] bg-zinc-950 text-white rounded-t-[2rem] sm:rounded-3xl border-t sm:border border-emerald-500/30 shadow-2xl shadow-emerald-950/60 flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-300 backdrop-blur-2xl">
+          {/* Animated Traveling Border Beam */}
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
+
+          {/* Mobile Top Drag Indicator */}
+          <div
+            className="sm:hidden w-12 h-1.5 rounded-full bg-zinc-700/80 mx-auto my-2 shrink-0 cursor-pointer"
+            onClick={() => setIsOpen(false)}
+            title="নিচে নামিয়ে বন্ধ করুন"
+          />
+
           {/* Header with Glowing Modern AI Theme */}
-          <div className="p-4 bg-gradient-to-r from-emerald-950 via-zinc-950 to-teal-950 text-white flex items-center justify-between border-b border-emerald-500/20 shrink-0">
+          <div className="p-3.5 sm:p-4 bg-gradient-to-r from-emerald-950 via-zinc-950 to-teal-950 text-white flex items-center justify-between border-b border-emerald-500/20 shrink-0">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="h-10.5 w-10.5 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                  <Bot className="h-6 w-6" />
+                <div className="h-10 w-10 sm:h-10.5 sm:w-10.5 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
+                  <Bot className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
                 <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80" />
@@ -385,9 +386,9 @@ export function BondhuChatbot() {
           </div>
 
           {/* Quick Filter / Topic Slider */}
-          <div className="px-3 py-2 bg-zinc-50/90 dark:bg-zinc-850/80 border-b border-zinc-200/80 dark:border-zinc-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-            <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-wider shrink-0 pl-1 flex items-center gap-1">
-              <Sparkles className="h-3 w-3" />
+          <div className="px-3 py-2 bg-zinc-900/90 border-b border-zinc-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider shrink-0 pl-1 flex items-center gap-1">
+              <Sparkles className="h-3 w-3 text-amber-300" />
               <span>টপিক:</span>
             </span>
             {QUICK_PROMPTS.map((qp, idx) => (
@@ -395,7 +396,7 @@ export function BondhuChatbot() {
                 key={idx}
                 type="button"
                 onClick={() => handleSend(qp.query)}
-                className="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-zinc-700 dark:text-zinc-200 hover:text-emerald-700 dark:hover:text-emerald-300 border border-zinc-200 dark:border-zinc-700 transition-all shrink-0 cursor-pointer shadow-2xs hover:border-emerald-400"
+                className="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-zinc-800 hover:bg-emerald-950/80 text-zinc-200 hover:text-emerald-300 border border-zinc-700/80 hover:border-emerald-500/50 transition-all shrink-0 cursor-pointer shadow-2xs active:scale-95"
               >
                 {qp.label}
               </button>
@@ -403,7 +404,7 @@ export function BondhuChatbot() {
           </div>
 
           {/* Messages Scroll Area */}
-          <div className="flex-1 p-3.5 sm:p-4 overflow-y-auto space-y-4">
+          <div className="flex-1 p-3.5 sm:p-4 overflow-y-auto space-y-4 bg-zinc-950">
             {messages.map((msg) => {
               const isUser = msg.sender === "user";
               return (
@@ -413,7 +414,7 @@ export function BondhuChatbot() {
                 >
                   {/* Sender label for bot */}
                   {!isUser && (
-                    <div className="flex items-center gap-1.5 mb-1 px-1 text-[11px] font-black text-emerald-700 dark:text-emerald-400">
+                    <div className="flex items-center gap-1.5 mb-1 px-1 text-[11px] font-black text-emerald-400">
                       <div className="h-4 w-4 rounded-full bg-emerald-600 text-white flex items-center justify-center">
                         <Bot className="h-2.5 w-2.5" />
                       </div>
@@ -422,15 +423,15 @@ export function BondhuChatbot() {
                   )}
 
                   <div
-                    className={`max-w-[88%] rounded-2xl p-3.5 shadow-xs ${
+                    className={`max-w-[90%] sm:max-w-[85%] rounded-2xl p-3.5 shadow-md ${
                       isUser
-                        ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white rounded-tr-xs shadow-md shadow-emerald-700/20 font-medium"
-                        : "bg-zinc-50 dark:bg-zinc-800/90 text-zinc-900 dark:text-zinc-100 rounded-tl-xs border border-zinc-200/90 dark:border-zinc-700/80 shadow-sm"
+                        ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white rounded-tr-xs shadow-emerald-700/25 font-medium"
+                        : "bg-zinc-900/90 text-zinc-100 rounded-tl-xs border border-zinc-800/80 shadow-black/40"
                     }`}
                   >
                     {/* Message Body with Beautiful Typography */}
                     {isUser ? (
-                      <p className="text-xs sm:text-[12.5px] leading-relaxed whitespace-pre-line font-medium">
+                      <p className="text-xs sm:text-[12.5px] leading-relaxed whitespace-pre-line font-medium text-white">
                         {msg.text}
                       </p>
                     ) : (
@@ -439,8 +440,8 @@ export function BondhuChatbot() {
 
                     {/* Actionable Direct Links Styled as Cards */}
                     {msg.links && msg.links.length > 0 && (
-                      <div className="mt-3.5 space-y-2 border-t border-zinc-200 dark:border-zinc-700/80 pt-2.5">
-                        <span className="text-[10px] font-black uppercase text-emerald-800 dark:text-emerald-400 block tracking-wider flex items-center gap-1">
+                      <div className="mt-3.5 space-y-2 border-t border-zinc-800 pt-2.5">
+                        <span className="text-[10px] font-black uppercase text-emerald-400 block tracking-wider flex items-center gap-1">
                           <span>🔗 সরাসরি লিঙ্ক ও ডিরেক্টরি:</span>
                         </span>
                         <div className="grid grid-cols-1 gap-1.5">
@@ -455,13 +456,13 @@ export function BondhuChatbot() {
                                   setIsOpen(false);
                                 }
                               }}
-                              className="inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-zinc-900/90 text-emerald-800 dark:text-emerald-300 font-bold text-xs border border-emerald-300/80 dark:border-emerald-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/80 hover:border-emerald-400 transition-all group shadow-2xs"
+                              className="inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-950/80 hover:bg-emerald-950/60 text-emerald-300 font-bold text-xs border border-emerald-500/30 hover:border-emerald-400 transition-all group shadow-2xs"
                             >
                               <span className="flex items-center gap-1.5 truncate">
                                 <span>{link.icon || "👉"}</span>
                                 <span className="truncate">{link.label}</span>
                               </span>
-                              <ChevronRight className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                              <ChevronRight className="h-3.5 w-3.5 text-emerald-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
                             </Link>
                           ))}
                         </div>
@@ -470,8 +471,8 @@ export function BondhuChatbot() {
 
                     {/* Suggested Follow-ups */}
                     {msg.suggestions && msg.suggestions.length > 0 && (
-                      <div className="mt-3 pt-2.5 border-t border-zinc-200/80 dark:border-zinc-700/60">
-                        <span className="text-[10px] font-black text-zinc-500 dark:text-zinc-400 block mb-1">
+                      <div className="mt-3 pt-2.5 border-t border-zinc-800/80">
+                        <span className="text-[10px] font-black text-zinc-400 block mb-1">
                           💡 পরবর্তী প্রশ্ন:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -480,7 +481,7 @@ export function BondhuChatbot() {
                               key={sIdx}
                               type="button"
                               onClick={() => handleSend(sug)}
-                              className="px-2.5 py-1 rounded-xl bg-white dark:bg-zinc-700/80 text-[10.5px] font-bold text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/60 hover:text-emerald-800 dark:hover:text-emerald-300 hover:border-emerald-400 transition-colors cursor-pointer shadow-2xs"
+                              className="px-2.5 py-1 rounded-xl bg-zinc-800 hover:bg-emerald-950/70 text-[10.5px] font-bold text-zinc-200 hover:text-emerald-300 border border-zinc-700 hover:border-emerald-500 transition-colors cursor-pointer shadow-2xs"
                             >
                               + {sug}
                             </button>
@@ -490,7 +491,7 @@ export function BondhuChatbot() {
                     )}
                   </div>
 
-                  <span className="text-[9px] text-zinc-400 dark:text-zinc-500 mt-1 px-1 font-mono">
+                  <span className="text-[9px] text-zinc-500 mt-1 px-1 font-mono">
                     {msg.timestamp}
                   </span>
                 </div>
@@ -499,14 +500,14 @@ export function BondhuChatbot() {
 
             {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400 text-xs py-1.5 animate-in fade-in">
-                <div className="h-7 w-7 rounded-full bg-emerald-500/15 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+              <div className="flex items-center gap-2.5 text-zinc-400 text-xs py-1.5 animate-in fade-in">
+                <div className="h-7 w-7 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
                   <Bot className="h-4 w-4 animate-bounce" />
                 </div>
-                <div className="flex items-center gap-1 font-semibold text-[11.5px]">
+                <div className="flex items-center gap-1 font-semibold text-[11.5px] text-emerald-300">
                   <span>বন্ধু লাইভ তথ্য অনুসন্ধান করছে</span>
                   <span className="flex gap-1 items-center">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
                   </span>
                 </div>
               </div>
@@ -516,7 +517,7 @@ export function BondhuChatbot() {
           </div>
 
           {/* Footer Input Area */}
-          <div className="p-3 bg-zinc-50 dark:bg-zinc-850 border-t border-zinc-200 dark:border-zinc-800 shrink-0">
+          <div className="p-3 bg-zinc-900/95 border-t border-zinc-800 shrink-0">
             <div className="relative flex items-center gap-2">
               <input
                 ref={inputRef}
@@ -525,7 +526,7 @@ export function BondhuChatbot() {
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="বন্ধু AI-কে জিজ্ঞেস করুন... (যেমন: বাজার দর, স্বর্ণের রেট)"
-                className="w-full pl-3.5 pr-11 py-2.5 text-xs bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 shadow-inner font-medium"
+                className="w-full pl-3.5 pr-11 py-2.5 text-xs bg-zinc-950 border border-zinc-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-white placeholder-zinc-500 shadow-inner font-medium"
               />
               <button
                 type="button"
@@ -533,16 +534,16 @@ export function BondhuChatbot() {
                 disabled={!inputText.trim()}
                 className={`absolute right-1.5 p-2 rounded-xl text-white transition-all cursor-pointer ${
                   inputText.trim()
-                    ? "bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/30 active:scale-95"
-                    : "bg-zinc-300 dark:bg-zinc-700 cursor-not-allowed opacity-50"
+                    ? "bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/30 active:scale-95"
+                    : "bg-zinc-800 text-zinc-600 cursor-not-allowed opacity-50"
                 }`}
                 title="বার্তা পাঠান"
               >
                 <Send className="h-3.5 w-3.5" />
               </button>
             </div>
-            <p className="text-[10px] text-center text-zinc-500 dark:text-zinc-400 mt-2 font-medium flex items-center justify-center gap-1">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 inline" />
+            <p className="text-[10px] text-center text-zinc-400 mt-2 font-medium flex items-center justify-center gap-1">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 inline" />
               <span>নির্ভরযোগ্য সরকারি ডাটাবেজ, লাইভ কাঁচাবাজার ও ট্রানজিট শিডিউল দ্বারা পরিচালিত।</span>
             </p>
           </div>
