@@ -1,6 +1,6 @@
 // components/Logo.tsx - Official Dynamic & Animated KhujeDekho Identity
 // Visual Motif: Precision Location Pin + Search Magnifier + Live Clock Dial ("সঠিক সময়ে সঠিক ঠিকানায়")
-// Feature: Multi-color theme shifting signifying "সব নাগরিক সেবা এক প্ল্যাটফর্মে" with International-grade Smooth Cross-fading
+// Feature: Multi-color theme shifting signifying "সব নাগরিক সেবা এক প্ল্যাটফর্মে" with International-grade Liquid Sweep Flourish
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -28,12 +28,16 @@ export function Logo({
   const { themeIndex, theme: activeTheme } = useCivicTheme();
   const [currentThemeIndex, setCurrentThemeIndex] = useState(themeIndex);
   const [prevThemeIndex, setPrevThemeIndex] = useState(themeIndex);
+  const [isShifting, setIsShifting] = useState(false);
 
-  // Smooth international-standard cross-fading when themeIndex shifts
+  // Trigger rich, eye-catching color shift flourish animation whenever themeIndex rotates
   useEffect(() => {
     if (themeIndex !== currentThemeIndex) {
       setPrevThemeIndex(currentThemeIndex);
       setCurrentThemeIndex(themeIndex);
+      setIsShifting(true);
+      const timer = setTimeout(() => setIsShifting(false), 1150);
+      return () => clearTimeout(timer);
     }
   }, [themeIndex, currentThemeIndex]);
 
@@ -68,12 +72,25 @@ export function Logo({
       {/* ========================================================================= */}
       {/* 1. DYNAMIC & ANIMATED LOGO EMBLEM: PIN + SEARCH MAGNIFIER + CLOCK DIAL   */}
       {/* ========================================================================= */}
-      <div className={`relative ${iconSizes[size]} shrink-0 transition-transform duration-300 group-hover:scale-105 select-none`}>
+      <div
+        className={`relative ${iconSizes[size]} shrink-0 transition-transform duration-300 group-hover:scale-105 select-none ${
+          isShifting ? "animate-pin-shift" : ""
+        }`}
+      >
         {/* Ambient Living Halo / Aura Glow behind pin */}
         <div
-          className="absolute -inset-1 rounded-full blur-md opacity-40 transition-colors duration-1000 -z-10 animate-logo-aura"
+          className={`absolute -inset-1.5 rounded-full blur-md opacity-45 transition-colors duration-1000 -z-10 ${
+            isShifting ? "animate-aura-burst" : "animate-logo-aura"
+          }`}
           style={{ backgroundColor: activeTheme.accent }}
         />
+
+        {/* Diagonal Light Flare Sweep across pin during color shift */}
+        {isShifting && (
+          <div className="absolute inset-0 overflow-hidden rounded-full pointer-events-none z-10">
+            <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-white/50 to-transparent animate-light-flare" />
+          </div>
+        )}
 
         <svg
           viewBox="0 0 100 120"
@@ -114,7 +131,7 @@ export function Logo({
             className="transition-colors duration-1000 opacity-25"
           />
 
-          {/* 2. Dual Cross-fading Location Pin Body (সঠিক ঠিকানায়) */}
+          {/* 2. Dual Cross-fading Location Pin Body (সঠিক ঠিকানায়) with smooth morphing */}
           {CIVIC_THEMES.map((t, idx) => {
             const isCurrent = idx === currentThemeIndex;
             const isPrev = idx === prevThemeIndex;
@@ -168,6 +185,19 @@ export function Logo({
             filter="url(#lens-shadow)"
           />
 
+          {/* Expanding Radar Ripple inside Lens during Color Shift */}
+          {isShifting && (
+            <circle
+              cx="48"
+              cy="42"
+              r="22"
+              stroke={activeTheme.accent}
+              strokeWidth="2.2"
+              fill="none"
+              className="animate-ping opacity-60 pointer-events-none"
+            />
+          )}
+
           {/* 4. Clock Dial Face (সঠিক সময়ে) */}
           {/* Subtle Outer Clock Track */}
           <circle
@@ -216,7 +246,7 @@ export function Logo({
             style={{
               transformOrigin: "48px 42px",
             }}
-            className="animate-[spin_10s_linear_infinite]"
+            className={isShifting ? "animate-[spin_4s_cubic-bezier(0.2,0.8,0.2,1)_infinite]" : "animate-[spin_10s_linear_infinite]"}
           >
             <line
               x1="48"
@@ -257,14 +287,14 @@ export function Logo({
               khuje
             </span>
 
-            {/* "dekho" - Zero-snap seamless cross-fading text gradient stack with continuous chroma wave */}
-            <span className="relative inline-block ml-0.5">
+            {/* "dekho" - Animated Liquid Color Sweep and Chromatic Flow */}
+            <span className="relative inline-block ml-0.5 overflow-hidden">
               {/* Invisible anchor text to preserve typography metrics */}
               <span className="invisible select-none font-black tracking-tight font-sans">
                 dekho
               </span>
 
-              {/* Cross-fading gradient layers for each theme */}
+              {/* Cross-fading and sweeping gradient layers for each theme */}
               {CIVIC_THEMES.map((themeItem, idx) => {
                 const isCurrent = idx === currentThemeIndex;
                 const isPrev = idx === prevThemeIndex;
@@ -274,7 +304,9 @@ export function Logo({
                     key={themeItem.id}
                     className={`absolute inset-0 bg-gradient-to-r ${
                       isDark ? themeItem.darkTextGradient : themeItem.textGradient
-                    } bg-clip-text text-transparent font-black tracking-tight font-sans animate-logo-chroma transition-opacity duration-1000 ease-in-out select-none`}
+                    } bg-clip-text text-transparent font-black tracking-tight font-sans animate-logo-chroma transition-opacity duration-1000 ease-in-out select-none ${
+                      isCurrent && isShifting ? "animate-color-sweep" : ""
+                    }`}
                     style={{
                       opacity: isCurrent ? 1 : 0,
                       pointerEvents: "none",
@@ -284,11 +316,20 @@ export function Logo({
                   </span>
                 );
               })}
+
+              {/* Sweeping Light Sheen Flare across "dekho" during color shift */}
+              {isShifting && (
+                <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
+                  <div className="w-full h-full bg-gradient-to-r from-transparent via-white/45 to-transparent animate-light-flare" />
+                </div>
+              )}
             </span>
 
-            {/* Micro Live Sparkle with dynamic accent tint */}
+            {/* Micro Live Sparkle with animated pop & rotation on color shift */}
             <Sparkles
-              className="h-3 w-3 sm:h-3.5 sm:w-3.5 animate-pulse shrink-0 ml-1 transition-colors duration-1000"
+              className={`h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ml-1 transition-colors duration-1000 ${
+                isShifting ? "animate-sparkle-pop" : "animate-pulse"
+              }`}
               style={{ color: activeTheme.accent }}
             />
           </div>
@@ -308,7 +349,9 @@ export function Logo({
               <span className="relative flex h-1.5 w-1.5 shrink-0">
                 <span
                   style={{ backgroundColor: activeTheme.accent }}
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 transition-colors duration-1000"
+                  className={`animate-ping absolute inline-flex h-full w-full rounded-full transition-colors duration-1000 ${
+                    isShifting ? "opacity-100 scale-125" : "opacity-75"
+                  }`}
                 />
                 <span
                   style={{ backgroundColor: activeTheme.accent }}
