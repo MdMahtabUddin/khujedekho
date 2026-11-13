@@ -28,6 +28,12 @@ import {
   Coins,
   Zap,
   PhoneCall,
+  Share2,
+  Route,
+  ChevronRight,
+  AlertCircle,
+  HelpCircle,
+  Train,
 } from "lucide-react";
 import { DHAKA_BUS_ROUTES, DHAKA_BUS_AREAS, LocalBus } from "@/lib/dhakaCityBusesData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
@@ -40,11 +46,12 @@ interface DhakaLocalBusFinderProps {
 }
 
 const CATEGORY_CAPSULES = [
-  { id: "all", label: "🌟 সকল বাস" },
+  { id: "all", label: "🌟 সকল বাস (১২৫+)" },
   { id: "ac", label: "❄️ এসি বাস (AC)" },
   { id: "half_pass", label: "🎓 হাফ পাস বহাল" },
-  { id: "seating", label: "⚡ সিটিং সার্ভিস" },
-  { id: "metro", label: "🚇 মেট্রোরেল কানেক্টিং" },
+  { id: "seating", label: "⚡ সিটিং ও গেটলক" },
+  { id: "metro", label: "🚇 মেট্রোরেল সংযোগ (MRT-6)" },
+  { id: "eticket", label: "🎫 ই-টিকিটিং ও কাউন্টার" },
   { id: "mirpur", label: "📍 মিরপুর" },
   { id: "uttara", label: "📍 উত্তরা ও টঙ্গী" },
   { id: "mohammadpur", label: "📍 মোহাম্মদপুর ও ধানমন্ডি" },
@@ -74,6 +81,26 @@ const POPULAR_INTERCHANGES = [
   "রামপুরা",
   "টঙ্গী",
   "চিটাগাং রোড",
+];
+
+const METRO_LINE_STATIONS = [
+  "উত্তরা উত্তর (দিয়াবাড়ী)",
+  "উত্তরা সেন্টার",
+  "উত্তরা দক্ষিণ",
+  "পল্লবী",
+  "মিরপুর ১১",
+  "মিরপুর ১০",
+  "কাজীপাড়া",
+  "শেওড়াপাড়া",
+  "আগারগাঁও",
+  "বিজয় সরণি",
+  "ফার্মগেট",
+  "কারওয়ান বাজার",
+  "শাহবাগ",
+  "ঢাকা বিশ্ববিদ্যালয়",
+  "বাংলাদেশ সচিবালয়",
+  "মতিঝিল",
+  "কমলাপুর",
 ];
 
 // Helper to calculate realistic stoppage-to-stoppage fare based on official BRTA fare rules
@@ -144,6 +171,7 @@ export function DhakaLocalBusFinder({
   const [activeBus, setActiveBus] = useState<LocalBus | null>(null);
   const [selectedBusForModal, setSelectedBusForModal] = useState<LocalBus | null>(null);
   const [copiedBusId, setCopiedBusId] = useState<string | null>(null);
+  const [showBrtaGuide, setShowBrtaGuide] = useState<boolean>(false);
 
   // Stoppage-to-Stoppage Interactive Fare State
   const [calcBoardingStop, setCalcBoardingStop] = useState<string>("");
@@ -165,16 +193,16 @@ export function DhakaLocalBusFinder({
 
   // Filtered area suggestions for origin
   const originSuggestions = useMemo(() => {
-    if (!originSearch.trim()) return DHAKA_BUS_AREAS.slice(0, 20);
+    if (!originSearch.trim()) return DHAKA_BUS_AREAS.slice(0, 25);
     const q = originSearch.trim().toLowerCase();
-    return DHAKA_BUS_AREAS.filter((area) => area.toLowerCase().includes(q)).slice(0, 25);
+    return DHAKA_BUS_AREAS.filter((area) => area.toLowerCase().includes(q)).slice(0, 30);
   }, [originSearch]);
 
   // Filtered area suggestions for destination
   const destSuggestions = useMemo(() => {
-    if (!destSearch.trim()) return DHAKA_BUS_AREAS.slice(0, 20);
+    if (!destSearch.trim()) return DHAKA_BUS_AREAS.slice(0, 25);
     const q = destSearch.trim().toLowerCase();
-    return DHAKA_BUS_AREAS.filter((area) => area.toLowerCase().includes(q)).slice(0, 25);
+    return DHAKA_BUS_AREAS.filter((area) => area.toLowerCase().includes(q)).slice(0, 30);
   }, [destSearch]);
 
   // Whenever activeBus changes, initialize the calculation stops
@@ -209,7 +237,7 @@ export function DhakaLocalBusFinder({
 
   // Copy Bus Details to Clipboard
   const handleCopyBusRoute = async (bus: LocalBus) => {
-    const textToCopy = `🚌 ${bus.nameBn} (${bus.nameEn})\n📍 রুট: ${bus.originBn} ➔ ${bus.destinationBn}\n💰 ভাড়া: ${bus.fareMinMaxBn}\n🕒 সময়: ${bus.operatingHoursBn || "সকাল ০৫:৩০ – রাত ১১:০০"}\n🎓 হাফ পাস: ${bus.studentHalfPassBn || "হ্যাঁ (৫০% বহাল)"}\n🛑 সকল স্টপেজ:\n${bus.stopsBn.map((s, idx) => `${toBnDigit(idx + 1)}. ${s}`).join(" ➔ ")}\n\nতথ্যসূত্র: খুঁজে দেখো (https://khujedekho.vercel.app)`;
+    const textToCopy = `🚌 ${bus.nameBn} (${bus.nameEn})\n📍 রুট: ${bus.originBn} ➔ ${bus.destinationBn}\n💰 বিআরটিএ ভাড়া: ${bus.fareMinMaxBn}\n🕒 সময়: ${bus.operatingHoursBn || "সকাল ০৫:৩০ – রাত ১১:০০"}\n🎓 হাফ পাস: ${bus.studentHalfPassBn || "হ্যাঁ (৫০% বহাল)"}\n🛑 সকল স্টপেজ:\n${bus.stopsBn.map((s, idx) => `${toBnDigit(idx + 1)}. ${s}`).join(" ➔ ")}\n\nতথ্যসূত্র: খুঁজে দেখো (https://khujedekho.vercel.app/buses)`;
 
     try {
       if (navigator.clipboard) {
@@ -222,7 +250,20 @@ export function DhakaLocalBusFinder({
     }
   };
 
-  // Filter Matching Buses (100% Real Dhaka Routes)
+  // WhatsApp share for bus route
+  const handleWhatsAppShare = (bus: LocalBus) => {
+    const text = encodeURIComponent(
+      `🚌 *${bus.nameBn} (${bus.nameEn})*\n` +
+      `📍 রুট: ${bus.originBn} ➔ ${bus.destinationBn}\n` +
+      `💰 ভাড়া: ${bus.fareMinMaxBn}\n` +
+      `🎓 হাফ পাস: ${bus.studentHalfPassBn || "হ্যাঁ (৫০%)"}\n` +
+      `🛑 স্টপেজসমূহ: ${bus.stopsBn.slice(0, 10).join(" ➔ ")}...\n` +
+      `বিস্তারিত রুট ও লাইভ ভাড়া দেখুন: https://khujedekho.vercel.app/buses`
+    );
+    window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
+  };
+
+  // Filter Matching Buses (125+ Real Dhaka Routes)
   const matchedBuses = useMemo(() => {
     let list = DHAKA_BUS_ROUTES;
 
@@ -232,7 +273,9 @@ export function DhakaLocalBusFinder({
     } else if (categoryFilter === "half_pass") {
       list = list.filter((b) => !b.studentHalfPassBn || b.studentHalfPassBn.includes("হ্যাঁ"));
     } else if (categoryFilter === "seating") {
-      list = list.filter((b) => b.serviceTypeBn.includes("সিটিং"));
+      list = list.filter((b) => b.serviceTypeBn.includes("সিটিং") || b.serviceTypeBn.includes("গেটলক"));
+    } else if (categoryFilter === "eticket") {
+      list = list.filter((b) => (b.ticketingSystemBn || "").includes("ই-টিকিট") || (b.ticketingSystemBn || "").includes("কাউন্টার"));
     } else if (categoryFilter === "metro") {
       list = list.filter((b) =>
         b.stopsBn.some((s) =>
@@ -245,11 +288,12 @@ export function DhakaLocalBusFinder({
             "আগারগাঁও",
             "বিজয় সরণি",
             "ফার্মগেট",
+            "কারওয়ান বাজার",
             "শাহবাগ",
             "মতিঝিল",
             "পল্লবী",
             "দিয়াবাড়ী",
-          ].includes(s)
+          ].some((m) => s.includes(m))
         )
       );
     } else if (categoryFilter === "mirpur") {
@@ -346,6 +390,52 @@ export function DhakaLocalBusFinder({
     return list;
   }, [categoryFilter, busOrigin, busDestination, busSearchQuery]);
 
+  // Connecting Bus Calculation (When no direct bus is found between Origin and Destination)
+  const connectingRouteSuggestions = useMemo(() => {
+    if (!busOrigin || !busDestination || busOrigin === busDestination || matchedBuses.length > 0) {
+      return null;
+    }
+
+    // Major transit hubs for interchange
+    const majorHubs = ["ফার্মগেট", "শাহবাগ", "মিরপুর ১০", "মহাখালী", "পল্টন", "কুড়িল বিশ্বরোড", "আসাদগেট", "সায়েন্সল্যাব"];
+
+    for (const hub of majorHubs) {
+      const leg1Buses = DHAKA_BUS_ROUTES.filter((b) => {
+        const txt = (b.routeViaBn + " " + b.stopsBn.join(" ")).toLowerCase();
+        return (
+          (b.stopsBn.some((s) => s.includes(busOrigin)) || txt.includes(busOrigin.toLowerCase())) &&
+          (b.stopsBn.some((s) => s.includes(hub)) || txt.includes(hub.toLowerCase()))
+        );
+      });
+
+      const leg2Buses = DHAKA_BUS_ROUTES.filter((b) => {
+        const txt = (b.routeViaBn + " " + b.stopsBn.join(" ")).toLowerCase();
+        return (
+          (b.stopsBn.some((s) => s.includes(hub)) || txt.includes(hub.toLowerCase())) &&
+          (b.stopsBn.some((s) => s.includes(busDestination)) || txt.includes(busDestination.toLowerCase()))
+        );
+      });
+
+      if (leg1Buses.length > 0 && leg2Buses.length > 0) {
+        return {
+          hub,
+          leg1: {
+            from: busOrigin,
+            to: hub,
+            buses: leg1Buses.slice(0, 3),
+          },
+          leg2: {
+            from: hub,
+            to: busDestination,
+            buses: leg2Buses.slice(0, 3),
+          },
+        };
+      }
+    }
+
+    return null;
+  }, [busOrigin, busDestination, matchedBuses.length]);
+
   // Active Live Fare between currently selected Boarding and Dropping stops
   const currentFareInfo = useMemo(() => {
     if (!activeBus) return null;
@@ -355,60 +445,100 @@ export function DhakaLocalBusFinder({
   }, [activeBus, calcBoardingStop, calcDroppingStop]);
 
   return (
-    <div className={`rounded-3xl border border-zinc-800 bg-zinc-900/90 text-zinc-100 p-5 sm:p-7 space-y-6 shadow-2xl relative overflow-hidden group ${className}`}>
+    <div className={`rounded-3xl border border-zinc-800 bg-[#0f1115] text-zinc-100 p-4 sm:p-7 space-y-6 shadow-2xl relative overflow-hidden group ${className}`}>
       {/* Top Accent Gradient Bar */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400" />
 
       {/* 1. Header Bar: Identity, Live Counter & BRTA Verified Badge */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
         <div className="flex items-center gap-3">
-          <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-sky-600/30 shrink-0">
+          <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-sky-600/30 shrink-0">
             <Bus className="h-6 w-6" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="font-black text-base sm:text-lg text-white tracking-tight">
-                ঢাকা লোকাল বাস রুট, স্টপেজ ও লাইভ ভাড়া ফাইন্ডার
+              <h3 className="font-black text-lg sm:text-xl text-white tracking-tight">
+                ঢাকা লোকাল বাস রুট, স্টপেজ ও বিআরটিএ লাইভ ভাড়া
               </h3>
-              <span className="text-[10px] font-black bg-sky-500/20 text-sky-300 border border-sky-400/40 px-2.5 py-0.5 rounded-full shadow-xs">
+              <span className="text-[11px] font-black bg-sky-500/20 text-sky-300 border border-sky-400/40 px-2.5 py-0.5 rounded-full shadow-xs">
                 {toBnDigit(DHAKA_BUS_ROUTES.length)}+ অনুমোদিত বাস
               </span>
-              <span className="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                 <ShieldCheck className="h-3 w-3 text-emerald-400" />
-                <span>বিআরটিএ অনুমোদিত</span>
+                <span>বিআরটিএ রেট অনুমোদিত</span>
               </span>
             </div>
-            <p className="text-xs text-zinc-400 mt-0.5">
-              ঢাকার সকল রুটের বাস, প্রতিটি স্টপেজের সঠিক দূরত্ব এবং বিআরটিএ প্রজ্ঞাপন অনুযায়ী স্টপেজ টু স্টপেজ লাইভ ভাড়া
+            <p className="text-xs text-zinc-400 mt-1">
+              DhakaBusRoutes ও DhakaBusService তথ্যানুযায়ী ঢাকার সকল রুটের বাস, প্রতিটি স্টপেজের ক্রম এবং বিআরটিএ সরকারি প্রজ্ঞাপন অনুযায়ী দূরত্বভিত্তিক লাইভ ভাড়া
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
-            <GraduationCap className="h-3.5 w-3.5 text-amber-400" />
-            <span>শিক্ষার্থী হাফ পাস বহাল (৫০%)</span>
-          </span>
+          <button
+            type="button"
+            onClick={() => setShowBrtaGuide(!showBrtaGuide)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-3 py-1.5 rounded-full transition-all cursor-pointer shadow-xs"
+          >
+            <Coins className="h-3.5 w-3.5 text-amber-400" />
+            <span>বিআরটিএ ভাড়া নীতিমালা {showBrtaGuide ? "▲" : "▼"}</span>
+          </button>
           <a
             href="tel:16107"
-            className="inline-flex items-center gap-1 text-xs font-bold text-zinc-300 bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-full transition-all"
-            title="বিআরটিএ হেল্পলাইন"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-300 bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 rounded-full transition-all"
+            title="বিআরটিএ কেন্দ্রীয় হেল্পলাইন"
           >
-            <PhoneCall className="h-3 w-3 text-sky-400" />
-            <span>১৬১০৭</span>
+            <PhoneCall className="h-3.5 w-3.5 text-sky-400" />
+            <span>বিআরটিএ হেল্পলাইন: ১৬১০৭</span>
           </a>
         </div>
       </div>
+
+      {/* 1.5. Expandable Official BRTA Fare Chart Card */}
+      {showBrtaGuide && (
+        <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/30 via-zinc-900 to-zinc-900 p-4 sm:p-5 space-y-3 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
+            <h4 className="text-sm font-black text-amber-300 flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-amber-400" />
+              <span>ঢাকা মহানগর বিআরটিএ অফিশিয়াল বাস ভাড়া ও যাত্রী অধিকার চার্ট</span>
+            </h4>
+            <span className="text-[10px] font-mono text-zinc-400">সর্বশেষ সরকারি প্রজ্ঞাপন</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
+              <span className="text-zinc-400 font-bold block">সর্বনিম্ন ভাড়া (Minimum Fare)</span>
+              <strong className="text-white text-base font-black">১০ টাকা (বড় বাস)</strong>
+              <p className="text-[11px] text-zinc-500">মিনিবাসের ক্ষেত্রে সর্বনিম্ন ৮ টাকা</p>
+            </div>
+            <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
+              <span className="text-zinc-400 font-bold block">প্রতি কিলোমিটার ভাড়া</span>
+              <strong className="text-emerald-400 text-base font-black">২.৪৫ টাকা / কিমি</strong>
+              <p className="text-[11px] text-zinc-500">ডিজেল চালিত ঢাকা নগর পরিবহনে কার্যকর</p>
+            </div>
+            <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
+              <span className="text-zinc-400 font-bold block">শিক্ষার্থী হাফ পাস (Student Fare)</span>
+              <strong className="text-amber-400 text-base font-black">৫০% ছাড় বহাল</strong>
+              <p className="text-[11px] text-zinc-500">আইডি কার্ড প্রদর্শন সাপেক্ষে সকল লোকাল বাসে বাধ্যতামূলক</p>
+            </div>
+            <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
+              <span className="text-zinc-400 font-bold block">অতিরিক্ত ভাড়া অভিযোগ</span>
+              <strong className="text-sky-400 text-base font-black">১৬১০৭ (টোল ফ্রি)</strong>
+              <p className="text-[11px] text-zinc-500">ডিএমপি ট্রাফিক হটলাইন: ৯৯৯ বা ১৬১০৭</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 2. Executive Search & Route Autocomplete Selectors */}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
         {/* Origin Autocomplete Input */}
         <div ref={originRef} className="relative">
-          <div className="rounded-2xl border border-zinc-700 bg-zinc-950 p-3 shadow-inner focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/30 transition-all">
-            <div className="flex items-center justify-between text-[10px] font-black uppercase text-emerald-400 mb-1">
-              <span className="flex items-center gap-1">
-                <MapPin className="h-3 w-3 text-emerald-400" />
-                <span>কোথা থেকে উঠবেন (উঠা):</span>
+          <div className="rounded-2xl border border-zinc-700 bg-zinc-950 p-3.5 shadow-inner focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/30 transition-all">
+            <div className="flex items-center justify-between text-[11px] font-black uppercase text-emerald-400 mb-1">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                <span>কোথা থেকে উঠবেন (শুরুর স্টপেজ):</span>
               </span>
               {busOrigin && (
                 <button
@@ -418,7 +548,7 @@ export function DhakaLocalBusFinder({
                     setOriginSearch("");
                     setActiveBus(null);
                   }}
-                  className="text-zinc-400 hover:text-white"
+                  className="text-zinc-400 hover:text-white cursor-pointer"
                 >
                   ✕
                 </button>
@@ -434,7 +564,7 @@ export function DhakaLocalBusFinder({
                 setActiveBus(null);
               }}
               onFocus={() => setIsOriginOpen(true)}
-              placeholder="স্টপেজ বা এলাকা লিখুন (যেমন: মিরপুর ১০)..."
+              placeholder="স্টপেজ বা এলাকা লিখুন (যেমন: মিরপুর ১০, ফার্মগেট)..."
               className="w-full bg-transparent text-xs sm:text-sm font-bold text-white focus:outline-none placeholder-zinc-500"
             />
           </div>
@@ -481,11 +611,11 @@ export function DhakaLocalBusFinder({
 
         {/* Destination Autocomplete Input */}
         <div ref={destRef} className="relative">
-          <div className="rounded-2xl border border-zinc-700 bg-zinc-950 p-3 shadow-inner focus-within:border-rose-400 focus-within:ring-2 focus-within:ring-rose-400/30 transition-all">
-            <div className="flex items-center justify-between text-[10px] font-black uppercase text-rose-400 mb-1">
-              <span className="flex items-center gap-1">
-                <MapPin className="h-3 w-3 text-rose-400" />
-                <span>কোথায় যাবেন (নামা):</span>
+          <div className="rounded-2xl border border-zinc-700 bg-zinc-950 p-3.5 shadow-inner focus-within:border-rose-400 focus-within:ring-2 focus-within:ring-rose-400/30 transition-all">
+            <div className="flex items-center justify-between text-[11px] font-black uppercase text-rose-400 mb-1">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-rose-400" />
+                <span>কোথায় যাবেন (গন্তব্য স্টপেজ):</span>
               </span>
               {busDestination && (
                 <button
@@ -495,7 +625,7 @@ export function DhakaLocalBusFinder({
                     setDestSearch("");
                     setActiveBus(null);
                   }}
-                  className="text-zinc-400 hover:text-white"
+                  className="text-zinc-400 hover:text-white cursor-pointer"
                 >
                   ✕
                 </button>
@@ -511,7 +641,7 @@ export function DhakaLocalBusFinder({
                 setActiveBus(null);
               }}
               onFocus={() => setIsDestOpen(true)}
-              placeholder="গন্তব্য স্টপেজ লিখুন (যেমন: মতিঝিল)..."
+              placeholder="গন্তব্য স্টপেজ লিখুন (যেমন: মতিঝিল, উত্তরা)..."
               className="w-full bg-transparent text-xs sm:text-sm font-bold text-white focus:outline-none placeholder-zinc-500"
             />
           </div>
@@ -550,11 +680,11 @@ export function DhakaLocalBusFinder({
       {/* 3. Popular Interchanges & Quick Hub Chips */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-[11px] text-zinc-400">
-          <span className="font-bold flex items-center gap-1">
+          <span className="font-bold flex items-center gap-1.5">
             <Zap className="h-3 w-3 text-amber-400" />
-            <span>জনপ্রিয় বাস স্টপেজসমূহ (ক্লিক করে সরাসরি সিলেক্ট করুন):</span>
+            <span>জনপ্রিয় ঢাকা ট্রানজিট মোড়সমূহ (ক্লিক করে সরাসরি সিলেক্ট করুন):</span>
           </span>
-          <span className="text-[10px] text-zinc-500 font-mono">১৯টি প্রধান মোড়</span>
+          <span className="text-[10px] text-zinc-500 font-mono">১৯টি প্রধান পয়েন্ট</span>
         </div>
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
           {POPULAR_INTERCHANGES.map((area) => {
@@ -573,7 +703,7 @@ export function DhakaLocalBusFinder({
                   }
                   setActiveBus(null);
                 }}
-                className={`px-3 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer shadow-xs ${
+                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer shadow-xs ${
                   isSelected
                     ? "bg-sky-600 text-white shadow-md ring-1 ring-sky-400 font-black"
                     : "bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-zinc-700"
@@ -591,7 +721,7 @@ export function DhakaLocalBusFinder({
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
         <input
           type="text"
-          placeholder="বাসের নাম বা রুট খুঁজুন (যেমন: শিকড়, প্রজাপতি, রাইদা, বিকাশ, অনাবিল, বিহঙ্গ, ঢাকা চাকা, বাড্ডা)..."
+          placeholder="বাসের নাম বা রুট খুঁজুন (যেমন: শিকড়, প্রজাপতি, রাইদা, বিকাশ, অনাবিল, বিহঙ্গ, ঢাকা চাকা, বাড্ডা, সাভার)..."
           value={busSearchQuery}
           onChange={(e) => {
             setBusSearchQuery(e.target.value);
@@ -638,7 +768,7 @@ export function DhakaLocalBusFinder({
           <span>
             {matchedBuses.length > 0
               ? `মোট ${toBnDigit(matchedBuses.length)}টি সরাসরি বাস পাওয়া গেছে`
-              : "কোনো বাস পাওয়া যায়নি"}
+              : "কোনো সরাসরি বাস পাওয়া যায়নি"}
           </span>
           {(busOrigin || busDestination || busSearchQuery || categoryFilter !== "all") && (
             <span className="text-zinc-400 font-mono text-[11px]">
@@ -658,6 +788,69 @@ export function DhakaLocalBusFinder({
         )}
       </div>
 
+      {/* 6.5. SMART CONNECTING BUS TRANSFER ENGINE (When no direct bus is found) */}
+      {connectingRouteSuggestions && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-indigo-950/40 to-zinc-950 border border-indigo-500/40 space-y-3 shadow-lg">
+          <div className="flex items-center gap-2">
+            <Route className="h-4 w-4 text-indigo-400" />
+            <h4 className="text-sm font-black text-indigo-200">
+              স্মার্ট কানেক্টিং বাস গাইড ({busOrigin} থেকে {busDestination})
+            </h4>
+          </div>
+          <p className="text-xs text-zinc-300">
+            এই দুই প্রান্তের মধ্যে সরাসরি কোনো বাস নেই। আপনি <strong className="text-amber-300 font-bold">{connectingRouteSuggestions.hub}</strong> মোড়ে ১টি ইন্টারচেঞ্জে সহজে পৌঁছাতে পারেন:
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            {/* Leg 1 */}
+            <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-2">
+              <div className="flex items-center justify-between text-emerald-400 font-black">
+                <span>১ম অংশ: {connectingRouteSuggestions.leg1.from} ➔ {connectingRouteSuggestions.leg1.to}</span>
+                <span className="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded">ধাপ ১</span>
+              </div>
+              <div className="space-y-1">
+                <span className="text-[11px] text-zinc-400">প্রস্তাবিত বাসসমূহ:</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {connectingRouteSuggestions.leg1.buses.map((b) => (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => setActiveBus(b)}
+                      className="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-sky-600 text-white text-[11px] font-bold border border-zinc-700 cursor-pointer"
+                    >
+                      {b.nameBn} ({b.fareMinMaxBn})
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Leg 2 */}
+            <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-2">
+              <div className="flex items-center justify-between text-rose-400 font-black">
+                <span>২য় অংশ: {connectingRouteSuggestions.leg2.from} ➔ {connectingRouteSuggestions.leg2.to}</span>
+                <span className="text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded">ধাপ ২</span>
+              </div>
+              <div className="space-y-1">
+                <span className="text-[11px] text-zinc-400">প্রস্তাবিত বাসসমূহ:</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {connectingRouteSuggestions.leg2.buses.map((b) => (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => setActiveBus(b)}
+                      className="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-sky-600 text-white text-[11px] font-bold border border-zinc-700 cursor-pointer"
+                    >
+                      {b.nameBn} ({b.fareMinMaxBn})
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 7. ALL BUS CAPSULES CLOUD (ONE-CLICK SELECTION) */}
       {matchedBuses.length > 0 && (
         <div className="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-2.5 shadow-md">
@@ -669,7 +862,7 @@ export function DhakaLocalBusFinder({
                   ? `${busOrigin} ➔ ${busDestination} রুটের সরাসরি বাসসমূহ:`
                   : "ঢাকার সকল চলমান বাস তালিকা (বিস্তারিত ও স্টপেজ টু স্টপেজ ভাড়া দেখতে বাসের ওপর ক্লিক করুন):"}
               </span>
-              <span className="text-[10px] font-mono bg-sky-500/20 text-sky-300 border border-sky-400/30 px-2 py-0.2 rounded-full font-black">
+              <span className="text-[10px] font-mono bg-sky-500/20 text-sky-300 border border-sky-400/30 px-2 py-0.5 rounded-full font-black">
                 {toBnDigit(matchedBuses.length)}টি
               </span>
             </span>
@@ -695,7 +888,7 @@ export function DhakaLocalBusFinder({
                   className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer shadow-xs hover:scale-102 active:scale-95 ${
                     isSelected
                       ? "bg-sky-600 text-white ring-2 ring-sky-400 shadow-md scale-102"
-                      : "bg-zinc-900 hover:bg-zinc-850 text-zinc-200 border border-zinc-800 hover:border-sky-500/60"
+                      : "bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 hover:border-sky-500/60"
                   }`}
                   title={`${bus.nameBn} (${bus.nameEn}) - স্টপেজ টু স্টপেজ ভাড়া ও রুট টাইমলাইন দেখতে ক্লিক করুন`}
                 >
@@ -707,7 +900,7 @@ export function DhakaLocalBusFinder({
                     {bus.fareMinMaxBn}
                   </span>
                   {bus.serviceTypeBn.includes("AC") || bus.serviceTypeBn.includes("শীতাতপ") ? (
-                    <span className="text-[9px] px-1 rounded-xs bg-cyan-400 text-cyan-950 font-black">
+                    <span className="text-[9px] px-1 rounded bg-cyan-400 text-cyan-950 font-black">
                       AC
                     </span>
                   ) : null}
@@ -723,7 +916,7 @@ export function DhakaLocalBusFinder({
         <div className="flex items-center justify-between">
           <h4 className="text-xs font-black text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
             <Compass className="h-4 w-4 text-sky-400" />
-            <span>বাস নির্দেশিকা ও স্টপেজ টু স্টপেজ ভাড়া কার্ড</span>
+            <span>বাস নির্দেশিকা, স্টপেজ টাইমলাইন ও লাইভ ভাড়া ক্যালকুলেটর</span>
           </h4>
           {activeBus && (
             <button
@@ -746,7 +939,7 @@ export function DhakaLocalBusFinder({
               উপরে যেকোনো বাসের নামের ওপর ক্লিক করুন
             </h5>
             <p className="text-xs text-zinc-400 max-w-md mx-auto leading-relaxed">
-              বাসের ওপর ক্লিক করলেই তার পূর্ণ রুট, প্রতিটি স্টপেজের অবস্থান এবং স্টপেজ টু স্টপেজ সরকারি বিআরটিএ ভাড়া হিসাব দেখতে পাবেন।
+              বাসের ওপর ক্লিক করলেই তার পূর্ণ রুট, প্রতিটি স্টপেজের অবস্থান, মেট্রোরেল সংযোগ এবং স্টপেজ টু স্টপেজ বিআরটিএ ভাড়া হিসাব দেখতে পাবেন।
             </p>
           </div>
         ) : (
@@ -775,7 +968,7 @@ export function DhakaLocalBusFinder({
                 </p>
               </div>
 
-              {/* Action Buttons: Fares, Popup, Copy */}
+              {/* Action Buttons: Fares, Popup, WhatsApp, Copy */}
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-xs font-mono font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3.5 py-1.5 rounded-xl shadow-xs">
                   ভাড়া: {activeBus.fareMinMaxBn}
@@ -783,10 +976,20 @@ export function DhakaLocalBusFinder({
 
                 <button
                   type="button"
+                  onClick={() => handleWhatsAppShare(activeBus)}
+                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1 shadow-md shadow-emerald-600/30 transition-all cursor-pointer active:scale-95"
+                  title="হোয়াটসঅ্যাপে রুট শেয়ার করুন"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  <span>শেয়ার</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setSelectedBusForModal(activeBus)}
                   className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black flex items-center gap-1 shadow-md shadow-sky-600/30 transition-all cursor-pointer active:scale-95"
                 >
-                  <span>পপআপ মোডাল</span>
+                  <span>পূর্ণাঙ্গ ভিউ</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </button>
 
@@ -886,7 +1089,7 @@ export function DhakaLocalBusFinder({
               </div>
             )}
 
-            {/* Clickable Stoppage Pills Line */}
+            {/* Clickable Stoppage Pills Line with Metro transfer icons */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs text-zinc-400">
                 <span className="font-bold flex items-center gap-1.5 text-white">
@@ -903,6 +1106,7 @@ export function DhakaLocalBusFinder({
                   const isBoarding = stop === bStop;
                   const isDropping = stop === dStop;
 
+                  const isMetro = METRO_LINE_STATIONS.some((m) => stop.includes(m) || m.includes(stop));
                   const fareToThisStop = calculateStopToStopFare(activeBus, bStop, stop);
 
                   return (
@@ -934,6 +1138,11 @@ export function DhakaLocalBusFinder({
                         {toBnDigit(sIdx + 1)}
                       </span>
                       <span>{stop}</span>
+                      {isMetro && (
+                        <span className="text-[9px] px-1 py-0.2 rounded bg-purple-500/30 text-purple-300 border border-purple-500/40" title="মেট্রোরেল স্টেশন সংযোগ">
+                          🚇 MRT
+                        </span>
+                      )}
                       {isBoarding && <span className="text-[9px] bg-white text-emerald-900 px-1.5 rounded-md font-black">উঠা</span>}
                       {isDropping && <span className="text-[9px] bg-white text-rose-900 px-1.5 rounded-md font-black">নামা</span>}
                       {!isBoarding && !isDropping && (
@@ -949,7 +1158,7 @@ export function DhakaLocalBusFinder({
 
             {/* Bus Specialty & Route Landmark Note */}
             {activeBus.specialtyBn && (
-              <div className="p-3 rounded-xl bg-sky-950/40 border border-sky-500/30 flex items-start gap-2 text-xs text-zinc-300">
+              <div className="p-3.5 rounded-xl bg-sky-950/40 border border-sky-500/30 flex items-start gap-2.5 text-xs text-zinc-300">
                 <Info className="h-4 w-4 shrink-0 text-sky-400 mt-0.5" />
                 <span className="leading-relaxed">
                   <strong className="text-sky-300">রুট ও ল্যান্ডমার্ক বিবরণ:</strong> {activeBus.specialtyBn}

@@ -1167,18 +1167,18 @@ export default function BusRoutesPage() {
           </button>
 
           <button
-            onClick={() => setActiveTab("travel_places")}
+            onClick={() => setActiveTab("dhaka_local")}
             className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === "travel_places"
-                ? "bg-rose-600 text-white shadow-md shadow-rose-600/20"
+              activeTab === "dhaka_local"
+                ? "bg-sky-600 text-white shadow-md shadow-sky-600/20"
                 : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
             }`}
           >
-            <Compass className="h-3.5 w-3.5 text-rose-300" />
+            <Bus className="h-3.5 w-3.5 text-sky-200" />
             <span>
               {lang === "bn"
-                ? "🏖️ ভ্রমণ স্থানের সেরা বাস (৮ গন্তব্য)"
-                : "🏖️ Tourist Places Buses (Top 8)"}
+                ? "🚌 ঢাকা লোকাল বাস রুট ও বিআরটিএ ভাড়া (১২৫+ বাস)"
+                : "🚌 Dhaka City Local Buses (125+)"}
             </span>
           </button>
 
@@ -1199,18 +1199,18 @@ export default function BusRoutesPage() {
           </button>
 
           <button
-            onClick={() => setActiveTab("dhaka_local")}
+            onClick={() => setActiveTab("travel_places")}
             className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === "dhaka_local"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/20"
+              activeTab === "travel_places"
+                ? "bg-rose-600 text-white shadow-md shadow-rose-600/20"
                 : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
             }`}
           >
-            <Bus className="h-3.5 w-3.5 text-sky-200" />
+            <Compass className="h-3.5 w-3.5 text-rose-300" />
             <span>
               {lang === "bn"
-                ? "ঢাকা সিটি লোকাল বাস ও ভাড়া (৬৪+ বাস)"
-                : "🚌 Dhaka City Local Buses (64+)"}
+                ? "🏖️ ভ্রমণ স্থানের সেরা বাস (৮ গন্তব্য)"
+                : "🏖️ Tourist Places Buses (Top 8)"}
             </span>
           </button>
 
@@ -1251,6 +1251,29 @@ export default function BusRoutesPage() {
       {/* 5. TAB 1: LIVE BUS TRACKING & BIDIRECTIONAL DEPARTURES */}
       {activeTab === "live_tracking" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-fade-in">
+          {/* Quick Switch to Dhaka City Local Buses */}
+          <div className="rounded-2xl border border-sky-400/40 bg-gradient-to-r from-sky-500/10 via-indigo-500/5 to-transparent p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 text-lg">🚌</span>
+              <div>
+                <span className="text-xs font-black text-zinc-900 dark:text-white block">
+                  ঢাকার ভেতরে কোনো নির্দিষ্ট স্থানে যাওয়ার লোকাল বাস ও ভাড়া খুঁজছেন?
+                </span>
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">
+                  মিরপুর, উত্তরা, মতিঝিল, ধানমন্ডি, বাড্ডা, কুড়িল সহ ১২৫+ লোকাল বাসের রুট ও স্টপেজ টু স্টপেজ বিআরটিএ ভাড়া
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab("dhaka_local")}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black shrink-0 transition-all shadow-md shadow-sky-600/20 active:scale-95 cursor-pointer"
+            >
+              <span>ঢাকা লোকাল বাস ফাইন্ডার খুলুন</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
           {/* DIRECTION SWITCHER, SCHEDULE MODE & VIEW CONTROLS (ORGANIZED & TIDY) */}
           <div className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-sm space-y-4">
             {/* ROW 1: DIRECTION & VIEW MODE HEADER */}
