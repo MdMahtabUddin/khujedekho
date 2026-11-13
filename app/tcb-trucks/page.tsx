@@ -44,12 +44,12 @@ export default function TcbTrucksPage() {
   // Navigation Tab: "trucks" | "compare" | "calculator"
   const [activeMainTab, setActiveMainTab] = useState<"trucks" | "compare" | "calculator">("trucks");
 
-  // Operational Simulation: Real-Time vs Active Day-Shift
-  const [forceActiveShift, setForceActiveShift] = useState<boolean>(true);
+  // Operational Simulation: Real-Time BST Mode by default (false)
+  const [forceActiveShift, setForceActiveShift] = useState<boolean>(false);
 
   // Filter States for Trucks
   const [selectedCorp, setSelectedCorp] = useState<string>("ALL");
-  const [statusFilter, setStatusFilter] = useState<"ALL" | "SELLING" | "TRANSIT" | "LIMITED" | "OUT">("ALL");
+  const [statusFilter, setStatusFilter] = useState<"ALL" | "SELLING" | "TRANSIT" | "LIMITED" | "OUT" | "OFF">("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [targetAreaFilter, setTargetAreaFilter] = useState<string>("");
   const [refreshKey, setRefreshKey] = useState<number>(0);
@@ -59,7 +59,7 @@ export default function TcbTrucksPage() {
   // Live BST Clock and Trucks
   const [currentTimeStr, setCurrentTimeStr] = useState<string>("");
   const [trucksList, setTrucksList] = useState<TcbTruckSpot[]>(() =>
-    getLiveTcbTrucks(undefined, 0, forceActiveShift)
+    getLiveTcbTrucks(undefined, 0, false)
   );
 
   useEffect(() => {
@@ -98,6 +98,11 @@ export default function TcbTrucksPage() {
     }, 450);
   };
 
+  // Determine if today is Friday in BST
+  const nowUtc = new Date();
+  const bstNow = new Date(nowUtc.getTime() + 6 * 60 * 60 * 1000);
+  const isFridayToday = bstNow.getUTCDay() === 5 && !forceActiveShift;
+
   // Filter Trucks List
   const filteredSpots = trucksList.filter((spot) => {
     const matchesCorp =
@@ -108,6 +113,7 @@ export default function TcbTrucksPage() {
     if (statusFilter === "TRANSIT") matchesStatus = spot.saleStatusBn === "ট্রানজিটে রয়েছে";
     if (statusFilter === "LIMITED") matchesStatus = spot.saleStatusBn === "স্টক সীমিত";
     if (statusFilter === "OUT") matchesStatus = spot.saleStatusBn === "আজকের স্টক শেষ";
+    if (statusFilter === "OFF") matchesStatus = spot.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)";
 
     const q = searchQuery.toLowerCase().trim();
     const matchesQuery =
@@ -128,6 +134,7 @@ export default function TcbTrucksPage() {
   const inTransitCount = trucksList.filter((s) => s.saleStatusBn === "ট্রানজিটে রয়েছে").length;
   const limitedStockCount = trucksList.filter((s) => s.saleStatusBn === "স্টক সীমিত").length;
   const stockOutCount = trucksList.filter((s) => s.saleStatusBn === "আজকের স্টক শেষ").length;
+  const fridayOffCount = trucksList.filter((s) => s.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)").length;
 
   // Nearest Truck Spotlight
   const nearestTruckSpotlight = targetAreaFilter
@@ -198,8 +205,16 @@ export default function TcbTrucksPage() {
                 {currentTimeStr || "লোড হচ্ছে..."}
               </span>
               <span className="text-zinc-300 dark:text-zinc-700">•</span>
-              <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 px-2.5 py-0.5 text-[10px] font-black uppercase">
-                {lang === "bn" ? "টিসিবি ট্রাকসেল লাইভ জিপিএস সক্রিয়" : "TCB Truck Fleet Live GPS Active"}
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase ${
+                  isFridayToday
+                    ? "bg-blue-100 text-blue-900 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-300 dark:border-blue-800"
+                    : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300"
+                }`}
+              >
+                {isFridayToday
+                  ? (lang === "bn" ? "🗓️ আজ শুক্রবার সাপ্তাহিক ছুটি (আগামীকাল সকাল ০৯:৩০ এ শুরু)" : "🗓️ Friday Weekly Off • Resumes Sat 09:30 AM")
+                  : (lang === "bn" ? "টিসিবি ট্রাকসেল লাইভ জিপিএস সক্রিয়" : "TCB Truck Fleet Live GPS Active")}
               </span>
 
               {/* Mode Toggle Pill */}
@@ -208,13 +223,13 @@ export default function TcbTrucksPage() {
                 className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border transition-all cursor-pointer ${
                   forceActiveShift
                     ? "bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-700"
-                    : "bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700"
+                    : "bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700"
                 }`}
-                title="সক্রিয় ডে-শিফট ও সরাসরি ঘড়ির সময় মোড পরিবর্তন করুন"
+                title="সরাসরি লাইভ সময় এবং পিক-আওয়ার ডেমো সিমুলেশন পরিবর্তন করুন"
               >
                 {forceActiveShift
-                  ? (lang === "bn" ? "⚡ অ্যাক্টিভ ডে-শিফট সক্রিয়" : "⚡ Active Day-Shift Stream")
-                  : (lang === "bn" ? "🔴 লাইভ রিয়েল-টাইম মোড" : "🔴 Real-Time Clock Mode")}
+                  ? (lang === "bn" ? "🧪 ডেমো সিমুলেশন সক্রিয় (১১:৩০ AM)" : "🧪 Demo Simulation Active (11:30 AM)")
+                  : (lang === "bn" ? "🟢 লাইভ রিয়েল-টাইম (BST)" : "🟢 Live Real-Time (BST)")}
               </button>
             </div>
           </div>
@@ -295,6 +310,47 @@ export default function TcbTrucksPage() {
         {/* ========================================================= */}
         {activeMainTab === "trucks" && (
           <div className="space-y-6">
+            {/* Friday Weekly Off Bulletin */}
+            {isFridayToday && (
+              <div className="rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-50 via-sky-50 to-indigo-50 p-5 dark:border-blue-900/60 dark:from-blue-950/40 dark:via-sky-950/30 dark:to-indigo-950/40 shadow-xs space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="p-1.5 rounded-xl bg-blue-600 text-white shadow-xs">
+                    <AlertCircle className="h-4 w-4" />
+                  </span>
+                  <h3 className="text-sm sm:text-base font-black text-blue-950 dark:text-blue-100">
+                    {lang === "bn"
+                      ? "📢 সাপ্তাহিক সরকারি ছুটি বুলেটিন (আজ শুক্রবার - নিয়মিত ট্রাকসেল বন্ধ)"
+                      : "📢 Weekly Govt Holiday Notice (Friday - Regular Sales Closed)"}
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-blue-900/90 dark:text-blue-200 leading-relaxed font-medium">
+                  {lang === "bn"
+                    ? "আজ শুক্রবার সাপ্তাহিক সরকারি ছুটি থাকায় বাণিজ্য মন্ত্রণালয়ের টিসিবি ও ওএমএস খোলা ট্রাকের নিয়মিত বিক্রয় কার্যক্রম বন্ধ রয়েছে। আগামীকাল শনিবার সকাল ০৯:৩০ টা থেকে ঢাকা উত্তর, ঢাকা দক্ষিণসহ দেশের সকল ৫০+ টি নির্ধারিত পয়েন্টে ট্রাকসেল ও ফ্যামিলি কার্ডে পণ্য বিতরণ কার্যক্রম যথারীতি শুরু হবে। নিচে আগামীকাল শনিবারের নির্ধারিত স্পট, রুট ও দায়িত্বপ্রাপ্ত ডিলারদের তালিকা প্রদর্শিত হচ্ছে।"
+                    : "Today is Friday (weekly government holiday), so regular TCB subsidized truck sales are closed. Fleet distribution will resume tomorrow Saturday at 09:30 AM across all 50+ designated points in Dhaka and Divisional cities. Designated spots, quotas, and dealer contacts for tomorrow are listed below."}
+                </p>
+              </div>
+            )}
+
+            {/* Demo Simulation Alert Banner */}
+            {forceActiveShift && (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-3.5 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-amber-600 shrink-0" />
+                  <span>
+                    {lang === "bn"
+                      ? "⚠️ আপনি বর্তমানে পিক-আওয়ার ডেমো সিমুলেশন মোড (সকাল ১১:৩০ টার বিক্রয় দৃশ্য) দেখছেন।"
+                      : "⚠️ You are viewing peak-hour simulated demo mode (11:30 AM active sale scenario)."}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setForceActiveShift(false)}
+                  className="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 transition-colors shrink-0 cursor-pointer self-start sm:self-auto"
+                >
+                  {lang === "bn" ? "আসল লাইভ সময়ে ফিরুন" : "Switch to Live Real-Time"}
+                </button>
+              </div>
+            )}
+
             {/* KPI Fleet Summary Banner */}
             <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
@@ -319,52 +375,103 @@ export default function TcbTrucksPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
-                <div className="rounded-2xl border border-blue-200/80 bg-blue-50/60 p-3.5 dark:border-blue-900/40 dark:bg-blue-950/20">
-                  <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 block mb-1">
-                    🚚 {lang === "bn" ? "মোট ট্রাক পয়েন্ট" : "Total Spots"}
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                    {totalTrucks} {lang === "bn" ? "টি" : "spots"}
-                  </strong>
-                </div>
+              {isFridayToday ? (
+                /* Friday Specific KPI Grid */
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+                  <div className="rounded-2xl border border-blue-200/80 bg-blue-50/60 p-3.5 dark:border-blue-900/40 dark:bg-blue-950/20">
+                    <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 block mb-1">
+                      🚚 {lang === "bn" ? "মোট ট্রাক পয়েন্ট" : "Total Spots"}
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                      {totalTrucks} {lang === "bn" ? "টি" : "spots"}
+                    </strong>
+                  </div>
 
-                <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
-                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 block mb-1">
-                    🟢 {lang === "bn" ? "বিক্রয় চলছে" : "Selling Now"}
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                    {sellingNowCount} {lang === "bn" ? "টি" : "active"}
-                  </strong>
-                </div>
+                  <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-850/40">
+                    <span className="text-[11px] font-bold text-zinc-600 dark:text-zinc-400 block mb-1">
+                      🗓️ {lang === "bn" ? "সাপ্তাহিক ছুটি" : "Weekly Off"}
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                      {fridayOffCount} {lang === "bn" ? "টি পয়েন্ট" : "points"}
+                    </strong>
+                  </div>
 
-                <div className="rounded-2xl border border-cyan-200/80 bg-cyan-50/60 p-3.5 dark:border-cyan-900/40 dark:bg-cyan-950/20">
-                  <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 block mb-1">
-                    🚚 {lang === "bn" ? "ট্রানজিটে আসছে" : "En Route"}
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                    {inTransitCount} {lang === "bn" ? "টি" : "trucks"}
-                  </strong>
-                </div>
+                  <div className="rounded-2xl border border-sky-200/80 bg-sky-50/60 p-3.5 dark:border-sky-900/40 dark:bg-sky-950/20">
+                    <span className="text-[11px] font-bold text-sky-700 dark:text-sky-400 block mb-1">
+                      🛑 {lang === "bn" ? "আজকের বিক্রয়" : "Today's Sale"}
+                    </span>
+                    <strong className="text-base sm:text-lg font-black font-mono text-sky-800 dark:text-sky-300">
+                      {lang === "bn" ? "বন্ধ (ছুটি)" : "Off (Friday)"}
+                    </strong>
+                  </div>
 
-                <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-3.5 dark:border-amber-900/40 dark:bg-amber-950/20">
-                  <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 block mb-1">
-                    🟡 {lang === "bn" ? "স্টক সীমিত" : "Limited Stock"}
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                    {limitedStockCount} {lang === "bn" ? "টি" : "low stock"}
-                  </strong>
-                </div>
+                  <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+                    <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 block mb-1">
+                      ⏰ {lang === "bn" ? "পরবর্তী বিক্রয়" : "Next Sale"}
+                    </span>
+                    <strong className="text-base sm:text-lg font-black font-mono text-emerald-800 dark:text-emerald-300">
+                      {lang === "bn" ? "শনিবার ০৯:৩০ AM" : "Saturday 9:30 AM"}
+                    </strong>
+                  </div>
 
-                <div className="rounded-2xl border border-rose-200/80 bg-rose-50/60 p-3.5 dark:border-rose-900/40 dark:bg-rose-950/20 col-span-2 sm:col-span-1">
-                  <span className="text-[11px] font-bold text-rose-700 dark:text-rose-400 block mb-1">
-                    🔴 {lang === "bn" ? "স্টক শেষ / বন্ধ" : "Stock Depleted"}
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                    {stockOutCount} {lang === "bn" ? "টি" : "sold out"}
-                  </strong>
+                  <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-3.5 dark:border-amber-900/40 dark:bg-amber-950/20 col-span-2 sm:col-span-1">
+                    <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 block mb-1">
+                      📦 {lang === "bn" ? "কোটা প্রস্তুতি" : "Quota Status"}
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                      {lang === "bn" ? "১০০% প্রস্তুত" : "100% Ready"}
+                    </strong>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                /* Regular Working Days KPI Grid */
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+                  <div className="rounded-2xl border border-blue-200/80 bg-blue-50/60 p-3.5 dark:border-blue-900/40 dark:bg-blue-950/20">
+                    <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 block mb-1">
+                      🚚 {lang === "bn" ? "মোট ট্রাক পয়েন্ট" : "Total Spots"}
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                      {totalTrucks} {lang === "bn" ? "টি" : "spots"}
+                    </strong>
+                  </div>
+
+                  <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+                    <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 block mb-1">
+                      🟢 {lang === "bn" ? "বিক্রয় চলছে" : "Selling Now"}
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                      {sellingNowCount} {lang === "bn" ? "টি" : "active"}
+                    </strong>
+                  </div>
+
+                  <div className="rounded-2xl border border-cyan-200/80 bg-cyan-50/60 p-3.5 dark:border-cyan-900/40 dark:bg-cyan-950/20">
+                    <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 block mb-1">
+                      🚚 {lang === "bn" ? "ট্রানজিটে আসছে" : "En Route"}
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                      {inTransitCount} {lang === "bn" ? "টি" : "trucks"}
+                    </strong>
+                  </div>
+
+                  <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-3.5 dark:border-amber-900/40 dark:bg-amber-950/20">
+                    <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 block mb-1">
+                      🟡 {lang === "bn" ? "স্টক সীমিত" : "Limited Stock"}
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                      {limitedStockCount} {lang === "bn" ? "টি" : "low stock"}
+                    </strong>
+                  </div>
+
+                  <div className="rounded-2xl border border-rose-200/80 bg-rose-50/60 p-3.5 dark:border-rose-900/40 dark:bg-rose-950/20 col-span-2 sm:col-span-1">
+                    <span className="text-[11px] font-bold text-rose-700 dark:text-rose-400 block mb-1">
+                      🔴 {lang === "bn" ? "স্টক শেষ / বন্ধ" : "Stock Depleted"}
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
+                      {stockOutCount} {lang === "bn" ? "টি" : "sold out"}
+                    </strong>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Quick Price Banner with Direct Compare Button */}
@@ -504,6 +611,8 @@ export default function TcbTrucksPage() {
                       <strong className="text-zinc-900 dark:text-white block">
                         {nearestTruckSpotlight.saleStatusBn === "ট্রানজিটে রয়েছে"
                           ? `🚚 গতি: ${nearestTruckSpotlight.currentTransitSpeedKmH} km/h • ${nearestTruckSpotlight.etaToSpotBn}`
+                          : nearestTruckSpotlight.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
+                          ? (lang === "bn" ? "🗓️ আজ শুক্রবার সাপ্তাহিক ছুটি • আগামীকাল সকাল ০৯:৩০ এ শুরু" : "🗓️ Friday Weekly Off • Resumes Saturday 09:30 AM")
                           : `👥 লাইনে প্রায় ${nearestTruckSpotlight.queueLengthPeople} জন (অপেক্ষা: ${nearestTruckSpotlight.estimatedWaitMinutes} মি.)`}
                       </strong>
                       <span className="text-[11px] text-zinc-500 block">
@@ -531,7 +640,9 @@ export default function TcbTrucksPage() {
                   {/* Remaining stock bar */}
                   <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 text-xs">
                     <span className="text-[11px] font-bold text-zinc-500 mb-1.5 block">
-                      📦 {lang === "bn" ? "ট্রাকে অবশিষ্ট লাইভ স্টক:" : "Remaining Inventory in Truck:"}
+                      📦 {nearestTruckSpotlight.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
+                        ? (lang === "bn" ? "আগামীকাল শনিবারের বরাদ্দকৃত কোটা প্রস্তুত:" : "Tomorrow's Allocated Quota Prepared:")
+                        : (lang === "bn" ? "ট্রাকে অবশিষ্ট লাইভ স্টক:" : "Remaining Inventory in Truck:")}
                     </span>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
                       <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-2 border border-emerald-200 dark:border-emerald-900">
@@ -594,6 +705,18 @@ export default function TcbTrucksPage() {
                   >
                     {lang === "bn" ? `সকল পয়েন্ট (${trucksList.length})` : `All Points (${trucksList.length})`}
                   </button>
+                  {isFridayToday && (
+                    <button
+                      onClick={() => setStatusFilter("OFF")}
+                      className={`whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+                        statusFilter === "OFF"
+                          ? "bg-blue-600 text-white shadow-xs"
+                          : "bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-300 dark:border-blue-800"
+                      }`}
+                    >
+                      <span>{lang === "bn" ? `🗓️ সাপ্তাহিক ছুটি (${fridayOffCount})` : `🗓️ Weekly Off (${fridayOffCount})`}</span>
+                    </button>
+                  )}
                   <button
                     onClick={() => setStatusFilter("SELLING")}
                     className={`whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
@@ -643,7 +766,7 @@ export default function TcbTrucksPage() {
                 <span className="text-[11px] font-bold text-zinc-400 shrink-0 mr-1">
                   {lang === "bn" ? "শহর:" : "City:"}
                 </span>
-                {["ALL", "ঢাকা উত্তর", "ঢাকা দক্ষিণ", "চট্টগ্রাম", "রাজশাহী", "খুলনা", "সিলেট", "বরিশাল", "রংপুর", "ময়মনসিংহ"].map((corp) => (
+                {["ALL", "ঢাকা উত্তর", "ঢাকা দক্ষিণ", "চট্টগ্রাম", "রাজশাহী", "খুলনা", "সিলেট", "বরিশাল", "রংপুর", "ময়মনসিংহ", "গাজীপুর", "নারায়ণগঞ্জ"].map((corp) => (
                   <button
                     key={corp}
                     onClick={() => setSelectedCorp(corp)}
@@ -715,11 +838,15 @@ export default function TcbTrucksPage() {
                             <span>
                               {spot.saleStatusBn === "ট্রানজিটে রয়েছে"
                                 ? (lang === "bn" ? "🚚 রুট ট্রানজিট:" : "🚚 Route Transit:")
+                                : spot.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
+                                ? (lang === "bn" ? "🗓️ কার্যক্রম:" : "🗓️ Operations:")
                                 : (lang === "bn" ? "👥 সারিবদ্ধ লাইন:" : "👥 Queue Length:")}
                             </span>
                             <strong className="font-mono text-zinc-900 dark:text-white">
                               {spot.saleStatusBn === "ট্রানজিটে রয়েছে"
                                 ? `${spot.currentTransitSpeedKmH} km/h (${spot.etaToSpotBn})`
+                                : spot.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
+                                ? (lang === "bn" ? "আজ সাপ্তাহিক ছুটি (ডিপো বন্ধ)" : "Weekly Off (Depot Closed)")
                                 : `${spot.queueLengthPeople} জন (অপেক্ষা: ${spot.estimatedWaitMinutes} মি.)`}
                             </strong>
                           </div>
@@ -733,7 +860,9 @@ export default function TcbTrucksPage() {
                         {/* Remaining Stock Meters */}
                         <div className="space-y-1.5 pt-1">
                           <span className="text-[10px] font-black uppercase text-zinc-400 tracking-wider block">
-                            📦 {lang === "bn" ? "অবশিষ্ট লাইভ স্টক:" : "Remaining Stock:"}
+                            📦 {spot.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
+                              ? (lang === "bn" ? "আগামীকাল শনিবারের বরাদ্দকৃত কোটা প্রস্তুত:" : "Tomorrow's Allocated Quota Prepared:")
+                              : (lang === "bn" ? "অবশিষ্ট লাইভ স্টক:" : "Remaining Stock:")}
                           </span>
                           <div className="grid grid-cols-2 gap-2 text-[11px]">
                             <div className="rounded-xl border border-zinc-150 bg-zinc-50/50 p-2 dark:border-zinc-800 dark:bg-zinc-850">
