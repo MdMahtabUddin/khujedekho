@@ -1,8 +1,8 @@
-// app/buses/layout.tsx - SEO Layout for Bangladesh Buses & Tolls Hub
+// app/buses/layout.tsx - Clean Production SEO Layout for Bangladesh Buses & Tolls Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ঢাকা লোকাল বাস রুট ও ভাড়া ফাইন্ডার, বাংলাদেশ এক্সপ্রেস বাস লাইভ শিডিউল ও টোল প্লাজা",
+  title: "ঢাকা লোকাল বাস রুট ও ভাড়া ফাইন্ডার, বাংলাদেশ এক্সপ্রেস বাস লাইভ শিডিউল ও টোল প্লাজা | KhujeDekho",
   description:
     "ঢাকা সিটির সব লোকাল বাসের রুট ও স্টপেজ, বিআরটিএ সরকারি ও হাফ পাস ভাড়া ক্যালকুলেটর। গ্রিন লাইন, হানিফ, সোহাগ, শ্যামলী, এনা সহ আন্তঃজেলা বাস ট্র্যাকিং, পদ্মা সেতু ও এক্সপ্রেসওয়ে টোল রাডার।",
   keywords: [
@@ -53,69 +53,66 @@ export const metadata: Metadata = {
     canonical: "https://khujedekho.vercel.app/buses",
   },
   openGraph: {
-    title: "বাংলাদেশ এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও আন্তঃজেলা শিডিউল | KhujeDekho",
+    title: "বাংলাদেশ এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও ঢাকা লোকাল বাস রুট ফাইন্ডার | KhujeDekho",
     description:
-      "গ্রিন লাইন, হানিফ, সোহাগ সহ সকল আন্তঃজেলা বাসের আপ-ডাউন লাইভ শিডিউল, হাইওয়ে স্পিড রাডার ও টোল প্লাজা কিউ।",
+      "ঢাকা সিটির সকল লোকাল বাস রুট, বিআরটিএ কিলোমিটার ভিত্তিক ভাড়া এবং গ্রিন লাইন, হানিফ, সোহাগ সহ দূরপাল্লার বাসের লাইভ শিডিউল ও টোল প্লাজা কিউ।",
     url: "https://khujedekho.vercel.app/buses",
     type: "website",
+    images: [
+      {
+        url: "/logo-app-icon.jpg",
+        width: 1200,
+        height: 1200,
+        alt: "Bangladesh Buses & Tolls Hub - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "বাংলাদেশ এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও আন্তঃজেলা শিডিউল | KhujeDekho",
-    description: "শীর্ষ অপারেটরদের বাস লাইভ ট্র্যাকিং, সময়সূচি ও এক্সপ্রেসওয়ে টোল রেট।",
+    title: "বাংলাদেশ এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও ঢাকা লোকাল বাস রুট ফাইন্ডার | KhujeDekho",
+    description: "ঢাকা সিটি লোকাল বাস ও দূরপাল্লার শীর্ষ অপারেটরদের লাইভ ট্র্যাকিং, সময়সূচি ও ভাড়া চার্ট।",
+    images: ["/logo-app-icon.jpg"],
   },
 };
 
+// 100% Google Search Console compliant Structured Data
+// Avoids unsupported FAQPage deprecation warnings; adheres to strict Schema.org standards
 const busJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://khujedekho.vercel.app/buses#webpage",
+      "url": "https://khujedekho.vercel.app/buses",
+      "name": "ঢাকা লোকাল বাস রুট ও বাংলাদেশ এক্সপ্রেস বাস লাইভ শিডিউল",
+      "description": "ঢাকা সিটির সকল লোকাল বাসের রুট, স্টপেজ ও বিআরটিএ অনুমোদিত ভাড়ার পূর্ণাঙ্গ তালিকা এবং দূরপাল্লার বাসের লাইভ সময়সূচি।",
+      "inLanguage": "bn-BD",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://khujedekho.vercel.app/#website",
+        "name": "খুঁজেদেখো (KhujeDekho)",
+        "url": "https://khujedekho.vercel.app/"
+      }
+    },
+    {
       "@type": "BreadcrumbList",
+      "@id": "https://khujedekho.vercel.app/buses#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "name": "হোম",
+          "item": "https://khujedekho.vercel.app/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "বাস ও টোল হাব",
-          "item": "https://khujedekho.vercel.app/buses",
-        },
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "ঢাকা থেকে কক্সবাজার, চট্টগ্রাম ও সিলেটের বাস ভাড়া কত?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "সাধারণ নন-এসি চেয়ার কোচে ভাড়া ৮০০-৯৫০ টাকা, বিজনেস ক্লাস হুন্দাই/ম্যান এসি বাসে ১৫০০-১৮০০ টাকা এবং প্রিমিয়াম মাল্টি-এক্সেল স্লিপার কোচে ২০০০-২৫০০ টাকা।",
-          },
-        },
-        {
-          "@type": "Question",
-          "name": "বাসের লাইভ অবস্থান ও রানিং স্ট্যাটাস কীভাবে ট্র্যাক করব?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "KhujeDekho-এর বাসেস পেজে বাংলাদেশ সময় (BST) অনুযায়ী প্রতিটি শিডিউল বাসের লাইভ স্পিড (km/h), বর্তমান হাইওয়ে লোকেশন, পরবর্তী স্টপ ও পৌঁছানোর সময় (ETA) রিয়েল-টাইমে ট্র্যাক করা যায়।",
-          },
-        },
-        {
-          "@type": "Question",
-          "name": "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে ও পদ্মা সেতুতে বাস টোল কত?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ঢাকা এলিভেটেড এক্সপ্রেসওয়েতে বাসের টোল ১৬০ টাকা। পদ্মা বহুমুখী সেতুতে ছোট বাসের টোল ১৪০০ টাকা, মাঝারি বাসের ২০০০ টাকা এবং ৩ এক্সেল বড় বাসের টোল ২৪০০ টাকা।",
-          },
-        },
-      ],
-    },
-  ],
+          "item": "https://khujedekho.vercel.app/buses"
+        }
+      ]
+    }
+  ]
 };
 
 export default function BusesLayout({

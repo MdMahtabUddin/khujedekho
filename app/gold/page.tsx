@@ -10,6 +10,7 @@ import {
   BHORI_IN_GRAMS,
 } from "@/lib/forexRatesData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
+import { BajusGoldLiveBanner } from "@/components/BajusGoldLiveBanner";
 import {
   Coins,
   TrendingUp,
@@ -244,6 +245,9 @@ export default function GoldRatesPage() {
       {/* 3. MAIN DASHBOARD: LIVE KARAT CARDS + INTERACTIVE CALCULATOR             */}
       {/* ========================================================================= */}
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 space-y-10">
+        {/* Prominent BAJUS Live Hero Banner (Matching Exact Gold Rate Card Design) */}
+        <BajusGoldLiveBanner />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* LEFT 7 COLS: Live Karat Pricing Cards */}
           <div className="lg:col-span-7 space-y-4">
@@ -403,7 +407,7 @@ export default function GoldRatesPage() {
           </div>
 
           {/* RIGHT 5 COLS: Interactive Full Jewelry & Bhori Calculator */}
-          <div className="lg:col-span-5">
+          <div id="gold-calculator-section" className="lg:col-span-5 scroll-mt-24">
             <div className="sticky top-20 rounded-3xl border border-amber-300 dark:border-amber-900/60 bg-gradient-to-b from-amber-500/10 via-white to-amber-500/5 dark:from-amber-950/40 dark:via-zinc-900 dark:to-zinc-900 p-5 sm:p-6 shadow-lg shadow-amber-500/5 space-y-5">
               <div className="flex items-center justify-between border-b border-amber-200 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-2">
@@ -622,6 +626,54 @@ export default function GoldRatesPage() {
             </div>
           </div>
         </div>
+
+        {/* ========================================================================= */}
+        {/* 3.5. BAJUS GOLD PRICE HISTORY & HISTORICAL TREND                          */}
+        {/* ========================================================================= */}
+        <section id="gold-history-section" className="scroll-mt-24 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                <TrendingUp className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-lg font-black text-zinc-950 dark:text-white">
+                  স্বর্ণের প্রাইস হিস্ট্রি ও মূল্যের ইতিহাস (BAJUS Historical Trend)
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  বিগত মাস ও বছরগুলোতে ২২ ক্যারেট স্বর্ণের রেকর্ড ওঠানামার বিবরণ
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-xs font-bold text-amber-800 dark:text-amber-300 self-start sm:self-auto">
+              সর্বকালের সর্বোচ্চ রেকর্ড
+            </span>
+          </div>
+
+          {/* Timeline Historical Records */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-2xl border-2 border-amber-500/60 bg-amber-500/5 space-y-1">
+              <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 block">১৩ নভেম্বর ২০২৬ (বর্তমান)</span>
+              <div className="text-xl font-black text-zinc-900 dark:text-white">৳ ২,১৯,৮০৯ / ভরি</div>
+              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">▲ +৳২,৮৫৯ বৃদ্ধি (সর্বোচ্চ রেকর্ড)</span>
+            </div>
+            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/40 space-y-1">
+              <span className="text-[11px] font-bold text-zinc-500 block">০৫ নভেম্বর ২০২৬</span>
+              <div className="text-xl font-black text-zinc-900 dark:text-white">৳ ২,১৬,৯৫০ / ভরি</div>
+              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">▲ +৳২,৮৬০ বৃদ্ধি</span>
+            </div>
+            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/40 space-y-1">
+              <span className="text-[11px] font-bold text-zinc-500 block">২৩ অক্টোবর ২০২৬</span>
+              <div className="text-xl font-black text-zinc-900 dark:text-white">৳ ২,১৪,০৯০ / ভরি</div>
+              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">▲ +৳৫,৭৪০ বৃদ্ধি</span>
+            </div>
+            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/40 space-y-1">
+              <span className="text-[11px] font-bold text-zinc-500 block">০১ সেপ্টেম্বর ২০২৬</span>
+              <div className="text-xl font-black text-zinc-900 dark:text-white">৳ ১,৯৯,২০০ / ভরি</div>
+              <span className="text-[11px] text-zinc-500 font-bold">২ লাখের মাইলফলক ছোঁয়ার পূর্বে</span>
+            </div>
+          </div>
+        </section>
 
         {/* ========================================================================= */}
         {/* 4. HALLMARK & JEWELRY BUYING GUIDE                                       */}
