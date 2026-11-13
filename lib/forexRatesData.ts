@@ -222,12 +222,12 @@ export const BAJUS_GOLD_SILVER_RATES: BajusMetalRate[] = [
     caratBn: "২২ ক্যারেট হলমার্ক স্বর্ণ",
     caratEn: "22 Karat Gold (91.6% Pure)",
     purityBadgeBn: "৯১.৬% বিশুদ্ধ (সবচেয়ে জনপ্রিয় অলংকার)",
-    pricePerGramTk: 19690,
-    previousPricePerGramTk: 19443,
-    pricePerBhoriTk: 229664, // ৳229,664 per bhori (BAJUS Official Rate)
-    previousPricePerBhoriTk: 226784, // ৳226,784 per bhori
-    changeTkPerBhori: 2880,
-    changeTkPerGram: 247,
+    pricePerGramTk: 12305,
+    previousPricePerGramTk: 12108,
+    pricePerBhoriTk: 143526, // ৳143,526 per bhori (BAJUS Official Rate)
+    previousPricePerBhoriTk: 141228, // ৳141,228 per bhori
+    changeTkPerBhori: 2298,
+    changeTkPerGram: 197,
     trend: "up",
     descriptionBn: "বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (BAJUS) ঘোষিত সর্বশেষ অফিশিয়াল ২২ ক্যারেট হলমার্ক স্বর্ণের রেট।",
   },
@@ -237,12 +237,12 @@ export const BAJUS_GOLD_SILVER_RATES: BajusMetalRate[] = [
     caratBn: "২১ ক্যারেট হলমার্ক স্বর্ণ",
     caratEn: "21 Karat Gold (87.5% Pure)",
     purityBadgeBn: "৮৭.৫% বিশুদ্ধ অলংকার",
-    pricePerGramTk: 18805,
-    previousPricePerGramTk: 18569,
-    pricePerBhoriTk: 219342, // ৳219,342 per bhori (BAJUS Official Rate)
-    previousPricePerBhoriTk: 216589, // ৳216,589 per bhori
-    changeTkPerBhori: 2753,
-    changeTkPerGram: 236,
+    pricePerGramTk: 11746,
+    previousPricePerGramTk: 11558,
+    pricePerBhoriTk: 137005, // ৳137,005 per bhori (BAJUS Official Rate)
+    previousPricePerBhoriTk: 134812, // ৳134,812 per bhori
+    changeTkPerBhori: 2193,
+    changeTkPerGram: 188,
     trend: "up",
     descriptionBn: "বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (BAJUS) ঘোষিত সর্বশেষ অফিশিয়াল ২১ ক্যারেট হলমার্ক স্বর্ণের রেট।",
   },
@@ -252,12 +252,12 @@ export const BAJUS_GOLD_SILVER_RATES: BajusMetalRate[] = [
     caratBn: "১৮ ক্যারেট হলমার্ক স্বর্ণ",
     caratEn: "18 Karat Gold (75.0% Pure)",
     purityBadgeBn: "৭৫.০% বিশুদ্ধ হালকা গহনা",
-    pricePerGramTk: 16150,
-    previousPricePerGramTk: 15948,
-    pricePerBhoriTk: 188374, // ৳188,374 per bhori (BAJUS Official Rate)
-    previousPricePerBhoriTk: 186018, // ৳186,018 per bhori
-    changeTkPerBhori: 2356,
-    changeTkPerGram: 202,
+    pricePerGramTk: 10068,
+    previousPricePerGramTk: 9907,
+    pricePerBhoriTk: 117433, // ৳117,433 per bhori (BAJUS Official Rate)
+    previousPricePerBhoriTk: 115555, // ৳115,555 per bhori
+    changeTkPerBhori: 1878,
+    changeTkPerGram: 161,
     trend: "up",
     descriptionBn: "বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (BAJUS) ঘোষিত সর্বশেষ অফিশিয়াল ১৮ ক্যারেট হলমার্ক স্বর্ণের রেট।",
   },
@@ -267,12 +267,12 @@ export const BAJUS_GOLD_SILVER_RATES: BajusMetalRate[] = [
     caratBn: "সনাতন পদ্ধতির স্বর্ণ",
     caratEn: "Traditional Gold",
     purityBadgeBn: "পুরাতন গহনা ও সনাতন মান",
-    pricePerGramTk: 13459,
-    previousPricePerGramTk: 13291,
-    pricePerBhoriTk: 156986, // ৳156,986 per bhori (BAJUS Official Rate)
-    previousPricePerBhoriTk: 155026, // ৳155,026 per bhori
-    changeTkPerBhori: 1960,
-    changeTkPerGram: 168,
+    pricePerGramTk: 8269,
+    previousPricePerGramTk: 8137,
+    pricePerBhoriTk: 96449, // ৳96,449 per bhori (BAJUS Official Rate)
+    previousPricePerBhoriTk: 94910, // ৳94,910 per bhori
+    changeTkPerBhori: 1539,
+    changeTkPerGram: 132,
     trend: "up",
     descriptionBn: "বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (BAJUS) ঘোষিত সনাতন পদ্ধতির স্বর্ণের অফিশিয়াল বাজারদর।",
   },

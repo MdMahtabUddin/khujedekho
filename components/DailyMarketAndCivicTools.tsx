@@ -281,63 +281,78 @@ export function DailyMarketAndCivicTools() {
             </div>
           </div>
 
-          {/* Card 3: Direct Civic Calculators (Land, Electricity, Zakat, Prize Bond) */}
+          {/* Card 3: Direct Civic Hubs (Varsity Admission, Govt Jobs, TCB Trucks, Post Codes) */}
           <div className="rounded-2xl border border-sky-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-black text-sky-800 dark:text-sky-300">
-                🧮 জরুরি নাগরিক হিসাব ও চেকার
+                🏛️ শীর্ষ নাগরিক সেবা ও ডিরেক্টরি
               </span>
               <Link
-                href="/gov-services?tab=smart_tools"
-                className="text-[11px] font-bold text-sky-600 hover:underline"
+                href="/gov-services"
+                className="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline"
               >
-                সব টুলস →
+                সকল সেবা →
               </Link>
             </div>
             <div className="grid grid-cols-1 gap-2 text-xs">
               <Link
-                href="/gov-services?tab=smart_tools&tool=land"
-                className="flex items-center justify-between rounded-xl bg-sky-50/70 dark:bg-zinc-800/70 hover:bg-sky-100/80 px-3 py-2.5 border border-sky-200/70 dark:border-zinc-700 transition-colors"
+                href="/gov-services?tab=education"
+                className="flex items-center justify-between rounded-xl bg-blue-50/70 dark:bg-zinc-800/70 hover:bg-blue-100/80 px-3 py-2.5 border border-blue-200/70 dark:border-zinc-700 transition-colors"
               >
                 <div>
                   <span className="font-black text-zinc-900 dark:text-white block">
-                    📐 জমির হিসাব ও মাপ কনভার্টার
+                    🎓 পাবলিক বিশ্ববিদ্যালয় ভর্তি বিজ্ঞপ্তি
                   </span>
-                  <span className="text-[10px] text-zinc-500">
-                    শতক, কাঠা, বিঘা, একর ও বর্গফুট রূপান্তর
+                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                    ঢাকা বিশ্ববিদ্যালয়, মেডিকেল ও গুচ্ছ ভর্তি সার্কুলার
                   </span>
                 </div>
-                <ArrowRight className="h-4 w-4 text-sky-600 shrink-0" />
+                <ArrowRight className="h-4 w-4 text-blue-600 shrink-0" />
               </Link>
 
               <Link
-                href="/gov-services?tab=smart_tools&tool=electricity"
-                className="flex items-center justify-between rounded-xl bg-amber-50/70 dark:bg-zinc-800/70 hover:bg-amber-100/80 px-3 py-2.5 border border-amber-200/70 dark:border-zinc-700 transition-colors"
+                href="/gov-services?tab=jobs"
+                className="flex items-center justify-between rounded-xl bg-violet-50/70 dark:bg-zinc-800/70 hover:bg-violet-100/80 px-3 py-2.5 border border-violet-200/70 dark:border-zinc-700 transition-colors"
               >
                 <div>
                   <span className="font-black text-zinc-900 dark:text-white block">
-                    ⚡ বিদ্যুৎ বিল ও যাকাত ক্যালকুলেটর
+                    🏛️ সরকারি চাকরির সার্কুলার ২০২৬
                   </span>
-                  <span className="text-[10px] text-zinc-500">
-                    বিইআরসি স্ল্যাব বিল ও নিসাব যাকাত হিসাব
+                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                    বিসিএস, মন্ত্রণালয় ও সরকারি ব্যাংক নিয়োগ বিজ্ঞপ্তি
                   </span>
                 </div>
-                <ArrowRight className="h-4 w-4 text-amber-600 shrink-0" />
+                <ArrowRight className="h-4 w-4 text-violet-600 shrink-0" />
               </Link>
 
               <Link
-                href="/gov-services?tab=prizebond"
-                className="flex items-center justify-between rounded-xl bg-purple-50/70 dark:bg-zinc-800/70 hover:bg-purple-100/80 px-3 py-2.5 border border-purple-200/70 dark:border-zinc-700 transition-colors"
+                href="/tcb-trucks"
+                className="flex items-center justify-between rounded-xl bg-teal-50/70 dark:bg-zinc-800/70 hover:bg-teal-100/80 px-3 py-2.5 border border-teal-200/70 dark:border-zinc-700 transition-colors"
               >
                 <div>
                   <span className="font-black text-zinc-900 dark:text-white block">
-                    🏆 প্রাইজবন্ড ড্র ফলাফল চেকার
+                    🚚 টিসিবি ট্রাক সেল আজকের লোকেশন
                   </span>
-                  <span className="text-[10px] text-zinc-500">
-                    ১০০ টাকার প্রাইজবন্ড নম্বর এক ক্লিকে যাচাই
+                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                    ভর্তুকি মূল্যের তেল, চিনি ও ডালের লাইভ সেল পয়েন্ট
                   </span>
                 </div>
-                <ArrowRight className="h-4 w-4 text-purple-600 shrink-0" />
+                <ArrowRight className="h-4 w-4 text-teal-600 shrink-0" />
+              </Link>
+
+              <Link
+                href="/post-codes"
+                className="flex items-center justify-between rounded-xl bg-indigo-50/70 dark:bg-zinc-800/70 hover:bg-indigo-100/80 px-3 py-2.5 border border-indigo-200/70 dark:border-zinc-700 transition-colors"
+              >
+                <div>
+                  <span className="font-black text-zinc-900 dark:text-white block">
+                    📮 বাংলাদেশ ৬৪ জেলার পোস্ট কোড
+                  </span>
+                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                    সকল থানা ও পোস্ট অফিস কোড অনুসন্ধান ও কপি
+                  </span>
+                </div>
+                <ArrowRight className="h-4 w-4 text-indigo-600 shrink-0" />
               </Link>
             </div>
           </div>

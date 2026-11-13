@@ -837,7 +837,7 @@ export default function HomePage() {
     { id: "markets", labelBn: "🛍️ মার্কেট শিডিউল", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", activeBg: "bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 text-white shadow-md shadow-teal-700/30 ring-2 ring-teal-500/30", key: "tabMarkets" as const },
     { id: "health", labelBn: "🏥 জরুরি স্বাস্থ্য", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", activeBg: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/30 ring-2 ring-rose-500/30", key: "tabHealth" as const },
     { id: "directory", labelBn: "🏢 ডিরেক্টরি", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-700/30 ring-2 ring-emerald-500/30", key: "tabDirectory" as const },
-    { id: "bajaar", labelBn: "🛒 কাঁচাবাজার ও টুলস", descBn: "দৈনিক দরদাম ও প্রাইজবন্ড", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30", key: "tabBajaar" as const },
+    { id: "bajaar", labelBn: "🛒 কাঁচাবাজার ও রেট", descBn: "দৈনিক দরদাম, স্বর্ণ ও রেমিট্যান্স", badge: "চলতি দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30", key: "tabBajaar" as const },
     { id: "jobs", labelBn: "🏛️ সরকারি সেবা ও চাকরি", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬টি সেবা", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30", key: "tabGovJobs" as const },
   ];
 
@@ -1606,11 +1606,10 @@ export default function HomePage() {
               </div>
             )}
 
-            {/* Tab 5: Bajaar & Tools */}
+            {/* Tab 5: Bajaar & Daily Rates */}
             {activeHomeTab === "bajaar" && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 space-y-6">
                 <DailyMarketAndCivicTools />
-                {isSectionEnabled("prizeBondChecker") && <PrizeBondCheckerWidget />}
               </div>
             )}
 
