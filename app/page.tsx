@@ -1079,61 +1079,67 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => setActiveHomeTab("prayer")}
-                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 border border-emerald-300/80 dark:border-emerald-800 px-2.5 py-1 font-black text-emerald-900 dark:text-emerald-200 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-300/80 dark:border-emerald-800 px-2.5 py-1 font-black text-emerald-900 dark:text-emerald-200 transition-all cursor-pointer shadow-2xs"
                 >
                   <span>🕌 নামাজের সময় ও বঙ্গাব্দ</span>
                 </button>
                 <Link
                   href="/gold"
-                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all"
+                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all shadow-2xs"
                 >
                   <span>🥇 আজকের স্বর্ণের দাম (BAJUS)</span>
                 </Link>
                 <Link
                   href="/forex"
-                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 border border-emerald-300/80 dark:border-emerald-800 px-2.5 py-1 font-black text-emerald-900 dark:text-emerald-200 transition-all"
+                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-300/80 dark:border-emerald-800 px-2.5 py-1 font-black text-emerald-900 dark:text-emerald-200 transition-all shadow-2xs"
                 >
                   <span>💱 প্রবাসী রেমিট্যান্স ও ডলার রেট</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=smart_tools&tool=land"
-                  className="inline-flex items-center gap-1 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 border border-sky-300/80 dark:border-sky-800 px-2.5 py-1 font-black text-sky-900 dark:text-sky-200 transition-all"
+                  href="/gov-services?tab=education"
+                  className="inline-flex items-center gap-1 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-300/80 dark:border-blue-800 px-2.5 py-1 font-black text-blue-900 dark:text-blue-200 transition-all shadow-2xs"
                 >
-                  <span>📐 জমির হিসাব (শতক-কাঠা)</span>
+                  <span>🎓 পাবলিক বিশ্ববিদ্যালয় ভর্তি</span>
+                </Link>
+                <Link
+                  href="/gov-services?tab=jobs"
+                  className="inline-flex items-center gap-1 rounded-xl bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/60 border border-violet-300/80 dark:border-violet-800 px-2.5 py-1 font-black text-violet-900 dark:text-violet-200 transition-all shadow-2xs"
+                >
+                  <span>🏛️ সরকারি চাকরির সার্কুলার</span>
+                </Link>
+                <Link
+                  href="/tcb-trucks"
+                  className="inline-flex items-center gap-1 rounded-xl bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-teal-300/80 dark:border-teal-800 px-2.5 py-1 font-black text-teal-900 dark:text-teal-200 transition-all shadow-2xs"
+                >
+                  <span>🚚 টিসিবি ট্রাক সেল ট্র্যাকার</span>
+                </Link>
+                <Link
+                  href="/post-codes"
+                  className="inline-flex items-center gap-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-300/80 dark:border-indigo-800 px-2.5 py-1 font-black text-indigo-900 dark:text-indigo-200 transition-all shadow-2xs"
+                >
+                  <span>📮 পোস্ট কোড ডিরেক্টরি</span>
                 </Link>
                 <Link
                   href="/electricity"
-                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all"
+                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all shadow-2xs"
                 >
                   <span>⚡ বিদ্যুৎ ও লোডশেডিং</span>
                 </Link>
                 <Link
                   href="/gas-water"
-                  className="inline-flex items-center gap-1 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 hover:bg-cyan-100 border border-cyan-300/80 dark:border-cyan-800 px-2.5 py-1 font-black text-cyan-900 dark:text-cyan-200 transition-all"
+                  className="inline-flex items-center gap-1 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 border border-cyan-300/80 dark:border-cyan-800 px-2.5 py-1 font-black text-cyan-900 dark:text-cyan-200 transition-all shadow-2xs"
                 >
                   <span>💧 গ্যাস ও ওয়াসা পানি</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=smart_tools&tool=electricity"
-                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
-                >
-                  <span>⚡ বিদ্যুৎ বিল ও যাকাত</span>
-                </Link>
-                <Link
-                  href="/gov-services?tab=prizebond"
-                  className="inline-flex items-center gap-1 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 border border-purple-200 dark:border-purple-800 px-2.5 py-1 font-bold text-purple-900 dark:text-purple-200 transition-all"
-                >
-                  <span>🏆 প্রাইজবন্ড চেকার</span>
-                </Link>
-                <Link
                   href="/gov-services?tab=share_market"
-                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
+                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
                 >
                   <span>📈 শেয়ার বাজার (DSE)</span>
                 </Link>
                 <Link
                   href="/holidays"
-                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
+                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
                 >
                   <span>📅 সরকারি ছুটি</span>
                 </Link>
