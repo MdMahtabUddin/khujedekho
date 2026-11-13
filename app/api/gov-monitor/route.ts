@@ -369,6 +369,142 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
   return results;
 }
 
+// 1b. Live Scraper: Bd Govt Notice Daily Live Feed (bdgovtnotice.com - RSS)
+async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamItem[]> {
+  const items: UnifiedGovStreamItem[] = [];
+  try {
+    const res = await fetch("https://bdgovtnotice.com/category/govt-job-circular/feed/", {
+      headers: { "User-Agent": "Mozilla/5.0 KhujeDekho-GovJobs/3.0 (+https://khujedekho.vercel.app)" },
+      signal: AbortSignal.timeout(4500),
+    });
+    if (!res.ok) return items;
+    const xml = await res.text();
+    const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
+
+    const bnMonthMap: Record<string, string> = {
+      "জানুয়ারি": "01", "ফেব্রুয়ারি": "02", "মার্চ": "03", "এপ্রিল": "04",
+      "মে": "05", "জুন": "06", "জুলাই": "07", "আগস্ট": "08",
+      "সেপ্টেম্বর": "09", "অক্টোবর": "10", "নভেম্বর": "11", "ডিসেম্বর": "12",
+      "January": "01", "February": "02", "March": "03", "April": "04",
+      "May": "05", "June": "06", "July": "07", "August": "08",
+      "September": "09", "October": "10", "November": "11", "December": "12",
+    };
+    const bnDigitsMap: Record<string, string> = {
+      "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4",
+      "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9",
+    };
+
+    for (let i = 0; i < itemMatches.length; i++) {
+      const raw = itemMatches[i];
+      let title = (raw.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "";
+      title = title
+        .replace(/<!\[CDATA\[(.*?)\]\]>/g, "$1")
+        .replace(/&#8211;/g, "-")
+        .replace(/&#8217;/g, "'")
+        .replace(/&#124;/g, "|")
+        .trim();
+
+      let link = (raw.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || "";
+      link = link.replace(/<!\[CDATA\[(.*?)\]\]>/g, "$1").trim();
+
+      let pubDate = (raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || "";
+      let publishedISO = new Date(nowMs).toISOString().split("T")[0];
+      try {
+        const pd = new Date(pubDate);
+        if (!isNaN(pd.getTime())) {
+          publishedISO = pd.toISOString().split("T")[0];
+        }
+      } catch {}
+
+      // Vacancies extraction
+      let vacancies: number | undefined = undefined;
+      const vMatch = title.match(/([০-৯\d]+)\s*পদে/);
+      if (vMatch) {
+        const numStr = vMatch[1].replace(/[০-৯]/g, (d) => bnDigitsMap[d] || d);
+        vacancies = parseInt(numStr, 10) || undefined;
+      }
+
+      // Teletalk apply URL
+      let applyUrl = link;
+      const teletalkMatch = raw.match(/https?:\/\/[a-z0-9_.-]+\.teletalk\.com\.bd[^\s"'>]*/i);
+      if (teletalkMatch) {
+        applyUrl = teletalkMatch[0];
+      }
+
+      // Organization extraction
+      let orgBn = title.split("|")[0].replace(/[০-৯\d]+\s*পদে\s*/, "").replace(/নিয়োগ বিজ্ঞপ্তি.*$/, "").trim();
+      if (!orgBn) orgBn = "সরকারি দপ্তর / অধিদপ্তর";
+
+      // Deadline extraction from HTML
+      const clean = raw.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ");
+      const dlMatch = clean.match(
+        /(?:আবেদন শেষ|আবেদনের শেষ তারিখ|শেষ সময়|আবেদন শেষ তারিখ)[^\d০-৯]{0,40}([০-৯\d]{1,2})\s+([^\s\d]{3,15})\s+([০-৯\d]{4})/i
+      );
+      let deadlineISO: string | undefined = undefined;
+      let deadlineBn: string = "বিজ্ঞপ্তি অনুযায়ী";
+      let daysRemaining: number | undefined = undefined;
+      let daysRemainingBn = "আবেদন চলমান";
+      let isUrgent = false;
+
+      if (dlMatch) {
+        const day = dlMatch[1].replace(/[০-৯]/g, (d) => bnDigitsMap[d] || d).padStart(2, "0");
+        const monthName = dlMatch[2].trim();
+        const year = dlMatch[3].replace(/[০-৯]/g, (d) => bnDigitsMap[d] || d);
+        const month = bnMonthMap[monthName] || "12";
+        deadlineISO = `${year}-${month}-${day}`;
+        deadlineBn = `${toBnDigit(parseInt(day, 10))} ${monthName} ${toBnDigit(year)}`;
+
+        const dDate = new Date(deadlineISO + "T23:59:59+06:00");
+        const diffMs = dDate.getTime() - nowMs;
+        daysRemaining = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+        if (daysRemaining < 0) continue; // Skip expired
+        isUrgent = daysRemaining <= 5;
+        daysRemainingBn =
+          daysRemaining === 0
+            ? "আজই শেষ দিন!"
+            : daysRemaining === 1
+            ? "আগামীকাল শেষ দিন!"
+            : `${toBnDigit(daysRemaining)} দিন বাকি`;
+      }
+
+      const sourceDomain = applyUrl.includes("teletalk.com.bd")
+        ? new URL(applyUrl).hostname
+        : "bdgovtnotice.com";
+
+      const isNewlyPublished = publishedISO.startsWith("2026-11");
+
+      items.push({
+        id: `bdgn-${i}-${publishedISO}`,
+        streamType: "job_circular",
+        streamBadgeBn: isNewlyPublished ? "🔥 আজকের নতুন নিয়োগ" : "নতুন নিয়োগ বিজ্ঞপ্তি",
+        streamBadgeEn: "GOVT JOB CIRCULAR",
+        titleBn: title,
+        titleEn: `${orgBn} Recruitment Circular 2026`,
+        organizationBn: orgBn,
+        organizationEn: "Govt Directorate / Ministry",
+        sourceDomain,
+        sourceUrl: link,
+        actionUrl: applyUrl,
+        publishedISO,
+        publishedDateBn: formatIsoToBnDate(publishedISO),
+        deadlineISO,
+        deadlineOrEventDateBn: deadlineBn,
+        daysRemaining,
+        daysRemainingBn,
+        vacancies,
+        vacanciesBn: vacancies ? `${toBnDigit(vacancies)}টি পদ` : undefined,
+        summaryBn: `${orgBn}-এ সরাসরি নিয়োগ বিজ্ঞপ্তি। আবেদনের শেষ সময় ও টেলিটক সরাসরি লিংক দেওয়া হয়েছে।`,
+        isUrgent,
+        isNewlyPublished: true,
+        isLiveScraped: true,
+      });
+    }
+  } catch (err) {
+    console.warn("[gov-monitor] BdGovtNotice scraper warning:", err);
+  }
+  return items;
+}
+
 // 2. Live Scraper: Official Bangladesh .gov.bd Portals (DSHE, SHED, DPE, BPSC, Cabinet, MoPA)
 async function scrapeOfficialGovBdPortals(nowMs: number): Promise<UnifiedGovStreamItem[]> {
   const portals = [
@@ -612,14 +748,21 @@ export async function GET(request: Request) {
       };
     });
 
-    // 3. Scrape live Teletalk/BB board and Official .gov.bd portals in parallel
-    const [scrapedBoard, scrapedGovBd] = await Promise.all([
+    // 3. Scrape live BdGovtNotice, Teletalk/BB board and Official .gov.bd portals in parallel
+    const [scrapedBdGovtNotice, scrapedBoard, scrapedGovBd] = await Promise.all([
+      scrapeBdGovtNoticeFeed(nowMs),
       scrapeTeletalkAndRecruitmentBoard(nowMs),
       scrapeOfficialGovBdPortals(nowMs),
     ]);
 
-    // Merge: Put freshly scraped live items from board.akibh.dev & structured job circulars first!
-    const combined = [...scrapedBoard, ...structuredJobItems, ...monitoredStreamItems, ...scrapedGovBd];
+    // Merge: Put freshly scraped daily live items from bdgovtnotice.com & board.akibh.dev first!
+    const combined = [
+      ...scrapedBdGovtNotice,
+      ...scrapedBoard,
+      ...structuredJobItems,
+      ...monitoredStreamItems,
+      ...scrapedGovBd,
+    ];
     const seenTitles = new Set<string>();
     const deduped: UnifiedGovStreamItem[] = [];
 
