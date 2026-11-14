@@ -388,8 +388,226 @@ export default function GovOfficialMonitorHub() {
     }
   };
 
+  // Memoized Live Scrolling Ticker Items (Covering: new circular, deadline, exam date, result, and admit card)
+  const govTickerItems = useMemo(() => {
+    const list: Array<{
+      id: string;
+      categoryType: "job_circular" | "deadline" | "exam_date" | "result_viva" | "admit_card";
+      tagBn: string;
+      tagColor: string;
+      titleBn: string;
+      highlightBn: string;
+    }> = [];
+
+    // 1. New Circulars (নতুন নিয়োগ)
+    const newJobs = streamItems.filter((i) => i.streamType === "job_circular").slice(0, 4);
+    if (newJobs.length > 0) {
+      newJobs.forEach((job, idx) => {
+        list.push({
+          id: `ticker-job-${job.id || idx}`,
+          categoryType: "job_circular",
+          tagBn: "🔥 নতুন নিয়োগ",
+          tagColor: "bg-emerald-500/25 text-emerald-300 border border-emerald-500/50",
+          titleBn: job.organizationBn ? `${job.organizationBn}` : job.titleBn.slice(0, 36),
+          highlightBn: job.vacanciesBn ? `${job.vacanciesBn} • আবেদন সচল` : "অনলাইন আবেদন শুরু",
+        });
+      });
+    } else {
+      list.push(
+        {
+          id: "t-job-1",
+          categoryType: "job_circular",
+          tagBn: "🔥 নতুন নিয়োগ",
+          tagColor: "bg-emerald-500/25 text-emerald-300 border border-emerald-500/50",
+          titleBn: "বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB)",
+          highlightBn: "১১২ পদে সরাসরি আবেদন শুরু",
+        },
+        {
+          id: "t-job-2",
+          categoryType: "job_circular",
+          tagBn: "🔥 নতুন নিয়োগ",
+          tagColor: "bg-emerald-500/25 text-emerald-300 border border-emerald-500/50",
+          titleBn: "দুর্নীতি দমন কমিশন (দুদক)",
+          highlightBn: "৫৪ পদে সহকারী পরিচালক ও পরিদর্শক",
+        }
+      );
+    }
+
+    // 2. Deadlines (আবেদনের ডেডলাইন)
+    const dlItems = streamItems.filter((i) => i.streamType === "deadline" || (i.daysRemaining !== undefined && i.daysRemaining <= 5)).slice(0, 3);
+    if (dlItems.length > 0) {
+      dlItems.forEach((dl, idx) => {
+        list.push({
+          id: `ticker-dl-${dl.id || idx}`,
+          categoryType: "deadline",
+          tagBn: "⏰ ডেডলাইন",
+          tagColor: "bg-rose-500/25 text-rose-300 border border-rose-500/50",
+          titleBn: dl.organizationBn ? `${dl.organizationBn}` : dl.titleBn.slice(0, 36),
+          highlightBn: dl.daysRemainingBn || "আবেদনের শেষ সময় ঘনিয়ে এসেছে",
+        });
+      });
+    } else {
+      list.push({
+        id: "t-dl-1",
+        categoryType: "deadline",
+        tagBn: "⏰ ডেডলাইন",
+        tagColor: "bg-rose-500/25 text-rose-300 border border-rose-500/50",
+        titleBn: "বিসিআইসি (BCIC) ৩৯০ পদ",
+        highlightBn: "আবেদনের শেষ ৫ দিন বাকি!",
+      });
+    }
+
+    // 3. Exam Dates (পরীক্ষার তারিখ ও রুটিন)
+    const examItems = streamItems.filter((i) => i.streamType === "exam_date").slice(0, 3);
+    if (examItems.length > 0) {
+      examItems.forEach((ex, idx) => {
+        list.push({
+          id: `ticker-exam-${ex.id || idx}`,
+          categoryType: "exam_date",
+          tagBn: "📅 পরীক্ষার তারিখ",
+          tagColor: "bg-amber-500/25 text-amber-300 border border-amber-500/50",
+          titleBn: ex.titleBn.slice(0, 40),
+          highlightBn: ex.deadlineOrEventDateBn ? `তারিখ: ${ex.deadlineOrEventDateBn}` : "সময়সূচি ও কেন্দ্র তালিকা প্রস্তুত",
+        });
+      });
+    } else {
+      list.push(
+        {
+          id: "t-ex-1",
+          categoryType: "exam_date",
+          tagBn: "📅 পরীক্ষার তারিখ",
+          tagColor: "bg-amber-500/25 text-amber-300 border border-amber-500/50",
+          titleBn: "৪৭তম বিসিএস প্রিলিমিনারি পরীক্ষা",
+          highlightBn: "৮টি বিভাগীয় কেন্দ্রে অনুষ্ঠিত হবে",
+        },
+        {
+          id: "t-ex-2",
+          categoryType: "exam_date",
+          tagBn: "📅 পরীক্ষার তারিখ",
+          tagColor: "bg-amber-500/25 text-amber-300 border border-amber-500/50",
+          titleBn: "সমন্বিত ১০ ব্যাংক সিনিয়র অফিসার",
+          highlightBn: "লিখিত পরীক্ষার সময়সূচি ঘোষণা",
+        }
+      );
+    }
+
+    // 4. Results & Viva (ফলাফল ও ভাইভা)
+    const resItems = streamItems.filter((i) => i.streamType === "result_viva").slice(0, 3);
+    if (resItems.length > 0) {
+      resItems.forEach((res, idx) => {
+        list.push({
+          id: `ticker-res-${res.id || idx}`,
+          categoryType: "result_viva",
+          tagBn: "🏆 ফলাফল ও ভাইভা",
+          tagColor: "bg-blue-500/25 text-blue-300 border border-blue-500/50",
+          titleBn: res.titleBn.slice(0, 40),
+          highlightBn: "ফলাফল ও ভাইভার আনুষ্ঠানিক প্রজ্ঞাপন",
+        });
+      });
+    } else {
+      list.push(
+        {
+          id: "t-res-1",
+          categoryType: "result_viva",
+          tagBn: "🏆 ফলাফল ও ভাইভা",
+          tagColor: "bg-blue-500/25 text-blue-300 border border-blue-500/50",
+          titleBn: "৪৬তম বিসিএস লিখিত পরীক্ষা",
+          highlightBn: "ফলাফল ও মৌখিক পরীক্ষার শিডিউল",
+        },
+        {
+          id: "t-res-2",
+          categoryType: "result_viva",
+          tagBn: "🏆 ফলাফল ও ভাইভা",
+          tagColor: "bg-blue-500/25 text-blue-300 border border-blue-500/50",
+          titleBn: "১৯তম শিক্ষক নিবন্ধন (NTRCA)",
+          highlightBn: "প্রিলিমিনারি ফলাফল ও লিখিত পরীক্ষার নোটিশ",
+        }
+      );
+    }
+
+    // 5. Admit Cards (প্রবেশপত্র)
+    const admitItems = streamItems.filter((i) => i.streamType === "admit_card").slice(0, 3);
+    if (admitItems.length > 0) {
+      admitItems.forEach((adm, idx) => {
+        list.push({
+          id: `ticker-adm-${adm.id || idx}`,
+          categoryType: "admit_card",
+          tagBn: "🎟️ প্রবেশপত্র",
+          tagColor: "bg-purple-500/25 text-purple-300 border border-purple-500/50",
+          titleBn: adm.titleBn.slice(0, 40),
+          highlightBn: "ডাউনলোড পোর্টাল সচল",
+        });
+      });
+    } else {
+      list.push(
+        {
+          id: "t-adm-1",
+          categoryType: "admit_card",
+          tagBn: "🎟️ প্রবেশপত্র",
+          tagColor: "bg-purple-500/25 text-purple-300 border border-purple-500/50",
+          titleBn: "বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD)",
+          highlightBn: "errecruitment পোর্টালে অ্যাডমিট কার্ড লাইভ",
+        },
+        {
+          id: "t-adm-2",
+          categoryType: "admit_card",
+          tagBn: "🎟️ প্রবেশপত্র",
+          tagColor: "bg-purple-500/25 text-purple-300 border border-purple-500/50",
+          titleBn: "বিপিএসসি নন-ক্যাডার ১০ম ও ৯ম গ্রেড",
+          highlightBn: "টেলিটক পোর্টালে প্রবেশপত্র উন্মুক্ত",
+        }
+      );
+    }
+
+    return list;
+  }, [streamItems]);
+
   return (
     <div className="space-y-5">
+      {/* ===================================================================== */}
+      {/* 0. LIVE STREAM SCROLLING TICKER: NEW CIRCULARS, DEADLINES, EXAMS, RESULTS & ADMIT CARDS */}
+      {/* ===================================================================== */}
+      <section className="rounded-2xl border border-emerald-900/40 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-950 via-slate-950 to-zinc-950 text-white text-[11px] overflow-hidden py-2 shadow-md relative">
+        <div className="px-3 sm:px-4 flex items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0 bg-emerald-900/90 border border-emerald-700/60 rounded-xl px-2.5 py-1 shadow-xs">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
+            <span className="font-black text-white uppercase tracking-wider text-[10px] whitespace-nowrap">
+              লাইভ রাডার
+            </span>
+            <span className="text-emerald-500 hidden sm:inline">•</span>
+            <span className="text-emerald-200 font-bold hidden md:inline whitespace-nowrap text-[11px]">
+              নিয়োগ • ডেডলাইন • পরীক্ষা • ফলাফল • প্রবেশপত্র
+            </span>
+          </div>
+
+          <div className="overflow-hidden flex-1 relative">
+            <div className="animate-live-ticker flex items-center gap-3 whitespace-nowrap text-xs font-semibold py-0.5">
+              {[...govTickerItems, ...govTickerItems].map((item, idx) => (
+                <button
+                  key={`${item.id}-${idx}`}
+                  type="button"
+                  onClick={() => {
+                    setActiveStreamFilter(item.categoryType);
+                  }}
+                  className="flex items-center gap-2 shrink-0 px-3 py-1 rounded-xl bg-zinc-900/90 hover:bg-zinc-800/90 border border-zinc-800 hover:border-emerald-500/60 transition-all cursor-pointer shadow-2xs group text-left"
+                >
+                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-md ${item.tagColor}`}>
+                    {item.tagBn}
+                  </span>
+                  <span className="text-zinc-100 font-bold group-hover:text-emerald-300 transition-colors">
+                    {item.titleBn}
+                  </span>
+                  <span className="text-zinc-600">•</span>
+                  <span className="text-emerald-400 font-medium text-[11px]">
+                    {item.highlightBn}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===================================================================== */}
       {/* 1. INTERNATIONAL STANDARD LIVE TELEMETRY & SOURCE CONNECTION BAR      */}
       {/* ===================================================================== */}
