@@ -115,15 +115,15 @@ function computeRecencyBadge(publishedISO: string, nowMs = Date.now()): {
   if (diffDays <= 0) {
     return { streamBadgeBn: "🔥 আজকের নতুন নিয়োগ", isToday: true, isYesterday: false, isNewlyPublished: true };
   } else if (diffDays === 1) {
-    return { streamBadgeBn: "⚡ গতকালকের নিয়োগ", isToday: false, isYesterday: true, isNewlyPublished: true };
+    return { streamBadgeBn: "⚡ গতকালকের নিয়োগ", isToday: false, isYesterday: true, isNewlyPublished: false };
   } else if (diffDays === 2) {
-    return { streamBadgeBn: "📌 ২ দিন আগে প্রকাশিত", isToday: false, isYesterday: false, isNewlyPublished: true };
+    return { streamBadgeBn: "📌 ২ দিন আগে প্রকাশিত", isToday: false, isYesterday: false, isNewlyPublished: false };
   } else if (diffDays <= 7) {
-    return { streamBadgeBn: `📌 ${toBnDigit(diffDays)} দিন আগে প্রকাশিত`, isToday: false, isYesterday: false, isNewlyPublished: true };
+    return { streamBadgeBn: `📌 ${toBnDigit(diffDays)} দিন আগে প্রকাশিত`, isToday: false, isYesterday: false, isNewlyPublished: false };
   } else if (diffDays <= 30) {
     return { streamBadgeBn: "🟢 আবেদন চলমান", isToday: false, isYesterday: false, isNewlyPublished: false };
   }
-  return { streamBadgeBn: "চলমান নিয়োগ বিজ্ঞপ্তি", isToday: false, isYesterday: false, isNewlyPublished: false };
+  return { streamBadgeBn: "🟢 আবেদন চলমান", isToday: false, isYesterday: false, isNewlyPublished: false };
 }
 
 // Automated bpanel challenge solver for Bangladesh .gov.bd National Portal sites

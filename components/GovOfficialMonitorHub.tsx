@@ -201,7 +201,7 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
       referenceMemoNo: item.referenceMemoNo,
       summaryBn: `${item.summaryBn} (${item.keyHighlightBn})`,
       isUrgent: !!item.isUrgent,
-      isNewlyPublished: true,
+      isNewlyPublished: isNewlyPublished,
       isLiveScraped: true,
     });
   }
@@ -360,7 +360,16 @@ export default function GovOfficialMonitorHub() {
     }
   };
 
-  const getBadgeStyle = (streamType: UnifiedStreamType, isUrgent: boolean) => {
+  const getBadgeStyle = (streamType: UnifiedStreamType, isUrgent: boolean, badgeText?: string) => {
+    if (badgeText?.includes("আজকের")) {
+      return "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs border border-emerald-500";
+    }
+    if (badgeText?.includes("গতকালকের")) {
+      return "bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-xs border border-cyan-500";
+    }
+    if (badgeText?.includes("দিন আগে")) {
+      return "bg-teal-800 dark:bg-teal-900 text-teal-100 shadow-xs border border-teal-700";
+    }
     switch (streamType) {
       case "job_circular":
         return "bg-emerald-600 text-white border-emerald-600";
@@ -1010,7 +1019,8 @@ export default function GovOfficialMonitorHub() {
                     <span
                       className={`px-3 py-1 rounded-full text-[11px] font-black tracking-wide flex items-center gap-1.5 shadow-2xs ${getBadgeStyle(
                         item.streamType,
-                        item.isUrgent
+                        item.isUrgent,
+                        item.streamBadgeBn
                       )}`}
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
@@ -1021,13 +1031,6 @@ export default function GovOfficialMonitorHub() {
                       <span className="px-3 py-1 rounded-full bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-950/80 dark:to-emerald-950/80 text-teal-800 dark:text-teal-200 border border-teal-200/80 dark:border-teal-800/80 text-xs font-black font-mono shadow-2xs flex items-center gap-1.5">
                         <span className="text-[10px]">👥</span>
                         <span>{item.vacanciesBn}</span>
-                      </span>
-                    )}
-
-                    {item.isNewlyPublished && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[11px] font-black shadow-xs">
-                        <span>🔥</span>
-                        <span>আজকের নতুন</span>
                       </span>
                     )}
 
@@ -1056,11 +1059,6 @@ export default function GovOfficialMonitorHub() {
                     <span className="font-black text-xs text-zinc-900 dark:text-zinc-100 mt-0.5 flex items-center gap-1.5">
                       <span>📅</span>
                       <span>{item.publishedDateBn}</span>
-                      {item.isNewlyPublished && (
-                        <span className="text-[9px] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5 rounded font-black">
-                          আজকের
-                        </span>
-                      )}
                     </span>
                   </div>
 
