@@ -609,112 +609,48 @@ export default function GovOfficialMonitorHub() {
       </section>
 
       {/* ===================================================================== */}
-      {/* 1. INTERNATIONAL STANDARD LIVE TELEMETRY & SOURCE CONNECTION BAR      */}
+      {/* 1. OFFICIAL GOVT SOURCE PORTALS FILTER & LIVE SYNC BAR                */}
       {/* ===================================================================== */}
-      <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/40 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden transition-all duration-300 relative">
-        {/* Animated Traveling Border Beam */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
-        {/* Sleek Action Toolbar: Source Portal Filter Drawer & Live Sync Button */}
-        <div className="px-5 py-3 sm:px-6 bg-zinc-50 dark:bg-zinc-850/80 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs overflow-hidden">
+        {/* Source Filter Action Strip */}
+        <div className="px-4 py-2.5 sm:px-5 bg-zinc-50/70 dark:bg-zinc-850/70 border-b border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
             <span className="text-xs font-black text-zinc-800 dark:text-zinc-200">
-              লাইভ নিয়োগ, পরীক্ষার তারিখ ও নোটিশ ফিড
+              ১৮টি অফিশিয়াল সরকারি সোর্স ডিরেক্টরি
             </span>
-            <span className="text-[11px] text-zinc-500 font-mono hidden sm:inline">
+            <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">
               ({hourlySessionBn})
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 hidden md:inline">
-              🕒 {displayTimeBn}
-            </span>
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setShowSourcesDrawer(!showSourcesDrawer)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold px-3 py-1.5 text-xs transition-all cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold px-3 py-1.5 text-xs transition-all cursor-pointer shadow-2xs"
             >
               <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>১৮টি সরকারি সোর্স পোর্টাল</span>
+              <span>{showSourcesDrawer ? "ডিরেক্টরি লুকান" : "সকল ১৮টি পোর্টাল ডিরেক্টরি"}</span>
               {showSourcesDrawer ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
             </button>
             <button
               type="button"
               onClick={fetchLiveStream}
               disabled={isSyncing}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3.5 py-1.5 text-xs transition-all cursor-pointer active:scale-95 shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3.5 py-1.5 text-xs transition-all cursor-pointer active:scale-95 shadow-xs disabled:opacity-50"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3 w-3 ${isSyncing ? "animate-spin" : ""}`} />
               <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "লাইভ রিফ্রেশ"}</span>
             </button>
           </div>
         </div>
 
-        {/* 4 International KPI Metrics Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200/80 dark:divide-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/60">
-          <div className="p-4 sm:px-6 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                লাইভ বিজ্ঞপ্তি ও আপডেট
-              </p>
-              <p className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white mt-0.5">
-                {toBnDigit(counts.all)}টি <span className="text-xs font-bold text-emerald-600">সক্রিয়</span>
-              </p>
-            </div>
-            <div className="h-10 w-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <Radio className="h-5 w-5 animate-pulse" />
-            </div>
-          </div>
-
-          <div className="p-4 sm:px-6 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                চলমান মোট শূন্যপদ
-              </p>
-              <p className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">
-                {toBnDigit(totalVacancies.toLocaleString("en-IN"))}+ <span className="text-xs font-bold text-zinc-500">পদ</span>
-              </p>
-            </div>
-            <div className="h-10 w-10 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-              <Briefcase className="h-5 w-5" />
-            </div>
-          </div>
-
-          <div className="p-4 sm:px-6 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                পরীক্ষার সূচি ও প্রবেশপত্র
-              </p>
-              <p className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 mt-0.5">
-                {toBnDigit(counts.exam_date + counts.admit_card + counts.result_viva)}টি <span className="text-xs font-bold text-zinc-500">নোটিশ</span>
-              </p>
-            </div>
-            <div className="h-10 w-10 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-              <Calendar className="h-5 w-5" />
-            </div>
-          </div>
-
-          <div className="p-4 sm:px-6 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                সংযুক্ত সরকারি সার্ভার
-              </p>
-              <p className="text-xl sm:text-2xl font-black text-sky-600 dark:text-sky-400 mt-0.5">
-                ১৮/১৮ <span className="text-xs font-bold text-emerald-600">২৪/৭ অনলাইন</span>
-              </p>
-            </div>
-            <div className="h-10 w-10 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-          </div>
-        </div>
-
         {/* Live Connected Official Portals Quick Filter Bar */}
-        <div className="px-4 py-3 sm:px-6 bg-white dark:bg-zinc-900 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div className="px-4 py-2.5 sm:px-5 flex items-center gap-2 overflow-x-auto scrollbar-none">
           <span className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 shrink-0 flex items-center gap-1.5 pr-1">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             <span>সোর্স ফিল্টার:</span>

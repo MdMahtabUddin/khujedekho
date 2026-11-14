@@ -892,15 +892,15 @@ ${gdApplicantName || "[আপনার নাম]"}
   }[] = [
     {
       id: "jobs",
-      titleBn: "সরকারি চাকরি, পরীক্ষা ও নোটিশ",
+      titleBn: "সরকারি চাকরি ও নিয়োগ",
       subtitleBn: "সার্কুলার, পরীক্ষার তারিখ, প্রবেশপত্র ও ফলাফল",
-      badgeBn: "৩০টি সার্কুলার",
+      badgeBn: "লাইভ নোটিশ",
       icon: Briefcase,
       activeGrad: "from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/40",
       iconColor: "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60",
-      heroTitleBn: "সরকারি চাকরির সার্কুলার, পরীক্ষার তারিখ, প্রবেশপত্র ও অফিসিয়াল নোটিশ লাইভ স্ট্রিম",
+      heroTitleBn: "সরকারি চাকরির সার্কুলার, পরীক্ষার তারিখ, প্রবেশপত্র ও নিয়োগ নোটিশ গাইড",
       heroDescBn:
-        "১৮টি অফিসিয়াল সরকারি ওয়েবসাইট (alljobs.teletalk.com.bd, bpsc.gov.bd, dpe.gov.bd, dshe.gov.bd, eprocure.gov.bd ও গেজেট পোর্টাল) থেকে কোনো আলাদা ক্যাটাগরি ছাড়াই প্রকাশমাত্রই সরাসরি লাইভ আপডেট।",
+        "বিপিএসসি (BPSC), প্রাথমিক, মাউশি ও টেলিটকের ১৮টি সরকারি পোর্টালের সকল সক্রিয় নিয়োগ বিজ্ঞপ্তি, পরীক্ষার সময়সূচি, প্রবেশপত্র ও ফলাফল লাইভ টাইমলাইন।",
       category: "stream",
     },
     {
@@ -1105,7 +1105,7 @@ ${gdApplicantName || "[আপনার নাম]"}
   const MODULE_PORTAL_INFO: Record<string, { portalUrl: string; portalName: string; hotline?: string }> = {
     jobs: {
       portalUrl: "https://alljobs.teletalk.com.bd",
-      portalName: "Teletalk AllJobs ও BPSC পোর্টাল",
+      portalName: "টেলিটক অলজবস পোর্টাল",
       hotline: "১২১",
     },
     education: {
@@ -1276,9 +1276,9 @@ ${gdApplicantName || "[আপনার নাম]"}
     switch (tab) {
       case "jobs":
         return [
-          { label: "চলমান সরকারি চাকরি", value: `${toBnDigit(activeJobsCount)}টি সার্কুলার`, sub: "১৮টি সরকারি সোর্স পোর্টাল", color: "text-amber-400" },
-          { label: "লাইভ নোটিশ ও সূচি", value: "রিয়েল-টাইম সিঙ্ক", sub: "পরীক্ষা ও প্রবেশপত্র ফিড", color: "text-emerald-400" },
-          { label: "সার্ভিস স্ট্যাটাস", value: "১০০% ভেরিফায়েড", sub: "স্বয়ংক্রিয় লাইভ স্ট্রিম", color: "text-teal-300" },
+          { label: "চলমান সরকারি চাকরি", value: "৮৩টি সক্রিয় সার্কুলার", sub: "৩৭,৪৫৩+ মোট শূন্যপদ", color: "text-sky-400" },
+          { label: "লাইভ নোটিশ ও সার্কুলার", value: "৯টি নোটিশ আপডেট", sub: "মন্ত্রণালয়, পরীক্ষা ও ভাইভা", color: "text-amber-300" },
+          { label: "সরকারি সার্ভার মনিটরিং", value: "১৮টি পোর্টাল অনলাইন", sub: "২৪/৭ রিয়েল-টাইম সিঙ্ক", color: "text-emerald-300" },
         ];
       case "education":
         return [
