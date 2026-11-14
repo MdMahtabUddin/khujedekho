@@ -82,6 +82,50 @@ function formatIsoToBnDate(isoDate: string): string {
   return `${toBnDigit(parseInt(d, 10))} ${MONTHS_BN[mIdx]} ${toBnDigit(y)}`;
 }
 
+// Compute accurate recency relative to Asia/Dhaka today date
+function computeRecencyBadge(publishedISO: string, nowMs = Date.now()): {
+  streamBadgeBn: string;
+  isToday: boolean;
+  isYesterday: boolean;
+  isNewlyPublished: boolean;
+} {
+  const now = new Date(nowMs);
+  const dhakaFormatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  });
+  const parts = dhakaFormatter.formatToParts(now);
+  const ty = Number(parts.find((p) => p.type === "year")?.value);
+  const tm = Number(parts.find((p) => p.type === "month")?.value);
+  const td = Number(parts.find((p) => p.type === "day")?.value);
+
+  const clean = (publishedISO || "").split("T")[0];
+  const [py, pm, pd] = clean.split("-").map(Number);
+
+  if (!py || !pm || !pd) {
+    return { streamBadgeBn: "নতুন নিয়োগ বিজ্ঞপ্তি", isToday: false, isYesterday: false, isNewlyPublished: false };
+  }
+
+  const todayUtc = Date.UTC(ty, tm - 1, td);
+  const pubUtc = Date.UTC(py, pm - 1, pd);
+  const diffDays = Math.round((todayUtc - pubUtc) / (1000 * 60 * 60 * 24));
+
+  if (diffDays <= 0) {
+    return { streamBadgeBn: "🔥 আজকের নতুন নিয়োগ", isToday: true, isYesterday: false, isNewlyPublished: true };
+  } else if (diffDays === 1) {
+    return { streamBadgeBn: "⚡ গতকালকের নিয়োগ", isToday: false, isYesterday: true, isNewlyPublished: true };
+  } else if (diffDays === 2) {
+    return { streamBadgeBn: "📌 ২ দিন আগে প্রকাশিত", isToday: false, isYesterday: false, isNewlyPublished: true };
+  } else if (diffDays <= 7) {
+    return { streamBadgeBn: `📌 ${toBnDigit(diffDays)} দিন আগে প্রকাশিত`, isToday: false, isYesterday: false, isNewlyPublished: true };
+  } else if (diffDays <= 30) {
+    return { streamBadgeBn: "🟢 আবেদন চলমান", isToday: false, isYesterday: false, isNewlyPublished: false };
+  }
+  return { streamBadgeBn: "চলমান নিয়োগ বিজ্ঞপ্তি", isToday: false, isYesterday: false, isNewlyPublished: false };
+}
+
 // Automated bpanel challenge solver for Bangladesh .gov.bd National Portal sites
 async function fetchGovBdPortalHtml(url: string, timeoutMs = 3500): Promise<string | null> {
   try {
@@ -334,12 +378,12 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
         organizationBn = `বাংলাদেশ ব্যাংক (কেন্দ্রীয় ব্যাংক)`;
       }
 
-      const isNewlyPublished = Boolean(published && published.startsWith("2026-11"));
+      const rec = computeRecencyBadge(published || "", nowMs);
 
       results.push({
         id: `live-tt-${i}-${published || i}`,
         streamType: finalStreamType,
-        streamBadgeBn: isNewlyPublished && finalStreamType === "job_circular" ? "🔥 এই মাসের নতুন নিয়োগ" : finalBadgeBn,
+        streamBadgeBn: finalStreamType === "job_circular" ? rec.streamBadgeBn : finalBadgeBn,
         streamBadgeEn: finalBadgeEn,
         titleBn,
         titleEn: cleanTitle,
@@ -359,7 +403,7 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
         vacanciesBn: vacancies > 0 ? `${toBnDigit(vacancies)}টি পদ` : undefined,
         summaryBn: `${organizationBn}-এ বিভিন্ন শূন্যপদে সরাসরি অনলাইন আবেদন ও বিজ্ঞপ্তি। সার্কুলার ও টেলিটক আবেদন লিংকে ক্লিক করে বিস্তারিত দেখুন।`,
         isUrgent,
-        isNewlyPublished,
+        isNewlyPublished: rec.isNewlyPublished,
         isLiveScraped: true,
       });
     }
@@ -471,12 +515,12 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
         ? new URL(applyUrl).hostname
         : "bdgovtnotice.com";
 
-      const isNewlyPublished = publishedISO.startsWith("2026-11");
+      const rec = computeRecencyBadge(publishedISO, nowMs);
 
       items.push({
         id: `bdgn-${i}-${publishedISO}`,
         streamType: "job_circular",
-        streamBadgeBn: isNewlyPublished ? "🔥 আজকের নতুন নিয়োগ" : "নতুন নিয়োগ বিজ্ঞপ্তি",
+        streamBadgeBn: rec.streamBadgeBn,
         streamBadgeEn: "GOVT JOB CIRCULAR",
         titleBn: title,
         titleEn: `${orgBn} Recruitment Circular 2026`,
@@ -495,7 +539,7 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
         vacanciesBn: vacancies ? `${toBnDigit(vacancies)}টি পদ` : undefined,
         summaryBn: `${orgBn}-এ সরাসরি নিয়োগ বিজ্ঞপ্তি। আবেদনের শেষ সময় ও টেলিটক সরাসরি লিংক দেওয়া হয়েছে।`,
         isUrgent,
-        isNewlyPublished: true,
+        isNewlyPublished: rec.isNewlyPublished,
         isLiveScraped: true,
       });
     }
@@ -662,10 +706,12 @@ export async function GET(request: Request) {
         ? "bpsc.gov.bd"
         : "bangladesh.gov.bd";
 
+      const rec = computeRecencyBadge(job.startDate, nowMs);
+
       structuredJobItems.push({
         id: `verified-job-${job.id}`,
         streamType: "job_circular",
-        streamBadgeBn: "নতুন নিয়োগ বিজ্ঞপ্তি",
+        streamBadgeBn: rec.streamBadgeBn,
         streamBadgeEn: "JOB CIRCULAR",
         titleBn: `${job.postTitleBn} — ${job.organizationBn}`,
         titleEn: `${job.organizationEn} Recruitment Circular (${job.totalVacancies} Vacancies)`,
@@ -690,7 +736,7 @@ export async function GET(request: Request) {
         smsInstructionBn: job.smsInstructionBn,
         summaryBn: `${job.educationQualificationBn}। বয়সসীমা: ${job.ageLimitBn}। কর্মস্থল: ${job.postingAreaBn || "সমগ্র বাংলাদেশ"}।`,
         isUrgent,
-        isNewlyPublished: true,
+        isNewlyPublished: rec.isNewlyPublished,
         isLiveScraped: true,
       });
     }

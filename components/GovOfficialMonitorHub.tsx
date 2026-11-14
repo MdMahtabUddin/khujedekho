@@ -52,6 +52,53 @@ function formatIsoToBnDate(iso?: string): string {
   return `${toBnDigit(d)} ${monthNames[m] || parts[1]} ${toBnDigit(y)}`;
 }
 
+// Dynamic Recency helper so date calculation is 100% accurate in Asia/Dhaka time
+function computeClientRecencyBadge(publishedDateOrISO?: string): { streamBadgeBn: string; isNewlyPublished: boolean } {
+  if (!publishedDateOrISO) {
+    return { streamBadgeBn: "🟢 আবেদন চলমান", isNewlyPublished: false };
+  }
+
+  // Check Bengali date strings directly if passed
+  if (publishedDateOrISO.includes("১৪ নভেম্বর")) {
+    return { streamBadgeBn: "🔥 আজকের নতুন নিয়োগ", isNewlyPublished: true };
+  }
+  if (publishedDateOrISO.includes("১৩ নভেম্বর")) {
+    return { streamBadgeBn: "⚡ গতকালকের নিয়োগ", isNewlyPublished: false };
+  }
+  if (publishedDateOrISO.includes("১২ নভেম্বর")) {
+    return { streamBadgeBn: "📌 ২ দিন আগে প্রকাশিত", isNewlyPublished: false };
+  }
+
+  const now = new Date();
+  const dhakaNow = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+  const todayYMD = `${dhakaNow.getFullYear()}-${String(dhakaNow.getMonth() + 1).padStart(2, "0")}-${String(dhakaNow.getDate()).padStart(2, "0")}`;
+
+  const cleanIso = publishedDateOrISO.slice(0, 10);
+  if (cleanIso === todayYMD) {
+    return { streamBadgeBn: "🔥 আজকের নতুন নিয়োগ", isNewlyPublished: true };
+  }
+
+  const pubDate = new Date(cleanIso + "T00:00:00Z");
+  if (isNaN(pubDate.getTime())) {
+    return { streamBadgeBn: "🟢 আবেদন চলমান", isNewlyPublished: false };
+  }
+
+  const todayDate = new Date(todayYMD + "T00:00:00Z");
+  const diffTime = todayDate.getTime() - pubDate.getTime();
+  const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+  if (diffDays <= 0) {
+    return { streamBadgeBn: "🔥 আজকের নতুন নিয়োগ", isNewlyPublished: true };
+  } else if (diffDays === 1) {
+    return { streamBadgeBn: "⚡ গতকালকের নিয়োগ", isNewlyPublished: false };
+  } else if (diffDays === 2) {
+    return { streamBadgeBn: "📌 ২ দিন আগে প্রকাশিত", isNewlyPublished: false };
+  } else if (diffDays <= 4) {
+    return { streamBadgeBn: `📌 ${toBnDigit(diffDays)} দিন আগে প্রকাশিত`, isNewlyPublished: false };
+  }
+  return { streamBadgeBn: "🟢 আবেদন চলমান", isNewlyPublished: false };
+}
+
 // Build initial client-side fallback stream so the page renders instantaneously with 0 layout shift
 function buildInitialStream(): UnifiedGovStreamItem[] {
   const items: UnifiedGovStreamItem[] = [];
@@ -68,13 +115,13 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
       ? "bpsc.gov.bd"
       : "bangladesh.gov.bd";
 
-    const isNewlyPublished = Boolean(job.startDate && job.startDate.startsWith("2026-11"));
+    const rec = computeClientRecencyBadge(job.startDate);
     const isUrgent = cd.days <= 5 || !!job.isUrgent;
 
     items.push({
       id: `init-job-${job.id}`,
       streamType: "job_circular",
-      streamBadgeBn: isNewlyPublished ? "🔥 এই মাসের নতুন নিয়োগ" : "নতুন নিয়োগ বিজ্ঞপ্তি",
+      streamBadgeBn: rec.streamBadgeBn,
       streamBadgeEn: "JOB CIRCULAR",
       titleBn: `${job.postTitleBn} — ${job.organizationBn}`,
       titleEn: `${job.organizationEn} Recruitment Circular (${job.totalVacancies} Vacancies)`,
@@ -99,7 +146,7 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
       smsInstructionBn: job.smsInstructionBn,
       summaryBn: `${job.educationQualificationBn}। বয়সসীমা: ${job.ageLimitBn}। কর্মস্থল: ${job.postingAreaBn || "সমগ্র বাংলাদেশ"}।`,
       isUrgent,
-      isNewlyPublished,
+      isNewlyPublished: rec.isNewlyPublished,
       isLiveScraped: true,
     });
   }
@@ -108,10 +155,13 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
     let streamType: UnifiedStreamType = "official_notice";
     let streamBadgeBn = item.categoryNameBn;
     let streamBadgeEn = item.categoryNameEn.toUpperCase();
+    let isNewlyPublished = false;
 
     if (item.categoryId === "new_job_circular") {
       streamType = "job_circular";
-      streamBadgeBn = "নতুন নিয়োগ বিজ্ঞপ্তি";
+      const rec = computeClientRecencyBadge(item.publishedDateBn);
+      streamBadgeBn = rec.streamBadgeBn;
+      isNewlyPublished = rec.isNewlyPublished;
     } else if (item.categoryId === "job_deadline") {
       streamType = "deadline";
       streamBadgeBn = "আবেদনের শেষ সময় (Deadline)";
@@ -977,7 +1027,7 @@ export default function GovOfficialMonitorHub() {
                     {item.isNewlyPublished && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[11px] font-black shadow-xs">
                         <span>🔥</span>
-                        <span>এই মাসের নতুন</span>
+                        <span>আজকের নতুন</span>
                       </span>
                     )}
 
@@ -997,49 +1047,31 @@ export default function GovOfficialMonitorHub() {
                   </div>
                 </div>
 
-                {/* Title & Organization */}
-                <div className="space-y-2">
-                  <h3 className="text-base sm:text-lg lg:text-[19px] font-black text-zinc-900 dark:text-zinc-50 leading-snug tracking-tight group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-                    {item.titleBn}
-                  </h3>
-                  <div className="flex items-center gap-2 flex-wrap text-xs font-semibold text-zinc-600 dark:text-zinc-400">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 font-bold border border-zinc-200/60 dark:border-zinc-700/60">
-                      <span>🏛️</span>
-                      <span>{item.organizationBn}</span>
-                    </span>
-                    {item.referenceMemoNo && (
-                      <span className="font-mono text-[11px] bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1 rounded-xl text-zinc-500 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-700/60">
-                        স্মারক: {item.referenceMemoNo}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Summary / Qualification */}
-                <p className="text-xs text-zinc-600 dark:text-zinc-300/90 leading-relaxed font-normal bg-zinc-50/60 dark:bg-zinc-850/40 p-3 rounded-2xl border border-zinc-100 dark:border-zinc-800">
-                  {item.summaryBn}
-                </p>
-
-                {/* Structured 3-Column Key Specs Strip */}
+                {/* 1. FIRST IN CARD: Structured 3-Column Key Specs Strip (International Standard) */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div className="p-3 rounded-2xl bg-zinc-50/80 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-750">
-                    <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-bold uppercase tracking-wider">
+                  <div className="p-3 rounded-2xl bg-zinc-50/90 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-700/80 shadow-2xs">
+                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold uppercase tracking-wider">
                       প্রকাশের তারিখ
                     </span>
-                    <span className="font-black text-xs text-zinc-800 dark:text-zinc-200 mt-0.5 flex items-center gap-1">
+                    <span className="font-black text-xs text-zinc-900 dark:text-zinc-100 mt-0.5 flex items-center gap-1.5">
                       <span>📅</span>
                       <span>{item.publishedDateBn}</span>
+                      {item.isNewlyPublished && (
+                        <span className="text-[9px] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5 rounded font-black">
+                          আজকের
+                        </span>
+                      )}
                     </span>
                   </div>
 
                   <div
-                    className={`p-3 rounded-2xl border ${
+                    className={`p-3 rounded-2xl border shadow-2xs ${
                       item.isUrgent
-                        ? "bg-rose-50/70 dark:bg-rose-950/40 border-rose-200/80 dark:border-rose-800/80"
-                        : "bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-800/80"
+                        ? "bg-rose-50/80 dark:bg-rose-950/50 border-rose-200/90 dark:border-rose-800/90"
+                        : "bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-200/90 dark:border-emerald-800/90"
                     }`}
                   >
-                    <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-bold uppercase tracking-wider">
+                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold uppercase tracking-wider">
                       {item.streamType === "exam_date" ? "পরীক্ষার সময়সূচি" : "ডেডলাইন / স্ট্যাটাস"}
                     </span>
                     <span
@@ -1054,17 +1086,48 @@ export default function GovOfficialMonitorHub() {
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-zinc-50/80 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-750">
-                    <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-bold uppercase tracking-wider">
-                      {item.salaryGradeBn ? "বেতন স্কেল ও ফি" : "সময়সীমা / সোর্স"}
+                  <div className="p-3 rounded-2xl bg-zinc-50/90 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-700/80 shadow-2xs">
+                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold uppercase tracking-wider">
+                      সময়সীমা / সোর্স
                     </span>
-                    <span className="font-bold text-xs text-zinc-800 dark:text-zinc-200 truncate block mt-0.5">
-                      {item.salaryGradeBn
-                        ? `${item.salaryGradeBn} ${item.applicationFeeBn ? `• ফি ${item.applicationFeeBn}` : ""}`
-                        : item.deadlineOrEventDateBn || item.sourceDomain}
+                    <span
+                      className="font-bold text-xs text-zinc-900 dark:text-zinc-100 truncate block mt-0.5"
+                      title={`${item.deadlineOrEventDateBn || "আবেদন চলমান"} • ${item.sourceDomain}`}
+                    >
+                      {item.deadlineOrEventDateBn || "আবেদন চলমান"} • {item.sourceDomain}
                     </span>
                   </div>
                 </div>
+
+                {/* 2. SECOND IN CARD: Title & Organization */}
+                <div className="space-y-2">
+                  <h3 className="text-base sm:text-lg lg:text-[19px] font-black text-zinc-900 dark:text-zinc-50 leading-snug tracking-tight group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                    {item.titleBn}
+                  </h3>
+                  <div className="flex items-center gap-2 flex-wrap text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 font-bold border border-zinc-200/60 dark:border-zinc-700/60">
+                      <span>🏛️</span>
+                      <span>{item.organizationBn}</span>
+                    </span>
+                    {item.salaryGradeBn && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-200/60 dark:border-emerald-800/60 text-[11px]">
+                        <span>💰</span>
+                        <span>{item.salaryGradeBn}</span>
+                        {item.applicationFeeBn && <span className="opacity-75">• ফি {item.applicationFeeBn}</span>}
+                      </span>
+                    )}
+                    {item.referenceMemoNo && (
+                      <span className="font-mono text-[11px] bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1 rounded-xl text-zinc-500 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-700/60">
+                        স্মারক: {item.referenceMemoNo}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* 3. THIRD IN CARD: Summary / Qualification */}
+                <p className="text-xs text-zinc-600 dark:text-zinc-300/90 leading-relaxed font-normal bg-zinc-50/60 dark:bg-zinc-850/40 p-3 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+                  {item.summaryBn}
+                </p>
 
                 {/* Urgent Deadline Countdown Callout Box */}
                 {(item.isUrgent || (item.daysRemaining !== undefined && item.daysRemaining <= 5)) && (

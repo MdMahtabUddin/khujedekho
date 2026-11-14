@@ -179,9 +179,60 @@ export interface ShareMarketOverview {
 // 1. GOVERNMENT JOB CIRCULARS & DEADLINE TRACKING (AUTHENTIC 2026 LIVE UPDATES)
 export const GOVT_JOB_CIRCULARS: GovtJobCircular[] = [
   // =========================================================================
-  // NOVEMBER 12-13, 2026 BRAND NEW LIVE CIRCULARS (আজকের সর্বশেষ নিয়োগ)
+  // NOVEMBER 14, 2026 BRAND NEW LIVE CIRCULARS (আজকের সর্বশেষ নিয়োগ)
   // =========================================================================
-  // 1. Bangladesh Parliament Secretariat (BPS) - 155 posts (Nov 12, 2026)
+  // 1. Bangladesh Rural Electrification Board (BREB) - 112 posts (Nov 14, 2026)
+  {
+    id: "job-breb-112",
+    organizationBn: "বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB)",
+    organizationEn: "Bangladesh Rural Electrification Board",
+    postTitleBn: "পল্লী বিদ্যুতায়ন বোর্ডে সহকারী প্রকৌশলী ও কর্মকর্তা পদে ১১২ জনের বিশাল নিয়োগ বিজ্ঞপ্তি ২০২৬",
+    category: "power",
+    categoryBn: "বিদ্যুৎ ও জ্বালানি বিভাগ",
+    totalVacancies: 112,
+    educationQualificationBn: "বিএসসি ইন ইলেকট্রিক্যাল/সিভিল ইঞ্জিনিয়ারিং বা স্নাতক ডিগ্রি (সহকারী প্রকৌশলী, অর্থ কর্মকর্তা ও সহকারী হিসাবরক্ষক)",
+    ageLimitBn: "১৮ থেকে ৩০ বছর (বীর মুক্তিযোদ্ধা ও প্রতিবন্ধী সন্তানদের জন্য ৩২ বছর)",
+    salaryGradeBn: "জাতীয় বেতন স্কেল ৯ম ও ১০ম গ্রেড (১৬,০০০ - ৫৩,০৬০/-)",
+    startDate: "2026-11-14",
+    deadlineDate: "2026-12-14T23:59:00",
+    applicationFeeTk: 220,
+    applyUrl: "https://breb.teletalk.com.bd",
+    circularPdfUrl: "https://breb.gov.bd",
+    circularNoticeNo: "স্মারক নং: ২৭.১২.০০০০.০১৬.১১.০২২.২৬-১১২",
+    postingAreaBn: "পল্লী বিদ্যুতায়ন বোর্ড প্রধান কার্যালয় ও দেশের বিভিন্ন পল্লী বিদ্যুৎ সমিতি (পবিস)",
+    smsInstructionBn: "BREB <space> User_ID পাঠিয়ে দিন 16222 নম্বরে (টেলিটক)",
+    sourceVerificationBn: "পল্লী বিদ্যুতায়ন বোর্ড পোর্টাল breb.teletalk.com.bd ও breb.gov.bd",
+    statusTextBn: "🔥 আজকের নতুন নিয়োগ (১৪ নভেম্বর প্রকাশিত, শেষ ১৪ ডিসেম্বর)",
+    isUrgent: false,
+  },
+  // 2. Anti-Corruption Commission (ACC / দুদক) - 54 posts (Nov 14, 2026)
+  {
+    id: "job-acc-54",
+    organizationBn: "দুর্নীতি দমন কমিশন (দুদক)",
+    organizationEn: "Anti-Corruption Commission (ACC)",
+    postTitleBn: "দুদকে সহকারী পরিচালক ও কোর্ট পরিদর্শক পদে ৫৪ জনের সরাসরি নিয়োগ বিজ্ঞপ্তি ২০২৬",
+    category: "ministry",
+    categoryBn: "দুর্নীতি দমন কমিশন",
+    totalVacancies: 54,
+    educationQualificationBn: "স্বীকৃত বিশ্ববিদ্যালয় হতে ২য় শ্রেণির স্নাতক (আইন/অর্থনীতি/বাণিজ্য/বিজ্ঞান/কলা)",
+    ageLimitBn: "১৮ থেকে ৩০ বছর (বীর মুক্তিযোদ্ধা সন্তান ৩২ বছর)",
+    salaryGradeBn: "জাতীয় বেতন স্কেল ৯ম ও ১০ম গ্রেড (১৬,০০০ - ৫৩,০৬০/-)",
+    startDate: "2026-11-14",
+    deadlineDate: "2026-12-08T23:59:00",
+    applicationFeeTk: 220,
+    applyUrl: "https://acc.teletalk.com.bd",
+    circularPdfUrl: "https://acc.org.bd",
+    circularNoticeNo: "স্মারক নং: দুদক/প্রশা-২/নিয়োগ-০৩/২৬-৫৪",
+    postingAreaBn: "দুদক প্রধান কার্যালয় সেগুনবাগিচা ও ৮টি সমন্বিত জেলা কার্যালয়",
+    smsInstructionBn: "ACC <space> User_ID পাঠিয়ে দিন 16222 নম্বরে",
+    sourceVerificationBn: "দুদক অফিসিয়াল পোর্টাল acc.teletalk.com.bd ও acc.org.bd",
+    statusTextBn: "🔥 আজকের নতুন নিয়োগ (১৪ নভেম্বর প্রকাশিত, শেষ ৮ ডিসেম্বর)",
+    isUrgent: false,
+  },
+  // =========================================================================
+  // NOVEMBER 12-13, 2026 RECENT CIRCULARS (চলমান সাম্প্রতিক নিয়োগ)
+  // =========================================================================
+  // 3. Bangladesh Parliament Secretariat (BPS) - 155 posts (Nov 12, 2026)
   {
     id: "job-bps-155",
     organizationBn: "বাংলাদেশ জাতীয় সংসদ সচিবালয় (BPS)",
@@ -202,10 +253,10 @@ export const GOVT_JOB_CIRCULARS: GovtJobCircular[] = [
     postingAreaBn: "জাতীয় সংসদ ভবন ও সংসদ সচিবালয় কমপ্লেক্স, শেরেবাংলা নগর, ঢাকা",
     smsInstructionBn: "BPS <space> User_ID পাঠিয়ে দিন 16222 নম্বরে (টেলিটক)",
     sourceVerificationBn: "সংসদ সচিবালয় পোর্টাল bps.teletalk.com.bd ও parliament.gov.bd",
-    statusTextBn: "🔥 আজকের নতুন নিয়োগ (আবেদন শুরু ১২ নভেম্বর, শেষ ২ ডিসেম্বর)",
+    statusTextBn: "🟢 আবেদন চলমান (১২ নভেম্বর প্রকাশিত, শেষ ২ ডিসেম্বর)",
     isUrgent: false,
   },
-  // 2. Bangladesh Post Office (DGBPO) - 169 posts (Nov 12, 2026)
+  // 4. Bangladesh Post Office (DGBPO) - 169 posts (Nov 12, 2026)
   {
     id: "job-post-office-169",
     organizationBn: "ডাক অধিদপ্তর (বাংলাদেশ ডাক বিভাগ)",
@@ -226,10 +277,10 @@ export const GOVT_JOB_CIRCULARS: GovtJobCircular[] = [
     postingAreaBn: "ডাক ভবন ঢাকা ও দেশের সকল সার্কেল পোস্টমাস্টার জেনারেল কার্যালয়সমূহ",
     smsInstructionBn: "DGBPO <space> User_ID পাঠিয়ে দিন 16222 নম্বরে",
     sourceVerificationBn: "ডাক অধিদপ্তর অফিসিয়াল পোর্টাল dgbpo.teletalk.com.bd ও bdpost.gov.bd",
-    statusTextBn: "🔥 আজকের নতুন নিয়োগ (আবেদন চলছে, শেষ ১০ ডিসেম্বর)",
+    statusTextBn: "🟢 আবেদন চলমান (১২ নভেম্বর প্রকাশিত, শেষ ১০ ডিসেম্বর)",
     isUrgent: false,
   },
-  // 3. Department of Agricultural Marketing (DAM) - 97 posts (Nov 12, 2026)
+  // 5. Department of Agricultural Marketing (DAM) - 97 posts (Nov 12, 2026)
   {
     id: "job-dam-97",
     organizationBn: "কৃষি বিপণন অধিদপ্তর (DAM)",
@@ -250,10 +301,10 @@ export const GOVT_JOB_CIRCULARS: GovtJobCircular[] = [
     postingAreaBn: "কৃষি বিপণন অধিদপ্তর প্রধান কার্যালয় ও সংশ্লিষ্ট জেলা বিপণন কার্যালয়সমূহ",
     smsInstructionBn: "DAM <space> User_ID পাঠিয়ে দিন 16222 নম্বরে",
     sourceVerificationBn: "কৃষি বিপণন অধিদপ্তর পোর্টাল dam.teletalk.com.bd ও dam.gov.bd",
-    statusTextBn: "🔥 আজকের নতুন নিয়োগ (আবেদন চলছে, শেষ ১০ ডিসেম্বর)",
+    statusTextBn: "🟢 আবেদন চলমান (১২ নভেম্বর প্রকাশিত, শেষ ১০ ডিসেম্বর)",
     isUrgent: false,
   },
-  // 4. Bangladesh Fisheries Research Institute (BFRI) - 81 posts (Nov 12, 2026)
+  // 6. Bangladesh Fisheries Research Institute (BFRI) - 81 posts (Nov 12, 2026)
   {
     id: "job-fri-81",
     organizationBn: "বাংলাদেশ মৎস্য গবেষণা ইনস্টিটিউট (BFRI)",
@@ -274,10 +325,10 @@ export const GOVT_JOB_CIRCULARS: GovtJobCircular[] = [
     postingAreaBn: "ময়মনসিংহ প্রধান কার্যালয় ও সংশ্লিষ্ট আঞ্চলিক মৎস্য গবেষণা কেন্দ্রসমূহ",
     smsInstructionBn: "BFRI <space> User_ID পাঠিয়ে দিন 16222 নম্বরে",
     sourceVerificationBn: "মৎস্য গবেষণা ইনস্টিটিউট পোর্টাল fri.gov.bd ও bfri.teletalk.com.bd",
-    statusTextBn: "🔥 আজকের নতুন নিয়োগ (আবেদন চলছে, শেষ ১০ ডিসেম্বর)",
+    statusTextBn: "🟢 আবেদন চলমান (১২ নভেম্বর প্রকাশিত, শেষ ১০ ডিসেম্বর)",
     isUrgent: false,
   },
-  // 5. Saptahik Chakrir Khobor - 13 Nov 2026 Newspaper Summary
+  // 7. Saptahik Chakrir Khobor - 13 Nov 2026 Newspaper Summary
   {
     id: "job-saptahik-chakrir-khobor-13nov",
     organizationBn: "সাপ্তাহিক চাকরির খবর পত্রিকা (১৩ নভেম্বর ২০২৬)",
@@ -289,7 +340,7 @@ export const GOVT_JOB_CIRCULARS: GovtJobCircular[] = [
     educationQualificationBn: "জেএসসি, এসএসসি, এইচএসসি, ডিপ্লোমা ও স্নাতক/মাস্টার্স পাস (বিভিন্ন সরকারি অধিদপ্তর ও ব্যাংকে)",
     ageLimitBn: "১৮ থেকে ৩০/৩২ বছর",
     salaryGradeBn: "বিভিন্ন সরকারি গ্রেড ও পে-স্কেল",
-    startDate: "2026-11-12",
+    startDate: "2026-11-13",
     deadlineDate: "2026-12-15T23:59:00",
     applicationFeeTk: 100,
     applyUrl: "https://alljobs.teletalk.com.bd",
@@ -298,7 +349,7 @@ export const GOVT_JOB_CIRCULARS: GovtJobCircular[] = [
     postingAreaBn: "সমগ্র বাংলাদেশ (সকল জেলা)",
     smsInstructionBn: "পত্রিকায় উল্লেখিত সংশ্লিষ্ট টেলিটক কোড অনুযায়ী আবেদন করুন",
     sourceVerificationBn: "সাপ্তাহিক চাকরির খবর প্রকাশনা ও bdgovtnotice.com",
-    statusTextBn: "🔥 আজকের তাজা চাকরির খবর পত্রিকা (১৩ নভেম্বর)",
+    statusTextBn: "⚡ সাপ্তাহিক চাকরির খবর পত্রিকা (১৩ নভেম্বর প্রকাশিত)",
     isUrgent: false,
   },
   // 6. CAG - Comptroller and Auditor General - 347 posts (New Nov 2026 Mega Circular)
