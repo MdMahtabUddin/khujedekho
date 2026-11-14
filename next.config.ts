@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+      {
+        protocol: "https",
+        hostname: "d13mylkkj3ppm7.cloudfront.net",
+      },
+      {
+        protocol: "https",
+        hostname: "www.liveprice.live",
+      },
     ],
   },
   async headers() {

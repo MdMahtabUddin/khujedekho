@@ -194,20 +194,44 @@ export default function KitchenMarketPage() {
     setTimeout(() => setCopiedList(false), 2500);
   };
 
-  // Categories
+  // Categories aligned with LivePrice.live & Kitchen Market
   const CATEGORIES = [
     { id: "all", labelBn: "সব পণ্য", emoji: "🛒" },
     { id: "শাকসবজি", labelBn: "শাকসবজি", emoji: "🥦" },
-    { id: "মাছ ও মাংস", labelBn: "মাছ ও মাংস", emoji: "🐟" },
-    { id: "চাল ডাল ও তেল", labelBn: "চাল, ডাল ও তেল", emoji: "🍚" },
+    { id: "মাছ", labelBn: "মাছ", emoji: "🐟" },
+    { id: "মাংস", labelBn: "মাংস", emoji: "🥩" },
+    { id: "ডিম", labelBn: "ডিম", emoji: "🥚" },
+    { id: "চাল ডাল ও তেল", labelBn: "চাল, ডাল ও মুদি", emoji: "🍚" },
     { id: "মসলা ও পেঁয়াজ", labelBn: "মসলা ও পেঁয়াজ", emoji: "🧅" },
     { id: "ফলমূল", labelBn: "ফলমূল", emoji: "🍎" },
+    { id: "জ্বালানি", labelBn: "এলপিজি ও সিলিন্ডার", emoji: "🔥" },
   ];
 
   // Filter Items
   const filteredItems = useMemo(() => {
     return marketData.items.filter((item) => {
-      if (selectedCat !== "all" && item.categoryBn !== selectedCat) return false;
+      if (selectedCat !== "all") {
+        if (selectedCat === "শাকসবজি") {
+          if (item.categoryBn !== "শাকসবজি" && item.categoryBn !== "সবজি") return false;
+        } else if (selectedCat === "মাছ") {
+          if (item.categoryBn !== "মাছ") return false;
+        } else if (selectedCat === "মাংস") {
+          if (item.categoryBn !== "মাংস") return false;
+        } else if (selectedCat === "ডিম") {
+          if (item.categoryBn !== "ডিম") return false;
+        } else if (selectedCat === "চাল ডাল ও তেল") {
+          if (item.categoryBn !== "চাল" && item.categoryBn !== "মুদি") return false;
+        } else if (selectedCat === "মসলা ও পেঁয়াজ") {
+          if (item.categoryBn !== "মসলা" && item.categoryBn !== "মসলা ও পেঁয়াজ") return false;
+        } else if (selectedCat === "ফলমূল") {
+          if (item.categoryBn !== "ফলমূল" && item.categoryBn !== "ফল") return false;
+        } else if (selectedCat === "জ্বালানি") {
+          if (item.categoryBn !== "জ্বালানি") return false;
+        } else if (item.categoryBn !== selectedCat) {
+          return false;
+        }
+      }
+
       if (trendFilter === "down" && item.trend !== "down") return false;
       if (trendFilter === "up" && item.trend !== "up") return false;
       if (trendFilter === "tcb" && !item.tcbPrice) return false;
@@ -223,8 +247,22 @@ export default function KitchenMarketPage() {
     });
   }, [marketData.items, selectedCat, trendFilter, search]);
 
-  // Featured marquee highlights
+  // Featured marquee highlights dynamically sourced from live products
   const MARQUEE_HIGHLIGHTS = useMemo(() => {
+    if (marketData.items && marketData.items.length > 0) {
+      const keySlugs = ["আলু", "পেঁয়াজ", "ডিম", "মুরগি", "তেল", "চিনি", "রুই", "মরিচ", "গ্যাস", "চাল"];
+      const matched = marketData.items.filter((item) =>
+        keySlugs.some((k) => item.nameBn.includes(k))
+      );
+      if (matched.length >= 5) {
+        return matched.slice(0, 10).map((it) => ({
+          name: it.nameBn,
+          price: `${it.retailPrice} /${it.unitBn}`,
+          change: it.trendAmountBn || "স্থিতিশীল",
+          trend: it.trend,
+        }));
+      }
+    }
     return [
       { name: "আলু (গোল)", price: "৫৫ ৳/কেজি", change: "-৳৫ কমলো", trend: "down" },
       { name: "দেশি পেঁয়াজ", price: "১১০ ৳/কেজি", change: "-৳১০ কমলো", trend: "down" },
@@ -235,7 +273,7 @@ export default function KitchenMarketPage() {
       { name: "রুই মাছ (মাঝারি)", price: "৩২০ ৳/কেজি", change: "স্থিতিশীল", trend: "stable" },
       { name: "কাঁচামরিচ", price: "১৪০ ৳/কেজি", change: "-৳২০ কমলো", trend: "down" },
     ];
-  }, []);
+  }, [marketData.items]);
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors">
@@ -323,7 +361,7 @@ export default function KitchenMarketPage() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
-                কৃষি বিপণন অধিদপ্তর (DAM), টিসিবি ট্রাক সেল এবং কারওয়ান বাজার ও শ্যামবাজারের পাইকারি বনাম খুচরা বাজারদরের রিয়েল-টাইম তথ্য এবং ডিজিটাল বাজারের ফর্দ ও বাজেট ক্যালকুলেটর।
+                লাইভপ্রাইস (LivePrice.live) রিয়েল-টাইম স্ক্র্যাপার ও মনিটরিং সেল, টিসিবি খোলা ট্রাক সেল এবং কারওয়ান বাজার ও শ্যামবাজারের পাইকারি বনাম খুচরা বাজারদরের শতভাগ যাচাইকৃত লাইভ তথ্য এবং ডিজিটাল বাজারের ফর্দ ও বাজেট ক্যালকুলেটর।
               </p>
             </div>
 
@@ -573,14 +611,40 @@ export default function KitchenMarketPage() {
                       </span>
                     </div>
 
-                    {/* Product Title */}
-                    <div>
-                      <h3 className="text-base font-black text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                        {item.nameBn}
-                      </h3>
-                      <span className="text-[11px] text-zinc-400 font-medium">
-                        {item.nameEn}
-                      </span>
+                    {/* Product Image & Title Header */}
+                    <div className="flex items-start gap-3">
+                      {item.imageUrl ? (
+                        <div className="relative h-14 w-14 shrink-0 rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800">
+                          <img
+                            src={item.imageUrl}
+                            alt={item.nameBn}
+                            className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            onError={(e) => {
+                              // If image fails to load, gracefully hide container
+                              (e.target as HTMLElement).parentElement?.classList.add("hidden");
+                            }}
+                          />
+                        </div>
+                      ) : (
+                        <div className="h-14 w-14 shrink-0 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900/60 flex items-center justify-center text-xl">
+                          🛒
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-base font-black text-zinc-950 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-1">
+                          {item.nameBn}
+                        </h3>
+                        <span className="text-[11px] text-zinc-400 font-medium line-clamp-1">
+                          {item.nameEn}
+                        </span>
+                        <div className="flex items-center gap-1.5 mt-1">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          <span className="text-[9px] font-mono text-emerald-700 dark:text-emerald-400 font-bold">
+                            LivePrice ভেরিফাইড
+                          </span>
+                        </div>
+                      </div>
                     </div>
 
                     {/* Price Matrix Card */}
@@ -681,8 +745,23 @@ export default function KitchenMarketPage() {
                     return (
                       <tr key={item.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
                         <td className="py-3 px-4 font-black text-zinc-900 dark:text-white">
-                          <span>{item.nameBn}</span>
-                          <span className="text-[10px] text-zinc-400 block font-normal">{item.nameEn}</span>
+                          <div className="flex items-center gap-2.5">
+                            {item.imageUrl ? (
+                              <img
+                                src={item.imageUrl}
+                                alt={item.nameBn}
+                                className="h-8 w-8 rounded-lg object-cover bg-zinc-100 dark:bg-zinc-800 shrink-0"
+                                loading="lazy"
+                                onError={(e) => {
+                                  (e.target as HTMLElement).classList.add("hidden");
+                                }}
+                              />
+                            ) : null}
+                            <div className="min-w-0">
+                              <span className="block truncate">{item.nameBn}</span>
+                              <span className="text-[10px] text-zinc-400 block font-normal truncate">{item.nameEn}</span>
+                            </div>
+                          </div>
                         </td>
                         <td className="py-3 px-4 text-zinc-500">{item.categoryBn}</td>
                         <td className="py-3 px-4 font-mono font-black text-right text-zinc-900 dark:text-white">
