@@ -274,7 +274,8 @@ export default function GovOfficialMonitorHub() {
   // Compute real-time counts per stream type
   const counts = useMemo(() => {
     return {
-      all: streamItems.length,
+      // সব নিয়োগ: শুধুমাত্র চাকরির নিয়োগ সার্কুলার (নোটিশ ছাড়া)
+      all: streamItems.filter((i) => i.streamType === "job_circular").length,
       new_this_month: streamItems.filter(
         (i) => i.streamType === "job_circular" && (i.isNewlyPublished || (i.publishedISO && i.publishedISO.startsWith("2026-11")))
       ).length,
@@ -283,7 +284,10 @@ export default function GovOfficialMonitorHub() {
       admit_card: streamItems.filter((i) => i.streamType === "admit_card").length,
       result_viva: streamItems.filter((i) => i.streamType === "result_viva").length,
       deadline: streamItems.filter(
-        (i) => i.streamType === "deadline" || (i.daysRemaining !== undefined && i.daysRemaining <= 5)
+        (i) =>
+          (i.streamType === "job_circular" || i.streamType === "deadline") &&
+          i.daysRemaining !== undefined &&
+          i.daysRemaining <= 5
       ).length,
       official_notice: streamItems.filter((i) => i.streamType === "official_notice").length,
     };
@@ -298,17 +302,22 @@ export default function GovOfficialMonitorHub() {
     const q = searchQuery.toLowerCase().trim();
     const list = streamItems.filter((item) => {
       let matchType = true;
-      if (activeStreamFilter !== "all") {
-        if (activeStreamFilter === "new_this_month") {
-          matchType =
-            item.streamType === "job_circular" &&
-            (Boolean(item.isNewlyPublished) || Boolean(item.publishedISO && item.publishedISO.startsWith("2026-11")));
-        } else if (activeStreamFilter === "deadline") {
-          matchType =
-            item.streamType === "deadline" || (item.daysRemaining !== undefined && item.daysRemaining <= 5);
-        } else {
-          matchType = item.streamType === activeStreamFilter;
-        }
+      if (activeStreamFilter === "all") {
+        // "সব নিয়োগ": নোটিশ থাকবে না, শুধুমাত্র চাকরির নিয়োগ সার্কুলার (job circular) থাকবে
+        matchType = item.streamType === "job_circular";
+      } else if (activeStreamFilter === "new_this_month") {
+        matchType =
+          item.streamType === "job_circular" &&
+          (Boolean(item.isNewlyPublished) || Boolean(item.publishedISO && item.publishedISO.startsWith("2026-11")));
+      } else if (activeStreamFilter === "deadline") {
+        matchType =
+          (item.streamType === "job_circular" || item.streamType === "deadline") &&
+          item.daysRemaining !== undefined &&
+          item.daysRemaining <= 5;
+      } else if (activeStreamFilter === "official_notice") {
+        matchType = item.streamType === "official_notice";
+      } else {
+        matchType = item.streamType === activeStreamFilter;
       }
 
       const matchSource =
@@ -565,55 +574,11 @@ export default function GovOfficialMonitorHub() {
   return (
     <div className="space-y-5">
       {/* ===================================================================== */}
-      {/* 0. LIVE STREAM SCROLLING TICKER: NEW CIRCULARS, DEADLINES, EXAMS, RESULTS & ADMIT CARDS */}
-      {/* ===================================================================== */}
-      <section className="rounded-2xl border border-emerald-900/40 dark:border-emerald-800/60 bg-gradient-to-r from-emerald-950 via-slate-950 to-zinc-950 text-white text-[11px] overflow-hidden py-2 shadow-md relative">
-        <div className="px-3 sm:px-4 flex items-center gap-3">
-          <div className="flex items-center gap-2 shrink-0 bg-emerald-900/90 border border-emerald-700/60 rounded-xl px-2.5 py-1 shadow-xs">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
-            <span className="font-black text-white uppercase tracking-wider text-[10px] whitespace-nowrap">
-              লাইভ রাডার
-            </span>
-            <span className="text-emerald-500 hidden sm:inline">•</span>
-            <span className="text-emerald-200 font-bold hidden md:inline whitespace-nowrap text-[11px]">
-              নিয়োগ • ডেডলাইন • পরীক্ষা • ফলাফল • প্রবেশপত্র
-            </span>
-          </div>
-
-          <div className="overflow-hidden flex-1 relative">
-            <div className="animate-live-ticker flex items-center gap-3 whitespace-nowrap text-xs font-semibold py-0.5">
-              {[...govTickerItems, ...govTickerItems].map((item, idx) => (
-                <button
-                  key={`${item.id}-${idx}`}
-                  type="button"
-                  onClick={() => {
-                    setActiveStreamFilter(item.categoryType);
-                  }}
-                  className="flex items-center gap-2 shrink-0 px-3 py-1 rounded-xl bg-zinc-900/90 hover:bg-zinc-800/90 border border-zinc-800 hover:border-emerald-500/60 transition-all cursor-pointer shadow-2xs group text-left"
-                >
-                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-md ${item.tagColor}`}>
-                    {item.tagBn}
-                  </span>
-                  <span className="text-zinc-100 font-bold group-hover:text-emerald-300 transition-colors">
-                    {item.titleBn}
-                  </span>
-                  <span className="text-zinc-600">•</span>
-                  <span className="text-emerald-400 font-medium text-[11px]">
-                    {item.highlightBn}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* 1. OFFICIAL GOVT SOURCE PORTALS FILTER & LIVE SYNC BAR                */}
+      {/* 1. OFFICIAL GOVT SOURCE PORTALS & LIVE SYNC BAR                       */}
       {/* ===================================================================== */}
       <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs overflow-hidden">
-        {/* Source Filter Action Strip */}
-        <div className="px-4 py-2.5 sm:px-5 bg-zinc-50/70 dark:bg-zinc-850/70 border-b border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+        {/* Source Action Strip */}
+        <div className={`px-4 py-2.5 sm:px-5 bg-zinc-50/70 dark:bg-zinc-850/70 flex flex-wrap items-center justify-between gap-3 ${showSourcesDrawer ? "border-b border-zinc-100 dark:border-zinc-800" : ""}`}>
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
@@ -647,55 +612,6 @@ export default function GovOfficialMonitorHub() {
               <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "লাইভ রিফ্রেশ"}</span>
             </button>
           </div>
-        </div>
-
-        {/* Live Connected Official Portals Quick Filter Bar */}
-        <div className="px-4 py-2.5 sm:px-5 flex items-center gap-2 overflow-x-auto scrollbar-none">
-          <span className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 shrink-0 flex items-center gap-1.5 pr-1">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span>সোর্স ফিল্টার:</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => setSelectedSourceDomain("all")}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-              selectedSourceDomain === "all"
-                ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200"
-            }`}
-          >
-            সকল সরকারি সোর্স (১৮)
-          </button>
-          {[
-            { domain: "bdgovtnotice.com", label: "bdgovtnotice.com (লাইভ নোটিশ)" },
-            { domain: "teletalk.com.bd", label: "alljobs.teletalk.com.bd" },
-            { domain: "bpsc.gov.bd", label: "bpsc.gov.bd (বিপিএসসি)" },
-            { domain: "dpe.gov.bd", label: "dpe.gov.bd (প্রাথমিক)" },
-            { domain: "dshe.gov.bd", label: "dshe.gov.bd (মাউশি)" },
-            { domain: "educationboardresults", label: "educationboardresults.gov.bd" },
-            { domain: "du.ac.bd", label: "পাবলিক বিশ্ববিদ্যালয় ভর্তি" },
-            { domain: "cabinet.gov.bd", label: "cabinet.gov.bd" },
-            { domain: "eprocure.gov.bd", label: "eprocure.gov.bd (ই-জিপি)" },
-            { domain: "bmet.gov.bd", label: "bmet.gov.bd (বিএমইটি)" },
-            { domain: "dss.gov.bd", label: "dss.gov.bd (সমাজসেবা)" },
-            { domain: "nbr.gov.bd", label: "nbr.gov.bd (এনবিআর)" },
-            { domain: "dpp.gov.bd", label: "dpp.gov.bd (সরকারি গেজেট)" },
-          ].map((s) => (
-            <button
-              key={s.domain}
-              type="button"
-              onClick={() =>
-                setSelectedSourceDomain(selectedSourceDomain === s.domain ? "all" : s.domain)
-              }
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-                selectedSourceDomain === s.domain
-                  ? "bg-emerald-600 text-white shadow-2xs"
-                  : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-emerald-50 dark:hover:bg-zinc-700"
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
         </div>
 
         {/* Collapsible Full 18 Official Data Sources Directory */}
