@@ -223,9 +223,30 @@ export function Footer() {
         </div>
 
         {/* ========================================================================= */}
-        {/* 4. SUB-FOOTER BAR                                                         */}
+        {/* 4. OFFICIAL POLICY & ADSENSE COMPLIANCE LINKS                             */}
         {/* ========================================================================= */}
-        <div className="mt-4 pt-4 border-t border-zinc-800/60 flex items-center justify-center text-xs text-zinc-500 text-center">
+        <div className="mt-4 pt-3 border-t border-zinc-800/50 flex items-center justify-center gap-3 sm:gap-6 flex-wrap text-xs text-zinc-400 font-medium">
+          <Link href="/about" className="hover:text-emerald-400 transition-colors">
+            আমাদের সম্পর্কে
+          </Link>
+          <span className="text-zinc-700">•</span>
+          <Link href="/contact" className="hover:text-emerald-400 transition-colors">
+            যোগাযোগ ও ফিডব্যাক
+          </Link>
+          <span className="text-zinc-700">•</span>
+          <Link href="/privacy-policy" className="hover:text-emerald-400 transition-colors">
+            গোপনীয়তা নীতিমালা (Privacy Policy)
+          </Link>
+          <span className="text-zinc-700">•</span>
+          <Link href="/terms" className="hover:text-emerald-400 transition-colors">
+            ব্যবহারের শর্তাবলী (Terms)
+          </Link>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* 5. SUB-FOOTER BAR                                                         */}
+        {/* ========================================================================= */}
+        <div className="mt-3 pt-3 border-t border-zinc-800/60 flex items-center justify-center text-xs text-zinc-500 text-center">
           <div className="flex items-center justify-center gap-1.5 flex-wrap">
             <span>© 2026 KhujeDekho (খুঁজে দেখো)</span>
             <span>•</span>
