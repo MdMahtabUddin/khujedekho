@@ -667,6 +667,7 @@ export default function GovOfficialMonitorHub() {
             সকল সরকারি সোর্স (১৮)
           </button>
           {[
+            { domain: "bdgovtnotice.com", label: "bdgovtnotice.com (লাইভ নোটিশ)" },
             { domain: "teletalk.com.bd", label: "alljobs.teletalk.com.bd" },
             { domain: "bpsc.gov.bd", label: "bpsc.gov.bd (বিপিএসসি)" },
             { domain: "dpe.gov.bd", label: "dpe.gov.bd (প্রাথমিক)" },
@@ -780,101 +781,243 @@ export default function GovOfficialMonitorHub() {
       </div>
 
       {/* ===================================================================== */}
-      {/* 2. SEARCH & CONTROLS TOOLBAR                                          */}
+      {/* 2. USER REQUESTED PILL CAPSULE STREAM FILTER & CONTROLS TOOLBAR       */}
       {/* ===================================================================== */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 sm:p-4 shadow-xs space-y-3">
-        {/* Search Input, Sort Order & Layout Toggle */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          {/* Search Input */}
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="প্রতিষ্ঠান, পদবী, পরীক্ষা বা ডোমেইন খুঁজুন..."
-              className="w-full pl-9 pr-8 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-emerald-500"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-zinc-600 cursor-pointer"
+      <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 sm:p-4 shadow-xs space-y-3.5">
+        {/* Row 1: Pill Capsule Filter Tabs Bar (Exact Design from User Screenshot) */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="bg-zinc-100/90 dark:bg-zinc-800/90 p-1 sm:p-1.5 rounded-full border border-zinc-200/90 dark:border-zinc-700/80 inline-flex items-center gap-1 shadow-2xs overflow-x-auto scrollbar-none max-w-full">
+            {/* 1. সব নিয়োগ (All) */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStreamFilter("all");
+                setSortBy("newest");
+              }}
+              title="সকল সরকারি নিয়োগ, পরীক্ষা ও নোটিশ"
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                activeStreamFilter === "all" && sortBy !== "vacancies_desc"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
+              }`}
+            >
+              <span>🌐 সব নিয়োগ</span>
+              <span
+                className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
+                  activeStreamFilter === "all" && sortBy !== "vacancies_desc"
+                    ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
+                    : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
+                }`}
               >
-                ✕
-              </button>
-            )}
-          </div>
+                {toBnDigit(counts.all)}
+              </span>
+            </button>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {/* Sort Toggle */}
-            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs">
-              <button
-                type="button"
-                onClick={() => setSortBy("newest")}
-                title="সদ্য প্রকাশিত বিজ্ঞপ্তি আগে"
-                className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                  sortBy === "newest"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+            {/* 2. সদ্য প্রকাশিত (Newest) */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStreamFilter("new_this_month");
+                setSortBy("newest");
+              }}
+              title="আজ ও সাম্প্রতিককালে প্রকাশিত নতুন সার্কুলার"
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                activeStreamFilter === "new_this_month"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
+              }`}
+            >
+              <span>📅 সদ্য প্রকাশিত</span>
+              <span
+                className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
+                  activeStreamFilter === "new_this_month"
+                    ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
+                    : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
-                📅 সদ্য প্রকাশিত
-              </button>
-              <button
-                type="button"
-                onClick={() => setSortBy("deadline_asc")}
-                title="দ্রুত ডেডলাইন শেষ হবে এমন সার্কুলার আগে"
-                className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                  sortBy === "deadline_asc"
-                    ? "bg-white dark:bg-zinc-900 text-rose-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+                {toBnDigit(counts.new_this_month)}
+              </span>
+            </button>
+
+            {/* 3. দ্রুত শেষ (Ending soon) */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStreamFilter("deadline");
+                setSortBy("deadline_asc");
+              }}
+              title="যেসকল নিয়োগের ডেডলাইন ৫ দিন বা তার কম বাকি"
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                activeStreamFilter === "deadline"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
+              }`}
+            >
+              <span>⏳ দ্রুত শেষ</span>
+              <span
+                className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
+                  activeStreamFilter === "deadline"
+                    ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                    : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
-                ⏳ দ্রুত শেষ
-              </button>
-              <button
-                type="button"
-                onClick={() => setSortBy("vacancies_desc")}
-                title="সর্বোচ্চ পদসংখ্যা আগে"
-                className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                {toBnDigit(counts.deadline)}
+              </span>
+            </button>
+
+            {/* 4. পরীক্ষার তারিখ (Exam Dates) */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStreamFilter("exam_date");
+                setSortBy("newest");
+              }}
+              title="সকল মন্ত্রণালয় ও অধিদপ্তরের লিখিত/এমসিকিউ পরীক্ষার সময়সূচি"
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                activeStreamFilter === "exam_date"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
+              }`}
+            >
+              <span>📝 পরীক্ষার তারিখ</span>
+              <span
+                className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
+                  activeStreamFilter === "exam_date"
+                    ? "bg-blue-500/15 text-blue-700 dark:text-blue-300"
+                    : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
+                }`}
+              >
+                {toBnDigit(counts.exam_date)}
+              </span>
+            </button>
+
+            {/* 5. অ্যাডমিট কার্ড প্রকাশ (Admit Publish) */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStreamFilter("admit_card");
+                setSortBy("newest");
+              }}
+              title="প্রবেশপত্র ডাউনলোড নোটিশ ও লিংক"
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                activeStreamFilter === "admit_card"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
+              }`}
+            >
+              <span>🎟️ অ্যাডমিট প্রকাশ</span>
+              <span
+                className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
+                  activeStreamFilter === "admit_card"
+                    ? "bg-purple-500/15 text-purple-700 dark:text-purple-300"
+                    : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
+                }`}
+              >
+                {toBnDigit(counts.admit_card)}
+              </span>
+            </button>
+
+            {/* 6. নোটিশ বোর্ড (Notice Board) */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStreamFilter("official_notice");
+                setSortBy("newest");
+              }}
+              title="সকল সরকারি প্রজ্ঞাপন, গেজেট ও নোটিশ"
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                activeStreamFilter === "official_notice"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
+              }`}
+            >
+              <span>📢 নোটিশ বোর্ড</span>
+              <span
+                className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
+                  activeStreamFilter === "official_notice"
+                    ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                    : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
+                }`}
+              >
+                {toBnDigit(counts.official_notice)}
+              </span>
+            </button>
+
+            {/* 7. পদসংখ্যা (Vacancies sort) */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveStreamFilter("all");
+                setSortBy("vacancies_desc");
+              }}
+              title="সর্বোচ্চ শূন্যপদের সার্কুলারগুলো আগে দেখুন"
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                sortBy === "vacancies_desc"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
+              }`}
+            >
+              <span>👥 পদসংখ্যা</span>
+              <span
+                className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                   sortBy === "vacancies_desc"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+                    ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
+                    : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
-                👥 পদসংখ্যা
-              </button>
-            </div>
-
-            {/* Grid vs Table View Switcher */}
-            <div className="flex items-center bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl border border-zinc-200 dark:border-zinc-700 shrink-0">
-              <button
-                type="button"
-                onClick={() => setLayoutMode("grid")}
-                title="কার্ড ভিউ (Card View)"
-                className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  layoutMode === "grid"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-500 hover:text-zinc-800"
-                }`}
-              >
-                <LayoutGrid className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setLayoutMode("table")}
-                title="কম্প্যাক্ট টেবিল ভিউ (Table View)"
-                className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  layoutMode === "table"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-500 hover:text-zinc-800"
-                }`}
-              >
-                <List className="h-4 w-4" />
-              </button>
-            </div>
+                {toBnDigit(totalVacancies)}টি
+              </span>
+            </button>
           </div>
+
+          {/* Grid vs Table View Switcher */}
+          <div className="flex items-center bg-zinc-100 dark:bg-zinc-800 p-1 rounded-full border border-zinc-200 dark:border-zinc-700 shrink-0 self-end lg:self-auto">
+            <button
+              type="button"
+              onClick={() => setLayoutMode("grid")}
+              title="কার্ড ভিউ (Card View)"
+              className={`p-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                layoutMode === "grid"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 shadow-2xs"
+                  : "text-zinc-500 hover:text-zinc-800"
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setLayoutMode("table")}
+              title="কম্প্যাক্ট টেবিল ভিউ (Table View)"
+              className={`p-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                layoutMode === "table"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 shadow-2xs"
+                  : "text-zinc-500 hover:text-zinc-800"
+              }`}
+            >
+              <List className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Row 2: Search Input Bar */}
+        <div className="relative">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="প্রতিষ্ঠান, পদবী, পরীক্ষা বা bdgovtnotice খুঁজুন..."
+            className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-teal-500 transition-colors"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-zinc-600 cursor-pointer"
+            >
+              ✕
+            </button>
+          )}
         </div>
 
         {/* Quick Helper Bar: Teletalk SMS Guide Toggle & Active Filter Indicator */}
