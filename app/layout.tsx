@@ -1,6 +1,5 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { ThemeAndLayoutProvider } from "@/components/ThemeAndLayoutContext";
@@ -20,30 +19,30 @@ import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { BondhuChatbot } from "@/components/BondhuChatbot";
 import MaintenanceWarningModal from "@/components/MaintenanceWarningModal";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Resilient font definitions compatible with all environments (offline/proxy/production)
+const geistSans = { variable: "font-sans" };
+const geistMono = { variable: "font-mono" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://khujedekho.vercel.app"),
   title: {
-    default: "KhujeDekho (খুঁজে দেখো) | বাংলাদেশের ১ নম্বর লাইভ বাস রুট, মেট্রো, ট্রেন, কাঁচাবাজার ও নাগরিক সেবা ডিরেক্টরি",
+    default: "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ বাস রুট, মেট্রো, ট্রেন, কাঁচাবাজার ও নাগরিক সেবা",
     template: "%s | KhujeDekho (খুঁজে দেখো)",
   },
   description:
     "KhujeDekho (খুঁজে দেখো) — সঠিক সময়ে সঠিক ঠিকানায়। ঢাকা সিটি ও আন্তঃজেলা বাস রুট ও লাইভ ভাড়া, মেট্রোরেল (MRT-6) সময়সূচী, বাংলাদেশ রেলওয়ে ট্রেনের টিকিট ও শিডিউল, সদরঘাট লঞ্চ ও কেবিন ভাড়া, ফেরিঘাট লাইভ কিউ, কারওয়ান বাজার কাঁচাবাজার দরদাম, সরকারি চাকরির সার্কুলার, বিশ্ববিদ্যালয় ভর্তি, টিসিবি ট্রাক সেল এবং জরুরি নাগরিক সেবার ১ নম্বর সুপার-অ্যাপ।",
   keywords: [
-    "KhujeDekho",
-    "খুঁজে দেখো",
     "khujedekho",
     "khuje dekho",
-    "khujedekho vercel app",
+    "KhujeDekho",
+    "Khuje Dekho",
+    "খুঁজে দেখো",
+    "খুজে দেখো",
+    "খুজেদেখো",
+    "খুঁজেদেখো",
+    "khujedekho.vercel.app",
+    "khujedekho bd",
+    "khujedekho app",
     "kholaache",
     "সঠিক সময়ে সঠিক ঠিকানায়",
     "পাবলিক বিশ্ববিদ্যালয় ভর্তি ২০২৬",
@@ -171,11 +170,11 @@ export const metadata: Metadata = {
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
   },
   openGraph: {
-    title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
+    title: "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ ট্রানজিট ও নাগরিক সেবা",
     description:
-      "লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল ও মার্কেট ছুটির তালিকা — সঠিক সময়ে সঠিক ঠিকানায়।",
+      "খুঁজে দেখো (KhujeDekho) — লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল, কাঁচাবাজার ও মার্কেট ছুটির তালিকা — সঠিক সময়ে সঠিক ঠিকানায়।",
     url: "https://khujedekho.vercel.app",
-    siteName: "KhujeDekho (খুঁজে দেখো)",
+    siteName: "KhujeDekho",
     locale: "bn_BD",
     alternateLocale: ["en_US"],
     type: "website",
@@ -184,15 +183,15 @@ export const metadata: Metadata = {
         url: "/logo-app-icon.jpg",
         width: 1200,
         height: 1200,
-        alt: "KhujeDekho - সঠিক সময়ে সঠিক ঠিকানায়",
+        alt: "KhujeDekho - খুঁজে দেখো",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "KhujeDekho (খুঁজে দেখো) | সঠিক সময়ে সঠিক ঠিকানায়",
+    title: "KhujeDekho (খুঁজে দেখো) - সঠিক সময়ে সঠিক ঠিকানায়",
     description:
-      "লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল ও মার্কেট ছুটির তালিকা — সঠিক সময়ে সঠিক ঠিকানায়।",
+      "খুঁজে দেখো (KhujeDekho) — লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল ও কাঁচাবাজার দরদাম।",
     images: ["/logo-app-icon.jpg"],
   },
 };
@@ -215,9 +214,22 @@ const jsonLdWebSite = {
       "@id": "https://khujedekho.vercel.app/#website",
       "url": "https://khujedekho.vercel.app/",
       "name": "KhujeDekho",
-      "alternateName": ["খুঁজে দেখো", "Khuje Dekho Bangladesh", "KhujeDekho BD", "khujedekho.vercel.app"],
-      "description": "বাংলাদেশের ১ নম্বর সঠিক সময়ে সঠিক ঠিকানায় গণপরিবহন, জরুরি সেবা, পাইকারি বাজার ও নাগরিক ইউটিলিটি ডিরেক্টরি সুপার-অ্যাপ।",
+      "alternateName": [
+        "খুঁজে দেখো",
+        "khujedekho",
+        "khuje dekho",
+        "খুজে দেখো",
+        "খুজেদেখো",
+        "খুঁজেদেখো",
+        "Khuje Dekho Bangladesh",
+        "KhujeDekho BD",
+        "khujedekho.vercel.app"
+      ],
+      "description": "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর সঠিক সময়ে সঠিক ঠিকানায় গণপরিবহন, জরুরি সেবা, পাইকারি বাজার ও নাগরিক ইউটিলিটি ডিরেক্টরি সুপার-অ্যাপ।",
       "inLanguage": ["bn-BD", "en-US"],
+      "publisher": {
+        "@id": "https://khujedekho.vercel.app/#organization"
+      },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
@@ -327,10 +339,23 @@ const jsonLdWebSite = {
       "@type": "Organization",
       "@id": "https://khujedekho.vercel.app/#organization",
       "name": "KhujeDekho",
-      "alternateName": "খুঁজে দেখো",
+      "legalName": "KhujeDekho",
+      "alternateName": [
+        "খুঁজে দেখো",
+        "khujedekho",
+        "khuje dekho",
+        "খুজে দেখো",
+        "খুজেদেখো",
+        "খুঁজেদেখো",
+        "khujedekho.vercel.app"
+      ],
       "url": "https://khujedekho.vercel.app/",
       "logo": "https://khujedekho.vercel.app/logo-app-icon.jpg",
       "image": "https://khujedekho.vercel.app/logo-app-icon.jpg",
+      "description": "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর গণপরিবহন, জরুরি সেবা, পাইকারি বাজার ও নাগরিক ইউটিলিটি ডিরেক্টরি সুপার-অ্যাপ।",
+      "sameAs": [
+        "https://khujedekho.vercel.app"
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+880-999",
