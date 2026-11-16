@@ -1,502 +1,574 @@
-// components/DailyMarketAndCivicTools.tsx - Hourly Live Gold, Remittance, Fair Market Prices & Civic Calculators Hub
+// components/DailyMarketAndCivicTools.tsx - International Standard Live Commodity & Kitchen Produce Market Hub
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
-  ShoppingBag,
-  ExternalLink,
-  MapPin,
-  ArrowRight,
+  ShoppingCart,
   TrendingDown,
   TrendingUp,
+  Minus,
+  Search,
   RefreshCw,
   Clock,
+  ArrowRight,
+  Sparkles,
+  Truck,
+  ExternalLink,
+  ShieldCheck,
+  Tag,
+  CheckCircle2,
+  Store,
+  LayoutGrid,
+  List,
 } from "lucide-react";
-import {
-  FAIR_KITCHEN_MARKET_DATA,
-  PUBLIC_FACILITIES_DATA,
-} from "@/lib/healthcarePricingData";
-import {
-  BAJUS_GOLD_SILVER_RATES,
-  BANGLADESH_FOREX_RATES,
-  BajusMetalRate,
-  CurrencyRate,
-} from "@/lib/forexRatesData";
+import { DAILY_KITCHEN_MARKET, KitchenMarketItem } from "@/lib/extraCivicData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
 export function DailyMarketAndCivicTools() {
-  const [activeCivicFilter, setActiveCivicFilter] = useState<string>("all");
-  const [bajaarItems, setBajaarItems] = useState<any[]>(FAIR_KITCHEN_MARKET_DATA);
-  const [bajaarDateBn, setBajaarDateBn] = useState<string>("");
-  const [isLiveBajaar, setIsLiveBajaar] = useState<boolean>(false);
-
-  // Live Gold & Remittance State (auto-synced hourly & every 60s from /api/forex)
-  const [goldRates, setGoldRates] = useState<BajusMetalRate[]>(BAJUS_GOLD_SILVER_RATES);
-  const [forexRates, setForexRates] = useState<CurrencyRate[]>(BANGLADESH_FOREX_RATES);
+  const [items, setItems] = useState<KitchenMarketItem[]>(DAILY_KITCHEN_MARKET);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [sortBy, setSortBy] = useState<"trend_down" | "tcb" | "price_asc" | "price_desc">("trend_down");
+  const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [sessionTimeBn, setSessionTimeBn] = useState<string>("আজকের লাইভ সেশন");
   const [hourlySessionBn, setHourlySessionBn] = useState<string>("প্রতি ঘণ্টায় লাইভ আপডেট");
-  const [forexTimeBn, setForexTimeBn] = useState<string>("");
-  const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
-  const loadAllLiveTelemetry = useCallback(async () => {
+  // Load real-time scraped commodity data from /api/bajaar
+  const fetchLiveBajaar = useCallback(async () => {
     setIsSyncing(true);
     try {
-      const [bajaarRes, forexRes] = await Promise.allSettled([
-        fetch("/api/bajaar", { cache: "no-store" }),
-        fetch("/api/forex", { cache: "no-store" }),
-      ]);
-
-      if (bajaarRes.status === "fulfilled" && bajaarRes.value.ok) {
-        const data = await bajaarRes.value.json();
-        if (data.items && data.items.length > 0) {
-          const previewItems = data.items.slice(0, 6).map((item: any) => ({
-            id: item.id,
-            nameBn: item.nameBn,
-            unitBn: item.unitBn,
-            fairPriceBn: item.tcbPrice || item.todayPriceBn || item.retailPrice,
-            generalMarketPriceBn: item.prevPriceBn || item.retailPrice || `৳${toBnDigit(item.retailPriceNum || 60)}`,
-            changeSummaryBn:
-              item.changeLabelBn ||
-              item.trendAmountBn ||
-              (item.trend === "down" ? "দাম কমেছে" : "বাজারদর"),
-            trend: item.trend,
-          }));
-          setBajaarItems(previewItems);
-          setBajaarDateBn(data.hourlySessionBn || data.displayDateBn);
-          setIsLiveBajaar(true);
-        }
-      }
-
-      if (forexRes.status === "fulfilled" && forexRes.value.ok) {
-        const fData = await forexRes.value.json();
-        if (fData.success) {
-          if (Array.isArray(fData.goldRates) && fData.goldRates.length > 0) {
-            setGoldRates(fData.goldRates);
-          }
-          if (Array.isArray(fData.currencies) && fData.currencies.length > 0) {
-            setForexRates(fData.currencies);
-          }
-          if (fData.hourlySessionBn) setHourlySessionBn(fData.hourlySessionBn);
-          if (fData.displayTimeBn) setForexTimeBn(fData.displayTimeBn);
+      const res = await fetch("/api/bajaar?_t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.items && Array.isArray(data.items) && data.items.length > 0) {
+          setItems(data.items);
+          if (data.displayDateBn) setSessionTimeBn(data.displayDateBn);
+          if (data.hourlySessionBn) setHourlySessionBn(data.hourlySessionBn);
         }
       }
     } catch (err) {
-      console.warn("Failed to load real-time market & forex telemetry:", err);
+      console.warn("Failed to fetch /api/bajaar telemetry:", err);
     } finally {
       setIsSyncing(false);
     }
   }, []);
 
   useEffect(() => {
-    loadAllLiveTelemetry();
-    const timer = setInterval(loadAllLiveTelemetry, 60 * 1000); // Auto-sync every 60 seconds
-    return () => clearInterval(timer);
-  }, [loadAllLiveTelemetry]);
+    fetchLiveBajaar();
+    const interval = setInterval(fetchLiveBajaar, 60 * 1000); // 60s live auto-refresh
+    return () => clearInterval(interval);
+  }, [fetchLiveBajaar]);
 
-  const filteredFacilities =
-    activeCivicFilter === "all"
-      ? PUBLIC_FACILITIES_DATA
-      : PUBLIC_FACILITIES_DATA.filter((f) => f.category === activeCivicFilter);
+  // Market Metrics
+  const downCount = useMemo(() => items.filter((i) => i.trend === "down").length, [items]);
+  const upCount = useMemo(() => items.filter((i) => i.trend === "up").length, [items]);
+  const tcbCount = useMemo(() => items.filter((i) => Boolean(i.tcbPrice)).length, [items]);
+  const stableCount = useMemo(() => items.filter((i) => i.trend === "stable").length, [items]);
+
+  // Categories with counts
+  const categories = useMemo(() => [
+    { id: "all", labelBn: "🌐 সব পণ্য", count: items.length },
+    { id: "শাকসবজি", labelBn: "🥬 শাকসবজি", count: items.filter((i) => i.categoryBn === "শাকসবজি").length },
+    { id: "মসলা", labelBn: "🧅 পেঁয়াজ ও মসলা", count: items.filter((i) => i.categoryBn === "মসলা").length },
+    { id: "চাল", labelBn: "🍚 চাল ও খাদ্যশস্য", count: items.filter((i) => i.categoryBn === "চাল").length },
+    { id: "ডিম", labelBn: "🥚 ডিম ও পোল্ট্রি", count: items.filter((i) => i.categoryBn === "ডিম").length },
+    { id: "মাংস", labelBn: "🥩 মাংস", count: items.filter((i) => i.categoryBn === "মাংস").length },
+    { id: "মাছ", labelBn: "🐟 মাছ", count: items.filter((i) => i.categoryBn === "মাছ").length },
+    { id: "মুদি", labelBn: "🛢️ তেল, চিনি ও ডাল", count: items.filter((i) => i.categoryBn === "মুদি").length },
+    { id: "tcb", labelBn: "🚚 টিসিবি সাশ্রয়ী পণ্য", count: tcbCount },
+  ], [items, tcbCount]);
+
+  // Filtered and Sorted list
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    let list = items.filter((item) => {
+      let matchCat = true;
+      if (selectedCategory === "tcb") {
+        matchCat = Boolean(item.tcbPrice);
+      } else if (selectedCategory !== "all") {
+        matchCat = item.categoryBn === selectedCategory;
+      }
+
+      const matchQuery =
+        !q ||
+        item.nameBn.toLowerCase().includes(q) ||
+        item.nameEn.toLowerCase().includes(q) ||
+        (item.categoryBn && item.categoryBn.toLowerCase().includes(q));
+
+      return matchCat && matchQuery;
+    });
+
+    if (sortBy === "trend_down") {
+      // Prioritize price drop items first, then stable, then up
+      return [...list].sort((a, b) => {
+        const order = { down: 0, stable: 1, up: 2 };
+        return (order[a.trend] ?? 1) - (order[b.trend] ?? 1);
+      });
+    } else if (sortBy === "tcb") {
+      return [...list].sort((a, b) => (b.tcbPrice ? 1 : 0) - (a.tcbPrice ? 1 : 0));
+    } else if (sortBy === "price_asc") {
+      return [...list].sort((a, b) => a.retailPriceNum - b.retailPriceNum);
+    } else if (sortBy === "price_desc") {
+      return [...list].sort((a, b) => b.retailPriceNum - a.retailPriceNum);
+    }
+    return list;
+  }, [items, selectedCategory, searchQuery, sortBy]);
 
   return (
-    <div className="space-y-6">
-      {/* 1. Live Gold (BAJUS), Remittance (+2.5%) & Land Calculator Hub (Prominent Top Row) */}
-      <div className="rounded-3xl border border-amber-300/80 dark:border-amber-900/60 bg-gradient-to-br from-amber-50/60 via-white to-emerald-50/40 dark:from-amber-950/20 dark:via-zinc-900 dark:to-emerald-950/15 p-5 sm:p-6 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/70 dark:border-zinc-800 pb-3">
-          <div className="flex items-center gap-2.5">
-            <span className="p-2.5 rounded-2xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 text-lg">
-              🥇
-            </span>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
-                  স্বর্ণের লাইভ বাজারদর (BAJUS), প্রবাসী রেমিট্যান্স ও জমির হিসাব হাব
-                </h3>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-2.5 py-0.5 text-[10px] font-black text-emerald-700 dark:text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
-                  <span>{hourlySessionBn}</span>
-                </span>
-                {forexTimeBn && (
-                  <span className="text-[10px] font-bold text-zinc-500 flex items-center gap-1">
-                    <Clock className="h-3 w-3 text-emerald-600" />
-                    <span>{forexTimeBn}</span>
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-zinc-500">
-                সোনার ভরি দর ও প্রবাসী রেমিট্যান্সে আজ কত টাকা বাড়লো বা কমলো তার ঘণ্টাভিত্তিক লাইভ আপডেট
-              </p>
+    <div className="space-y-5">
+      {/* ========================================================================= */}
+      {/* 1. EXECUTIVE INTERNATIONAL STANDARD HEADER BAR                           */}
+      {/* ========================================================================= */}
+      <div className="rounded-3xl border border-emerald-500/30 dark:border-emerald-800/40 bg-gradient-to-br from-emerald-950/80 via-zinc-900 to-zinc-950 p-5 sm:p-6 text-white shadow-lg space-y-4 relative overflow-hidden">
+        {/* Glow accent */}
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-56 h-56 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="p-2 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400">
+                <ShoppingCart className="h-5 w-5" />
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2">
+                <span>কারওয়ান বাজার ও শ্যামবাজার লাইভ কাঁচাবাজার দরদাম</span>
+              </h2>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-black">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                <span>লাইভ সেশন সচল</span>
+              </span>
             </div>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-2xl">
+              প্রতিদিনের তাজা শাকসবজি, ডিম, পেঁয়াজ, মাংস, মাছ ও টিসিবির সাশ্রয়ী ভর্তুকি মূল্যের পাইকারি ও খুচরা বাজারদর।
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={loadAllLiveTelemetry}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-zinc-800 hover:bg-amber-50 px-3 py-2 text-xs font-black text-amber-800 dark:text-amber-300 transition-all cursor-pointer"
+              onClick={fetchLiveBajaar}
+              disabled={isSyncing}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-bold text-zinc-100 transition-all cursor-pointer shadow-xs disabled:opacity-50"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-              <span>লাইভ সিঙ্ক</span>
+              <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin text-emerald-400" : ""}`} />
+              <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "লাইভ রিফ্রেশ"}</span>
             </button>
+
             <Link
-              href="/forex"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white px-3.5 py-2 text-xs font-black shadow-xs transition-all"
+              href="/tcb-trucks"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-xs font-black transition-all shadow-md"
             >
-              <span>🥇 স্বর্ণ ও রেমিট্যান্স পেজ</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <Truck className="h-3.5 w-3.5" />
+              <span>টিসিবি ট্রাক সেল</span>
             </Link>
+
             <Link
-              href="/gov-services?tab=smart_tools&tool=land"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 text-xs font-black shadow-xs transition-all"
+              href="/bajaar"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 text-xs font-black transition-all shadow-md"
             >
-              <span>📐 জমির হিসাব ক্যালকুলেটর</span>
+              <span>সকল ১১২+ পণ্য</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Card 1: BAJUS Gold Live Rates + কত টাকা বাড়লো / কমলো */}
-          <div className="rounded-2xl border border-amber-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
-                <span>🥇 আজকের স্বর্ণের লাইভ দর (BAJUS)</span>
-              </span>
-              <Link
-                href="/gold"
-                className="text-[11px] font-bold text-amber-600 hover:underline"
-              >
-                ভরি ক্যালকুলেটর →
-              </Link>
-            </div>
-            <div className="space-y-2 text-xs">
-              {goldRates
-                .filter((g) => g.metalType === "gold")
-                .slice(0, 3)
-                .map((g) => {
-                  const isDown = g.trend === "down";
-                  const deltaBhori = Math.abs(g.changeTkPerBhori || 0);
-                  const prevBhori =
-                    g.previousPricePerBhoriTk ||
-                    g.pricePerBhoriTk - (isDown ? -deltaBhori : deltaBhori);
-                  return (
-                    <div
-                      key={g.id}
-                      className="flex items-center justify-between rounded-xl bg-amber-50/60 dark:bg-zinc-800/60 px-3 py-2.5 border border-amber-100 dark:border-zinc-700/60"
-                    >
-                      <div>
-                        <span className="font-black text-zinc-900 dark:text-zinc-100 block">
-                          {g.caratBn}
-                        </span>
-                        <span className="text-[10px] text-zinc-500 block">
-                          আগের দর: ৳{prevBhori.toLocaleString("bn-BD")} • গ্রাম: ৳
-                          {g.pricePerGramTk.toLocaleString("bn-BD")}
-                        </span>
-                      </div>
-                      <div className="text-right">
-                        <span className="font-black font-mono text-sm text-amber-700 dark:text-amber-400 block">
-                          ৳{g.pricePerBhoriTk.toLocaleString("bn-BD")}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-0.5 text-[10px] font-black px-1.5 py-0.5 rounded-md ${
-                            isDown
-                              ? "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
-                              : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
-                          }`}
-                        >
-                          {isDown ? (
-                            <>
-                              <TrendingDown className="h-2.5 w-2.5" />
-                              <span>-৳{deltaBhori.toLocaleString("bn-BD")} কমলো</span>
-                            </>
-                          ) : (
-                            <>
-                              <TrendingUp className="h-2.5 w-2.5" />
-                              <span>+৳{deltaBhori.toLocaleString("bn-BD")} বাড়লো</span>
-                            </>
-                          )}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
+        {/* 4-Stat Metric Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-zinc-800/80">
+          <div className="p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800/80 space-y-0.5">
+            <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
+              <TrendingDown className="h-3 w-3" />
+              <span>দাম কমেছে (সাশ্রয়)</span>
+            </span>
+            <p className="text-lg sm:text-xl font-black text-white font-mono">
+              {toBnDigit(downCount)}টি পণ্য
+            </p>
           </div>
 
-          {/* Card 2: Remittance & Forex Live Rates + কত টাকা বাড়লো / কমলো */}
-          <div className="rounded-2xl border border-emerald-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-                <span>💱 প্রবাসী রেমিট্যান্স (+২.৫% প্রণোদনা)</span>
-              </span>
-              <Link
-                href="/forex#remittance"
-                className="text-[11px] font-bold text-emerald-600 hover:underline"
-              >
-                সব মুদ্রা দেখুন →
-              </Link>
-            </div>
-            <div className="space-y-2 text-xs">
-              {forexRates.slice(0, 3).map((c) => {
-                const isDown = c.trend === "down";
-                const delta = Math.abs(c.changeTk || 0);
-                const prevRate =
-                  c.previousRemittanceRateTk ||
-                  Number((c.remittanceIncentiveRateTk - (isDown ? -delta : delta)).toFixed(2));
-                return (
-                  <div
-                    key={c.code}
-                    className="flex items-center justify-between rounded-xl bg-emerald-50/60 dark:bg-zinc-800/60 px-3 py-2.5 border border-emerald-100 dark:border-zinc-700/60"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="text-base">{c.flagEmoji}</span>
-                      <div>
-                        <span className="font-black text-zinc-900 dark:text-zinc-100 block">
-                          {c.nameBn} ({c.code})
-                        </span>
-                        <span className="text-[10px] text-zinc-500 block">
-                          আগের দর: ৳{toBnDigit(prevRate.toFixed(2))}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <span className="font-black font-mono text-sm text-emerald-700 dark:text-emerald-400 block">
-                        ৳{toBnDigit(c.remittanceIncentiveRateTk.toFixed(2))}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-0.5 text-[10px] font-black px-1.5 py-0.5 rounded-md ${
-                          isDown
-                            ? "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
-                            : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
-                        }`}
-                      >
-                        {isDown
-                          ? `▼ -৳${toBnDigit(delta.toFixed(2))} কমলো`
-                          : `▲ +৳${toBnDigit(delta.toFixed(2))} বাড়লো`}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800/80 space-y-0.5">
+            <span className="text-[10px] text-amber-400 font-bold flex items-center gap-1">
+              <Truck className="h-3 w-3" />
+              <span>টিসিবি ভর্তুকি পণ্য</span>
+            </span>
+            <p className="text-lg sm:text-xl font-black text-white font-mono">
+              {toBnDigit(tcbCount)}টি পণ্য
+            </p>
           </div>
 
-          {/* Card 3: Direct Civic Hubs (Varsity Admission, Govt Jobs, TCB Trucks, Post Codes) */}
-          <div className="rounded-2xl border border-sky-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-sky-800 dark:text-sky-300">
-                🏛️ শীর্ষ নাগরিক সেবা ও ডিরেক্টরি
-              </span>
-              <Link
-                href="/gov-services"
-                className="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline"
-              >
-                সকল সেবা →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 gap-2 text-xs">
-              <Link
-                href="/gov-services?tab=education"
-                className="flex items-center justify-between rounded-xl bg-blue-50/70 dark:bg-zinc-800/70 hover:bg-blue-100/80 px-3 py-2.5 border border-blue-200/70 dark:border-zinc-700 transition-colors"
-              >
-                <div>
-                  <span className="font-black text-zinc-900 dark:text-white block">
-                    🎓 পাবলিক বিশ্ববিদ্যালয় ভর্তি বিজ্ঞপ্তি
-                  </span>
-                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                    ঢাকা বিশ্ববিদ্যালয়, মেডিকেল ও গুচ্ছ ভর্তি সার্কুলার
-                  </span>
-                </div>
-                <ArrowRight className="h-4 w-4 text-blue-600 shrink-0" />
-              </Link>
+          <div className="p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800/80 space-y-0.5">
+            <span className="text-[10px] text-teal-400 font-bold flex items-center gap-1">
+              <Minus className="h-3 w-3" />
+              <span>দাম স্থিতিশীল</span>
+            </span>
+            <p className="text-lg sm:text-xl font-black text-white font-mono">
+              {toBnDigit(stableCount)}টি পণ্য
+            </p>
+          </div>
 
-              <Link
-                href="/gov-services?tab=jobs"
-                className="flex items-center justify-between rounded-xl bg-violet-50/70 dark:bg-zinc-800/70 hover:bg-violet-100/80 px-3 py-2.5 border border-violet-200/70 dark:border-zinc-700 transition-colors"
-              >
-                <div>
-                  <span className="font-black text-zinc-900 dark:text-white block">
-                    🏛️ সরকারি চাকরির সার্কুলার ২০২৬
-                  </span>
-                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                    বিসিএস, মন্ত্রণালয় ও সরকারি ব্যাংক নিয়োগ বিজ্ঞপ্তি
-                  </span>
-                </div>
-                <ArrowRight className="h-4 w-4 text-violet-600 shrink-0" />
-              </Link>
-
-              <Link
-                href="/tcb-trucks"
-                className="flex items-center justify-between rounded-xl bg-teal-50/70 dark:bg-zinc-800/70 hover:bg-teal-100/80 px-3 py-2.5 border border-teal-200/70 dark:border-zinc-700 transition-colors"
-              >
-                <div>
-                  <span className="font-black text-zinc-900 dark:text-white block">
-                    🚚 টিসিবি ট্রাক সেল আজকের লোকেশন
-                  </span>
-                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                    ভর্তুকি মূল্যের তেল, চিনি ও ডালের লাইভ সেল পয়েন্ট
-                  </span>
-                </div>
-                <ArrowRight className="h-4 w-4 text-teal-600 shrink-0" />
-              </Link>
-
-              <Link
-                href="/post-codes"
-                className="flex items-center justify-between rounded-xl bg-indigo-50/70 dark:bg-zinc-800/70 hover:bg-indigo-100/80 px-3 py-2.5 border border-indigo-200/70 dark:border-zinc-700 transition-colors"
-              >
-                <div>
-                  <span className="font-black text-zinc-900 dark:text-white block">
-                    📮 বাংলাদেশ ৬৪ জেলার পোস্ট কোড
-                  </span>
-                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                    সকল থানা ও পোস্ট অফিস কোড অনুসন্ধান ও কপি
-                  </span>
-                </div>
-                <ArrowRight className="h-4 w-4 text-indigo-600 shrink-0" />
-              </Link>
-            </div>
+          <div className="p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800/80 space-y-0.5">
+            <span className="text-[10px] text-cyan-400 font-bold flex items-center gap-1">
+              <Store className="h-3 w-3" />
+              <span>মোট মনিটরকৃত পণ্য</span>
+            </span>
+            <p className="text-lg sm:text-xl font-black text-white font-mono">
+              {toBnDigit(items.length)}টি নিত্যপণ্য
+            </p>
           </div>
         </div>
       </div>
 
-      {/* 2. Fair Market Prices & Public Facilities Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Left: নিত্যপ্রয়োজনীয় সাশ্রয়ী বাজারদর */}
-        <div className="rounded-3xl border border-amber-200 dark:border-amber-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
-            <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400">
-                <ShoppingBag className="h-5 w-5" />
-              </span>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
-                    নিত্যপ্রয়োজনীয় কাঁচাবাজার ও টিসিবি লাইভ দর
-                  </h3>
-                  {isLiveBajaar && (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[9px] animate-pulse">
-                      প্রতি ঘণ্টায় LIVE
-                    </span>
-                  )}
-                </div>
-                <p className="text-[11px] text-zinc-500">
-                  {bajaarDateBn ? `${bajaarDateBn} • ` : ""}কারওয়ান বাজার ও টিসিবি দৈনিক সাশ্রয়ী তালিকা
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/bajaar"
-              className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 shrink-0"
-            >
-              <span>সকল কাঁচাবাজার ও টিসিবি</span>
-              <ExternalLink className="h-3 w-3" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            {bajaarItems.map((item) => (
-              <div
-                key={item.id}
-                className="p-3 rounded-2xl bg-zinc-50/70 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-700/60 flex items-center justify-between"
-              >
-                <div>
-                  <p className="font-black text-zinc-800 dark:text-zinc-200">{item.nameBn}</p>
-                  <p className="text-[10px] text-zinc-500">{item.unitBn}</p>
-                  <span
-                    className={`text-[10px] font-bold px-1.5 py-0.2 rounded-md ${
-                      item.trend === "down"
-                        ? "text-emerald-700 dark:text-emerald-400 bg-emerald-100/70 dark:bg-emerald-950/50"
-                        : item.trend === "up"
-                        ? "text-rose-700 dark:text-rose-400 bg-rose-100/70 dark:bg-rose-950/50"
-                        : "text-amber-700 dark:text-amber-400 bg-amber-100/70 dark:bg-amber-950/50"
-                    }`}
-                  >
-                    {item.changeSummaryBn || item.tcbSavingBn}
-                  </span>
-                </div>
-                <div className="text-right">
-                  <p className="font-black text-sm text-amber-700 dark:text-amber-400 font-mono">
-                    {item.fairPriceBn}
-                  </p>
-                  <p className="text-[10px] text-zinc-400 line-through">
-                    আগের/সর্বোচ্চ: {item.generalMarketPriceBn}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Right: পাবলিক টয়লেট, নামাজের স্থান ও এটিএম বুথ ট্র্যাকার */}
-        <div className="rounded-3xl border border-sky-200 dark:border-sky-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
-            <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400">
-                🚻
-              </span>
-              <div>
-                <h3 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
-                  টয়লেট, নামাজের স্থান ও এটিএম বুথ
-                </h3>
-                <p className="text-[11px] text-zinc-500">
-                  জরুরি প্রয়োজনে আশপাশের পাবলিক সুবিধা ও লোকেশন
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-1 overflow-x-auto pb-1 text-[11px]">
-              {[
-                { id: "all", label: "সব" },
-                { id: "toilet", label: "টয়লেট" },
-                { id: "prayer", label: "নামাজ" },
-                { id: "atm", label: "বুথ" },
-              ].map((f) => (
+      {/* ========================================================================= */}
+      {/* 2. PILL CAPSULE CATEGORY BAR & SEARCH CONTROLS                           */}
+      {/* ========================================================================= */}
+      <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 sm:p-4 shadow-xs space-y-3.5">
+        {/* Row 1: Pill Capsule Category Filter (Exact Screenshot Style) */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="bg-zinc-100/90 dark:bg-zinc-800/90 p-1 sm:p-1.5 rounded-full border border-zinc-200/90 dark:border-zinc-700/80 inline-flex items-center gap-1 shadow-2xs overflow-x-auto scrollbar-none max-w-full">
+            {categories.map((cat) => {
+              const isActive = selectedCategory === cat.id;
+              return (
                 <button
-                  key={f.id}
-                  onClick={() => setActiveCivicFilter(f.id)}
-                  className={`px-2.5 py-1 rounded-xl font-bold cursor-pointer transition-all ${
-                    activeCivicFilter === f.id
-                      ? "bg-sky-600 text-white"
-                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                      : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
                   }`}
                 >
-                  {f.label}
+                  <span>{cat.labelBn}</span>
+                  <span
+                    className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
+                      isActive
+                        ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
+                        : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
+                    }`}
+                  >
+                    {toBnDigit(cat.count)}
+                  </span>
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
-          <div className="space-y-2.5 text-xs max-h-[260px] overflow-y-auto pr-1">
-            {filteredFacilities.slice(0, 5).map((fac) => (
-              <div
-                key={fac.id}
-                className="p-3 rounded-2xl bg-zinc-50/70 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-700/60 flex items-center justify-between gap-2"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-black text-zinc-800 dark:text-zinc-200 truncate">
-                      {fac.titleBn}
-                    </span>
-                    <span className="text-[9px] px-1.5 py-0.2 rounded-full font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
-                      {fac.category === "toilet" ? "পাবলিক টয়লেট" : fac.category === "prayer" ? "নামাজের স্থান" : "ATM বুথ"}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-zinc-500 truncate flex items-center gap-1 mt-0.5">
-                    <MapPin className="h-3 w-3 shrink-0" />
-                    <span>{fac.locationBn}</span>
-                  </p>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 block">
-                    {fac.featuresBn}
-                  </span>
-                  <span className="text-[9px] text-zinc-400">
-                    {fac.timingsBn}
-                  </span>
-                </div>
-              </div>
-            ))}
+          {/* Grid vs Table View Toggle */}
+          <div className="flex items-center bg-zinc-100 dark:bg-zinc-800 p-1 rounded-full border border-zinc-200 dark:border-zinc-700 shrink-0 self-end lg:self-auto">
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              title="কার্ড ভিউ"
+              className={`p-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                viewMode === "grid"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 shadow-2xs"
+                  : "text-zinc-500 hover:text-zinc-800"
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("table")}
+              title="টেবিল ভিউ"
+              className={`p-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                viewMode === "table"
+                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 shadow-2xs"
+                  : "text-zinc-500 hover:text-zinc-800"
+              }`}
+            >
+              <List className="h-4 w-4" />
+            </button>
           </div>
         </div>
+
+        {/* Row 2: Search Input & Sort Pills */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+          <div className="relative flex-1">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="আলু, পেঁয়াজ, ডিম, সয়াবিন তেল বা মাছ খুঁজুন..."
+              className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-teal-500 transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-zinc-600 cursor-pointer"
+              >
+                ✕
+              </button>
+            )}
+          </div>
+
+          {/* Sort Buttons */}
+          <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700 text-xs shrink-0 overflow-x-auto scrollbar-none">
+            <button
+              type="button"
+              onClick={() => setSortBy("trend_down")}
+              className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap ${
+                sortBy === "trend_down"
+                  ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs font-black"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+              }`}
+            >
+              📉 দাম কমেছে
+            </button>
+            <button
+              type="button"
+              onClick={() => setSortBy("tcb")}
+              className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap ${
+                sortBy === "tcb"
+                  ? "bg-white dark:bg-zinc-900 text-amber-600 shadow-2xs font-black"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+              }`}
+            >
+              🚚 টিসিবি
+            </button>
+            <button
+              type="button"
+              onClick={() => setSortBy("price_asc")}
+              className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap ${
+                sortBy === "price_asc"
+                  ? "bg-white dark:bg-zinc-900 text-teal-600 shadow-2xs font-black"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+              }`}
+            >
+              মূল্য ⬇️
+            </button>
+            <button
+              type="button"
+              onClick={() => setSortBy("price_desc")}
+              className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap ${
+                sortBy === "price_desc"
+                  ? "bg-white dark:bg-zinc-900 text-teal-600 shadow-2xs font-black"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+              }`}
+            >
+              মূল্য ⬆️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ========================================================================= */}
+      {/* 3. COMMODITY CARDS GRID / TABLE (INTERNATIONAL STANDARD DISPLAY)         */}
+      {/* ========================================================================= */}
+      {filteredItems.length === 0 ? (
+        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-12 text-center space-y-3">
+          <p className="text-zinc-400 text-sm">আপনার অনুসন্ধানের সাথে কোনো পণ্য মেলেনি।</p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedCategory("all");
+              setSearchQuery("");
+            }}
+            className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+          >
+            ফিল্টার রিসেট করুন
+          </button>
+        </div>
+      ) : viewMode === "grid" ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {filteredItems.slice(0, 24).map((item) => {
+            const isDown = item.trend === "down";
+            const isUp = item.trend === "up";
+
+            return (
+              <div
+                key={item.id}
+                className="group rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col justify-between gap-3 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+              >
+                {/* Top Badge & Source */}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[10px] font-bold text-zinc-600 dark:text-zinc-400">
+                    {item.categoryBn}
+                  </span>
+
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black ${
+                      isDown
+                        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+                        : isUp
+                        ? "bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/20"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700"
+                    }`}
+                  >
+                    {isDown ? (
+                      <>
+                        <TrendingDown className="h-3 w-3" />
+                        <span>{item.trendAmountBn || "দাম কমেছে"}</span>
+                      </>
+                    ) : isUp ? (
+                      <>
+                        <TrendingUp className="h-3 w-3" />
+                        <span>{item.trendAmountBn || "দাম বেড়েছে"}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Minus className="h-3 w-3" />
+                        <span>অপরিবর্তিত</span>
+                      </>
+                    )}
+                  </span>
+                </div>
+
+                {/* Product Info & Visual */}
+                <div className="flex items-center gap-3">
+                  <div className="relative h-14 w-14 shrink-0 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700/60 overflow-hidden flex items-center justify-center">
+                    {item.imageUrl && item.imageUrl.startsWith("http") ? (
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.nameBn}
+                        fill
+                        sizes="56px"
+                        className="object-cover group-hover:scale-110 transition-transform duration-300"
+                      />
+                    ) : (
+                      <span className="text-2xl">🥬</span>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-black text-sm sm:text-base text-zinc-900 dark:text-zinc-100 truncate">
+                      {item.nameBn}
+                    </h3>
+                    <p className="text-[11px] text-zinc-400 truncate">{item.nameEn}</p>
+                    <p className="text-[10px] text-zinc-500 font-bold mt-0.5">একক: {item.unitBn}</p>
+                  </div>
+                </div>
+
+                {/* Pricing Box (Wholesale vs Retail + TCB) */}
+                <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-850/80 p-3 space-y-1.5 border border-zinc-100 dark:border-zinc-800">
+                  <div className="flex items-baseline justify-between gap-1">
+                    <span className="text-[11px] text-zinc-500 font-medium">খুচরা দর:</span>
+                    <span className="text-base font-black text-zinc-900 dark:text-white font-mono">
+                      {item.retailPrice}
+                    </span>
+                  </div>
+
+                  {item.wholesalePrice && item.wholesalePrice !== "N/A" && (
+                    <div className="flex items-baseline justify-between gap-1 text-[11px]">
+                      <span className="text-zinc-400">পাইকারি আড়ত:</span>
+                      <span className="font-bold text-emerald-700 dark:text-emerald-400 font-mono">
+                        {item.wholesalePrice}
+                      </span>
+                    </div>
+                  )}
+
+                  {item.tcbPrice && (
+                    <div className="flex items-center justify-between gap-1 pt-1 border-t border-dashed border-amber-300/40 dark:border-amber-700/40 text-[11px]">
+                      <span className="text-amber-700 dark:text-amber-400 font-bold flex items-center gap-1">
+                        <Truck className="h-3 w-3" />
+                        <span>টিসিবি সাশ্রয়:</span>
+                      </span>
+                      <span className="font-black text-amber-600 dark:text-amber-300 font-mono bg-amber-500/10 px-1.5 py-0.2 rounded-md">
+                        {item.tcbPrice}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Footer Source Marker */}
+                <div className="flex items-center justify-between text-[10px] text-zinc-400 pt-1">
+                  <span className="truncate">📍 {item.marketSourceBn || "কারওয়ান বাজার পাইকারি আড়ত"}</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">যাচাইকৃত দর</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        /* Table View */
+        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-xs">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-zinc-50 dark:bg-zinc-850/80 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-bold uppercase text-[10px]">
+                <tr>
+                  <th className="py-3 px-4">পণ্যের নাম</th>
+                  <th className="py-3 px-3">ক্যাটাগরি</th>
+                  <th className="py-3 px-3">একক</th>
+                  <th className="py-3 px-3 text-right">খুচরা বাজারদর</th>
+                  <th className="py-3 px-3 text-right">পাইকারি দর</th>
+                  <th className="py-3 px-3 text-right">টিসিবি দর</th>
+                  <th className="py-3 px-4 text-center">বাজার ট্রেন্ড</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 text-zinc-800 dark:text-zinc-200">
+                {filteredItems.slice(0, 30).map((item) => (
+                  <tr key={item.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+                    <td className="py-3 px-4 font-bold flex items-center gap-2.5">
+                      <span className="text-lg">🥬</span>
+                      <div>
+                        <span className="font-black block">{item.nameBn}</span>
+                        <span className="text-[10px] text-zinc-400">{item.nameEn}</span>
+                      </div>
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[10px]">
+                        {item.categoryBn}
+                      </span>
+                    </td>
+                    <td className="py-3 px-3 font-medium">{item.unitBn}</td>
+                    <td className="py-3 px-3 text-right font-black font-mono text-zinc-900 dark:text-white">
+                      {item.retailPrice}
+                    </td>
+                    <td className="py-3 px-3 text-right font-bold font-mono text-emerald-600 dark:text-emerald-400">
+                      {item.wholesalePrice || "—"}
+                    </td>
+                    <td className="py-3 px-3 text-right font-bold font-mono text-amber-600 dark:text-amber-400">
+                      {item.tcbPrice || "—"}
+                    </td>
+                    <td className="py-3 px-4 text-center">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black ${
+                          item.trend === "down"
+                            ? "bg-emerald-500/15 text-emerald-600"
+                            : item.trend === "up"
+                            ? "bg-rose-500/15 text-rose-600"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500"
+                        }`}
+                      >
+                        {item.trend === "down" ? "দাম কমেছে" : item.trend === "up" ? "দাম বেড়েছে" : "স্থিতিশীল"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* 4. SHOWCASE BOTTOM BANNER (CALLOUT TO FULL 112+ ITEMS & TCB TRUCKS)       */}
+      {/* ========================================================================= */}
+      <div className="rounded-3xl bg-gradient-to-r from-amber-500/10 via-emerald-500/10 to-teal-500/10 border border-amber-300/40 dark:border-amber-700/40 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3 text-center sm:text-left">
+          <span className="p-3 rounded-2xl bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xl shrink-0">
+            🛒
+          </span>
+          <div>
+            <h4 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
+              ঢাকার সকল বাজারের পূর্ণাঙ্গ ১১২+ পণ্যের পাইকারি ও খুচরা দর তালিকা চান?
+            </h4>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              কাঁচাবাজার ও টিসিবি পেইজে পাবেন লাইভ ক্যালকুলেটর, ডিজিটাল শপিং লিস্ট ও মূল্য কমার লাইভ নোটিফিকেশন।
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href="/bajaar"
+          className="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs transition-all shadow-md shrink-0 flex items-center gap-1.5"
+        >
+          <span>সম্পূর্ণ কাঁচাবাজার ওপেন করুন</span>
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </div>
   );
