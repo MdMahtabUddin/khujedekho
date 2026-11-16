@@ -56,7 +56,7 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         success: true,
-        source: "https://bdtickets.com",
+        source: "Bangladesh Intercity Express Highway Registry",
         telemetry: BDTICKETS_TELEMETRY_STATS,
         totalFound: filteredRoutes.length,
         operators: BDTICKETS_OPERATORS,

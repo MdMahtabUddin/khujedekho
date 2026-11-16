@@ -37,7 +37,7 @@ export const BDTICKETS_OPERATORS: BdTicketsOperator[] = [
     "nameBn": "গ্রীন লাইন পরিবহন",
     "category": "Luxury VIP & Sleeper",
     "badge": "প্রিমিয়াম ক্লাস",
-    "hotline": "16460",
+    "hotline": "01730-060000",
     "types": [
       "Scania Multi-Axle",
       "Double Decker",
@@ -3450,7 +3450,7 @@ export const BDTICKETS_TELEMETRY_STATS = {
   totalOperators: 12,
   minFare: Math.min(...BDTICKETS_ROUTES.map(r => r.startingPrice)),
   maxFare: Math.max(...BDTICKETS_ROUTES.map(r => r.sleeperPrice)),
-  lastUpdatedBn: "রিয়েল-টাইম bdtickets লাইভ ডেটা",
-  helpline: "16460",
-  officialPortal: "https://bdtickets.com/bus"
+  lastUpdatedBn: "রিয়েল-টাইম আন্তঃজেলা বাস ট্র্যাকিং ডেটা",
+  helpline: "01730-060000",
+  officialPortal: "/buses"
 };

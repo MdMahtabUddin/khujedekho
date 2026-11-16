@@ -1165,11 +1165,11 @@ export default function BusRoutesPage() {
                 : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
             }`}
           >
-            <Ticket className="h-3.5 w-3.5 text-emerald-300" />
+            <Bus className="h-3.5 w-3.5 text-emerald-300" />
             <span>
               {lang === "bn"
-                ? "🎫 bdtickets লাইভ টিকেট ও রুট (১২৮+ রুট)"
-                : "🎫 bdtickets Live Routes & Fares"}
+                ? "🚌 আন্তঃজেলা এক্সপ্রেস বাস ও রুট (১২৮+ রুট)"
+                : "🚌 Intercity Express Bus Routes (128+)"}
             </span>
             <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] px-1.5 py-0.2 font-mono">
               লাইভ
@@ -3150,21 +3150,10 @@ export default function BusRoutesPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setSelectedBusForModal(null)}
-                  className="rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 px-4 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
+                  className="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2 text-xs font-bold text-white transition-colors cursor-pointer shadow-xs"
                 >
                   বন্ধ করুন
                 </button>
-
-                <a
-                  href={selectedBusForModal.trip.onlineBookingUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-black text-white hover:bg-emerald-700 transition-colors shadow-md inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Ticket className="h-4 w-4" />
-                  <span>টিকিট কাটুন</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
             </div>
           </div>
