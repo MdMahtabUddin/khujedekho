@@ -24,6 +24,7 @@ import {
 } from "@/lib/districtBusCompaniesData";
 import { TOP_TOURIST_TRAVEL_PLACES } from "@/lib/travelDestinationsBusData";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
+import { BdTicketsLiveHub } from "@/components/BdTicketsLiveHub";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -90,10 +91,10 @@ const POPULAR_DISTRICT_CHIPS = [
 export default function BusRoutesPage() {
   const { lang } = useLanguage();
 
-  // Primary active tab (defaults to live_tracking; travel_places, all_districts, tolls, terminals_fares, dhaka_local)
+  // Primary active tab (defaults to bdtickets; live_tracking, travel_places, all_districts, tolls, terminals_fares, dhaka_local)
   const [activeTab, setActiveTab] = useState<
-    "live_tracking" | "travel_places" | "all_districts" | "dhaka_local" | "tolls" | "terminals_fares"
-  >("live_tracking");
+    "bdtickets" | "live_tracking" | "travel_places" | "all_districts" | "dhaka_local" | "tolls" | "terminals_fares"
+  >("bdtickets");
 
   // Direction Filter: "all" | "UP" (Dhaka to Districts) | "DOWN" (Districts to Dhaka)
   const [directionFilter, setDirectionFilter] = useState<"all" | "UP" | "DOWN">("all");
@@ -213,14 +214,20 @@ export default function BusRoutesPage() {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const tab = params.get("tab");
-      if (tab === "tolls" || tab === "toll") {
+      if (tab === "live_tracking" || tab === "radar" || tab === "live") {
+        setActiveTab("live_tracking");
+      } else if (tab === "tolls" || tab === "toll") {
         setActiveTab("tolls");
       } else if (tab === "terminals" || tab === "fares" || tab === "student_fares") {
         setActiveTab("terminals_fares");
       } else if (tab === "dhaka_local" || tab === "dhaka" || tab === "local" || tab === "dhakabus") {
         setActiveTab("dhaka_local");
+      } else if (tab === "districts" || tab === "all_districts") {
+        setActiveTab("all_districts");
+      } else if (tab === "travel" || tab === "travel_places") {
+        setActiveTab("travel_places");
       } else {
-        setActiveTab("live_tracking");
+        setActiveTab("bdtickets");
       }
     }
   }, []);
@@ -1147,9 +1154,28 @@ export default function BusRoutesPage() {
       </div>
 
 
-      {/* 4. PRIMARY NAVIGATION TABS (LIVE TRACKING, TOLLS, TERMINALS) */}
+      {/* 4. PRIMARY NAVIGATION TABS (BDTICKETS, LIVE TRACKING, TOLLS, TERMINALS) */}
       <div className="mx-auto max-w-7xl flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 gap-3 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setActiveTab("bdtickets")}
+            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === "bdtickets"
+                ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-600/30 ring-2 ring-emerald-500/30"
+                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+            }`}
+          >
+            <Ticket className="h-3.5 w-3.5 text-emerald-300" />
+            <span>
+              {lang === "bn"
+                ? "🎫 bdtickets লাইভ টিকেট ও রুট (১২৮+ রুট)"
+                : "🎫 bdtickets Live Routes & Fares"}
+            </span>
+            <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] px-1.5 py-0.2 font-mono">
+              লাইভ
+            </span>
+          </button>
+
           <button
             onClick={() => setActiveTab("live_tracking")}
             className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
@@ -1247,6 +1273,13 @@ export default function BusRoutesPage() {
           </button>
         </div>
       </div>
+
+      {/* 5. TAB 0: BDTICKETS REAL-TIME BUS TICKETS & ROUTES HUB */}
+      {activeTab === "bdtickets" && (
+        <div className="mx-auto max-w-7xl animate-fade-in">
+          <BdTicketsLiveHub />
+        </div>
+      )}
 
       {/* 5. TAB 1: LIVE BUS TRACKING & BIDIRECTIONAL DEPARTURES */}
       {activeTab === "live_tracking" && (
