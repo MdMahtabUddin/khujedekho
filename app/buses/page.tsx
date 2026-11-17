@@ -25,7 +25,6 @@ import {
 import { TOP_TOURIST_TRAVEL_PLACES } from "@/lib/travelDestinationsBusData";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
 import { BdTicketsLiveHub } from "@/components/BdTicketsLiveHub";
-import { ShohozLiveHub } from "@/components/ShohozLiveHub";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -94,8 +93,8 @@ export default function BusRoutesPage() {
 
   // Primary active tab (defaults to bdtickets; live_tracking, travel_places, all_districts, tolls, terminals_fares, dhaka_local)
   const [activeTab, setActiveTab] = useState<
-    "shohoz" | "bdtickets" | "live_tracking" | "travel_places" | "all_districts" | "dhaka_local" | "tolls" | "terminals_fares"
-  >("shohoz");
+    "bdtickets" | "live_tracking" | "travel_places" | "all_districts" | "dhaka_local" | "tolls" | "terminals_fares"
+  >("bdtickets");
 
   // Direction Filter: "all" | "UP" (Dhaka to Districts) | "DOWN" (Districts to Dhaka)
   const [directionFilter, setDirectionFilter] = useState<"all" | "UP" | "DOWN">("all");
@@ -748,25 +747,6 @@ export default function BusRoutesPage() {
       <div className="mx-auto max-w-7xl flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 gap-3 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-1.5">
           <button
-            onClick={() => setActiveTab("shohoz")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === "shohoz"
-                ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-600/30 ring-2 ring-emerald-500/30"
-                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
-            }`}
-          >
-            <Bus className="h-3.5 w-3.5 text-emerald-300" />
-            <span>
-              {lang === "bn"
-                ? "🚌 সহজ (Shohoz) লাইভ বাস ও শিডিউল (৩,৭৮০+ ট্রিপ)"
-                : "🚌 Shohoz Live Buses & Schedules (3,780+ Trips)"}
-            </span>
-            <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] px-1.5 py-0.2 font-mono">
-              লাইভ
-            </span>
-          </button>
-
-          <button
             onClick={() => setActiveTab("bdtickets")}
             className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "bdtickets"
@@ -777,11 +757,11 @@ export default function BusRoutesPage() {
             <Bus className="h-3.5 w-3.5 text-emerald-300" />
             <span>
               {lang === "bn"
-                ? "🚌 আন্তঃজেলা এক্সপ্রেস বাস ও রুট (১২৮+ রুট)"
-                : "🚌 Intercity Express Bus Routes (128+)"}
+                ? "🚌 আন্তঃজেলা এক্সপ্রেস বাস ও লাইভ শিডিউল (৩,৭৮০+ ট্রিপ ও ১২৮ রুট)"
+                : "🚌 Intercity Express Buses & Live Schedules (3,780+ Trips)"}
             </span>
             <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] px-1.5 py-0.2 font-mono">
-              লাইভ
+              লাইভ সহজ + ১২৮ রুট
             </span>
           </button>
 
@@ -866,13 +846,6 @@ export default function BusRoutesPage() {
           </button>
         </div>
       </div>
-
-      {/* 5. TAB SHOHOZ: SHOHOZ SCRAPED REAL-TIME BUS TICKETS & ROUTES HUB */}
-      {activeTab === "shohoz" && (
-        <div className="mx-auto max-w-7xl animate-fade-in">
-          <ShohozLiveHub />
-        </div>
-      )}
 
       {/* 5. TAB 0: BDTICKETS REAL-TIME BUS TICKETS & ROUTES HUB */}
       {activeTab === "bdtickets" && (
