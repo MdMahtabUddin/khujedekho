@@ -233,7 +233,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
     {
       nameBn: "সরকারি চাকরি",
       nameEn: "Govt Jobs",
-      href: "/gov-services?tab=jobs",
+      href: "/gov-services-jobs",
       icon: Briefcase,
       badgeBn: "নতুন সার্কুলার",
       color: "bg-teal-500/15 text-teal-300 border-teal-400/30 hover:border-teal-400 hover:bg-teal-500/25",

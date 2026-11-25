@@ -189,9 +189,9 @@ export function Footer() {
             <ul className="space-y-1.5 text-xs">
               {[
                 { label: "মেট্রোরেল ও ট্রানজিট শিডিউল", href: "/metro", icon: Train },
-                { label: "পাবলিক বিশ্ববিদ্যালয় ভর্তি তথ্য", href: "/gov-services?tab=education", icon: Briefcase },
-                { label: "সরকারি চাকরি ও সার্কুলার", href: "/gov-services?tab=jobs", icon: Briefcase },
-                { label: "পাসপোর্ট, এনআইডি ও সরকারি ফি", href: "/gov-services?tab=citizen_fees", icon: ShieldCheck },
+                { label: "পাবলিক বিশ্ববিদ্যালয় ভর্তি তথ্য", href: "/gov-services-education", icon: Briefcase },
+                { label: "সরকারি চাকরি ও সার্কুলার", href: "/gov-services-jobs", icon: Briefcase },
+                { label: "পাসপোর্ট, এনআইডি ও সরকারি ফি", href: "/gov-services-citizen_fees", icon: ShieldCheck },
                 { label: "অনলাইন জিডি ও পুলিশ সেবা", href: "/police-services", icon: ShieldAlert },
                 { label: "সরকারি ছুটির ক্যালেন্ডার", href: "/holidays", icon: CalendarDays },
               ].map((item) => {

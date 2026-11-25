@@ -745,49 +745,49 @@ export function CityLiveHub() {
               </div>
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 text-xs font-bold">
                 <Link
-                  href="/gov-services?tab=jobs"
+                  href="/gov-services-jobs"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-300 dark:border-emerald-700/60 px-2.5 py-1 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors shrink-0 shadow-2xs"
                 >
                   <Briefcase className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                   <span>{lang === "bn" ? "চাকরি সার্কুলার ও ডেডলাইন" : "Govt Jobs Live"}</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=share_market"
+                  href="/gov-services-share_market"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-teal-300 dark:border-teal-700/60 px-2.5 py-1 text-teal-800 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40 transition-colors shrink-0 shadow-2xs"
                 >
                   <TrendingUp className="h-3.5 w-3.5 text-teal-600 shrink-0" />
                   <span>{lang === "bn" ? "শেয়ার বাজার DSE লাইভ" : "DSE Stocks Live"}</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=health_vaccine"
+                  href="/gov-services-health_vaccine"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-rose-300 dark:border-rose-700/60 px-2.5 py-1 text-rose-800 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0 shadow-2xs"
                 >
                   <Syringe className="h-3.5 w-3.5 text-rose-600 shrink-0" />
                   <span>{lang === "bn" ? "ইপিআই ও এইচপিভি টিকা" : "EPI Vaccines"}</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=education"
+                  href="/gov-services-education"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-sky-300 dark:border-sky-700/60 px-2.5 py-1 text-sky-800 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors shrink-0 shadow-2xs"
                 >
                   <GraduationCap className="h-3.5 w-3.5 text-sky-600 shrink-0" />
                   <span>{lang === "bn" ? "এসএসসি ও এইচএসসি" : "SSC & HSC Exam"}</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=tax_bills"
+                  href="/gov-services-tax_bills"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-amber-300 dark:border-amber-700/60 px-2.5 py-1 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors shrink-0 shadow-2xs"
                 >
                   <Receipt className="h-3.5 w-3.5 text-amber-600 shrink-0" />
                   <span>{lang === "bn" ? "আয়কর ও ইউটিলিটি বিল" : "Income Tax & Bills"}</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=prizebond"
+                  href="/gov-services-prizebond"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-yellow-300 dark:border-yellow-700/60 px-2.5 py-1 text-amber-900 dark:text-amber-300 hover:bg-yellow-50 dark:hover:bg-yellow-950/40 transition-colors shrink-0 shadow-2xs"
                 >
                   <Award className="h-3.5 w-3.5 text-amber-600 shrink-0" />
                   <span>{lang === "bn" ? "১০০ টাকা প্রাইজবন্ড চেকার" : "Prize Bond Match"}</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=smart_tools"
+                  href="/gov-services-smart_tools"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-300 dark:border-emerald-700/60 px-2.5 py-1 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors shrink-0 shadow-2xs"
                 >
                   <Calculator className="h-3.5 w-3.5 text-emerald-600 shrink-0" />

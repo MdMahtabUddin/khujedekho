@@ -222,9 +222,68 @@ export async function GET() {
     };
   });
 
-  // 4. BAJUS Official Gold & Silver Rates (Legally Announced by Bangladesh Jewellers Association)
-  // Reflects 100% exact real-world statutory tariffs in Bangladesh jewelry markets
+  // 4. BAJUS Official Gold & Silver Rates (Live fetched from bajus.org/gold-price with resilient fallback)
+  let isLiveBajus = false;
+  const liveBajusGramMap: Record<string, number> = {};
+  try {
+    const bajusRes = await fetch("https://www.bajus.org/gold-price", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(3500),
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; KhujeDekhoBot/1.0; +https://khujedekho.2bd.net)",
+      },
+    });
+    if (bajusRes.ok) {
+      const html = await bajusRes.text();
+      const rowRegex = /<tr[\s\S]*?<\/tr>/gi;
+      let match: RegExpExecArray | null;
+      while ((match = rowRegex.exec(html)) !== null) {
+        const cleanRow = match[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        const priceMatch = cleanRow.match(/([\d,]+)\s*BDT\/GRAM/i);
+        if (!priceMatch) continue;
+        const gramPrice = Number(priceMatch[1].replace(/,/g, ""));
+        if (!Number.isFinite(gramPrice) || gramPrice <= 0) continue;
+
+        const upper = cleanRow.toUpperCase();
+        if (upper.includes("22 KARAT") && upper.includes("GOLD")) liveBajusGramMap["gold-22k"] = gramPrice;
+        else if (upper.includes("21 KARAT") && upper.includes("GOLD")) liveBajusGramMap["gold-21k"] = gramPrice;
+        else if (upper.includes("18 KARAT") && upper.includes("GOLD")) liveBajusGramMap["gold-18k"] = gramPrice;
+        else if (upper.includes("TRADITIONAL") && upper.includes("GOLD")) liveBajusGramMap["gold-traditional"] = gramPrice;
+        else if (upper.includes("22 KARAT") && upper.includes("SILVER")) liveBajusGramMap["silver-22k"] = gramPrice;
+        else if (upper.includes("21 KARAT") && upper.includes("SILVER")) liveBajusGramMap["silver-21k"] = gramPrice;
+        else if (upper.includes("18 KARAT") && upper.includes("SILVER")) liveBajusGramMap["silver-18k"] = gramPrice;
+        else if (upper.includes("TRADITIONAL") && upper.includes("SILVER")) liveBajusGramMap["silver-traditional"] = gramPrice;
+      }
+      if (liveBajusGramMap["gold-22k"]) {
+        isLiveBajus = true;
+      }
+    }
+  } catch (err) {
+    console.warn("Live BAJUS scrape warning, using fallback rates:", err);
+  }
+
   const goldRates: BajusMetalRate[] = BAJUS_GOLD_SILVER_RATES.map((baseItem) => {
+    const liveGram = liveBajusGramMap[baseItem.id];
+    if (liveGram && liveGram > 0) {
+      const liveBhori = Math.round(liveGram * BHORI_IN_GRAMS);
+      const prevGram = baseItem.pricePerGramTk;
+      const prevBhori = baseItem.pricePerBhoriTk;
+      const diffGram = liveGram - prevGram;
+      const diffBhori = liveBhori - prevBhori;
+      const trend: "up" | "down" | "stable" =
+        diffBhori > 0 ? "up" : diffBhori < 0 ? "down" : baseItem.trend;
+      return {
+        ...baseItem,
+        pricePerGramTk: liveGram,
+        pricePerBhoriTk: liveBhori,
+        previousPricePerGramTk: diffGram !== 0 ? prevGram : baseItem.previousPricePerGramTk,
+        previousPricePerBhoriTk: diffBhori !== 0 ? prevBhori : baseItem.previousPricePerBhoriTk,
+        changeTkPerGram: diffGram !== 0 ? Math.abs(diffGram) : baseItem.changeTkPerGram,
+        changeTkPerBhori: diffBhori !== 0 ? Math.abs(diffBhori) : baseItem.changeTkPerBhori,
+        trend,
+        lastUpdatedSessionBn: dhakaCtx.hourlySessionBn,
+      };
+    }
     return {
       ...baseItem,
       lastUpdatedSessionBn: dhakaCtx.hourlySessionBn,
@@ -240,24 +299,34 @@ export async function GET() {
 
   const gold22k = goldRates.find((g) => g.id === "gold-22k") || goldRates[0];
 
-  return NextResponse.json({
-    success: true,
-    isLiveApi,
-    isLiveGoldSpot,
-    source: isLiveApi
-      ? "Open Exchange Rates Live, International Spot Gold (XAU) & BAJUS Telemetry"
-      : "Bangladesh Bank & BAJUS Hourly Live Reference",
-    updatedAt: now.toISOString(),
-    displayTimeBn: `আজ ${dhakaTimeStr}`,
-    hourlySessionBn: dhakaCtx.hourlySessionBn,
-    nextHourlyUpdateBn: dhakaCtx.nextHourlyUpdateBn,
-    usdToBdt: ratesMap["USD"],
-    goldSpotUsdPerOz,
-    gold22kBhoriTk: gold22k.pricePerBhoriTk,
-    gold22kPreviousBhoriTk: gold22k.previousPricePerBhoriTk,
-    gold22kChangeTk: gold22k.changeTkPerBhori,
-    gold22kTrend: gold22k.trend,
-    currencies,
-    goldRates,
-  });
+  return NextResponse.json(
+    {
+      success: true,
+      isLiveApi,
+      isLiveGoldSpot,
+      isLiveBajus,
+      source: isLiveBajus
+        ? "BAJUS Official Live, Open Exchange Rates & International Spot Gold (XAU)"
+        : isLiveApi
+        ? "Open Exchange Rates Live, International Spot Gold (XAU) & BAJUS Telemetry"
+        : "Bangladesh Bank & BAJUS Hourly Live Reference",
+      updatedAt: now.toISOString(),
+      displayTimeBn: `আজ ${dhakaTimeStr}`,
+      hourlySessionBn: dhakaCtx.hourlySessionBn,
+      nextHourlyUpdateBn: dhakaCtx.nextHourlyUpdateBn,
+      usdToBdt: ratesMap["USD"],
+      goldSpotUsdPerOz,
+      gold22kBhoriTk: gold22k.pricePerBhoriTk,
+      gold22kPreviousBhoriTk: gold22k.previousPricePerBhoriTk,
+      gold22kChangeTk: gold22k.changeTkPerBhori,
+      gold22kTrend: gold22k.trend,
+      currencies,
+      goldRates,
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+      },
+    }
+  );
 }

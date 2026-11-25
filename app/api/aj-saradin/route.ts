@@ -337,7 +337,7 @@ export async function GET() {
       sourceBn: "নিয়োগ বুলেটিন",
       timeAgoBn: "আজ সারাদিন",
       readingTimeBn: "৩ মিনিট পাঠ",
-      href: "/gov-services?tab=jobs",
+      href: "/gov-services-jobs",
     },
     {
       id: "saradin-cng-power",
@@ -393,7 +393,7 @@ export async function GET() {
       sourceBn: "ডিজিটাল সেবা",
       timeAgoBn: "সার্বক্ষণিক",
       readingTimeBn: "৩ মিনিট পাঠ",
-      href: "/gov-services?tab=smart_tools&tool=land",
+      href: "/gov-services-smart_tools?tool=land",
     },
   ];
 

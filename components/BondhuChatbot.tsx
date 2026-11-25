@@ -120,9 +120,9 @@ export function BondhuChatbot() {
       links: [
         { label: "🛒 আজকের কাঁচাবাজার দর", href: "/bajaar", icon: "🛒" },
         { label: "🥇 স্বর্ণ ও ডলারের রেট", href: "/gold", icon: "🥇" },
-        { label: "💼 সরকারি চাকরির মেগা সার্কুলার", href: "/gov-services?tab=jobs", icon: "💼" },
+        { label: "💼 সরকারি চাকরির মেগা সার্কুলার", href: "/gov-services-jobs", icon: "💼" },
         { label: "🚇 মেট্রোরেল সময়সূচী ও ভাড়া", href: "/metro", icon: "🚇" },
-        { label: "🛂 ই-পাসপোর্ট ফি ও ক্যালকুলেটর", href: "/gov-services?tab=passport", icon: "🛂" },
+        { label: "🛂 ই-পাসপোর্ট ফি ও ক্যালকুলেটর", href: "/gov-services-passport", icon: "🛂" },
         { label: "🏥 জরুরি রক্ত ও হাসপাতাল", href: "/hospitals", icon: "🏥" },
       ],
       suggestions: [
@@ -238,7 +238,7 @@ export function BondhuChatbot() {
         links: [
           { label: "🛒 আজকের কাঁচাবাজার দর", href: "/bajaar", icon: "🛒" },
           { label: "🥇 স্বর্ণ ও ডলারের রেট", href: "/gold", icon: "🥇" },
-          { label: "💼 সরকারি চাকরির মেগা সার্কুলার", href: "/gov-services?tab=jobs", icon: "💼" },
+          { label: "💼 সরকারি চাকরির মেগা সার্কুলার", href: "/gov-services-jobs", icon: "💼" },
           { label: "🚇 মেট্রোরেল সময়সূচী ও ভাড়া", href: "/metro", icon: "🚇" },
         ],
         suggestions: ["আজকের কাঁচাবাজার দর", "স্বর্ণের দাম কত?", "ডলার রেট কত?", "নতুন সরকারি চাকরি"],

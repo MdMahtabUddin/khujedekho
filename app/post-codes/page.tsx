@@ -244,7 +244,7 @@ export default function PostCodesPage() {
 
           {/* 5. Land Area Calculator */}
           <Link
-            href="/gov-services?tab=smart_tools&tool=land"
+            href="/gov-services-smart_tools?tool=land"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-950/70 border border-sky-300/80 dark:border-sky-800 text-sky-950 dark:text-sky-200 font-black transition-all shadow-2xs"
           >
             <span>📐 জমির হিসাব ও পরিমাপ</span>
@@ -252,7 +252,7 @@ export default function PostCodesPage() {
 
           {/* 6. Medical Costs & Healthcare */}
           <Link
-            href="/gov-services?tab=health_vaccine"
+            href="/gov-services-health_vaccine"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black transition-all shadow-2xs"
           >
             <span>🏥 স্বাস্থ্যসেবা ও মেডিকেল ফি</span>

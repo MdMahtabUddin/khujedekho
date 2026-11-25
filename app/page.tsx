@@ -1095,13 +1095,13 @@ export default function HomePage() {
                   <span>💱 প্রবাসী রেমিট্যান্স ও ডলার রেট</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=education"
+                  href="/gov-services-education"
                   className="inline-flex items-center gap-1 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-300/80 dark:border-blue-800 px-2.5 py-1 font-black text-blue-900 dark:text-blue-200 transition-all shadow-2xs"
                 >
                   <span>🎓 পাবলিক বিশ্ববিদ্যালয় ভর্তি</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=jobs"
+                  href="/gov-services-jobs"
                   className="inline-flex items-center gap-1 rounded-xl bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/60 border border-violet-300/80 dark:border-violet-800 px-2.5 py-1 font-black text-violet-900 dark:text-violet-200 transition-all shadow-2xs"
                 >
                   <span>🏛️ সরকারি চাকরির সার্কুলার</span>
@@ -1131,7 +1131,7 @@ export default function HomePage() {
                   <span>💧 গ্যাস ও ওয়াসা পানি</span>
                 </Link>
                 <Link
-                  href="/gov-services?tab=share_market"
+                  href="/gov-services-share_market"
                   className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
                 >
                   <span>📈 শেয়ার বাজার (DSE)</span>
@@ -1686,7 +1686,7 @@ export default function HomePage() {
                           </p>
                         </div>
                         <Link
-                          href="/gov-services?tab=jobs"
+                          href="/gov-services-jobs"
                           className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
                         >
                           <span>সার্কুলার ও আবেদন লিংক</span>
@@ -1709,7 +1709,7 @@ export default function HomePage() {
                           </p>
                         </div>
                         <Link
-                          href="/gov-services?tab=jobs"
+                          href="/gov-services-jobs"
                           className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
                         >
                           <span>সার্কুলার ও আবেদন লিংক</span>
@@ -1732,7 +1732,7 @@ export default function HomePage() {
                           </p>
                         </div>
                         <Link
-                          href="/gov-services?tab=jobs"
+                          href="/gov-services-jobs"
                           className="pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline"
                         >
                           <span>সার্কুলার ও আবেদন লিংক</span>

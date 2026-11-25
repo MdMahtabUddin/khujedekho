@@ -3,6 +3,46 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* standard config options */
   compress: true,
+  async redirects() {
+    const govTabs = [
+      "education",
+      "jobs",
+      "prizebond",
+      "smart_tools",
+      "share_market",
+      "tax_bills",
+      "health_vaccine",
+      "nid",
+      "brta",
+      "passport",
+      "gd_police",
+      "land_mutation",
+      "bdris",
+      "public_demanded",
+      "dncrp",
+      "bmet",
+      "citizen_fees",
+    ];
+
+    return [
+      // Clean Gov-Services URLs (match query param ?tab=... properly via `has`)
+      ...govTabs.map((tab) => ({
+        source: "/gov-services",
+        has: [{ type: "query" as const, key: "tab", value: tab }],
+        destination: `/gov-services-${tab}`,
+        permanent: true,
+      })),
+      // Fallback redirect for bare /gov-services URL (default to jobs)
+      { source: "/gov-services", destination: "/gov-services-jobs", permanent: true },
+      // Redirect old Vercel domain to primary custom domain without looping on primary domain
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "khujedekho.vercel.app" }],
+        destination: "https://khujedekho.2bd.net/:path*",
+        permanent: true,
+      },
+    ];
+  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

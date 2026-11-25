@@ -271,7 +271,7 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     badgeColor: "bg-purple-600 text-white",
     sourceBn: "লাইভ আপডেট",
     timeAgoBn: "চলমান",
-    href: "/gov-services?tab=jobs",
+    href: "/gov-services-jobs",
   },
   {
     id: "init-5",
@@ -289,7 +289,7 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     badgeColor: "bg-emerald-700 text-white",
     sourceBn: "লাইভ আপডেট",
     timeAgoBn: "সার্বক্ষণিক",
-    href: "/gov-services?tab=smart_tools&tool=land",
+    href: "/gov-services-smart_tools?tool=land",
   },
 ];
 

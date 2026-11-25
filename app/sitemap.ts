@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Always enforce official production domain for Search Engine indexation
-  const baseUrl = "https://khujedekho.vercel.app";
+  const baseUrl = "https://khujedekho.2bd.net";
   const now = new Date();
 
   // Core high-traffic transit and live utility pages
@@ -135,12 +135,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     },
-    {
-      url: `${baseUrl}/gov-services`,
+    ...[
+      "jobs",
+      "education",
+      "prizebond",
+      "smart_tools",
+      "share_market",
+      "tax_bills",
+      "health_vaccine",
+      "nid",
+      "brta",
+      "passport",
+      "gd_police",
+      "land_mutation",
+      "bdris",
+      "public_demanded",
+      "dncrp",
+      "bmet",
+      "citizen_fees",
+    ].map((tab) => ({
+      url: `${baseUrl}/gov-services-${tab}`,
       lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.98,
-    },
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    })),
     {
       url: `${baseUrl}/bd-apis`,
       lastModified: now,

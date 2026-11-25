@@ -55,7 +55,7 @@ export default function GoldRatesPage() {
   const fetchLiveRates = useCallback(async () => {
     try {
       setIsSyncing(true);
-      const res = await fetch("/api/forex?_t=" + Date.now());
+      const res = await fetch("/api/forex?_t=" + Date.now(), { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
         if (json.success) {

@@ -24,7 +24,7 @@ const geistSans = { variable: "font-sans" };
 const geistMono = { variable: "font-mono" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://khujedekho.vercel.app"),
+  metadataBase: new URL("https://khujedekho.2bd.net"),
   title: {
     default: "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ বাস রুট, মেট্রো, ট্রেন, কাঁচাবাজার ও নাগরিক সেবা",
     template: "%s | KhujeDekho (খুঁজে দেখো)",
@@ -137,7 +137,7 @@ export const metadata: Metadata = {
     shortcut: "/logo-icon.svg",
   },
   alternates: {
-    canonical: "https://khujedekho.vercel.app",
+    canonical: "https://khujedekho.2bd.net",
     languages: {
       "bn-BD": "https://khujedekho.vercel.app",
       "en-US": "https://khujedekho.vercel.app",

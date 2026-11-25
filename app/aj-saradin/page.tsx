@@ -129,7 +129,7 @@ const INSTANT_FALLBACK_NEWS: HeadlineItem[] = [
     sourceBn: "ক্যারিয়ার ও নিয়োগ ডেস্ক",
     timeAgoBn: "আজ সারাদিন",
     readingTimeBn: "৩ মিনিট পাঠ",
-    href: "/gov-services?tab=jobs",
+    href: "/gov-services-jobs",
   },
   {
     id: "fallback-weather",
@@ -946,7 +946,7 @@ export default function AjSaradinPage() {
                   </h3>
                   <div className="grid grid-cols-1 gap-2 text-xs">
                     <Link
-                      href="/gov-services?tab=smart_tools&tool=land"
+                      href="/gov-services-smart_tools?tool=land"
                       className="flex items-center justify-between rounded-xl bg-zinc-50 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-zinc-750 p-3 border border-zinc-200/80 dark:border-zinc-700 transition-colors"
                     >
                       <span className="font-bold text-zinc-900 dark:text-white">
@@ -955,7 +955,7 @@ export default function AjSaradinPage() {
                       <ArrowRight className="h-3.5 w-3.5 text-emerald-600" />
                     </Link>
                     <Link
-                      href="/gov-services?tab=smart_tools&tool=electricity"
+                      href="/gov-services-smart_tools?tool=electricity"
                       className="flex items-center justify-between rounded-xl bg-zinc-50 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-zinc-750 p-3 border border-zinc-200/80 dark:border-zinc-700 transition-colors"
                     >
                       <span className="font-bold text-zinc-900 dark:text-white">
@@ -964,7 +964,7 @@ export default function AjSaradinPage() {
                       <ArrowRight className="h-3.5 w-3.5 text-emerald-600" />
                     </Link>
                     <Link
-                      href="/gov-services?tab=prizebond"
+                      href="/gov-services-prizebond"
                       className="flex items-center justify-between rounded-xl bg-zinc-50 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-zinc-750 p-3 border border-zinc-200/80 dark:border-zinc-700 transition-colors"
                     >
                       <span className="font-bold text-zinc-900 dark:text-white">
