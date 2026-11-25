@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "বিআরটিএ ড্রাইভিং লাইসেন্স ও গাড়ি নিবন্ধন | KhujeDekho",
   description: "ড্রাইভিং লাইসেন্স, স্মার্ট কার্ড, ফিটনেস ও বিআরটিএ সরকারি ফি।",
   alternates: {
-    canonical: "https://khujedekho.2bd.net/gov-services-brta",
+    canonical: "https://khujedekho.vercel.app/gov-services-brta",
   },
 };
 

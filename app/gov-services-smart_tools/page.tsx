@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "নাগরিক স্মার্ট টুলস ও ক্যালকুলেটর | KhujeDekho",
   description: "জমির পরিমাপ, বিদ্যুৎ বিল ক্যালকুলেটর, যাকাত ক্যালকুলেটর ও নাগরিক সেবা টুলস।",
   alternates: {
-    canonical: "https://khujedekho.2bd.net/gov-services-smart_tools",
+    canonical: "https://khujedekho.vercel.app/gov-services-smart_tools",
   },
 };
 

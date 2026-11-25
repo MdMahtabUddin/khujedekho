@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "ই-পাসপোর্ট আবেদন, চেক ও ফি | KhujeDekho",
   description: "বাংলাদেশ ই-পাসপোর্ট আবেদন প্রক্রিয়া, পুলিশ ভেরিফিকেশন ও সরকারি ফি।",
   alternates: {
-    canonical: "https://khujedekho.2bd.net/gov-services-passport",
+    canonical: "https://khujedekho.vercel.app/gov-services-passport",
   },
 };
 

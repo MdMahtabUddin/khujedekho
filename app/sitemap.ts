@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Always enforce official production domain for Search Engine indexation
-  const baseUrl = "https://khujedekho.2bd.net";
+  const baseUrl = "https://khujedekho.vercel.app";
   const now = new Date();
 
   // Core high-traffic transit and live utility pages

@@ -528,7 +528,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
 
   const handleShareJob = async (job: GovtJobCircular) => {
     const cd = getJobDeadlineCountdown(job.deadlineDate);
-    const shareText = `📌 সরকারি চাকরি সার্কুলার: ${job.postTitleBn}\n🏢 প্রতিষ্ঠান: ${job.organizationBn}\n👥 শূন্যপদ: ${job.totalVacancies.toLocaleString("bn-BD")} টি | বেতন: ${job.salaryGradeBn}\n⏰ ডেডলাইন: ${cd.textBn}\n🔗 অনলাইন আবেদন: ${job.applyUrl}\n\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.2bd.net/gov-services-jobs`;
+    const shareText = `📌 সরকারি চাকরি সার্কুলার: ${job.postTitleBn}\n🏢 প্রতিষ্ঠান: ${job.organizationBn}\n👥 শূন্যপদ: ${job.totalVacancies.toLocaleString("bn-BD")} টি | বেতন: ${job.salaryGradeBn}\n⏰ ডেডলাইন: ${cd.textBn}\n🔗 অনলাইন আবেদন: ${job.applyUrl}\n\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.vercel.app/gov-services-jobs`;
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

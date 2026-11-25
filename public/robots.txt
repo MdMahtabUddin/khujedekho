@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://khujedekho.2bd.net/sitemap.xml

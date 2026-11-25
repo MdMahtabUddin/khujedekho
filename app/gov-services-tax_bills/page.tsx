@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "আয়কর, ভ্যাট ও ইউটিলিটি বিল গাইড | KhujeDekho",
   description: "অনলাইন আয়কর রিটার্ন, ই-টিআইএন ও বিদ্যুৎ-গ্যাস-পানি বিল পরিশোধের নিয়ম।",
   alternates: {
-    canonical: "https://khujedekho.2bd.net/gov-services-tax_bills",
+    canonical: "https://khujedekho.vercel.app/gov-services-tax_bills",
   },
 };
 

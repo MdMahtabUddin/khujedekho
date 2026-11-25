@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "এনআইডি ও স্মার্ট কার্ড সেবা | KhujeDekho",
   description: "নতুন এনআইডি আবেদন, সংশোধন, ডাউনলোড ও ফি তালিকা।",
   alternates: {
-    canonical: "https://khujedekho.2bd.net/gov-services-nid",
+    canonical: "https://khujedekho.vercel.app/gov-services-nid",
   },
 };
 

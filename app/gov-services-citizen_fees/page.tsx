@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "সকল সরকারি ফি ও নাগরিক সেবা তালিকা | KhujeDekho",
   description: "পাসপোর্ট, এনআইডি, বিআরটিএ, ভূমি ও জন্ম নিবন্ধনের সরকারি ফি তালিকা।",
   alternates: {
-    canonical: "https://khujedekho.2bd.net/gov-services-citizen_fees",
+    canonical: "https://khujedekho.vercel.app/gov-services-citizen_fees",
   },
 };
 

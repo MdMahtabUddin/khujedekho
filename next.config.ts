@@ -34,13 +34,6 @@ const nextConfig: NextConfig = {
       })),
       // Fallback redirect for bare /gov-services URL (default to jobs)
       { source: "/gov-services", destination: "/gov-services-jobs", permanent: true },
-      // Redirect old Vercel domain to primary custom domain without looping on primary domain
-      {
-        source: "/:path*",
-        has: [{ type: "host" as const, value: "khujedekho.vercel.app" }],
-        destination: "https://khujedekho.2bd.net/:path*",
-        permanent: true,
-      },
     ];
   },
   poweredByHeader: false,

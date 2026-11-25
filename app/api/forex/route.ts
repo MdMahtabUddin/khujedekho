@@ -228,9 +228,12 @@ export async function GET() {
   try {
     const bajusRes = await fetch("https://www.bajus.org/gold-price", {
       cache: "no-store",
-      signal: AbortSignal.timeout(3500),
+      signal: AbortSignal.timeout(6000),
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; KhujeDekhoBot/1.0; +https://khujedekho.2bd.net)",
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
       },
     });
     if (bajusRes.ok) {

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "সরকারি চাকরি ও মেগা সার্কুলার | KhujeDekho",
   description: "সকল সরকারি চাকরি সার্কুলার, আবেদনের শেষ সময়, লাইভ নোটিশ বোর্ড ও টেলিটক আবেদন গাইড।",
   alternates: {
-    canonical: "https://khujedekho.2bd.net/gov-services-jobs",
+    canonical: "https://khujedekho.vercel.app/gov-services-jobs",
   },
 };
 

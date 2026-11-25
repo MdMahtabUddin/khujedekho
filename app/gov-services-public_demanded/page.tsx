@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "জনপ্রিয় ও জরুরি সরকারি সেবাসমূহ | KhujeDekho",
   description: "বাংলাদেশের গুরুত্বপূর্ণ ও জরুরি নাগরিক সরকারি সেবা।",
   alternates: {
-    canonical: "https://khujedekho.2bd.net/gov-services-public_demanded",
+    canonical: "https://khujedekho.vercel.app/gov-services-public_demanded",
   },
 };
 
