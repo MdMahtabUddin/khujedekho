@@ -53,6 +53,8 @@ export default function PostCodesPage() {
   const [selectedDivision, setSelectedDivision] = useState<string>("all");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("চট্টগ্রাম");
   const [fromDistrict, setFromDistrict] = useState<string>("ঢাকা");
+  const [fromPlace, setFromPlace] = useState<string>("");
+  const [toPlace, setToPlace] = useState<string>("");
   const [selectedUpazilaFilter, setSelectedUpazilaFilter] = useState<string>("all");
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [liveGeoDistricts, setLiveGeoDistricts] = useState<
@@ -120,9 +122,15 @@ export default function PostCodesPage() {
     );
   }, [selectedDistrict, currentDistrictInfo.divisionBn, activeLiveGeo]);
 
+  const fromUpazilaOptions = useMemo(() => {
+    const set = new Set<string>();
+    POST_CODES_DATA.filter((i) => i.districtBn === fromDistrict).forEach((i) => set.add(i.upazilaOrThanaBn));
+    return Array.from(set);
+  }, [fromDistrict]);
+
   const routeInfo = useMemo(() => {
-    return estimateRoadRoute(fromDistrict, selectedDistrict);
-  }, [fromDistrict, selectedDistrict]);
+    return estimateRoadRoute(fromDistrict, selectedDistrict, fromPlace || undefined, toPlace || undefined);
+  }, [fromDistrict, selectedDistrict, fromPlace, toPlace]);
 
   // All post codes under the selected district
   const districtPostCodes = useMemo(() => {
@@ -135,6 +143,14 @@ export default function PostCodesPage() {
     districtPostCodes.forEach((item) => set.add(item.upazilaOrThanaBn));
     return Array.from(set);
   }, [districtPostCodes]);
+
+  const toPlaceOptions = useMemo(() => {
+    const set = new Set<string>();
+    thanaHighlights.forEach((t) => set.add(t.thanaBn));
+    districtUpazilas.forEach((u) => set.add(u));
+    (activeLiveGeo?.upazillas || []).forEach((u) => set.add(u));
+    return Array.from(set);
+  }, [thanaHighlights, districtUpazilas, activeLiveGeo]);
 
   // Post codes filtered by upazila within the selected district
   const displayDistrictCodes = useMemo(() => {
@@ -542,48 +558,80 @@ export default function PostCodesPage() {
                   কোন জায়গা থেকে কোথায় কীভাবে যাবেন?
                 </h2>
 
-                {/* From -> To Selectors */}
+                {/* From -> To Selectors (District + Upazila/Popular Place) */}
                 <div className="space-y-2.5">
-                  <div className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-3.5 py-2.5">
+                  <div className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-3.5 py-2.5 space-y-1.5">
                     <label className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 block">
-                      🟢 যাত্রা শুরু (From)
+                      🟢 যাত্রা শুরু (জেলা ও উপজেলা)
                     </label>
-                    <select
-                      value={fromDistrict}
-                      onChange={(e) => setFromDistrict(e.target.value)}
-                      className="w-full bg-transparent text-sm font-black text-zinc-900 dark:text-white focus:outline-none mt-0.5"
-                    >
-                      {ALL_64_DISTRICTS.map((d) => (
-                        <option key={d.districtBn} value={d.districtBn} className="bg-white dark:bg-zinc-900">
-                          {d.districtBn} ({d.divisionBn})
-                        </option>
-                      ))}
-                    </select>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <select
+                        value={fromDistrict}
+                        onChange={(e) => {
+                          setFromDistrict(e.target.value);
+                          setFromPlace("");
+                        }}
+                        className="w-full bg-white dark:bg-zinc-900 rounded-xl px-2.5 py-1.5 text-xs font-black text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-700"
+                      >
+                        {ALL_64_DISTRICTS.map((d) => (
+                          <option key={d.districtBn} value={d.districtBn}>
+                            {d.districtBn} ({d.divisionBn})
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        value={fromPlace}
+                        onChange={(e) => setFromPlace(e.target.value)}
+                        className="w-full bg-white dark:bg-zinc-900 rounded-xl px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700"
+                      >
+                        <option value="">সদর / যেকোনো থানা</option>
+                        {fromUpazilaOptions.map((u) => (
+                          <option key={u} value={u}>
+                            {u}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
-                  <div className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-3.5 py-2.5">
+                  <div className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-3.5 py-2.5 space-y-1.5">
                     <label className="text-[10px] font-bold text-rose-700 dark:text-rose-400 block">
-                      📍 গন্তব্য (To)
+                      📍 গন্তব্য (জেলা, উপজেলা বা প্রসিদ্ধ স্থান)
                     </label>
-                    <select
-                      value={selectedDistrict}
-                      onChange={(e) => {
-                        setSelectedDistrict(e.target.value);
-                        setSelectedUpazilaFilter("all");
-                      }}
-                      className="w-full bg-transparent text-sm font-black text-zinc-900 dark:text-white focus:outline-none mt-0.5"
-                    >
-                      {ALL_64_DISTRICTS.map((d) => (
-                        <option key={d.districtBn} value={d.districtBn} className="bg-white dark:bg-zinc-900">
-                          {d.districtBn} ({d.divisionBn})
-                        </option>
-                      ))}
-                    </select>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <select
+                        value={selectedDistrict}
+                        onChange={(e) => {
+                          setSelectedDistrict(e.target.value);
+                          setToPlace("");
+                          setSelectedUpazilaFilter("all");
+                        }}
+                        className="w-full bg-white dark:bg-zinc-900 rounded-xl px-2.5 py-1.5 text-xs font-black text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-700"
+                      >
+                        {ALL_64_DISTRICTS.map((d) => (
+                          <option key={d.districtBn} value={d.districtBn}>
+                            {d.districtBn} ({d.divisionBn})
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        value={toPlace}
+                        onChange={(e) => setToPlace(e.target.value)}
+                        className="w-full bg-white dark:bg-zinc-900 rounded-xl px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700"
+                      >
+                        <option value="">সদর / মূল শহর</option>
+                        {toPlaceOptions.map((p) => (
+                          <option key={p} value={p}>
+                            {p}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
                 </div>
 
-                {/* Live Route Summary */}
-                <div className="rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 p-4 space-y-2.5">
+                {/* Live Route Summary + Step-by-Step + Bus/Launch/Plane Names */}
+                <div className="rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 block">
@@ -603,29 +651,61 @@ export default function PostCodesPage() {
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-blue-200/60 dark:border-blue-800/60 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                    <strong className="text-blue-900 dark:text-blue-200">🚌 যাতায়াত নির্দেশিকা: </strong>
-                    {routeInfo.to.transitNoteBn}
+                  {/* Step-by-step route */}
+                  <div className="pt-2 border-t border-blue-200/60 dark:border-blue-800/60 text-[11px] text-zinc-700 dark:text-zinc-300 space-y-1 leading-relaxed">
+                    <div>
+                      <strong className="text-blue-900 dark:text-blue-200">ধাপ ১: </strong>
+                      {fromPlace ? `${fromPlace} (${fromDistrict})` : fromDistrict} থেকে প্রধান বাস টার্মিনাল / রেলস্টেশন / লঞ্চ ঘাটে যান।
+                    </div>
+                    <div>
+                      <strong className="text-blue-900 dark:text-blue-200">ধাপ ২: </strong>
+                      {routeInfo.to.transitNoteBn}
+                    </div>
+                    {toPlace && (
+                      <div>
+                        <strong className="text-blue-900 dark:text-blue-200">ধাপ ৩: </strong>
+                        {selectedDistrict} সদর থেকে লোকাল বাস, সিএনজি বা অটোরিকশায় সরাসরি <strong>{toPlace}</strong>-এ পৌঁছান।
+                      </div>
+                    )}
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
-                      🚌 বাস রুট চালু
-                    </span>
-                    {routeInfo.to.hasTrain && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
-                        🚆 ট্রেন সংযোগ
-                      </span>
+                  {/* Bus, Launch, Plane Suggestions */}
+                  <div className="pt-2 border-t border-blue-200/60 dark:border-blue-800/60 space-y-2 text-[11px]">
+                    <div>
+                      <span className="font-black text-zinc-800 dark:text-zinc-200 block mb-1">🚌 এই রুটের জনপ্রিয় বাস:</span>
+                      <div className="flex flex-wrap gap-1">
+                        {routeInfo.transport.buses.map((b) => (
+                          <span key={b} className="px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-700 dark:text-zinc-200">
+                            {b}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {routeInfo.transport.launches.length > 0 && (
+                      <div>
+                        <span className="font-black text-cyan-800 dark:text-cyan-300 block mb-1">🚢 নৌপথ / লঞ্চ:</span>
+                        <div className="flex flex-wrap gap-1">
+                          {routeInfo.transport.launches.map((l) => (
+                            <span key={l} className="px-2 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 font-bold text-cyan-900 dark:text-cyan-200">
+                              {l}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     )}
-                    {routeInfo.to.hasLaunch && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
-                        🚢 লঞ্চ রুট
-                      </span>
-                    )}
-                    {routeInfo.to.hasAirport && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
-                        ✈️ বিমানবন্দর
-                      </span>
+
+                    {routeInfo.transport.planes.length > 0 && (
+                      <div>
+                        <span className="font-black text-indigo-800 dark:text-indigo-300 block mb-1">✈️ বিমান / এয়ারলাইন্স:</span>
+                        <div className="flex flex-wrap gap-1">
+                          {routeInfo.transport.planes.map((p) => (
+                            <span key={p} className="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-bold text-indigo-900 dark:text-indigo-200">
+                              {p}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -745,6 +825,16 @@ export default function PostCodesPage() {
                       <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
                         {item.reasonBn}
                       </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setToPlace(item.thanaBn);
+                          window.scrollTo({ top: 380, behavior: "smooth" });
+                        }}
+                        className="text-[11px] font-black text-blue-600 dark:text-blue-400 hover:underline cursor-pointer pt-0.5"
+                      >
+                        📍 {item.thanaBn}-এ যাওয়ার রুট দেখুন →
+                      </button>
                     </div>
                   ))}
                 </div>

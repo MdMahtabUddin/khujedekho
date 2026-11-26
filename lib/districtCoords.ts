@@ -100,7 +100,60 @@ export function getDistrictGeo(districtBn: string): DistrictGeoMeta {
   );
 }
 
-export function estimateRoadRoute(fromBn: string, toBn: string) {
+export function getRouteTransportSuggestions(fromBn: string, toBn: string) {
+  const fromGeo = getDistrictGeo(fromBn);
+  const toGeo = getDistrictGeo(toBn);
+
+  const pair = `${fromBn} ${toBn}`;
+  const isCtgBelt = /চট্টগ্রাম|কক্সবাজার|ফেনী|কুমিল্লা|রাঙামাটি|বান্দরবান|খাগড়াছড়ি/.test(pair);
+  const isSylhetBelt = /সিলেট|মৌলভীবাজার|সুনামগঞ্জ|হবিগঞ্জ/.test(pair);
+  const isNorthBelt = /রাজশাহী|বগুড়া|পাবনা|সিরাজগঞ্জ|নাটোর|নওগাঁ|চাঁপাইনবাবগঞ্জ|জয়পুরহাট|রংপুর|দিনাজপুর|কুড়িগ্রাম|গাইবান্ধা|নীলফামারী|লালমনিরহাট|ঠাকুরগাঁও|পঞ্চগড়/.test(pair);
+  const isKhulnaBelt = /খুলনা|যশোর|সাতক্ষীরা|বাগেরহাট|কুষ্টিয়া|ঝিনাইদহ|মাগুরা|নড়াইল|চুয়াডাঙ্গা|মেহেরপুর/.test(pair);
+  const isBarishalBelt = /বরিশাল|পটুয়াখালী|ভোলা|পিরোজপুর|বরগুনা|ঝালকাঠি|চাঁদপুর|শরীয়তপুর/.test(pair);
+  const isMymensinghBelt = /ময়মনসিংহ|ময়মনসিংহ|জামালপুর|নেত্রকোণা|শেরপুর/.test(pair);
+
+  let buses: string[] = ["হানিফ এন্টারপ্রাইজ", "শ্যামলী পরিবহন", "এনা পরিবহন"];
+  if (isCtgBelt) {
+    buses = ["গ্রীন লাইন", "হানিফ এন্টারপ্রাইজ", "শ্যামলী পরিবহন", "সৌদিয়া", "সোহাগ পরিবহন", "সেন্টমার্টিন"];
+  } else if (isSylhetBelt) {
+    buses = ["এনা পরিবহন", "লন্ডন এক্সপ্রেস", "গ্রীন লাইন", "হানিফ এন্টারপ্রাইজ", "শ্যামলী পরিবহন"];
+  } else if (isNorthBelt) {
+    buses = ["দেশ ট্রাভেলস", "নাবিল পরিবহন", "গ্রামীণ ট্রাভেলস", "এসআর ট্রাভেলস", "হানিফ", "শ্যামলী"];
+  } else if (isKhulnaBelt) {
+    buses = ["সোহাগ পরিবহন", "ঈগল পরিবহন", "হানিফ", "টুঙ্গিপাড়া এক্সপ্রেস", "ইমাদ পরিবহন"];
+  } else if (isBarishalBelt) {
+    buses = ["সাকুরা পরিবহন", "হানিফ", "সোহাগ পরিবহন", "গোল্ডেন লাইন", "ইমাদ পরিবহন"];
+  } else if (isMymensinghBelt) {
+    buses = ["এনা পরিবহন", "আলম এশিয়া", "সৌখিন এক্সপ্রেস", "ইসলাম পরিবহন"];
+  }
+
+  let launches: string[] = [];
+  if (toBn === "বরিশাল" || fromBn === "বরিশাল") {
+    launches = ["এমভি সুন্দরবন", "এমভি পারাবত", "এমভি সুরভী", "এমভি কীর্তনখোলা", "এমভি মানামী"];
+  } else if (toBn === "চাঁদপুর" || fromBn === "চাঁদপুর") {
+    launches = ["এমভি বোগদাদিয়া", "এমভি রফরফ", "এমভি সোনার তরী", "এমভি প্রিন্স আওলাদ"];
+  } else if (toBn === "ভোলা" || toBn === "পটুয়াখালী" || toBn === "বরগুনা" || toBn === "পিরোজপুর" || toBn === "ঝালকাঠি") {
+    launches = ["এমভি কর্ণফুলী", "এমভি তাসরিফ", "এমভি পূবালী", "এমভি কুয়াকাটা", "এমভি ফারহান"];
+  } else if (toGeo.hasLaunch) {
+    launches = ["সদরঘাট–জেলা বিলাসবহুল লঞ্চ সার্ভিস"];
+  }
+
+  let planes: string[] = [];
+  if (toGeo.hasAirport || /রংপুর|দিনাজপুর|ঠাকুরগাঁও|পঞ্চগড়/.test(toBn)) {
+    planes = ["বিমান বাংলাদেশ এয়ারলাইন্স", "ইউএস-বাংলা এয়ারলাইন্স", "নভোএয়ার", "এয়ার অ্যাস্ট্রা"];
+  }
+
+  return {
+    buses,
+    launches,
+    planes,
+    hasTrain: Boolean(toGeo.hasTrain),
+    fromNameEn: fromGeo.nameEn,
+    toNameEn: toGeo.nameEn,
+  };
+}
+
+export function estimateRoadRoute(fromBn: string, toBn: string, fromPlaceBn?: string, toPlaceBn?: string) {
   const a = getDistrictGeo(fromBn);
   const b = getDistrictGeo(toBn);
   const R = 6371;
@@ -124,11 +177,16 @@ export function estimateRoadRoute(fromBn: string, toBn: string) {
       ? `${hours} ঘণ্টা ${mins} মিনিট (প্রায়)`
       : `${mins} মিনিট (প্রায়)`;
 
+  const originQuery = fromPlaceBn ? `${fromPlaceBn}, ${a.nameEn}, Bangladesh` : `${a.lat},${a.lon}`;
+  const destQuery = toPlaceBn ? `${toPlaceBn}, ${b.nameEn}, Bangladesh` : `${b.lat},${b.lon}`;
+  const transport = getRouteTransportSuggestions(fromBn, toBn);
+
   return {
     from: a,
     to: b,
     roadKm: fromBn === toBn ? 0 : roadKm,
     durationBn,
-    googleMapsDirUrl: `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lon}&destination=${b.lat},${b.lon}&travelmode=driving`,
+    transport,
+    googleMapsDirUrl: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originQuery)}&destination=${encodeURIComponent(destQuery)}&travelmode=driving`,
   };
 }
