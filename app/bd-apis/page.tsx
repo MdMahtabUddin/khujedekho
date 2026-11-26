@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { BdLiveInfoPayload, CityWeatherData, CurrencyRate } from "@/lib/bdFreeApis";
+import BdOpenDataHub from "@/components/BdOpenDataHub";
 import {
   ArrowLeft,
   Clock,
@@ -388,7 +389,10 @@ export default function BdApisPage() {
           </section>
         </div>
 
-        {/* SECTION 5: DEVELOPER FREE API DOCUMENTATION */}
+        {/* SECTION 5: LIVE AQI, FFWC, BMD, BBS ECONOMICS, DISTRICT/UPAZILA & BPPA TENDER */}
+        <BdOpenDataHub />
+
+        {/* SECTION 6: DEVELOPER FREE API DOCUMENTATION */}
         <section id="developer-api" className="rounded-3xl border border-zinc-300 bg-zinc-900 text-white p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-5">
             <div>
@@ -430,6 +434,12 @@ export default function BdApisPage() {
               <span className="text-indigo-400 font-bold">GET /api/bd-apis?type=prayer</span>
               <p className="text-zinc-400 font-sans text-xs">
                 আজকের ফজর, জোহর, আসর, মাগরিব, ইশা ও হিজরি তারিখ পেতে।
+              </p>
+            </div>
+            <div className="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-2 md:col-span-2">
+              <span className="text-cyan-400 font-bold">GET /api/bd-open-data?division=dhaka</span>
+              <p className="text-zinc-400 font-sans text-xs">
+                লাইভ AQI, BMD, FFWC নদ-নদী প্রবাহ, BBS/World Bank অর্থনৈতিক সূচক, জেলা/উপজেলা এবং BPPA সরকারি টেন্ডার স্ট্যাটাস পেতে।
               </p>
             </div>
           </div>
