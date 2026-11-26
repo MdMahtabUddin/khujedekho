@@ -1,9 +1,10 @@
 // app/post-codes/page.tsx - Comprehensive Bangladesh 64-District Postal Codes & Upazila Directory
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
+import { getDistrictThanaHighlights } from "@/lib/districtThanaHighlights";
 import {
   POST_CODES_DATA,
   BANGLADESH_DIVISIONS,
@@ -42,6 +43,21 @@ export default function PostCodesPage() {
   const [selectedDistrict, setSelectedDistrict] = useState<string>("ঢাকা");
   const [selectedUpazilaFilter, setSelectedUpazilaFilter] = useState<string>("all");
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [liveGeoDistricts, setLiveGeoDistricts] = useState<
+    { district: string; districtbn: string; upazillas: string[] }[]
+  >([]);
+
+  const DIVISION_SLUG_MAP: Record<string, string> = {
+    "ঢাকা": "dhaka",
+    "চট্টগ্রাম": "chattogram",
+    "রাজশাহী": "rajshahi",
+    "খুলনা": "khulna",
+    "বরিশাল": "barishal",
+    "সিলেট": "sylhet",
+    "রংপুর": "rangpur",
+    "ময়মনসিংহ": "mymensingh",
+    "ময়মনসিংহ": "mymensingh",
+  };
 
   // Copy handler with visual feedback
   const handleCopy = (code: string) => {
@@ -60,6 +76,37 @@ export default function PostCodesPage() {
   const currentDistrictInfo = useMemo(() => {
     return ALL_64_DISTRICTS.find((d) => d.districtBn === selectedDistrict) || ALL_64_DISTRICTS[0];
   }, [selectedDistrict]);
+
+  // Fetch live Geo Open Data (bdapis.com) for the active district's division
+  useEffect(() => {
+    const divSlug = DIVISION_SLUG_MAP[currentDistrictInfo.divisionBn] || "dhaka";
+    let active = true;
+    fetch(`/api/bd-open-data?division=${encodeURIComponent(divSlug)}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (active && Array.isArray(json?.geo?.districts)) {
+          setLiveGeoDistricts(json.geo.districts);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [currentDistrictInfo.divisionBn]);
+
+  const activeLiveGeo = useMemo(() => {
+    const norm = (s: string) => s.replace(/য়/g, "য়").trim();
+    const target = norm(selectedDistrict);
+    return liveGeoDistricts.find((d) => norm(d.districtbn) === target) || null;
+  }, [liveGeoDistricts, selectedDistrict]);
+
+  const thanaHighlights = useMemo(() => {
+    return getDistrictThanaHighlights(
+      selectedDistrict,
+      currentDistrictInfo.divisionBn,
+      activeLiveGeo?.upazillas || []
+    );
+  }, [selectedDistrict, currentDistrictInfo.divisionBn, activeLiveGeo]);
 
   // All post codes under the selected district
   const districtPostCodes = useMemo(() => {
@@ -490,6 +537,71 @@ export default function PostCodesPage() {
                   {copiedCode === currentDistrictInfo.headPostCode ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copiedCode === currentDistrictInfo.headPostCode ? "কপি হয়েছে!" : "কপি"}</span>
                 </span>
+              </div>
+            </div>
+
+            {/* MERGED SECTION: WHY POPULAR THANAS & LIVE OPEN DATA UPAZILAS */}
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+              {/* Popular Thanas / Upazilas & Why Famous */}
+              <div className="lg:col-span-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs sm:text-sm font-black text-zinc-900 dark:text-white flex items-center gap-1.5">
+                    <Sparkles className="h-4 w-4 text-amber-500 shrink-0" />
+                    <span>{selectedDistrict} জেলার প্রসিদ্ধ থানা ও পরিচিতির কারণ</span>
+                  </h3>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                    বিশেষ পরিচিতি
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {thanaHighlights.map((item) => (
+                    <div
+                      key={item.thanaBn}
+                      className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 p-3 space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-black text-zinc-900 dark:text-white">
+                          {item.thanaBn}
+                        </span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 shrink-0">
+                          {item.tagBn}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        {item.reasonBn}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Live Open Data Upazilas (bdapis.com) */}
+              <div className="lg:col-span-2 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs sm:text-sm font-black text-zinc-900 dark:text-white flex items-center gap-1.5">
+                    <Compass className="h-4 w-4 text-emerald-600 shrink-0" />
+                    <span>লাইভ ওপেন ডেটা উপজেলা তালিকা</span>
+                  </h3>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                    bdapis.com
+                  </span>
+                </div>
+                {activeLiveGeo ? (
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeLiveGeo.upazillas.map((u) => (
+                      <span
+                        key={u}
+                        className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300"
+                      >
+                        {u}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-zinc-500">
+                    {currentDistrictInfo.divisionBn} বিভাগের লাইভ উপজেলা ডেটা লোড হচ্ছে...
+                  </p>
+                )}
               </div>
             </div>
 
