@@ -11,7 +11,7 @@ import { AnimatedHero } from "@/components/AnimatedHero";
 import { DhakaLiveAlertTicker } from "@/components/DhakaLiveAlertTicker";
 import { TodayMarketScheduleSection } from "@/components/TodayMarketScheduleSection";
 import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
-import { HealthcarePricingSection } from "@/components/HealthcarePricingSection";
+import UnifiedHealthHub from "@/components/UnifiedHealthHub";
 import { AmbulanceDispatchSection } from "@/components/AmbulanceDispatchSection";
 import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools";
 import { BangladeshPrayerTimesHub } from "@/components/BangladeshPrayerTimesHub";
@@ -1172,8 +1172,8 @@ export default function HomePage() {
             {/* Tab 3: Health & Emergency */}
             {activeHomeTab === "health" && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 space-y-6">
+                <UnifiedHealthHub />
                 <AmbulanceDispatchSection />
-                <HealthcarePricingSection />
               </div>
             )}
 
