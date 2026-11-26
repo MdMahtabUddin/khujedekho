@@ -1,8 +1,20 @@
-// app/api/bd-open-data/route.ts - Live Bangladesh Open Data Aggregator (AQI, FFWC/Flood, BMD, BBS/WorldBank Economics, District/Upazila, BPPA Tender)
+// app/api/bd-open-data/route.ts - Live Bangladesh Open Data Aggregator (DGHS, AQI, FFWC/Flood, BMD, BBS/WorldBank Economics, District/Upazila, BPPA Tender)
 import { NextResponse } from "next/server";
+import { nationalSpecializedHospitals } from "@/lib/nationalHospitalsData";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
+
+const DIV_COORDS = [
+  { id: "dhaka", nameBn: "ঢাকা", lat: 23.8103, lon: 90.4125 },
+  { id: "chattogram", nameBn: "চট্টগ্রাম", lat: 22.3569, lon: 91.7832 },
+  { id: "sylhet", nameBn: "সিলেট", lat: 24.8949, lon: 91.8687 },
+  { id: "rajshahi", nameBn: "রাজশাহী", lat: 24.3636, lon: 88.6241 },
+  { id: "khulna", nameBn: "খুলনা", lat: 22.8456, lon: 89.5403 },
+  { id: "barishal", nameBn: "বরিশাল", lat: 22.701, lon: 90.3535 },
+  { id: "rangpur", nameBn: "রংপুর", lat: 25.7439, lon: 89.2752 },
+  { id: "mymensingh", nameBn: "ময়মনসিংহ", lat: 24.7471, lon: 90.4203 },
+];
 
 const RIVER_BASINS = [
   { id: "dhaka", nameBn: "ঢাকা (বুড়িগঙ্গা/শীতলক্ষ্যা)", lat: 23.7104, lon: 90.4074 },
@@ -48,13 +60,17 @@ export async function GET(request: Request) {
   const division = (searchParams.get("division") || "dhaka").toLowerCase();
 
   // Run all live upstream requests in parallel
+  const lats = DIV_COORDS.map((c) => c.lat).join(",");
+  const lons = DIV_COORDS.map((c) => c.lon).join(",");
+
   const [
+    dghsOnline,
     bmdOnline,
     ffwcOnline,
     bppaOnline,
     eprocureOnline,
-    dhakaAqiRes,
-    dhakaWeatherRes,
+    multiAqiRes,
+    multiWeatherRes,
     floodResults,
     gdpGrowth,
     inflation,
@@ -62,19 +78,20 @@ export async function GET(request: Request) {
     population,
     geoRes,
   ] = await Promise.all([
+    checkStatus("https://dghs.gov.bd"),
     checkStatus("https://bmd.gov.bd"),
     checkStatus("https://www.ffwc.gov.bd"),
     checkStatus("https://bppa.gov.bd"),
     checkStatus("https://www.eprocure.gov.bd"),
     fetch(
-      "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=23.8103&longitude=90.4125&current=us_aqi,pm2_5,pm10&timezone=Asia/Dhaka",
-      { cache: "no-store", signal: AbortSignal.timeout(4000) }
+      `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}&current=us_aqi,pm2_5,pm10&timezone=Asia/Dhaka`,
+      { cache: "no-store", signal: AbortSignal.timeout(4500) }
     )
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null),
     fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=23.8103&longitude=90.4125&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia/Dhaka",
-      { cache: "no-store", signal: AbortSignal.timeout(4000) }
+      `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia/Dhaka`,
+      { cache: "no-store", signal: AbortSignal.timeout(4500) }
     )
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null),
@@ -118,19 +135,58 @@ export async function GET(request: Request) {
       }))
     : [];
 
+  const aqiList = Array.isArray(multiAqiRes) ? multiAqiRes : multiAqiRes ? [multiAqiRes] : [];
+  const weatherList = Array.isArray(multiWeatherRes)
+    ? multiWeatherRes
+    : multiWeatherRes
+    ? [multiWeatherRes]
+    : [];
+
+  const divisionAqi = DIV_COORDS.map((c, idx) => ({
+    id: c.id,
+    nameBn: c.nameBn,
+    aqi: aqiList[idx]?.current?.us_aqi ?? null,
+    pm25: aqiList[idx]?.current?.pm2_5 ?? null,
+    pm10: aqiList[idx]?.current?.pm10 ?? null,
+    tempC: weatherList[idx]?.current?.temperature_2m ?? null,
+    humidity: weatherList[idx]?.current?.relative_humidity_2m ?? null,
+    windKmh: weatherList[idx]?.current?.wind_speed_10m ?? null,
+  }));
+
+  const dhakaAqiItem = divisionAqi[0];
+
+  // BST OPD counter check (Sun-Thu 08:00-14:30)
+  const bst = new Date(Date.now() + 6 * 60 * 60 * 1000);
+  const bstDay = bst.getUTCDay();
+  const bstMins = bst.getUTCHours() * 60 + bst.getUTCMinutes();
+  const isOpdOpen = bstDay !== 5 && bstDay !== 6 && bstMins >= 480 && bstMins <= 870;
+
   return NextResponse.json(
     {
       success: true,
       updatedAt: new Date().toISOString(),
+      dghs: {
+        portalOnline: dghsOnline,
+        trackedHospitals: nationalSpecializedHospitals.length,
+        isOpdOpen,
+        opdHoursBn: "রবি–বৃহঃ সকাল ৮:০০ – দুপুর ২:৩০ (৳১০ টিকিট)",
+        emergencyStatusBn: "২৪/৭ জরুরি বিভাগ ও ভর্তি চালু",
+        hotline: "16263",
+        controlRoom: "02-223385935",
+        portalUrl: "https://dghs.gov.bd",
+        dashboardUrl: "https://dashboard.dghs.gov.bd",
+        facilityRegistryUrl: "https://facilityregistry.dghs.gov.bd",
+      },
       aqiBmd: {
         bmdPortalOnline: bmdOnline,
-        dhakaAqi: dhakaAqiRes?.current?.us_aqi ?? null,
-        pm25: dhakaAqiRes?.current?.pm2_5 ?? null,
-        pm10: dhakaAqiRes?.current?.pm10 ?? null,
-        tempC: dhakaWeatherRes?.current?.temperature_2m ?? null,
-        humidity: dhakaWeatherRes?.current?.relative_humidity_2m ?? null,
-        windKmh: dhakaWeatherRes?.current?.wind_speed_10m ?? null,
+        dhakaAqi: dhakaAqiItem?.aqi ?? null,
+        pm25: dhakaAqiItem?.pm25 ?? null,
+        pm10: dhakaAqiItem?.pm10 ?? null,
+        tempC: dhakaAqiItem?.tempC ?? null,
+        humidity: dhakaAqiItem?.humidity ?? null,
+        windKmh: dhakaAqiItem?.windKmh ?? null,
         bmdUrl: "https://bmd.gov.bd",
+        divisions: divisionAqi,
       },
       ffwc: {
         ffwcPortalOnline: ffwcOnline,

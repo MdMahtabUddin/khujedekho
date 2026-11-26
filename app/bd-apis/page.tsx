@@ -109,6 +109,9 @@ export default function BdApisPage() {
       </div>
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* NATIONAL OPEN DATA HUB: DGHS, AQI/BMD, FFWC, BBS ECONOMICS, GEO & BPPA TENDER */}
+        <BdOpenDataHub />
+
         {/* SECTION 1: PRAYER TIMES */}
         <section className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-xs dark:border-emerald-950 dark:bg-zinc-900 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
@@ -388,9 +391,6 @@ export default function BdApisPage() {
             </div>
           </section>
         </div>
-
-        {/* SECTION 5: LIVE AQI, FFWC, BMD, BBS ECONOMICS, DISTRICT/UPAZILA & BPPA TENDER */}
-        <BdOpenDataHub />
 
         {/* SECTION 6: DEVELOPER FREE API DOCUMENTATION */}
         <section id="developer-api" className="rounded-3xl border border-zinc-300 bg-zinc-900 text-white p-6 sm:p-8 space-y-6">
