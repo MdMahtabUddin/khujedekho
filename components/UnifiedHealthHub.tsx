@@ -2,12 +2,12 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { VACCINATION_SCHEDULE } from "@/lib/citizenGovPulseData";
 import {
   MEDICAL_TEST_FEES,
   GOVT_HOSPITAL_BED_CHARGES,
-  VACCINATION_SCHEDULE,
   GOVT_FREE_HEALTH_BENEFITS,
-} from "@/lib/citizenGovPulseData";
+} from "@/lib/healthHubData";
 import {
   Activity,
   BedDouble,
@@ -48,7 +48,8 @@ export default function UnifiedHealthHub() {
     if (!q) return MEDICAL_TEST_FEES;
     return MEDICAL_TEST_FEES.filter(
       (t) =>
-        t.testNameBn.toLowerCase().includes(q) ||
+        t.nameBn.toLowerCase().includes(q) ||
+        t.nameEn.toLowerCase().includes(q) ||
         (t.categoryBn && t.categoryBn.toLowerCase().includes(q))
     );
   }, [testSearch]);
@@ -236,7 +237,7 @@ export default function UnifiedHealthHub() {
               {filteredTests.map((t) => (
                 <div key={t.id} className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2 bg-zinc-50/50 dark:bg-zinc-800/30">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-xs font-black text-zinc-900 dark:text-white leading-snug">{t.testNameBn}</h3>
+                    <h3 className="text-xs font-black text-zinc-900 dark:text-white leading-snug">{t.nameBn}</h3>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-200 shrink-0">
                       {t.categoryBn}
                     </span>
@@ -248,7 +249,7 @@ export default function UnifiedHealthHub() {
                     </div>
                     <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 p-2">
                       <span className="text-[10px] text-zinc-500 block">বেসরকারি (গড়)</span>
-                      <span className="font-mono font-black text-zinc-800 dark:text-zinc-200">{t.privateFeeRangeBn}</span>
+                      <span className="font-mono font-black text-zinc-800 dark:text-zinc-200">{t.privateFeeBn}</span>
                     </div>
                   </div>
                 </div>
@@ -261,17 +262,14 @@ export default function UnifiedHealthHub() {
         {activeTab === "beds" && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {GOVT_HOSPITAL_BED_CHARGES.map((bed) => (
-              <div key={bed.id} className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2 bg-zinc-50/50 dark:bg-zinc-800/30">
+              <div key={bed.typeBn} className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2 bg-zinc-50/50 dark:bg-zinc-800/30">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-black text-zinc-900 dark:text-white">{bed.wardTypeBn}</span>
-                  <span className="font-mono text-xs font-black text-rose-600">{bed.dailyChargeBn}</span>
+                  <span className="text-xs font-black text-zinc-900 dark:text-white">{bed.typeBn}</span>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${bed.color}`}>{bed.badgeBn}</span>
                 </div>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{bed.facilitiesBn}</p>
-                {bed.admissionNoteBn && (
-                  <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                    ভর্তি তথ্য: {bed.admissionNoteBn}
-                  </p>
-                )}
+                <div className="font-mono text-sm font-black text-rose-600">{bed.rateBn}</div>
+                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{bed.notesBn}</p>
+                <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">{bed.subBn}</p>
               </div>
             ))}
           </div>
@@ -301,16 +299,21 @@ export default function UnifiedHealthHub() {
         {activeTab === "benefits" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {GOVT_FREE_HEALTH_BENEFITS.map((b) => (
-              <div key={b.id} className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2 bg-zinc-50/50 dark:bg-zinc-800/30">
+              <div key={b.titleBn} className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2 bg-zinc-50/50 dark:bg-zinc-800/30">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-black text-zinc-900 dark:text-white">{b.titleBn}</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
-                    {b.providerBn}
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 shrink-0">
+                    {b.badgeBn}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">{b.benefitDetailsBn}</p>
-                <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
-                  কারা পাবেন: {b.eligibilityBn}
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">{b.descBn}</p>
+                <div className="pt-1 flex items-center justify-between text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                  <span>{b.actionText}</span>
+                  {b.portalUrl && (
+                    <a href={b.portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
+                      <span>পোর্টাল</span><ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
