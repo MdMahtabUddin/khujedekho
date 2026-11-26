@@ -1120,9 +1120,15 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/electricity"
-                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all shadow-2xs"
+                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all shadow-2xs hover:-translate-y-0.5"
                 >
                   <span>⚡ বিদ্যুৎ ও লোডশেডিং</span>
+                </Link>
+                <Link
+                  href="/bd-apis"
+                  className="inline-flex items-center gap-1 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 border border-sky-300/80 dark:border-sky-800 px-2.5 py-1 font-black text-sky-900 dark:text-sky-200 transition-all shadow-2xs hover:-translate-y-0.5"
+                >
+                  <span>📡 ওপেন ডেটা (DGHS/AQI/BPPA)</span>
                 </Link>
                 <Link
                   href="/gas-water"

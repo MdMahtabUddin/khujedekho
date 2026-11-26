@@ -559,6 +559,19 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
+                          href="/bd-apis"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
+                        >
+                          <Sparkles className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "লাইভ ওপেন ডেটা ও API হাব" : "Live Open Data & API Hub"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "DGHS, FFWC, BBS ও BPPA টেন্ডার" : "DGHS, FFWC, BBS & BPPA"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
                           href="/tourist-places"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-teal-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-teal-700 transition-colors"
