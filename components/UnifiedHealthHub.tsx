@@ -283,12 +283,12 @@ export default function UnifiedHealthHub() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-black text-zinc-900 dark:text-white">{v.vaccineNameBn}</span>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                    {v.ageGroupBn}
+                    {v.targetAgeBn}
                   </span>
                 </div>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400">{v.diseasesPreventedBn}</p>
+                <p className="text-[11px] text-zinc-600 dark:text-zinc-400">{v.preventsDiseaseBn}</p>
                 <div className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
-                  ডোজ ও কেন্দ্র: {v.dosesBn} • {v.whereToGetBn}
+                  ডোজ ও কেন্দ্র: {v.doseNumberBn} • {v.centerCategoryBn} ({v.costBn})
                 </div>
               </div>
             ))}
