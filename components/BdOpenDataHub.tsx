@@ -211,19 +211,33 @@ export default function BdOpenDataHub() {
 
               <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-800 p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
-                  <h3 className="text-sm font-black text-zinc-900 dark:text-white">
-                    অফিসিয়াল DGHS সিস্টেমস ও ডিরেক্টরি
-                  </h3>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <a href="https://dghs.gov.bd" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 px-3 py-1.5 text-xs font-bold hover:border-teal-500">
-                      <span>dghs.gov.bd</span><ExternalLink className="h-3 w-3" />
-                    </a>
-                    <a href="https://dashboard.dghs.gov.bd" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 px-3 py-1.5 text-xs font-bold hover:border-teal-500">
-                      <span>Health Dashboard</span><ExternalLink className="h-3 w-3" />
-                    </a>
-                    <a href="https://facilityregistry.dghs.gov.bd" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 px-3 py-1.5 text-xs font-bold hover:border-teal-500">
-                      <span>Facility Registry</span><ExternalLink className="h-3 w-3" />
-                    </a>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                      লাইভ DGHS সিস্টেমস ও পোর্টাল (dghs.gov.bd)
+                    </h3>
+                    {dghs?.eAppointmentOnline && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                        ই-অ্যাপয়েন্টমেন্ট লাইভ
+                      </span>
+                    )}
+                  </div>
+                  <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+                    {(dghs?.liveSystems?.length ? dghs.liveSystems : [
+                      { title: "DGHS মূল পোর্টাল (dghs.gov.bd)", url: "https://dghs.gov.bd" },
+                      { title: "DGHS হেলথ ড্যাশবোর্ড", url: "https://dashboard.dghs.gov.bd" },
+                      { title: "ফ্যাসিলিটি রেজিস্ট্রি", url: "https://facilityregistry.dghs.gov.bd" },
+                    ]).map((sys: { title: string; url: string }) => (
+                      <a
+                        key={sys.url}
+                        href={sys.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 px-3 py-2 text-xs font-bold hover:border-teal-500 transition-colors"
+                      >
+                        <span className="truncate text-zinc-800 dark:text-zinc-200">{sys.title}</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-teal-600 shrink-0" />
+                      </a>
+                    ))}
                   </div>
                 </div>
 
@@ -432,44 +446,74 @@ export default function BdOpenDataHub() {
 
         {/* 6. GOVT TENDER (BPPA / e-GP) */}
         {activeTab === "tender" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-black text-zinc-900 dark:text-white">
-                    BPPA (বাংলাদেশ পাবলিক প্রকিউরমেন্ট অথরিটি)
-                  </span>
-                  <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${tender?.bppaOnline ? "bg-emerald-50 text-emerald-700" : "bg-zinc-100 text-zinc-600"}`}>
-                    {tender?.bppaOnline ? "পোর্টাল অনলাইন" : "যাচাইকৃত"}
-                  </span>
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-black text-zinc-900 dark:text-white">
+                      BPPA (বাংলাদেশ পাবলিক প্রকিউরমেন্ট অথরিটি)
+                    </span>
+                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${tender?.bppaOnline ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300" : "bg-zinc-100 text-zinc-600"}`}>
+                      {tender?.bppaOnline ? "পোর্টাল অনলাইন" : "যাচাইকৃত"}
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    সরকারি ক্রয় নীতিমালা (PPR), প্রজ্ঞাপন, সার্কুলার ও অফিসিয়াল নোটিশ সরাসরি BPPA পোর্টালে দেখুন।
+                  </p>
                 </div>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  সরকারি ক্রয় নীতিমালা (PPR), প্রজ্ঞাপন, সার্কুলার ও অফিসিয়াল নোটিশ সরাসরি BPPA পোর্টালে দেখুন।
-                </p>
+                <a href="https://bppa.gov.bd" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2.5 text-xs font-black">
+                  <span>bppa.gov.bd খুলুন</span><ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
-              <a href="https://bppa.gov.bd" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2.5 text-xs font-black">
-                <span>bppa.gov.bd খুলুন</span><ExternalLink className="h-3.5 w-3.5" />
-              </a>
+
+              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-black text-zinc-900 dark:text-white">
+                      e-GP (ইলেকট্রনিক গভর্নমেন্ট প্রকিউরমেন্ট)
+                    </span>
+                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${tender?.eprocureOnline ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300" : "bg-zinc-100 text-zinc-600"}`}>
+                      {tender?.eprocureOnline ? "পোর্টাল অনলাইন" : "যাচাইকৃত"}
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    সকল সরকারি মন্ত্রণালয়, এলজিইডি, সড়ক ও জনপথ এবং অন্যান্য সংস্থার চলমান লাইভ দরপত্র (Tender) সার্চ করুন।
+                  </p>
+                </div>
+                <a href="https://www.eprocure.gov.bd" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-black">
+                  <span>eprocure.gov.bd (লাইভ টেন্ডার)</span><ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
 
-            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
+            {/* Live BPPA Notices / Circulars Feed */}
+            {Array.isArray(tender?.liveNotices) && tender.liveNotices.length > 0 && (
+              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-black text-zinc-900 dark:text-white">
-                    e-GP (ইলেকট্রনিক গভর্নমেন্ট প্রকিউরমেন্ট)
-                  </span>
-                  <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${tender?.eprocureOnline ? "bg-emerald-50 text-emerald-700" : "bg-zinc-100 text-zinc-600"}`}>
-                    {tender?.eprocureOnline ? "পোর্টাল অনলাইন" : "যাচাইকৃত"}
+                  <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                    সর্বশেষ লাইভ BPPA বিজ্ঞপ্তি ও টেন্ডার আপডেট
+                  </h3>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                    LIVE • bppa.gov.bd
                   </span>
                 </div>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  সকল সরকারি মন্ত্রণালয়, এলজিইডি, সড়ক ও জনপথ এবং অন্যান্য সংস্থার চলমান লাইভ দরপত্র (Tender) সার্চ করুন।
-                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {tender.liveNotices.map((item: { title: string; url: string }) => (
+                    <a
+                      key={item.url}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 px-3.5 py-2.5 text-xs font-bold hover:border-emerald-500 transition-colors"
+                    >
+                      <span className="truncate text-zinc-800 dark:text-zinc-200">{item.title}</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                    </a>
+                  ))}
+                </div>
               </div>
-              <a href="https://www.eprocure.gov.bd" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-black">
-                <span>eprocure.gov.bd (লাইভ টেন্ডার)</span><ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </div>
+            )}
           </div>
         )}
       </div>

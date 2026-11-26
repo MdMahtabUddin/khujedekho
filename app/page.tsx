@@ -1945,7 +1945,7 @@ export default function HomePage() {
                         return (
                           <Link
                             key={seba.id}
-                            href={`/gov-services?tab=${seba.tab}`}
+                            href={`/gov-services-${seba.tab}`}
                             onClick={(e) => {
                               if (isModuleInMaintenance) {
                                 e.preventDefault();

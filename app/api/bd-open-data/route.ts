@@ -36,6 +36,78 @@ async function checkStatus(url: string): Promise<boolean> {
   }
 }
 
+async function fetchLiveBppaNotices(): Promise<{ online: boolean; notices: { title: string; url: string }[] }> {
+  try {
+    const res = await fetch("https://bppa.gov.bd", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(4500),
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      },
+    });
+    if (!res.ok) return { online: false, notices: [] };
+    const html = await res.text();
+    const seen = new Set<string>();
+    const notices: { title: string; url: string }[] = [];
+    const regex = /<a[^>]+href=["'](\/media-communication\/news-[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = regex.exec(html)) !== null) {
+      const title = m[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const url = `https://bppa.gov.bd${m[1]}`;
+      if (title.length > 10 && !seen.has(url)) {
+        seen.add(url);
+        notices.push({ title, url });
+      }
+      if (notices.length >= 6) break;
+    }
+    return { online: true, notices };
+  } catch {
+    return { online: false, notices: [] };
+  }
+}
+
+async function fetchLiveDghsUpdates(): Promise<{
+  online: boolean;
+  eAppointmentOnline: boolean;
+  systems: { title: string; url: string }[];
+}> {
+  const [dghsRes, eAppOnline] = await Promise.all([
+    fetch("https://dghs.gov.bd", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(4500),
+    }).catch(() => null),
+    checkStatus("https://eappointment.dghs.gov.bd/"),
+  ]);
+
+  if (!dghsRes || !dghsRes.ok) {
+    return { online: false, eAppointmentOnline: eAppOnline, systems: [] };
+  }
+
+  try {
+    const html = await dghsRes.text();
+    const seen = new Set<string>();
+    const systems: { title: string; url: string }[] = [];
+    const regex = /<a[^>]+href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = regex.exec(html)) !== null) {
+      const url = m[1];
+      const title = m[2].replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+      if (
+        title.length > 12 &&
+        (url.includes("dghs.gov.bd") || url.includes("mohfw.gov.bd")) &&
+        !seen.has(url)
+      ) {
+        seen.add(url);
+        systems.push({ title, url });
+      }
+      if (systems.length >= 6) break;
+    }
+    return { online: true, eAppointmentOnline: eAppOnline, systems };
+  } catch {
+    return { online: true, eAppointmentOnline: eAppOnline, systems: [] };
+  }
+}
+
 async function fetchWorldBankIndicator(indicator: string): Promise<{ value: number | null; year: string | null }> {
   try {
     const res = await fetch(
@@ -64,10 +136,10 @@ export async function GET(request: Request) {
   const lons = DIV_COORDS.map((c) => c.lon).join(",");
 
   const [
-    dghsOnline,
+    dghsLive,
     bmdOnline,
     ffwcOnline,
-    bppaOnline,
+    bppaLive,
     eprocureOnline,
     multiAqiRes,
     multiWeatherRes,
@@ -78,10 +150,10 @@ export async function GET(request: Request) {
     population,
     geoRes,
   ] = await Promise.all([
-    checkStatus("https://dghs.gov.bd"),
+    fetchLiveDghsUpdates(),
     checkStatus("https://bmd.gov.bd"),
     checkStatus("https://www.ffwc.gov.bd"),
-    checkStatus("https://bppa.gov.bd"),
+    fetchLiveBppaNotices(),
     checkStatus("https://www.eprocure.gov.bd"),
     fetch(
       `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}&current=us_aqi,pm2_5,pm10&timezone=Asia/Dhaka`,
@@ -166,7 +238,8 @@ export async function GET(request: Request) {
       success: true,
       updatedAt: new Date().toISOString(),
       dghs: {
-        portalOnline: dghsOnline,
+        portalOnline: dghsLive.online,
+        eAppointmentOnline: dghsLive.eAppointmentOnline,
         trackedHospitals: nationalSpecializedHospitals.length,
         isOpdOpen,
         opdHoursBn: "রবি–বৃহঃ সকাল ৮:০০ – দুপুর ২:৩০ (৳১০ টিকিট)",
@@ -176,6 +249,7 @@ export async function GET(request: Request) {
         portalUrl: "https://dghs.gov.bd",
         dashboardUrl: "https://dashboard.dghs.gov.bd",
         facilityRegistryUrl: "https://facilityregistry.dghs.gov.bd",
+        liveSystems: dghsLive.systems,
       },
       aqiBmd: {
         bmdPortalOnline: bmdOnline,
@@ -208,10 +282,11 @@ export async function GET(request: Request) {
         districts,
       },
       tender: {
-        bppaOnline,
+        bppaOnline: bppaLive.online,
         eprocureOnline,
         bppaUrl: "https://bppa.gov.bd",
         eprocureUrl: "https://www.eprocure.gov.bd",
+        liveNotices: bppaLive.notices,
       },
     },
     {

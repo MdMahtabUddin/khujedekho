@@ -1222,8 +1222,9 @@ ${gdApplicantName || "[আপনার নাম]"}
     }
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
-      url.searchParams.set("tab", tabId);
-      window.history.replaceState(null, "", url.toString());
+      url.pathname = `/gov-services-${tabId}`;
+      url.searchParams.delete("tab");
+      window.history.replaceState(null, "", url.pathname + url.search);
     }
   };
 
@@ -4782,7 +4783,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     </div>
                     <div className="pt-2 border-t border-amber-200/60 dark:border-zinc-700 flex items-center justify-between text-xs">
                       <Link
-                        href="/gov-services?tab=smart_tools&tool=land"
+                        href="/gov-services-smart_tools?tool=land"
                         className="font-bold text-amber-700 dark:text-amber-400 hover:underline"
                       >
                         📐 জমির মাপ ক্যালকুলেটর →
