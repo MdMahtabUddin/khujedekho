@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import "leaflet/dist/leaflet.css";
 import { DistrictSummary } from "@/lib/postCodesData";
 import { getDistrictGeo } from "@/lib/districtCoords";
 import { Compass, LocateFixed } from "lucide-react";
@@ -23,19 +24,13 @@ export default function GeoPostCodeMap({
   const layerGroupRef = useRef<any>(null);
   const [ready, setReady] = useState(false);
 
-  // Initialize Leaflet once
+  // Initialize Leaflet once with bundled local CSS
   useEffect(() => {
     let mounted = true;
+    let resizeObs: ResizeObserver | null = null;
+
     async function init() {
       const L = (await import("leaflet")).default;
-      if (!document.getElementById("leaflet-css")) {
-        const link = document.createElement("link");
-        link.id = "leaflet-css";
-        link.rel = "stylesheet";
-        link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-        document.head.appendChild(link);
-      }
-
       if (!mounted || !containerRef.current) return;
       if ((containerRef.current as any)._leaflet_id) return;
 
@@ -44,21 +39,32 @@ export default function GeoPostCodeMap({
         scrollWheelZoom: true,
       }).setView([23.75, 90.35], 7);
 
-      // Google-Maps-like clean Voyager basemap
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        attribution: "&copy; OpenStreetMap &copy; CARTO",
-        maxZoom: 18,
+      // 100% Free OpenStreetMap standard tiles
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19,
       }).addTo(map);
 
       const group = L.layerGroup().addTo(map);
       mapRef.current = map;
       layerGroupRef.current = group;
+
+      // Ensure tiles fill container properly after layout settles
+      setTimeout(() => map.invalidateSize(), 200);
+      if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+        resizeObs = new ResizeObserver(() => {
+          map.invalidateSize();
+        });
+        resizeObs.observe(containerRef.current);
+      }
+
       setReady(true);
     }
 
     init();
     return () => {
       mounted = false;
+      if (resizeObs) resizeObs.disconnect();
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -67,7 +73,7 @@ export default function GeoPostCodeMap({
     };
   }, []);
 
-  // Re-render markers & route polyline when fromDistrict / toDistrict changes
+  // Re-render markers & real free OSRM road route when fromDistrict / toDistrict changes
   useEffect(() => {
     if (!ready || !mapRef.current || !layerGroupRef.current) return;
 
@@ -82,25 +88,41 @@ export default function GeoPostCodeMap({
       const fromGeo = getDistrictGeo(fromDistrict);
       const toGeo = getDistrictGeo(toDistrict);
 
-      // Draw route polyline if From != To
+      // Fetch real road polyline via 100% free OSRM API (with straight-line fallback)
       if (fromDistrict !== toDistrict) {
-        // Subtle outer glow line
-        L.polyline(
-          [
-            [fromGeo.lat, fromGeo.lon],
-            [toGeo.lat, toGeo.lon],
-          ],
-          { color: "#93c5fd", weight: 8, opacity: 0.55 }
-        ).addTo(group);
+        let routeLatLngs: [number, number][] = [
+          [fromGeo.lat, fromGeo.lon],
+          [toGeo.lat, toGeo.lon],
+        ];
+        try {
+          const osrmRes = await fetch(
+            `https://router.project-osrm.org/route/v1/driving/${fromGeo.lon},${fromGeo.lat};${toGeo.lon},${toGeo.lat}?overview=simplified&geometries=geojson`,
+            { signal: AbortSignal.timeout(3500) }
+          );
+          if (osrmRes.ok) {
+            const osrmJson = await osrmRes.json();
+            const coords = osrmJson?.routes?.[0]?.geometry?.coordinates;
+            if (Array.isArray(coords) && coords.length > 1) {
+              routeLatLngs = coords.map((c: [number, number]) => [c[1], c[0]]);
+            }
+          }
+        } catch {
+          // Fallback to direct line
+        }
 
-        // Google-Maps blue route line
-        L.polyline(
-          [
-            [fromGeo.lat, fromGeo.lon],
-            [toGeo.lat, toGeo.lon],
-          ],
-          { color: "#2563eb", weight: 4, opacity: 0.95, dashArray: "8 6" }
-        ).addTo(group);
+        if (cancelled || !layerGroupRef.current) return;
+
+        L.polyline(routeLatLngs, {
+          color: "#93c5fd",
+          weight: 9,
+          opacity: 0.6,
+        }).addTo(group);
+
+        L.polyline(routeLatLngs, {
+          color: "#2563eb",
+          weight: 4.5,
+          opacity: 0.95,
+        }).addTo(group);
       }
 
       // Draw 64 district markers
@@ -141,7 +163,7 @@ export default function GeoPostCodeMap({
             fillColor: "#18181b",
             color: "#ffffff",
             weight: 1.5,
-            fillOpacity: 0.78,
+            fillOpacity: 0.8,
           })
             .bindTooltip(`${d.districtBn} (${d.headPostCode})`, { direction: "top" })
             .addTo(group)
@@ -174,10 +196,10 @@ export default function GeoPostCodeMap({
   };
 
   return (
-    <div className="relative w-full h-[460px] lg:h-full lg:min-h-[580px] rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-sm bg-zinc-100 dark:bg-zinc-900">
+    <div className="relative w-full h-[460px] lg:h-[580px] rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-sm bg-zinc-100 dark:bg-zinc-900">
       <div ref={containerRef} className="w-full h-full z-0" />
 
-      {/* Google Maps-style Floating Top Pill */}
+      {/* Floating Top Controls */}
       <div className="pointer-events-none absolute top-3 left-3 right-3 z-[400] flex items-center justify-between gap-2">
         <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-zinc-800 dark:text-zinc-100 shadow-md border border-zinc-200/80 dark:border-zinc-700">
           <Compass className="h-3.5 w-3.5 text-blue-600" />
