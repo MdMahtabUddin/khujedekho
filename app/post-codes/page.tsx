@@ -3,8 +3,19 @@
 
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useLanguage } from "@/components/LanguageContext";
 import { getDistrictThanaHighlights } from "@/lib/districtThanaHighlights";
+import { estimateRoadRoute } from "@/lib/districtCoords";
+
+const GeoPostCodeMap = dynamic(() => import("@/components/GeoPostCodeMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[460px] lg:min-h-[580px] rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center text-xs font-bold text-zinc-500">
+      ম্যাপ লোড হচ্ছে...
+    </div>
+  ),
+});
 import {
   POST_CODES_DATA,
   BANGLADESH_DIVISIONS,
@@ -40,7 +51,8 @@ export default function PostCodesPage() {
   const { lang } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDivision, setSelectedDivision] = useState<string>("all");
-  const [selectedDistrict, setSelectedDistrict] = useState<string>("ঢাকা");
+  const [selectedDistrict, setSelectedDistrict] = useState<string>("চট্টগ্রাম");
+  const [fromDistrict, setFromDistrict] = useState<string>("ঢাকা");
   const [selectedUpazilaFilter, setSelectedUpazilaFilter] = useState<string>("all");
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [liveGeoDistricts, setLiveGeoDistricts] = useState<
@@ -107,6 +119,10 @@ export default function PostCodesPage() {
       activeLiveGeo?.upazillas || []
     );
   }, [selectedDistrict, currentDistrictInfo.divisionBn, activeLiveGeo]);
+
+  const routeInfo = useMemo(() => {
+    return estimateRoadRoute(fromDistrict, selectedDistrict);
+  }, [fromDistrict, selectedDistrict]);
 
   // All post codes under the selected district
   const districtPostCodes = useMemo(() => {
@@ -493,6 +509,165 @@ export default function PostCodesPage() {
                   </button>
                 );
               })}
+            </div>
+          </div>
+
+          {/* ========================================================================= */}
+          {/* GOOGLE MAPS SPLIT-SCREEN: ROUTE PLANNER + INTERACTIVE 64-DISTRICT MAP     */}
+          {/* ========================================================================= */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* Left Google Maps Directions & Transit Panel */}
+            <div className="lg:col-span-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-5">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-3 py-1 text-[11px] font-black text-blue-700 dark:text-blue-300">
+                    <Compass className="h-3.5 w-3.5" />
+                    <span>গুগল ম্যাপস স্টাইল রুট ও ডিরেকশন</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const prevFrom = fromDistrict;
+                      setFromDistrict(selectedDistrict);
+                      setSelectedDistrict(prevFrom);
+                      setSelectedUpazilaFilter("all");
+                    }}
+                    className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  >
+                    ⇄ অদলবদল করুন
+                  </button>
+                </div>
+
+                <h2 className="text-lg font-black text-zinc-900 dark:text-white">
+                  কোন জায়গা থেকে কোথায় কীভাবে যাবেন?
+                </h2>
+
+                {/* From -> To Selectors */}
+                <div className="space-y-2.5">
+                  <div className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-3.5 py-2.5">
+                    <label className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 block">
+                      🟢 যাত্রা শুরু (From)
+                    </label>
+                    <select
+                      value={fromDistrict}
+                      onChange={(e) => setFromDistrict(e.target.value)}
+                      className="w-full bg-transparent text-sm font-black text-zinc-900 dark:text-white focus:outline-none mt-0.5"
+                    >
+                      {ALL_64_DISTRICTS.map((d) => (
+                        <option key={d.districtBn} value={d.districtBn} className="bg-white dark:bg-zinc-900">
+                          {d.districtBn} ({d.divisionBn})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-3.5 py-2.5">
+                    <label className="text-[10px] font-bold text-rose-700 dark:text-rose-400 block">
+                      📍 গন্তব্য (To)
+                    </label>
+                    <select
+                      value={selectedDistrict}
+                      onChange={(e) => {
+                        setSelectedDistrict(e.target.value);
+                        setSelectedUpazilaFilter("all");
+                      }}
+                      className="w-full bg-transparent text-sm font-black text-zinc-900 dark:text-white focus:outline-none mt-0.5"
+                    >
+                      {ALL_64_DISTRICTS.map((d) => (
+                        <option key={d.districtBn} value={d.districtBn} className="bg-white dark:bg-zinc-900">
+                          {d.districtBn} ({d.divisionBn})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Live Route Summary */}
+                <div className="rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 p-4 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 block">
+                        আনুমানিক সড়ক দূরত্ব
+                      </span>
+                      <span className="text-xl font-black font-mono text-zinc-900 dark:text-white">
+                        {routeInfo.roadKm > 0 ? `${routeInfo.roadKm} কি.মি.` : "একই জেলা"}
+                      </span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 block">
+                        আনুমানিক সময়
+                      </span>
+                      <span className="text-sm font-black text-zinc-900 dark:text-white">
+                        {routeInfo.durationBn}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-blue-200/60 dark:border-blue-800/60 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    <strong className="text-blue-900 dark:text-blue-200">🚌 যাতায়াত নির্দেশিকা: </strong>
+                    {routeInfo.to.transitNoteBn}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                      🚌 বাস রুট চালু
+                    </span>
+                    {routeInfo.to.hasTrain && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                        🚆 ট্রেন সংযোগ
+                      </span>
+                    )}
+                    {routeInfo.to.hasLaunch && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                        🚢 লঞ্চ রুট
+                      </span>
+                    )}
+                    {routeInfo.to.hasAirport && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                        ✈️ বিমানবন্দর
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <a
+                  href={routeInfo.googleMapsDirUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 text-xs font-black transition-colors shadow-xs"
+                >
+                  <span>গুগল ম্যাপে লাইভ ডিরেকশন দেখুন</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <Link
+                  href="/buses"
+                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 px-3 py-2 text-xs font-bold text-zinc-800 dark:text-zinc-200"
+                >
+                  <span>🚌 বাসের সময় ও ভাড়া</span>
+                </Link>
+                <Link
+                  href="/trains"
+                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 px-3 py-2 text-xs font-bold text-zinc-800 dark:text-zinc-200"
+                >
+                  <span>🚆 ট্রেনের সময়সূচি</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Interactive Google-Maps-style Canvas */}
+            <div className="lg:col-span-7">
+              <GeoPostCodeMap
+                districts={ALL_64_DISTRICTS}
+                fromDistrict={fromDistrict}
+                toDistrict={selectedDistrict}
+                onSelectDistrict={(d) => {
+                  setSelectedDistrict(d);
+                  setSelectedUpazilaFilter("all");
+                }}
+              />
             </div>
           </div>
 
