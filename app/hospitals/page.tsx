@@ -5,6 +5,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
+import DghsSystemsPanel from "@/components/DghsSystemsPanel";
 import {
   nationalSpecializedHospitals,
   DHAKA_DISTRICTS,
@@ -241,6 +242,11 @@ export default function SpecializedHospitalsPage() {
             <span>🩸 ব্লাড ব্যাংক</span>
           </Link>
         </div>
+      </div>
+
+      {/* DGHS (স্বাস্থ্য অধিদপ্তর) Live Systems: Bed, OPD, Emergency, Dengue & Facilities */}
+      <div className="mx-auto max-w-7xl">
+        <DghsSystemsPanel externalTelemetry={telemetry} />
       </div>
 
       {/* ========================================================================= */}

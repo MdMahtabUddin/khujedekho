@@ -49,6 +49,7 @@ import {
   TRAFFIC_SIGNS_GUIDE,
 } from "@/lib/brtaGuideData";
 import GovOfficialMonitorHub from "@/components/GovOfficialMonitorHub";
+import DghsSystemsPanel from "@/components/DghsSystemsPanel";
 import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import {
   Briefcase,
@@ -3117,6 +3118,9 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
             </a>
           </div>
+
+          {/* DGHS (স্বাস্থ্য অধিদপ্তর) Hospital Bed, OPD, Emergency, Dengue & Facilities Hub */}
+          <DghsSystemsPanel />
 
           {/* ========================================================================= */}
           {/* SUB-VIEW 1: MEDICAL TESTS & DIAGNOSTIC FEES COMPARISON                   */}

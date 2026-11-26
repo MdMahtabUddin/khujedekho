@@ -1,11 +1,24 @@
-// app/api/health-telemetry/route.ts - Real-Time Civic Health, OPD Counter & Emergency Telemetry
+// app/api/health-telemetry/route.ts - Real-Time Civic Health, OPD Counter, Emergency & DGHS Systems Telemetry
 import { NextResponse } from "next/server";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
+import { nationalSpecializedHospitals } from "@/lib/nationalHospitalsData";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function GET() {
+  // Check DGHS official portal reachability (non-blocking 2s check)
+  let dghsPortalOnline = false;
+  try {
+    const res = await fetch("https://dghs.gov.bd", {
+      method: "HEAD",
+      cache: "no-store",
+      signal: AbortSignal.timeout(2000),
+    });
+    dghsPortalOnline = res.ok;
+  } catch {
+    dghsPortalOnline = false;
+  }
   // Current Bangladesh Standard Time (BST is UTC+6)
   const nowUtc = new Date();
   const bstTime = new Date(nowUtc.getTime() + 6 * 60 * 60 * 1000);
@@ -90,8 +103,52 @@ export async function GET() {
     hotlines: {
       dghsHealthHelp: "16263",
       dghsControlRoom: "02-223385935",
+      iedcr: "10655",
       national999: "999",
       legalAid: "16430",
+    },
+    dghs: {
+      portalOnline: dghsPortalOnline,
+      lastCheckedIso: nowUtc.toISOString(),
+      trackedFacilitiesCount: nationalSpecializedHospitals.length,
+      modules: [
+        {
+          id: "bed",
+          titleBn: "হাসপাতাল শয্যা ও বেড অকুপেন্সি (BOR)",
+          summaryBn: "সাধারণ ওয়ার্ড, আইসিইউ, সিসিইউ, এনআইসিইউ এবং জরুরি শয্যা ব্যবস্থাপনা",
+          statusBn: "সরকারি ওয়ার্ড ফ্রি / পেয়িং বেড ৳২৫০-৳১,০০০ • আইসিইউ ৳১,০০০-৳৩,৫০০",
+        },
+        {
+          id: "opd",
+          titleBn: "বহির্বিভাগ (OPD) ও বিশেষজ্ঞ টিকিট",
+          summaryBn: "প্রতিদিন সকাল ৮:০০ - দুপুর ২:৩০ (শুক্র-শনি বন্ধ) • সরকারি টিকিট ৳১০",
+          statusBn: isOpdOpen ? "এখন টিকিট কাউন্টার খোলা" : "বর্তমানে ওপিডি কাউন্টার বন্ধ",
+        },
+        {
+          id: "emergency",
+          titleBn: "জরুরি বিভাগ ও রোগী ভর্তি (Admission)",
+          summaryBn: "২৪ ঘণ্টা ইমার্জেন্সি ট্রায়াজ, ট্রমা, বার্ন ও কার্ডিয়াক ভর্তি সেবা",
+          statusBn: "২৪/৭ সার্বক্ষণিক চালু",
+        },
+        {
+          id: "dengue",
+          titleBn: "ডেঙ্গু ও সংক্রামক রোগ সার্ভেইলেন্স",
+          summaryBn: "DGHS ও IEDCR (১০৬৫৫) নিয়মিত ডেঙ্গু ও সংক্রামক রোগ মনিটরিং",
+          statusBn: "দৈনিক বুলেটিন ও কন্ট্রোল রুম সক্রিয়",
+        },
+        {
+          id: "facilities",
+          titleBn: "স্বাস্থ্য প্রতিষ্ঠান ও DGHS রেজিস্ট্রি",
+          summaryBn: "মেডিকেল কলেজ, জেলা সদর হাসপাতাল, উপজেলা স্বাস্থ্য কমপ্লেক্স ও কমিউনিটি ক্লিনিক",
+          statusBn: `${toBnDigit(nationalSpecializedHospitals.length)}+ বিশেষায়িত ও জেলা হাসপাতাল যুক্ত`,
+        },
+      ],
+      portals: [
+        { nameBn: "DGHS মূল পোর্টাল", url: "https://dghs.gov.bd" },
+        { nameBn: "DGHS হেলথ ড্যাশবোর্ড", url: "https://dashboard.dghs.gov.bd" },
+        { nameBn: "ফ্যাসিলিটি রেজিস্ট্রি", url: "https://facilityregistry.dghs.gov.bd" },
+        { nameBn: "HRM ও জনবল পোর্টাল", url: "https://hrm.dghs.gov.bd" },
+      ],
     },
   });
 }
