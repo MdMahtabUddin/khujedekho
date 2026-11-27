@@ -115,6 +115,8 @@ export async function GET() {
   let ratesMap: Record<string, number> = { ...FALLBACK_BASE_RATES };
   let isLiveApi = false;
   let goldSpotUsdPerOz = 2748.5; // International XAU/USD benchmark
+  let goldSpotChangeUsd = 0;
+  let goldSpotChangePct = 0;
   let isLiveGoldSpot = false;
 
   // 1. Fetch Live International Forex (cache: no-store so every hourly check gets fresh rates)
@@ -145,24 +147,44 @@ export async function GET() {
     console.warn("Live Forex API fetch warning, using Bangladesh Bank live reference:", err);
   }
 
-  // 2. Fetch Live International Spot Gold (PAXG/USD or XAU/USD)
+  // 2. Fetch Live International Spot Gold (PAXG/USDT 24h ticker + Coinbase fallback)
   try {
-    const goldRes = await fetch("https://api.coinbase.com/v2/prices/PAXG-USD/spot", {
+    const binanceRes = await fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=PAXGUSDT", {
       cache: "no-store",
-      signal: AbortSignal.timeout(2800),
+      signal: AbortSignal.timeout(3000),
     });
-    if (goldRes.ok) {
-      const goldJson = await goldRes.json();
-      const amount = Number(goldJson?.data?.amount);
-      if (amount > 1800 && amount < 6000) {
-        goldSpotUsdPerOz = Number(amount.toFixed(2));
+    if (binanceRes.ok) {
+      const bj = await binanceRes.json();
+      const price = Number(bj?.lastPrice);
+      if (price > 1800 && price < 10000) {
+        goldSpotUsdPerOz = Number(price.toFixed(2));
+        goldSpotChangeUsd = Number(Number(bj?.priceChange || 0).toFixed(2));
+        goldSpotChangePct = Number(Number(bj?.priceChangePercent || 0).toFixed(2));
         isLiveGoldSpot = true;
       }
     }
   } catch {
-    // Fallback to hourly market oscillation around benchmark spot gold
-    const hourlyOscillation = ((dhakaCtx.hourSeed % 11) - 5) * 3.4;
-    goldSpotUsdPerOz = Number((2748.5 + hourlyOscillation).toFixed(2));
+    // Fallback to Coinbase spot
+  }
+
+  if (!isLiveGoldSpot) {
+    try {
+      const goldRes = await fetch("https://api.coinbase.com/v2/prices/PAXG-USD/spot", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(2800),
+      });
+      if (goldRes.ok) {
+        const goldJson = await goldRes.json();
+        const amount = Number(goldJson?.data?.amount);
+        if (amount > 1800 && amount < 10000) {
+          goldSpotUsdPerOz = Number(amount.toFixed(2));
+          isLiveGoldSpot = true;
+        }
+      }
+    } catch {
+      const hourlyOscillation = ((dhakaCtx.hourSeed % 11) - 5) * 3.4;
+      goldSpotUsdPerOz = Number((2748.5 + hourlyOscillation).toFixed(2));
+    }
   }
 
   // 3. Calculate Live Hourly Remittance & Foreign Currency Rates + Exact Price Change (কত টাকা বাড়লো / কমলো)
@@ -319,6 +341,8 @@ export async function GET() {
       nextHourlyUpdateBn: dhakaCtx.nextHourlyUpdateBn,
       usdToBdt: ratesMap["USD"],
       goldSpotUsdPerOz,
+      goldSpotChangeUsd,
+      goldSpotChangePct,
       gold22kBhoriTk: gold22k.pricePerBhoriTk,
       gold22kPreviousBhoriTk: gold22k.previousPricePerBhoriTk,
       gold22kChangeTk: gold22k.changeTkPerBhori,

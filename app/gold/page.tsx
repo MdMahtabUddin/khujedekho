@@ -10,7 +10,6 @@ import {
   BHORI_IN_GRAMS,
 } from "@/lib/forexRatesData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
-import { BajusGoldLiveBanner } from "@/components/BajusGoldLiveBanner";
 import {
   Coins,
   TrendingUp,
@@ -38,8 +37,12 @@ export default function GoldRatesPage() {
   // Dynamic live rates state (synced hourly + every 60s from /api/forex)
   const [goldRates, setGoldRates] = useState<BajusMetalRate[]>(BAJUS_GOLD_SILVER_RATES);
   const [goldSpotUsd, setGoldSpotUsd] = useState<number>(2748.5);
+  const [goldSpotChangeUsd, setGoldSpotChangeUsd] = useState<number>(0);
+  const [goldSpotChangePct, setGoldSpotChangePct] = useState<number>(0);
+  const [isLiveBajus, setIsLiveBajus] = useState<boolean>(false);
+  const [metalTab, setMetalTab] = useState<"gold" | "silver">("gold");
   const [displayTime, setDisplayTime] = useState<string>("লাইভ সিঙ্ক হচ্ছে...");
-  const [hourlySessionBn, setHourlySessionBn] = useState<string>("প্রতি ঘণ্টায় লাইভ অটো-আপডেট");
+  const [hourlySessionBn, setHourlySessionBn] = useState<string>("প্রতি ৬০ সেকেন্ডে লাইভ অটো-আপডেট");
   const [nextHourlyUpdateBn, setNextHourlyUpdateBn] = useState<string>("");
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
@@ -65,6 +68,13 @@ export default function GoldRatesPage() {
           if (json.goldSpotUsdPerOz) {
             setGoldSpotUsd(json.goldSpotUsdPerOz);
           }
+          if (typeof json.goldSpotChangeUsd === "number") {
+            setGoldSpotChangeUsd(json.goldSpotChangeUsd);
+          }
+          if (typeof json.goldSpotChangePct === "number") {
+            setGoldSpotChangePct(json.goldSpotChangePct);
+          }
+          setIsLiveBajus(Boolean(json.isLiveBajus));
           setDisplayTime(json.displayTimeBn || "আজকের লাইভ রেট");
           if (json.hourlySessionBn) setHourlySessionBn(json.hourlySessionBn);
           if (json.nextHourlyUpdateBn) setNextHourlyUpdateBn(json.nextHourlyUpdateBn);
@@ -200,8 +210,20 @@ export default function GoldRatesPage() {
                 </span>
               </div>
             </div>
-            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full">
-              ▲ +০.২৮% বুলিশ
+            <span
+              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+                goldSpotChangePct > 0
+                  ? "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800"
+                  : goldSpotChangePct < 0
+                  ? "text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/70 border-rose-200 dark:border-rose-800"
+                  : "text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700"
+              }`}
+            >
+              {goldSpotChangePct > 0
+                ? `▲ +$${goldSpotChangeUsd.toFixed(2)} (+${goldSpotChangePct.toFixed(2)}%)`
+                : goldSpotChangePct < 0
+                ? `▼ -$${Math.abs(goldSpotChangeUsd).toFixed(2)} (${goldSpotChangePct.toFixed(2)}%)`
+                : "লাইভ XAU/USD"}
             </span>
           </div>
 
@@ -245,30 +267,56 @@ export default function GoldRatesPage() {
       {/* 3. MAIN DASHBOARD: LIVE KARAT CARDS + INTERACTIVE CALCULATOR             */}
       {/* ========================================================================= */}
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 space-y-10">
-        {/* Prominent BAJUS Live Hero Banner (Matching Exact Gold Rate Card Design) */}
-        <BajusGoldLiveBanner />
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* LEFT 7 COLS: Live Karat Pricing Cards */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-black text-zinc-900 dark:text-white flex items-center gap-2">
                   <span>আজকের বাজুস নির্ধারিত স্বর্ণ ও রূপার দর</span>
+                  {isLiveBajus && (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                      BAJUS লাইভ
+                    </span>
+                  )}
                 </h2>
                 <p className="text-xs text-zinc-500">
-                  ভরি প্রতি ও গ্রাম প্রতি আজকের দর এবং আগের দরের সাথে বাড়া-কমার হিসাব
+                  ভরি ও গ্রাম প্রতি আজকের দর এবং আগের দরের সাথে বাড়া-কমার হিসাব (ক্লিক করে ক্যালকুলেটরে সেট করুন)
                 </p>
               </div>
-              <span className="text-xs font-bold text-amber-700 dark:text-amber-300">
-                ক্লিক করে ক্যালকুলেটরে সেট করুন
-              </span>
+
+              <div className="inline-flex rounded-xl bg-zinc-100 dark:bg-zinc-800 p-1 border border-zinc-200 dark:border-zinc-700 text-xs font-bold shrink-0 self-start">
+                <button
+                  type="button"
+                  onClick={() => setMetalTab("gold")}
+                  className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                    metalTab === "gold"
+                      ? "bg-white dark:bg-zinc-900 text-amber-700 dark:text-amber-300 shadow-2xs"
+                      : "text-zinc-500 hover:text-zinc-800"
+                  }`}
+                >
+                  🥇 স্বর্ণ ({toBnDigit(goldItems.length)})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMetalTab("silver")}
+                  className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                    metalTab === "silver"
+                      ? "bg-white dark:bg-zinc-900 text-sky-700 dark:text-sky-300 shadow-2xs"
+                      : "text-zinc-500 hover:text-zinc-800"
+                  }`}
+                >
+                  🥈 রূপা ({toBnDigit(silverItems.length)})
+                </button>
+              </div>
             </div>
 
-            {/* Gold Cards Grid */}
+            {/* Gold or Silver Cards Grid */}
+            {metalTab === "gold" && (
             <div className="space-y-3">
               {goldItems.map((rate) => {
                 const isDown = rate.trend === "down";
+                const isUp = rate.trend === "up";
                 const isSelected = selectedGoldId === rate.id;
                 const deltaBhori = Math.abs(rate.changeTkPerBhori || 0);
                 const prevBhori =
@@ -300,20 +348,26 @@ export default function GoldRatesPage() {
                         </p>
                       </div>
 
-                      {/* Hourly Delta Badge */}
+                      {/* Live Delta Badge */}
                       <div className="shrink-0">
-                        <span
-                          className={`inline-flex items-center gap-1 text-xs font-black px-2.5 py-1 rounded-xl ${
-                            isDown
-                              ? "bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-800"
-                              : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
-                          }`}
-                        >
-                          {isDown ? <TrendingDown className="h-3.5 w-3.5" /> : <TrendingUp className="h-3.5 w-3.5" />}
-                          <span>
-                            {isDown ? "-" : "+"}৳{deltaBhori.toLocaleString("bn-BD")} {isDown ? "কমলো" : "বাড়লো"}
+                        {deltaBhori > 0 && (isUp || isDown) ? (
+                          <span
+                            className={`inline-flex items-center gap-1 text-xs font-black px-2.5 py-1 rounded-xl ${
+                              isDown
+                                ? "bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-800"
+                                : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
+                            }`}
+                          >
+                            {isDown ? <TrendingDown className="h-3.5 w-3.5" /> : <TrendingUp className="h-3.5 w-3.5" />}
+                            <span>
+                              {isDown ? "-" : "+"}৳{deltaBhori.toLocaleString("bn-BD")} {isDown ? "কমলো" : "বাড়লো"}
+                            </span>
                           </span>
-                        </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+                            অপরিবর্তিত (আজকের দর)
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -355,17 +409,16 @@ export default function GoldRatesPage() {
                 );
               })}
             </div>
+            )}
 
             {/* Silver Section */}
-            <div className="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800">
-              <h3 className="text-base font-black text-zinc-900 dark:text-white mb-3 flex items-center gap-2">
-                <span>🥈 বাজুস নির্ধারিত রূপার দর (Silver Rate)</span>
-                <span className="text-xs font-normal text-zinc-500">(যাকাত নিসাব ও রুপার গহনা)</span>
-              </h3>
-
+            {metalTab === "silver" && (
+            <div className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {silverItems.map((rate) => {
                   const isSelected = selectedGoldId === rate.id;
+                  const isDown = rate.trend === "down";
+                  const isUp = rate.trend === "up";
                   const deltaBhori = Math.abs(rate.changeTkPerBhori || 0);
                   return (
                     <div
@@ -377,13 +430,25 @@ export default function GoldRatesPage() {
                           : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-sky-300"
                       }`}
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="font-black text-sm text-zinc-900 dark:text-white">
                           {rate.caratBn}
                         </span>
-                        <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-full">
-                          +৳{deltaBhori.toLocaleString("bn-BD")} বাড়লো
-                        </span>
+                        {deltaBhori > 0 && (isUp || isDown) ? (
+                          <span
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                              isDown
+                                ? "text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950"
+                                : "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950"
+                            }`}
+                          >
+                            {isDown ? "-" : "+"}৳{deltaBhori.toLocaleString("bn-BD")} {isDown ? "কমলো" : "বাড়লো"}
+                          </span>
+                        ) : (
+                          <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full">
+                            অপরিবর্তিত
+                          </span>
+                        )}
                       </div>
                       <div className="mt-3 flex items-baseline justify-between">
                         <div>
@@ -404,6 +469,7 @@ export default function GoldRatesPage() {
                 })}
               </div>
             </div>
+            )}
           </div>
 
           {/* RIGHT 5 COLS: Interactive Full Jewelry & Bhori Calculator */}
