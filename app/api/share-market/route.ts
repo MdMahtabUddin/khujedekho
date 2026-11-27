@@ -10,7 +10,7 @@ export async function GET() {
   const now = new Date();
 
   let dsex = { ...SHARE_MARKET_DATA.dsex };
-  let ds30 = { ...SHARE_MARKET_DATA.ds30 };
+  let dse30 = { ...SHARE_MARKET_DATA.dse30 };
   let dses = { ...SHARE_MARKET_DATA.dses };
   let turnover = SHARE_MARKET_DATA.dailyTurnoverCrore;
   let totalTrades = 0;
@@ -50,7 +50,7 @@ export async function GET() {
           };
         }
         if (liveDs30?.value) {
-          ds30 = {
+          dse30 = {
             index: Number(Number(liveDs30.value).toFixed(2)),
             change: Number(Number(liveDs30.change || 0).toFixed(2)),
             changePercent: Number(Number(liveDs30.percent || 0).toFixed(2)),
@@ -76,7 +76,7 @@ export async function GET() {
           marketStatus = {
             ...fallbackStatus,
             isOpen: m.session.isOpen,
-            statusBn: m.session.isOpen ? "মার্কেট ওপেন (লাইভ ট্রেডিং)" : "মার্কেট ক্লোজড",
+            statusTextBn: m.session.isOpen ? "মার্কেট ওপেন (লাইভ ট্রেডিং)" : "মার্কেট ক্লোজড",
           };
         }
 
@@ -113,7 +113,7 @@ export async function GET() {
       overview: {
         ...SHARE_MARKET_DATA,
         dsex,
-        ds30,
+        dse30,
         dses,
         dailyTurnoverCrore: turnover,
         totalTrades,
