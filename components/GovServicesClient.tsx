@@ -50,6 +50,7 @@ import {
 } from "@/lib/brtaGuideData";
 import GovOfficialMonitorHub from "@/components/GovOfficialMonitorHub";
 import DghsSystemsPanel from "@/components/DghsSystemsPanel";
+import ClusterUniversitiesDirectory from "@/components/ClusterUniversitiesDirectory";
 import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import {
   Briefcase,
@@ -292,7 +293,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
   const fetchEduNotices = useCallback(async () => {
     setIsFetchingEduNotices(true);
     try {
-      const res = await fetch("/api/education-notices");
+      const res = await fetch(`/api/education-notices?_t=${Date.now()}`, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data.notices) {
@@ -322,6 +323,19 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
         n.source?.includes("DU") ||
         n.source?.includes("BUET") ||
         n.source?.includes("GST")
+    );
+  }, [liveEduNotices]);
+
+  const liveSscHscNotices = useMemo(() => {
+    return liveEduNotices.filter(
+      (n) =>
+        n.category === "ssc" ||
+        n.category === "hsc" ||
+        n.category === "general" ||
+        n.titleBn?.includes("এসএসসি") ||
+        n.titleBn?.includes("এইচএসসি") ||
+        n.titleBn?.includes("রুটিন") ||
+        n.titleBn?.includes("পরীক্ষা")
     );
   }, [liveEduNotices]);
 
@@ -1751,6 +1765,9 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 ))}
               </div>
+
+              {/* Individual GST 24, Agri 9 & 37 Govt Medical + 9 Dental Directory */}
+              <ClusterUniversitiesDirectory />
             </div>
           )}
 
@@ -1780,6 +1797,64 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </span>
                 </div>
               </div>
+
+              {/* Real-Time Live SSC & HSC Exam Routine & Board Notice Board (Same style as Public Varsity) */}
+              {liveSscHscNotices.length > 0 && (
+                <div className="rounded-3xl border border-blue-200/80 dark:border-blue-900/60 bg-gradient-to-r from-blue-50/80 via-white to-indigo-50/80 dark:from-zinc-900 dark:via-blue-950/20 dark:to-zinc-900 p-4 sm:p-5 shadow-xs space-y-3">
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-600" />
+                      </span>
+                      <span className="text-xs font-black text-blue-950 dark:text-blue-100">
+                        লাইভ এসএসসি ও এইচএসসি পরীক্ষার রুটিন, ফলাফল ও বোর্ড নোটিশ
+                      </span>
+                      {eduNoticesLastSync && (
+                        <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">
+                          (রিয়েল-টাইম সিঙ্ক: {eduNoticesLastSync})
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={fetchEduNotices}
+                      disabled={isFetchingEduNotices}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+                    >
+                      <RefreshCw className={`h-3 w-3 ${isFetchingEduNotices ? "animate-spin" : ""}`} />
+                      <span>{isFetchingEduNotices ? "সিঙ্ক হচ্ছে..." : "নোটিশ রিফ্রেশ"}</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    {liveSscHscNotices.slice(0, 6).map((notice) => (
+                      <a
+                        key={notice.id}
+                        href={notice.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-start justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-zinc-850 hover:bg-blue-50/60 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800 hover:border-blue-400 transition-all group"
+                      >
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300">
+                              {notice.sourceNameBn}
+                            </span>
+                            <span className="text-[10px] text-zinc-400 font-mono">
+                              📅 {notice.publishDateBn}
+                            </span>
+                          </div>
+                          <p className="text-xs font-black text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                            {notice.titleBn}
+                          </p>
+                        </div>
+                        <ExternalLink className="h-4 w-4 text-zinc-400 group-hover:text-blue-600 shrink-0 mt-1" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {liveEduUpdates.map((edu) => (
@@ -1997,6 +2072,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 ))}
               </div>
+
             </div>
           )}
 
@@ -3003,6 +3079,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 ))}
               </div>
+
             </div>
           )}
 
@@ -3073,6 +3150,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 ))}
               </div>
+
             </div>
           )}
 
@@ -3186,6 +3264,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 ))}
               </div>
+
             </div>
           )}
 
@@ -3260,6 +3339,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 ))}
               </div>
+
             </div>
           )}
         </div>
@@ -4531,6 +4611,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 ))}
               </div>
+
             </div>
           )}
 
@@ -4660,6 +4741,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 ))}
               </div>
+
             </div>
           )}
 
