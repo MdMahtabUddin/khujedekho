@@ -210,7 +210,7 @@ export default function AjSaradinPage() {
 
   useEffect(() => {
     fetchHeadlines();
-    const poll = setInterval(fetchHeadlines, 60000);
+    const poll = setInterval(fetchHeadlines, 60 * 60 * 1000);
     return () => clearInterval(poll);
   }, [fetchHeadlines]);
 

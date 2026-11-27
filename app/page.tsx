@@ -913,7 +913,7 @@ export default function HomePage() {
     }
 
     loadBusinesses();
-    const bizPollTimer = setInterval(loadBusinesses, 45000);
+    const bizPollTimer = setInterval(loadBusinesses, 60 * 60 * 1000);
     return () => clearInterval(bizPollTimer);
   }, [selectedDivision, selectedDistrict, userLocation]);
 

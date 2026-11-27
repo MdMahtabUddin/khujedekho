@@ -3,8 +3,7 @@ import { NextResponse } from "next/server";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { BAJUS_GOLD_SILVER_RATES, BHORI_IN_GRAMS, BajusMetalRate } from "@/lib/forexRatesData";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 export interface LiveCurrencyRate {
   code: string;
@@ -122,7 +121,7 @@ export async function GET() {
   // 1. Fetch Live International Forex (cache: no-store so every hourly check gets fresh rates)
   try {
     const res = await fetch("https://open.er-api.com/v6/latest/USD", {
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(3500),
     });
 
@@ -150,7 +149,7 @@ export async function GET() {
   // 2. Fetch Live International Spot Gold (PAXG/USDT 24h ticker + Coinbase fallback)
   try {
     const binanceRes = await fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=PAXGUSDT", {
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(3000),
     });
     if (binanceRes.ok) {
@@ -170,7 +169,7 @@ export async function GET() {
   if (!isLiveGoldSpot) {
     try {
       const goldRes = await fetch("https://api.coinbase.com/v2/prices/PAXG-USD/spot", {
-        cache: "no-store",
+        next: { revalidate: 3600 },
         signal: AbortSignal.timeout(2800),
       });
       if (goldRes.ok) {
@@ -249,7 +248,7 @@ export async function GET() {
   const liveBajusGramMap: Record<string, number> = {};
   try {
     const bajusRes = await fetch("https://www.bajus.org/gold-price", {
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(6000),
       headers: {
         "User-Agent":
@@ -352,7 +351,7 @@ export async function GET() {
     },
     {
       headers: {
-        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=1800",
       },
     }
   );

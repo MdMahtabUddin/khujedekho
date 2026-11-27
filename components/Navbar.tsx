@@ -11,6 +11,7 @@ import { SectionSettings } from "@/lib/sectionSettingsTypes";
 import { useCivicTheme } from "./CivicThemeContext";
 import { useThemeAndLayout } from "./ThemeAndLayoutContext";
 import { Logo } from "./Logo";
+import { cachedFetchJson, ONE_HOUR_MS } from "@/lib/cachedFetch";
 import { showMaintenanceWarning } from "./MaintenanceWarningModal";
 import {
   Search,
@@ -124,8 +125,7 @@ export function Navbar() {
 
   useEffect(() => {
     const syncTelemetry = () => {
-      fetch(`/api/live-header-telemetry?t=${Date.now()}`, { cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
+      cachedFetchJson<any>("/api/live-header-telemetry", ONE_HOUR_MS)
         .then((data) => {
           if (data?.weather && data?.prayer) {
             setTelemetryData(data);
@@ -134,11 +134,9 @@ export function Navbar() {
         .catch(() => {});
     };
     syncTelemetry();
-    const interval = setInterval(syncTelemetry, 60000);
-    window.addEventListener("focus", syncTelemetry);
+    const interval = setInterval(syncTelemetry, ONE_HOUR_MS);
     return () => {
       clearInterval(interval);
-      window.removeEventListener("focus", syncTelemetry);
     };
   }, []);
 

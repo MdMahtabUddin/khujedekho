@@ -89,7 +89,7 @@ export default function GoldRatesPage() {
 
   useEffect(() => {
     fetchLiveRates();
-    const interval = setInterval(fetchLiveRates, 60 * 1000);
+    const interval = setInterval(fetchLiveRates, 60 * 60 * 1000);
     return () => clearInterval(interval);
   }, [fetchLiveRates]);
 

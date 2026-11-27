@@ -43,7 +43,7 @@ export default function AmbulancePage() {
       }
     }
     loadTelemetry();
-    const timer = setInterval(loadTelemetry, 30000);
+    const timer = setInterval(loadTelemetry, 60 * 60 * 1000);
     return () => clearInterval(timer);
   }, []);
 

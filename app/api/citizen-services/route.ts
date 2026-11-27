@@ -2,8 +2,7 @@
 import { NextResponse } from "next/server";
 import { getDhakaDayInfo, getDhakaNow, getNextBangladeshHoliday, toBnDigit } from "@/lib/bangladeshDateHelper";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 export interface LiveGovPortalStatus {
   id: string;
@@ -177,7 +176,7 @@ export async function GET() {
     },
     {
       headers: {
-        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=1800",
       },
     }
   );

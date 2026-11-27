@@ -54,7 +54,7 @@ export function TransitFourTabsHub() {
       setBstTimeStr(`${toBnDigit(h12)}:${toBnDigit(mStr)} ${ampm}`);
     };
     syncLiveTransit();
-    const timer = setInterval(syncLiveTransit, 15000);
+    const timer = setInterval(syncLiveTransit, 10 * 60 * 1000);
     return () => clearInterval(timer);
   }, []);
 

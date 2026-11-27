@@ -2,8 +2,7 @@
 import { NextResponse } from "next/server";
 import { nationalSpecializedHospitals } from "@/lib/nationalHospitalsData";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 const DIV_COORDS = [
   { id: "dhaka", nameBn: "ঢাকা", lat: 23.8103, lon: 90.4125 },
@@ -27,7 +26,7 @@ async function checkStatus(url: string): Promise<boolean> {
   try {
     const res = await fetch(url, {
       method: "HEAD",
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(3000),
     });
     return res.ok;
@@ -39,7 +38,7 @@ async function checkStatus(url: string): Promise<boolean> {
 async function fetchLiveBppaNotices(): Promise<{ online: boolean; notices: { title: string; url: string }[] }> {
   try {
     const res = await fetch("https://bppa.gov.bd", {
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(4500),
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
@@ -73,7 +72,7 @@ async function fetchLiveDghsUpdates(): Promise<{
 }> {
   const [dghsRes, eAppOnline] = await Promise.all([
     fetch("https://dghs.gov.bd", {
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(4500),
     }).catch(() => null),
     checkStatus("https://eappointment.dghs.gov.bd/"),
@@ -112,7 +111,7 @@ async function fetchWorldBankIndicator(indicator: string): Promise<{ value: numb
   try {
     const res = await fetch(
       `https://api.worldbank.org/v2/country/BGD/indicator/${indicator}?format=json&per_page=5`,
-      { cache: "no-store", signal: AbortSignal.timeout(4500) }
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(4500) }
     );
     if (!res.ok) return { value: null, year: null };
     const json = await res.json();
@@ -157,13 +156,13 @@ export async function GET(request: Request) {
     checkStatus("https://www.eprocure.gov.bd"),
     fetch(
       `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lats}&longitude=${lons}&current=us_aqi,pm2_5,pm10&timezone=Asia/Dhaka`,
-      { cache: "no-store", signal: AbortSignal.timeout(4500) }
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(4500) }
     )
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null),
     fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia/Dhaka`,
-      { cache: "no-store", signal: AbortSignal.timeout(4500) }
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(4500) }
     )
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null),
@@ -172,7 +171,7 @@ export async function GET(request: Request) {
         try {
           const r = await fetch(
             `https://flood-api.open-meteo.com/v1/flood?latitude=${basin.lat}&longitude=${basin.lon}&daily=river_discharge&forecast_days=3`,
-            { cache: "no-store", signal: AbortSignal.timeout(4000) }
+            { next: { revalidate: 3600 }, signal: AbortSignal.timeout(4000) }
           );
           if (!r.ok) return { ...basin, todayDischarge: null, forecast: [] as number[] };
           const j = await r.json();
@@ -192,7 +191,7 @@ export async function GET(request: Request) {
     fetchWorldBankIndicator("NY.GDP.PCAP.CD"),
     fetchWorldBankIndicator("SP.POP.TOTL"),
     fetch(`https://bdapis.com/api/v1.2/division/${encodeURIComponent(division)}`, {
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(4500),
     })
       .then((r) => (r.ok ? r.json() : null))
@@ -291,7 +290,7 @@ export async function GET(request: Request) {
     },
     {
       headers: {
-        "Cache-Control": "no-store, no-cache, must-revalidate",
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=1800",
       },
     }
   );

@@ -339,7 +339,7 @@ export function DhakaLiveAlertTicker({
 
   useEffect(() => {
     loadLiveHeadlines();
-    const poll = setInterval(loadLiveHeadlines, 45000);
+    const poll = setInterval(loadLiveHeadlines, 60 * 60 * 1000);
     return () => clearInterval(poll);
   }, [loadLiveHeadlines]);
 

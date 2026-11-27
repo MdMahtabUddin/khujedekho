@@ -58,7 +58,7 @@ export default function SpecializedHospitalsPage() {
       }
     }
     loadTelemetry();
-    const interval = setInterval(loadTelemetry, 30000); // 30 sec live update
+    const interval = setInterval(loadTelemetry, 60 * 60 * 1000); // 30 sec live update
     return () => clearInterval(interval);
   }, []);
 

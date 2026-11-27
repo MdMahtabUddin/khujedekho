@@ -58,7 +58,7 @@ export function DailyMarketAndCivicTools() {
 
   useEffect(() => {
     fetchLiveBajaar();
-    const interval = setInterval(fetchLiveBajaar, 60 * 1000); // 60s live auto-refresh
+    const interval = setInterval(fetchLiveBajaar, 60 * 60 * 1000); // 60s live auto-refresh
     return () => clearInterval(interval);
   }, [fetchLiveBajaar]);
 

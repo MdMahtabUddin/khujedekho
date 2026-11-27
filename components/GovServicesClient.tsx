@@ -205,7 +205,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
 
   useEffect(() => {
     fetchGovJobsApi();
-    const interval = setInterval(fetchGovJobsApi, 10 * 60 * 1000);
+    const interval = setInterval(fetchGovJobsApi, 60 * 60 * 1000);
     return () => clearInterval(interval);
   }, [fetchGovJobsApi]);
 
@@ -528,7 +528,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
 
   useEffect(() => {
     fetchLiveShareMarket();
-    const interval = setInterval(fetchLiveShareMarket, 60000); // 1-minute live update
+    const interval = setInterval(fetchLiveShareMarket, 60 * 60 * 1000); // 1-minute live update
     return () => clearInterval(interval);
   }, [fetchLiveShareMarket]);
 
@@ -596,7 +596,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
 
   useEffect(() => {
     fetchCitizenServicesLive();
-    const interval = setInterval(fetchCitizenServicesLive, 60 * 1000);
+    const interval = setInterval(fetchCitizenServicesLive, 60 * 60 * 1000);
     return () => clearInterval(interval);
   }, [fetchCitizenServicesLive]);
 

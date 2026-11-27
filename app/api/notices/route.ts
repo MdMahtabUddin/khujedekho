@@ -3,8 +3,7 @@ import { NextResponse } from "next/server";
 import { getDhakaNow } from "@/lib/openingHours";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 function formatRelativeTimeBn(isoDate: string): string {
   const diffMins = Math.max(1, Math.floor((Date.now() - new Date(isoDate).getTime()) / 60000));

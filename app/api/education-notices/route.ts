@@ -4,8 +4,7 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 export interface EducationNoticeItem {
   id: string;

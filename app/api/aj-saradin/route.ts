@@ -5,8 +5,7 @@ import { getMetroSystemStatus } from "@/lib/metroLiveTracking";
 import { BAJUS_GOLD_SILVER_RATES, BANGLADESH_FOREX_RATES } from "@/lib/forexRatesData";
 import { GOVT_JOB_CIRCULARS, getJobDeadlineCountdown } from "@/lib/citizenGovPulseData";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 export type NewsCategory =
   | "breaking"
@@ -156,7 +155,7 @@ async function fetchLiveBanglaNewsRss(nowMs: number): Promise<AjSaradinHeadline[
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
       },
-      cache: "no-store",
+      next: { revalidate: 3600 },
     });
     clearTimeout(timeout);
 
@@ -416,7 +415,7 @@ export async function GET() {
     },
     {
       headers: {
-        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=1800",
       },
     }
   );

@@ -103,7 +103,7 @@ export default function KitchenMarketPage() {
 
   useEffect(() => {
     fetchLiveBajaar();
-    const interval = setInterval(fetchLiveBajaar, 60 * 1000);
+    const interval = setInterval(fetchLiveBajaar, 60 * 60 * 1000);
     return () => clearInterval(interval);
   }, [fetchLiveBajaar]);
 

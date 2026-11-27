@@ -267,7 +267,7 @@ export default function GovOfficialMonitorHub() {
 
   useEffect(() => {
     fetchLiveStream();
-    const interval = setInterval(fetchLiveStream, 60 * 1000); // Live auto-refresh every 60 seconds
+    const interval = setInterval(fetchLiveStream, 60 * 60 * 1000); // Live auto-refresh every 60 seconds
     return () => clearInterval(interval);
   }, [fetchLiveStream]);
 

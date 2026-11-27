@@ -3,8 +3,7 @@ import { NextResponse } from "next/server";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { nationalSpecializedHospitals } from "@/lib/nationalHospitalsData";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 export async function GET() {
   // Check DGHS official portal reachability (non-blocking 2s check)
@@ -12,7 +11,7 @@ export async function GET() {
   try {
     const res = await fetch("https://dghs.gov.bd", {
       method: "HEAD",
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(2000),
     });
     dghsPortalOnline = res.ok;

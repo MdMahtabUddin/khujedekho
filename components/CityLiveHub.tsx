@@ -304,7 +304,7 @@ export function CityLiveHub() {
 
   useEffect(() => {
     loadBdData();
-    const interval = setInterval(loadBdData, 5 * 60 * 1000);
+    const interval = setInterval(loadBdData, 60 * 60 * 1000);
     return () => clearInterval(interval);
   }, []);
 

@@ -5,8 +5,7 @@ import { NextResponse } from "next/server";
 import { getDhakaDayInfo, toBnDigit } from "@/lib/bangladeshDateHelper";
 import { DAILY_KITCHEN_MARKET, KitchenMarketItem } from "@/lib/extraCivicData";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
 
 interface LivePriceRawItem {
   productId: string;
@@ -88,17 +87,17 @@ async function fetchLivePriceData(): Promise<KitchenMarketItem[]> {
       fetch("https://api.liveprice.live/api/v1/market/home?mode=retail&page=1&pageSize=100", {
         headers,
         signal: controller.signal,
-        cache: "no-store",
+        next: { revalidate: 3600 },
       }),
       fetch("https://api.liveprice.live/api/v1/market/home?mode=retail&page=2&pageSize=100", {
         headers,
         signal: controller.signal,
-        cache: "no-store",
+        next: { revalidate: 3600 },
       }),
       fetch("https://api.liveprice.live/api/v1/market/home?mode=wholesale&page=1&pageSize=100", {
         headers,
         signal: controller.signal,
-        cache: "no-store",
+        next: { revalidate: 3600 },
       }),
     ]);
 

@@ -59,7 +59,7 @@ export default function DghsSystemsPanel({
       }
     }
     load();
-    const timer = setInterval(load, 60000);
+    const timer = setInterval(load, 60 * 60 * 1000);
     return () => {
       mounted = false;
       clearInterval(timer);

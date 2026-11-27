@@ -83,7 +83,7 @@ export default function WeatherAqiPage() {
 
   useEffect(() => {
     fetchLiveWeatherAqi();
-    const timer = setInterval(fetchLiveWeatherAqi, 5 * 60 * 1000);
+    const timer = setInterval(fetchLiveWeatherAqi, 60 * 60 * 1000);
     return () => clearInterval(timer);
   }, [fetchLiveWeatherAqi]);
 
