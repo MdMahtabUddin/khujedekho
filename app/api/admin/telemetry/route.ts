@@ -12,6 +12,8 @@ export async function POST(req: Request) {
     const deviceId = typeof body.deviceId === "string" && body.deviceId.trim() ? body.deviceId.trim() : "";
     const pagePath = typeof body.path === "string" && body.path.trim() ? body.path.trim() : "/";
     const isNewSession = Boolean(body.isNewSession);
+    const hasStoredId = Boolean(body.hasStoredId);
+    const deviceNameHint = typeof body.deviceNameHint === "string" ? body.deviceNameHint : "";
 
     if (!deviceId) {
       return NextResponse.json({ error: "deviceId required" }, { status: 400 });
@@ -21,11 +23,22 @@ export async function POST(req: Request) {
     const ip = (forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip")) || "Unknown";
     const userAgent = req.headers.get("user-agent") || "";
 
+    // Extract location from Vercel Edge geo headers
+    const rawCity = req.headers.get("x-vercel-ip-city");
+    const rawRegion = req.headers.get("x-vercel-ip-country-region");
+    const rawCountry = req.headers.get("x-vercel-ip-country");
+    const city = rawCity ? decodeURIComponent(rawCity) : "";
+    const locationParts = [city, rawRegion, rawCountry].filter(Boolean);
+    const location = locationParts.length > 0 ? locationParts.join(", ") : "";
+
     recordVisitorHit({
       deviceId,
       pagePath,
       ip,
       userAgent,
+      location,
+      deviceNameHint,
+      hasStoredId,
       isNewSession,
     });
 

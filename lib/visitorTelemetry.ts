@@ -5,6 +5,8 @@ import path from "path";
 export interface DeviceVisitRecord {
   deviceId: string;
   ip: string;
+  deviceName: string;
+  location: string;
   deviceType: "Mobile" | "Desktop";
   browser: string;
   firstSeen: string;
@@ -65,20 +67,43 @@ function saveStore(store: TelemetryStore) {
     }
     fs.writeFileSync(TELEMETRY_FILE_PATH, JSON.stringify(store), "utf-8");
   } catch (err) {
-    // On read-only serverless filesystems (e.g., Vercel), in-memory store still works for warm instances
     console.warn("Could not persist visitor_telemetry.json:", err);
   }
 }
 
-function parseUserAgent(ua: string): { deviceType: "Mobile" | "Desktop"; browser: string } {
+function parseUserAgent(ua: string): {
+  deviceType: "Mobile" | "Desktop";
+  browser: string;
+  deviceName: string;
+} {
   const lower = (ua || "").toLowerCase();
   const isMobile = /mobile|android|iphone|ipad|ipod|blackberry|iemobile|opera mini/.test(lower);
+
   let browser = "Other";
-  if (lower.includes("edg/")) browser = "Edge";
+  if (lower.includes("googlebot")) browser = "Googlebot";
+  else if (lower.includes("bingbot")) browser = "Bingbot";
+  else if (lower.includes("edg/")) browser = "Edge";
   else if (lower.includes("chrome") && !lower.includes("edg/")) browser = "Chrome";
   else if (lower.includes("safari") && !lower.includes("chrome")) browser = "Safari";
   else if (lower.includes("firefox")) browser = "Firefox";
-  return { deviceType: isMobile ? "Mobile" : "Desktop", browser };
+
+  let deviceName = isMobile ? "Android / Mobile" : "Desktop PC";
+  if (lower.includes("googlebot")) deviceName = "Googlebot Crawler";
+  else if (lower.includes("bingbot")) deviceName = "Bingbot Crawler";
+  else if (lower.includes("iphone")) deviceName = "Apple iPhone";
+  else if (lower.includes("ipad")) deviceName = "Apple iPad";
+  else if (lower.includes("samsung") || lower.includes("sm-")) deviceName = "Samsung Galaxy";
+  else if (lower.includes("xiaomi") || lower.includes("redmi") || lower.includes("poco")) deviceName = "Xiaomi / Redmi";
+  else if (lower.includes("oppo") || lower.includes("cph")) deviceName = "OPPO Smartphone";
+  else if (lower.includes("vivo")) deviceName = "Vivo Smartphone";
+  else if (lower.includes("realme") || lower.includes("rmx")) deviceName = "Realme Smartphone";
+  else if (lower.includes("android")) deviceName = "Android Smartphone";
+  else if (lower.includes("windows nt 10.0") || lower.includes("windows nt 11.0")) deviceName = "Windows 10/11 PC";
+  else if (lower.includes("windows")) deviceName = "Windows PC";
+  else if (lower.includes("macintosh") || lower.includes("mac os x")) deviceName = "Apple Mac / macOS";
+  else if (lower.includes("linux")) deviceName = "Linux Workstation";
+
+  return { deviceType: isMobile ? "Mobile" : "Desktop", browser, deviceName };
 }
 
 export function recordVisitorHit(params: {
@@ -86,23 +111,41 @@ export function recordVisitorHit(params: {
   pagePath: string;
   ip: string;
   userAgent: string;
+  location?: string;
+  deviceNameHint?: string;
+  hasStoredId?: boolean;
   isNewSession?: boolean;
 }) {
   const store = loadStore();
   const nowIso = new Date().toISOString();
   const cleanPath = (params.pagePath || "/").split("?")[0] || "/";
-  const { deviceType, browser } = parseUserAgent(params.userAgent);
+  const { deviceType, browser, deviceName: parsedName } = parseUserAgent(params.userAgent);
+  const deviceName = params.deviceNameHint?.trim() || parsedName;
+  const location = params.location?.trim() || (params.ip === "::1" || params.ip === "127.0.0.1" ? "Localhost (Dev)" : "Bangladesh / Global");
 
-  // 1. Update or create device record (deduplicated by deviceId)
-  const existing = store.devices[params.deviceId];
+  // Strict 1-row-per-MAC/Device deduplication:
+  // If client has no stored ID (e.g., stateless bot or fresh session), match existing device by same IP + browser + deviceName
+  let effectiveDeviceId = params.deviceId;
+  if (!store.devices[effectiveDeviceId] && !params.hasStoredId && params.ip && params.ip !== "Unknown") {
+    const existingByIpUa = Object.values(store.devices).find(
+      (d) => d.ip === params.ip && d.browser === browser && d.deviceName === deviceName
+    );
+    if (existingByIpUa) {
+      effectiveDeviceId = existingByIpUa.deviceId;
+    }
+  }
+
+  // 1. Update or create device record (deduplicated by effectiveDeviceId)
+  const existing = store.devices[effectiveDeviceId];
   if (existing) {
     const lastSeenMs = new Date(existing.lastSeen).getTime();
     const gapMins = (Date.now() - lastSeenMs) / 60000;
-    // Count a new visit/session if explicitly flagged or > 30 mins since last hit
     const incrementVisit = params.isNewSession || gapMins >= 30 ? 1 : 0;
 
     existing.lastSeen = nowIso;
     existing.ip = params.ip || existing.ip;
+    existing.deviceName = deviceName || existing.deviceName || parsedName;
+    existing.location = params.location?.trim() || existing.location || location;
     existing.deviceType = deviceType;
     existing.browser = browser;
     existing.totalVisits += incrementVisit;
@@ -113,9 +156,11 @@ export function recordVisitorHit(params: {
       ...(existing.recentPaths || []).slice(0, 14),
     ];
   } else {
-    store.devices[params.deviceId] = {
-      deviceId: params.deviceId,
+    store.devices[effectiveDeviceId] = {
+      deviceId: effectiveDeviceId,
       ip: params.ip || "Unknown",
+      deviceName,
+      location,
       deviceType,
       browser,
       firstSeen: nowIso,
@@ -127,7 +172,7 @@ export function recordVisitorHit(params: {
     };
   }
 
-  // 2. Update page stats
+  // 2. Update page stats (deduplicated by effectiveDeviceId)
   const pageRec = store.pages[cleanPath] || {
     path: cleanPath,
     totalViews: 0,
@@ -136,8 +181,8 @@ export function recordVisitorHit(params: {
   };
   pageRec.totalViews += 1;
   pageRec.lastVisited = nowIso;
-  if (!pageRec.uniqueDevices.includes(params.deviceId)) {
-    pageRec.uniqueDevices.push(params.deviceId);
+  if (!pageRec.uniqueDevices.includes(effectiveDeviceId)) {
+    pageRec.uniqueDevices.push(effectiveDeviceId);
   }
   store.pages[cleanPath] = pageRec;
 
@@ -155,7 +200,11 @@ export function recordVisitorHit(params: {
 
 export function getVisitorAnalyticsSnapshot() {
   const store = loadStore();
-  const deviceList = Object.values(store.devices);
+  const deviceList = Object.values(store.devices).map((d) => ({
+    ...d,
+    deviceName: d.deviceName || `${d.deviceType} (${d.browser})`,
+    location: d.location || (d.ip === "::1" || d.ip === "127.0.0.1" ? "Localhost" : "Unknown"),
+  }));
   const nowMs = Date.now();
 
   const uniqueVisitors = deviceList.length;
@@ -179,7 +228,6 @@ export function getVisitorAnalyticsSnapshot() {
     .sort((a, b) => new Date(b.lastSeen).getTime() - new Date(a.lastSeen).getTime())
     .slice(0, 100);
 
-  // Today's Dhaka hourly curve (last 12 hours or 6AM-11PM)
   const dhakaDate = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
   const y = dhakaDate.getFullYear();
   const m = String(dhakaDate.getMonth() + 1).padStart(2, "0");

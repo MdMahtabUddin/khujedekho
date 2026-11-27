@@ -50,21 +50,23 @@ const ROUTE_TO_SECTION: { prefix: string; key: keyof SectionSettings; titleBn: s
   { prefix: "/gov-services", key: "menuGovServices", titleBn: "জাতীয় সরকারি সেবা হাব" },
 ];
 
-function getOrCreateDeviceId(): string {
-  if (typeof window === "undefined") return "00:00:00:00:00:00";
+function getOrCreateDeviceId(): { deviceId: string; hasStoredId: boolean } {
+  if (typeof window === "undefined") {
+    return { deviceId: "00:00:00:00:00:00", hasStoredId: false };
+  }
   const KEY = "kd_device_id";
   const existing = window.localStorage.getItem(KEY);
   if (existing && /^[0-9A-F]{2}(:[0-9A-F]{2}){5}$/.test(existing)) {
-    return existing;
+    return { deviceId: existing, hasStoredId: true };
   }
 
-  // Deterministic browser hardware/environment seed + random fallback, formatted as MAC-style 6-octet ID
+  // Deterministic browser hardware/environment fingerprint formatted as MAC-style 6-octet ID
   const seedStr = [
     navigator.userAgent,
     navigator.language,
-    screen.width + "x" + screen.height,
+    navigator.hardwareConcurrency || "",
+    screen.width + "x" + screen.height + "x" + screen.colorDepth,
     Intl.DateTimeFormat().resolvedOptions().timeZone || "",
-    crypto?.randomUUID ? crypto.randomUUID() : String(Math.random()),
   ].join("|");
 
   let hash = 2166136261;
@@ -74,7 +76,9 @@ function getOrCreateDeviceId(): string {
   }
   const bytes: string[] = [];
   for (let i = 0; i < 6; i++) {
-    const val = ((hash >>> (i * 5)) ^ (Math.floor(Math.random() * 256) & 0xff)) & 0xff;
+    hash ^= i * 31 + 17;
+    hash = Math.imul(hash, 16777619);
+    const val = (hash >>> 24) & 0xff;
     bytes.push(val.toString(16).toUpperCase().padStart(2, "0"));
   }
   const macStyleId = bytes.join(":");
@@ -83,7 +87,7 @@ function getOrCreateDeviceId(): string {
   } catch {
     // ignore storage quota errors
   }
-  return macStyleId;
+  return { deviceId: macStyleId, hasStoredId: false };
 }
 
 function findDisabledSectionForPath(
@@ -120,7 +124,7 @@ export default function VisitorAndSectionGuard() {
     if (lastTrackedRef.current === pathname) return;
     lastTrackedRef.current = pathname;
 
-    const deviceId = getOrCreateDeviceId();
+    const { deviceId, hasStoredId } = getOrCreateDeviceId();
     const isNewSession = !window.sessionStorage.getItem("kd_session_started");
     if (isNewSession) {
       try {
@@ -135,6 +139,7 @@ export default function VisitorAndSectionGuard() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         deviceId,
+        hasStoredId,
         path: pathname,
         isNewSession,
       }),
