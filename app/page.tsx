@@ -1041,13 +1041,23 @@ export default function HomePage() {
           {/* Smart Responsive Navigator Strip — All 7 Options Visible Simultaneously */}
           <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl p-1.5 sm:p-2 shadow-lg shadow-zinc-200/40 dark:shadow-none mb-6">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2">
-              {availableHomeTabs.map((tab) => {
-                const isActive = activeHomeTab === tab.id;
+              {ALL_HOME_TABS.map((tab) => {
+                const isTabEnabled = isSectionEnabled(tab.key);
+                const isActive = isTabEnabled && activeHomeTab === tab.id;
                 return (
                   <button
                     key={tab.id}
                     type="button"
                     onClick={() => {
+                      if (!isTabEnabled) {
+                        showMaintenanceWarning(
+                          tab.labelBn,
+                          settings.maintenanceNoticeText ||
+                            "অ্যাডমিন কর্তৃক এই সেকশনটি সাময়িকভাবে বন্ধ রাখা হয়েছে।",
+                          "শীঘ্রই পুনরায় চালু হবে"
+                        );
+                        return;
+                      }
                       if (tab.id === "health") {
                         router.push("/health_info");
                         return;
@@ -1055,7 +1065,9 @@ export default function HomePage() {
                       setActiveHomeTab(tab.id as any);
                     }}
                     className={`flex items-center justify-center gap-1 sm:gap-1.5 rounded-2xl px-2 sm:px-2.5 py-2 sm:py-2.5 text-xs font-black transition-all cursor-pointer active:scale-95 w-full text-center ${
-                      isActive
+                      !isTabEnabled
+                        ? "bg-zinc-100/60 dark:bg-zinc-800/40 text-zinc-400 dark:text-zinc-500 border border-dashed border-amber-300 dark:border-amber-800"
+                        : isActive
                         ? `${tab.activeBg} scale-[1.02]`
                         : "bg-zinc-100/70 hover:bg-zinc-200/70 dark:bg-zinc-800/60 dark:hover:bg-zinc-750 text-zinc-700 dark:text-zinc-300"
                     }`}
@@ -1063,12 +1075,14 @@ export default function HomePage() {
                     <span className="truncate">{tab.labelBn}</span>
                     <span
                       className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold shrink-0 ${
-                        isActive
+                        !isTabEnabled
+                          ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                          : isActive
                           ? "bg-white/25 text-white"
                           : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                       }`}
                     >
-                      {tab.badge}
+                      {!isTabEnabled ? "বন্ধ" : tab.badge}
                     </span>
                   </button>
                 );

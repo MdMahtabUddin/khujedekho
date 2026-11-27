@@ -1,9 +1,39 @@
-// app/api/admin/telemetry/route.ts - System-wide Live Monitoring & Service Health Telemetry
+// app/api/admin/telemetry/route.ts - System-wide Live Monitoring & Real Visitor Telemetry
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { BANGLADESH_FOREX_RATES, BAJUS_GOLD_SILVER_RATES } from "@/lib/forexRatesData";
 import { getMetroSystemStatus } from "@/lib/metroLiveTracking";
 import { getDhakaMarketsToday, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
+import { getVisitorAnalyticsSnapshot, recordVisitorHit } from "@/lib/visitorTelemetry";
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json().catch(() => ({}));
+    const deviceId = typeof body.deviceId === "string" && body.deviceId.trim() ? body.deviceId.trim() : "";
+    const pagePath = typeof body.path === "string" && body.path.trim() ? body.path.trim() : "/";
+    const isNewSession = Boolean(body.isNewSession);
+
+    if (!deviceId) {
+      return NextResponse.json({ error: "deviceId required" }, { status: 400 });
+    }
+
+    const forwarded = req.headers.get("x-forwarded-for");
+    const ip = (forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip")) || "Unknown";
+    const userAgent = req.headers.get("user-agent") || "";
+
+    recordVisitorHit({
+      deviceId,
+      pagePath,
+      ip,
+      userAgent,
+      isNewSession,
+    });
+
+    return NextResponse.json({ success: true });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message || "Failed to record telemetry" }, { status: 500 });
+  }
+}
 
 export async function GET() {
   const startTime = Date.now();
@@ -68,8 +98,9 @@ export async function GET() {
       closedMarketsCount: marketData.closedMarkets.length,
     };
 
-    // 5. Database Platform Stats
+    // 5. Database Platform Stats & Real Visitor Analytics
     const stats = db.getStats();
+    const visitorAnalytics = getVisitorAnalyticsSnapshot();
 
     const responseTimeMs = Date.now() - startTime;
 
@@ -84,6 +115,7 @@ export async function GET() {
         pendingClaims: stats.pendingClaims || 0,
         openReports: stats.pendingReports || 0,
       },
+      visitorAnalytics,
       govSources,
       forexStatus,
       goldStatus,

@@ -749,7 +749,7 @@ export default function SentuAdminPage() {
                   <span>লাইভ ট্রাফিক ও অ্যানালিটিক্স</span>
                 </div>
                 <span className="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  ৮৪ লাইভ
+                  {toBnDigit(telemetry?.visitorAnalytics?.uniqueVisitors ?? 0)} ইউনিক
                 </span>
               </button>
 
@@ -1293,6 +1293,53 @@ export default function SentuAdminPage() {
                 </div>
               </div>
 
+              {/* Real Visitor & Top Pages Executive Summary */}
+              <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-2xs space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Activity className="h-4 w-4 text-sky-600" />
+                    <h2 className="text-xs sm:text-sm font-black text-zinc-900 dark:text-white">
+                      রিয়েল ভিজিটর ও সর্বাধিক ভিজিটকৃত পেজ (ডিভাইস ID ভিত্তিক)
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("live_analytics")}
+                    className="text-xs font-bold text-sky-600 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>সম্পূর্ণ ডিভাইস লগ দেখুন</span>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60">
+                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 block">ইউনিক ভিজিটর (ডিভাইস)</span>
+                    <span className="text-xl font-black font-mono text-zinc-900 dark:text-white">
+                      {toBnDigit(telemetry?.visitorAnalytics?.uniqueVisitors ?? 0)} জন
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/60">
+                    <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 block">মোট পেজভিউ</span>
+                    <span className="text-xl font-black font-mono text-zinc-900 dark:text-white">
+                      {toBnDigit(telemetry?.visitorAnalytics?.totalPageViews ?? 0)}
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/70 dark:border-purple-800/60">
+                    <span className="text-[10px] font-bold text-purple-700 dark:text-purple-300 block">এখন সক্রিয় (৫ মি.)</span>
+                    <span className="text-xl font-black font-mono text-zinc-900 dark:text-white">
+                      {toBnDigit(telemetry?.visitorAnalytics?.activeNowCount ?? 0)} জন
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/60">
+                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 block">সবচেয়ে জনপ্রিয় পেজ</span>
+                    <span className="text-sm font-black font-mono text-zinc-900 dark:text-white truncate block mt-1">
+                      {telemetry?.visitorAnalytics?.topPages?.[0]?.path || "/"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               {/* Quick Jump Action Hub */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div
@@ -1357,182 +1404,265 @@ export default function SentuAdminPage() {
           {/* ========================================================================= */}
           
           {/* TAB: LIVE TRAFFIC & REAL-TIME ANALYTICS */}
-          {activeTab === "live_analytics" && (
-            <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="rounded-2xl border border-emerald-300/80 dark:border-emerald-800 bg-linear-to-br from-emerald-500/10 to-teal-500/5 p-4 space-y-1.5 shadow-xs">
-                  <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-300">
-                    <span className="text-xs font-black">🟢 সক্রিয় লাইভ ব্যবহারকারী</span>
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+          {activeTab === "live_analytics" && (() => {
+            const va = telemetry?.visitorAnalytics || {
+              uniqueVisitors: 0,
+              totalPageViews: 0,
+              activeNowCount: 0,
+              mobilePct: 0,
+              topPages: [],
+              deviceLogs: [],
+              hourlyCurve: [],
+            };
+            return (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/70 px-4 py-3 text-xs text-sky-900 dark:text-sky-200">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-sky-600 shrink-0" />
+                    <span>
+                      <strong>রিয়েল ভিজিটর ও ডিভাইস আইডি ট্র্যাকিং:</strong> প্রতিটি ইউনিক ডিভাইস (<code className="font-mono font-bold">XX:XX:XX:XX:XX:XX</code>) একবারই ইউনিক ভিজিটর হিসেবে গণনা হয়; একই ডিভাইস থেকে বারবার এলে শুধু ভিজিট সংখ্যা ও ভিজিটকৃত পেজ আপডেট হয়। (নিরাপত্তার কারণে ওয়েব ব্রাউজার হার্ডওয়্যার NIC MAC দেয় না, তাই স্থায়ী ডিভাইস-ফিঙ্গারপ্রিন্ট ID ব্যবহৃত হয়েছে।)
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
-                    {toBnDigit(84)} জন
-                  </div>
-                  <p className="text-[11px] text-zinc-500">বর্তমানে ওয়েবসাইটে ব্রাউজ করছেন</p>
+                  <button
+                    type="button"
+                    onClick={handleRefreshTelemetry}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-sky-200 dark:border-sky-800 text-xs font-bold text-sky-700 dark:text-sky-300 hover:bg-sky-100/60 cursor-pointer shrink-0"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingTelemetry ? "animate-spin" : ""}`} />
+                    <span>রিফ্রেশ</span>
+                  </button>
                 </div>
 
-                <div className="rounded-2xl border border-sky-300/80 dark:border-sky-800 bg-linear-to-br from-sky-500/10 to-blue-500/5 p-4 space-y-1.5 shadow-xs">
-                  <div className="flex items-center justify-between text-sky-800 dark:text-sky-300">
-                    <span className="text-xs font-black">📈 আজকের মোট পেজভিউ</span>
-                    <Eye className="h-4 w-4 text-sky-600" />
+                {/* 4 Real KPI Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="rounded-2xl border border-emerald-300/80 dark:border-emerald-800 bg-linear-to-br from-emerald-500/10 to-teal-500/5 p-4 space-y-1.5 shadow-xs">
+                    <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-300">
+                      <span className="text-xs font-black">🟢 ইউনিক ভিজিটর (ডিভাইস)</span>
+                      <Users className="h-4 w-4 text-emerald-600" />
+                    </div>
+                    <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
+                      {toBnDigit(va.uniqueVisitors)} জন
+                    </div>
+                    <p className="text-[11px] text-zinc-500">একই ডিভাইসে ডুপ্লিকেট গণনা বন্ধ</p>
                   </div>
-                  <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
-                    {toBnDigit(124580)}
+
+                  <div className="rounded-2xl border border-sky-300/80 dark:border-sky-800 bg-linear-to-br from-sky-500/10 to-blue-500/5 p-4 space-y-1.5 shadow-xs">
+                    <div className="flex items-center justify-between text-sky-800 dark:text-sky-300">
+                      <span className="text-xs font-black">📈 মোট পেজভিউ (রিয়েল)</span>
+                      <Eye className="h-4 w-4 text-sky-600" />
+                    </div>
+                    <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
+                      {toBnDigit(va.totalPageViews)}
+                    </div>
+                    <p className="text-[11px] text-zinc-500">সকল পেজের মোট ভিজিট সংখ্যা</p>
                   </div>
-                  <p className="text-[11px] text-zinc-500">বিগত ২৪ ঘণ্টায় +১৫.৮% বৃদ্ধি</p>
+
+                  <div className="rounded-2xl border border-purple-300/80 dark:border-purple-800 bg-linear-to-br from-purple-500/10 to-indigo-500/5 p-4 space-y-1.5 shadow-xs">
+                    <div className="flex items-center justify-between text-purple-800 dark:text-purple-300">
+                      <span className="text-xs font-black">⚡ এখন সক্রিয় (গত ৫ মি.)</span>
+                      <Radio className="h-4 w-4 text-purple-600" />
+                    </div>
+                    <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
+                      {toBnDigit(va.activeNowCount)} জন
+                    </div>
+                    <p className="text-[11px] text-zinc-500">রিয়েল-টাইম অ্যাক্টিভ ডিভাইস</p>
+                  </div>
+
+                  <div className="rounded-2xl border border-amber-300/80 dark:border-amber-800 bg-linear-to-br from-amber-500/10 to-orange-500/5 p-4 space-y-1.5 shadow-xs">
+                    <div className="flex items-center justify-between text-amber-800 dark:text-amber-300">
+                      <span className="text-xs font-black">📱 মোবাইল ট্রাফিক অনুপাত</span>
+                      <Activity className="h-4 w-4 text-amber-600" />
+                    </div>
+                    <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
+                      {toBnDigit(va.mobilePct)}%
+                    </div>
+                    <p className="text-[11px] text-zinc-500">
+                      রেসপন্স: {toBnDigit(telemetry?.responseTimeMs ?? 0)}ms
+                    </p>
+                  </div>
                 </div>
 
-                <div className="rounded-2xl border border-purple-300/80 dark:border-purple-800 bg-linear-to-br from-purple-500/10 to-indigo-500/5 p-4 space-y-1.5 shadow-xs">
-                  <div className="flex items-center justify-between text-purple-800 dark:text-purple-300">
-                    <span className="text-xs font-black">📱 মোবাইল ট্রাফিক অনুপাত</span>
-                    <Radio className="h-4 w-4 text-purple-600" />
+                {/* Real Hourly Traffic + Top Visited Pages */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-black text-base text-zinc-900 dark:text-white">
+                          আজকের ঘণ্টার ভিত্তিক ভিজিট
+                        </h3>
+                        <p className="text-xs text-zinc-500">ঢাকা সময় অনুযায়ী রিয়েল হিট</p>
+                      </div>
+                      <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                        লাইভ
+                      </span>
+                    </div>
+
+                    <div className="pt-4 flex items-end gap-1.5 h-44 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+                      {(va.hourlyCurve || []).map((bar: any, i: number) => (
+                        <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+                          <span className="text-[10px] font-mono font-bold text-zinc-500">
+                            {toBnDigit(bar.hits)}
+                          </span>
+                          <div
+                            style={{ height: bar.pct }}
+                            className="w-full rounded-t-lg bg-gradient-to-t from-emerald-600 via-teal-500 to-cyan-400 transition-all"
+                          />
+                          <span className="text-[9px] font-bold text-zinc-500 truncate mt-1">
+                            {bar.hourBn}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
-                    ৭৮.৪%
+
+                  {/* Real Top Pages */}
+                  <div className="lg:col-span-2 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-black text-base text-zinc-900 dark:text-white">
+                          কোন কোন পেজে ইউজার বেশি গেছে (রিয়েল ডেটা)
+                        </h3>
+                        <p className="text-xs text-zinc-500">সর্বাধিক ভিজিট হওয়া রুট ও ইউনিক ভিজিটর তালিকা</p>
+                      </div>
+                      <span className="text-xs font-bold text-zinc-500">
+                        মোট {toBnDigit((va.topPages || []).length)}টি পেজ
+                      </span>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs">
+                        <thead>
+                          <tr className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-400 font-bold">
+                            <th className="pb-2.5 px-2">র‍্যাংক</th>
+                            <th className="pb-2.5 px-2">পেজ রুট</th>
+                            <th className="pb-2.5 px-2 text-right">মোট ভিজিট</th>
+                            <th className="pb-2.5 px-2 text-right">ইউনিক ডিভাইস</th>
+                            <th className="pb-2.5 px-2 text-right">সর্বশেষ ভিজিট</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 font-medium">
+                          {(va.topPages || []).length === 0 ? (
+                            <tr>
+                              <td colSpan={5} className="py-6 text-center text-zinc-400">
+                                এখনো কোনো ভিজিট রেকর্ড হয়নি। ওয়েবসাইটের যেকোনো পেজ ভিজিট করলে এখানে রিয়েল ডেটা দেখাবে।
+                              </td>
+                            </tr>
+                          ) : (
+                            (va.topPages || []).slice(0, 15).map((p: any, idx: number) => (
+                              <tr key={p.path} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                                <td className="py-2.5 px-2 font-mono font-bold text-zinc-400">
+                                  #{toBnDigit(idx + 1)}
+                                </td>
+                                <td className="py-2.5 px-2">
+                                  <span className="font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-md font-bold text-[11px]">
+                                    {p.path}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-2 font-mono font-black text-right text-zinc-900 dark:text-white">
+                                  {toBnDigit(p.totalViews)} বার
+                                </td>
+                                <td className="py-2.5 px-2 font-mono font-bold text-right text-sky-600 dark:text-sky-400">
+                                  {toBnDigit(p.uniqueVisitors)} জন
+                                </td>
+                                <td className="py-2.5 px-2 text-right text-[11px] text-zinc-500">
+                                  {new Date(p.lastVisited).toLocaleTimeString("bn-BD", {
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })}
+                                </td>
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
-                  <p className="text-[11px] text-zinc-500">স্মার্টফোন ও ট্যাবলেট ব্যবহারকারী</p>
                 </div>
 
-                <div className="rounded-2xl border border-amber-300/80 dark:border-amber-800 bg-linear-to-br from-amber-500/10 to-orange-500/5 p-4 space-y-1.5 shadow-xs">
-                  <div className="flex items-center justify-between text-amber-800 dark:text-amber-300">
-                    <span className="text-xs font-black">⚡ সার্ভার ল্যাটেন্সি (Edge)</span>
-                    <Activity className="h-4 w-4 text-amber-600" />
-                  </div>
-                  <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
-                    ৪২ms
-                  </div>
-                  <p className="text-[11px] text-zinc-500">গড় গ্লোবাল ক্যাশ হিট ৯৪.২%</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-4">
-                  <div className="flex items-center justify-between">
+                {/* Per-Device / MAC-style Visitor Logs */}
+                <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h3 className="font-black text-base text-zinc-900 dark:text-white">
-                        আজকের ঘণ্টার ভিত্তিক ট্রাফিক প্রবাহ (Hourly Traffic Curve)
+                        ডিভাইস আইডি (MAC-Style) ভিত্তিক ভিজিটর লগ
                       </h3>
-                      <p className="text-xs text-zinc-500">সকাল ৬টা থেকে মধ্যরাত পর্যন্ত প্রতি ঘণ্টায় ভিজিটর সংখ্যা</p>
+                      <p className="text-xs text-zinc-500">
+                        প্রতিটি ডিভাইস থেকে মোট কতবার এসেছে, কোন কোন পেজে গেছে এবং সর্বশেষ ভিজিট সময়
+                      </p>
                     </div>
-                    <span className="text-xs font-mono font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
-                      রিয়েল-টাইম সিঙ্ক
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                      মোট ডিভাইস: {toBnDigit((va.deviceLogs || []).length)}
                     </span>
                   </div>
 
-                  <div className="pt-4 flex items-end gap-2 sm:gap-3 h-48 border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                    {[
-                      { hour: "৬টা", val: 28, pct: "35%" },
-                      { hour: "৮টা", val: 54, pct: "65%" },
-                      { hour: "১০টা", val: 82, pct: "95%" },
-                      { hour: "১২টা", val: 76, pct: "88%" },
-                      { hour: "২টা", val: 68, pct: "78%" },
-                      { hour: "৪টা", val: 74, pct: "85%" },
-                      { hour: "৬টা", val: 85, pct: "100%" },
-                      { hour: "৮টা", val: 79, pct: "92%" },
-                      { hour: "১০টা", val: 62, pct: "72%" },
-                      { hour: "রাত ১২", val: 38, pct: "45%" },
-                    ].map((bar, i) => (
-                      <div key={i} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
-                        <span className="text-[10px] font-mono font-bold text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                          {toBnDigit(bar.val)}k
-                        </span>
-                        <div
-                          style={{ height: bar.pct }}
-                          className="w-full rounded-t-lg bg-gradient-to-t from-emerald-600 via-teal-500 to-cyan-400 group-hover:from-emerald-500 group-hover:to-cyan-300 transition-all shadow-xs"
-                        />
-                        <span className="text-[10px] font-bold text-zinc-500 truncate mt-1">
-                          {bar.hour}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-4">
-                  <div>
-                    <h3 className="font-black text-base text-zinc-900 dark:text-white">
-                      বিভাগভিত্তিক ভিজিটর ডিস্ট্রিবিউশন
-                    </h3>
-                    <p className="text-xs text-zinc-500">বাংলাদেশের ৮টি প্রশাসনিক বিভাগ থেকে আগত ট্রাফিক</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    {[
-                      { name: "ঢাকা বিভাগ", pct: 58.4, count: "৭২,৮০০", color: "bg-emerald-500" },
-                      { name: "চট্টগ্রাম বিভাগ", pct: 17.2, count: "২১,৪০০", color: "bg-sky-500" },
-                      { name: "সিলেট বিভাগ", pct: 8.1, count: "১০,১০০", color: "bg-teal-500" },
-                      { name: "রাজশাহী বিভাগ", pct: 6.5, count: "৮,১০০", color: "bg-amber-500" },
-                      { name: "খুলনা বিভাগ", pct: 5.2, count: "৬,৫০০", color: "bg-indigo-500" },
-                      { name: "অন্যান্য বিভাগ", pct: 4.6, count: "৫,৬৮০", color: "bg-purple-500" },
-                    ].map((div, idx) => (
-                      <div key={idx} className="space-y-1">
-                        <div className="flex justify-between text-xs font-bold">
-                          <span className="text-zinc-700 dark:text-zinc-300">{div.name}</span>
-                          <span className="font-mono text-zinc-500">{toBnDigit(div.pct)}% ({toBnDigit(div.count)})</span>
-                        </div>
-                        <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                          <div style={{ width: `${div.pct}%` }} className={`h-full rounded-full ${div.color}`} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-4">
-                <div>
-                  <h3 className="font-black text-base text-zinc-900 dark:text-white">
-                    সর্বাধিক জনপ্রিয় পেইজ ও সেকশন (Top Pages)
-                  </h3>
-                  <p className="text-xs text-zinc-500">নাগরিকরা বর্তমানে সবচেয়ে বেশি যে সেবাসমূহ ব্যবহার করছেন</p>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-400 font-bold">
-                        <th className="pb-3 px-3">র‍্যাংক</th>
-                        <th className="pb-3 px-3">পেইজ ও সার্ভিস রুট</th>
-                        <th className="pb-3 px-3 text-right">আজকের মোট ভিজিট</th>
-                        <th className="pb-3 px-3 text-right">গড় সময়</th>
-                        <th className="pb-3 px-3 text-right">স্ট্যাটাস</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 font-medium">
-                      {[
-                        { rank: "০১", path: "/bajaar", name: "কাঁচাবাজার ও নিত্যপণ্যের বাজারদর", views: "৩৪,২০০", time: "২ মিনিট ৪২ সেকেন্ড", status: "সবচেয়ে সক্রিয়" },
-                        { rank: "০২", path: "/gov-services", name: "জাতীয় সরকারি সেবা ও সার্কুলার সুপার-হাব", views: "২৮,৫০০", time: "৪ মিনিট ১৫ সেকেন্ড", status: "ট্রেন্ডিং" },
-                        { rank: "০৩", path: "/gold", name: "বাজুস স্বর্ণ ও রূপার লাইভ রেট", views: "১৯,৮০০", time: "১ মিনিট ৩০ সেকেন্ড", status: "লাইভ সিঙ্ক" },
-                        { rank: "০৪", path: "/launches", name: "সদরঘাট নদীবন্দর ও লাইভ লঞ্চ ট্র্যাকিং", views: "১৪,৬০০", time: "৩ মিনিট ২০ সেকেন্ড", status: "জনপ্রিয়" },
-                        { rank: "০৫", path: "/forex", name: "মুদ্রা বিনিময় ও প্রবাসীদের রেমিট্যান্স", views: "১১,২০০", time: "২ মিনিট ১০ সেকেন্ড", status: "সচল" },
-                        { rank: "০৬", path: "/tourist-places", name: "বাংলাদেশের ঐতিহাসিক ও দর্শনীয় স্থান", views: "৯,৪৫০", time: "৫ মিনিট ১২ সেকেন্ড", status: "সচল" },
-                      ].map((p, idx) => (
-                        <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
-                          <td className="py-3 px-3 font-mono font-bold text-zinc-400">{p.rank}</td>
-                          <td className="py-3 px-3 font-bold text-zinc-900 dark:text-white">
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-md font-bold text-[11px]">{p.path}</span>
-                              <span>{p.name}</span>
-                            </div>
-                          </td>
-                          <td className="py-3 px-3 font-mono font-bold text-right text-zinc-900 dark:text-white">{toBnDigit(p.views)}</td>
-                          <td className="py-3 px-3 font-mono text-right text-zinc-500">{p.time}</td>
-                          <td className="py-3 px-3 text-right">
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                              {p.status}
-                            </span>
-                          </td>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-400 font-bold">
+                          <th className="pb-3 px-3">ডিভাইস / MAC-Style ID</th>
+                          <th className="pb-3 px-3">প্ল্যাটফর্ম ও IP</th>
+                          <th className="pb-3 px-3 text-right">কতবার এসেছে</th>
+                          <th className="pb-3 px-3 text-right">মোট পেজভিউ</th>
+                          <th className="pb-3 px-3">ভিজিটকৃত পেজসমূহ</th>
+                          <th className="pb-3 px-3 text-right">সর্বশেষ সক্রিয়</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                        {(va.deviceLogs || []).length === 0 ? (
+                          <tr>
+                            <td colSpan={6} className="py-8 text-center text-zinc-400">
+                              এখনো কোনো ডিভাইস ভিজিট লগ জমা হয়নি।
+                            </td>
+                          </tr>
+                        ) : (
+                          (va.deviceLogs || []).map((dev: any) => (
+                            <tr key={dev.deviceId} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 align-top">
+                              <td className="py-3 px-3 font-mono font-black text-zinc-900 dark:text-white whitespace-nowrap">
+                                {dev.deviceId}
+                              </td>
+                              <td className="py-3 px-3 whitespace-nowrap">
+                                <div className="font-bold text-zinc-700 dark:text-zinc-300">
+                                  {dev.deviceType} • {dev.browser}
+                                </div>
+                                <div className="text-[10px] font-mono text-zinc-400">{dev.ip}</div>
+                              </td>
+                              <td className="py-3 px-3 text-right font-mono font-black text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                                {toBnDigit(dev.totalVisits)} বার
+                              </td>
+                              <td className="py-3 px-3 text-right font-mono font-bold text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
+                                {toBnDigit(dev.totalHits)} হিট
+                              </td>
+                              <td className="py-3 px-3">
+                                <div className="flex flex-wrap gap-1 max-w-md">
+                                  {Object.entries(dev.pagesVisited || {}).map(([pg, cnt]: [string, any]) => (
+                                    <span
+                                      key={pg}
+                                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-[10px] font-mono font-bold text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                                    >
+                                      <span>{pg}</span>
+                                      <span className="text-sky-600 dark:text-sky-400">×{toBnDigit(cnt)}</span>
+                                    </span>
+                                  ))}
+                                </div>
+                              </td>
+                              <td className="py-3 px-3 text-right text-[11px] text-zinc-500 whitespace-nowrap">
+                                {new Date(dev.lastSeen).toLocaleString("bn-BD", {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                  day: "numeric",
+                                  month: "short",
+                                })}
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
 
           {/* TAB: BONDHU AI DIGITAL ASSISTANT CONSOLE */}

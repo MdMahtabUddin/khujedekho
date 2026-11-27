@@ -18,6 +18,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { BondhuChatbot } from "@/components/BondhuChatbot";
 import MaintenanceWarningModal from "@/components/MaintenanceWarningModal";
+import VisitorAndSectionGuard from "@/components/VisitorAndSectionGuard";
 
 // Resilient font definitions compatible with all environments (offline/proxy/production)
 const geistSans = { variable: "font-sans" };
@@ -452,6 +453,7 @@ export default function RootLayout({
               <LayoutPreferencesModal />
               <main className="flex-1 pb-20 md:pb-12">{children}</main>
               <MaintenanceWarningModal />
+              <VisitorAndSectionGuard />
               <BondhuChatbot />
               <MobileNav />
                             <Analytics />
