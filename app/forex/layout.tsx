@@ -1,4 +1,4 @@
-// app/forex/layout.tsx - SEO Layout for Live Forex Currency Rates Hub
+﻿// app/forex/layout.tsx - SEO Layout for Live Forex Currency Rates Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     "আজকের টাকার মান",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/forex",
+    canonical: "https://khujedekho.xyz/forex",
   },
   openGraph: {
     title: "ডলার ও বৈদেশিক মুদ্রার লাইভ রেট | KhujeDekho",
     description: "ডলার, রিয়াল, দিরহাম ও ইউরোর আজকের লাইভ কার্ব মার্কেট ও ব্যাংক রেট।",
-    url: "https://khujedekho.vercel.app/forex",
+    url: "https://khujedekho.xyz/forex",
     type: "website",
     images: [
       {
@@ -50,13 +50,13 @@ const forexJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "বৈদেশিক মুদ্রা ও কারেন্সি রেট",
-          "item": "https://khujedekho.vercel.app/forex",
+          "item": "https://khujedekho.xyz/forex",
         },
       ],
     },
@@ -67,7 +67,7 @@ const forexJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
       "description": "মার্কিন ডলার, ইউরো, সৌদি রিয়াল ও কুয়েতি দিনারের অফিশিয়াল ব্যাংক ও কার্ব মার্কেট রেট।",

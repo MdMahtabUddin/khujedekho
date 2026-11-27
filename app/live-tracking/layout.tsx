@@ -1,4 +1,4 @@
-// app/live-tracking/layout.tsx - SEO Layout for Central Live Transit & Civic Tracking Hub
+﻿// app/live-tracking/layout.tsx - SEO Layout for Central Live Transit & Civic Tracking Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     "পাটুরিয়া ফেরিঘাট লাইভ কিউ",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/live-tracking",
+    canonical: "https://khujedekho.xyz/live-tracking",
   },
   openGraph: {
     title: "বাংলাদেশ সেন্ট্রাল লাইভ ট্রানজিট ও নাগরিক ট্র্যাকার | KhujeDekho",
     description: "ট্রেন, বাস, লঞ্চ, মেট্রোরেল ও জরুরি সেবার কেন্দ্রীয় রিয়েল-টাইম ট্র্যাকিং হাব।",
-    url: "https://khujedekho.vercel.app/live-tracking",
+    url: "https://khujedekho.xyz/live-tracking",
     type: "website",
     images: [
       {
@@ -52,13 +52,13 @@ const liveTrackingJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "সেন্ট্রাল লাইভ ট্র্যাকিং",
-          "item": "https://khujedekho.vercel.app/live-tracking",
+          "item": "https://khujedekho.xyz/live-tracking",
         },
       ],
     },
@@ -69,7 +69,7 @@ const liveTrackingJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
       "description": "সারাদেশের ট্রেন, বাস, লঞ্চ, মেট্রোরেল ও সিএনজি পাম্পের রিয়েল-টাইম সমন্বিত তথ্য প্ল্যাটফর্ম।",

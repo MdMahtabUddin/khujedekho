@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+﻿import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
 
@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "শেয়ার বাজার ও ডিএসই লাইভ আপডেট | KhujeDekho",
   description: "ঢাকা স্টক এক্সচেঞ্জ (DSE) লাইভ সূচক, টপ গেইনার ও বাজার তথ্য।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gov-services-share_market",
+    canonical: "https://khujedekho.xyz/gov-services-share_market",
   },
 };
 

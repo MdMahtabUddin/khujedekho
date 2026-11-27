@@ -1,4 +1,4 @@
-// components/TransitFareRouteGuide.tsx - Comprehensive Multi-Modal Route & Fare Guide
+﻿// components/TransitFareRouteGuide.tsx - Comprehensive Multi-Modal Route & Fare Guide
 "use client";
 
 import React, { useState, useMemo } from "react";
@@ -84,7 +84,7 @@ export function TransitFareRouteGuide({
       `🛺 সিএনজিতে: ${routeData.options.find(o => o.mode === "cng")?.fareDisplayBn || "২০০-৩০০ ৳"}\n` +
       `🚗 রাইড শেয়ারিং: ${routeData.options.find(o => o.mode === "rideshare")?.fareDisplayBn || "বাইক ১০০৳ / কার ৩০০৳"}\n` +
       `🛞 শেষ দূরত্ব: ${routeData.lastMileTipBn}\n\n` +
-      `খুঁজে দেখো: https://khujedekho.vercel.app/business/${business.slug}`;
+      `খুঁজে দেখো: https://khujedekho.xyz/business/${business.slug}`;
 
     try {
       if (navigator.clipboard) {

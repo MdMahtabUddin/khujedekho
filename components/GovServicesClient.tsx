@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 // app/gov-services/page.tsx - Comprehensive Bangladesh National Civic Portal: Govt Jobs, Education, Vaccines, Tax/Bills, Share Market & Fees
 import { toBnDigit, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
@@ -260,7 +260,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
 
   const handleShareJob = async (job: GovtJobCircular) => {
     const cd = getJobDeadlineCountdown(job.deadlineDate);
-    const shareText = `📌 সরকারি চাকরি সার্কুলার: ${job.postTitleBn}\n🏢 প্রতিষ্ঠান: ${job.organizationBn}\n👥 শূন্যপদ: ${job.totalVacancies.toLocaleString("bn-BD")} টি | বেতন: ${job.salaryGradeBn}\n⏰ ডেডলাইন: ${cd.textBn}\n🔗 অনলাইন আবেদন: ${job.applyUrl}\n\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.vercel.app/gov-services-jobs`;
+    const shareText = `📌 সরকারি চাকরি সার্কুলার: ${job.postTitleBn}\n🏢 প্রতিষ্ঠান: ${job.organizationBn}\n👥 শূন্যপদ: ${job.totalVacancies.toLocaleString("bn-BD")} টি | বেতন: ${job.salaryGradeBn}\n⏰ ডেডলাইন: ${cd.textBn}\n🔗 অনলাইন আবেদন: ${job.applyUrl}\n\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.xyz/gov-services-jobs`;
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

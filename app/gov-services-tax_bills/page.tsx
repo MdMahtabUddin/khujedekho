@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+﻿import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
 
@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "আয়কর, ভ্যাট ও ইউটিলিটি বিল গাইড | KhujeDekho",
   description: "অনলাইন আয়কর রিটার্ন, ই-টিআইএন ও বিদ্যুৎ-গ্যাস-পানি বিল পরিশোধের নিয়ম।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gov-services-tax_bills",
+    canonical: "https://khujedekho.xyz/gov-services-tax_bills",
   },
 };
 

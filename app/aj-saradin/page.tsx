@@ -1,4 +1,4 @@
-// app/aj-saradin/page.tsx - International-Standard Digital News Portal ("আজ সারাদিন" — Aj Saradin Live Newsroom)
+﻿// app/aj-saradin/page.tsx - International-Standard Digital News Portal ("আজ সারাদিন" — Aj Saradin Live Newsroom)
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
@@ -280,10 +280,10 @@ export default function AjSaradinPage() {
   const mostReadStories = useMemo(() => headlines.slice(0, 6), [headlines]);
 
   const handleShareStory = async (story: HeadlineItem) => {
-    const shareText = `📰 ${story.titleBn} — (${story.sourceBn})\nবিস্তারিত: https://khujedekho.vercel.app/aj-saradin`;
+    const shareText = `📰 ${story.titleBn} — (${story.sourceBn})\nবিস্তারিত: https://khujedekho.xyz/aj-saradin`;
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
-        await navigator.share({ title: story.titleBn, text: shareText, url: "https://khujedekho.vercel.app/aj-saradin" });
+        await navigator.share({ title: story.titleBn, text: shareText, url: "https://khujedekho.xyz/aj-saradin" });
         return;
       } catch {
         // Fallback to clipboard

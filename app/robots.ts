@@ -1,4 +1,4 @@
-// app/robots.ts - Production Crawler Directive for KhujeDekho
+﻿// app/robots.ts - Production Crawler Directive for KhujeDekho
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -45,7 +45,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
     ],
-    sitemap: "https://khujedekho.vercel.app/sitemap.xml",
-    host: "https://khujedekho.vercel.app",
+    sitemap: "https://khujedekho.xyz/sitemap.xml",
+    host: "https://khujedekho.xyz",
   };
 }

@@ -1,4 +1,4 @@
-// app/weather-aqi/layout.tsx - SEO Layout for Live Weather & Air Quality Index Hub
+﻿// app/weather-aqi/layout.tsx - SEO Layout for Live Weather & Air Quality Index Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     "বায়ুদূষণ সতর্কতা নির্দেশিকা",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/weather-aqi",
+    canonical: "https://khujedekho.xyz/weather-aqi",
   },
   openGraph: {
     title: "ঢাকার লাইভ বায়ুমান (AQI) ও আবহাওয়া | KhujeDekho",
     description: "ঢাকার লাইভ বাতাস দূষণ সূচক ও আবহাওয়ার সার্বক্ষণিক আপডেট।",
-    url: "https://khujedekho.vercel.app/weather-aqi",
+    url: "https://khujedekho.xyz/weather-aqi",
     type: "website",
   },
   twitter: {
@@ -42,13 +42,13 @@ const weatherJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "আবহাওয়া ও বায়ুমান",
-          "item": "https://khujedekho.vercel.app/weather-aqi",
+          "item": "https://khujedekho.xyz/weather-aqi",
         },
       ],
     },
@@ -59,7 +59,7 @@ const weatherJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
       "description": "লাইভ এয়ার কোয়ালিটি ইনডেক্স (AQI) এবং তাপমাত্রা ও বৃষ্টি পূর্বাভাস",

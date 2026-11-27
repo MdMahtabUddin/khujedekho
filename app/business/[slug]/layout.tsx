@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const nameEn = business.name;
   const address = business.banglaAddress || business.address;
   const desc = business.banglaDescription || business.description || "বাংলাদেশের সেরা প্রতিষ্ঠান ও জরুরি নাগরিক সেবা।";
-  const url = `https://khujedekho.vercel.app/business/${business.slug}`;
+  const url = `https://khujedekho.xyz/business/${business.slug}`;
 
   return {
     title: `${nameBn} (${nameEn}) - সময়সূচি, সঠিক ঠিকানা ও হেল্পলাইন`,
@@ -71,7 +71,7 @@ export default async function BusinessLayout({ params, children }: Props) {
   let jsonLd = null;
   if (business) {
     const name = business.banglaName || business.name;
-    const url = `https://khujedekho.vercel.app/business/${business.slug}`;
+    const url = `https://khujedekho.xyz/business/${business.slug}`;
 
     jsonLd = {
       "@context": "https://schema.org",
@@ -83,13 +83,13 @@ export default async function BusinessLayout({ params, children }: Props) {
               "@type": "ListItem",
               "position": 1,
               "name": "হোম (Home)",
-              "item": "https://khujedekho.vercel.app",
+              "item": "https://khujedekho.xyz",
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "ডিরেক্টরি",
-              "item": "https://khujedekho.vercel.app/search",
+              "item": "https://khujedekho.xyz/search",
             },
             {
               "@type": "ListItem",

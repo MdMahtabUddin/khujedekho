@@ -1,4 +1,4 @@
-// app/trains/layout.tsx - SEO Layout for Bangladesh Railway Train Hub
+﻿// app/trains/layout.tsx - SEO Layout for Bangladesh Railway Train Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     "বাংলাদেশ রেলওয়ে হেল্পলাইন ১৩১",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/trains",
+    canonical: "https://khujedekho.xyz/trains",
   },
   openGraph: {
     title: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও লাইভ ট্র্যাকিং | KhujeDekho",
     description:
       "সকল আন্তঃনগর ট্রেনের সময়সূচি, টিকিট প্রাপ্যতা, ভাড়ার চার্ট ও লাইভ ট্রেন রানিং স্ট্যাটাস।",
-    url: "https://khujedekho.vercel.app/trains",
+    url: "https://khujedekho.xyz/trains",
     type: "website",
   },
   twitter: {
@@ -52,13 +52,13 @@ const trainJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "ট্রেন সার্ভিস ও টিকিট",
-          "item": "https://khujedekho.vercel.app/trains",
+          "item": "https://khujedekho.xyz/trains",
         },
       ],
     },
@@ -69,7 +69,7 @@ const trainJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
       "description": "সকল আন্তঃনগর ট্রেনের রিয়েল-টাইম সময়সূচি, ভাড়ার তালিকা ও টিকিট প্রাপ্যতা",

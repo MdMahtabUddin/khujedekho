@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+﻿import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
 
@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "ভোক্তা অধিকার অভিযোগ (DNCRP) | KhujeDekho",
   description: "জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে অভিযোগ ও আইন।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gov-services-dncrp",
+    canonical: "https://khujedekho.xyz/gov-services-dncrp",
   },
 };
 

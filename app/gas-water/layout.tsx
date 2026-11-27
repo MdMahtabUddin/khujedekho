@@ -1,4 +1,4 @@
-// app/gas-water/layout.tsx - SEO Layout for Bangladesh Gas & WASA Water Live Portal
+﻿// app/gas-water/layout.tsx - SEO Layout for Bangladesh Gas & WASA Water Live Portal
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     "ধানমন্ডি ওয়াসা জোন ৩",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gas-water",
+    canonical: "https://khujedekho.xyz/gas-water",
   },
   openGraph: {
     title: "ঢাকা ওয়াসা পানি ও তিতাস গ্যাস লাইভ সেবা পোর্টাল | KhujeDekho",
     description: "ঢাকা ওয়াসার মোডস জোনভিত্তিক পানি পরিস্থিতি, জরুরি পানির গাড়ি বুকিং ও তিতাস গ্যাস মনিটর।",
-    url: "https://khujedekho.vercel.app/gas-water",
+    url: "https://khujedekho.xyz/gas-water",
     type: "website",
     images: [
       {
@@ -57,13 +57,13 @@ const gasWaterJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "ওয়াসা পানি ও তিতাস গ্যাস পোর্টাল",
-          "item": "https://khujedekho.vercel.app/gas-water",
+          "item": "https://khujedekho.xyz/gas-water",
         },
       ],
     },
@@ -74,7 +74,7 @@ const gasWaterJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Dhaka, Bangladesh",
       "description": "ঢাকা ওয়াসা মোডস জোন মনিটরিং, জরুরি পানির গাড়ি কল সেন্টার এবং তিতাস গ্যাস সরবরাহ পরিস্থিতি।",

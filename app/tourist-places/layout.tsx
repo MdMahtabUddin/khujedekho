@@ -1,4 +1,4 @@
-// app/tourist-places/layout.tsx - SEO Metadata for Bangladesh Tourist Places Directory
+﻿// app/tourist-places/layout.tsx - SEO Metadata for Bangladesh Tourist Places Directory
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "বাংলাদেশের দর্শনীয় স্থান ও ভ্রমণ গাইড - খুঁজে দেখো (KhujeDekho)",
     description: "ঢাকা, চট্টগ্রাম ও সিলেট বিভাগের সকল পর্যটন স্পটের হালনাগাদ তথ্য, খোলার সময়, টিকেট মূল্য ও রুট গাইড।",
-    url: "https://khujedekho.vercel.app/tourist-places",
+    url: "https://khujedekho.xyz/tourist-places",
     siteName: "KhujeDekho",
     images: [
       {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     description: "ঢাকা, চট্টগ্রাম ও সিলেটের দর্শনীয় স্থানসমূহের বিস্তারিত গাইড ও জরুরি হটলাইন।",
   },
   alternates: {
-    canonical: "https://khujedekho.vercel.app/tourist-places",
+    canonical: "https://khujedekho.xyz/tourist-places",
   },
 };
 

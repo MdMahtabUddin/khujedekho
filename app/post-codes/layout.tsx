@@ -1,4 +1,4 @@
-// app/post-codes/layout.tsx - SEO Layout for Bangladesh Postal Codes Directory
+﻿// app/post-codes/layout.tsx - SEO Layout for Bangladesh Postal Codes Directory
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     "ডাক মাশুল তালিকা",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/post-codes",
+    canonical: "https://khujedekho.xyz/post-codes",
   },
   openGraph: {
     title: "বাংলাদেশ সকল জেলা পোস্ট কোড ডিরেক্টরি | KhujeDekho",
     description: "৬৪ জেলার সকল থানা ও পোস্ট অফিসের সঠিক পোস্ট কোড খুঁজুন এবং ১ ক্লিকে কপি করুন।",
-    url: "https://khujedekho.vercel.app/post-codes",
+    url: "https://khujedekho.xyz/post-codes",
     type: "website",
   },
   twitter: {
@@ -46,13 +46,13 @@ const postCodesJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "বাংলাদেশ পোস্ট কোড ডিরেক্টরি",
-          "item": "https://khujedekho.vercel.app/post-codes",
+          "item": "https://khujedekho.xyz/post-codes",
         },
       ],
     },

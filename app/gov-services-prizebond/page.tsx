@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+﻿import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
 
@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও চেকার | KhujeDekho",
   description: "বাংলাদেশ ব্যাংক ১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও তাৎক্ষণিক নম্বর যাচাই।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gov-services-prizebond",
+    canonical: "https://khujedekho.xyz/gov-services-prizebond",
   },
 };
 

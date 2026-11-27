@@ -1,4 +1,4 @@
-// app/gold/layout.tsx - SEO Layout for BAJUS Live Gold & Silver Rates Hub
+﻿// app/gold/layout.tsx - SEO Layout for BAJUS Live Gold & Silver Rates Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     "রূপার ভরি কত",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gold",
+    canonical: "https://khujedekho.xyz/gold",
   },
   openGraph: {
     title: "বাজুস লাইভ স্বর্ণ ও রূপার দর | KhujeDekho",
     description: "২২, ২১ ও ১৮ ক্যারেট স্বর্ণের আজকের ভরি ও গ্রাম প্রতি লাইভ বাজারদর ও ক্যালকুলেটর।",
-    url: "https://khujedekho.vercel.app/gold",
+    url: "https://khujedekho.xyz/gold",
     type: "website",
     images: [
       {

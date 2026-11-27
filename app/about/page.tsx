@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { Sparkles, Compass, Bus, ShoppingCart, Hospital, ShieldCheck, ArrowLeft, Users, HeartHandshake } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর রিয়েল-টাইম গণপরিবহন, বাজার দর ও নাগরিক সেবা ডিরেক্টরি সুপার-অ্যাপ। আমাদের লক্ষ্য ও ভিশন সম্পর্কে জানুন।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/about",
+    canonical: "https://khujedekho.xyz/about",
   },
 };
 

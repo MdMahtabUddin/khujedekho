@@ -1,4 +1,4 @@
-// app/launches/layout.tsx - SEO Layout for Sadarghat Launch & Ferry Hub
+﻿// app/launches/layout.tsx - SEO Layout for Sadarghat Launch & Ferry Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     "লঞ্চ কেবিন ভাড়া তালিকা ২০২৬",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/launches",
+    canonical: "https://khujedekho.xyz/launches",
   },
   openGraph: {
     title: "সদরঘাট লঞ্চ সময়সূচি ও ফেরিঘাট লাইভ ট্র্যাকার | KhujeDekho",
     description: "দক্ষিণাঞ্চলের সব লঞ্চের সময়সূচি, কেবিন ভাড়া ও ফেরিঘাটের গাড়ির লাইন রিয়েল-টাইম দেখুন।",
-    url: "https://khujedekho.vercel.app/launches",
+    url: "https://khujedekho.xyz/launches",
     type: "website",
   },
   twitter: {
@@ -48,13 +48,13 @@ const launchJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "লঞ্চ ও ফেরি ট্র্যাকার",
-          "item": "https://khujedekho.vercel.app/launches",
+          "item": "https://khujedekho.xyz/launches",
         },
       ],
     },
@@ -65,7 +65,7 @@ const launchJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
       "description": "সদরঘাট ও দক্ষিণাঞ্চলের লঞ্চের রিয়েল-টাইম শিডিউল এবং ফেরিঘাট অপেক্ষার সময়",

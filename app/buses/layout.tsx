@@ -1,4 +1,4 @@
-// app/buses/layout.tsx - Clean Production SEO Layout for Bangladesh Buses & Tolls Hub
+﻿// app/buses/layout.tsx - Clean Production SEO Layout for Bangladesh Buses & Tolls Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
     "সায়েদাবাদ বাস টার্মিনাল",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/buses",
+    canonical: "https://khujedekho.xyz/buses",
   },
   openGraph: {
     title: "বাংলাদেশ এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও ঢাকা লোকাল বাস রুট ফাইন্ডার | KhujeDekho",
     description:
       "ঢাকা সিটির সকল লোকাল বাস রুট, বিআরটিএ কিলোমিটার ভিত্তিক ভাড়া এবং গ্রিন লাইন, হানিফ, সোহাগ সহ দূরপাল্লার বাসের লাইভ শিডিউল ও টোল প্লাজা কিউ।",
-    url: "https://khujedekho.vercel.app/buses",
+    url: "https://khujedekho.xyz/buses",
     type: "website",
     images: [
       {
@@ -82,33 +82,33 @@ const busJsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://khujedekho.vercel.app/buses#webpage",
-      "url": "https://khujedekho.vercel.app/buses",
+      "@id": "https://khujedekho.xyz/buses#webpage",
+      "url": "https://khujedekho.xyz/buses",
       "name": "ঢাকা লোকাল বাস রুট ও বাংলাদেশ এক্সপ্রেস বাস লাইভ শিডিউল",
       "description": "ঢাকা সিটির সকল লোকাল বাসের রুট, স্টপেজ ও বিআরটিএ অনুমোদিত ভাড়ার পূর্ণাঙ্গ তালিকা এবং দূরপাল্লার বাসের লাইভ সময়সূচি।",
       "inLanguage": "bn-BD",
       "isPartOf": {
         "@type": "WebSite",
-        "@id": "https://khujedekho.vercel.app/#website",
+        "@id": "https://khujedekho.xyz/#website",
         "name": "খুঁজেদেখো (KhujeDekho)",
-        "url": "https://khujedekho.vercel.app/"
+        "url": "https://khujedekho.xyz/"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://khujedekho.vercel.app/buses#breadcrumb",
+      "@id": "https://khujedekho.xyz/buses#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম",
-          "item": "https://khujedekho.vercel.app/"
+          "item": "https://khujedekho.xyz/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "বাস ও টোল হাব",
-          "item": "https://khujedekho.vercel.app/buses"
+          "item": "https://khujedekho.xyz/buses"
         }
       ]
     }

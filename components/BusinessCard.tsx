@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Business, Category, Area, BusinessStatusResult } from "@/lib/types";
 import { StatusBadge } from "./StatusBadge";
@@ -137,7 +137,7 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
         )}`);
 
   const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-    `📍 ${displayName} (${displayAddress || ""})\n🕒 খোলার সময়সূচি ও লাইভ স্ট্যাটাস দেখুন:\n👉 https://khujedekho.vercel.app/business/${business.slug}`
+    `📍 ${displayName} (${displayAddress || ""})\n🕒 খোলার সময়সূচি ও লাইভ স্ট্যাটাস দেখুন:\n👉 https://khujedekho.xyz/business/${business.slug}`
   )}`;
 
   return (

@@ -1,4 +1,4 @@
-// app/holidays/layout.tsx - Official Bangladesh Holidays SEO Layout
+﻿// app/holidays/layout.tsx - Official Bangladesh Holidays SEO Layout
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     "খুঁজে দেখো ছুটির দিনপঞ্জি",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/holidays",
+    canonical: "https://khujedekho.xyz/holidays",
   },
   openGraph: {
     title: "বাংলাদেশ সরকারি ছুটির ক্যালেন্ডার ২০২৬-২০২৭ | KhujeDekho",
     description: "সব সরকারি, ব্যাংক ও ঐচ্ছিক ছুটির লাইভ কাউন্টডাউন ও দিনপঞ্জি।",
-    url: "https://khujedekho.vercel.app/holidays",
+    url: "https://khujedekho.xyz/holidays",
     type: "website",
   },
   twitter: {

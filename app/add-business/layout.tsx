@@ -1,4 +1,4 @@
-// app/add-business/layout.tsx - SEO Layout for Add Business Directory Listing
+﻿// app/add-business/layout.tsx - SEO Layout for Add Business Directory Listing
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     "KhujeDekho directory listing",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/add-business",
+    canonical: "https://khujedekho.xyz/add-business",
   },
   openGraph: {
     title: "আপনার প্রতিষ্ঠান যুক্ত করুন | KhujeDekho",
     description: "KhujeDekho প্ল্যাটফর্মে বিনামূল্যে আপনার ব্যবসা বা সেবা তালিকাভুক্ত করুন।",
-    url: "https://khujedekho.vercel.app/add-business",
+    url: "https://khujedekho.xyz/add-business",
     type: "website",
   },
 };

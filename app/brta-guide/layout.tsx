@@ -1,4 +1,4 @@
-// app/brta-guide/layout.tsx - SEO Layout for BRTA Driving License, Fees & Traffic Signs
+﻿// app/brta-guide/layout.tsx - SEO Layout for BRTA Driving License, Fees & Traffic Signs
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     "বিআরটিএ হেল্পলাইন ১৬১০৭",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/brta-guide",
+    canonical: "https://khujedekho.xyz/brta-guide",
   },
   openGraph: {
     title: "বিআরটিএ ড্রাইভিং লাইসেন্স, ফি ও ট্রাফিক সাইন | KhujeDekho",
     description: "অনলাইনে লার্নার আবেদন, স্মার্ট কার্ড ফি, ট্রাফিক সাইন এবং বিআরটিএ সার্কেল অফিস নির্দেশিকা।",
-    url: "https://khujedekho.vercel.app/brta-guide",
+    url: "https://khujedekho.xyz/brta-guide",
     type: "website",
   },
   twitter: {
@@ -44,13 +44,13 @@ const brtaJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "বিআরটিএ ড্রাইভিং লাইসেন্স ও ফি হাব",
-          "item": "https://khujedekho.vercel.app/brta-guide",
+          "item": "https://khujedekho.xyz/brta-guide",
         },
       ],
     },

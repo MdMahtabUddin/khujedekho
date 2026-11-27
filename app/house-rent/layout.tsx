@@ -1,4 +1,4 @@
-// app/house-rent/layout.tsx - Bangladesh House Rent Guide & Rental Listings SEO Layout
+﻿// app/house-rent/layout.tsx - Bangladesh House Rent Guide & Rental Listings SEO Layout
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     "ভাড়াটিয়া তথ্য ফরম",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/house-rent",
+    canonical: "https://khujedekho.xyz/house-rent",
   },
   openGraph: {
     title: "বাড়ি ভাড়া ডিরেক্টরি ও ফ্ল্যাট ভাড়া গাইড | KhujeDekho",
     description: "এলাকাভিত্তিক ফ্ল্যাট ও মেস ভাড়া, ভাড়ার চুক্তিপত্র ও ভাড়াটিয়া নীতিমালা।",
-    url: "https://khujedekho.vercel.app/house-rent",
+    url: "https://khujedekho.xyz/house-rent",
     type: "website",
   },
   twitter: {

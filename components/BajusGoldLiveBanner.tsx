@@ -1,4 +1,4 @@
-// components/BajusGoldLiveBanner.tsx - International Standard BAJUS Gold & Silver Live Card
+﻿// components/BajusGoldLiveBanner.tsx - International Standard BAJUS Gold & Silver Live Card
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -82,7 +82,7 @@ export function BajusGoldLiveBanner({
   const silverPriceBn = silver22k.pricePerBhoriTk.toLocaleString("bn-BD");
 
   const handleCopyRate = () => {
-    const textToCopy = `🥇 BAJUS গোল্ড রেট (আজকের বাংলাদেশ বাজারদর):\n• ২২ ক্যারেট সোনা: ৳${goldPriceBn} / ভরি\n• ২২ ক্যারেট রুপা: ৳${silverPriceBn} / ভরি\nলাইভ রেট ও ভরি-আনা-রতি ক্যালকুলেটর: https://khujedekho.vercel.app/gold`;
+    const textToCopy = `🥇 BAJUS গোল্ড রেট (আজকের বাংলাদেশ বাজারদর):\n• ২২ ক্যারেট সোনা: ৳${goldPriceBn} / ভরি\n• ২২ ক্যারেট রুপা: ৳${silverPriceBn} / ভরি\nলাইভ রেট ও ভরি-আনা-রতি ক্যালকুলেটর: https://khujedekho.xyz/gold`;
     navigator.clipboard?.writeText(textToCopy);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
@@ -93,7 +93,7 @@ export function BajusGoldLiveBanner({
       `🥇 *BAJUS Gold Price in Bangladesh Today*\n` +
       `২২ ক্যারেট সোনা (প্রতি ভরি): ৳${goldPriceBn}\n` +
       `২২ ক্যারেট রুপা (প্রতি ভরি): ৳${silverPriceBn}\n` +
-      `বাজুস অনুমোদিত লাইভ দর ও ক্যালকুলেটর দেখতে ভিজিট করুন:\nhttps://khujedekho.vercel.app/gold`
+      `বাজুস অনুমোদিত লাইভ দর ও ক্যালকুলেটর দেখতে ভিজিট করুন:\nhttps://khujedekho.xyz/gold`
     );
     window.open(`https://api.whatsapp.com/send?text=${shareText}`, "_blank");
   };

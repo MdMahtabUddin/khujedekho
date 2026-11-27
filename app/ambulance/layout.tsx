@@ -1,4 +1,4 @@
-// app/ambulance/layout.tsx - SEO Layout for Emergency Ambulance Services Hub
+﻿// app/ambulance/layout.tsx - SEO Layout for Emergency Ambulance Services Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     "মিরপুর অ্যাম্বুলেন্স সার্ভিস",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/ambulance",
+    canonical: "https://khujedekho.xyz/ambulance",
   },
   openGraph: {
     title: "জরুরি অ্যাম্বুলেন্স সার্ভিস হেল্পলাইন | KhujeDekho",
     description: "২৪ ঘণ্টা আইসিইউ ও সাধারণ অ্যাম্বুলেন্স সেবা ফোন নম্বর।",
-    url: "https://khujedekho.vercel.app/ambulance",
+    url: "https://khujedekho.xyz/ambulance",
     type: "website",
   },
   twitter: {
@@ -42,13 +42,13 @@ const ambulanceJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "জরুরি অ্যাম্বুলেন্স",
-          "item": "https://khujedekho.vercel.app/ambulance",
+          "item": "https://khujedekho.xyz/ambulance",
         },
       ],
     },
@@ -59,7 +59,7 @@ const ambulanceJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "telephone": "+880-999",
       "areaServed": "Bangladesh",

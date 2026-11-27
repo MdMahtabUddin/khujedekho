@@ -1,4 +1,4 @@
-// components/BangladeshPrayerTimesHub.tsx - Live Islamic Prayer Times, Next Wakht Countdown & Bengali San Calendar
+﻿// components/BangladeshPrayerTimesHub.tsx - Live Islamic Prayer Times, Next Wakht Countdown & Bengali San Calendar
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
@@ -47,7 +47,7 @@ export function BangladeshPrayerTimesHub() {
   const copySchedule = () => {
     const text = `🕌 আজকের নামাজের সময়সূচি (${prayerData.division.nameBn}):\n` +
       prayerData.prayers.map((p) => `• ${p.nameBn}: ${p.timeBn}`).join("\n") +
-      `\n🌙 সেহরির শেষ সময়: ${prayerData.sahriEndTimeBn}\n🌅 ইফতারের সময়: ${prayerData.iftarTimeBn}\n📅 বাংলা তারিখ: ${prayerData.bengaliCalendar.fullTextBn}\nউৎস: খুঁজেদেখো (khujedekho.vercel.app)`;
+      `\n🌙 সেহরির শেষ সময়: ${prayerData.sahriEndTimeBn}\n🌅 ইফতারের সময়: ${prayerData.iftarTimeBn}\n📅 বাংলা তারিখ: ${prayerData.bengaliCalendar.fullTextBn}\nউৎস: খুঁজেদেখো (khujedekho.xyz)`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);

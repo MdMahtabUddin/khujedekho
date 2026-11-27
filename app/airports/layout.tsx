@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     "কক্সবাজার বিমানবন্দর সময়সূচী",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/airports",
+    canonical: "https://khujedekho.xyz/airports",
   },
   openGraph: {
     title: "বাংলাদেশের বিমানবন্দর ডিরেক্টরি | KhujeDekho",
     description: "সকল অভ্যন্তরীণ ও আন্তর্জাতিক বিমানবন্দরের বিবরণ ও ফোন নম্বর।",
-    url: "https://khujedekho.vercel.app/airports",
+    url: "https://khujedekho.xyz/airports",
     type: "website",
   },
 };

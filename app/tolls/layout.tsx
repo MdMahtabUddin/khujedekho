@@ -1,4 +1,4 @@
-// app/tolls/layout.tsx - Comprehensive SEO Layout for Padma Bridge, Expressway & National Toll Plazas
+﻿// app/tolls/layout.tsx - Comprehensive SEO Layout for Padma Bridge, Expressway & National Toll Plazas
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     "RHD bridge toll rates bangladesh",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/tolls",
+    canonical: "https://khujedekho.xyz/tolls",
   },
   openGraph: {
     title: "পদ্মা সেতু ও এক্সপ্রেসওয়ে লাইভ টোল প্লাজা ও টোল চার্ট | KhujeDekho",
     description: "পদ্মা সেতু, এলিভেটেড এক্সপ্রেসওয়ে ও জাতীয় সেতুগুলোর লাইভ কিউ ও হালনাগাদ টোল তালিকা।",
-    url: "https://khujedekho.vercel.app/tolls",
+    url: "https://khujedekho.xyz/tolls",
     type: "website",
     images: [
       {
@@ -57,13 +57,13 @@ const tollsJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "সেতু ও এক্সপ্রেসওয়ে টোল প্লাজা",
-          "item": "https://khujedekho.vercel.app/tolls",
+          "item": "https://khujedekho.xyz/tolls",
         },
       ],
     },
@@ -74,7 +74,7 @@ const tollsJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
       "description": "পদ্মা সেতু, ঢাকা এলিভেটেড এক্সপ্রেসওয়ে, বঙ্গবন্ধু টানেল ও জাতীয় মহাসড়কের টোল ভাড়ার চার্ট ও লাইভ কিউ তথ্য।",

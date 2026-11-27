@@ -1,4 +1,4 @@
-// app/forex/page.tsx - Modern International Standard Live Forex & Remittance Exchange Hub
+﻿// app/forex/page.tsx - Modern International Standard Live Forex & Remittance Exchange Hub
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
@@ -106,7 +106,7 @@ export default function ForexRatesPage() {
   }, [currencies]);
 
   const handleCopyRate = (currency: CurrencyRate) => {
-    const text = `${currency.flagEmoji} ${currency.code} (${currency.nameBn}):\nরেমিট্যান্স (+২.৫% প্রণোদনা): ৳${currency.remittanceIncentiveRateTk}\nখোলাবাজার ক্যাশ: ৳${currency.kerbMarketCashTk}\nব্যাংক ক্রয়: ৳${currency.bankBuyingTk} | ব্যাংক বিক্রয়: ৳${currency.bankSellingTk}\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.vercel.app/forex`;
+    const text = `${currency.flagEmoji} ${currency.code} (${currency.nameBn}):\nরেমিট্যান্স (+২.৫% প্রণোদনা): ৳${currency.remittanceIncentiveRateTk}\nখোলাবাজার ক্যাশ: ৳${currency.kerbMarketCashTk}\nব্যাংক ক্রয়: ৳${currency.bankBuyingTk} | ব্যাংক বিক্রয়: ৳${currency.bankSellingTk}\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.xyz/forex`;
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedCode(currency.code);

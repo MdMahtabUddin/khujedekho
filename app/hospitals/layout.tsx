@@ -1,4 +1,4 @@
-// app/hospitals/layout.tsx - SEO Layout for Hospitals & Emergency Directory
+﻿// app/hospitals/layout.tsx - SEO Layout for Hospitals & Emergency Directory
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     "dhaka 24/7 hospital emergency number",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/hospitals",
+    canonical: "https://khujedekho.xyz/hospitals",
   },
   openGraph: {
     title: "ঢাকা, চট্টগ্রাম ও সিলেট জরুরি হাসপাতাল ডিরেক্টরি | KhujeDekho",
     description: "জরুরি হাসপাতাল, আইসিইউ ও অ্যাম্বুলেন্স ফোন নম্বর এক ক্লিকে।",
-    url: "https://khujedekho.vercel.app/hospitals",
+    url: "https://khujedekho.xyz/hospitals",
     type: "website",
   },
   twitter: {
@@ -45,13 +45,13 @@ const hospitalJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "জরুরি হাসপাতাল ও সেবা",
-          "item": "https://khujedekho.vercel.app/hospitals",
+          "item": "https://khujedekho.xyz/hospitals",
         },
       ],
     },

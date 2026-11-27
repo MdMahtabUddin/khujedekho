@@ -1,4 +1,4 @@
-// app/police-services/layout.tsx - SEO Layout for Online GD, FIR & Police Clearance Guide
+﻿// app/police-services/layout.tsx - SEO Layout for Online GD, FIR & Police Clearance Guide
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,12 +24,12 @@ export const metadata: Metadata = {
     "পুলিশ সাইবার ক্রাইম হেল্পলাইন",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/police-services",
+    canonical: "https://khujedekho.xyz/police-services",
   },
   openGraph: {
     title: "অনলাইন জিডি, মামলা ও পুলিশ ভেরিফিকেশন গাইড | KhujeDekho",
     description: "ঘরে বসে ৩ মিনিটে অনলাইন জিডি, এফআইআর আইনি অধিকার ও পুলিশ ক্লিয়ারেন্স আবেদন পদ্ধতি।",
-    url: "https://khujedekho.vercel.app/police-services",
+    url: "https://khujedekho.xyz/police-services",
     type: "website",
   },
   twitter: {
@@ -49,13 +49,13 @@ const policeServicesJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "নাগরিক পুলিশ সেবা ও অনলাইন জিডি",
-          "item": "https://khujedekho.vercel.app/police-services",
+          "item": "https://khujedekho.xyz/police-services",
         },
       ],
     },

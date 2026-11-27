@@ -1,4 +1,4 @@
-// app/fuel-cng/layout.tsx - SEO Layout for Bangladesh Fuel Prices, CNG Rationing & Petrol Pumps Directory
+﻿// app/fuel-cng/layout.tsx - SEO Layout for Bangladesh Fuel Prices, CNG Rationing & Petrol Pumps Directory
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     "ev charging station dhaka",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/fuel-cng",
+    canonical: "https://khujedekho.xyz/fuel-cng",
   },
   openGraph: {
     title: "জ্বালানি তেলের দাম, সিএনজি রেশনিং ও পাম্প ডিরেক্টরি | KhujeDekho",
     description: "আজকের অকটেন, পেট্রোল, ডিজেল, সিএনজি সরকারি রেট এবং সিএনজি রেশনিং লাইভ কাউন্টডাউন।",
-    url: "https://khujedekho.vercel.app/fuel-cng",
+    url: "https://khujedekho.xyz/fuel-cng",
     type: "website",
   },
   twitter: {
@@ -51,13 +51,13 @@ const fuelCngJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "জ্বালানি তেল ও সিএনজি ডিরেক্টরি",
-          "item": "https://khujedekho.vercel.app/fuel-cng",
+          "item": "https://khujedekho.xyz/fuel-cng",
         },
       ],
     },

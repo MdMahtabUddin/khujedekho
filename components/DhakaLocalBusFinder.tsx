@@ -1,4 +1,4 @@
-// components/DhakaLocalBusFinder.tsx - International Standard Dhaka City Bus Routes, Stoppages & Live Fare Engine
+﻿// components/DhakaLocalBusFinder.tsx - International Standard Dhaka City Bus Routes, Stoppages & Live Fare Engine
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -237,7 +237,7 @@ export function DhakaLocalBusFinder({
 
   // Copy Bus Details to Clipboard
   const handleCopyBusRoute = async (bus: LocalBus) => {
-    const textToCopy = `🚌 ${bus.nameBn} (${bus.nameEn})\n📍 রুট: ${bus.originBn} ➔ ${bus.destinationBn}\n💰 বিআরটিএ ভাড়া: ${bus.fareMinMaxBn}\n🕒 সময়: ${bus.operatingHoursBn || "সকাল ০৫:৩০ – রাত ১১:০০"}\n🎓 হাফ পাস: ${bus.studentHalfPassBn || "হ্যাঁ (৫০% বহাল)"}\n🛑 সকল স্টপেজ:\n${bus.stopsBn.map((s, idx) => `${toBnDigit(idx + 1)}. ${s}`).join(" ➔ ")}\n\nতথ্যসূত্র: খুঁজে দেখো (https://khujedekho.vercel.app/buses)`;
+    const textToCopy = `🚌 ${bus.nameBn} (${bus.nameEn})\n📍 রুট: ${bus.originBn} ➔ ${bus.destinationBn}\n💰 বিআরটিএ ভাড়া: ${bus.fareMinMaxBn}\n🕒 সময়: ${bus.operatingHoursBn || "সকাল ০৫:৩০ – রাত ১১:০০"}\n🎓 হাফ পাস: ${bus.studentHalfPassBn || "হ্যাঁ (৫০% বহাল)"}\n🛑 সকল স্টপেজ:\n${bus.stopsBn.map((s, idx) => `${toBnDigit(idx + 1)}. ${s}`).join(" ➔ ")}\n\nতথ্যসূত্র: খুঁজে দেখো (https://khujedekho.xyz/buses)`;
 
     try {
       if (navigator.clipboard) {
@@ -258,7 +258,7 @@ export function DhakaLocalBusFinder({
       `💰 ভাড়া: ${bus.fareMinMaxBn}\n` +
       `🎓 হাফ পাস: ${bus.studentHalfPassBn || "হ্যাঁ (৫০%)"}\n` +
       `🛑 স্টপেজসমূহ: ${bus.stopsBn.slice(0, 10).join(" ➔ ")}...\n` +
-      `বিস্তারিত রুট ও লাইভ ভাড়া দেখুন: https://khujedekho.vercel.app/buses`
+      `বিস্তারিত রুট ও লাইভ ভাড়া দেখুন: https://khujedekho.xyz/buses`
     );
     window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
   };

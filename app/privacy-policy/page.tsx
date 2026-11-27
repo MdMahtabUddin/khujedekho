@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, Lock, Eye, FileText, ArrowLeft, Mail, Info } from "lucide-react";
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "KhujeDekho (খুঁজে দেখো) প্ল্যাটফর্মের গোপনীয়তা নীতিমালা, কুকিজ ও গুগল অ্যাডসেন্স ডেটা পলিসি সম্পর্কে বিস্তারিত জানুন।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/privacy-policy",
+    canonical: "https://khujedekho.xyz/privacy-policy",
   },
 };
 
@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
         {/* Intro */}
         <div className="rounded-2xl bg-zinc-900/60 border border-zinc-800 p-6 text-sm text-zinc-300 leading-relaxed space-y-4">
           <p>
-            <strong className="text-white">KhujeDekho (খুঁজে দেখো)</strong> ("আমরা", "আমাদের", বা "প্ল্যাটফর্ম") ব্যবহারকারীদের তথ্যের গোপনীয়তা রক্ষায় সর্বোচ্চ শ্রদ্ধাশীল। এই গোপনীয়তা নীতিমালায় আমরা ব্যাখ্যা করছি কীভাবে আপনি আমাদের ওয়েবসাইট (<Link href="https://khujedekho.vercel.app" className="text-emerald-400 hover:underline">khujedekho.vercel.app</Link>) ব্যবহার করার সময় আপনার তথ্য সংগৃহীত, ব্যবহৃত ও সুরক্ষিত রাখা হয়।
+            <strong className="text-white">KhujeDekho (খুঁজে দেখো)</strong> ("আমরা", "আমাদের", বা "প্ল্যাটফর্ম") ব্যবহারকারীদের তথ্যের গোপনীয়তা রক্ষায় সর্বোচ্চ শ্রদ্ধাশীল। এই গোপনীয়তা নীতিমালায় আমরা ব্যাখ্যা করছি কীভাবে আপনি আমাদের ওয়েবসাইট (<Link href="https://khujedekho.xyz" className="text-emerald-400 hover:underline">khujedekho.xyz</Link>) ব্যবহার করার সময় আপনার তথ্য সংগৃহীত, ব্যবহৃত ও সুরক্ষিত রাখা হয়।
           </p>
           <p>
             আমাদের প্ল্যাটফর্ম ব্যবহার করার মাধ্যমে আপনি এই নীতিমালার শর্তাবলীতে সম্মতি প্রদান করছেন।

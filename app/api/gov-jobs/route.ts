@@ -1,4 +1,4 @@
-// app/api/gov-jobs/route.ts - Real-Time Government Job Circulars & Automated Teletalk/BB Live Feed Scraper
+﻿// app/api/gov-jobs/route.ts - Real-Time Government Job Circulars & Automated Teletalk/BB Live Feed Scraper
 import { NextResponse } from "next/server";
 import { GOVT_JOB_CIRCULARS, GovtJobCircular } from "@/lib/citizenGovPulseData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
@@ -64,7 +64,7 @@ async function fetchLiveNoticeBoardFeed(): Promise<LiveNoticeBoardItem[]> {
   try {
     const res = await fetch("https://bdgovtnotice.com/category/govt-job-circular/feed/", {
       signal: AbortSignal.timeout(4500),
-      headers: { "User-Agent": "KhujeDekho-CivicApp/3.0 (+https://khujedekho.vercel.app)" },
+      headers: { "User-Agent": "KhujeDekho-CivicApp/3.0 (+https://khujedekho.xyz)" },
     });
     if (res.ok) {
       const xml = await res.text();
@@ -167,7 +167,7 @@ async function fetchLiveNoticeBoardFeed(): Promise<LiveNoticeBoardItem[]> {
   try {
     const res = await fetch("https://board.akibh.dev/", {
       signal: AbortSignal.timeout(4500),
-      headers: { "User-Agent": "KhujeDekho-CivicApp/2.0 (+https://khujedekho.vercel.app)" },
+      headers: { "User-Agent": "KhujeDekho-CivicApp/2.0 (+https://khujedekho.xyz)" },
     });
 
     if (res.ok) {

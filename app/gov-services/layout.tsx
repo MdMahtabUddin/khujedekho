@@ -1,4 +1,4 @@
-// app/gov-services/layout.tsx - Comprehensive SEO Layout for Government Citizen Services, Jobs, Education, Tax & Market
+﻿// app/gov-services/layout.tsx - Comprehensive SEO Layout for Government Citizen Services, Jobs, Education, Tax & Market
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -27,12 +27,12 @@ export const metadata: Metadata = {
     "DSE live share market index",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gov-services",
+    canonical: "https://khujedekho.xyz/gov-services",
   },
   openGraph: {
     title: "সরকারি চাকরি, প্রাইজবন্ড, শিক্ষা, বিদ্যুৎ বিল ও শেয়ার বাজার হাব | KhujeDekho",
     description: "চাকরির ডেডলাইন, প্রাইজবন্ড ড্র চেকার, বিশ্ববিদ্যালয় ভর্তি, বিদ্যুৎ বিল স্ল্যাব ক্যালকুলেটর ও শেয়ার বাজার লাইভ।",
-    url: "https://khujedekho.vercel.app/gov-services",
+    url: "https://khujedekho.xyz/gov-services",
     type: "website",
     images: [
       {
@@ -61,13 +61,13 @@ const govServicesJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "সরকারি নাগরিক সেবা ও লাইভ পালস",
-          "item": "https://khujedekho.vercel.app/gov-services",
+          "item": "https://khujedekho.xyz/gov-services",
         },
       ],
     },
@@ -78,7 +78,7 @@ const govServicesJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
       "description": "সরকারি চাকরির ডেডলাইন, এসএসসি ও এইচএসসি ফলাফল, টিকাদান কর্মসূচি, আয়কর রিটার্ন ও শেয়ার বাজার লাইভ মনিটর।",

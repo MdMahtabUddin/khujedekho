@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+﻿import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
 
@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "ই-নামজারি, খতিয়ান ও ভূমি সেবা | KhujeDekho",
   description: "অনলাইনে জমির খতিয়ান, ই-নামজারি আবেদন ও ভূমি উন্নয়ন কর।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gov-services-land_mutation",
+    canonical: "https://khujedekho.xyz/gov-services-land_mutation",
   },
 };
 

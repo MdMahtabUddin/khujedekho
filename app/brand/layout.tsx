@@ -1,4 +1,4 @@
-// app/brand/layout.tsx - SEO Layout for Brand Guidelines & Assets
+﻿// app/brand/layout.tsx - SEO Layout for Brand Guidelines & Assets
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "KhujeDekho এর অফিসিয়াল ব্র্যান্ড গাইডলাইন, লোগো অ্যাসেট, আইকন এবং মিডিয়া কিট ডাউনলোড রিসোর্স।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/brand",
+    canonical: "https://khujedekho.xyz/brand",
   },
   robots: {
     index: true,

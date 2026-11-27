@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+﻿import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
 
@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স | KhujeDekho",
   description: "থানায় না গিয়ে অনলাইন জিডি, পুলিশ ক্লিয়ারেন্স ও জরুরি হটলাইন।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gov-services-gd_police",
+    canonical: "https://khujedekho.xyz/gov-services-gd_police",
   },
 };
 

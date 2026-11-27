@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+﻿import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
 
@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "এনআইডি ও স্মার্ট কার্ড সেবা | KhujeDekho",
   description: "নতুন এনআইডি আবেদন, সংশোধন, ডাউনলোড ও ফি তালিকা।",
   alternates: {
-    canonical: "https://khujedekho.vercel.app/gov-services-nid",
+    canonical: "https://khujedekho.xyz/gov-services-nid",
   },
 };
 

@@ -1,4 +1,4 @@
-// app/bajaar/page.tsx - Modern International Standard Kitchen Market & Commodity Exchange Hub
+﻿// app/bajaar/page.tsx - Modern International Standard Kitchen Market & Commodity Exchange Hub
 "use client";
 
 import React, { useState, useMemo, useEffect, useCallback } from "react";
@@ -187,7 +187,7 @@ export default function KitchenMarketPage() {
     text += `\n--------------------------------\n`;
     text += `মোট খুচরা বাজার বাজেট: ৳${toBnDigit(cartTotals.retailTotal)}\n`;
     text += `পাইকারি আড়তে কিনলে আনুমানিক সাশ্রয়: ৳${toBnDigit(cartTotals.savings)}\n\n`;
-    text += `উৎস: খুঁজে দেখো (khujedekho.vercel.app/bajaar)`;
+    text += `উৎস: খুঁজে দেখো (khujedekho.xyz/bajaar)`;
 
     navigator.clipboard.writeText(text);
     setCopiedList(true);

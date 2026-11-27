@@ -1,10 +1,10 @@
-// app/sitemap.ts - Complete Production SEO Sitemap for KhujeDekho
+﻿// app/sitemap.ts - Complete Production SEO Sitemap for KhujeDekho
 import { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Always enforce official production domain for Search Engine indexation
-  const baseUrl = "https://khujedekho.vercel.app";
+  const baseUrl = "https://khujedekho.xyz";
   const now = new Date();
 
   // Core high-traffic transit and live utility pages

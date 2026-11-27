@@ -1,4 +1,4 @@
-// components/AnimatedHero.tsx - Redesigned Modern Animated Hero with Cartoon Storytelling, Category Preset Modes & 100% SEO
+﻿// components/AnimatedHero.tsx - Redesigned Modern Animated Hero with Cartoon Storytelling, Category Preset Modes & 100% SEO
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -299,28 +299,28 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://khujedekho.vercel.app/#website",
-        "url": "https://khujedekho.vercel.app/",
+        "@id": "https://khujedekho.xyz/#website",
+        "url": "https://khujedekho.xyz/",
         "name": "KhujeDekho",
         "alternateName": "খুঁজে দেখো",
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://khujedekho.vercel.app/search?q={search_term_string}",
+            "urlTemplate": "https://khujedekho.xyz/search?q={search_term_string}",
           },
           "query-input": "required name=search_term_string",
         },
       },
       {
         "@type": "ItemList",
-        "@id": "https://khujedekho.vercel.app/#core-categories",
+        "@id": "https://khujedekho.xyz/#core-categories",
         "name": "KhujeDekho Civic Categories",
         "itemListElement": EIGHT_CORE_CATEGORIES.map((cat, idx) => ({
           "@type": "SiteNavigationElement",
           "position": idx + 1,
           "name": cat.nameBn,
-          "url": `https://khujedekho.vercel.app${cat.href}`,
+          "url": `https://khujedekho.xyz${cat.href}`,
         })),
       },
     ],

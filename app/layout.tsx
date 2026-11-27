@@ -1,4 +1,4 @@
-// app/layout.tsx
+﻿// app/layout.tsx
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageContext";
@@ -25,7 +25,7 @@ const geistSans = { variable: "font-sans" };
 const geistMono = { variable: "font-mono" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://khujedekho.vercel.app"),
+  metadataBase: new URL("https://khujedekho.xyz"),
   title: {
     default: "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ বাস রুট, মেট্রো, ট্রেন, কাঁচাবাজার ও নাগরিক সেবা",
     template: "%s | KhujeDekho (খুঁজে দেখো)",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "খুজে দেখো",
     "খুজেদেখো",
     "খুঁজেদেখো",
-    "khujedekho.vercel.app",
+    "khujedekho.xyz",
     "khujedekho bd",
     "khujedekho app",
     "kholaache",
@@ -118,7 +118,7 @@ export const metadata: Metadata = {
     "বাংলা ক্যালেন্ডার ১৪৩১ ১৪৩২",
     "সরকারি ছুটির তালিকা ২০২৬",
   ],
-  authors: [{ name: "KhujeDekho Team", url: "https://khujedekho.vercel.app" }],
+  authors: [{ name: "KhujeDekho Team", url: "https://khujedekho.xyz" }],
   creator: "KhujeDekho",
   publisher: "KhujeDekho",
   applicationName: "KhujeDekho",
@@ -138,10 +138,10 @@ export const metadata: Metadata = {
     shortcut: "/logo-icon.svg",
   },
   alternates: {
-    canonical: "https://khujedekho.vercel.app",
+    canonical: "https://khujedekho.xyz",
     languages: {
-      "bn-BD": "https://khujedekho.vercel.app",
-      "en-US": "https://khujedekho.vercel.app",
+      "bn-BD": "https://khujedekho.xyz",
+      "en-US": "https://khujedekho.xyz",
     },
   },
   robots: {
@@ -174,7 +174,7 @@ export const metadata: Metadata = {
     title: "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ ট্রানজিট ও নাগরিক সেবা",
     description:
       "খুঁজে দেখো (KhujeDekho) — লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল, কাঁচাবাজার ও মার্কেট ছুটির তালিকা — সঠিক সময়ে সঠিক ঠিকানায়।",
-    url: "https://khujedekho.vercel.app",
+    url: "https://khujedekho.xyz",
     siteName: "KhujeDekho",
     locale: "bn_BD",
     alternateLocale: ["en_US"],
@@ -212,8 +212,8 @@ const jsonLdWebSite = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://khujedekho.vercel.app/#website",
-      "url": "https://khujedekho.vercel.app/",
+      "@id": "https://khujedekho.xyz/#website",
+      "url": "https://khujedekho.xyz/",
       "name": "KhujeDekho",
       "alternateName": [
         "খুঁজে দেখো",
@@ -224,27 +224,27 @@ const jsonLdWebSite = {
         "খুঁজেদেখো",
         "Khuje Dekho Bangladesh",
         "KhujeDekho BD",
-        "khujedekho.vercel.app"
+        "khujedekho.xyz"
       ],
       "description": "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর সঠিক সময়ে সঠিক ঠিকানায় গণপরিবহন, জরুরি সেবা, পাইকারি বাজার ও নাগরিক ইউটিলিটি ডিরেক্টরি সুপার-অ্যাপ।",
       "inLanguage": ["bn-BD", "en-US"],
       "publisher": {
-        "@id": "https://khujedekho.vercel.app/#organization"
+        "@id": "https://khujedekho.xyz/#organization"
       },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://khujedekho.vercel.app/search?q={search_term_string}"
+          "urlTemplate": "https://khujedekho.xyz/search?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }
     },
     {
       "@type": "WebApplication",
-      "@id": "https://khujedekho.vercel.app/#webapp",
+      "@id": "https://khujedekho.xyz/#webapp",
       "name": "KhujeDekho - খুঁজে দেখো (সুপার অ্যাপ)",
-      "url": "https://khujedekho.vercel.app/",
+      "url": "https://khujedekho.xyz/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All (Android, iOS, Windows, macOS, Linux)",
       "browserRequirements": "Requires JavaScript. Requires HTML5.",
@@ -277,68 +277,68 @@ const jsonLdWebSite = {
     },
     {
       "@type": "ItemList",
-      "@id": "https://khujedekho.vercel.app/#sitenavigation",
+      "@id": "https://khujedekho.xyz/#sitenavigation",
       "name": "KhujeDekho মূল নাগরিক ট্রানজিট ও সেবা নেভিগেশন",
       "itemListElement": [
         {
           "@type": "SiteNavigationElement",
           "position": 1,
           "name": "ঢাকা লোকাল ও আন্তঃজেলা বাস রুট",
-          "url": "https://khujedekho.vercel.app/buses"
+          "url": "https://khujedekho.xyz/buses"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 2,
           "name": "ঢাকা মেট্রোরেল লাইভ ট্র্যাকার",
-          "url": "https://khujedekho.vercel.app/metro"
+          "url": "https://khujedekho.xyz/metro"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 3,
           "name": "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল",
-          "url": "https://khujedekho.vercel.app/trains"
+          "url": "https://khujedekho.xyz/trains"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 4,
           "name": "লঞ্চ শিডিউল ও ফেরিঘাট লাইভ কিউ",
-          "url": "https://khujedekho.vercel.app/launches"
+          "url": "https://khujedekho.xyz/launches"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 5,
           "name": "কারওয়ান বাজার লাইভ কাঁচাবাজার দরদাম",
-          "url": "https://khujedekho.vercel.app/bajaar"
+          "url": "https://khujedekho.xyz/bajaar"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 6,
           "name": "টিসিবি ট্রাক সেল আজকের লোকেশন",
-          "url": "https://khujedekho.vercel.app/tcb-trucks"
+          "url": "https://khujedekho.xyz/tcb-trucks"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 7,
           "name": "সরকারি চাকরি ও বিশ্ববিদ্যালয় ভর্তি",
-          "url": "https://khujedekho.vercel.app/gov-services"
+          "url": "https://khujedekho.xyz/gov-services"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 8,
           "name": "বাংলাদেশ ৬৪ জেলার পোস্ট কোড",
-          "url": "https://khujedekho.vercel.app/post-codes"
+          "url": "https://khujedekho.xyz/post-codes"
         },
         {
           "@type": "SiteNavigationElement",
           "position": 9,
           "name": "জরুরি হাসপাতাল ও অ্যাম্বুলেন্স",
-          "url": "https://khujedekho.vercel.app/hospitals"
+          "url": "https://khujedekho.xyz/hospitals"
         }
       ]
     },
     {
       "@type": "Organization",
-      "@id": "https://khujedekho.vercel.app/#organization",
+      "@id": "https://khujedekho.xyz/#organization",
       "name": "KhujeDekho",
       "legalName": "KhujeDekho",
       "alternateName": [
@@ -348,14 +348,14 @@ const jsonLdWebSite = {
         "খুজে দেখো",
         "খুজেদেখো",
         "খুঁজেদেখো",
-        "khujedekho.vercel.app"
+        "khujedekho.xyz"
       ],
-      "url": "https://khujedekho.vercel.app/",
-      "logo": "https://khujedekho.vercel.app/logo-app-icon.jpg",
-      "image": "https://khujedekho.vercel.app/logo-app-icon.jpg",
+      "url": "https://khujedekho.xyz/",
+      "logo": "https://khujedekho.xyz/logo-app-icon.jpg",
+      "image": "https://khujedekho.xyz/logo-app-icon.jpg",
       "description": "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর গণপরিবহন, জরুরি সেবা, পাইকারি বাজার ও নাগরিক ইউটিলিটি ডিরেক্টরি সুপার-অ্যাপ।",
       "sameAs": [
-        "https://khujedekho.vercel.app"
+        "https://khujedekho.xyz"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
@@ -367,9 +367,9 @@ const jsonLdWebSite = {
     },
     {
       "@type": "LocalBusiness",
-      "@id": "https://khujedekho.vercel.app/#localbusiness",
+      "@id": "https://khujedekho.xyz/#localbusiness",
       "name": "KhujeDekho (খুঁজে দেখো) - বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক ডিরেক্টরি",
-      "url": "https://khujedekho.vercel.app/",
+      "url": "https://khujedekho.xyz/",
       "telephone": "+880-999",
       "priceRange": "Free",
       "address": {
@@ -425,7 +425,7 @@ export default function RootLayout({
         <meta name="MobileOptimized" content="320" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://khujedekho.vercel.app" />
+        <link rel="dns-prefetch" href="https://khujedekho.xyz" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/logo-icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/logo-app-icon.jpg" />

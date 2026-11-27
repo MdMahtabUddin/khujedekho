@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     "pharmacy open now near me",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/search",
+    canonical: "https://khujedekho.xyz/search",
   },
   openGraph: {
     title: "দোকান, হাসপাতাল ও সেবা সার্চ | KhujeDekho",
     description: "যাওয়ার আগে দেখে নিন প্রতিষ্ঠানটি এখন খোলা কিনা।",
-    url: "https://khujedekho.vercel.app/search",
+    url: "https://khujedekho.xyz/search",
     type: "website",
   },
 };

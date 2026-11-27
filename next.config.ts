@@ -25,6 +25,19 @@ const nextConfig: NextConfig = {
     ];
 
     return [
+      // 301 Permanent Redirect from legacy Vercel domains to primary khujedekho.xyz
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "khujedekho.vercel.app" }],
+        destination: "https://khujedekho.xyz/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "khujedekho-beta.vercel.app" }],
+        destination: "https://khujedekho.xyz/:path*",
+        permanent: true,
+      },
       // Clean Gov-Services URLs (match query param ?tab=... properly via `has`)
       ...govTabs.map((tab) => ({
         source: "/gov-services",

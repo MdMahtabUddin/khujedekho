@@ -1,4 +1,4 @@
-// app/api/gov-monitor/route.ts - Real-Time Multi-Source Government Job Circular, Exam Date, Admit Card, Result & Official Notice Stream API
+﻿// app/api/gov-monitor/route.ts - Real-Time Multi-Source Government Job Circular, Exam Date, Admit Card, Result & Official Notice Stream API
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import {
@@ -245,7 +245,7 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
   try {
     const res = await fetch("https://board.akibh.dev/", {
       signal: AbortSignal.timeout(4500),
-      headers: { "User-Agent": "KhujeDekho-GovMonitor/3.0 (+https://khujedekho.vercel.app)" },
+      headers: { "User-Agent": "KhujeDekho-GovMonitor/3.0 (+https://khujedekho.xyz)" },
     });
     if (!res.ok) return results;
 
@@ -432,7 +432,7 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
   // 1. Primary Attempt: WordPress JSON REST API (Instant, live structured post data)
   try {
     const res = await fetch("https://bdgovtnotice.com/wp-json/wp/v2/posts?per_page=35", {
-      headers: { "User-Agent": "Mozilla/5.0 KhujeDekho-GovJobs/3.0 (+https://khujedekho.vercel.app)" },
+      headers: { "User-Agent": "Mozilla/5.0 KhujeDekho-GovJobs/3.0 (+https://khujedekho.xyz)" },
       signal: AbortSignal.timeout(4500),
     });
     if (res.ok) {
@@ -546,7 +546,7 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
   // 2. Secondary Fallback: RSS Feed
   try {
     const res = await fetch("https://bdgovtnotice.com/feed/", {
-      headers: { "User-Agent": "Mozilla/5.0 KhujeDekho-GovJobs/3.0 (+https://khujedekho.vercel.app)" },
+      headers: { "User-Agent": "Mozilla/5.0 KhujeDekho-GovJobs/3.0 (+https://khujedekho.xyz)" },
       signal: AbortSignal.timeout(4500),
     });
     if (!res.ok) return items;

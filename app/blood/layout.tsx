@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     "নেগেটিভ ব্লাড ডোনার ঢাকা",
   ],
   alternates: {
-    canonical: "https://khujedekho.vercel.app/blood",
+    canonical: "https://khujedekho.xyz/blood",
   },
   openGraph: {
     title: "জরুরি ব্লাড ব্যাংক ও রক্তদাতা সংস্থা | KhujeDekho",
     description: "সন্ধানী, বাঁধন, কোয়ান্টাম ও রেড ক্রিসেন্ট ব্লাড ব্যাংকের হটলাইন।",
-    url: "https://khujedekho.vercel.app/blood",
+    url: "https://khujedekho.xyz/blood",
     type: "website",
   },
   twitter: {
@@ -41,13 +41,13 @@ const bloodJsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "হোম (Home)",
-          "item": "https://khujedekho.vercel.app",
+          "item": "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "ব্লাড ব্যাংক ডিরেক্টরি",
-          "item": "https://khujedekho.vercel.app/blood",
+          "item": "https://khujedekho.xyz/blood",
         },
       ],
     },
@@ -58,7 +58,7 @@ const bloodJsonLd = {
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
-        "url": "https://khujedekho.vercel.app",
+        "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
       "description": "অনুমোদিত সরকারি ও স্বেচ্ছাসেবী ব্লাড ব্যাংকের সার্বক্ষণিক হটলাইন",
