@@ -1047,7 +1047,13 @@ export default function HomePage() {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setActiveHomeTab(tab.id as any)}
+                    onClick={() => {
+                      if (tab.id === "health") {
+                        router.push("/health_info");
+                        return;
+                      }
+                      setActiveHomeTab(tab.id as any);
+                    }}
                     className={`flex items-center justify-center gap-1 sm:gap-1.5 rounded-2xl px-2 sm:px-2.5 py-2 sm:py-2.5 text-xs font-black transition-all cursor-pointer active:scale-95 w-full text-center ${
                       isActive
                         ? `${tab.activeBg} scale-[1.02]`
