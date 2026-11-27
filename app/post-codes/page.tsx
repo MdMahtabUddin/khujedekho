@@ -125,21 +125,6 @@ export default function PostCodesPage() {
     );
   }, [selectedDistrict, currentDistrictInfo.divisionBn, activeLiveGeo]);
 
-  const fromDistrictInfo = useMemo(() => {
-    return ALL_64_DISTRICTS.find((d) => d.districtBn === fromDistrict) || ALL_64_DISTRICTS[0];
-  }, [fromDistrict]);
-
-  const getUpazilaPostCode = (districtBn: string, placeName: string) => {
-    const norm = (s: string) => s.replace(/য়/g, "য়").trim().toLowerCase();
-    const target = norm(placeName);
-    const match = POST_CODES_DATA.find(
-      (i) =>
-        norm(i.districtBn) === norm(districtBn) &&
-        (norm(i.upazilaOrThanaBn).includes(target) || target.includes(norm(i.upazilaOrThanaBn)))
-    );
-    return match?.postCode || null;
-  };
-
   const fromUpazilaOptions = useMemo(() => {
     const set = new Set<string>();
     POST_CODES_DATA.filter((i) => i.districtBn === fromDistrict).forEach((i) => set.add(i.upazilaOrThanaBn));
@@ -764,7 +749,7 @@ export default function PostCodesPage() {
                       >
                         {ALL_64_DISTRICTS.map((d) => (
                           <option key={d.districtBn} value={d.districtBn}>
-                            {d.districtBn} — {d.headPostCode} ({d.divisionBn})
+                            {d.districtBn} ({d.divisionBn})
                           </option>
                         ))}
                       </select>
@@ -773,15 +758,12 @@ export default function PostCodesPage() {
                         onChange={(e) => setFromPlace(e.target.value)}
                         className="w-full bg-white dark:bg-zinc-900 rounded-xl px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700"
                       >
-                        <option value="">সদর / যেকোনো থানা — {fromDistrictInfo.headPostCode}</option>
-                        {fromUpazilaOptions.map((u) => {
-                          const code = getUpazilaPostCode(fromDistrict, u);
-                          return (
-                            <option key={u} value={u}>
-                              {u}{code ? ` — ${code}` : ""}
-                            </option>
-                          );
-                        })}
+                        <option value="">সদর / যেকোনো থানা</option>
+                        {fromUpazilaOptions.map((u) => (
+                          <option key={u} value={u}>
+                            {u}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
@@ -802,7 +784,7 @@ export default function PostCodesPage() {
                       >
                         {ALL_64_DISTRICTS.map((d) => (
                           <option key={d.districtBn} value={d.districtBn}>
-                            {d.districtBn} — {d.headPostCode} ({d.divisionBn})
+                            {d.districtBn} ({d.divisionBn})
                           </option>
                         ))}
                       </select>
@@ -811,15 +793,12 @@ export default function PostCodesPage() {
                         onChange={(e) => setToPlace(e.target.value)}
                         className="w-full bg-white dark:bg-zinc-900 rounded-xl px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700"
                       >
-                        <option value="">সদর / মূল শহর — {currentDistrictInfo.headPostCode}</option>
-                        {toPlaceOptions.map((p) => {
-                          const code = getUpazilaPostCode(selectedDistrict, p);
-                          return (
-                            <option key={p} value={p}>
-                              {p}{code ? ` — ${code}` : ""}
-                            </option>
-                          );
-                        })}
+                        <option value="">সদর / মূল শহর</option>
+                        {toPlaceOptions.map((p) => (
+                          <option key={p} value={p}>
+                            {p}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
