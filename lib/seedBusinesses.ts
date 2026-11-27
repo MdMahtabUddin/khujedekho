@@ -6,6 +6,7 @@ import { dhakaCtgSylhetCivic500 } from "./dhakaCtgSylhetCivic500";
 import { allDivisionsCivic800 } from "./allDivisionsCivic800";
 import { dhakaCtgSylhetDistrictsPlaces } from "./dhakaCtgSylhetDistrictsPlaces";
 import { twentyEightDistricts50Places } from "./twentyEightDistricts50Places";
+import { remaining36DistrictsEmergency } from "./remaining36DistrictsEmergency";
 
 export interface SeedDataPayload {
   businesses: Business[];
@@ -2504,6 +2505,7 @@ export function buildSeedDatabase(): SeedDataPayload {
     ...allDivisionsCivic800,
     ...dhakaCtgSylhetDistrictsPlaces,
     ...twentyEightDistricts50Places,
+    ...remaining36DistrictsEmergency,
   ];
 
   // Generate opening hours for the 500 civic places
@@ -2604,6 +2606,20 @@ export function buildSeedDatabase(): SeedDataPayload {
   for (const b of finalBusinesses) {
     if (!b.transit) {
       b.transit = getTransitGuide(b.id, b.areaId, b.categoryId);
+    }
+  }
+
+  // Generate opening hours for remaining36DistrictsEmergency (all 64 districts coverage)
+  for (const place of remaining36DistrictsEmergency) {
+    if (
+      place.categoryId === "cat-hospital" ||
+      place.categoryId === "cat-police" ||
+      place.categoryId === "cat-fire" ||
+      place.categoryId === "cat-pharmacy"
+    ) {
+      openingHours.push(...generate24x7Hours(place.id));
+    } else {
+      openingHours.push(...generateOfficeHours(place.id));
     }
   }
 

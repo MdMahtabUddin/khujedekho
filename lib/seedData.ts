@@ -96,12 +96,51 @@ export const initialDistricts: District[] = [
   { id: "dist-habiganj", divisionId: "div-sylhet", name: "Habiganj", banglaName: "হবিগঞ্জ", slug: "habiganj" },
   { id: "dist-sunamganj", divisionId: "div-sylhet", name: "Sunamganj", banglaName: "সুনামগঞ্জ", slug: "sunamganj" },
 
-  // Other Divisions
+  // Rajshahi Division (8 Districts)
   { id: "dist-rajshahi", divisionId: "div-rajshahi", name: "Rajshahi", banglaName: "রাজশাহী", slug: "rajshahi" },
+  { id: "dist-bogura", divisionId: "div-rajshahi", name: "Bogura", banglaName: "বগুড়া", slug: "bogura" },
+  { id: "dist-pabna", divisionId: "div-rajshahi", name: "Pabna", banglaName: "পাবনা", slug: "pabna" },
+  { id: "dist-sirajganj", divisionId: "div-rajshahi", name: "Sirajganj", banglaName: "সিরাজগঞ্জ", slug: "sirajganj" },
+  { id: "dist-natore", divisionId: "div-rajshahi", name: "Natore", banglaName: "নাটোর", slug: "natore" },
+  { id: "dist-naogaon", divisionId: "div-rajshahi", name: "Naogaon", banglaName: "নওগাঁ", slug: "naogaon" },
+  { id: "dist-chapainawabganj", divisionId: "div-rajshahi", name: "Chapainawabganj", banglaName: "চাঁপাইনবাবগঞ্জ", slug: "chapainawabganj" },
+  { id: "dist-joypurhat", divisionId: "div-rajshahi", name: "Joypurhat", banglaName: "জয়পুরহাট", slug: "joypurhat" },
+
+  // Khulna Division (10 Districts)
   { id: "dist-khulna", divisionId: "div-khulna", name: "Khulna", banglaName: "খুলনা", slug: "khulna" },
+  { id: "dist-jashore", divisionId: "div-khulna", name: "Jashore", banglaName: "যশোর", slug: "jashore" },
+  { id: "dist-satkhira", divisionId: "div-khulna", name: "Satkhira", banglaName: "সাতক্ষীরা", slug: "satkhira" },
+  { id: "dist-bagerhat", divisionId: "div-khulna", name: "Bagerhat", banglaName: "বাগেরহাট", slug: "bagerhat" },
+  { id: "dist-kushtia", divisionId: "div-khulna", name: "Kushtia", banglaName: "কুষ্টিয়া", slug: "kushtia" },
+  { id: "dist-jhenaidah", divisionId: "div-khulna", name: "Jhenaidah", banglaName: "ঝিনাইদহ", slug: "jhenaidah" },
+  { id: "dist-magura", divisionId: "div-khulna", name: "Magura", banglaName: "মাগুরা", slug: "magura" },
+  { id: "dist-narail", divisionId: "div-khulna", name: "Narail", banglaName: "নড়াইল", slug: "narail" },
+  { id: "dist-chuadanga", divisionId: "div-khulna", name: "Chuadanga", banglaName: "চুয়াডাঙ্গা", slug: "chuadanga" },
+  { id: "dist-meherpur", divisionId: "div-khulna", name: "Meherpur", banglaName: "মেহেরপুর", slug: "meherpur" },
+
+  // Barishal Division (6 Districts)
   { id: "dist-barishal", divisionId: "div-barishal", name: "Barishal", banglaName: "বরিশাল", slug: "barishal" },
+  { id: "dist-patuakhali", divisionId: "div-barishal", name: "Patuakhali", banglaName: "পটুয়াখালী", slug: "patuakhali" },
+  { id: "dist-bhola", divisionId: "div-barishal", name: "Bhola", banglaName: "ভোলা", slug: "bhola" },
+  { id: "dist-pirojpur", divisionId: "div-barishal", name: "Pirojpur", banglaName: "পিরোজপুর", slug: "pirojpur" },
+  { id: "dist-barguna", divisionId: "div-barishal", name: "Barguna", banglaName: "বরগুনা", slug: "barguna" },
+  { id: "dist-jhalokati", divisionId: "div-barishal", name: "Jhalokati", banglaName: "ঝালকাঠি", slug: "jhalokati" },
+
+  // Rangpur Division (8 Districts)
   { id: "dist-rangpur", divisionId: "div-rangpur", name: "Rangpur", banglaName: "রংপুর", slug: "rangpur" },
+  { id: "dist-dinajpur", divisionId: "div-rangpur", name: "Dinajpur", banglaName: "দিনাজপুর", slug: "dinajpur" },
+  { id: "dist-kurigram", divisionId: "div-rangpur", name: "Kurigram", banglaName: "কুড়িগ্রাম", slug: "kurigram" },
+  { id: "dist-gaibandha", divisionId: "div-rangpur", name: "Gaibandha", banglaName: "গাইবান্ধা", slug: "gaibandha" },
+  { id: "dist-nilphamari", divisionId: "div-rangpur", name: "Nilphamari", banglaName: "নীলফামারী", slug: "nilphamari" },
+  { id: "dist-lalmonirhat", divisionId: "div-rangpur", name: "Lalmonirhat", banglaName: "লালমনিরহাট", slug: "lalmonirhat" },
+  { id: "dist-thakurgaon", divisionId: "div-rangpur", name: "Thakurgaon", banglaName: "ঠাকুরগাঁও", slug: "thakurgaon" },
+  { id: "dist-panchagarh", divisionId: "div-rangpur", name: "Panchagarh", banglaName: "পঞ্চগড়", slug: "panchagarh" },
+
+  // Mymensingh Division (4 Districts)
   { id: "dist-mymensingh", divisionId: "div-mymensingh", name: "Mymensingh", banglaName: "ময়মনসিংহ", slug: "mymensingh" },
+  { id: "dist-jamalpur", divisionId: "div-mymensingh", name: "Jamalpur", banglaName: "জামালপুর", slug: "jamalpur" },
+  { id: "dist-netrokona", divisionId: "div-mymensingh", name: "Netrokona", banglaName: "নেত্রকোণা", slug: "netrokona" },
+  { id: "dist-sherpur", divisionId: "div-mymensingh", name: "Sherpur", banglaName: "শেরপুর", slug: "sherpur" },
 ];
 
 export const initialAreas: Area[] = [

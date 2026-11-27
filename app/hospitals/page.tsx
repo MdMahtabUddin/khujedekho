@@ -169,7 +169,7 @@ export default function SpecializedHospitalsPage() {
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-rose-200 backdrop-blur-md">
             <Hospital className="h-4 w-4 text-rose-300" />
-            <span>২৮ জেলা কভারেজ • ঢাকা, চট্টগ্রাম ও সিলেট বিভাগ</span>
+            <span>৬৪ জেলা কভারেজ • বাংলাদেশের সব ৮ বিভাগ</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
@@ -267,7 +267,7 @@ export default function SpecializedHospitalsPage() {
                   : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
               }`}
             >
-              সব বিভাগ (২৮ জেলা)
+              সব বিভাগ (৬৪ জেলা)
             </button>
             <button
               onClick={() => handleDivisionChange("dhaka")}

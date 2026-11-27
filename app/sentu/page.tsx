@@ -613,7 +613,7 @@ export default function SentuAdminPage() {
     },
     {
       key: "tabDirectory",
-      titleBn: "🏢 ২৮ জেলার প্রতিষ্ঠান ডিরেক্টরি ট্যাব",
+      titleBn: "🏢 ৬৪ জেলার প্রতিষ্ঠান ডিরেক্টরি ট্যাব",
       descBn: "হাসপাতাল, ফার্মেসি, থানা, ব্যাংক ও শপিংমলসমূহের লাইভ খোলা/বন্ধ কার্ড গ্রিড",
       icon: Building2,
     },
@@ -1199,7 +1199,7 @@ export default function SentuAdminPage() {
                     {toBnDigit(adminData?.businesses?.length || 2707)}+
                   </div>
                   <div className="flex items-center justify-between text-[10px] text-zinc-400">
-                    <span>২৮ জেলা কাভারেজ</span>
+                    <span>৬৪ জেলা কাভারেজ</span>
                     <span className="text-emerald-600 font-bold">৮৪% ভেরিফাইড</span>
                   </div>
                 </div>

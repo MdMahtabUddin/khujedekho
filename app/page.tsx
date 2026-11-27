@@ -818,15 +818,15 @@ export default function HomePage() {
   }, []);
 
   const DIVISIONS = [
-    { id: "", nameBn: "৩টি বিভাগ (২৮ জেলা লাইভ)", nameEn: "All 28 Live Districts", isLive: true },
+    { id: "", nameBn: "সব ৮ বিভাগ (৬৪ জেলা লাইভ)", nameEn: "All 64 Districts (8 Divisions)", isLive: true },
     { id: "div-dhaka", nameBn: "ঢাকা (১৩ জেলা লাইভ)", nameEn: "Dhaka (13 Dist)", isLive: true },
     { id: "div-chattogram", nameBn: "চট্টগ্রাম (১১ জেলা লাইভ)", nameEn: "Chattogram (11 Dist)", isLive: true },
     { id: "div-sylhet", nameBn: "সিলেট (৪ জেলা লাইভ)", nameEn: "Sylhet (4 Dist)", isLive: true },
-    { id: "div-rajshahi", nameBn: "রাজশাহী (শীঘ্রই আসছে)", nameEn: "Rajshahi (Soon)", isLive: false },
-    { id: "div-khulna", nameBn: "খুলনা (শীঘ্রই আসছে)", nameEn: "Khulna (Soon)", isLive: false },
-    { id: "div-barishal", nameBn: "বরিশাল (শীঘ্রই আসছে)", nameEn: "Barishal (Soon)", isLive: false },
-    { id: "div-rangpur", nameBn: "রংপুর (শীঘ্রই আসছে)", nameEn: "Rangpur (Soon)", isLive: false },
-    { id: "div-mymensingh", nameBn: "ময়মনসিংহ (শীঘ্রই আসছে)", nameEn: "Mymensingh (Soon)", isLive: false },
+    { id: "div-rajshahi", nameBn: "রাজশাহী (৮ জেলা লাইভ)", nameEn: "Rajshahi (8 Dist)", isLive: true },
+    { id: "div-khulna", nameBn: "খুলনা (১০ জেলা লাইভ)", nameEn: "Khulna (10 Dist)", isLive: true },
+    { id: "div-barishal", nameBn: "বরিশাল (৬ জেলা লাইভ)", nameEn: "Barishal (6 Dist)", isLive: true },
+    { id: "div-rangpur", nameBn: "রংপুর (৮ জেলা লাইভ)", nameEn: "Rangpur (8 Dist)", isLive: true },
+    { id: "div-mymensingh", nameBn: "ময়মনসিংহ (৪ জেলা লাইভ)", nameEn: "Mymensingh (4 Dist)", isLive: true },
   ];
 
   const displayTotal = stats.total > 0 ? stats.total : POPULAR_FALLBACK_LISTINGS.length;
@@ -835,7 +835,7 @@ export default function HomePage() {
     { id: "transit", labelBn: "যাতায়াত ও ট্রানজিট", labelEn: "Transit", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", badgeEn: "Live", key: "tabTransit" as const },
     { id: "markets", labelBn: "মার্কেট শিডিউল", labelEn: "Markets", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", badgeEn: "Today", key: "tabMarkets" as const },
     { id: "health", labelBn: "জরুরি স্বাস্থ্য", labelEn: "Health", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", badgeEn: "24/7", key: "tabHealth" as const },
-    { id: "directory", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, badgeEn: `${displayTotal}+`, key: "tabDirectory" as const },
+    { id: "directory", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "৬৪ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, badgeEn: `${displayTotal}+`, key: "tabDirectory" as const },
     { id: "bajaar", labelBn: "কাঁচাবাজার", labelEn: "Bajaar", descBn: "কারওয়ান বাজার ও টিসিবি দৈনিক লাইভ দরদাম", badge: "লাইভ", badgeEn: "Live", key: "tabBajaar" as const },
     { id: "jobs", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬+", badgeEn: "16+", key: "tabGovJobs" as const },
   ];
@@ -1276,7 +1276,7 @@ export default function HomePage() {
                   {DIVISIONS.find((d) => d.id === selectedDivision)?.nameBn} বিভাগের ডেটা ফিল্ড ভেরিফিকেশন চলছে!
                 </p>
                 <p className="text-[11px] text-amber-700 dark:text-amber-300 mt-0.5">
-                  বর্তমানে ঢাকা (১৩ জেলা), চট্টগ্রাম (১১ জেলা) ও সিলেট (৪ জেলা) — মোট ৩ বিভাগের ২৮ জেলার সকল সরকারি হাসপাতাল, জরুরি সেবা ও পর্যটন স্থান সম্পূর্ণ লাইভ রয়েছে। বাকি ৫টি বিভাগের ডেটা দ্রুত উন্মুক্ত করা হচ্ছে।
+                  বর্তমানে বাংলাদেশের সব ৮ বিভাগের ৬৪ জেলার সরকারি হাসপাতাল, ২৪/৭ ফার্মেসি, থানা ও পুলিশ, ফায়ার সার্ভিস, জরুরি সেবা ও পর্যটন স্থান সম্পূর্ণ লাইভ রয়েছে।
                 </p>
               </div>
             </div>
@@ -1288,7 +1288,7 @@ export default function HomePage() {
               }}
               className="shrink-0 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer transition-colors shadow-xs active:scale-95"
             >
-              লাইভ ৩ বিভাগ ও ২৮ জেলা দেখুন
+              লাইভ ৮ বিভাগ ও ৬৪ জেলা দেখুন
             </button>
           </div>
         )}
