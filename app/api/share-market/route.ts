@@ -6,30 +6,126 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function GET() {
-  const marketStatus = getDseMarketStatus();
+  const fallbackStatus = getDseMarketStatus();
   const now = new Date();
 
-  // If market is open, simulate micro-ticks within realistic daily range (+/- 0.05%)
-  // or return latest authentic closing values when market is closed
   let dsex = { ...SHARE_MARKET_DATA.dsex };
+  let ds30 = { ...SHARE_MARKET_DATA.ds30 };
+  let dses = { ...SHARE_MARKET_DATA.dses };
   let turnover = SHARE_MARKET_DATA.dailyTurnoverCrore;
+  let totalTrades = 0;
+  let totalVolume = 0;
+  let tradeTime = "";
+  let isLiveDse = false;
+  let marketStatus = { ...fallbackStatus };
+  let topGainers = SHARE_MARKET_DATA.topGainers;
+  let topLosers = SHARE_MARKET_DATA.topLosers;
 
-  if (marketStatus.isOpen) {
-    const mins = now.getMinutes() + now.getSeconds() / 60;
-    const microJitter = Math.sin(mins) * 1.5;
-    dsex.index = Number((dsex.index + microJitter).toFixed(2));
-    dsex.change = Number((dsex.change + microJitter).toFixed(2));
-    turnover = Number((turnover + (now.getHours() - 10) * 12.5).toFixed(2));
+  try {
+    const res = await fetch("https://www.dsebd.org/api/live/snapshot", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      },
+    });
+
+    if (res.ok) {
+      const json = await res.json();
+      const m = json?.market;
+      if (m && Array.isArray(m.indices)) {
+        isLiveDse = true;
+
+        const findIdx = (key: string) => m.indices.find((i: any) => i.key === key);
+        const liveDsex = findIdx("DSEX");
+        const liveDs30 = findIdx("DS30");
+        const liveDses = findIdx("DSES");
+
+        if (liveDsex?.value) {
+          dsex = {
+            index: Number(Number(liveDsex.value).toFixed(2)),
+            change: Number(Number(liveDsex.change || 0).toFixed(2)),
+            changePercent: Number(Number(liveDsex.percent || 0).toFixed(2)),
+          };
+        }
+        if (liveDs30?.value) {
+          ds30 = {
+            index: Number(Number(liveDs30.value).toFixed(2)),
+            change: Number(Number(liveDs30.change || 0).toFixed(2)),
+            changePercent: Number(Number(liveDs30.percent || 0).toFixed(2)),
+          };
+        }
+        if (liveDses?.value) {
+          dses = {
+            index: Number(Number(liveDses.value).toFixed(2)),
+            change: Number(Number(liveDses.change || 0).toFixed(2)),
+            changePercent: Number(Number(liveDses.percent || 0).toFixed(2)),
+          };
+        }
+
+        if (m.totals?.turnover != null) {
+          // DSE snapshot reports turnover in Million BDT; 1 Crore = 10 Million
+          turnover = Number((Number(m.totals.turnover) / 10).toFixed(2));
+        }
+        totalTrades = Number(m.totals?.trades || 0);
+        totalVolume = Number(m.totals?.volume || 0);
+        tradeTime = m.totals?.tradeTime || "";
+
+        if (typeof m.session?.isOpen === "boolean") {
+          marketStatus = {
+            ...fallbackStatus,
+            isOpen: m.session.isOpen,
+            statusBn: m.session.isOpen ? "মার্কেট ওপেন (লাইভ ট্রেডিং)" : "মার্কেট ক্লোজড",
+          };
+        }
+
+        const mapMover = (item: any, idx: number) => ({
+          id: `live-${item.code}-${idx}`,
+          ticker: item.code,
+          nameBn: item.code,
+          ltp: Number(item.ltp || 0),
+          changePrice: Number(((Number(item.ltp || 0) - Number(item.open || item.ltp || 0))).toFixed(2)),
+          changePercent: Number(Number(item.percent || 0).toFixed(2)),
+          volume: Number(item.volume || 0),
+          valueCrore: Number(((Number(item.value || 0)) / 10).toFixed(2)),
+        });
+
+        if (Array.isArray(m.movers?.gainers) && m.movers.gainers.length > 0) {
+          topGainers = m.movers.gainers.slice(0, 8).map(mapMover);
+        }
+        if (Array.isArray(m.movers?.losers) && m.movers.losers.length > 0) {
+          topLosers = m.movers.losers.slice(0, 8).map(mapMover);
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("DSE live snapshot fetch failed, using fallback:", err);
   }
 
-  return NextResponse.json({
-    success: true,
-    lastSync: now.toISOString(),
-    marketStatus,
-    overview: {
-      ...SHARE_MARKET_DATA,
-      dsex,
-      dailyTurnoverCrore: turnover,
+  return NextResponse.json(
+    {
+      success: true,
+      isLiveDse,
+      lastSync: now.toISOString(),
+      tradeTime,
+      marketStatus,
+      overview: {
+        ...SHARE_MARKET_DATA,
+        dsex,
+        ds30,
+        dses,
+        dailyTurnoverCrore: turnover,
+        totalTrades,
+        totalVolume,
+        topGainers,
+        topLosers,
+      },
     },
-  });
+    {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate",
+      },
+    }
+  );
 }

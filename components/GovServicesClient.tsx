@@ -499,7 +499,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
 
   const fetchLiveShareMarket = useCallback(async () => {
     try {
-      const res = await fetch("/api/share-market");
+      const res = await fetch(`/api/share-market?_t=${Date.now()}`, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data.overview) {
@@ -3686,16 +3686,16 @@ ${gdApplicantName || "[আপনার নাম]"}
                 </thead>
                 <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 font-medium">
                   {(shareTab === "gainers"
-                    ? SHARE_MARKET_DATA.topGainers
+                    ? shareMarketData.topGainers
                     : shareTab === "losers"
-                    ? SHARE_MARKET_DATA.topLosers
+                    ? shareMarketData.topLosers
                     : shareTab === "most_active"
-                    ? SHARE_MARKET_DATA.mostActive
+                    ? shareMarketData.mostActive
                     : [
-                        ...SHARE_MARKET_DATA.topGainers.slice(0, 2),
-                        ...SHARE_MARKET_DATA.mostActive.slice(0, 2),
+                        ...shareMarketData.topGainers.slice(0, 2),
+                        ...shareMarketData.mostActive.slice(0, 2),
                       ]
-                  ).map((stock, idx) => {
+                  ).map((stock: any, idx: number) => {
                     const isPositive = stock.changePrice >= 0;
                     return (
                       <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
