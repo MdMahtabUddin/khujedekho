@@ -247,7 +247,20 @@ export async function GET(request: Request) {
     }
   }
 
-  let items = [...liveItems];
+  let items = liveItems.filter((i) => {
+    const cat = (i.categoryBn || "").toLowerCase();
+    const name = `${i.nameBn || ""} ${i.nameEn || ""}`.toLowerCase();
+    if (
+      cat === "জ্বালানি" ||
+      name.includes("এলপিজি") ||
+      name.includes("সিলিন্ডার") ||
+      name.includes("lpg") ||
+      name.includes("cylinder")
+    ) {
+      return false;
+    }
+    return true;
+  });
 
   // Filtering
   if (category !== "all") {
@@ -262,7 +275,6 @@ export async function GET(request: Request) {
         return i.categoryBn === "মসলা" || i.categoryBn === "মসলা ও পেঁয়াজ";
       if (category === "ফলমূল" || category === "ফল")
         return i.categoryBn === "ফলমূল" || i.categoryBn === "ফল";
-      if (category === "জ্বালানি") return i.categoryBn === "জ্বালানি";
       return i.categoryBn === category;
     });
   }

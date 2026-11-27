@@ -12,6 +12,8 @@ import {
   FuelPriceItem,
   CngStationItem,
 } from "@/lib/fuelCngData";
+import { BERC_LPG_RATES } from "@/lib/gasWaterData";
+import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
   Flame,
   Fuel,
@@ -35,7 +37,7 @@ import {
 export default function FuelCngPage() {
   const { lang } = useLanguage();
   const [cngStatus, setCngStatus] = useState(getCngCurrentStatus());
-  const [activeTab, setActiveTab] = useState<"prices" | "cng_schedule" | "pumps">("prices");
+  const [activeTab, setActiveTab] = useState<"prices" | "lpg" | "cng_schedule" | "pumps">("prices");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFuelType, setSelectedFuelType] = useState<string>("all");
   const [calculatorFuelId, setCalculatorFuelId] = useState<string>("fuel-octane");
@@ -144,6 +146,7 @@ export default function FuelCngPage() {
         <div className="flex items-center gap-2 bg-white dark:bg-zinc-900 p-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-xs overflow-x-auto scrollbar-none">
           {[
             { id: "prices", label: "⛽ সরকারি জ্বালানি দরদাম", icon: Fuel },
+            { id: "lpg", label: "🔥 এলপিজি ও সিলিন্ডার", icon: Flame },
             { id: "cng_schedule", label: "⏰ সিএনজি রেশনিং শিডিউল", icon: Clock },
             { id: "pumps", label: "📍 সিএনজি ও পেট্রোল পাম্প ডিরেক্টরি", icon: MapPin },
           ].map((tab) => {
@@ -493,6 +496,87 @@ export default function FuelCngPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: LPG & CYLINDER OFFICIAL BERC RATES */}
+      {activeTab === "lpg" && (
+        <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
+          <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+              <div>
+                <div className="flex items-center gap-2">
+                  <Flame className="h-5 w-5 text-orange-600" />
+                  <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white">
+                    এলপিজি সিলিন্ডার (LPG) সরকারি নির্ধারিত মূল্যতালিকা
+                  </h2>
+                </div>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                  বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (BERC) ঘোষিত সব সাইজের সিলিন্ডারের অফিসিয়াল দর ও খুচরা বাজার তুলনা
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-800 px-3 py-1 text-xs font-bold text-orange-700 dark:text-orange-300 self-start">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>বিইআরসি (BERC) গ্যাজেট রেট</span>
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {BERC_LPG_RATES.map((lpg) => (
+                <div
+                  key={lpg.sizeKg}
+                  className="p-5 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 hover:border-orange-400 transition-all flex flex-col justify-between gap-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="inline-block text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
+                        {toBnDigit(lpg.sizeKg)} কেজি সিলিন্ডার
+                      </span>
+                      <h3 className="text-sm font-black text-zinc-900 dark:text-white mt-2">
+                        {lpg.typeBn}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-800">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800">
+                      <span className="text-[10px] font-bold text-zinc-500 block">সরকারি (BERC) দর</span>
+                      <span className="text-lg font-black text-emerald-700 dark:text-emerald-400">
+                        ৳ {toBnDigit(lpg.officialPriceBdt)}
+                      </span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800">
+                      <span className="text-[10px] font-bold text-zinc-500 block">খুচরা বাজার গড়</span>
+                      <span className="text-lg font-black text-amber-600 dark:text-amber-400">
+                        ৳ {toBnDigit(lpg.marketPriceAvgBdt)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center justify-between gap-2">
+                    <span>{lpg.effectiveMonthBn}</span>
+                    <span className="font-bold text-zinc-700 dark:text-zinc-300">{lpg.authorityBn}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-200">
+              <div className="flex items-start gap-2.5">
+                <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                <p>
+                  <strong>অতিরিক্ত দাম নিলে অভিযোগ করুন:</strong> নির্ধারিত দামের চেয়ে বেশি মূল্য আদায় করলে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরের হটলাইন <strong>১৬১২১</strong> নম্বরে কল করুন।
+                </p>
+              </div>
+              <a
+                href="tel:16121"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black shrink-0 self-start sm:self-auto"
+              >
+                <Phone className="h-3.5 w-3.5" />
+                <span>কল ১৬১২১</span>
+              </a>
+            </div>
           </div>
         </div>
       )}

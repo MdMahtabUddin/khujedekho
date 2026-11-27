@@ -204,12 +204,23 @@ export default function KitchenMarketPage() {
     { id: "চাল ডাল ও তেল", labelBn: "চাল, ডাল ও মুদি", emoji: "🍚" },
     { id: "মসলা ও পেঁয়াজ", labelBn: "মসলা ও পেঁয়াজ", emoji: "🧅" },
     { id: "ফলমূল", labelBn: "ফলমূল", emoji: "🍎" },
-    { id: "জ্বালানি", labelBn: "এলপিজি ও সিলিন্ডার", emoji: "🔥" },
   ];
 
   // Filter Items
   const filteredItems = useMemo(() => {
     return marketData.items.filter((item) => {
+      const cat = (item.categoryBn || "").toLowerCase();
+      const name = `${item.nameBn || ""} ${item.nameEn || ""}`.toLowerCase();
+      if (
+        cat === "জ্বালানি" ||
+        name.includes("এলপিজি") ||
+        name.includes("সিলিন্ডার") ||
+        name.includes("lpg") ||
+        name.includes("cylinder")
+      ) {
+        return false;
+      }
+
       if (selectedCat !== "all") {
         if (selectedCat === "শাকসবজি") {
           if (item.categoryBn !== "শাকসবজি" && item.categoryBn !== "সবজি") return false;
@@ -225,8 +236,6 @@ export default function KitchenMarketPage() {
           if (item.categoryBn !== "মসলা" && item.categoryBn !== "মসলা ও পেঁয়াজ") return false;
         } else if (selectedCat === "ফলমূল") {
           if (item.categoryBn !== "ফলমূল" && item.categoryBn !== "ফল") return false;
-        } else if (selectedCat === "জ্বালানি") {
-          if (item.categoryBn !== "জ্বালানি") return false;
         } else if (item.categoryBn !== selectedCat) {
           return false;
         }
