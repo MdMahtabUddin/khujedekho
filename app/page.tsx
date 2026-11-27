@@ -1194,42 +1194,74 @@ export default function HomePage() {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/90 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-black mb-2 shadow-2xs">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>{lang === "bn" ? "লাইভ নাগরিক ডিরেক্টরি ও জিপিএস হাব" : "Live GPS Civic Directory"}</span>
-              <span className="bg-emerald-200/60 dark:bg-emerald-900/80 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">
-                {toBnDigit(displayTotal)}+ টি প্রতিষ্ঠান
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2.5">
-              <div className="relative flex h-3.5 w-3.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-600 dark:bg-emerald-400"></span>
+        {/* Clean International-Standard Directory Header & Controls */}
+        <div className="space-y-4 mb-5">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                <span>{lang === "bn" ? "লাইভ নাগরিক ডিরেক্টরি ও জিপিএস হাব" : "Live GPS Civic Directory"}</span>
+                <span className="bg-emerald-200/60 dark:bg-emerald-900/80 text-[10px] px-2 py-0.5 rounded-full font-mono font-bold">
+                  {lang === "bn" ? `${toBnDigit(displayTotal)}+ টি প্রতিষ্ঠান` : `${displayTotal}+ Places`}
+                </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 font-sans tracking-tight">
+
+              <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight">
                 {lang === "bn"
                   ? (userLocation ? `আপনার কাছাকাছি নাগরিক প্রতিষ্ঠানসমূহ (${locationName || "শহর"})` : "শহরের প্রধান নাগরিক প্রতিষ্ঠান ও খোলার সময়সূচি")
                   : (userLocation ? `Civic Places Near You (${locationName || "City"})` : "Key Civic Places & Operating Hours")}
               </h2>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                {lang === "bn"
+                  ? "জরুরি হাসপাতাল, বিদ্যুৎ, ২৪/৭ ফার্মেসি, থানা, ফায়ার সার্ভিস ও শপিং মলের লাইভ সময়সূচি"
+                  : "Live hours for emergency hospitals, power utilities, 24/7 pharmacies, police & fire stations"}
+              </p>
+              <h3 className="sr-only">
+                দোকানপাট, বাজার ও শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে এবং লাইভ নাগরিক জনমত ভোট
+              </h3>
             </div>
-            <p className="text-xs text-zinc-500 mt-1 font-medium">
-              {lang === "bn"
-                ? "জরুরি হাসপাতাল, বিদ্যুৎ, ২৪/৭ ফার্মেসি, শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে জানুন"
-                : "Emergency hospitals, power utilities, 24/7 pharmacies, shopping malls & civic offices"}
-            </p>
-            <h3 className="sr-only">
-              দোকানপাট, বাজার ও শপিং মল এখন খোলা আছে রাত বা দিনে কখন বন্ধ হবে এবং লাইভ নাগরিক জনমত ভোট
-            </h3>
+
+            {/* Clean Quick Filter Action Pills */}
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setOnlyOpenNow(!onlyOpenNow)}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer active:scale-95 border ${
+                  onlyOpenNow
+                    ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                    : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:border-emerald-400"
+                }`}
+              >
+                <span className={`h-2 w-2 rounded-full ${onlyOpenNow ? "bg-white" : "bg-emerald-500"}`} />
+                <span>{lang === "bn" ? "শুধু এখন খোলা আছে" : "Open Now"}</span>
+                {onlyOpenNow && (
+                  <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full font-bold">
+                    {lang === "bn" ? "সক্রিয়" : "Active"}
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => detectLocation()}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer active:scale-95 border ${
+                  userLocation
+                    ? "bg-sky-600 text-white border-sky-600 shadow-sm"
+                    : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:border-sky-400"
+                }`}
+              >
+                <Navigation className={`h-3.5 w-3.5 ${detecting ? "animate-spin" : onlyOpenNow ? "" : "text-sky-600 dark:text-sky-400"}`} />
+                <span>
+                  {lang === "bn"
+                    ? (userLocation ? `আমার আশেপাশে (${locationName || "নিকটবর্তী"})` : "আমার আশেপাশে (Near Me)")
+                    : (userLocation ? `Near Me (${locationName || "Nearby"})` : "Near Me (GPS)")}
+                </span>
+              </button>
+            </div>
           </div>
 
-          {/* Modern Division Filter Bar */}
-          <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-zinc-100/80 dark:bg-zinc-850/80 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 overflow-x-auto scrollbar-none self-start sm:self-auto max-w-full shadow-2xs">
+          {/* Full-Width Wrapping Division Filter Bar (All 8 Divisions Visible) */}
+          <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-zinc-100/80 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800">
             {DIVISIONS.map((div) => {
               const isSelected = selectedDivision === div.id;
               return (
@@ -1240,26 +1272,13 @@ export default function HomePage() {
                     setSelectedDistrict("");
                     setVisibleCount(12);
                   }}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 active:scale-95 ${
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
                     isSelected
-                      ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/20 scale-102"
-                      : div.isLive
-                      ? "bg-white/90 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-750 text-zinc-700 dark:text-zinc-300 hover:border-emerald-300 hover:bg-white dark:hover:bg-zinc-800"
-                      : "bg-zinc-100/50 dark:bg-zinc-900/50 border border-dashed border-zinc-300 dark:border-zinc-800 text-zinc-400 dark:text-zinc-500 hover:border-zinc-400"
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "bg-white/90 dark:bg-zinc-800/80 border border-zinc-200/70 dark:border-zinc-700/70 text-zinc-700 dark:text-zinc-300 hover:border-emerald-400 hover:bg-white dark:hover:bg-zinc-800"
                   }`}
                 >
                   <span>{lang === "bn" ? div.nameBn : div.nameEn}</span>
-                  {div.isLive && div.id !== "" && (
-                    <span
-                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-black ${
-                        isSelected
-                          ? "bg-white/25 text-white"
-                          : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                      }`}
-                    >
-                      লাইভ
-                    </span>
-                  )}
                 </button>
               );
             })}
@@ -1333,43 +1352,7 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* Fast Action Filter Pills: [🟢 শুধু এখন খোলা আছে (Open Now)] and [🎯 আমার আশেপাশে (Near Me)] */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-4">
-          <button
-            type="button"
-            onClick={() => setOnlyOpenNow(!onlyOpenNow)}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95 ${
-              onlyOpenNow
-                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30 ring-2 ring-emerald-400"
-                : "bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300/80 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40"
-            }`}
-          >
-            <span className="relative flex h-2 w-2">
-              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${onlyOpenNow ? "bg-white" : "bg-emerald-500"} opacity-75`} />
-              <span className={`relative inline-flex rounded-full h-2 w-2 ${onlyOpenNow ? "bg-white" : "bg-emerald-500"}`} />
-            </span>
-            <span>🟢 শুধু এখন খোলা আছে (Open Now)</span>
-            {onlyOpenNow && (
-              <span className="text-[10px] bg-white/25 px-1.5 py-0.2 rounded-full font-bold">সক্রিয়</span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => detectLocation()}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95 ${
-              userLocation
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30 ring-2 ring-sky-400"
-                : "bg-sky-50 dark:bg-sky-950/60 border border-sky-300/80 dark:border-sky-800 text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/40"
-            }`}
-          >
-            <Navigation className={`h-3.5 w-3.5 ${detecting ? "animate-spin" : ""}`} />
-            <span>🎯 {userLocation ? `আমার আশেপাশে (${locationName || "নিকটবর্তী"})` : "আমার আশেপাশে (Near Me)"}</span>
-            {userLocation && (
-              <span className="text-[10px] bg-white/25 px-1.5 py-0.2 rounded-full font-bold">GPS লাইভ</span>
-            )}
-          </button>
-        </div>
+        {/* Fast Action Filter Pills moved into header */}
 
         {/* Premier Featured Spotlight: Bangladesh Tourist Places & Sightseeing Directory */}
         <div className="mb-6 rounded-3xl border border-teal-500/30 hover:border-teal-400/50 bg-gradient-to-br from-teal-900 via-emerald-950 to-zinc-950 text-white p-5 sm:p-6 shadow-xl relative overflow-hidden group transition-all duration-500">
