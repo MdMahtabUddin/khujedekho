@@ -233,52 +233,61 @@ export function TransitFourTabsHub() {
 
   return (
     <section className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-      <div className="rounded-3xl border border-sky-200/90 dark:border-sky-900/60 bg-white dark:bg-zinc-900 p-4 sm:p-7 shadow-md space-y-6">
-        {/* Header Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="h-2.5 w-2.5 rounded-full bg-sky-500 animate-pulse" />
-              <span className="text-xs font-black uppercase tracking-wider text-sky-700 dark:text-sky-300">
+      <div className="rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm space-y-6">
+        {/* Clean International-Standard Header */}
+        <div className="space-y-4 border-b border-zinc-100 dark:border-zinc-800 pb-5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="inline-flex items-center gap-2">
+              <span className="inline-flex h-2 w-2 rounded-full bg-sky-500" />
+              <span className="text-xs font-bold tracking-wide text-sky-700 dark:text-sky-400">
                 স্মার্ট ট্রানজিট ও নাগরিক যাতায়াত হাব
               </span>
-              {bstTimeStr && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 dark:bg-sky-950/80 border border-sky-300 dark:border-sky-800 px-2.5 py-0.5 text-[11px] font-black text-sky-800 dark:text-sky-300">
-                  <Radio className="h-3 w-3 text-emerald-500 animate-pulse" />
-                  BST {bstTimeStr} লাইভ ট্র্যাকিং
-                </span>
-              )}
             </div>
-            <h2 className="text-lg sm:text-2xl font-black text-zinc-900 dark:text-white mt-1">
-              🚌 মেট্রোরেল, বাস রুট, আন্তঃনগর ট্রেন ও লঞ্চ লাইভ শিডিউল
-            </h2>
+
+            {bstTimeStr && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                <Radio className="h-3 w-3 text-emerald-500" />
+                <span>BST {bstTimeStr} • লাইভ ট্র্যাকিং</span>
+              </span>
+            )}
           </div>
 
-          {/* 4 Interactive Segmented Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none bg-zinc-100 dark:bg-zinc-800 p-1.5 rounded-2xl">
-            {[
-              { id: "metro_bus", labelBn: "🚇 মেট্রোরেল ও বাস", icon: Bus },
-              { id: "train_launch", labelBn: "🚆 ট্রেন ও লঞ্চ শিডিউল", icon: Train },
-              { id: "flight", labelBn: "✈️ ফ্লাইট ও বিমানবন্দর", icon: Plane },
-              { id: "civic_fees", labelBn: "🛂 পাসপোর্ট ও সরকারি ফি", icon: FileText },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as TransitTab)}
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                    isActive
-                      ? "bg-sky-600 text-white shadow-md shadow-sky-600/25 font-black"
-                      : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white"
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{tab.labelBn}</span>
-                </button>
-              );
-            })}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+                মেট্রোরেল, বাস রুট, আন্তঃনগর ট্রেন ও লঞ্চ শিডিউল
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                রিয়েল-টাইম সময়সূচি, রুট ফাইন্ডার ও জরুরি নাগরিক সেবা এক প্ল্যাটফর্মে
+              </p>
+            </div>
+
+            {/* 4 Clean Segmented Tabs (Single Icon, No Clipping) */}
+            <div className="flex flex-wrap sm:inline-flex items-center gap-1 rounded-2xl bg-zinc-100/90 dark:bg-zinc-800/80 p-1 border border-zinc-200/70 dark:border-zinc-700/60 self-start lg:self-auto">
+              {[
+                { id: "metro_bus", labelBn: "মেট্রোরেল ও বাস", icon: Bus },
+                { id: "train_launch", labelBn: "ট্রেন ও লঞ্চ", icon: Train },
+                { id: "flight", labelBn: "ফ্লাইট ও বিমানবন্দর", icon: Plane },
+                { id: "civic_fees", labelBn: "পাসপোর্ট ও ফি", icon: FileText },
+              ].map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id as TransitTab)}
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                      isActive
+                        ? "bg-white dark:bg-zinc-900 text-sky-700 dark:text-sky-300 shadow-sm ring-1 ring-zinc-200/80 dark:ring-zinc-700"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                    }`}
+                  >
+                    <Icon className={`h-3.5 w-3.5 ${isActive ? "text-sky-600 dark:text-sky-400" : ""}`} />
+                    <span>{tab.labelBn}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
