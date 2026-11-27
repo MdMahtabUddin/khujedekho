@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/aj-saradin`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.96,
+    },
+    {
       url: `${baseUrl}/buses`,
       lastModified: now,
       changeFrequency: "hourly",
