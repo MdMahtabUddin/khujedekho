@@ -120,7 +120,43 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
     ],
   };
 
-  const activePlaceholders = MODE_PLACEHOLDERS[searchMode] || MODE_PLACEHOLDERS.all;
+  const MODE_PLACEHOLDERS_EN: Record<string, string[]> = {
+    all: [
+      "Is Bashundhara City open today?...",
+      "Dhaka Medical College emergency contact...",
+      "Mirpur 10 to Motijheel bus route & fare...",
+      "Which markets are closed today?...",
+      "Lazz Pharma Kalabagan 24/7 pharmacy...",
+      "TCB fair-price truck sale locations...",
+    ],
+    hospital: [
+      "Dhaka Medical College Hospital (DMCH)...",
+      "National Institute of Cardiovascular Diseases...",
+      "NITOR Trauma & Emergency Center...",
+      "Square or Evercare Hospital hotline...",
+    ],
+    market: [
+      "Which markets are closed today?...",
+      "Bashundhara City shopping mall hours...",
+      "New Market & Chandrima Super Market...",
+      "Jamuna Future Park weekly off day...",
+    ],
+    transit: [
+      "Dhaka Metro Rail Uttara to Motijheel last train...",
+      "Mirpur to Farmgate local bus list...",
+      "Airport to Gulistan bus fare...",
+      "Kamalapur Railway Station train schedule...",
+    ],
+    pharmacy: [
+      "Lazz Pharma Kalabagan 24/7 model pharmacy...",
+      "Dhanmondi 24/7 emergency pharmacy...",
+      "Gulshan Tamanna Pharmacy phone number...",
+    ],
+  };
+
+  const activePlaceholders =
+    (lang === "en" ? MODE_PLACEHOLDERS_EN[searchMode] : MODE_PLACEHOLDERS[searchMode]) ||
+    (lang === "en" ? MODE_PLACEHOLDERS_EN.all : MODE_PLACEHOLDERS.all);
 
   // Typewriter placeholder state
   const [placeholderText, setPlaceholderText] = useState("");
@@ -155,15 +191,26 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   }, [charIndex, isDeleting, placeholderIndex, activePlaceholders]);
 
   // Trending Hot Searches
-  const TRENDING_SEARCHES = [
-    { label: "বসুন্ধরা সিটি", query: "বসুন্ধরা সিটি" },
-    { label: "ঢাকা মেডিকেল", query: "ঢাকা মেডিকেল" },
-    { label: "আজ কোন মার্কেট বন্ধ", query: "মার্কেট বন্ধ" },
-    { label: "মেট্রোরেল MRT-6", query: "মেট্রোরেল" },
-    { label: "পঙ্গু হাসপাতাল", query: "পঙ্গু হাসপাতাল" },
-    { label: "টিসিবি ট্রাক", query: "টিসিবি ট্রাক" },
-    { label: "২৪/৭ ফার্মেসি", query: "ফার্মেসি" },
-  ];
+  const TRENDING_SEARCHES =
+    lang === "en"
+      ? [
+          { label: "Bashundhara City", query: "Bashundhara City" },
+          { label: "Dhaka Medical", query: "Dhaka Medical" },
+          { label: "Closed Markets Today", query: "মার্কেট বন্ধ" },
+          { label: "Metro Rail MRT-6", query: "মেট্রোরেল" },
+          { label: "Trauma Center", query: "পঙ্গু হাসপাতাল" },
+          { label: "TCB Truck", query: "টিসিবি ট্রাক" },
+          { label: "24/7 Pharmacy", query: "ফার্মেসি" },
+        ]
+      : [
+          { label: "বসুন্ধরা সিটি", query: "বসুন্ধরা সিটি" },
+          { label: "ঢাকা মেডিকেল", query: "ঢাকা মেডিকেল" },
+          { label: "আজ কোন মার্কেট বন্ধ", query: "মার্কেট বন্ধ" },
+          { label: "মেট্রোরেল MRT-6", query: "মেট্রোরেল" },
+          { label: "পঙ্গু হাসপাতাল", query: "পঙ্গু হাসপাতাল" },
+          { label: "টিসিবি ট্রাক", query: "টিসিবি ট্রাক" },
+          { label: "২৪/৭ ফার্মেসি", query: "ফার্মেসি" },
+        ];
 
   // Core Civic Lifelines Categories
   const EIGHT_CORE_CATEGORIES = [

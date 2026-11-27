@@ -832,12 +832,12 @@ export default function HomePage() {
   const displayTotal = stats.total > 0 ? stats.total : POPULAR_FALLBACK_LISTINGS.length;
 
   const ALL_HOME_TABS = [
-    { id: "transit", labelBn: "🚌 যাতায়াত", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", activeBg: "bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-md shadow-sky-600/30 ring-2 ring-sky-500/30", key: "tabTransit" as const },
-    { id: "markets", labelBn: "🛍️ মার্কেট শিডিউল", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", activeBg: "bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 text-white shadow-md shadow-teal-700/30 ring-2 ring-teal-500/30", key: "tabMarkets" as const },
-    { id: "health", labelBn: "🏥 জরুরি স্বাস্থ্য", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", activeBg: "bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/30 ring-2 ring-rose-500/30", key: "tabHealth" as const },
-    { id: "directory", labelBn: "🏢 ডিরেক্টরি", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, activeBg: "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-700/30 ring-2 ring-emerald-500/30", key: "tabDirectory" as const },
-    { id: "bajaar", labelBn: "🛒 কাঁচাবাজার", descBn: "কারওয়ান বাজার ও টিসিবি দৈনিক লাইভ দরদাম", badge: "লাইভ দর", activeBg: "bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-500/30", key: "tabBajaar" as const },
-    { id: "jobs", labelBn: "🏛️ সরকারি সেবা ও চাকরি", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬টি সেবা", activeBg: "bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-purple-600/30 ring-2 ring-purple-500/30", key: "tabGovJobs" as const },
+    { id: "transit", labelBn: "যাতায়াত ও ট্রানজিট", labelEn: "Transit", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", badgeEn: "Live", key: "tabTransit" as const },
+    { id: "markets", labelBn: "মার্কেট শিডিউল", labelEn: "Markets", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", badgeEn: "Today", key: "tabMarkets" as const },
+    { id: "health", labelBn: "জরুরি স্বাস্থ্য", labelEn: "Health", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", badgeEn: "24/7", key: "tabHealth" as const },
+    { id: "directory", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "২৮ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, badgeEn: `${displayTotal}+`, key: "tabDirectory" as const },
+    { id: "bajaar", labelBn: "কাঁচাবাজার", labelEn: "Bajaar", descBn: "কারওয়ান বাজার ও টিসিবি দৈনিক লাইভ দরদাম", badge: "লাইভ", badgeEn: "Live", key: "tabBajaar" as const },
+    { id: "jobs", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬+", badgeEn: "16+", key: "tabGovJobs" as const },
   ];
 
   const availableHomeTabs = ALL_HOME_TABS.filter((t) => isSectionEnabled(t.key));
@@ -1038,12 +1038,14 @@ export default function HomePage() {
         {/* 3. CIVIC SUPER-APP UNIFIED HUB (CLEAN SEGMENTED NAVIGATOR)               */}
         {/* ========================================================================= */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
-          {/* Smart Responsive Navigator Strip — All 7 Options Visible Simultaneously */}
-          <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl p-1.5 sm:p-2 shadow-lg shadow-zinc-200/40 dark:shadow-none mb-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2">
+          {/* Smart International-Standard Navigator Strip */}
+          <div className="rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl p-2 sm:p-3 shadow-sm mb-6 space-y-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
               {ALL_HOME_TABS.map((tab) => {
                 const isTabEnabled = isSectionEnabled(tab.key);
                 const isActive = isTabEnabled && activeHomeTab === tab.id;
+                const displayLabel = lang === "en" ? tab.labelEn : tab.labelBn;
+                const displayBadge = lang === "en" ? tab.badgeEn : tab.badge;
                 return (
                   <button
                     key={tab.id}
@@ -1051,7 +1053,7 @@ export default function HomePage() {
                     onClick={() => {
                       if (!isTabEnabled) {
                         showMaintenanceWarning(
-                          tab.labelBn,
+                          displayLabel,
                           settings.maintenanceNoticeText ||
                             "অ্যাডমিন কর্তৃক এই সেকশনটি সাময়িকভাবে বন্ধ রাখা হয়েছে।",
                           "শীঘ্রই পুনরায় চালু হবে"
@@ -1064,25 +1066,25 @@ export default function HomePage() {
                       }
                       setActiveHomeTab(tab.id as any);
                     }}
-                    className={`flex items-center justify-center gap-1 sm:gap-1.5 rounded-2xl px-2 sm:px-2.5 py-2 sm:py-2.5 text-xs font-black transition-all cursor-pointer active:scale-95 w-full text-center ${
+                    className={`flex items-center justify-center gap-1.5 rounded-2xl px-2.5 py-2.5 text-xs font-bold transition-all cursor-pointer active:scale-95 w-full text-center border ${
                       !isTabEnabled
-                        ? "bg-zinc-100/60 dark:bg-zinc-800/40 text-zinc-400 dark:text-zinc-500 border border-dashed border-amber-300 dark:border-amber-800"
+                        ? "bg-zinc-50 dark:bg-zinc-800/40 text-zinc-400 dark:text-zinc-500 border-dashed border-amber-300 dark:border-amber-800"
                         : isActive
-                        ? `${tab.activeBg} scale-[1.02]`
-                        : "bg-zinc-100/70 hover:bg-zinc-200/70 dark:bg-zinc-800/60 dark:hover:bg-zinc-750 text-zinc-700 dark:text-zinc-300"
+                        ? "bg-emerald-600 dark:bg-emerald-500 text-white border-emerald-600 dark:border-emerald-500 shadow-sm font-extrabold"
+                        : "bg-zinc-50/80 hover:bg-zinc-100 dark:bg-zinc-800/50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200/70 dark:border-zinc-700/60"
                     }`}
                   >
-                    <span className="truncate">{tab.labelBn}</span>
+                    <span className="truncate">{displayLabel}</span>
                     <span
-                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold shrink-0 ${
+                      className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
                         !isTabEnabled
                           ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
                           : isActive
-                          ? "bg-white/25 text-white"
-                          : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                          ? "bg-white/20 text-white"
+                          : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
                       }`}
                     >
-                      {!isTabEnabled ? "বন্ধ" : tab.badge}
+                      {!isTabEnabled ? (lang === "en" ? "Off" : "বন্ধ") : displayBadge}
                     </span>
                   </button>
                 );
@@ -1090,86 +1092,33 @@ export default function HomePage() {
             </div>
 
             {isSectionEnabled("quickToolsStrip") && (
-            <div className="mt-3 pt-3 border-t border-zinc-200/60 dark:border-zinc-800/80 px-2 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span className="font-black text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-                <span>⚡ দ্রুত টুলস ও রেট:</span>
-              </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveHomeTab("prayer")}
-                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-300/80 dark:border-emerald-800 px-2.5 py-1 font-black text-emerald-900 dark:text-emerald-200 transition-all cursor-pointer shadow-2xs"
-                >
-                  <span>🕌 নামাজের সময় ও বঙ্গাব্দ</span>
-                </button>
-                <Link
-                  href="/gold"
-                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all shadow-2xs"
-                >
-                  <span>🥇 আজকের স্বর্ণের দাম (BAJUS)</span>
-                </Link>
-                <Link
-                  href="/forex"
-                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-300/80 dark:border-emerald-800 px-2.5 py-1 font-black text-emerald-900 dark:text-emerald-200 transition-all shadow-2xs"
-                >
-                  <span>💱 প্রবাসী রেমিট্যান্স ও ডলার রেট</span>
-                </Link>
-                <Link
-                  href="/gov-services-education"
-                  className="inline-flex items-center gap-1 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-300/80 dark:border-blue-800 px-2.5 py-1 font-black text-blue-900 dark:text-blue-200 transition-all shadow-2xs"
-                >
-                  <span>🎓 পাবলিক বিশ্ববিদ্যালয় ভর্তি</span>
-                </Link>
-                <Link
-                  href="/gov-services-jobs"
-                  className="inline-flex items-center gap-1 rounded-xl bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/60 border border-violet-300/80 dark:border-violet-800 px-2.5 py-1 font-black text-violet-900 dark:text-violet-200 transition-all shadow-2xs"
-                >
-                  <span>🏛️ সরকারি চাকরির সার্কুলার</span>
-                </Link>
-                <Link
-                  href="/tcb-trucks"
-                  className="inline-flex items-center gap-1 rounded-xl bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-teal-300/80 dark:border-teal-800 px-2.5 py-1 font-black text-teal-900 dark:text-teal-200 transition-all shadow-2xs"
-                >
-                  <span>🚚 টিসিবি ট্রাক সেল ট্র্যাকার</span>
-                </Link>
-                <Link
-                  href="/post-codes"
-                  className="inline-flex items-center gap-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-300/80 dark:border-indigo-800 px-2.5 py-1 font-black text-indigo-900 dark:text-indigo-200 transition-all shadow-2xs"
-                >
-                  <span>📮 পোস্ট কোড ডিরেক্টরি</span>
-                </Link>
-                <Link
-                  href="/electricity"
-                  className="inline-flex items-center gap-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-300/80 dark:border-amber-800 px-2.5 py-1 font-black text-amber-900 dark:text-amber-200 transition-all shadow-2xs hover:-translate-y-0.5"
-                >
-                  <span>⚡ বিদ্যুৎ ও লোডশেডিং</span>
-                </Link>
-                <Link
-                  href="/bppa-tenders"
-                  className="inline-flex items-center gap-1 rounded-xl bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/60 border border-violet-300/80 dark:border-violet-800 px-2.5 py-1 font-black text-violet-900 dark:text-violet-200 transition-all shadow-2xs hover:-translate-y-0.5"
-                >
-                  <span>📑 সরকারি টেন্ডার (BPPA)</span>
-                </Link>
-                <Link
-                  href="/gas-water"
-                  className="inline-flex items-center gap-1 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 border border-cyan-300/80 dark:border-cyan-800 px-2.5 py-1 font-black text-cyan-900 dark:text-cyan-200 transition-all shadow-2xs"
-                >
-                  <span>💧 গ্যাস ও ওয়াসা পানি</span>
-                </Link>
-                <Link
-                  href="/gov-services-share_market"
-                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
-                >
-                  <span>📈 শেয়ার বাজার (DSE)</span>
-                </Link>
-                <Link
-                  href="/holidays"
-                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-bold text-zinc-800 dark:text-zinc-200 transition-all"
-                >
-                  <span>📅 সরকারি ছুটি</span>
-                </Link>
+              <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center gap-2 overflow-x-auto scrollbar-none text-xs">
+                <span className="font-bold text-[11px] text-zinc-400 dark:text-zinc-500 shrink-0 pl-1">
+                  {lang === "en" ? "Quick Access:" : "দ্রুত এক্সেস:"}
+                </span>
+                {[
+                  { href: "/gold", bn: "স্বর্ণের দাম (BAJUS)", en: "Gold Rate" },
+                  { href: "/forex", bn: "ডলার ও রেমিট্যান্স", en: "Forex & Remittance" },
+                  { href: "/fuel-cng", bn: "জ্বালানি ও এলপিজি", en: "Fuel & LPG" },
+                  { href: "/gov-services-education", bn: "বিশ্ববিদ্যালয় ভর্তি", en: "Uni Admission" },
+                  { href: "/gov-services-jobs", bn: "সরকারি চাকরি", en: "Govt Jobs" },
+                  { href: "/tcb-trucks", bn: "টিসিবি ট্রাক সেল", en: "TCB Trucks" },
+                  { href: "/post-codes", bn: "পোস্ট কোড", en: "Post Codes" },
+                  { href: "/electricity", bn: "বিদ্যুৎ ও লোডশেডিং", en: "Electricity" },
+                  { href: "/bppa-tenders", bn: "সরকারি টেন্ডার (BPPA)", en: "BPPA Tenders" },
+                  { href: "/gas-water", bn: "গ্যাস ও ওয়াসা", en: "Gas & Water" },
+                  { href: "/gov-services-share_market", bn: "শেয়ার বাজার (DSE)", en: "Share Market" },
+                  { href: "/holidays", bn: "সরকারি ছুটি", en: "Holidays" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex items-center rounded-full bg-zinc-50 dark:bg-zinc-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 border border-zinc-200/80 dark:border-zinc-700/70 hover:border-emerald-300 dark:hover:border-emerald-700 px-3 py-1 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    {lang === "en" ? item.en : item.bn}
+                  </Link>
+                ))}
               </div>
-            </div>
             )}
           </div>
 

@@ -431,7 +431,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/logo-app-icon.jpg" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("kholaache_theme");var isDark=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;if(isDark){r.classList.add("dark");r.classList.remove("light");}else{r.classList.remove("dark");r.classList.add("light");}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem("kholaache_theme")||"light";var isDark=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;if(isDark){r.classList.add("dark");r.classList.remove("light");r.style.colorScheme="dark";}else{r.classList.remove("dark");r.classList.add("light");r.style.colorScheme="light";}}catch(e){}})();`,
           }}
         />
         <script

@@ -44,7 +44,7 @@ const THEME_STORAGE_KEY = "kholaache_theme";
 const LAYOUT_STORAGE_KEY = "kholaache_user_layout";
 
 export function ThemeAndLayoutProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("system");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
   const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
   const [layoutPrefs, setLayoutPrefs] = useState<UserLayoutPreferences>(DEFAULT_LAYOUT_PREFS);
   const [isLayoutModalOpen, setIsLayoutModalOpen] = useState(false);
@@ -68,10 +68,12 @@ export function ThemeAndLayoutProvider({ children }: { children: React.ReactNode
     if (isDark) {
       root.classList.add("dark");
       root.classList.remove("light");
+      root.style.colorScheme = "dark";
       setResolvedTheme("dark");
     } else {
       root.classList.remove("dark");
       root.classList.add("light");
+      root.style.colorScheme = "light";
       setResolvedTheme("light");
     }
   }, []);
@@ -98,7 +100,7 @@ export function ThemeAndLayoutProvider({ children }: { children: React.ReactNode
   useEffect(() => {
     try {
       const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode | null;
-      const initialTheme = savedTheme && ["light", "dark", "system"].includes(savedTheme) ? savedTheme : "system";
+      const initialTheme = savedTheme && ["light", "dark", "system"].includes(savedTheme) ? savedTheme : "light";
       setThemeState(initialTheme);
       applyTheme(initialTheme);
 
