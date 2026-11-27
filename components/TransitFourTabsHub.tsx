@@ -1,4 +1,4 @@
-// components/TransitFourTabsHub.tsx - 4 Interactive Transit Tabs: Metro/Bus, Trains/Launches, Flights, Civic Documents
+// components/TransitFourTabsHub.tsx - 5 Interactive Transit Tabs: Metro, Bus, Train, Launch, Plane
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -8,32 +8,23 @@ import {
   Bus,
   Ship,
   Plane,
-  FileText,
-  Clock,
   ArrowRight,
   ExternalLink,
-  ShieldCheck,
   ChevronDown,
   ChevronUp,
   Radio,
   Search,
   MapPin,
-  Sparkles,
-  Ticket,
-  Calendar,
-  Zap,
-  Info,
 } from "lucide-react";
 import { getMetroSystemStatus, getBstDate, MetroSystemLiveStatus } from "@/lib/metroLiveTracking";
-import { CITIZEN_CHECKLIST_DATA } from "@/lib/healthcarePricingData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
-import { BANGLADESH_INTERCITY_TRAINS, LiveTrain } from "@/lib/trainLiveTracking";
+import { BANGLADESH_INTERCITY_TRAINS } from "@/lib/trainLiveTracking";
 import { BANGLADESH_LAUNCH_DATABASE } from "@/lib/launchLiveTracking";
 
 export function TransitFourTabsHub() {
-  type TransitTab = "metro_bus" | "train_launch" | "flight" | "civic_fees";
-  const [activeTab, setActiveTab] = useState<TransitTab>("metro_bus");
+  type TransitTab = "metro" | "bus" | "train" | "launch" | "plane";
+  const [activeTab, setActiveTab] = useState<TransitTab>("metro");
 
   // Metro & BST live telemetry (auto-refreshes every 15 seconds)
   const [metroStatus, setMetroStatus] = useState<MetroSystemLiveStatus | null>(null);
@@ -228,71 +219,78 @@ export function TransitFourTabsHub() {
     });
   }, [processedLaunches, launchFilter, launchSearch]);
 
-  // Collapsible document checklist state
-  const [expandedChecklistId, setExpandedChecklistId] = useState<string | null>("chk-passport");
-
   return (
     <section className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
       <div className="rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm space-y-6">
-        {/* Clean International-Standard Header */}
-        <div className="space-y-4 border-b border-zinc-100 dark:border-zinc-800 pb-5">
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex items-center gap-2">
-              <span className="inline-flex h-2 w-2 rounded-full bg-sky-500" />
-              <span className="text-xs font-bold tracking-wide text-sky-700 dark:text-sky-400">
-                স্মার্ট ট্রানজিট ও নাগরিক যাতায়াত হাব
-              </span>
+        {/* Clean International-Standard Header & 5-Mode Transit Bar */}
+        <div className="space-y-5 border-b border-zinc-100 dark:border-zinc-800 pb-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2">
+                <span className="inline-flex h-2 w-2 rounded-full bg-sky-500" />
+                <span className="text-xs font-bold tracking-wide text-sky-700 dark:text-sky-400">
+                  স্মার্ট ট্রানজিট হাব
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+                মেট্রোরেল, বাস, ট্রেন, লঞ্চ ও ফ্লাইট লাইভ শিডিউল
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                দেশের প্রধান ৫টি গণপরিবহন মাধ্যমের রিয়েল-টাইম সময়সূচি, রুট ও ভাড়া এক জায়গায়
+              </p>
             </div>
 
             {bstTimeStr && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-                <Radio className="h-3 w-3 text-emerald-500" />
-                <span>BST {bstTimeStr} • লাইভ ট্র্যাকিং</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 self-start">
+                <Radio className="h-3.5 w-3.5 text-emerald-500" />
+                <span>BST {bstTimeStr} • লাইভ</span>
               </span>
             )}
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="space-y-1">
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-                মেট্রোরেল, বাস রুট, আন্তঃনগর ট্রেন ও লঞ্চ শিডিউল
-              </h2>
-              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-                রিয়েল-টাইম সময়সূচি, রুট ফাইন্ডার ও জরুরি নাগরিক সেবা এক প্ল্যাটফর্মে
-              </p>
-            </div>
-
-            {/* 4 Clean Segmented Tabs (Single Icon, No Clipping) */}
-            <div className="flex flex-wrap sm:inline-flex items-center gap-1 rounded-2xl bg-zinc-100/90 dark:bg-zinc-800/80 p-1 border border-zinc-200/70 dark:border-zinc-700/60 self-start lg:self-auto">
-              {[
-                { id: "metro_bus", labelBn: "মেট্রোরেল ও বাস", icon: Bus },
-                { id: "train_launch", labelBn: "ট্রেন ও লঞ্চ", icon: Train },
-                { id: "flight", labelBn: "ফ্লাইট ও বিমানবন্দর", icon: Plane },
-                { id: "civic_fees", labelBn: "পাসপোর্ট ও ফি", icon: FileText },
-              ].map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id as TransitTab)}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+          {/* 5 Equal Modern Transit Mode Tabs */}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {[
+              { id: "metro", labelBn: "মেট্রোরেল", subBn: "MRT Line-6", icon: Train, activeCls: "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 shadow-sm", iconCls: "bg-emerald-600 text-white" },
+              { id: "bus", labelBn: "বাস রুট", subBn: "ঢাকা লোকাল", icon: Bus, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+              { id: "train", labelBn: "আন্তঃনগর ট্রেন", subBn: "বাংলাদেশ রেলওয়ে", icon: Train, activeCls: "border-teal-500 bg-teal-50/90 dark:bg-teal-950/50 text-teal-900 dark:text-teal-200 shadow-sm", iconCls: "bg-teal-600 text-white" },
+              { id: "launch", labelBn: "লঞ্চ শিডিউল", subBn: "সদরঘাট টার্মিনাল", icon: Ship, activeCls: "border-indigo-500 bg-indigo-50/90 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 shadow-sm", iconCls: "bg-indigo-600 text-white" },
+              { id: "plane", labelBn: "ফ্লাইট / প্লেন", subBn: "বিমানবন্দর ও FIDS", icon: Plane, activeCls: "border-amber-500 bg-amber-50/90 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 shadow-sm", iconCls: "bg-amber-600 text-white" },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id as TransitTab)}
+                  className={`flex items-center gap-2.5 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                    isActive
+                      ? tab.activeCls
+                      : "border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800"
+                  }`}
+                >
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors ${
                       isActive
-                        ? "bg-white dark:bg-zinc-900 text-sky-700 dark:text-sky-300 shadow-sm ring-1 ring-zinc-200/80 dark:ring-zinc-700"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                        ? tab.iconCls
+                        : "bg-white dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 border border-zinc-200/70 dark:border-zinc-700"
                     }`}
                   >
-                    <Icon className={`h-3.5 w-3.5 ${isActive ? "text-sky-600 dark:text-sky-400" : ""}`} />
-                    <span>{tab.labelBn}</span>
-                  </button>
-                );
-              })}
-            </div>
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-extrabold truncate">{tab.labelBn}</span>
+                    <span className="block text-[10px] opacity-75 truncate">{tab.subBn}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* TAB 1: MODERN INTERNATIONAL STANDARD METRO RAIL & LOCAL BUS FINDER */}
-        {activeTab === "metro_bus" && (
+        {/* TAB 1: METRO RAIL */}
+        {activeTab === "metro" && (
           <div className="space-y-6 animate-in fade-in duration-200">
             {/* 1. Modern International MRT Line-6 Command Center */}
             <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-zinc-950 text-white p-4 sm:p-6 shadow-xl border border-emerald-800/40 relative overflow-hidden">
@@ -423,8 +421,12 @@ export function TransitFourTabsHub() {
                 </div>
               </div>
             </div>
+          </div>
+        )}
 
-            {/* 2. Modern Dhaka Local Bus Route & Fare Finder */}
+        {/* TAB 2: DHAKA LOCAL BUS ROUTE & FARE FINDER */}
+        {activeTab === "bus" && (
+          <div className="space-y-4 animate-in fade-in duration-200">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -447,8 +449,8 @@ export function TransitFourTabsHub() {
           </div>
         )}
 
-        {/* TAB 2: REAL-TIME INTERCITY TRAINS & LAUNCH DEPARTURES (COMPREHENSIVE) */}
-        {activeTab === "train_launch" && (
+        {/* TAB 3: REAL-TIME INTERCITY TRAINS */}
+        {activeTab === "train" && (
           <div className="space-y-6 animate-in fade-in duration-200">
             {/* SECTION A: BANGLADESH RAILWAY REAL-TIME TRAIN DEPARTURES */}
             <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-850/60 p-4 sm:p-6 space-y-4">
@@ -624,8 +626,12 @@ export function TransitFourTabsHub() {
                 )}
               </div>
             </div>
+          </div>
+        )}
 
-            {/* SECTION B: SADARGHAT LAUNCH TERMINAL REAL-TIME DEPARTURES */}
+        {/* TAB 4: SADARGHAT LAUNCH TERMINAL REAL-TIME DEPARTURES */}
+        {activeTab === "launch" && (
+          <div className="space-y-6 animate-in fade-in duration-200">
             <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-850/60 p-4 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200/80 dark:border-zinc-700/80 pb-3">
                 <div className="flex items-center gap-2.5">
@@ -801,8 +807,8 @@ export function TransitFourTabsHub() {
           </div>
         )}
 
-        {/* TAB 3: FLIGHTS & AIRPORTS */}
-        {activeTab === "flight" && (
+        {/* TAB 5: FLIGHTS & AIRPORTS */}
+        {activeTab === "plane" && (
           <div className="space-y-4 animate-in fade-in duration-200">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-1">
@@ -850,71 +856,6 @@ export function TransitFourTabsHub() {
                 <span>ফ্লাইট শিডিউল ও লাইভ FIDS বোর্ড দেখুন</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </Link>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 4: PASSPORT, BRTA & NID CIVIC CHECKLIST */}
-        {activeTab === "civic_fees" && (
-          <div className="space-y-4 animate-in fade-in duration-200">
-            <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-3.5 flex items-center gap-2.5 text-xs text-emerald-900 dark:text-emerald-200">
-              <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
-              <p>
-                <strong>📋 দালালমুক্ত সরকারি সেবার গাইড:</strong> পাসপোর্ট, এনআইডি বা ড্রাইভিং লাইসেন্স করতে কোনো দালালকে টাকা দেবেন না। নিচে প্রয়োজনীয় কাগজপত্রের তালিকা দেওয়া হলো।
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              {CITIZEN_CHECKLIST_DATA.map((item) => {
-                const isExpanded = expandedChecklistId === item.id;
-                return (
-                  <div
-                    key={item.id}
-                    className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-850 p-4 transition-all"
-                  >
-                    <button
-                      onClick={() => setExpandedChecklistId(isExpanded ? null : item.id)}
-                      className="w-full flex items-center justify-between gap-3 text-left font-bold text-xs sm:text-sm text-zinc-900 dark:text-white cursor-pointer"
-                    >
-                      <div className="flex items-center gap-2">
-                        <FileText className="h-4 w-4 text-emerald-600 shrink-0" />
-                        <span>{item.serviceTitleBn}</span>
-                        <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded-md">
-                          ফি: {item.officialFeeBn}
-                        </span>
-                      </div>
-                      {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                    </button>
-
-                    {isExpanded && (
-                      <div className="mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2.5 text-xs text-zinc-600 dark:text-zinc-300 animate-in fade-in duration-150">
-                        <p className="font-black text-zinc-800 dark:text-zinc-200">প্রয়োজনীয় কাগজপত্র:</p>
-                        <ul className="space-y-1 list-disc pl-4 text-[11px]">
-                          {item.requiredDocumentsBn.map((doc, i) => (
-                            <li key={i}>{doc}</li>
-                          ))}
-                        </ul>
-
-                        <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-[11px] text-amber-900 dark:text-amber-200">
-                          <strong>💡 পরামর্শ:</strong> {item.tipsBn}
-                        </div>
-
-                        <div className="pt-1 flex items-center justify-end">
-                          <a
-                            href={item.officialPortalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:underline"
-                          >
-                            <span>সরকারি অফিশিয়াল পোর্টালে যান</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
             </div>
           </div>
         )}
