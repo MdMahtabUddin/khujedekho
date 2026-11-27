@@ -1092,8 +1092,8 @@ export default function HomePage() {
             </div>
 
             {isSectionEnabled("quickToolsStrip") && (
-              <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center gap-2 overflow-x-auto scrollbar-none text-xs">
-                <span className="font-bold text-[11px] text-zinc-400 dark:text-zinc-500 shrink-0 pl-1">
+              <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-bold text-[11px] text-zinc-400 dark:text-zinc-500 shrink-0 px-1">
                   {lang === "en" ? "Quick Access:" : "দ্রুত এক্সেস:"}
                 </span>
                 {[
