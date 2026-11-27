@@ -8,6 +8,7 @@ import {
   GOVT_HOSPITAL_BED_CHARGES,
   GOVT_FREE_HEALTH_BENEFITS,
 } from "@/lib/healthHubData";
+import { nationalSpecializedHospitals } from "@/lib/nationalHospitalsData";
 import { AmbulanceDispatchSection } from "@/components/AmbulanceDispatchSection";
 import {
   Activity,
@@ -25,11 +26,12 @@ import {
   Syringe,
 } from "lucide-react";
 
-type HealthHubTab = "dghs" | "ambulance" | "tests" | "beds" | "vaccines" | "benefits";
+type HealthHubTab = "dghs" | "hospitals" | "ambulance" | "tests" | "beds" | "vaccines" | "benefits";
 
 export default function UnifiedHealthHub() {
   const [activeTab, setActiveTab] = useState<HealthHubTab>("dghs");
   const [testSearch, setTestSearch] = useState("");
+  const [hospitalSearch, setHospitalSearch] = useState("");
   const [telemetry, setTelemetry] = useState<any>(null);
 
   useEffect(() => {
@@ -56,6 +58,18 @@ export default function UnifiedHealthHub() {
     );
   }, [testSearch]);
 
+  const filteredHospitals = useMemo(() => {
+    const q = hospitalSearch.trim().toLowerCase();
+    if (!q) return nationalSpecializedHospitals;
+    return nationalSpecializedHospitals.filter(
+      (h) =>
+        h.nameBn.toLowerCase().includes(q) ||
+        h.districtBn.toLowerCase().includes(q) ||
+        h.divisionBn.toLowerCase().includes(q) ||
+        h.specialtyBn.toLowerCase().includes(q)
+    );
+  }, [hospitalSearch]);
+
   const dghs = telemetry?.dghs;
   const opd = telemetry?.opd;
 
@@ -65,6 +79,7 @@ export default function UnifiedHealthHub() {
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
     { id: "dghs", label: "DGHS সিস্টেমস", icon: Activity },
+    { id: "hospitals", label: `হাসপাতাল তালিকা (${nationalSpecializedHospitals.length}+)`, icon: Hospital },
     { id: "ambulance", label: "অ্যাম্বুলেন্স ও জরুরি", icon: Siren },
     { id: "tests", label: "মেডিকেল টেস্ট ফি", icon: Stethoscope },
     { id: "beds", label: "বেড ও আইসিইউ", icon: BedDouble },
@@ -172,13 +187,20 @@ export default function UnifiedHealthHub() {
                 <p className="text-[11px] text-zinc-500">ট্রায়াজ, ট্রমা, বার্ন ও কার্ডিয়াক</p>
               </div>
 
-              <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 p-4 space-y-1">
-                <span className="text-[11px] font-semibold text-zinc-500">তালিকাভুক্ত হাসপাতাল</span>
+              <button
+                type="button"
+                onClick={() => setActiveTab("hospitals")}
+                className="text-left rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 hover:border-rose-400 dark:hover:border-rose-600 p-4 space-y-1 transition-all cursor-pointer group"
+              >
+                <span className="text-[11px] font-semibold text-zinc-500 flex items-center justify-between">
+                  <span>তালিকাভুক্ত হাসপাতাল</span>
+                  <span className="text-[10px] font-bold text-rose-600 group-hover:underline">দেখুন →</span>
+                </span>
                 <div className="text-base font-black text-zinc-900 dark:text-white tabular-nums">
-                  {dghs?.trackedFacilitiesCount || 39}+ টি
+                  {dghs?.trackedFacilitiesCount || nationalSpecializedHospitals.length}+ টি
                 </div>
                 <p className="text-[11px] text-zinc-500">মেডিকেল কলেজ ও জেলা সদর</p>
-              </div>
+              </button>
 
               <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 p-4 space-y-1">
                 <span className="text-[11px] font-semibold text-zinc-500">ডেঙ্গু ও নিয়ন্ত্রণ কক্ষ</span>
@@ -218,7 +240,71 @@ export default function UnifiedHealthHub() {
           </div>
         )}
 
-        {/* 2. AMBULANCE & EMERGENCY */}
+        {/* 2. HOSPITALS LIST (59+ Medical Colleges & District Hospitals) */}
+        {activeTab === "hospitals" && (
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="relative w-full sm:w-80">
+                <Search className="h-4 w-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={hospitalSearch}
+                  onChange={(e) => setHospitalSearch(e.target.value)}
+                  placeholder="হাসপাতাল, জেলা বা বিভাগ খুঁজুন..."
+                  className="w-full pl-10 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"
+                />
+              </div>
+              <div className="flex items-center gap-3 text-xs">
+                <span className="text-zinc-500 font-medium">
+                  মোট {filteredHospitals.length}টি হাসপাতাল
+                </span>
+                <Link href="/hospitals" className="font-bold text-rose-600 hover:underline">
+                  পূর্ণাঙ্গ ডিরেক্টরি →
+                </Link>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800 max-h-96 overflow-y-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-zinc-50 dark:bg-zinc-800/70 text-[11px] font-bold text-zinc-500 border-b border-zinc-200/80 dark:border-zinc-800 sticky top-0">
+                  <tr>
+                    <th className="px-4 py-3">হাসপাতালের নাম</th>
+                    <th className="px-4 py-3">জেলা ও বিভাগ</th>
+                    <th className="px-4 py-3">ওপিডি ফি</th>
+                    <th className="px-4 py-3 text-right">জরুরি কল</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  {filteredHospitals.map((h) => (
+                    <tr key={h.id} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
+                      <td className="px-4 py-3">
+                        <div className="font-bold text-zinc-900 dark:text-white">{h.nameBn}</div>
+                        <div className="text-[11px] text-zinc-500">{h.specialtyBn}</div>
+                      </td>
+                      <td className="px-4 py-3 text-zinc-600 dark:text-zinc-300 whitespace-nowrap">
+                        {h.districtBn} • {h.divisionBn}
+                      </td>
+                      <td className="px-4 py-3 font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                        ৳ {h.opdTicketFee}
+                      </td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                        <a
+                          href={`tel:${h.emergencyPhone}`}
+                          className="inline-flex items-center gap-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 px-2.5 py-1 font-bold hover:bg-rose-600 hover:text-white transition-colors"
+                        >
+                          <PhoneCall className="h-3 w-3" />
+                          <span>{h.emergencyPhone}</span>
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* 3. AMBULANCE & EMERGENCY */}
         {activeTab === "ambulance" && (
           <div className="-m-2">
             <AmbulanceDispatchSection />
