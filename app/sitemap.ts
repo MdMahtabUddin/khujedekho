@@ -160,10 +160,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     })),
     {
-      url: `${baseUrl}/bd-apis`,
+      url: `${baseUrl}/bppa-tenders`,
       lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
+      changeFrequency: "daily",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/search`,

@@ -1125,10 +1125,10 @@ export default function HomePage() {
                   <span>⚡ বিদ্যুৎ ও লোডশেডিং</span>
                 </Link>
                 <Link
-                  href="/bd-apis"
-                  className="inline-flex items-center gap-1 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 border border-sky-300/80 dark:border-sky-800 px-2.5 py-1 font-black text-sky-900 dark:text-sky-200 transition-all shadow-2xs hover:-translate-y-0.5"
+                  href="/bppa-tenders"
+                  className="inline-flex items-center gap-1 rounded-xl bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/60 border border-violet-300/80 dark:border-violet-800 px-2.5 py-1 font-black text-violet-900 dark:text-violet-200 transition-all shadow-2xs hover:-translate-y-0.5"
                 >
-                  <span>📡 ওপেন ডেটা (DGHS/AQI/BPPA)</span>
+                  <span>📑 সরকারি টেন্ডার (BPPA)</span>
                 </Link>
                 <Link
                   href="/gas-water"

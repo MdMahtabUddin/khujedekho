@@ -194,7 +194,7 @@ export function Footer() {
                 { label: "পাসপোর্ট, এনআইডি ও সরকারি ফি", href: "/gov-services-citizen_fees", icon: ShieldCheck },
                 { label: "অনলাইন জিডি ও পুলিশ সেবা", href: "/police-services", icon: ShieldAlert },
                 { label: "সরকারি ছুটির ক্যালেন্ডার", href: "/holidays", icon: CalendarDays },
-                { label: "লাইভ ওপেন ডেটা ও API হাব", href: "/bd-apis", icon: ShieldCheck },
+                { label: "সরকারি টেন্ডার (BPPA / e-GP)", href: "/bppa-tenders", icon: ShieldCheck },
               ].map((item) => {
                 const Icon = item.icon;
                 return (

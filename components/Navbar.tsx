@@ -559,14 +559,14 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/bd-apis"
+                          href="/bppa-tenders"
                           onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
+                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-violet-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-violet-700 transition-colors"
                         >
-                          <Sparkles className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <FileText className="h-4 w-4 text-violet-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "লাইভ ওপেন ডেটা ও API হাব" : "Live Open Data & API Hub"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "DGHS, FFWC, BBS ও BPPA টেন্ডার" : "DGHS, FFWC, BBS & BPPA"}</span>
+                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "সরকারি টেন্ডার (BPPA / e-GP)" : "Govt Tenders (BPPA / e-GP)"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "লাইভ দরপত্র, গেজেট ও বিজ্ঞপ্তি" : "Live Circulars & e-GP Tenders"}</span>
                           </div>
                         </Link>
                       </li>
