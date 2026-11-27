@@ -80,16 +80,20 @@ export async function GET() {
           };
         }
 
-        const mapMover = (item: any, idx: number) => ({
-          id: `live-${item.code}-${idx}`,
-          ticker: item.code,
-          nameBn: item.code,
-          ltp: Number(item.ltp || 0),
-          changePrice: Number(((Number(item.ltp || 0) - Number(item.open || item.ltp || 0))).toFixed(2)),
-          changePercent: Number(Number(item.percent || 0).toFixed(2)),
-          volume: Number(item.volume || 0),
-          valueCrore: Number(((Number(item.value || 0)) / 10).toFixed(2)),
-        });
+        const mapMover = (item: any, idx: number) => {
+          const closePrice = Number(item.ltp || 0);
+          const openPrice = Number(item.open || closePrice);
+          return {
+            id: `live-${item.code}-${idx}`,
+            ticker: item.code,
+            nameBn: item.code,
+            closePrice,
+            changePrice: Number((closePrice - openPrice).toFixed(2)),
+            changePercent: Number(Number(item.percent || 0).toFixed(2)),
+            volumeShares: item.volume ? Number(item.volume).toLocaleString("en-US") : "—",
+            turnoverCrore: item.value ? Number((Number(item.value) / 10).toFixed(2)) : 0,
+          };
+        };
 
         if (Array.isArray(m.movers?.gainers) && m.movers.gainers.length > 0) {
           topGainers = m.movers.gainers.slice(0, 8).map(mapMover);

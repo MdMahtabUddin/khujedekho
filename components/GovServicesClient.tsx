@@ -3793,10 +3793,10 @@ ${gdApplicantName || "[আপনার নাম]"}
                           </span>
                         </td>
                         <td className="py-3.5 px-4 font-mono font-black text-right text-zinc-900 dark:text-white text-sm">
-                          ৳ {stock.closePrice.toFixed(2)}
+                          ৳ {Number(stock.closePrice ?? stock.ltp ?? 0).toFixed(2)}
                         </td>
                         <td className={`py-3.5 px-4 font-mono font-bold text-right ${isPositive ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
-                          {isPositive ? `+${stock.changePrice.toFixed(2)}` : stock.changePrice.toFixed(2)}
+                          {isPositive ? `+${Number(stock.changePrice ?? 0).toFixed(2)}` : Number(stock.changePrice ?? 0).toFixed(2)}
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           <span
@@ -3806,14 +3806,14 @@ ${gdApplicantName || "[আপনার নাম]"}
                                 : "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
                             }`}
                           >
-                            {isPositive ? "+" : ""}{stock.changePercent}%
+                            {isPositive ? "+" : ""}{Number(stock.changePercent ?? 0).toFixed(2)}%
                           </span>
                         </td>
                         <td className="py-3.5 px-4 font-mono text-right text-zinc-500">
-                          {stock.volumeShares}
+                          {stock.volumeShares ?? stock.volume ?? "—"}
                         </td>
                         <td className="py-3.5 px-4 font-mono font-bold text-right text-zinc-900 dark:text-zinc-200">
-                          ৳ {stock.turnoverCrore} কোটি
+                          ৳ {stock.turnoverCrore ?? stock.valueCrore ?? "0.00"} কোটি
                         </td>
                       </tr>
                     );
