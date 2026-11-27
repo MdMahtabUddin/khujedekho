@@ -1171,9 +1171,8 @@ export default function HomePage() {
 
             {/* Tab 3: Health & Emergency */}
             {activeHomeTab === "health" && (
-              <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 space-y-6">
+              <div className="animate-in fade-in slide-in-from-bottom-2 duration-200">
                 <UnifiedHealthHub />
-                <AmbulanceDispatchSection />
               </div>
             )}
 
