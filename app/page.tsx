@@ -1019,15 +1019,7 @@ export default function HomePage() {
     <div className={`flex flex-col transition-colors duration-500 ${
       isNightMode ? "bg-zinc-950 text-zinc-100" : ""
     }`}>
-      {/* 1. NATIONAL EMERGENCY & TOLL-FREE HELPLINE SCROLLING ALERT TICKER */}
-      {isSectionEnabled("alertTicker") && (
-        <DhakaLiveAlertTicker
-          isNightMode={isNightMode}
-          onToggleNightMode={(active) => setIsNightMode(active)}
-        />
-      )}
-
-      {/* 2. CLEAN HERO SECTION & SMART SEARCH */}
+      {/* 1. CLEAN HERO SECTION & SMART SEARCH */}
       {isSectionEnabled("heroSearch") && (
         <AnimatedHero stats={{ ...stats, total: displayTotal, openNow: openNowCount }} />
       )}
@@ -1097,6 +1089,7 @@ export default function HomePage() {
                   {lang === "en" ? "Quick Access:" : "দ্রুত এক্সেস:"}
                 </span>
                 {[
+                  { href: "/emergency-helpline", bn: "জরুরি হেল্পলাইন (৯৯৯)", en: "Emergency Helpline" },
                   { href: "/gold", bn: "স্বর্ণের দাম (BAJUS)", en: "Gold Rate" },
                   { href: "/forex", bn: "ডলার ও রেমিট্যান্স", en: "Forex & Remittance" },
                   { href: "/fuel-cng", bn: "জ্বালানি ও এলপিজি", en: "Fuel & LPG" },
