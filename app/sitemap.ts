@@ -94,6 +94,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.92,
     },
     {
+      url: `${baseUrl}/emergency-helpline`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.97,
+    },
+    {
       url: `${baseUrl}/blood`,
       lastModified: now,
       changeFrequency: "weekly",

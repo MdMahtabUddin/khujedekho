@@ -386,10 +386,10 @@ export function DhakaLiveAlertTicker({
   }, [tickerMode, activeIndex, effectiveHeadlines.length]);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || tickerMode === "helpline") return;
     const timer = setInterval(stepForward, 4200);
     return () => clearInterval(timer);
-  }, [isPaused, stepForward]);
+  }, [isPaused, tickerMode, stepForward]);
 
   const currentHelpline =
     ALL_14_HELPLINES[activeIndex % ALL_14_HELPLINES.length] || ALL_14_HELPLINES[0];
@@ -462,7 +462,7 @@ export function DhakaLiveAlertTicker({
         <div className="flex items-center gap-1.5 shrink-0">
           {tickerMode === "helpline" ? (
             <Link
-              href="/ambulance"
+              href="/emergency-helpline"
               className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-950/90 via-yellow-950/80 to-zinc-950/90 border border-amber-500/40 px-2.5 py-1 text-[11px] font-black text-amber-200 hover:bg-amber-900/90 transition-all cursor-pointer shadow-xs select-none"
               title="জাতীয় জরুরি সেবা ও টোল-ফ্রি হেল্পলাইন ডিরেক্টরি দেখুন"
             >
@@ -491,43 +491,35 @@ export function DhakaLiveAlertTicker({
           )}
         </div>
 
-        {/* Center: Dynamic Alternating Content Area (Helplines OR Aj Saradin News Headlines) */}
-        <div className="relative overflow-hidden flex-1 min-w-0 h-6 flex items-center">
+        {/* Center: Static Emergency Helpline Quick Bar OR Aj Saradin News Headlines */}
+        <div className="relative overflow-hidden flex-1 min-w-0 h-7 flex items-center">
           {tickerMode === "helpline" ? (
-            ALL_14_HELPLINES.map((item, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <div
-                  key={item.id}
-                  className={`absolute inset-0 flex items-center gap-2 transition-all duration-700 ease-in-out ${
-                    isActive
-                      ? "opacity-100 blur-0 translate-y-0 pointer-events-auto"
-                      : "opacity-0 blur-[2px] -translate-y-1 pointer-events-none"
-                  }`}
-                  aria-hidden={!isActive}
-                >
-                  {/* Dial Number Pill */}
+            <div className="flex items-center justify-between gap-2 w-full overflow-x-auto scrollbar-none">
+              <div className="flex items-center gap-1.5 shrink-0">
+                {ALL_14_HELPLINES.slice(0, 5).map((item) => (
                   <a
+                    key={item.id}
                     href={`tel:${item.shortCode.replace(/-/g, "")}`}
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-xs shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer ${item.colorScheme.codeBg}`}
-                    title={`${item.nameBn} ডায়াল করুন: ${item.shortCode}`}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-black text-[11px] shadow-xs transition-transform active:scale-95 shrink-0 cursor-pointer ${item.colorScheme.codeBg}`}
+                    title={`${item.nameBn}: ${item.whyCallBn}`}
                   >
                     <Phone className="h-2.5 w-2.5 fill-current" />
-                    <span className="font-mono tracking-wider">{item.shortCode}</span>
+                    <span className="font-mono">{item.shortCode}</span>
+                    <span className="hidden md:inline font-bold opacity-95 text-[10px]">
+                      • {item.badgeBn.replace(/^[^\u0980-\u09FFa-zA-Z0-9]+/, "").trim()}
+                    </span>
                   </a>
+                ))}
+              </div>
 
-                  {/* Single-Line Message: Service Name + Why Call */}
-                  <div className="min-w-0 flex-1 flex items-center gap-1.5 truncate">
-                    <span className="font-black text-white text-xs sm:text-[13px] shrink-0 whitespace-nowrap">
-                      {item.nameBn}:
-                    </span>
-                    <span className="text-zinc-100 text-xs sm:text-[12.5px] truncate font-medium whitespace-nowrap">
-                      {item.whyCallBn}
-                    </span>
-                  </div>
-                </div>
-              );
-            })
+              <Link
+                href="/emergency-helpline"
+                className="inline-flex items-center gap-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-0.5 text-[11px] font-bold text-amber-200 hover:text-white transition-colors shrink-0 whitespace-nowrap"
+              >
+                <span>সকল জরুরি নম্বর দেখুন</span>
+                <ChevronRight className="h-3 w-3" />
+              </Link>
+            </div>
           ) : (
             effectiveHeadlines.map((news, index) => {
               const isActive = index === activeIndex;
