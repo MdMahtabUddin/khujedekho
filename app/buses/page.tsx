@@ -579,105 +579,102 @@ export default function BusRoutesPage() {
       </header>
 
       <div className="px-4 sm:px-6 lg:px-8 space-y-6">
-      {/* 4. PRIMARY NAVIGATION TABS (BDTICKETS, LIVE TRACKING, TOLLS, TERMINALS) */}
-      <div className="mx-auto max-w-7xl flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 gap-3 overflow-x-auto scrollbar-none">
-        <div className="flex items-center gap-1.5">
+      {/* 4. PRIMARY NAVIGATION TABS (CLEAN INTERNATIONAL SEGMENTED TABS) */}
+      <div className="mx-auto max-w-7xl">
+        <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1.5 shadow-xs">
           <button
             onClick={() => setActiveTab("bdtickets")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "bdtickets"
-                ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-600/30 ring-2 ring-emerald-500/30"
-                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             }`}
           >
-            <Bus className="h-3.5 w-3.5 text-emerald-300" />
+            <Bus className="h-3.5 w-3.5 shrink-0" />
             <span>
               {lang === "bn"
-                ? "🚌 আন্তঃজেলা এক্সপ্রেস বাস ও লাইভ শিডিউল (৩,৭৮০+ ট্রিপ ও ১২৮ রুট)"
-                : "🚌 Intercity Express Buses & Live Schedules (3,780+ Trips)"}
-            </span>
-            <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] px-1.5 py-0.2 font-mono">
-              লাইভ সহজ + ১২৮ রুট
+                ? "আন্তঃজেলা বাস ও শিডিউল (১২৮ রুট)"
+                : "Intercity Buses (128 Routes)"}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab("dhaka_local")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "dhaka_local"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/20"
-                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             }`}
           >
-            <Bus className="h-3.5 w-3.5 text-sky-200" />
+            <Bus className="h-3.5 w-3.5 shrink-0" />
             <span>
               {lang === "bn"
-                ? "🚌 ঢাকা লোকাল বাস রুট ও বিআরটিএ ভাড়া (১২৫+ বাস)"
-                : "🚌 Dhaka City Local Buses (125+)"}
+                ? "ঢাকা লোকাল বাস ও ভাড়া (১২৫+)"
+                : "Dhaka Local Buses (125+)"}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab("all_districts")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "all_districts"
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
-                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             }`}
           >
-            <MapPin className="h-3.5 w-3.5 text-indigo-300" />
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
             <span>
               {lang === "bn"
-                ? "📍 ৬৪ জেলার শীর্ষ ৩ বাস ডিরেক্টরি"
-                : "📍 64 Districts Top 3 Buses"}
+                ? "৬৪ জেলার শীর্ষ বাস"
+                : "64 Districts Top Buses"}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab("travel_places")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "travel_places"
-                ? "bg-rose-600 text-white shadow-md shadow-rose-600/20"
-                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             }`}
           >
-            <Compass className="h-3.5 w-3.5 text-rose-300" />
+            <Compass className="h-3.5 w-3.5 shrink-0" />
             <span>
               {lang === "bn"
-                ? "🏖️ ভ্রমণ স্থানের সেরা বাস (৮ গন্তব্য)"
-                : "🏖️ Tourist Places Buses (Top 8)"}
+                ? "ভ্রমণ স্পট বাস (৮ গন্তব্য)"
+                : "Tourist Buses (Top 8)"}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab("tolls")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "tolls"
-                ? "bg-amber-600 text-white shadow-md shadow-amber-600/20"
-                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             }`}
           >
-            <Coins className="h-3.5 w-3.5 text-amber-300" />
+            <Coins className="h-3.5 w-3.5 shrink-0" />
             <span>
               {lang === "bn"
                 ? "সেতু ও এক্সপ্রেসওয়ে টোল"
-                : "Bridge & Expressway Tolls"}
+                : "Bridge Tolls"}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab("terminals_fares")}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "terminals_fares"
-                ? "bg-teal-700 text-white shadow-md shadow-teal-700/20"
-                : "bg-white text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             }`}
           >
-            <Building className="h-3.5 w-3.5" />
+            <Building className="h-3.5 w-3.5 shrink-0" />
             <span>
               {lang === "bn"
-                ? "বাস টার্মিনাল ও বিআরটিএ চার্ট"
-                : "Terminals & BRTA Fares"}
+                ? "টার্মিনাল ও বিআরটিএ চার্ট"
+                : "Terminals & BRTA"}
             </span>
           </button>
         </div>

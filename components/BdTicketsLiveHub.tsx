@@ -457,82 +457,70 @@ export function BdTicketsLiveHub() {
   return (
     <div className="space-y-6">
       {/* ========================================================================= */}
-      {/* 1. EXECUTIVE HEADER & MERGED TELEMETRY SUMMARY                            */}
+      {/* 1. CLEAN INTERNATIONAL SUMMARY HEADER                                     */}
       {/* ========================================================================= */}
-      <div className="rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/40 via-zinc-900 to-zinc-950 p-5 sm:p-7 shadow-xl relative overflow-hidden">
-        {/* Ambient Glow */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-5">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 text-xs font-black text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>আন্তঃজেলা লাইভ বাস ট্র্যাকিং • ৩,৭৮০+ লাইভ ট্রিপ ও ১২৮+ রুট</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white mt-2.5 flex items-center gap-2">
-              <Bus className="h-6 w-6 text-emerald-400" />
-              <span>আন্তঃজেলা এক্সপ্রেস বাস রুট, সময়সূচি ও ফেয়ার ডিরেক্টরি</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 px-3 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span>আন্তঃজেলা লাইভ বাস ট্র্যাকিং • ৩,৭৮০+ ট্রিপ ও ১২৮+ রুট</span>
+            </span>
+            <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-2 flex items-center gap-2">
+              <Bus className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+              <span>আন্তঃজেলা এক্সপ্রেস বাস রুট, সময়সূচি ও ভাড়া</span>
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-300 mt-1 max-w-2xl leading-relaxed">
-              বাংলাদেশের শীর্ষ ৮৩টি আন্তঃজেলা বাস কোম্পানির ৩,৭৮০+ লাইভ বাস ট্রিপ, দূরত্বের হিসাব, সর্বনিম্ন ভাড়া, এসি ও স্লিপার রেট এবং সার্বক্ষণিক ছাড়ার সময়সূচি। যেকোনো অপারেটরের নামের ওপর ক্লিক করে সময়সূচি দেখুন।
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 max-w-2xl leading-relaxed">
+              বাংলাদেশের শীর্ষ ৮৩+ আন্তঃজেলা বাস কোম্পানির লাইভ বাস ট্রিপ, সর্বনিম্ন ভাড়া, এসি/স্লিপার রেট ও ছাড়ার সময়সূচি।
             </p>
           </div>
 
-          {/* Quick Actions */}
-          <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-            <button
-              type="button"
-              onClick={fetchLiveTelemetry}
-              disabled={isSyncing}
-              className="inline-flex items-center gap-2 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-4 py-2.5 text-xs font-bold text-zinc-100 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 text-emerald-400 ${isSyncing ? "animate-spin" : ""}`} />
-              <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "রিয়েল-টাইম সিঙ্ক"}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={fetchLiveTelemetry}
+            disabled={isSyncing}
+            className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 border border-zinc-200/80 dark:border-zinc-700 px-3.5 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 ${isSyncing ? "animate-spin" : ""}`} />
+            <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "রিয়েল-টাইম সিঙ্ক"}</span>
+          </button>
         </div>
 
-        {/* 4 Merged Telemetry Metrics */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-zinc-800/80">
-          <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5">
-            <span className="text-[11px] font-bold text-zinc-400">মোট লাইভ বাস ট্রিপ</span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-black text-white font-mono">
+        {/* 4 Clean Summary Metrics */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+          <div className="rounded-xl bg-zinc-50/80 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 p-3.5">
+            <span className="text-[11px] font-bold text-zinc-500">মোট লাইভ ট্রিপ</span>
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-xl font-black text-zinc-900 dark:text-white font-mono">
                 {toBnDigit(SHOHOZ_STATS.totalTrips || 3787)}
               </span>
-              <span className="text-xs text-emerald-400 font-bold">টি চলমান ট্রিপ</span>
+              <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold">টি ট্রিপ</span>
             </div>
-            <p className="text-[10px] text-zinc-500 mt-0.5">আন্তঃজেলা এক্সপ্রেস শিডিউল</p>
           </div>
 
-          <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5">
-            <span className="text-[11px] font-bold text-zinc-400">অনুমোদিত বাস অপারেটর</span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-black text-white font-mono">
-                {toBnDigit(SHOHOZ_OPERATORS.length || 83)}
-              </span>
-              <span className="text-xs text-sky-400 font-bold">টি কোম্পানি</span>
-            </div>
-            <p className="text-[10px] text-zinc-500 mt-0.5">হানিফ, গ্রীন লাইন, শ্যামলী, সোহাগ, সৌদিয়া</p>
-          </div>
-
-          <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5">
-            <span className="text-[11px] font-bold text-zinc-400">ট্র্যাককৃত আন্তঃজেলা রুট</span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-black text-white font-mono">{toBnDigit(routes.length)}</span>
-              <span className="text-xs text-amber-400 font-bold">টি রুট</span>
-            </div>
-            <p className="text-[10px] text-zinc-500 mt-0.5">ঢাকা ও দেশের ৩৮টি গুরুত্বপূর্ণ জেলা</p>
-          </div>
-
-          <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5">
-            <span className="text-[11px] font-bold text-zinc-400">টিকিট ফেয়ার রেঞ্জ</span>
+          <div className="rounded-xl bg-zinc-50/80 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 p-3.5">
+            <span className="text-[11px] font-bold text-zinc-500">বাস অপারেটর</span>
             <div className="flex items-baseline gap-1.5 mt-1">
-              <span className="text-xl sm:text-2xl font-black text-emerald-400 font-mono">৳২২০</span>
-              <span className="text-xs text-zinc-400">থেকে</span>
-              <span className="text-xl sm:text-2xl font-black text-emerald-400 font-mono">৳২,৭০০</span>
+              <span className="text-xl font-black text-zinc-900 dark:text-white font-mono">
+                {toBnDigit(mergedOperators.length)}
+              </span>
+              <span className="text-xs text-sky-600 dark:text-sky-400 font-bold">টি কোম্পানি</span>
             </div>
-            <p className="text-[10px] text-zinc-500 mt-0.5">নন-এসি ইকোনমি থেকে লাক্সারি স্লিপার</p>
+          </div>
+
+          <div className="rounded-xl bg-zinc-50/80 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 p-3.5">
+            <span className="text-[11px] font-bold text-zinc-500">আন্তঃজেলা রুট</span>
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-xl font-black text-zinc-900 dark:text-white font-mono">{toBnDigit(routes.length)}</span>
+              <span className="text-xs text-amber-600 dark:text-amber-400 font-bold">টি রুট</span>
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-zinc-50/80 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 p-3.5">
+            <span className="text-[11px] font-bold text-zinc-500">টিকিট ফেয়ার রেঞ্জ</span>
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-400 font-mono">৳২২০ – ৳২,৭০০</span>
+            </div>
           </div>
         </div>
       </div>
