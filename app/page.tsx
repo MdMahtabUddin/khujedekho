@@ -832,12 +832,12 @@ export default function HomePage() {
   const displayTotal = stats.total > 0 ? stats.total : POPULAR_FALLBACK_LISTINGS.length;
 
   const ALL_HOME_TABS = [
-    { id: "transit", labelBn: "যাতায়াত ও ট্রানজিট", labelEn: "Transit", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", badgeEn: "Live", key: "tabTransit" as const },
-    { id: "markets", labelBn: "মার্কেট শিডিউল", labelEn: "Markets", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", badgeEn: "Today", key: "tabMarkets" as const },
-    { id: "health", labelBn: "জরুরি স্বাস্থ্য", labelEn: "Health", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", badgeEn: "24/7", key: "tabHealth" as const },
-    { id: "directory", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "৬৪ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, badgeEn: `${displayTotal}+`, key: "tabDirectory" as const },
-    { id: "bajaar", labelBn: "কাঁচাবাজার", labelEn: "Bajaar", descBn: "কারওয়ান বাজার ও টিসিবি দৈনিক লাইভ দরদাম", badge: "লাইভ", badgeEn: "Live", key: "tabBajaar" as const },
-    { id: "jobs", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬+", badgeEn: "16+", key: "tabGovJobs" as const },
+    { id: "transit", href: "/transit", labelBn: "যাতায়াত ও ট্রানজিট", labelEn: "Transit", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", badgeEn: "Live", key: "tabTransit" as const },
+    { id: "markets", href: "/market-holidays", labelBn: "মার্কেট শিডিউল", labelEn: "Markets", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", badgeEn: "Today", key: "tabMarkets" as const },
+    { id: "health", href: "/health_info", labelBn: "জরুরি স্বাস্থ্য", labelEn: "Health", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", badgeEn: "24/7", key: "tabHealth" as const },
+    { id: "directory", href: "/search", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "৬৪ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, badgeEn: `${displayTotal}+`, key: "tabDirectory" as const },
+    { id: "bajaar", href: "/bajaar", labelBn: "কাঁচাবাজার", labelEn: "Bajaar", descBn: "কারওয়ান বাজার ও টিসিবি দৈনিক লাইভ দরদাম", badge: "লাইভ", badgeEn: "Live", key: "tabBajaar" as const },
+    { id: "jobs", href: "/gov-services-jobs", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬+", badgeEn: "16+", key: "tabGovJobs" as const },
   ];
 
   const availableHomeTabs = ALL_HOME_TABS.filter((t) => isSectionEnabled(t.key));
@@ -1052,8 +1052,8 @@ export default function HomePage() {
                         );
                         return;
                       }
-                      if (tab.id === "health") {
-                        router.push("/health_info");
+                      if (tab.href) {
+                        router.push(tab.href);
                         return;
                       }
                       setActiveHomeTab(tab.id as any);
@@ -1113,6 +1113,104 @@ export default function HomePage() {
                 ))}
               </div>
             )}
+          </div>
+
+          {/* Organized 4-Category Essential Civic Services Directory */}
+          <div className="mb-6 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm sm:text-base font-extrabold text-zinc-900 dark:text-white">
+                  {lang === "en" ? "All Civic Services & Smart Tools" : "সকল প্রয়োজনীয় নাগরিক সেবা ও স্মার্ট টুলস"}
+                </h2>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {lang === "en" ? "Organized by category for instant access across 64 districts" : "৬৪ জেলার জরুরি ও দৈনন্দিন সকল সেবা ক্যাটাগরি অনুযায়ী সাজানো"}
+                </p>
+              </div>
+              <Link
+                href="/gov-services-smart_tools"
+                className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
+              >
+                <span>{lang === "en" ? "Smart Calculators" : "স্মার্ট ক্যালকুলেটর"}</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                {
+                  titleBn: "যাতায়াত ও রুট",
+                  titleEn: "Transit & Routes",
+                  accent: "text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/50 border-sky-200/70 dark:border-sky-800/60",
+                  links: [
+                    { href: "/metro", bn: "মেট্রোরেল MRT-6", en: "Metro Rail" },
+                    { href: "/buses", bn: "ঢাকা বাস রুট", en: "Bus Routes" },
+                    { href: "/trains", bn: "আন্তঃনগর ট্রেন", en: "Trains" },
+                    { href: "/launches", bn: "সদরঘাট লঞ্চ", en: "Launches" },
+                    { href: "/flights", bn: "বিমান ও FIDS", en: "Flights" },
+                    { href: "/tolls", bn: "পদ্মা সেতু ও টোল", en: "Bridge Tolls" },
+                  ],
+                },
+                {
+                  titleBn: "জরুরি ও স্বাস্থ্য",
+                  titleEn: "Emergency & Health",
+                  accent: "text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border-rose-200/70 dark:border-rose-800/60",
+                  links: [
+                    { href: "/emergency-helpline", bn: "জাতীয় হেল্পলাইন (৯৯৯)", en: "999 Helplines" },
+                    { href: "/hospitals", bn: "৬৪ জেলা হাসপাতাল", en: "Hospitals" },
+                    { href: "/ambulance", bn: "২৪/৭ অ্যাম্বুলেন্স", en: "Ambulance" },
+                    { href: "/blood", bn: "রক্তদান ও ব্লাড ব্যাংক", en: "Blood Bank" },
+                    { href: "/health_info", bn: "টিকা ও স্বাস্থ্য তথ্য", en: "Health & EPI" },
+                    { href: "/police-services", bn: "থানা ও জিডি সেবা", en: "Police & GD" },
+                  ],
+                },
+                {
+                  titleBn: "বাজার, স্বর্ণ ও রেট",
+                  titleEn: "Market & Rates",
+                  accent: "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border-amber-200/70 dark:border-amber-800/60",
+                  links: [
+                    { href: "/bajaar", bn: "আজকের কাঁচাবাজার", en: "Kitchen Market" },
+                    { href: "/gold", bn: "BAJUS স্বর্ণের দাম", en: "Gold Rate" },
+                    { href: "/forex", bn: "ডলার ও রেমিট্যান্স", en: "Forex Rate" },
+                    { href: "/tcb-trucks", bn: "টিসিবি ট্রাক সেল", en: "TCB Trucks" },
+                    { href: "/market-holidays", bn: "মার্কেট ছুটির দিন", en: "Market Off-Day" },
+                    { href: "/fuel-cng", bn: "জ্বালানি ও এলপিজি", en: "Fuel & LPG" },
+                  ],
+                },
+                {
+                  titleBn: "সরকারি ও নাগরিক টুলস",
+                  titleEn: "Gov & Civic Tools",
+                  accent: "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200/70 dark:border-emerald-800/60",
+                  links: [
+                    { href: "/gov-services-jobs", bn: "সরকারি চাকরি", en: "Govt Jobs" },
+                    { href: "/gov-services-education", bn: "ভর্তি ও বোর্ড ফলাফল", en: "Education" },
+                    { href: "/bppa-tenders", bn: "সরকারি টেন্ডার (BPPA)", en: "BPPA Tenders" },
+                    { href: "/post-codes", bn: "৬৪ জেলা পোস্ট কোড", en: "Post Codes" },
+                    { href: "/electricity", bn: "বিদ্যুৎ ও লোডশেডিং", en: "Electricity" },
+                    { href: "/tourist-places", bn: "দর্শনীয় স্থান", en: "Tourist Places" },
+                  ],
+                },
+              ].map((group) => (
+                <div
+                  key={group.titleBn}
+                  className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-3.5 space-y-2.5"
+                >
+                  <div className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${group.accent}`}>
+                    {lang === "en" ? group.titleEn : group.titleBn}
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {group.links.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-700/70 hover:border-emerald-400 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 truncate transition-colors"
+                      >
+                        {lang === "en" ? item.en : item.bn}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Tab Content Display Area with Clean Spacing & Animation */}

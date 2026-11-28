@@ -64,6 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.92,
     },
     {
+      url: `${baseUrl}/transit`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.96,
+    },
+    {
       url: `${baseUrl}/flights`,
       lastModified: now,
       changeFrequency: "hourly",
