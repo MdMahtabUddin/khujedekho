@@ -411,7 +411,7 @@ export default function LaunchSchedulePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white text-xs font-black shadow-lg shadow-cyan-600/30 transition-all hover:scale-102 active:scale-95"
               >
-                <span>সহজ লঞ্চ অনলাইন টিকিট</span>
+                <span>অনলাইন লঞ্চ টিকিট</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
 

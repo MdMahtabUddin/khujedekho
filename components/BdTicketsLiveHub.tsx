@@ -353,6 +353,29 @@ export function BdTicketsLiveHub() {
     return map;
   }, []);
 
+  // Merged Operators List (BDTICKETS_OPERATORS + SHOHOZ_OPERATORS deduplicated)
+  const mergedOperators = useMemo(() => {
+    const list: { value: string; label: string; searchName: string }[] = BDTICKETS_OPERATORS.map((op) => ({
+      value: op.id,
+      label: `${op.nameBn} (${op.nameEn})`,
+      searchName: op.nameEn.toLowerCase(),
+    }));
+    const existingNames = new Set(list.map((o) => o.searchName));
+    SHOHOZ_OPERATORS.forEach((sop) => {
+      const cleanName = (sop.name || "").trim();
+      const lower = cleanName.toLowerCase();
+      if (cleanName && !Array.from(existingNames).some((ex) => ex.includes(lower) || lower.includes(ex))) {
+        existingNames.add(lower);
+        list.push({
+          value: `op:${cleanName}`,
+          label: cleanName,
+          searchName: lower,
+        });
+      }
+    });
+    return list;
+  }, []);
+
   // Filtered routes
   const filteredRoutes = useMemo(() => {
     return routes.filter((r) => {
@@ -362,8 +385,17 @@ export function BdTicketsLiveHub() {
       if (selectedTo !== "all" && r.toEn.toLowerCase() !== selectedTo.toLowerCase()) {
         return false;
       }
-      if (selectedOperator !== "all" && !r.operatorIds.includes(selectedOperator)) {
-        return false;
+      if (selectedOperator !== "all") {
+        if (selectedOperator.startsWith("op:")) {
+          const opName = selectedOperator.slice(3).toLowerCase();
+          const sr = shohozRouteMap.get(`${r.fromEn.toLowerCase()}-${r.toEn.toLowerCase()}`);
+          const hasScheduleMatch = sr?.schedules?.some((s) =>
+            (s.operator || "").toLowerCase().includes(opName)
+          );
+          if (!hasScheduleMatch) return false;
+        } else if (!r.operatorIds.includes(selectedOperator)) {
+          return false;
+        }
       }
       if (selectedClass === "non_ac" && r.startingPrice > 800) {
         return false;
@@ -435,14 +467,14 @@ export function BdTicketsLiveHub() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 text-xs font-black text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>সহজ (Shohoz) ও আন্তঃজেলা বাস ট্র্যাকিং • ৩,৭৮০+ লাইভ ট্রিপ ও ১২৮+ রুট</span>
+              <span>আন্তঃজেলা লাইভ বাস ট্র্যাকিং • ৩,৭৮০+ লাইভ ট্রিপ ও ১২৮+ রুট</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white mt-2.5 flex items-center gap-2">
               <Bus className="h-6 w-6 text-emerald-400" />
               <span>আন্তঃজেলা এক্সপ্রেস বাস রুট, সময়সূচি ও ফেয়ার ডিরেক্টরি</span>
             </h2>
             <p className="text-xs sm:text-sm text-zinc-300 mt-1 max-w-2xl leading-relaxed">
-              সহজ (Shohoz) রিয়েল-টাইম ডাটাবেস ও বাংলাদেশের শীর্ষ ৮৩টি আন্তঃজেলা বাস কোম্পানির ৩,৭৮০+ লাইভ বাস ট্রিপ, দূরত্বের হিসাব, সর্বনিম্ন ভাড়া, এসি ও স্লিপার রেট এবং সার্বক্ষণিক ছাড়ার সময়সূচি। যেকোনো অপারেটরের নামের ওপর ক্লিক করে সময়সূচি দেখুন।
+              বাংলাদেশের শীর্ষ ৮৩টি আন্তঃজেলা বাস কোম্পানির ৩,৭৮০+ লাইভ বাস ট্রিপ, দূরত্বের হিসাব, সর্বনিম্ন ভাড়া, এসি ও স্লিপার রেট এবং সার্বক্ষণিক ছাড়ার সময়সূচি। যেকোনো অপারেটরের নামের ওপর ক্লিক করে সময়সূচি দেখুন।
             </p>
           </div>
 
@@ -470,7 +502,7 @@ export function BdTicketsLiveHub() {
               </span>
               <span className="text-xs text-emerald-400 font-bold">টি চলমান ট্রিপ</span>
             </div>
-            <p className="text-[10px] text-zinc-500 mt-0.5">সহজ ও আন্তঃজেলা এক্সপ্রেস শিডিউল</p>
+            <p className="text-[10px] text-zinc-500 mt-0.5">আন্তঃজেলা এক্সপ্রেস শিডিউল</p>
           </div>
 
           <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5">
@@ -547,7 +579,7 @@ export function BdTicketsLiveHub() {
         <div className="flex items-center justify-between text-xs">
           <span className="font-bold text-zinc-600 dark:text-zinc-300 flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            <span>সহজ (Shohoz) অনুমোদিত অপারেটর অনুযায়ী রুট ফিল্টার (১-ক্লিক):</span>
+            <span>অনুমোদিত অপারেটর অনুযায়ী রুট ফিল্টার (১-ক্লিক):</span>
           </span>
           {selectedOperator !== "all" && (
             <button
@@ -645,17 +677,17 @@ export function BdTicketsLiveHub() {
           <div className="space-y-1">
             <label className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 uppercase tracking-wider flex items-center gap-1">
               <Bus className="h-3 w-3 text-amber-500" />
-              <span>বাস অপারেটর ({BDTICKETS_OPERATORS.length}+)</span>
+              <span>বাস অপারেটর ({mergedOperators.length}+)</span>
             </label>
             <select
               value={selectedOperator}
               onChange={(e) => setSelectedOperator(e.target.value)}
               className="w-full rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 px-3 py-2 text-xs font-bold text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
-              <option value="all">সকল অপারেটর ({BDTICKETS_OPERATORS.length} টি)</option>
-              {BDTICKETS_OPERATORS.map((op) => (
-                <option key={op.id} value={op.id}>
-                  {op.nameBn} ({op.nameEn})
+              <option value="all">সকল অপারেটর ({mergedOperators.length} টি)</option>
+              {mergedOperators.map((op) => (
+                <option key={op.value} value={op.value}>
+                  {op.label}
                 </option>
               ))}
             </select>
@@ -903,7 +935,7 @@ export function BdTicketsLiveHub() {
                   <Bus className="h-3 w-3" />
                   <span>
                     {scheduleModal.shohozRoute
-                      ? "সহজ (Shohoz) রিয়েল-টাইম বাস সময়সূচি ও শিডিউল"
+                      ? "রিয়েল-টাইম বাস সময়সূচি ও শিডিউল"
                       : "অফিসিয়াল বাস সময়সূচি ও ট্রিপ গাইড"}
                   </span>
                 </div>
@@ -1002,7 +1034,7 @@ export function BdTicketsLiveHub() {
                         </span>
                         {trip.isRealTimeShohoz ? (
                           <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
-                            Shohoz লাইভ শিডিউল
+                            লাইভ শিডিউল
                           </span>
                         ) : (
                           <span className="text-[10px] text-zinc-400">প্রতিদিন নিয়মিত</span>
@@ -1068,7 +1100,7 @@ export function BdTicketsLiveHub() {
           <div>
             <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white flex items-center gap-2">
               <Bus className="h-5 w-5 text-emerald-600" />
-              <span>সহজ (Shohoz) ও আন্তঃজেলা শীর্ষ বাস কোম্পানি ও হেল্পলাইন</span>
+              <span>আন্তঃজেলা শীর্ষ বাস কোম্পানি ও হেল্পলাইন</span>
             </h3>
             <p className="text-xs text-zinc-500 mt-0.5">
               কাউন্টার টিকিট সার্ভিস ও নিয়মিত শিডিউলের জন্য অনুমোদিত পরিবহন কোম্পানি তালিকা

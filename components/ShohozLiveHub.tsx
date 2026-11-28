@@ -153,13 +153,13 @@ export function ShohozLiveHub({ initialOrigin = "", initialDestination = "" }: S
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-3 py-1 text-xs font-black text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <span>সহজ (Shohoz) রিয়েল-টাইম বাস নেটওয়ার্ক ও লাইভ শিডিউল</span>
+              <span>রিয়েল-টাইম বাস নেটওয়ার্ক ও লাইভ শিডিউল</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
               আন্তঃজেলা এক্সপ্রেস বাসের সরাসরি সময়সূচি ও ভাড়ার তালিকা
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              Shohoz অনলাইন ডাটাবেস থেকে স্ক্র্যাপ করা বাংলাদেশের শীর্ষ ৮৩টি বাস কোম্পানির ৩,৭৮০+ লাইভ বাস ট্রিপ, ছাড়ার কাউন্টার ও সময়সূচি
+              বাংলাদেশের শীর্ষ ৮৩টি বাস কোম্পানির ৩,৭৮০+ লাইভ বাস ট্রিপ, ছাড়ার কাউন্টার ও সময়সূচি
             </p>
           </div>
 
@@ -439,7 +439,7 @@ export function ShohozLiveHub({ initialOrigin = "", initialDestination = "" }: S
           <div>
             <h3 className="text-sm font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>সহজ (Shohoz) অনুমোদিত অপারেটরসমূহ ({toBnDigit(SHOHOZ_OPERATORS.length)} টি)</span>
+              <span>অনুমোদিত বাস অপারেটরসমূহ ({toBnDigit(SHOHOZ_OPERATORS.length)} টি)</span>
             </h3>
             <p className="text-[11px] text-zinc-500">
               যেকোনো অপারেটরে ক্লিক করে তাদের সকল বাস রুট ও দৈনিক ছাড়ার সময়সূচি দেখুন
