@@ -200,184 +200,87 @@ export default function TrainsSchedulePage() {
 
   return (
     <div className="min-h-screen bg-zinc-50 pb-20 dark:bg-zinc-950 font-sans">
-      {/* Top Header */}
-      <div className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-2xs">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Clean International Railway Header */}
+      <header className="border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-emerald-700 dark:text-zinc-400 transition-colors"
             >
-              <ArrowLeft className="h-4 w-4" />
-              <span>{lang === "bn" ? "খুঁজে দেখো হোমে ফিরুন" : "Back to Home"}</span>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
             </Link>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              {/* Live Clock Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-3.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 <span>
                   {lang === "bn"
-                    ? `বাংলাদেশ রেলওয়ে সময়: ${currentTime || "লাইভ"} (BST)`
-                    : `Railway BST Clock: ${currentTime || "LIVE"}`}
+                    ? `BST ${currentTime || "লাইভ"}`
+                    : `BST ${currentTime || "LIVE"}`}
                 </span>
               </div>
 
-              {/* Auto Refresh */}
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
                 <Clock className="h-3 w-3 text-emerald-600" />
-                <span>
-                  {lang === "bn"
-                    ? `স্বয়ংক্রিয় আপডেট: ${autoRefreshSecs}s`
-                    : `Auto Sync: ${autoRefreshSecs}s`}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Hero Banner with Railway Motion Visualizer */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white p-6 sm:p-10 shadow-2xl relative overflow-hidden border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-500">
-          {/* Animated Traveling Border Beam */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
-
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-aurora-glow" />
-          <div className="absolute bottom-0 right-10 w-80 h-80 bg-teal-500/15 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="max-w-2xl space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3.5 py-1 text-xs font-black text-emerald-300 backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="font-mono tracking-wider animate-pulse">LIVE</span>
-                <span>
-                  {lang === "bn"
-                    ? "• বাংলাদেশ রেলওয়ে লাইভ ট্র্যাকার ও টিকিট প্রাপ্যতা"
-                    : "• Bangladesh Railway Live Track & Seat Availability"}
-                </span>
-              </div>
-
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-                {lang === "bn" ? (
-                  <>
-                    দেশের সকল আন্তঃনগর ট্রেন <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
-                      লাইভ অবস্থান ও টিকিট বুকিং প্রাপ্যতা
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    Bangladesh Intercity Trains <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
-                      Live Running Status & Ticket Availability
-                    </span>
-                  </>
-                )}
-              </h1>
-
-              <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                {lang === "bn"
-                  ? "সোনার বাংলা, সুবর্ণ, কক্সবাজার, পারাবত, পদ্মা, সিল্কসিটি, সুন্দরবন ও বেনাপোল এক্সপ্রেসসহ দেশের প্রতিটি রুটের রিয়েল-টাইম ট্রেন ট্র্যাকিং, স্টপেজ সময়সূচি, ট্রেনের গতি এবং অফিশিয়াল ই-টিকিট কাউন্টারের সরাসরি তথ্য।"
-                  : "Live position, station timeline, running speed, coach fare matrix, and Bangladesh Railway e-ticket availability for all major intercity routes connecting Dhaka, Chattogram, Cox's Bazar, Sylhet, Rajshahi, Khulna and Northern Bengal."}
-              </p>
-
-              <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-bold text-emerald-200">
-                <span className="bg-white/10 px-3 py-1 rounded-full border border-white/10 backdrop-blur-xs">
-                  {lang === "bn" ? "✓ রিয়েল-টাইম স্টেশন প্রগ্রেস" : "✓ Real-time Station Progress"}
-                </span>
-                <span className="bg-white/10 px-3 py-1 rounded-full border border-white/10 backdrop-blur-xs">
-                  {lang === "bn" ? "✓ অনলাইন টিকিট আসন সংখ্যা" : "✓ Online Seat Availability"}
-                </span>
-                <a
-                  href="https://eticket.railway.gov.bd"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-zinc-950 px-4 py-1.5 rounded-full font-black text-xs transition-all shadow-md ml-auto sm:ml-0"
-                >
-                  <Ticket className="h-3.5 w-3.5" />
-                  <span>
-                    {lang === "bn"
-                      ? "রেলওয়ে ই-টিকিট পোর্টাল →"
-                      : "Official E-Ticket Portal →"}
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            {/* Railway Track Motion Graphic */}
-            <div className="hidden lg:flex flex-col items-center justify-center p-6 rounded-3xl bg-slate-900/80 border border-emerald-500/30 backdrop-blur-md w-72 shrink-0 space-y-3">
-              <div className="flex items-center justify-between w-full text-xs font-bold text-emerald-300">
-                <span>{lang === "bn" ? "সক্রিয় ট্রেন রুট" : "Active Routes"}</span>
-                <span className="font-mono bg-emerald-500/20 px-2 py-0.5 rounded text-emerald-300">
-                  {BANGLADESH_INTERCITY_TRAINS.length} Trains
-                </span>
-              </div>
-
-              {/* Animated Track Line */}
-              <div className="relative w-full h-12 flex items-center justify-center">
-                <div className="absolute inset-x-0 h-1 bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500 rounded-full" />
-                <div className="absolute animate-plane-pulse flex items-center justify-center">
-                  <div className="p-2 rounded-xl bg-emerald-600 text-white shadow-lg border border-emerald-300">
-                    <Train className="h-5 w-5" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="text-center text-[11px] text-zinc-300">
-                <span className="font-bold text-white">
-                  {lang === "bn" ? "পূর্বাঞ্চল ও পশ্চিমাঞ্চল" : "Eastern & Western Zones"}
-                </span>
-                <p className="text-[10px] text-zinc-400 mt-0.5">
-                  {lang === "bn" ? "মিটারগেজ ও ব্রডগেজ নেটওয়ার্ক" : "Meter Gauge & Broad Gauge Lines"}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 🔴 LIVE COUNTDOWN: NEXT 3 UPCOMING TRAINS (এখন থেকে পরবর্তী ৩টি ট্রেন)     */}
-      {/* ========================================================================= */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950 text-white p-5 sm:p-7 border border-emerald-500/30 hover:border-emerald-500/50 shadow-xl space-y-4 relative overflow-hidden transition-all duration-500">
-          {/* Animated Traveling Border Beam */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-rose-500 via-amber-400 to-transparent animate-beam-shimmer pointer-events-none" />
-
-          {/* Subtle Glow Background Accent */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-aurora-glow" />
-          <div className="absolute bottom-0 left-10 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
-
-          {/* Countdown Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-3">
-            <div className="flex items-center gap-2.5">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500" />
+                <span>{autoRefreshSecs}s</span>
               </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex items-start gap-3.5 max-w-3xl">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-xs">
+                <Train className="h-6 w-6" />
+              </div>
               <div>
-                <h2 className="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-2">
-                  <span>পরবর্তী ৩টি আসন্ন ট্রেনের লাইভ কাউন্টডাউন</span>
-                  <span className="text-[10px] bg-rose-600/90 text-white px-2 py-0.5 rounded-full font-mono uppercase tracking-wider font-bold">
-                    LIVE
-                  </span>
-                </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  বাংলাদেশ রেলওয়ে বর্তমান সময় ({currentTime || "লাইভ"}) অনুযায়ী পরবর্তী ৩টি ট্রেনের ছাড়ার সঠিক সময়ের লাইভ টাইমার
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                  {lang === "bn"
+                    ? "বাংলাদেশ আন্তঃনগর ট্রেন: লাইভ অবস্থান ও টিকিট"
+                    : "Bangladesh Intercity Trains: Live Status & Tickets"}
+                </h1>
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                  {lang === "bn"
+                    ? `${toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)}টি আন্তঃনগর ট্রেনের লাইভ অবস্থান, স্টপেজ সময়সূচি, পূর্বাঞ্চল-পশ্চিমাঞ্চল রুট ও ই-টিকিট প্রাপ্যতা।`
+                    : `${BANGLADESH_INTERCITY_TRAINS.length} intercity trains live running status, schedule, and e-ticket availability.`}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs">
-              <span className="bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 font-mono px-3 py-1 rounded-full font-bold flex items-center gap-1.5">
-                <Radio className="h-3.5 w-3.5 text-emerald-400 animate-pulse" />
-                <span>প্রতি সেকেন্ডে রিয়েল-টাইম রিফ্রেশ</span>
-              </span>
+            <a
+              href="https://eticket.railway.gov.bd"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-bold shadow-xs transition-colors self-start lg:self-auto shrink-0"
+            >
+              <Ticket className="h-4 w-4" />
+              <span>{lang === "bn" ? "রেলওয়ে ই-টিকিট পোর্টাল" : "Railway E-Ticket"}</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* LIVE COUNTDOWN: NEXT 3 UPCOMING TRAINS */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
+        <div className="rounded-3xl bg-white dark:bg-zinc-900 p-5 sm:p-6 border border-zinc-200/90 dark:border-zinc-800 shadow-xs space-y-5">
+          {/* Countdown Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-rose-500 shrink-0" />
+              <div>
+                <h2 className="text-base sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
+                  <span>পরবর্তী ৩টি আসন্ন ট্রেনের লাইভ কাউন্টডাউন</span>
+                </h2>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  বর্তমান সময় ({currentTime || "লাইভ"}) অনুযায়ী ছাড়ার সময় ও রিয়েল-টাইম টাইমার
+                </p>
+              </div>
             </div>
+
+            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 px-3 py-1 rounded-full self-start sm:self-auto">
+              প্রতি সেকেন্ডে আপডেট
+            </span>
           </div>
 
           {/* The 3 Upcoming Train Live Cards */}
@@ -385,82 +288,81 @@ export default function TrainsSchedulePage() {
             {upcomingTrainsCountdown.map(({ train, diffSec, departsTomorrow, isOffToday, hours, mins, secs }, idx) => (
               <div
                 key={train.id}
-                className="rounded-2xl bg-zinc-950/70 border border-zinc-800 hover:border-emerald-500/60 transition-all p-4.5 space-y-3.5 relative overflow-hidden group shadow-lg flex flex-col justify-between"
+                className="rounded-2xl bg-zinc-50/70 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-400 transition-all p-4 space-y-3.5 flex flex-col justify-between"
               >
                 {/* Top Train Meta */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-black">
-                      <Flame className="h-3 w-3 text-amber-400" />
-                      <span>আসন্ন ট্রেন #{toBnDigit(idx + 1)}</span>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 text-[11px] font-bold">
+                      আসন্ন #{toBnDigit(idx + 1)}
                     </span>
 
-                    <span className="text-[11px] font-mono font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20">
+                    <span className="text-[11px] font-mono font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded-lg border border-amber-200/80 dark:border-amber-800">
                       {departsTomorrow ? "আগামীকাল " : "আজ "}
                       {train.departureTimeFormatted}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-base font-black text-white group-hover:text-emerald-300 transition-colors">
+                    <h3 className="text-base font-black text-zinc-900 dark:text-white">
                       {train.nameBn}
                     </h3>
-                    <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono mt-0.5">
+                    <div className="flex items-center gap-1.5 text-xs text-zinc-500 font-mono mt-0.5">
                       <span>নং {train.trainNo}</span>
                       <span>•</span>
                       <span>{train.typeBn}</span>
                       <span>•</span>
-                      <span className="text-emerald-400">{train.zone}</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-semibold">{train.zone}</span>
                     </div>
                   </div>
 
                   {/* Route Corridor */}
-                  <div className="flex items-center justify-between text-xs font-bold pt-1 text-zinc-200">
-                    <span className="truncate max-w-[110px] text-zinc-300">{train.originBn}</span>
-                    <span className="text-emerald-400 px-1 font-mono">➔</span>
-                    <span className="truncate max-w-[120px] text-emerald-300 text-right">{train.destinationBn}</span>
+                  <div className="flex items-center justify-between text-xs font-bold pt-1 text-zinc-700 dark:text-zinc-200">
+                    <span className="truncate max-w-[110px]">{train.originBn}</span>
+                    <span className="text-emerald-600 px-1 font-mono">➔</span>
+                    <span className="truncate max-w-[120px] text-emerald-700 dark:text-emerald-300 text-right">{train.destinationBn}</span>
                   </div>
                 </div>
 
                 {/* Digital Countdown Clock Box */}
-                <div className="p-3 rounded-xl bg-zinc-900/90 border border-emerald-500/30 space-y-1.5 text-center">
-                  <span className="text-[10px] uppercase tracking-wider text-emerald-400 font-black block">
-                    {departsTomorrow ? "ছাড়তে বাকি (আগামীকাল যাত্রা)" : "ছাড়ার সময় বাকি:"}
+                <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700 space-y-1 text-center">
+                  <span className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold block">
+                    {departsTomorrow ? "ছাড়তে বাকি (আগামীকাল)" : "ছাড়ার সময় বাকি:"}
                   </span>
 
                   <div className="grid grid-cols-3 gap-1.5 font-mono">
-                    <div className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800">
-                      <span className="text-lg font-black text-white block">
+                    <div className="p-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700">
+                      <span className="text-lg font-black text-zinc-900 dark:text-white block">
                         {toBnDigit(String(hours).padStart(2, "0"))}
                       </span>
-                      <span className="text-[9px] text-zinc-400 uppercase">ঘণ্টা</span>
+                      <span className="text-[9px] text-zinc-500 uppercase">ঘণ্টা</span>
                     </div>
-                    <div className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800">
-                      <span className="text-lg font-black text-emerald-400 block">
+                    <div className="p-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700">
+                      <span className="text-lg font-black text-emerald-700 dark:text-emerald-400 block">
                         {toBnDigit(String(mins).padStart(2, "0"))}
                       </span>
-                      <span className="text-[9px] text-zinc-400 uppercase">মিনিট</span>
+                      <span className="text-[9px] text-zinc-500 uppercase">মিনিট</span>
                     </div>
-                    <div className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800">
-                      <span className="text-lg font-black text-amber-400 block animate-pulse">
+                    <div className="p-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700">
+                      <span className="text-lg font-black text-amber-600 dark:text-amber-400 block">
                         {toBnDigit(String(secs).padStart(2, "0"))}
                       </span>
-                      <span className="text-[9px] text-zinc-400 uppercase">সেকেন্ড</span>
+                      <span className="text-[9px] text-zinc-500 uppercase">সেকেন্ড</span>
                     </div>
                   </div>
 
                   {isOffToday && (
-                    <span className="text-[10px] text-amber-300 block font-bold pt-0.5">
-                      ⚠️ আজ সাপ্তাহিক বন্ধ (পরবর্তী শিডিউল দেখানো হচ্ছে)
+                    <span className="text-[10px] text-amber-700 dark:text-amber-400 block font-bold pt-0.5">
+                      আজ সাপ্তাহিক বন্ধ (পরবর্তী শিডিউল)
                     </span>
                   )}
                 </div>
 
                 {/* Seat Preview & Booking Links */}
-                <div className="space-y-2 pt-1 border-t border-zinc-800 text-xs">
-                  <div className="flex items-center justify-between text-[11px] text-zinc-400 font-mono">
-                    <span>শোভন: <strong className="text-emerald-300 font-bold">{toBnDigit(train.ticketAvailability.shovonSeats)}</strong></span>
-                    <span>স্নিগ্ধা: <strong className="text-sky-300 font-bold">{toBnDigit(train.ticketAvailability.snigdhaSeats)}</strong></span>
+                <div className="space-y-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-700/60 text-xs">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
+                    <span>শোভন: <strong className="text-emerald-700 dark:text-emerald-300 font-bold">{toBnDigit(train.ticketAvailability.shovonSeats)}</strong></span>
+                    <span>স্নিগ্ধা: <strong className="text-sky-700 dark:text-sky-300 font-bold">{toBnDigit(train.ticketAvailability.snigdhaSeats)}</strong></span>
                     <span>এসি: <strong className="text-purple-300 font-bold">{toBnDigit(train.ticketAvailability.acSeats)}</strong></span>
                   </div>
 

@@ -500,249 +500,85 @@ export default function BusRoutesPage() {
   }, [filteredTrips, hourlyFilter]);
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-8 px-4 sm:px-6 lg:px-8 space-y-8 font-sans">
-      {/* ========================================================================= */}
-      {/* 0. LIVE SCROLLING STREAM TICKER: HIGHWAY EXPRESS BUS TRANSIT              */}
-      {/* ========================================================================= */}
-      <section className="border-b border-emerald-800/60 bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-950 text-emerald-100 text-[11px] overflow-hidden py-2 shadow-inner -mx-4 sm:-mx-6 lg:-mx-8 -mt-8 mb-4">
-        <div className="mx-auto max-w-7xl px-4 flex items-center gap-3">
-          <div className="flex items-center gap-2 shrink-0 bg-emerald-900/80 border border-emerald-700/60 rounded-lg px-2.5 py-1 shadow-xs">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
-            <span className="font-black text-white uppercase tracking-wider text-[10px] whitespace-nowrap">
-              লাইভ ফিড
-            </span>
-            <span className="text-emerald-500 hidden sm:inline">•</span>
-            <span className="text-emerald-200 font-bold hidden sm:inline whitespace-nowrap">
-              আন্তঃজেলা ও এক্সপ্রেস বাস ট্রানজিট
-            </span>
-          </div>
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pb-16 space-y-6 font-sans">
+      {/* Clean International Express Bus Header */}
+      <header className="border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-emerald-700 dark:text-zinc-400 transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
+            </Link>
 
-          <div className="overflow-hidden flex-1 relative">
-            <div className="animate-live-ticker flex items-center gap-3 whitespace-nowrap text-xs font-semibold py-0.5">
-              {[
-                { route: "মহাখালী ⇄ চট্টগ্রাম / কক্সবাজার", status: "কাউন্টার ও ট্রাফিক স্বাভাবিক", headway: "প্রতি ২০ মিনিট", color: "bg-emerald-500/20 text-emerald-300" },
-                { route: "ঢাকা-চট্টগ্রাম এক্সপ্রেসওয়ে", status: "মেঘনা ও গোমতী টোল প্লাজা ক্লিয়ার", headway: "নিরবচ্ছিন্ন", color: "bg-emerald-500/20 text-emerald-300" },
-                { route: "পদ্মা সেতু করিডোর (সায়েদাবাদ ⇄ খুলনা/বরিশাল)", status: "টোল প্লাজা স্বাভাবিক", headway: "কোনো জট নেই", color: "bg-teal-500/20 text-teal-300" },
-                { route: "বঙ্গবন্ধু সেতু (গাবতলী ⇄ উত্তরবঙ্গ)", status: "ফাস্টট্র্যাক ও নগদ লেন সচল", headway: "স্বাভাবিক চলাচল", color: "bg-emerald-500/20 text-emerald-300" },
-                { route: "বিআরটিএ কিলোমিটার প্রতি সরকারি ভাড়া", status: "দূরপাল্লা ২.১৫ ৳ • নন-এসি চেয়ার", headway: "অফিসিয়াল রেট", color: "bg-amber-500/20 text-amber-300" },
-                { route: "অনলাইন বাস টিকিট (সহজ / বিডিটিকেটস)", status: "সকল প্রধান অপারেটরের টিকিট উপলব্ধ", headway: "২৪/৭ খোলা", color: "bg-cyan-500/20 text-cyan-300" },
-                { route: "ট্যুরিস্ট রুট (সেন্টমার্টিন / কক্সবাজার)", status: "গ্রিন লাইন, সেন্টমার্টিন ও হানিফ স্লিপার", headway: "সন্ধ্যা ৭:৩০ - ১১:৩০", color: "bg-purple-500/20 text-purple-300" },
-                { route: "বিআরটিএ যাত্রী হেল্পলাইন", status: "১৬১০৭ • অভিযোগ ও তথ্য সেবা", headway: "টোল-ফ্রি", color: "bg-emerald-500/20 text-emerald-300" },
-                { route: "হাইওয়ে পুলিশ জরুরি হটলাইন", status: "৯৯৯ / ০১৩২০-১৮২০৫৫ (২৪ ঘণ্টা)", headway: "জরুরি সেবা", color: "bg-rose-500/20 text-rose-300" },
-                // Duplicate for seamless infinite loop
-                { route: "মহাখালী ⇄ চট্টগ্রাম / কক্সবাজার", status: "কাউন্টার ও ট্রাফিক স্বাভাবিক", headway: "প্রতি ২০ মিনিট", color: "bg-emerald-500/20 text-emerald-300" },
-                { route: "ঢাকা-চট্টগ্রাম এক্সপ্রেসওয়ে", status: "মেঘনা ও গোমতী টোল প্লাজা ক্লিয়ার", headway: "নিরবচ্ছিন্ন", color: "bg-emerald-500/20 text-emerald-300" },
-                { route: "পদ্মা সেতু করিডোর (সায়েদাবাদ ⇄ খুলনা/বরিশাল)", status: "টোল প্লাজা স্বাভাবিক", headway: "কোনো জট নেই", color: "bg-teal-500/20 text-teal-300" },
-                { route: "বঙ্গবন্ধু সেতু (গাবতলী ⇄ উত্তরবঙ্গ)", status: "ফাস্টট্র্যাক ও নগদ লেন সচল", headway: "স্বাভাবিক চলাচল", color: "bg-emerald-500/20 text-emerald-300" },
-                { route: "বিআরটিএ কিলোমিটার প্রতি সরকারি ভাড়া", status: "দূরপাল্লা ২.১৫ ৳ • নন-এসি চেয়ার", headway: "অফিসিয়াল রেট", color: "bg-amber-500/20 text-amber-300" },
-                { route: "অনলাইন বাস টিকিট (সহজ / বিডিটিকেটস)", status: "সকল প্রধান অপারেটরের টিকিট উপলব্ধ", headway: "২৪/৭ খোলা", color: "bg-cyan-500/20 text-cyan-300" },
-                { route: "ট্যুরিস্ট রুট (সেন্টমার্টিন / কক্সবাজার)", status: "গ্রিন লাইন, সেন্টমার্টিন ও হানিফ স্লিপার", headway: "সন্ধ্যা ৭:৩০ - ১১:৩০", color: "bg-purple-500/20 text-purple-300" },
-                { route: "বিআরটিএ যাত্রী হেল্পলাইন", status: "১৬১০৭ • অভিযোগ ও তথ্য সেবা", headway: "টোল-ফ্রি", color: "bg-emerald-500/20 text-emerald-300" },
-                { route: "হাইওয়ে পুলিশ জরুরি হটলাইন", status: "৯৯৯ / ০১৩২০-১৮২০৫৫ (২৪ ঘণ্টা)", headway: "জরুরি সেবা", color: "bg-rose-500/20 text-rose-300" },
-              ].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-800/80 shadow-xs">
-                  <span className="text-zinc-200 font-bold">{item.route}:</span>
-                  <span className="text-emerald-300 font-medium text-[11px]">{item.status}</span>
-                  <span className="text-emerald-600">•</span>
-                  <span className={`text-[10px] font-black px-1.5 py-0.2 rounded ${item.color}`}>
-                    {item.headway}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 1. TOP BREADCRUMB & LIVE BST TIME BAR */}
-      <div className="mx-auto max-w-7xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 hover:underline transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>{lang === "bn" ? "খুঁজে দেখো হোমে ফিরুন" : "Back to Home"}</span>
-        </Link>
-
-        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-          {/* Live BST Clock Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-3.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 shadow-2xs">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-            <span>
-              {lang === "bn"
-                ? `বাংলাদেশ সময়: ${currentTimeStr || "লাইভ"} (BST)`
-                : `Bangladesh Time: ${currentTimeStr || "LIVE"} (BST)`}
-            </span>
-          </div>
-
-          {/* Auto Refresh Countdown */}
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 dark:bg-zinc-850 px-3 py-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
-            <Clock className="h-3 w-3 text-emerald-600" />
-            <span>
-              {lang === "bn"
-                ? `স্বয়ংক্রিয় রিফ্রেশ: ${autoRefreshSecs}s`
-                : `Auto Refresh: ${autoRefreshSecs}s`}
-            </span>
-          </div>
-
-          {/* Manual Refresh Button */}
-          <button
-            onClick={handleManualRefresh}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 hover:text-emerald-600 transition-colors shadow-2xs cursor-pointer"
-            title="লাইভ বাস শিডিউল এখনই রিফ্রেশ করুন"
-          >
-            <RefreshCw className="h-3.5 w-3.5 text-emerald-600" />
-            <span>
-              {lang === "bn"
-                ? `রিফ্রেশ (${lastRefreshedTime || "এখন"})`
-                : `Refresh (${lastRefreshedTime || "Now"})`}
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {/* 2. HERO BANNER: HIGHWAY EXPRESSWAY CORRIDOR & LIVE TRANSIT TRACKER */}
-      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-br from-stone-950 via-zinc-900 to-emerald-950 text-white p-6 sm:p-10 shadow-2xl relative overflow-hidden border border-emerald-500/25 hover:border-emerald-500/45 transition-all duration-500">
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-amber-300 to-transparent animate-beam-shimmer pointer-events-none" />
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-aurora-glow" />
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
-
-        <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 text-xs font-black text-emerald-300 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>
-                {lang === "bn"
-                  ? "বাংলাদেশ দূরপাল্লার এক্সপ্রেস বাস হাব (LIVE HIGHWAY)"
-                  : "Bangladesh Express Highway Bus Hub (LIVE)"}
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              {lang === "bn" ? (
-                <>
-                  জাতীয় এক্সপ্রেস বাস নেটওয়ার্ক <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
-                    মহাসড়ক জার্নি ও লাইভ বাস শিডিউল
-                  </span>
-                </>
-              ) : (
-                <>
-                  National Express Bus Network <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
-                    Live Highway Departures & Telemetry
-                  </span>
-                </>
-              )}
-            </h1>
-
-            <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed max-w-xl">
-              {lang === "bn"
-                ? "গ্রিন লাইন, হানিফ, সোহাগ, শ্যামলী, এনা, সেন্টমার্টিন ও দেশ ট্রাভেলস সহ সকল প্রধান অপারেটরের আপ (ঢাকা ➔ জেলা) ও ডাউন (জেলা ➔ ঢাকা) ট্রিপের লাইভ ট্র্যাকিং, হাইওয়ে স্পিডোমিটার, টোল ও বিরতি পয়েন্ট।"
-                : "Real-time rolling departures, highway waypoints, speed telemetry, bridge tolls, and verified supervisor contacts for all major long-route coach operators across Bangladesh."}
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-bold text-emerald-200">
-              <span className="bg-emerald-900/40 px-3 py-1 rounded-full border border-emerald-500/30 backdrop-blur-xs flex items-center gap-1.5">
-                <Route className="h-3.5 w-3.5 text-amber-300" />
-                <span>{lang === "bn" ? "আপ ও ডাউন উভয় রুট লাইভ" : "Up & Down Bidirectional Routes"}</span>
-              </span>
-              <span className="bg-emerald-900/40 px-3 py-1 rounded-full border border-emerald-500/30 backdrop-blur-xs flex items-center gap-1.5">
-                <Gauge className="h-3.5 w-3.5 text-emerald-300" />
-                <span>{lang === "bn" ? "হাইওয়ে স্পিডোমিটার ও চেকপয়েন্ট" : "Highway Speed & Waypoints"}</span>
-              </span>
-              <span className="bg-emerald-900/40 px-3 py-1 rounded-full border border-emerald-500/30 backdrop-blur-xs flex items-center gap-1.5">
-                <Coffee className="h-3.5 w-3.5 text-amber-300" />
-                <span>{lang === "bn" ? "রেস্টস্টপ বিরতি ও টোল ট্র্যাকার" : "Rest Stops & Toll Plazas"}</span>
-              </span>
-            </div>
-          </div>
-
-          {/* HIGHWAY TRANSIT CORRIDOR VISUALIZER (DISTINCT HIGHWAY ROADWAY DESIGN) */}
-          <div className="w-full lg:w-96 shrink-0 rounded-2xl bg-stone-900/90 border border-emerald-500/30 p-4 shadow-xl backdrop-blur-md space-y-3.5">
-            {/* Highway Corridor Header */}
-            <div className="flex items-center justify-between text-xs border-b border-stone-800 pb-2">
-              <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                <span className="font-mono font-black text-emerald-300 tracking-wider uppercase text-[11px]">
-                  EXPRESSWAY CORRIDOR • LIVE
-                </span>
-              </div>
-              <span className="text-[10px] font-mono text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-500/30 font-bold">
-                গতিসীমা: ৮০ কিমি/ঘ
-              </span>
-            </div>
-
-            {/* Highway Road Simulation Box */}
-            <div className="relative rounded-xl bg-zinc-950 p-3.5 border border-zinc-800 overflow-hidden space-y-2">
-              {/* Road Waypoint Mileposts */}
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">
-                <span className="flex items-center gap-1 text-emerald-400 font-bold">
-                  <span>🏢 ঢাকা</span>
-                  <span className="text-[9px] text-zinc-500">(০ কিমি)</span>
-                </span>
-                <span className="text-amber-400 flex items-center gap-1">
-                  <span>☕ বিরতি</span>
-                  <span className="text-[9px] text-zinc-500">(হাইওয়ে ইন)</span>
-                </span>
-                <span className="flex items-center gap-1 text-rose-400 font-bold">
-                  <span>🏁 গন্তব্য</span>
-                  <span className="text-[9px] text-zinc-500">(টার্মিনাল)</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span>
+                  {lang === "bn"
+                    ? `BST ${currentTimeStr || "লাইভ"}`
+                    : `BST ${currentTimeStr || "LIVE"}`}
                 </span>
               </div>
 
-              {/* Road Asphalt Track with Moving Highway Coaches */}
-              <div className="relative h-16 rounded-lg bg-stone-900 border border-stone-700 flex flex-col justify-between px-3 py-1.5 overflow-hidden shadow-inner">
-                {/* Lane 1: UP Road (Dhaka -> Districts) */}
-                <div className="flex items-center justify-between relative z-10">
-                  <div className="flex items-center gap-1.5 animate-bus-cruise">
-                    <span className="text-sm">🚌</span>
-                    <span className="text-[9px] font-mono font-black text-emerald-300 bg-stone-950/90 px-1.5 py-0.5 rounded border border-emerald-500/40">
-                      GL-101 • ৮২ কিমি/ঘ
-                    </span>
-                  </div>
-                  <span className="text-[8px] font-mono text-emerald-400/70 font-bold">আপ লেন ➔</span>
-                </div>
+              <button
+                onClick={handleManualRefresh}
+                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 px-3 py-1 text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer"
+                title="লাইভ বাস শিডিউল রিফ্রেশ করুন"
+              >
+                <RefreshCw className="h-3 w-3 text-emerald-600" />
+                <span>{autoRefreshSecs}s</span>
+              </button>
+            </div>
+          </div>
 
-                {/* Road Divider Strip (Dashed Amber Highway Markings) */}
-                <div className="h-0.5 w-full animate-road-stripe opacity-80" />
-
-                {/* Lane 2: DOWN Road (Districts -> Dhaka) */}
-                <div className="flex items-center justify-between relative z-10 flex-row-reverse">
-                  <div className="flex items-center gap-1.5 animate-bus-cruise" style={{ animationDelay: "1.5s" }}>
-                    <span className="text-sm">🚌</span>
-                    <span className="text-[9px] font-mono font-black text-amber-300 bg-stone-950/90 px-1.5 py-0.5 rounded border border-amber-500/40">
-                      HN-205 • ৭৬ কিমি/ঘ
-                    </span>
-                  </div>
-                  <span className="text-[8px] font-mono text-amber-400/70 font-bold">⬅ ডাউন লেন</span>
-                </div>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex items-start gap-3.5 max-w-2xl">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-xs">
+                <Bus className="h-6 w-6" />
               </div>
-
-              {/* Waypoint Stations Pill Strip */}
-              <div className="flex items-center justify-between text-[9px] text-zinc-400 pt-1 font-mono">
-                <span>পদ্মা/মেঘনা টোল: <strong className="text-emerald-400">ক্লিয়ার</strong></span>
-                <span>রোড ট্রাফিক: <strong className="text-emerald-400">স্বাভাবিক</strong></span>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                  {lang === "bn"
+                    ? "জাতীয় এক্সপ্রেস ও ঢাকা লোকাল বাস নেটওয়ার্ক"
+                    : "National Express & Dhaka Bus Network"}
+                </h1>
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                  {lang === "bn"
+                    ? "সকল আন্তঃজেলা ও ঢাকা লোকাল বাসের রুট, স্টপেজ, লাইভ অবস্থান, টোল এবং বিআরটিএ ভাড়ার তালিকা।"
+                    : "Intercity & Dhaka local bus routes, live tracking, tolls, and BRTA fares."}
+                </p>
               </div>
             </div>
 
-            {/* Quick Live Active Buses Ticker */}
-            <div className="grid grid-cols-2 gap-2 text-[10px] text-zinc-300">
-              <div className="bg-stone-950/70 p-2 rounded-xl border border-stone-800">
-                <span className="text-zinc-500 block">মহাসড়কে এক্সপ্রেস বাস</span>
-                <span className="font-mono font-black text-sm text-emerald-400">{stats.activeCruising} টি রানিং</span>
+            {/* 3 Clean KPI Pills */}
+            <div className="grid grid-cols-3 gap-2.5 shrink-0">
+              <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 px-3.5 py-2.5">
+                <span className="block text-[10px] font-bold text-zinc-500 uppercase">রানিং</span>
+                <span className="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">
+                  {stats.activeCruising}
+                </span>
               </div>
-              <div className="bg-stone-950/70 p-2 rounded-xl border border-stone-800">
-                <span className="text-zinc-500 block">টার্মিনালে প্রস্তুত</span>
-                <span className="font-mono font-black text-sm text-amber-400">{stats.boardingOrTerminal} টি বোর্ডিং</span>
+              <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 px-3.5 py-2.5">
+                <span className="block text-[10px] font-bold text-zinc-500 uppercase">বোর্ডিং</span>
+                <span className="text-lg font-black font-mono text-amber-600 dark:text-amber-400">
+                  {stats.boardingOrTerminal}
+                </span>
+              </div>
+              <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 px-3.5 py-2.5">
+                <span className="block text-[10px] font-bold text-zinc-500 uppercase">মোট ট্রিপ</span>
+                <span className="text-lg font-black font-mono text-zinc-900 dark:text-white">
+                  {stats.total}
+                </span>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
-
-
+      <div className="px-4 sm:px-6 lg:px-8 space-y-6">
       {/* 4. PRIMARY NAVIGATION TABS (BDTICKETS, LIVE TRACKING, TOLLS, TERMINALS) */}
       <div className="mx-auto max-w-7xl flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 gap-3 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-1.5">
@@ -2732,6 +2568,7 @@ export default function BusRoutesPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

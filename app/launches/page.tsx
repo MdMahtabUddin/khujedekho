@@ -280,9 +280,9 @@ export default function LaunchSchedulePage() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 pb-28 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
       {/* ========================================================================= */}
-      {/* 1. TOP HIGH-TECH NAUTICAL NAVIGATION HEADER */}
+      {/* 1. CLEAN NAUTICAL NAVIGATION HEADER */}
       {/* ========================================================================= */}
-      <header className="sticky top-0 z-40 border-b border-cyan-900/40 bg-zinc-950/85 backdrop-blur-xl shadow-lg shadow-black/40">
+      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex items-center justify-between gap-3">
             {/* Left: Back Link & Waterways Identity */}
@@ -296,115 +296,48 @@ export default function LaunchSchedulePage() {
                 <span className="hidden sm:inline">{lang === "bn" ? "মূল পাতা" : "Home"}</span>
               </Link>
               <div className="h-4 w-px bg-zinc-800 hidden sm:block" />
-              <div className="flex items-center gap-2">
-                <div className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-600 via-teal-500 to-emerald-400 text-white shadow-md shadow-cyan-500/30 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-600 text-white shrink-0">
                   <Ship className="h-4 w-4" />
-                  <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-                  </span>
                 </div>
                 <div>
-                  <h1 className="text-sm sm:text-base font-black tracking-tight text-white flex items-center gap-1.5">
-                    <span>{lang === "bn" ? "বাংলাদেশ নৌপরিবহন ও লাইভ লঞ্চ ট্র্যাকার" : "Bangladesh Waterways Live Radar"}</span>
+                  <h1 className="text-sm sm:text-base font-black tracking-tight text-white">
+                    {lang === "bn" ? "বাংলাদেশ নৌপরিবহন ও লাইভ লঞ্চ" : "Bangladesh Waterways & Launches"}
                   </h1>
-                  <p className="text-[10px] text-cyan-300/80 font-medium hidden md:block">
-                    {lang === "bn" ? "সেন্টমার্টিন, সুন্দরবন, মনপুরা ও দক্ষিণাঞ্চলের সকল নৌযান লাইভ" : "Saint Martin, Sundarbans, Monpura & South Launch Network"}
-                  </p>
                 </div>
               </div>
             </div>
 
             {/* Right: Live BST Clock, Port Signal & Helpline */}
-            <div className="flex items-center gap-2 sm:gap-2.5">
-              {/* BMD Port Weather Signal Pill */}
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setIsRiverWarningOpen(!isRiverWarningOpen)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 hover:border-amber-400/60 px-2.5 py-1 text-[11px] font-bold text-amber-300 transition-all cursor-pointer shadow-xs active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 hover:border-amber-400/60 px-2.5 py-1 text-[11px] font-bold text-amber-300 transition-colors cursor-pointer"
                 title="আবহাওয়া অধিদপ্তর নদীবন্দর সতর্ক সংকেত নির্দেশিকা"
               >
-                <AlertTriangle className="h-3 w-3 text-amber-400 shrink-0 animate-pulse" />
+                <AlertTriangle className="h-3 w-3 text-amber-400 shrink-0" />
                 <span className="hidden sm:inline">নদী সংকেত:</span>
-                <span className="font-mono text-emerald-400">১ নং সংকেত</span>
+                <span className="font-mono text-emerald-400">১ নং</span>
               </button>
 
-              {/* BST Time */}
               <div className="hidden lg:flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-mono text-cyan-300">
                 <Clock className="h-3 w-3 text-cyan-400" />
-                <span>{currentTimeStr || "BST 00:00:00 AM"}</span>
+                <span>{currentTimeStr || "BST"}</span>
               </div>
 
-              {/* BIWTA River Hotline */}
               <a
                 href="tel:16111"
-                className="inline-flex items-center gap-1 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white px-3 py-1 text-[11px] font-black transition-all shadow-md shadow-cyan-600/30 active:scale-95 shrink-0"
+                className="inline-flex items-center gap-1 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white px-3 py-1 text-[11px] font-bold transition-colors shrink-0"
                 title="বিআইডব্লিউটিএ নদীবন্দর জরুরি হেল্পলাইন"
               >
-                <Phone className="h-3 w-3 fill-current" />
+                <Phone className="h-3 w-3" />
                 <span>১৬১১১</span>
               </a>
             </div>
           </div>
         </div>
       </header>
-
-      {/* ========================================================================= */}
-      {/* 1.5. LIVE SCROLLING STREAM TICKER: BIWTC FERRY GHAT QUEUE RADAR           */}
-      {/* ========================================================================= */}
-      <section className="border-b border-cyan-800/60 bg-gradient-to-r from-cyan-950 via-teal-950 to-slate-950 text-cyan-100 text-[11px] overflow-hidden py-2 shadow-inner">
-        <div className="mx-auto max-w-7xl px-4 flex items-center gap-3">
-          <div className="flex items-center gap-2 shrink-0 bg-cyan-900/80 border border-cyan-700/60 rounded-lg px-2.5 py-1 shadow-xs">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
-            <span className="font-black text-white uppercase tracking-wider text-[10px] whitespace-nowrap">
-              লাইভ ফিড
-            </span>
-            <span className="text-cyan-500 hidden sm:inline">•</span>
-            <span className="text-cyan-200 font-bold hidden sm:inline whitespace-nowrap">
-              বিআইডব্লিউটিসি ফেরিঘাট লাইভ কিউ রাডার
-            </span>
-          </div>
-
-          <div className="overflow-hidden flex-1 relative">
-            <div className="animate-live-ticker flex items-center gap-3 whitespace-nowrap text-xs font-semibold py-0.5">
-              {[
-                { name: "পাটুরিয়া-দৌলতদিয়া", ferries: "৭টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ১১৫ • বাস ২০", wait: "১.২ ঘণ্টা", status: "স্বাভাবিক", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "শিমুলিয়া-মাঝিরকান্দি", ferries: "৪টি ফেরি সচল", vehicles: "অপেক্ষমাণ বাস ৩৫ • ছোট গাড়ি ৫০", wait: "৪০ মিনিট", status: "সক্রিয়", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "হরিণা-আলুবাজার (চাঁদপুর)", ferries: "৫টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ৭০", wait: "৪৫ মিনিট", status: "স্বাভাবিক", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "আরিচা-কাজিরহাট (পাবনা)", ferries: "৩টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ৯০", wait: "১ ঘণ্টা", status: "ধীরগতি", color: "bg-amber-500/20 text-amber-300" },
-                { name: "লাহারহাট-ভেদুরিয়া (ভোলা)", ferries: "৪টি ফেরি সচল", vehicles: "অপেক্ষমাণ বাস ২৫", wait: "৩০ মিনিট", status: "ক্লিয়ার", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "চিলমারী-রৌমারী (কুড়িগ্রাম)", ferries: "২টি ফেরি সচল", vehicles: "নদী চ্যানেল স্বাভাবিক", wait: "স্বাভাবিক", status: "সচল", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "সেন্টমার্টিন সি-ক্রুজ", ferries: "কর্ণফুলী ও বে ক্রুজ", vehicles: "কক্সবাজার ও টেকনাফ জেটিঘাট", wait: "সকাল ৯:৩০", status: "বোর্ডিং প্রস্তুত", color: "bg-cyan-500/20 text-cyan-300" },
-                { name: "সুন্দরবন সাফারি ক্রুজ", ferries: "এমএল বাওয়ালী ও সিলভার", vehicles: "মোংলা বন্দর ফরেস্ট জেটি", wait: "সকাল ৮:০০", status: "সাফারি রুট ক্লিয়ার", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "মনপুরা আইল্যান্ড এক্সপ্রেস", ferries: "ফারহান ৩ ও ৪, সোনার তরী", vehicles: "সদরঘাট ৫ নং পন্টুন", wait: "সন্ধ্যা ৫:৩০", status: "অন-টাইম", color: "bg-teal-500/20 text-teal-300" },
-                { name: "বিআইডব্লিউটিএ কন্ট্রোল রুম", ferries: "১৬১১১ টোল-ফ্রি", vehicles: "সার্বক্ষণিক জরুরি নদীবন্দর সেবা", wait: "২৪/৭", status: "লাইভ সক্রিয়", color: "bg-emerald-500/20 text-emerald-300" },
-                // Duplicate for seamless infinite loop
-                { name: "পাটুরিয়া-দৌলতদিয়া", ferries: "৭টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ১১৫ • বাস ২০", wait: "১.২ ঘণ্টা", status: "স্বাভাবিক", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "শিমুলিয়া-মাঝিরকান্দি", ferries: "৪টি ফেরি সচল", vehicles: "অপেক্ষমাণ বাস ৩৫ • ছোট গাড়ি ৫০", wait: "৪০ মিনিট", status: "সক্রিয়", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "হরিণা-আলুবাজার (চাঁদপুর)", ferries: "৫টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ৭০", wait: "৪৫ মিনিট", status: "স্বাভাবিক", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "আরিচা-কাজিরহাট (পাবনা)", ferries: "৩টি ফেরি সচল", vehicles: "অপেক্ষমাণ ট্রাক ৯০", wait: "১ ঘণ্টা", status: "ধীরগতি", color: "bg-amber-500/20 text-amber-300" },
-                { name: "লাহারহাট-ভেদুরিয়া (ভোলা)", ferries: "৪টি ফেরি সচল", vehicles: "অপেক্ষমাণ বাস ২৫", wait: "৩০ মিনিট", status: "ক্লিয়ার", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "চিলমারী-রৌমারী (কুড়িগ্রাম)", ferries: "২টি ফেরি সচল", vehicles: "নদী চ্যানেল স্বাভাবিক", wait: "স্বাভাবিক", status: "সচল", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "সেন্টমার্টিন সি-ক্রুজ", ferries: "কর্ণফুলী ও বে ক্রুজ", vehicles: "কক্সবাজার ও টেকনাফ জেটিঘাট", wait: "সকাল ৯:৩০", status: "বোর্ডিং প্রস্তুত", color: "bg-cyan-500/20 text-cyan-300" },
-                { name: "সুন্দরবন সাফারি ক্রুজ", ferries: "এমএল বাওয়ালী ও সিলভার", vehicles: "মোংলা বন্দর ফরেস্ট জেটি", wait: "সকাল ৮:০০", status: "সাফারি রুট ক্লিয়ার", color: "bg-emerald-500/20 text-emerald-300" },
-                { name: "মনপুরা আইল্যান্ড এক্সপ্রেস", ferries: "ফারহান ৩ ও ৪, সোনার তরী", vehicles: "সদরঘাট ৫ নং পন্টুন", wait: "সন্ধ্যা ৫:৩০", status: "অন-টাইম", color: "bg-teal-500/20 text-teal-300" },
-                { name: "বিআইডব্লিউটিএ কন্ট্রোল রুম", ferries: "১৬১১১ টোল-ফ্রি", vehicles: "সার্বক্ষণিক জরুরি নদীবন্দর সেবা", wait: "২৪/৭", status: "লাইভ সক্রিয়", color: "bg-emerald-500/20 text-emerald-300" },
-              ].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-lg bg-cyan-950/80 border border-cyan-800/80 shadow-xs">
-                  <span className="text-zinc-200 font-bold">{item.name}:</span>
-                  <span className="font-mono text-cyan-300 font-black">{item.ferries}</span>
-                  <span className="text-cyan-600">•</span>
-                  <span className="text-amber-300 font-mono text-[11px]">{item.vehicles}</span>
-                  <span className="text-cyan-600">•</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${item.color}`}>
-                    {item.status} ({item.wait})
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ========================================================================= */}
       {/* 2. BMD RIVER PORT WARNING DRAWER / ADVISORY (COLLAPSIBLE) */}
@@ -447,30 +380,20 @@ export default function LaunchSchedulePage() {
         {/* ========================================================================= */}
         {/* 3. EXECUTIVE REAL-TIME DEPARTURE HUB: HERO COUNTDOWN & TELEMETRY */}
         {/* ========================================================================= */}
-        <section className="relative rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-slate-950 via-zinc-950 to-cyan-950/70 p-5 sm:p-7 shadow-2xl overflow-hidden group">
-          {/* Animated Nautical Radar Beam Sweep in Background */}
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full border border-cyan-500/20 pointer-events-none overflow-hidden">
-            <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(6,182,212,0.18)_60deg,transparent_65deg)] animate-radar-sweep origin-center" />
-          </div>
-          <div className="absolute -bottom-16 -left-16 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
-
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-5 sm:p-7 space-y-5">
           {/* Top Bar: Live Telemetry Status & Booking Link */}
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
             <div className="flex items-start sm:items-center gap-3.5">
-              <div className="relative flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 via-teal-500 to-blue-600 text-white shadow-xl shadow-cyan-500/30 shrink-0">
-                <Compass className="h-7 w-7 animate-spin-slow" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-600 text-white shrink-0">
+                <Compass className="h-6 w-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h2 className="text-lg sm:text-2xl font-black text-white tracking-tight">
-                    {lang === "bn" ? "লাইভ লঞ্চ ট্র্যাকিং ও অনলাইন কেবিন বুকিং হাব" : "Live Launch Telemetry & Online Cabin Booking"}
+                    {lang === "bn" ? "লাইভ লঞ্চ ট্র্যাকিং ও অনলাইন কেবিন বুকিং" : "Live Launch Telemetry & Cabin Booking"}
                   </h2>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-black border border-cyan-400/40 shadow-xs">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-80" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
-                    </span>
-                    <span>৫৫টি নৌযান ও ক্রুজ লাইভ</span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold border border-cyan-500/30">
+                    ৫৫টি নৌযান ও ক্রুজ লাইভ
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-zinc-300/80 mt-1 max-w-3xl">
