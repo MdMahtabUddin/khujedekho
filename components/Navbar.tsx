@@ -452,6 +452,19 @@ export function Navbar() {
                           </div>
                         </Link>
                       </li>
+                      <li>
+                        <Link
+                          href="/tourist-places"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 bg-teal-50/80 dark:bg-teal-950/40 hover:bg-teal-100 dark:hover:bg-teal-950/70 border border-teal-200/80 dark:border-teal-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
+                        >
+                          <Compass className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-black block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
+                            <span className="text-[10px] text-teal-700 dark:text-teal-400">{lang === "bn" ? "৮ বিভাগ ও জেলাভিত্তিক ঘোরার জায়গা" : "All 8 Divisions & Local Hangouts"}</span>
+                          </div>
+                        </Link>
+                      </li>
                     </ul>
                   </div>
 
@@ -581,6 +594,19 @@ export function Navbar() {
                           </div>
                         </Link>
                       </li>
+                      <li>
+                        <Link
+                          href="/tourist-places"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 bg-teal-50/80 dark:bg-teal-950/40 hover:bg-teal-100 dark:hover:bg-teal-950/70 border border-teal-200/80 dark:border-teal-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
+                        >
+                          <Compass className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-black block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
+                            <span className="text-[10px] text-teal-700 dark:text-teal-400">{lang === "bn" ? "৮ বিভাগ ও জেলাভিত্তিক ঘোরার জায়গা" : "All 8 Divisions & Local Hangouts"}</span>
+                          </div>
+                        </Link>
+                      </li>
                     </ul>
                   </div>
 
@@ -703,6 +729,19 @@ export function Navbar() {
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "সরকারি ছুটির ক্যালেন্ডার" : "Govt Holidays Calendar"}</span>
                             <span className="text-[10px] text-zinc-500">{lang === "bn" ? "বাৎসরিক ছুটি ও ব্যাংক হলিডে" : "Annual & Bank Holidays"}</span>
+                          </div>
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/tourist-places"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 bg-teal-50/80 dark:bg-teal-950/40 hover:bg-teal-100 dark:hover:bg-teal-950/70 border border-teal-200/80 dark:border-teal-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
+                        >
+                          <Compass className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-black block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
+                            <span className="text-[10px] text-teal-700 dark:text-teal-400">{lang === "bn" ? "৮ বিভাগ ও জেলাভিত্তিক ঘোরার জায়গা" : "All 8 Divisions & Local Hangouts"}</span>
                           </div>
                         </Link>
                       </li>
@@ -842,6 +881,19 @@ export function Navbar() {
                           </div>
                         </Link>
                       </li>
+                      <li>
+                        <Link
+                          href="/tourist-places"
+                          onClick={() => setCivicMenuOpen(false)}
+                          className="flex items-start gap-2 rounded-xl p-1.5 bg-teal-50/80 dark:bg-teal-950/40 hover:bg-teal-100 dark:hover:bg-teal-950/70 border border-teal-200/80 dark:border-teal-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
+                        >
+                          <Compass className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
+                          <div>
+                            <span className="font-black block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
+                            <span className="text-[10px] text-teal-700 dark:text-teal-400">{lang === "bn" ? "৮ বিভাগ ও জেলাভিত্তিক ঘোরার জায়গা" : "All 8 Divisions & Local Hangouts"}</span>
+                          </div>
+                        </Link>
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -862,6 +914,16 @@ export function Navbar() {
               </>
             )}
           </div>
+
+          {/* 1.5 Tourist & Leisure Places (ভ্রমণ ও দর্শনীয় স্থান) */}
+          <Link
+            href="/tourist-places"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 border border-teal-200/80 dark:border-teal-800/70 text-teal-800 dark:text-teal-300 px-3 h-8 text-xs font-bold transition-all active:scale-95 whitespace-nowrap shrink-0"
+            title={lang === "bn" ? "সারা দেশের দর্শনীয় স্থান ও অবসর আড্ডা স্পট" : "Bangladesh Tourist & Leisure Places"}
+          >
+            <Compass className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+            <span>{lang === "bn" ? "দর্শনীয় স্থান" : "Tourist Places"}</span>
+          </Link>
 
           {/* 2. Emergency Hub (জরুরি সেবা) */}
           <Link

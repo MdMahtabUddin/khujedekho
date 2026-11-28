@@ -1089,6 +1089,7 @@ export default function HomePage() {
                   {lang === "en" ? "Quick Access:" : "দ্রুত এক্সেস:"}
                 </span>
                 {[
+                  { href: "/tourist-places", bn: "ভ্রমণ ও দর্শনীয় স্থান", en: "Tourist Places" },
                   { href: "/emergency-helpline", bn: "জরুরি হেল্পলাইন (৯৯৯)", en: "Emergency Helpline" },
                   { href: "/gold", bn: "স্বর্ণের দাম (BAJUS)", en: "Gold Rate" },
                   { href: "/forex", bn: "ডলার ও রেমিট্যান্স", en: "Forex & Remittance" },

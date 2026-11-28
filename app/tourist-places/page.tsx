@@ -46,6 +46,7 @@ import {
 export default function TouristPlacesPage() {
   const { lang } = useLanguage();
   const [selectedDivision, setSelectedDivision] = useState<string>("all");
+  const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
   const [sortBy, setSortBy] = useState<"featured" | "name" | "division">("featured");
@@ -60,12 +61,25 @@ export default function TouristPlacesPage() {
       const params = new URLSearchParams(window.location.search);
       const cat = params.get("category");
       const div = params.get("division");
+      const dist = params.get("district");
       const q = params.get("q");
       if (cat) setSelectedCategory(cat);
       if (div) setSelectedDivision(div);
+      if (dist) setSelectedDistrict(dist);
       if (q) setSearch(q);
     }
   }, []);
+
+  // Available districts based on selectedDivision
+  const availableDistricts = useMemo(() => {
+    const set = new Set<string>();
+    BANGLADESH_TOURIST_PLACES.forEach((p) => {
+      if (selectedDivision === "all" || p.divisionId === selectedDivision) {
+        set.add(p.districtBn);
+      }
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b, "bn"));
+  }, [selectedDivision]);
 
   // Filtered tourist places
   const filteredPlaces = useMemo(() => {
@@ -73,7 +87,11 @@ export default function TouristPlacesPage() {
       if (selectedDivision !== "all" && p.divisionId !== selectedDivision) {
         return false;
       }
+      if (selectedDistrict !== "all" && p.districtBn !== selectedDistrict) {
+        return false;
+      }
       if (selectedCategory !== "all") {
+        if (selectedCategory === "leisure" && !p.categoryBn.includes("অবসর") && !p.categoryBn.includes("পার্ক") && !p.categoryBn.includes("নদীতীর")) return false;
         if (selectedCategory === "nature" && !p.categoryBn.includes("পাহাড়")) return false;
         if (selectedCategory === "beach" && !p.categoryBn.includes("সমুদ্র") && !p.categoryBn.includes("দ্বীপ")) return false;
         if (selectedCategory === "water" && !p.categoryBn.includes("হাওর") && !p.categoryBn.includes("জলপ্রপাত")) return false;
@@ -95,7 +113,7 @@ export default function TouristPlacesPage() {
       }
       return true;
     });
-  }, [selectedDivision, selectedCategory, search]);
+  }, [selectedDivision, selectedDistrict, selectedCategory, search]);
 
   // Sorted list
   const sortedPlaces = useMemo(() => {
@@ -109,18 +127,28 @@ export default function TouristPlacesPage() {
     return list;
   }, [filteredPlaces, sortBy]);
 
-  // Division counts
-  const divisionCounts = useMemo(() => {
-    return {
-      all: BANGLADESH_TOURIST_PLACES.length,
-      dhaka: BANGLADESH_TOURIST_PLACES.filter((p) => p.divisionId === "dhaka").length,
-      chattogram: BANGLADESH_TOURIST_PLACES.filter((p) => p.divisionId === "chattogram").length,
-      sylhet: BANGLADESH_TOURIST_PLACES.filter((p) => p.divisionId === "sylhet").length,
-    };
+  // Division counts (all 8 divisions)
+  const divisionCounts = useMemo<Record<string, number>>(() => {
+    const counts: Record<string, number> = { all: BANGLADESH_TOURIST_PLACES.length };
+    TOURIST_DIVISIONS.forEach((d) => {
+      if (d.id !== "all") {
+        counts[d.id] = BANGLADESH_TOURIST_PLACES.filter((p) => p.divisionId === d.id).length;
+      }
+    });
+    return counts;
   }, []);
 
   // Category Theme Meta Resolver
   const getCategoryTheme = (categoryBn: string) => {
+    if (categoryBn.includes("অবসর") || categoryBn.includes("পার্ক") || categoryBn.includes("নদীতীর")) {
+      return {
+        icon: <Palmtree className="h-3.5 w-3.5" />,
+        badgeCls: "bg-teal-500/10 text-teal-800 dark:text-teal-300 border-teal-300/60 dark:border-teal-800",
+        accentCls: "from-teal-500 to-emerald-600",
+        tagLabel: "অবসর, পার্ক ও নদীতীর",
+        glowCls: "group-hover:border-teal-400 dark:group-hover:border-teal-600",
+      };
+    }
     if (categoryBn.includes("পাহাড়")) {
       return {
         icon: <Mountain className="h-3.5 w-3.5" />,
@@ -469,17 +497,31 @@ export default function TouristPlacesPage() {
               )}
             </div>
 
-            {/* View Switcher & Sort Selector */}
-            <div className="flex items-center gap-2 self-end sm:self-auto">
+            {/* View Switcher, District & Sort Selector */}
+            <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto">
+              {/* District Filter */}
+              <select
+                value={selectedDistrict}
+                onChange={(e) => setSelectedDistrict(e.target.value)}
+                className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-800 dark:text-zinc-200 focus:outline-none"
+              >
+                <option value="all">সকল জেলা ({availableDistricts.length})</option>
+                {availableDistricts.map((dist) => (
+                  <option key={dist} value={dist}>
+                    {dist} জেলা
+                  </option>
+                ))}
+              </select>
+
               {/* Sort Selector */}
               <select
                 value={sortBy}
                 onChange={(e: any) => setSortBy(e.target.value)}
                 className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-800 dark:text-zinc-200 focus:outline-none"
               >
-                <option value="featured">জনপ্রিয়তা অনুযায়ী (Featured)</option>
+                <option value="featured">জনপ্রিয়তা অনুযায়ী</option>
                 <option value="name">নাম অনুযায়ী (A-Z)</option>
-                <option value="division">বিভাগ অনুযায়ী (Division)</option>
+                <option value="division">বিভাগ অনুযায়ী</option>
               </select>
 
               {/* View Mode Toggle */}
@@ -529,22 +571,18 @@ export default function TouristPlacesPage() {
             <span className="text-xs font-bold text-zinc-400 shrink-0">বিভাগ:</span>
             {TOURIST_DIVISIONS.map((div) => {
               const isSelected = selectedDivision === div.id;
-              const count =
-                div.id === "all"
-                  ? divisionCounts.all
-                  : div.id === "dhaka"
-                  ? divisionCounts.dhaka
-                  : div.id === "chattogram"
-                  ? divisionCounts.chattogram
-                  : divisionCounts.sylhet;
+              const count = divisionCounts[div.id] ?? 0;
 
               return (
                 <button
                   key={div.id}
-                  onClick={() => setSelectedDivision(div.id)}
+                  onClick={() => {
+                    setSelectedDivision(div.id);
+                    setSelectedDistrict("all");
+                  }}
                   className={`rounded-2xl px-4 py-2 text-xs font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
                     isSelected
-                      ? "bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-md shadow-teal-600/25 scale-102"
+                      ? "bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-md shadow-teal-600/25"
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
