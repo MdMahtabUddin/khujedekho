@@ -15,8 +15,12 @@ import {
   Radio,
   Search,
   MapPin,
+  ArrowLeftRight,
+  Clock,
+  CreditCard,
 } from "lucide-react";
 import { getMetroSystemStatus, getBstDate, MetroSystemLiveStatus } from "@/lib/metroLiveTracking";
+import { METRO_STATIONS, calculateMetroFare } from "@/lib/extraCivicData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
 import { BANGLADESH_INTERCITY_TRAINS } from "@/lib/trainLiveTracking";
@@ -28,6 +32,8 @@ export function TransitFourTabsHub() {
 
   // Metro & BST live telemetry (auto-refreshes every 15 seconds)
   const [metroStatus, setMetroStatus] = useState<MetroSystemLiveStatus | null>(null);
+  const [fromStationId, setFromStationId] = useState<string>("uttara-north");
+  const [toStationId, setToStationId] = useState<string>("motijheel");
   const [bstTotalMins, setBstTotalMins] = useState<number>(720);
   const [bstDay, setBstDay] = useState<number>(0);
   const [bstTimeStr, setBstTimeStr] = useState<string>("");
@@ -290,132 +296,128 @@ export function TransitFourTabsHub() {
         </div>
 
         {/* TAB 1: METRO RAIL */}
-        {activeTab === "metro" && (
-          <div className="space-y-6 animate-in fade-in duration-200">
-            {/* 1. Clean International MRT Line-6 Command Card */}
+        {activeTab === "metro" && (() => {
+          const fareResult = calculateMetroFare(fromStationId, toStationId);
+          return (
+          <div className="space-y-5 animate-in fade-in duration-200">
+            {/* Clean Interactive MRT Line-6 Planner Card */}
             <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 p-5 sm:p-6 shadow-xs space-y-5">
-              {/* Metro Header Row */}
+              {/* Top Header Row */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                     <Train className="h-5 w-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
-                        MRT Line-6 লাইভ
-                      </span>
-                      <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
-                        দিয়াবাড়ি (উত্তরা উত্তর) ⇋ মতিঝিল
+                      <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+                        ঢাকা মেট্রোরেল (MRT Line-6)
+                      </h3>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
+                        ১৬ স্টেশন • উত্তরা ⇋ মতিঝিল
                       </span>
                     </div>
-                    <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white mt-0.5">
-                      ঢাকা মেট্রোরেল লাইভ ট্রাফিক ও স্টেশন রাডার
-                    </h3>
-                  </div>
-                </div>
-
-                {/* Status Pill */}
-                <div className="flex items-center gap-2 self-start md:self-auto">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/50 px-3.5 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    <span>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
                       {metroStatus?.isOpen
-                        ? `${toBnDigit(metroStatus.activeTrainsCount)}টি ট্রেন লাইনে সচল • স্বাভাবিক`
-                        : "মেট্রোরেল এই মুহূর্তে বন্ধ"}
-                    </span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Minimalist Visual Transit Line Map (Uttara ⇋ Motijheel) */}
-              <div className="p-4 rounded-xl bg-zinc-50/80 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 space-y-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    <span>উত্তরা উত্তর (দিয়াবাড়ি)</span>
-                  </span>
-                  <span className="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:inline">
-                    ১৬টি স্টেশন • এলিভেটেড রুট • শীতাতপ নিয়ন্ত্রিত
-                  </span>
-                  <span className="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-                    <span>মতিঝিল (শাপলা চত্বর)</span>
-                    <MapPin className="h-3.5 w-3.5 shrink-0" />
-                  </span>
-                </div>
-
-                {/* Graphical Transit Line */}
-                <div className="relative flex items-center justify-between py-2 px-2">
-                  <div className="absolute left-3 right-3 h-1 bg-emerald-500/80 rounded-full" />
-                  {[
-                    "উত্তরা উত্তর",
-                    "পল্লবী",
-                    "মিরপুর-১০",
-                    "কাজীপাড়া",
-                    "ফার্মগেট",
-                    "কারওয়ান বাজার",
-                    "শাহবাগ",
-                    "মতিঝিল",
-                  ].map((stn, idx) => (
-                    <div key={idx} className="relative z-10 flex flex-col items-center">
-                      <div className="h-3.5 w-3.5 rounded-full bg-white dark:bg-zinc-900 border-2 border-emerald-600 shadow-2xs" />
-                      <span className="text-[10px] font-semibold text-zinc-600 dark:text-zinc-300 mt-1.5 hidden md:block whitespace-nowrap">
-                        {stn}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 3 Clean Metro Highlights */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-xl bg-zinc-50/70 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400 block">
-                    হেডওয়ে ও ফ্রিকোয়েন্সি
-                  </span>
-                  <p className="text-sm font-black text-zinc-900 dark:text-white">
-                    {metroStatus?.isOpen
-                      ? `প্রতি ${toBnDigit(metroStatus.headwayMinutes)} মিনিট পরপর ট্রেন`
-                      : "সকাল ৭:১০ - রাত ৯:৪০"}
-                  </p>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                    পিক আওয়ারে প্রতি ৫-৮ মিনিট এবং অফ-পিক আওয়ারে ১০-১২ মিনিট পরপর ট্রেন।
-                  </p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-zinc-50/70 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400 block">
-                    ভাড়া ও ১০% ছাড়
-                  </span>
-                  <p className="text-sm font-black text-zinc-900 dark:text-white">
-                    সর্বনিম্ন ৳২০ • সর্বোচ্চ ৳১০০
-                  </p>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                    এমআরটি পাস বা র‍্যাপিড পাস ব্যবহারে স্বয়ংক্রিয় ১০% সরকারি ছাড়।
-                  </p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 flex flex-col justify-between space-y-2">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400 block">
-                      স্টেশন এক্সিট ও লাইভ রাডার
-                    </span>
-                    <p className="text-sm font-black text-zinc-900 dark:text-white mt-0.5">
-                      লিফট, এস্কেলেটর ও গেট ম্যাপ
+                        ? `সচল: ${toBnDigit(metroStatus.activeTrainsCount)}টি ট্রেন • প্রতি ${toBnDigit(metroStatus.headwayMinutes)} মি. পরপর`
+                        : "নিয়মিত সময়: সকাল ৭:১০ – রাত ৯:৪০ (শুক্রবার ৩:০০ PM)"}
                     </p>
                   </div>
-                  <Link
-                    href="/metro"
-                    className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>মেট্রো লাইভ পেজে দেখুন</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                </div>
+
+                <Link
+                  href="/metro"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold shadow-xs transition-all active:scale-95 self-start md:self-auto"
+                >
+                  <span>লাইভ স্টেশন রাডার</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              {/* Interactive Route & Fare Planner */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                {/* Left: Station Selectors */}
+                <div className="lg:col-span-7 rounded-xl bg-zinc-50/80 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 p-4 flex flex-col justify-center gap-3">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
+                    <div className="flex-1 space-y-1">
+                      <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 block">
+                        কোথা থেকে উঠবেন
+                      </label>
+                      <select
+                        value={fromStationId}
+                        onChange={(e) => setFromStationId(e.target.value)}
+                        className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2.5 text-xs font-bold text-zinc-900 dark:text-white focus:border-emerald-500 focus:outline-none cursor-pointer"
+                      >
+                        {METRO_STATIONS.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.order}. {s.nameBn}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const prevFrom = fromStationId;
+                        setFromStationId(toStationId);
+                        setToStationId(prevFrom);
+                      }}
+                      title="স্টেশন অদল-বদল করুন"
+                      className="h-9 w-9 shrink-0 self-center sm:self-end rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-600 flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ArrowLeftRight className="h-4 w-4" />
+                    </button>
+
+                    <div className="flex-1 space-y-1">
+                      <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 block">
+                        কোথায় নামবেন
+                      </label>
+                      <select
+                        value={toStationId}
+                        onChange={(e) => setToStationId(e.target.value)}
+                        className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2.5 text-xs font-bold text-zinc-900 dark:text-white focus:border-emerald-500 focus:outline-none cursor-pointer"
+                      >
+                        {METRO_STATIONS.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.order}. {s.nameBn}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right: Instant Fare & Time Output */}
+                <div className="lg:col-span-5 grid grid-cols-3 gap-2.5">
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-3 flex flex-col justify-center text-center">
+                    <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400">একক টিকিট</span>
+                    <span className="text-xl font-black font-mono text-zinc-900 dark:text-white mt-0.5">
+                      ৳{toBnDigit(fareResult.singleFare)}
+                    </span>
+                  </div>
+
+                  <div className="rounded-xl border border-emerald-200/90 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 p-3 flex flex-col justify-center text-center">
+                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">র‍্যাপিড পাস</span>
+                    <span className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-300 mt-0.5">
+                      ৳{toBnDigit(fareResult.rapidPassFare)}
+                    </span>
+                    <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400">১০% ছাড়</span>
+                  </div>
+
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-3 flex flex-col justify-center text-center">
+                    <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400">আনুমানিক সময়</span>
+                    <span className="text-xl font-black font-mono text-zinc-900 dark:text-white mt-0.5">
+                      ~{toBnDigit(fareResult.approxMinutes)} মি.
+                    </span>
+                    <span className="text-[9px] text-zinc-500">{toBnDigit(fareResult.stationCount)} স্টেশন</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        )}
+          );
+        })()}
 
         {/* TAB 2: DHAKA LOCAL BUS ROUTE & FARE FINDER */}
         {activeTab === "bus" && (
