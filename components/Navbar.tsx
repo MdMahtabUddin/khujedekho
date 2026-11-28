@@ -199,16 +199,16 @@ export function Navbar() {
       {/* Top micro neon beam accent */}
       <div className={`h-[2px] w-full bg-gradient-to-r ${theme.beamGradient} transition-all duration-1000`} />
 
-      <div className="mx-auto flex min-h-[4.25rem] sm:min-h-[4.75rem] max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-2.5 sm:gap-4 py-1">
-        {/* Left: Brand Logo + Dynamic Weather & Prayer Telemetry Ticker Underneath "সঠিক সময়ে সঠিক ঠিকানায়" */}
-        <div className="flex flex-col items-start justify-center min-w-0 shrink-0 py-0.5">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-3">
+        {/* Left: Brand Logo + Inline Weather & Prayer Telemetry Pill */}
+        <div className="flex items-center gap-3 min-w-0 shrink-0">
           <Logo size="md" />
 
-          {/* Peaceful Eye-Friendly Weather & Prayer Telemetry Micro-Pill (Directly Under Slogan "সঠিক সময়ে সঠিক ঠিকানায়") */}
+          {/* Inline Weather & Prayer Telemetry Micro-Pill (Desktop XL+) */}
           {isSectionEnabled("weatherPrayerTicker") && (
           <Link
             href="/weather-aqi"
-            className="group relative inline-flex items-center gap-1.5 rounded-full bg-zinc-100/70 hover:bg-emerald-50/60 dark:bg-zinc-850/60 dark:hover:bg-zinc-800/80 border border-zinc-200/70 dark:border-zinc-800/70 hover:border-emerald-400/50 px-2 py-0.5 text-[9px] sm:text-[9.5px] font-medium text-zinc-600 dark:text-zinc-300 transition-all duration-300 cursor-pointer select-none overflow-hidden max-w-[200px] xs:max-w-[240px] sm:max-w-[290px] mt-0.5 ml-9 sm:ml-10 shadow-2xs hover:shadow-xs"
+            className="hidden xl:inline-flex group relative items-center gap-1.5 rounded-full bg-zinc-100/80 hover:bg-emerald-50/80 dark:bg-zinc-800/70 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/70 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 transition-all cursor-pointer select-none overflow-hidden max-w-[230px]"
             title={lang === "bn" ? "লাইভ আবহাওয়া ও নামাজের সময়সূচি দেখুন" : "View Live Weather & Prayer Schedule"}
           >
             {/* Live Indicator Soft Peaceful Pulse */}
@@ -285,14 +285,14 @@ export function Navbar() {
           <div className="relative shrink-0" ref={dropdownRef}>
             <button
               onClick={() => setCivicMenuOpen(!civicMenuOpen)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white px-3 sm:px-3.5 h-8 text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/70 text-zinc-800 dark:text-zinc-100 px-3 sm:px-3.5 h-8 text-xs font-bold transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <Compass className="h-3.5 w-3.5 text-emerald-200 animate-spin-slow shrink-0" />
+              <Compass className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>{lang === "bn" ? "নাগরিক সেবা" : "Civic Hub"}</span>
-              <span className="hidden sm:inline-block px-1.5 py-0.2 rounded-full bg-emerald-800/80 text-[9px] font-bold text-emerald-100">
-                ২৪+
+              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">
+                {lang === "bn" ? "২৪+" : "24+"}
               </span>
-              <ChevronDown className={`h-3 w-3 text-emerald-200 transition-transform duration-200 ${civicMenuOpen ? "rotate-180" : ""}`} />
+              <ChevronDown className={`h-3 w-3 text-zinc-500 transition-transform duration-200 ${civicMenuOpen ? "rotate-180" : ""}`} />
             </button>
 
             {/* Mega Menu Dropdown (Structured 4-Column Layout — All Services & Calculators Visible) */}
@@ -863,13 +863,13 @@ export function Navbar() {
             )}
           </div>
 
-          {/* 2. Emergency Hub (জরুরি সেবা) Button Directly After Civic Hub */}
+          {/* 2. Emergency Hub (জরুরি সেবা) */}
           <Link
-            href="/ambulance"
-            className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white px-3 sm:px-3.5 h-8 text-xs font-black transition-all shadow-md shadow-rose-700/20 active:scale-95 whitespace-nowrap shrink-0"
-            title={lang === "bn" ? "জরুরি অ্যাম্বুলেন্স, রক্ত ও হাসপাতাল হটলাইন" : "Emergency Ambulance, Blood & Hospital"}
+            href="/emergency-helpline"
+            className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 border border-rose-200/80 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 px-3 h-8 text-xs font-bold transition-all active:scale-95 whitespace-nowrap shrink-0"
+            title={lang === "bn" ? "জরুরি হেল্পলাইন (৯৯৯), অ্যাম্বুলেন্স ও হাসপাতাল" : "Emergency Helplines, Ambulance & Hospital"}
           >
-            <Siren className="h-3.5 w-3.5 text-rose-200 animate-pulse shrink-0" />
+            <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
             <span className="hidden xs:inline">{lang === "bn" ? "জরুরি সেবা" : "Emergency"}</span>
             <span className="xs:hidden">{lang === "bn" ? "জরুরি" : "SOS"}</span>
           </Link>
@@ -882,10 +882,10 @@ export function Navbar() {
                 window.dispatchEvent(new CustomEvent("open-bondhu"));
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer shrink-0 border border-emerald-400/40"
+            className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition-all active:scale-95 cursor-pointer shrink-0"
             title={lang === "bn" ? "বন্ধু AI ডিজিটাল সহকারী খুলুন" : "Open Bondhu AI Assistant"}
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse shrink-0" />
+            <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span className="hidden xs:inline">বন্ধু AI</span>
             <span className="xs:hidden">AI</span>
           </button>
