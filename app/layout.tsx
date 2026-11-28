@@ -142,6 +142,7 @@ export const metadata: Metadata = {
     languages: {
       "bn-BD": "https://khujedekho.xyz",
       "en-US": "https://khujedekho.xyz",
+      "x-default": "https://khujedekho.xyz",
     },
   },
   robots: {
