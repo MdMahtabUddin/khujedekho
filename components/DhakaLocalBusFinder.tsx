@@ -845,8 +845,8 @@ export function DhakaLocalBusFinder({
         </div>
       )}
 
-      {/* 7. ALL BUS CAPSULES CLOUD (ONE-CLICK SELECTION) */}
-      {matchedBuses.length > 0 && (
+      {/* 7. ALL BUS CAPSULES CLOUD (HIDDEN PER USER REQUEST) */}
+      {false && matchedBuses.length > 0 && (
         <div className="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-2.5 shadow-md">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
             <span className="font-black text-white flex items-center gap-1.5 flex-wrap">
