@@ -61,6 +61,7 @@ import {
   HelpCircle,
   SlidersHorizontal,
   ChevronDown,
+  Mail,
 } from "lucide-react";
 
 type AdminTab =
@@ -76,6 +77,7 @@ type AdminTab =
   | "businesses"
   | "claims"
   | "reports"
+  | "contact_messages"
   | "holidays"
   | "telemetry"
   | "audit_security"
@@ -102,6 +104,8 @@ export default function SentuAdminPage() {
   const [loading, setLoading] = useState(true);
   const [isRefreshingTelemetry, setIsRefreshingTelemetry] = useState(false);
   const [actionMsg, setActionMsg] = useState("");
+  const [contactMessages, setContactMessages] = useState<any[]>([]);
+  const [unreadContactCount, setUnreadContactCount] = useState(0);
 
   // Section Toggle Local State (Staged Draft + Explicit Save)
   const [localSettings, setLocalSettings] = useState<SectionSettings>(settings);
@@ -167,10 +171,17 @@ export default function SentuAdminPage() {
   const loadAdminData = useCallback(async () => {
     setLoading(true);
     try {
-      const [statsRes, teleRes] = await Promise.allSettled([
+      const [statsRes, teleRes, contactRes] = await Promise.allSettled([
         fetch("/api/admin/stats"),
         fetch("/api/admin/telemetry"),
+        fetch("/api/contact"),
       ]);
+
+      if (contactRes.status === "fulfilled" && contactRes.value.ok) {
+        const cJson = await contactRes.value.json();
+        setContactMessages(cJson?.messages || []);
+        setUnreadContactCount(cJson?.unreadCount || 0);
+      }
 
       if (statsRes.status === "fulfilled" && statsRes.value.ok) {
         const json = await statsRes.value.json();
@@ -1067,6 +1078,33 @@ export default function SentuAdminPage() {
                 </div>
                 <span className="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
                   {toBnDigit(adminData?.reports?.length || 0)}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("contact_messages");
+                  setIsSidebarOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  activeTab === "contact_messages"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
+                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <Mail className="h-4 w-4 text-emerald-500" />
+                  <span>যোগাযোগ বার্তা (Inbox)</span>
+                </div>
+                <span
+                  className={`text-[10px] font-black px-1.5 py-0.2 rounded-full ${
+                    unreadContactCount > 0
+                      ? "bg-rose-500 text-white"
+                      : "bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                  }`}
+                >
+                  {toBnDigit(unreadContactCount > 0 ? unreadContactCount : contactMessages.length)}
                 </span>
               </button>
 
@@ -3032,6 +3070,151 @@ export default function SentuAdminPage() {
                   </table>
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* ========================================================================= */}
+          {/* TAB: CONTACT MESSAGES INBOX                                               */}
+          {/* ========================================================================= */}
+          {activeTab === "contact_messages" && (
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4">
+                <div>
+                  <h2 className="text-base font-black text-zinc-900 dark:text-white flex items-center gap-2">
+                    <Mail className="h-5 w-5 text-emerald-500" />
+                    যোগাযোগ বার্তা ইনবক্স ({toBnDigit(contactMessages.length)}টি)
+                  </h2>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    ওয়েবসাইটের &ldquo;আমাদের বার্তা পাঠান&rdquo; ফর্ম থেকে আসা সকল বার্তা এখানে সরাসরি সংরক্ষিত হয়।
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  {unreadContactCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await fetch("/api/contact", {
+                          method: "PATCH",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ action: "mark_all_read" }),
+                        });
+                        if (res.ok) {
+                          const data = await res.json();
+                          setContactMessages(data.messages || []);
+                          setUnreadContactCount(0);
+                          setActionMsg("সব বার্তা পঠিত হিসেবে চিহ্নিত হয়েছে।");
+                        }
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      সব পঠিত করুন ({toBnDigit(unreadContactCount)})
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={loadAdminData}
+                    className="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" />
+                    রিফ্রেশ
+                  </button>
+                </div>
+              </div>
+
+              {contactMessages.length === 0 ? (
+                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-10 text-center">
+                  <Mail className="h-10 w-10 text-zinc-300 dark:text-zinc-700 mx-auto mb-3" />
+                  <p className="text-sm font-bold text-zinc-700 dark:text-zinc-300">এখনও কোনো বার্তা আসেনি</p>
+                  <p className="text-xs text-zinc-500 mt-1">
+                    কেউ /contact পেজ থেকে বার্তা পাঠালে তা এখানে দেখাবে এবং khujedekho.bd@gmail.com-এ ফরোয়ার্ড হবে।
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {contactMessages.map((msg) => (
+                    <div
+                      key={msg.id}
+                      className={`rounded-2xl border p-4 transition-all ${
+                        msg.read
+                          ? "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
+                          : "bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-500/40"
+                      }`}
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                        <div>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-bold text-sm text-zinc-900 dark:text-white">{msg.name}</span>
+                            {!msg.read && (
+                              <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">
+                                নতুন
+                              </span>
+                            )}
+                            <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-[10px] font-bold">
+                              {msg.category === "correction"
+                                ? "তথ্য সংশোধন"
+                                : msg.category === "partnership"
+                                  ? "পার্টনারশিপ"
+                                  : msg.category === "technical"
+                                    ? "টেকনিক্যাল/বাগ"
+                                    : "সাধারণ"}
+                            </span>
+                          </div>
+                          <a
+                            href={`mailto:${msg.email}`}
+                            className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-mono"
+                          >
+                            {msg.email}
+                          </a>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] text-zinc-400 font-mono">
+                            {new Date(msg.createdAt).toLocaleString("bn-BD")}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const res = await fetch("/api/contact", {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ id: msg.id, read: !msg.read }),
+                              });
+                              if (res.ok) {
+                                const data = await res.json();
+                                setContactMessages(data.messages || []);
+                                setUnreadContactCount(data.unreadCount || 0);
+                              }
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-[11px] font-bold text-zinc-700 dark:text-zinc-200 cursor-pointer"
+                          >
+                            {msg.read ? "অপঠিত রাখুন" : "পঠিত করুন"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const res = await fetch(`/api/contact?id=${encodeURIComponent(msg.id)}`, {
+                                method: "DELETE",
+                              });
+                              if (res.ok) {
+                                const data = await res.json();
+                                setContactMessages(data.messages || []);
+                                setUnreadContactCount(data.unreadCount || 0);
+                                setActionMsg("বার্তাটি মুছে ফেলা হয়েছে।");
+                              }
+                            }}
+                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                            title="মুছে ফেলুন"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                      <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap leading-relaxed bg-zinc-50 dark:bg-zinc-950/60 rounded-xl p-3 border border-zinc-200/70 dark:border-zinc-800/80">
+                        {msg.message}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

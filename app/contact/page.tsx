@@ -13,15 +13,52 @@ export default function ContactPage() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate instantaneous client-side feedback dispatch
-    setTimeout(() => {
+    setSubmitError("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSubmitError(data?.error || "বার্তা পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।");
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Best-effort free email forwarding via FormSubmit.co (no API key or paid SMTP required)
+      fetch("https://formsubmit.co/ajax/khujedekho.bd@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          category: formData.category,
+          message: formData.message,
+          _subject: `KhujeDekho নতুন বার্তা (${formData.category}) - ${formData.name}`,
+          _template: "table",
+        }),
+      }).catch(() => {
+        // Admin Inbox already persisted the message safely
+      });
+
       setIsSubmitting(false);
       setIsSubmitted(true);
-    }, 800);
+    } catch {
+      setSubmitError("নেটওয়ার্ক সমস্যার কারণে বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।");
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -180,6 +217,12 @@ export default function ContactPage() {
                       className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500 transition-colors resize-none"
                     />
                   </div>
+
+                  {submitError && (
+                    <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300">
+                      {submitError}
+                    </div>
+                  )}
 
                   <button
                     type="submit"
