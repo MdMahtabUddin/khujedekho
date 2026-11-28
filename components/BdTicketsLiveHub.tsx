@@ -318,12 +318,15 @@ export function BdTicketsLiveHub() {
     fetchLiveTelemetry();
   }, [fetchLiveTelemetry]);
 
+  const formatPlaceBn = (bn: string) =>
+    bn.replace("গাবতলী (ঢাকা)", "গাবতলী, ঢাকা").replace("গুলিস্তান (ঢাকা)", "গুলিস্তান, ঢাকা");
+
   // Unique origins and destinations
   const uniqueOrigins = useMemo(() => {
     const map = new Map<string, { en: string; bn: string }>();
     routes.forEach((r) => {
       if (!map.has(r.fromEn)) {
-        map.set(r.fromEn, { en: r.fromEn, bn: r.fromBn });
+        map.set(r.fromEn, { en: r.fromEn, bn: formatPlaceBn(r.fromBn) });
       }
     });
     return Array.from(map.values()).sort((a, b) => a.bn.localeCompare(b.bn, "bn"));
@@ -334,7 +337,7 @@ export function BdTicketsLiveHub() {
     routes.forEach((r) => {
       if (selectedFrom === "all" || r.fromEn.toLowerCase() === selectedFrom.toLowerCase()) {
         if (!map.has(r.toEn)) {
-          map.set(r.toEn, { en: r.toEn, bn: r.toBn });
+          map.set(r.toEn, { en: r.toEn, bn: formatPlaceBn(r.toBn) });
         }
       }
     });
