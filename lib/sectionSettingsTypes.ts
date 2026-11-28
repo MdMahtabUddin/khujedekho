@@ -27,6 +27,13 @@ export interface SectionSettings {
   tabGovJobs: boolean;             // 🏛️ সরকারি চাকরি ও মেগা সার্কুলার
   tabPrayer: boolean;              // 🕌 নামাজের সময়সূচি ও বঙ্গাব্দ দিনপঞ্জি
 
+  // 3.5 Transit 5 Sub-Tabs Control
+  transitTabMetro: boolean;        // মেট্রোরেল MRT Line-6
+  transitTabBus: boolean;          // বাস রুট (ঢাকা লোকাল)
+  transitTabTrain: boolean;        // আন্তঃনগর ট্রেন
+  transitTabLaunch: boolean;       // লঞ্চ শিডিউল
+  transitTabPlane: boolean;        // ফ্লাইট / প্লেন
+
   // 4. Auxiliary & Content Sections
   civicToolsWidget: boolean;       // Daily Market & Civic Tools rates widget
   prizeBondChecker: boolean;       // ১০০ টাকার প্রাইজবন্ড ড্র রেজাল্ট চেকার
@@ -105,6 +112,13 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   tabBajaar: true,
   tabGovJobs: true,
   tabPrayer: true,
+
+  // Transit 5 Sub-Tabs Control
+  transitTabMetro: true,
+  transitTabBus: true,
+  transitTabTrain: true,
+  transitTabLaunch: true,
+  transitTabPlane: true,
 
   // Auxiliary Sections
   civicToolsWidget: true,

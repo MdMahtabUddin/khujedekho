@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { getMetroSystemStatus, getBstDate, MetroSystemLiveStatus } from "@/lib/metroLiveTracking";
 import { METRO_STATIONS, calculateMetroFare } from "@/lib/extraCivicData";
+import { useSectionSettings } from "@/components/SectionSettingsContext";
+import { SectionSettings } from "@/lib/sectionSettingsTypes";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
 import { BANGLADESH_INTERCITY_TRAINS } from "@/lib/trainLiveTracking";
@@ -28,7 +30,32 @@ import { BANGLADESH_LAUNCH_DATABASE } from "@/lib/launchLiveTracking";
 
 export function TransitFourTabsHub() {
   type TransitTab = "metro" | "bus" | "train" | "launch" | "plane";
+  const { isSectionEnabled } = useSectionSettings();
   const [activeTab, setActiveTab] = useState<TransitTab>("metro");
+
+  const transitTabsList: {
+    id: TransitTab;
+    settingKey: keyof SectionSettings;
+    labelBn: string;
+    subBn: string;
+    icon: typeof Train;
+    activeCls: string;
+    iconCls: string;
+  }[] = [
+    { id: "metro", settingKey: "transitTabMetro", labelBn: "মেট্রোরেল", subBn: "MRT Line-6", icon: Train, activeCls: "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 shadow-sm", iconCls: "bg-emerald-600 text-white" },
+    { id: "bus", settingKey: "transitTabBus", labelBn: "বাস রুট", subBn: "ঢাকা লোকাল", icon: Bus, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+    { id: "train", settingKey: "transitTabTrain", labelBn: "আন্তঃনগর ট্রেন", subBn: "বাংলাদেশ রেলওয়ে", icon: Train, activeCls: "border-teal-500 bg-teal-50/90 dark:bg-teal-950/50 text-teal-900 dark:text-teal-200 shadow-sm", iconCls: "bg-teal-600 text-white" },
+    { id: "launch", settingKey: "transitTabLaunch", labelBn: "লঞ্চ শিডিউল", subBn: "সদরঘাট টার্মিনাল", icon: Ship, activeCls: "border-indigo-500 bg-indigo-50/90 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 shadow-sm", iconCls: "bg-indigo-600 text-white" },
+    { id: "plane", settingKey: "transitTabPlane", labelBn: "ফ্লাইট / প্লেন", subBn: "বিমানবন্দর ও FIDS", icon: Plane, activeCls: "border-amber-500 bg-amber-50/90 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 shadow-sm", iconCls: "bg-amber-600 text-white" },
+  ];
+
+  const enabledTransitTabs = transitTabsList.filter((t) => isSectionEnabled(t.settingKey));
+
+  useEffect(() => {
+    if (enabledTransitTabs.length > 0 && !enabledTransitTabs.some((t) => t.id === activeTab)) {
+      setActiveTab(enabledTransitTabs[0].id);
+    }
+  }, [enabledTransitTabs, activeTab]);
 
   // Metro & BST live telemetry (auto-refreshes every 15 seconds)
   const [metroStatus, setMetroStatus] = useState<MetroSystemLiveStatus | null>(null);
@@ -254,15 +281,9 @@ export function TransitFourTabsHub() {
             )}
           </div>
 
-          {/* 5 Equal Modern Transit Mode Tabs */}
+          {/* Enabled Modern Transit Mode Tabs */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            {[
-              { id: "metro", labelBn: "মেট্রোরেল", subBn: "MRT Line-6", icon: Train, activeCls: "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 shadow-sm", iconCls: "bg-emerald-600 text-white" },
-              { id: "bus", labelBn: "বাস রুট", subBn: "ঢাকা লোকাল", icon: Bus, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
-              { id: "train", labelBn: "আন্তঃনগর ট্রেন", subBn: "বাংলাদেশ রেলওয়ে", icon: Train, activeCls: "border-teal-500 bg-teal-50/90 dark:bg-teal-950/50 text-teal-900 dark:text-teal-200 shadow-sm", iconCls: "bg-teal-600 text-white" },
-              { id: "launch", labelBn: "লঞ্চ শিডিউল", subBn: "সদরঘাট টার্মিনাল", icon: Ship, activeCls: "border-indigo-500 bg-indigo-50/90 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 shadow-sm", iconCls: "bg-indigo-600 text-white" },
-              { id: "plane", labelBn: "ফ্লাইট / প্লেন", subBn: "বিমানবন্দর ও FIDS", icon: Plane, activeCls: "border-amber-500 bg-amber-50/90 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 shadow-sm", iconCls: "bg-amber-600 text-white" },
-            ].map((tab) => {
+            {enabledTransitTabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (

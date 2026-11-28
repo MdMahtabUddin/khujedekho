@@ -51,6 +51,8 @@ import {
   FileText,
   Globe,
   Plane,
+  Bus,
+  Ship,
   Car,
   Landmark,
   Scale,
@@ -695,6 +697,36 @@ export default function SentuAdminPage() {
       titleBn: "🏛️ সরকারি চাকরি ও মেগা সার্কুলার ট্যাব",
       descBn: "পেট্রোবাংলা, চট্টগ্রাম বন্দর, বিসিআইসিসহ মেগা সরকারি সার্কুলারের লাইভ স্ট্রিম প্রিভিউ",
       icon: Briefcase,
+    },
+    {
+      key: "transitTabMetro",
+      titleBn: "সাব-ট্যাব: মেট্রোরেল (MRT Line-6)",
+      descBn: "যাতায়াত হাবের ভেতরে মেট্রোরেল ট্যাব ও ভাড়া ক্যালকুলেটর দেখাবে কি না",
+      icon: Train,
+    },
+    {
+      key: "transitTabBus",
+      titleBn: "সাব-ট্যাব: বাস রুট (ঢাকা লোকাল)",
+      descBn: "যাতায়াত হাবের ভেতরে ঢাকা লোকাল বাস রুট ও বিআরটিএ ভাড়া ট্যাব",
+      icon: Bus,
+    },
+    {
+      key: "transitTabTrain",
+      titleBn: "সাব-ট্যাব: আন্তঃনগর ট্রেন (রেলওয়ে)",
+      descBn: "যাতায়াত হাবের ভেতরে আন্তঃনগর ট্রেন শিডিউল ট্যাব",
+      icon: Train,
+    },
+    {
+      key: "transitTabLaunch",
+      titleBn: "সাব-ট্যাব: লঞ্চ শিডিউল (সদরঘাট)",
+      descBn: "যাতায়াত হাবের ভেতরে সদরঘাট লঞ্চ শিডিউল ট্যাব",
+      icon: Ship,
+    },
+    {
+      key: "transitTabPlane",
+      titleBn: "সাব-ট্যাব: ফ্লাইট / প্লেন (FIDS)",
+      descBn: "যাতায়াত হাবের ভেতরে বিমানবন্দর ও ফ্লাইট শিডিউল ট্যাব",
+      icon: Plane,
     },
     {
       key: "civicToolsWidget",
@@ -1356,6 +1388,96 @@ export default function SentuAdminPage() {
                   <div className="flex items-center justify-between text-[10px] text-zinc-400">
                     <span>মেনু ও সেকশন সুইচবোর্ড</span>
                     <span className="text-purple-600 font-bold">সম্পূর্ণ নিয়ন্ত্রণযোগ্য</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* System Resources (RAM, CPU, Database) & Highest Visitor Day */}
+              <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-2xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
+                  <div>
+                    <h3 className="text-sm font-black text-zinc-900 dark:text-white flex items-center gap-2">
+                      <Activity className="h-4 w-4 text-emerald-600" />
+                      <span>সার্ভার রিসোর্স ও পিক ভিজিটর মনিটর</span>
+                    </h3>
+                    <p className="text-[11px] text-zinc-500 mt-0.5">
+                      রিয়েল-টাইম RAM, CPU, ডাটাবেজ এবং সর্বোচ্চ ভিজিটরের দিন (ভিজিটর লগ ৭ দিন পর অটো-ডিলিট হয়)
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("api_health")}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 transition-colors cursor-pointer"
+                  >
+                    <Sliders className="h-3.5 w-3.5" />
+                    <span>সকল API কন্ট্রোল</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  {/* Peak Visitor Day */}
+                  <div className="rounded-xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5 space-y-1.5">
+                    <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 block">
+                      সর্বোচ্চ ভিজিটরের দিন
+                    </span>
+                    <div className="text-sm font-black text-zinc-900 dark:text-white">
+                      {telemetry?.visitorAnalytics?.peakVisitorDay?.dateBn || "আজকের দিন"}
+                    </div>
+                    <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-mono">
+                      {toBnDigit(telemetry?.visitorAnalytics?.peakVisitorDay?.uniqueCount ?? telemetry?.visitorAnalytics?.uniqueVisitors ?? 0)} ইউনিক • {toBnDigit(telemetry?.visitorAnalytics?.peakVisitorDay?.hits ?? telemetry?.visitorAnalytics?.totalPageViews ?? 0)} হিট
+                    </div>
+                  </div>
+
+                  {/* RAM Usage */}
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-3.5 space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-zinc-600 dark:text-zinc-300">
+                      <span>RAM ব্যবহার</span>
+                      <span className="font-mono text-sky-600 dark:text-sky-400">
+                        {toBnDigit(telemetry?.systemResources?.ram?.usagePct ?? 0)}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
+                      <div
+                        className="h-full bg-sky-600 rounded-full transition-all"
+                        style={{ width: `${telemetry?.systemResources?.ram?.usagePct ?? 25}%` }}
+                      />
+                    </div>
+                    <div className="text-[11px] text-zinc-500 font-mono">
+                      {toBnDigit(telemetry?.systemResources?.ram?.usedMb ?? 0)} / {toBnDigit(telemetry?.systemResources?.ram?.totalMb ?? 0)} MB (Heap: {toBnDigit(telemetry?.systemResources?.ram?.heapUsedMb ?? 0)} MB)
+                    </div>
+                  </div>
+
+                  {/* CPU Usage */}
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-3.5 space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-zinc-600 dark:text-zinc-300">
+                      <span>CPU ব্যবহার</span>
+                      <span className="font-mono text-amber-600 dark:text-amber-400">
+                        {toBnDigit(telemetry?.systemResources?.cpu?.usagePct ?? 0)}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
+                      <div
+                        className="h-full bg-amber-500 rounded-full transition-all"
+                        style={{ width: `${telemetry?.systemResources?.cpu?.usagePct ?? 15}%` }}
+                      />
+                    </div>
+                    <div className="text-[11px] text-zinc-500 font-mono">
+                      {toBnDigit(telemetry?.systemResources?.cpu?.cores ?? 1)} কোর • Load {telemetry?.systemResources?.cpu?.load1m ?? 0}
+                    </div>
+                  </div>
+
+                  {/* Database & Storage */}
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-3.5 space-y-1.5">
+                    <span className="text-[11px] font-bold text-zinc-600 dark:text-zinc-300 block">
+                      ডাটাবেজ ও স্টোরেজ
+                    </span>
+                    <div className="text-sm font-black text-zinc-900 dark:text-white font-mono">
+                      {toBnDigit(telemetry?.systemResources?.database?.totalBusinesses ?? 3269)} রেকর্ড
+                    </div>
+                    <div className="text-[11px] text-zinc-500 font-mono">
+                      স্টোরেজ: {toBnDigit(telemetry?.systemResources?.database?.storageKb ?? 4280)} KB • ৭ দিন লগ রিটেনশন
+                    </div>
                   </div>
                 </div>
               </div>

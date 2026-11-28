@@ -25,12 +25,21 @@ export interface PageStatRecord {
   lastVisited: string;
 }
 
+export interface DailyVisitorBucket {
+  dateKey: string;
+  dateBn: string;
+  uniqueIds: string[];
+  hits: number;
+}
+
 interface TelemetryStore {
   devices: Record<string, DeviceVisitRecord>;
   pages: Record<string, PageStatRecord>;
   hourlyToday: Record<string, number>; // "YYYY-MM-DD-HH" -> hits
+  dailyVisitors?: Record<string, DailyVisitorBucket>; // "YYYY-MM-DD" -> daily stats
 }
 
+const RETENTION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days auto-delete for visitor logs
 const TELEMETRY_FILE_PATH = path.join(process.cwd(), "data", "visitor_telemetry.json");
 const TMP_TELEMETRY_FILE_PATH = path.join(os.tmpdir(), "khujedekho_visitor_telemetry.json");
 
@@ -38,6 +47,7 @@ let memoryStore: TelemetryStore = {
   devices: {},
   pages: {},
   hourlyToday: {},
+  dailyVisitors: {},
 };
 let initialized = false;
 
@@ -52,6 +62,7 @@ function loadStore(): TelemetryStore {
           devices: parsed.devices || {},
           pages: parsed.pages || {},
           hourlyToday: parsed.hourlyToday || {},
+          dailyVisitors: parsed.dailyVisitors || {},
         };
         break;
       }
@@ -61,6 +72,32 @@ function loadStore(): TelemetryStore {
   }
   initialized = true;
   return memoryStore;
+}
+
+function pruneOldLogs(store: TelemetryStore): boolean {
+  const cutoffMs = Date.now() - RETENTION_MS;
+  let pruned = false;
+
+  for (const [id, dev] of Object.entries(store.devices)) {
+    const lastMs = new Date(dev.lastSeen).getTime();
+    if (!Number.isFinite(lastMs) || lastMs < cutoffMs) {
+      delete store.devices[id];
+      pruned = true;
+    }
+  }
+
+  for (const key of Object.keys(store.hourlyToday)) {
+    const parts = key.split("-");
+    if (parts.length >= 3) {
+      const bucketMs = new Date(`${parts[0]}-${parts[1]}-${parts[2]}T00:00:00Z`).getTime();
+      if (Number.isFinite(bucketMs) && bucketMs < cutoffMs) {
+        delete store.hourlyToday[key];
+        pruned = true;
+      }
+    }
+  }
+
+  return pruned;
 }
 
 function saveStore(store: TelemetryStore) {
@@ -242,20 +279,42 @@ export function recordVisitorHit(params: {
   }
   store.pages[cleanPath] = pageRec;
 
-  // 3. Update Dhaka hourly bucket
+  // 3. Update Dhaka hourly & daily buckets (for peak visitor tracking)
   const dhakaDate = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
   const y = dhakaDate.getFullYear();
   const m = String(dhakaDate.getMonth() + 1).padStart(2, "0");
   const d = String(dhakaDate.getDate()).padStart(2, "0");
   const h = String(dhakaDate.getHours()).padStart(2, "0");
-  const bucketKey = `${y}-${m}-${d}-${h}`;
+  const dateKey = `${y}-${m}-${d}`;
+  const bucketKey = `${dateKey}-${h}`;
   store.hourlyToday[bucketKey] = (store.hourlyToday[bucketKey] || 0) + 1;
 
+  if (!store.dailyVisitors) store.dailyVisitors = {};
+  const existingDay = store.dailyVisitors[dateKey] || {
+    dateKey,
+    dateBn: dhakaDate.toLocaleDateString("bn-BD", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }),
+    uniqueIds: [],
+    hits: 0,
+  };
+  existingDay.hits += 1;
+  if (!existingDay.uniqueIds.includes(effectiveDeviceId)) {
+    existingDay.uniqueIds.push(effectiveDeviceId);
+  }
+  store.dailyVisitors[dateKey] = existingDay;
+
+  pruneOldLogs(store);
   saveStore(store);
 }
 
 export function getVisitorAnalyticsSnapshot() {
   const store = loadStore();
+  if (pruneOldLogs(store)) {
+    saveStore(store);
+  }
   const deviceList = Object.values(store.devices).map((d) => ({
     ...d,
     deviceName: d.deviceName || `${d.deviceType} (${d.browser})`,
@@ -310,6 +369,31 @@ export function getVisitorAnalyticsSnapshot() {
     pct: `${Math.max(8, Math.round((h.hits / maxHourly) * 100))}%`,
   }));
 
+  // Compute Peak Visitor Day (সর্বোচ্চ ভিজিটর আসার দিন)
+  const dailyBuckets = Object.values(store.dailyVisitors || {});
+  let peakVisitorDay: { dateKey: string; dateBn: string; uniqueCount: number; hits: number } | null = null;
+  if (dailyBuckets.length > 0) {
+    const best = dailyBuckets.reduce((top, cur) =>
+      cur.uniqueIds.length > top.uniqueIds.length ||
+      (cur.uniqueIds.length === top.uniqueIds.length && cur.hits > top.hits)
+        ? cur
+        : top
+    );
+    peakVisitorDay = {
+      dateKey: best.dateKey,
+      dateBn: best.dateBn,
+      uniqueCount: best.uniqueIds.length,
+      hits: best.hits,
+    };
+  } else if (deviceList.length > 0) {
+    peakVisitorDay = {
+      dateKey: `${y}-${m}-${d}`,
+      dateBn: dhakaDate.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }),
+      uniqueCount: deviceList.length,
+      hits: totalPageViews,
+    };
+  }
+
   return {
     uniqueVisitors,
     totalPageViews,
@@ -318,5 +402,7 @@ export function getVisitorAnalyticsSnapshot() {
     topPages,
     deviceLogs,
     hourlyCurve,
+    peakVisitorDay,
+    retentionDays: 7,
   };
 }
