@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { BAJUS_GOLD_SILVER_RATES, BHORI_IN_GRAMS, BajusMetalRate } from "@/lib/forexRatesData";
 
+export const dynamic = "force-dynamic";
 export const revalidate = 3600;
 
 export interface LiveCurrencyRate {
@@ -248,7 +249,7 @@ export async function GET() {
   const liveBajusGramMap: Record<string, number> = {};
   try {
     const bajusRes = await fetch("https://www.bajus.org/gold-price", {
-      next: { revalidate: 3600 },
+      cache: "no-store",
       signal: AbortSignal.timeout(6000),
       headers: {
         "User-Agent":
