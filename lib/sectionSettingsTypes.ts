@@ -51,7 +51,24 @@ export interface SectionSettings {
   govModBmet: boolean;             // প্রবাসী কল্যাণ ও BMET কার্ড
   govModCitizenFees: boolean;      // সকল নাগরিক সেবা ও ফি ডিরেক্টরি
 
-  // 6. Broadcast Announcement & Maintenance
+  // 6. Data-Collecting APIs Control (15 Live APIs)
+  apiBajaar: boolean;
+  apiForexGold: boolean;
+  apiShareMarket: boolean;
+  apiWeatherAqi: boolean;
+  apiLiveHeaderTelemetry: boolean;
+  apiAjSaradin: boolean;
+  apiGovJobs: boolean;
+  apiGovMonitor: boolean;
+  apiCitizenServices: boolean;
+  apiEducationNotices: boolean;
+  apiHealthTelemetry: boolean;
+  apiShohozBuses: boolean;
+  apiBdticketsBuses: boolean;
+  apiBdOpenData: boolean;
+  apiNotices: boolean;
+
+  // 7. Broadcast Announcement & Maintenance
   announcementActive: boolean;     // কাস্টম লাইভ জরুরি ব্রডকাস্ট ব্যানার
   announcementText: string;        // ব্যানারের কাস্টম বার্তা
   announcementLink: string;        // ব্যানারের লিংক
@@ -112,6 +129,23 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   govModDncrp: true,
   govModBmet: true,
   govModCitizenFees: true,
+
+  // Data-Collecting APIs Control
+  apiBajaar: true,
+  apiForexGold: true,
+  apiShareMarket: true,
+  apiWeatherAqi: true,
+  apiLiveHeaderTelemetry: true,
+  apiAjSaradin: true,
+  apiGovJobs: true,
+  apiGovMonitor: true,
+  apiCitizenServices: true,
+  apiEducationNotices: true,
+  apiHealthTelemetry: true,
+  apiShohozBuses: true,
+  apiBdticketsBuses: true,
+  apiBdOpenData: true,
+  apiNotices: true,
 
   // Broadcast & Maintenance
   announcementActive: false,

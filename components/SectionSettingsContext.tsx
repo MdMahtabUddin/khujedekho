@@ -20,17 +20,32 @@ const SectionSettingsContext = createContext<SectionSettingsContextType>({
   updateSettings: async () => false,
 });
 
+const SETTINGS_CACHE_KEY = "kd_section_settings_cache";
+
 export function SectionSettingsProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<SectionSettings>(DEFAULT_SECTION_SETTINGS);
   const [loading, setLoading] = useState(true);
 
+  const persistClientCache = (next: SectionSettings) => {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore quota errors
+    }
+  };
+
   const refreshSettings = useCallback(async () => {
     try {
-      const res = await fetch("/api/admin/section-settings?_t=" + Date.now());
+      const res = await fetch("/api/admin/section-settings?_t=" + Date.now(), {
+        cache: "no-store",
+      });
       if (res.ok) {
         const data = await res.json();
         if (data.success && data.settings) {
-          setSettings(data.settings);
+          const merged = { ...DEFAULT_SECTION_SETTINGS, ...data.settings };
+          setSettings(merged);
+          persistClientCache(merged);
         }
       }
     } catch (err) {
@@ -50,7 +65,9 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
       if (res.ok) {
         const data = await res.json();
         if (data.success && data.settings) {
-          setSettings(data.settings);
+          const merged = { ...DEFAULT_SECTION_SETTINGS, ...data.settings };
+          setSettings(merged);
+          persistClientCache(merged);
           return true;
         }
       }
@@ -62,6 +79,16 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
   }, []);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const cached = window.localStorage.getItem(SETTINGS_CACHE_KEY);
+        if (cached) {
+          setSettings({ ...DEFAULT_SECTION_SETTINGS, ...JSON.parse(cached) });
+        }
+      } catch {
+        // ignore
+      }
+    }
     refreshSettings();
   }, [refreshSettings]);
 

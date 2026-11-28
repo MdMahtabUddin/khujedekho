@@ -2368,97 +2368,141 @@ export default function SentuAdminPage() {
           )}
 
           {/* ========================================================================= */}
-          {/* TAB: SERVER & API ENDPOINTS LIVE HEALTH MATRIX                            */}
+          {/* TAB: SERVER & ALL 15 DATA-COLLECTING APIS CONTROL MATRIX                  */}
           {/* ========================================================================= */}
-          {activeTab === "api_health" && (
-            <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-5 shadow-sm">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-                  <div>
-                    <h2 className="text-base sm:text-lg font-black text-zinc-950 dark:text-white flex items-center gap-2">
-                      <Activity className="h-5 w-5 text-sky-500" />
-                      <span>সার্ভার ও রিয়েল-টাইম এপিআই এন্ডপয়েন্ট হেলথ মনিটর</span>
-                    </h2>
-                    <p className="text-xs text-zinc-500 mt-0.5">
-                      সকল ব্যাকএন্ড এপিআই ও টেলিমেট্রি সার্ভার রেসপন্স টাইম ও হেলথ স্ট্যাটাস
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => alert("ক্যাশ মেমোরি ক্লিয়ার ও রিফ্রেশ সম্পন্ন হয়েছে!")}
-                      className="px-3.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
-                    >
-                      ক্যাশ ক্লিয়ার
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => alert("সকল এপিআই পিং সফল: ১০০% সচল ও কার্যকর!")}
-                      className="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black shadow-xs transition-colors cursor-pointer"
-                    >
-                      এপিআই পিং টেস্ট
-                    </button>
-                  </div>
-                </div>
+          {activeTab === "api_health" && (() => {
+            const API_CONTROLS: {
+              key: keyof SectionSettings;
+              ep: string;
+              name: string;
+              sources: string;
+              pages: string;
+            }[] = [
+              { key: "apiBajaar", ep: "GET /api/bajaar", name: "কাঁচাবাজার ও টিসিবি লাইভ দরদাম API", sources: "liveprice.live + TCB", pages: "/bajaar, /tcb-trucks" },
+              { key: "apiForexGold", ep: "GET /api/forex", name: "ফরেক্স, রেমিট্যান্স ও BAJUS স্বর্ণ API", sources: "bajus.org + binance.com + open.er-api", pages: "/gold, /forex" },
+              { key: "apiShareMarket", ep: "GET /api/share-market", name: "ডিএসই শেয়ার বাজার (DSEX/DS30) API", sources: "dsebd.org Live Feed", pages: "/gov-services-share_market" },
+              { key: "apiWeatherAqi", ep: "GET /api/weather-aqi", name: "৬৪ জেলার আবহাওয়া ও AQI API", sources: "open-meteo.com", pages: "/weather-aqi" },
+              { key: "apiLiveHeaderTelemetry", ep: "GET /api/live-header-telemetry", name: "হেডার আবহাওয়া ও নামাজের সময় API", sources: "open-meteo.com + aladhan.com", pages: "গ্লোবাল নেভবার" },
+              { key: "apiAjSaradin", ep: "GET /api/aj-saradin", name: "আজ সারাদিন লাইভ সংবাদ শিরোনাম API", sources: "Prothom Alo, Daily Star, BDNews24 RSS", pages: "/aj-saradin" },
+              { key: "apiGovJobs", ep: "GET /api/gov-jobs", name: "সরকারি চাকরি ও সার্কুলার ফিড API", sources: "alljobs.teletalk.com.bd + bpsc.gov.bd", pages: "/gov-services-jobs" },
+              { key: "apiGovMonitor", ep: "GET /api/gov-monitor", name: "সরকারি পোর্টাল, BPPA টেন্ডার ও স্বাস্থ্য API", sources: "bppa.gov.bd + cabinet.gov.bd + dghs.gov.bd", pages: "/gov-monitor, /bppa-tenders" },
+              { key: "apiCitizenServices", ep: "GET /api/citizen-services", name: "নাগরিক সেবা ও পোর্টাল স্ট্যাটাস API", sources: "bangladesh.gov.bd, nidw, passport", pages: "/gov-services*" },
+              { key: "apiEducationNotices", ep: "GET /api/education-notices", name: "বিশ্ববিদ্যালয় ভর্তি ও SSC/HSC নোটিশ API", sources: "educationboardresults.gov.bd + dshe.gov.bd", pages: "/gov-services-education" },
+              { key: "apiHealthTelemetry", ep: "GET /api/health-telemetry", name: "DGHS স্বাস্থ্য বুলেটিন ও হাসপাতাল API", sources: "dghs.gov.bd + MIS Health", pages: "/health_info, /hospitals, /blood, /ambulance" },
+              { key: "apiShohozBuses", ep: "GET /api/shohoz-buses", name: "সহজ আন্তঃজেলা বাস ও টিকিট API", sources: "shohoz.com API", pages: "/buses, /metro" },
+              { key: "apiBdticketsBuses", ep: "GET /api/bdtickets-buses", name: "বিডিটিকিটস বাস রুট ও ভাড়া API", sources: "bdtickets.com API", pages: "/buses" },
+              { key: "apiBdOpenData", ep: "GET /api/bd-open-data", name: "৬৪ জেলা ওপেন ডেটা ও জিও API", sources: "bdapi.vercel.app + OSM", pages: "/post-codes, /tourist-places" },
+              { key: "apiNotices", ep: "GET /api/notices", name: "বিভাগীয় সরকারি নোটিশ বোর্ড API", sources: "Internal + Govt Circular Feed", pages: "/gov-services*" },
+            ];
 
-                <div className="space-y-2.5">
-                  {[
-                    { ep: "GET /api/live-header-telemetry", name: "লাইভ হেডার আবহাওয়া ও নামাজের সময়", status: "200 OK", latency: "38ms", badge: "লাইভ সচল" },
-                    { ep: "GET /api/bajaar", name: "ঢাকার দৈনিক কাঁচাবাজার দরদাম ও টিসিবি", status: "200 OK", latency: "24ms", badge: "লাইভ সচল" },
-                    { ep: "GET /api/forex", name: "ফোরেক্স রেমিট্যান্স ও স্বর্ণের ভরি দর", status: "200 OK", latency: "31ms", badge: "লাইভ সচল" },
-                    { ep: "GET /api/share-market", name: "ডিএসই শেয়ার বাজার সূচক ও লেনদেন", status: "200 OK", latency: "19ms", badge: "লাইভ সচল" },
-                    { ep: "GET /api/citizen-services", name: "১৬টি সরকারি পোর্টাল সার্ভার পিং", status: "200 OK", latency: "52ms", badge: "লাইভ সচল" },
-                    { ep: "GET /api/weather-aqi", name: "৬৪ জেলার তাপমাত্রা ও এয়ার কোয়ালিটি", status: "200 OK", latency: "64ms", badge: "লাইভ সচল" },
-                    { ep: "GET /api/gov-jobs", name: "চলতি সরকারি চাকরির সার্কুলার ও ডেডলাইন", status: "200 OK", latency: "29ms", badge: "লাইভ সচল" },
-                    { ep: "GET /api/aj-saradin", name: "আজ সারাদিন — দেশের লাইভ সংবাদ শিরোনাম", status: "200 OK", latency: "36ms", badge: "লাইভ সচল" },
-                  ].map((row, i) => (
-                    <div
-                      key={i}
-                      className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-                    >
-                      <div>
-                        <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100 block">
-                          {row.ep}
-                        </span>
-                        <span className="text-[11px] text-zinc-500">{row.name}</span>
-                      </div>
+            const activeApiCount = API_CONTROLS.filter((a) => localSettings[a.key] !== false).length;
 
-                      <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                        <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                          {row.latency}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px] font-black border border-emerald-300 dark:border-emerald-800">
-                          {row.badge} • {row.status}
-                        </span>
-                      </div>
+            return (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-5 shadow-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+                    <div>
+                      <h2 className="text-base sm:text-lg font-black text-zinc-950 dark:text-white flex items-center gap-2">
+                        <Activity className="h-5 w-5 text-sky-500" />
+                        <span>সকল ডেটা-কালেক্টিং এপিআই (API) কন্ট্রোল ও হেলথ</span>
+                      </h2>
+                      <p className="text-xs text-zinc-500 mt-0.5">
+                        সক্রিয় এপিআই: <strong className="text-emerald-600">{toBnDigit(activeApiCount)}/{toBnDigit(API_CONTROLS.length)}</strong> • কোনো API বন্ধ (OFF) রাখলে সংশ্লিষ্ট পেজে স্বয়ংক্রিয়ভাবে আপগ্রেডেশন মেসেজ দেখাবে।
+                      </p>
                     </div>
-                  ))}
-                </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleRefreshTelemetry}
+                        className="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black shadow-xs transition-colors cursor-pointer"
+                      >
+                        এপিআই সিঙ্ক টেস্ট
+                      </button>
+                    </div>
+                  </div>
 
-                {/* System State Export */}
-                <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                  <span className="text-xs text-zinc-500">
-                    সিস্টেম কনফিগারেশন ব্যাকআপ ফাইল ডাউনলোড করুন
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(localSettings, null, 2));
-                      const downloadAnchor = document.createElement("a");
-                      downloadAnchor.setAttribute("href", dataStr);
-                      downloadAnchor.setAttribute("download", "kholaache-settings-backup.json");
-                      document.body.appendChild(downloadAnchor);
-                      downloadAnchor.click();
-                      downloadAnchor.remove();
-                    }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-black shadow-xs hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    <span>JSON ব্যাকআপ ডাউনলোড</span>
-                  </button>
+                  <div className="space-y-2.5">
+                    {API_CONTROLS.map((row) => {
+                      const isEnabled = localSettings[row.key] !== false;
+                      return (
+                        <div
+                          key={row.key}
+                          className={`p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition-all ${
+                            isEnabled
+                              ? "bg-zinc-50/80 dark:bg-zinc-800/50 border-zinc-200 dark:border-zinc-700/80"
+                              : "bg-amber-50/60 dark:bg-amber-950/20 border-amber-300/80 dark:border-amber-800/70"
+                          }`}
+                        >
+                          <div className="space-y-0.5 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="font-mono font-black text-zinc-900 dark:text-zinc-100">
+                                {row.ep}
+                              </span>
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${
+                                  isEnabled
+                                    ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800"
+                                    : "bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800"
+                                }`}
+                              >
+                                {isEnabled ? "সচল (ON)" : "আপগ্রেডেশন মোড (OFF)"}
+                              </span>
+                            </div>
+                            <div className="font-bold text-zinc-700 dark:text-zinc-300">{row.name}</div>
+                            <div className="text-[11px] text-zinc-500 flex flex-wrap items-center gap-2">
+                              <span>সোর্স: <strong className="text-zinc-700 dark:text-zinc-300">{row.sources}</strong></span>
+                              <span>•</span>
+                              <span>পেজ: <code className="font-mono text-sky-600 dark:text-sky-400">{row.pages}</code></span>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
+                            <button
+                              type="button"
+                              disabled={savingSettings}
+                              onClick={() => handleToggleSetting(row.key, row.name)}
+                              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                                isEnabled ? "bg-emerald-600" : "bg-zinc-300 dark:bg-zinc-700"
+                              }`}
+                              aria-label={`Toggle ${row.name}`}
+                            >
+                              <span
+                                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                                  isEnabled ? "translate-x-5" : "translate-x-0"
+                                }`}
+                              />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* System State Export */}
+                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                    <span className="text-xs text-zinc-500">
+                      সিস্টেম কনফিগারেশন ব্যাকআপ ফাইল ডাউনলোড করুন
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(localSettings, null, 2));
+                        const downloadAnchor = document.createElement("a");
+                        downloadAnchor.setAttribute("href", dataStr);
+                        downloadAnchor.setAttribute("download", "kholaache-settings-backup.json");
+                        document.body.appendChild(downloadAnchor);
+                        downloadAnchor.click();
+                        downloadAnchor.remove();
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-black shadow-xs hover:opacity-90 transition-opacity cursor-pointer"
+                    >
+                      <span>JSON ব্যাকআপ ডাউনলোড</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* TAB 6: BUSINESS DIRECTORY MANAGEMENT                                      */}
           {/* ========================================================================= */}

@@ -3,18 +3,24 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { Wrench } from "lucide-react";
 import { useSectionSettings } from "@/components/SectionSettingsContext";
 import { SectionSettings } from "@/lib/sectionSettingsTypes";
 import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 
-const ROUTE_TO_SECTION: { prefix: string; key: keyof SectionSettings; titleBn: string }[] = [
-  { prefix: "/aj-saradin", key: "menuAjSaradin", titleBn: "আজ সারাদিন" },
-  { prefix: "/bajaar", key: "menuBajaar", titleBn: "কাঁচাবাজার ও নিত্যপণ্য" },
-  { prefix: "/tcb-trucks", key: "menuBajaar", titleBn: "টিসিবি ট্রাক সেল" },
-  { prefix: "/gold", key: "menuGold", titleBn: "স্বর্ণ ও রূপার বাজারদর" },
-  { prefix: "/forex", key: "menuForex", titleBn: "ফরেক্স ও রেমিট্যান্স" },
-  { prefix: "/metro", key: "tabTransit", titleBn: "মেট্রোরেল লাইভ ট্র্যাকিং" },
-  { prefix: "/buses", key: "tabTransit", titleBn: "ঢাকা বাস রুট ডিরেক্টরি" },
+const ROUTE_TO_SECTION: {
+  prefix: string;
+  key: keyof SectionSettings;
+  apiKey?: keyof SectionSettings;
+  titleBn: string;
+}[] = [
+  { prefix: "/aj-saradin", key: "menuAjSaradin", apiKey: "apiAjSaradin", titleBn: "আজ সারাদিন লাইভ নিউজ" },
+  { prefix: "/bajaar", key: "menuBajaar", apiKey: "apiBajaar", titleBn: "কাঁচাবাজার ও নিত্যপণ্য" },
+  { prefix: "/tcb-trucks", key: "menuBajaar", apiKey: "apiBajaar", titleBn: "টিসিবি ট্রাক সেল" },
+  { prefix: "/gold", key: "menuGold", apiKey: "apiForexGold", titleBn: "স্বর্ণ ও রূপার বাজারদর" },
+  { prefix: "/forex", key: "menuForex", apiKey: "apiForexGold", titleBn: "ফরেক্স ও রেমিট্যান্স" },
+  { prefix: "/metro", key: "tabTransit", apiKey: "apiShohozBuses", titleBn: "মেট্রোরেল লাইভ ট্র্যাকিং" },
+  { prefix: "/buses", key: "tabTransit", apiKey: "apiShohozBuses", titleBn: "ঢাকা বাস রুট ডিরেক্টরি" },
   { prefix: "/trains", key: "tabTransit", titleBn: "আন্তঃনগর ট্রেন শিডিউল" },
   { prefix: "/launches", key: "tabTransit", titleBn: "সদরঘাট লঞ্চ শিডিউল" },
   { prefix: "/flights", key: "tabTransit", titleBn: "ফ্লাইট ও বিমানবন্দর" },
@@ -22,32 +28,35 @@ const ROUTE_TO_SECTION: { prefix: string; key: keyof SectionSettings; titleBn: s
   { prefix: "/live-tracking", key: "menuLiveTracking", titleBn: "ঢাকা লাইভ ট্র্যাকিং" },
   { prefix: "/add-business", key: "menuAddBusiness", titleBn: "প্রতিষ্ঠান যুক্ত করুন" },
   { prefix: "/fuel-cng", key: "menuCivicHub", titleBn: "জ্বালানি, সিএনজি ও এলপিজি" },
-  { prefix: "/hospitals", key: "menuEmergency", titleBn: "জরুরি হাসপাতাল ডিরেক্টরি" },
-  { prefix: "/blood", key: "menuEmergency", titleBn: "রক্তদান ও ব্লাড ব্যাংক" },
-  { prefix: "/ambulance", key: "menuEmergency", titleBn: "অ্যাম্বুলেন্স সেবা" },
+  { prefix: "/hospitals", key: "menuEmergency", apiKey: "apiHealthTelemetry", titleBn: "জরুরি হাসপাতাল ডিরেক্টরি" },
+  { prefix: "/blood", key: "menuEmergency", apiKey: "apiHealthTelemetry", titleBn: "রক্তদান ও ব্লাড ব্যাংক" },
+  { prefix: "/ambulance", key: "menuEmergency", apiKey: "apiHealthTelemetry", titleBn: "অ্যাম্বুলেন্স সেবা" },
+  { prefix: "/emergency-helpline", key: "menuEmergency", titleBn: "জাতীয় জরুরি হেল্পলাইন" },
   { prefix: "/holidays", key: "menuCivicHub", titleBn: "সরকারি ছুটির ক্যালেন্ডার" },
-  { prefix: "/post-codes", key: "menuCivicHub", titleBn: "পোস্ট কোড ও ম্যাপ" },
-  { prefix: "/weather-aqi", key: "menuCivicHub", titleBn: "আবহাওয়া ও AQI" },
-  { prefix: "/health_info", key: "govModHealthVaccine", titleBn: "স্বাস্থ্য ও টিকা তথ্য" },
-  { prefix: "/bppa-tenders", key: "govModPublicDemanded", titleBn: "সরকারি ই-জিপি দরপত্র (BPPA)" },
-  { prefix: "/gov-services-nid", key: "govModNid", titleBn: "এনআইডি ও ভোটার সেবা" },
-  { prefix: "/gov-services-passport", key: "govModPassport", titleBn: "ই-পাসপোর্ট ও ভিসা" },
-  { prefix: "/gov-services-bdris", key: "govModBdris", titleBn: "জন্ম ও মৃত্যু নিবন্ধন" },
-  { prefix: "/gov-services-brta", key: "govModBrta", titleBn: "বিআরটিএ ও ড্রাইভিং লাইসেন্স" },
-  { prefix: "/gov-services-land_mutation", key: "govModLandMutation", titleBn: "ভূমি ও নামজারি সেবা" },
-  { prefix: "/gov-services-tax_bills", key: "govModTaxBills", titleBn: "আয়কর ও ইউটিলিটি বিল" },
-  { prefix: "/gov-services-gd_police", key: "govModGdPolice", titleBn: "পুলিশ ক্লিয়ারেন্স ও জিডি" },
-  { prefix: "/gov-services-education", key: "govModEducation", titleBn: "শিক্ষা ও বোর্ড ফলাফল" },
-  { prefix: "/gov-services-jobs", key: "govModJobs", titleBn: "সরকারি চাকরি ও সার্কুলার" },
-  { prefix: "/gov-services-bmet", key: "govModBmet", titleBn: "বিএমইটি ও প্রবাসী সেবা" },
-  { prefix: "/gov-services-health_vaccine", key: "govModHealthVaccine", titleBn: "স্বাস্থ্য ও টিকা সেবা" },
-  { prefix: "/gov-services-prizebond", key: "govModPrizebond", titleBn: "প্রাইজবন্ড ড্র ও ফলাফল" },
-  { prefix: "/gov-services-share_market", key: "govModShareMarket", titleBn: "শেয়ার বাজার (DSE/CSE)" },
-  { prefix: "/gov-services-dncrp", key: "govModDncrp", titleBn: "ভোক্তা অধিকার অভিযোগ" },
-  { prefix: "/gov-services-citizen_fees", key: "govModCitizenFees", titleBn: "নাগরিক সরকারি ফি" },
-  { prefix: "/gov-services-public_demanded", key: "govModPublicDemanded", titleBn: "জনপ্রিয় সরকারি সেবা" },
+  { prefix: "/post-codes", key: "menuCivicHub", apiKey: "apiBdOpenData", titleBn: "পোস্ট কোড ও ম্যাপ" },
+  { prefix: "/tourist-places", key: "menuCivicHub", apiKey: "apiBdOpenData", titleBn: "পর্যটন ও দর্শনীয় স্থান" },
+  { prefix: "/weather-aqi", key: "menuCivicHub", apiKey: "apiWeatherAqi", titleBn: "আবহাওয়া ও AQI" },
+  { prefix: "/health_info", key: "govModHealthVaccine", apiKey: "apiHealthTelemetry", titleBn: "স্বাস্থ্য ও টিকা তথ্য" },
+  { prefix: "/bppa-tenders", key: "govModPublicDemanded", apiKey: "apiGovMonitor", titleBn: "সরকারি ই-জিপি দরপত্র (BPPA)" },
+  { prefix: "/gov-monitor", key: "menuGovServices", apiKey: "apiGovMonitor", titleBn: "সরকারি পোর্টাল মনিটর" },
+  { prefix: "/gov-services-nid", key: "govModNid", apiKey: "apiCitizenServices", titleBn: "এনআইডি ও ভোটার সেবা" },
+  { prefix: "/gov-services-passport", key: "govModPassport", apiKey: "apiCitizenServices", titleBn: "ই-পাসপোর্ট ও ভিসা" },
+  { prefix: "/gov-services-bdris", key: "govModBdris", apiKey: "apiCitizenServices", titleBn: "জন্ম ও মৃত্যু নিবন্ধন" },
+  { prefix: "/gov-services-brta", key: "govModBrta", apiKey: "apiCitizenServices", titleBn: "বিআরটিএ ও ড্রাইভিং লাইসেন্স" },
+  { prefix: "/gov-services-land_mutation", key: "govModLandMutation", apiKey: "apiCitizenServices", titleBn: "ভূমি ও নামজারি সেবা" },
+  { prefix: "/gov-services-tax_bills", key: "govModTaxBills", apiKey: "apiCitizenServices", titleBn: "আয়কর ও ইউটিলিটি বিল" },
+  { prefix: "/gov-services-gd_police", key: "govModGdPolice", apiKey: "apiCitizenServices", titleBn: "পুলিশ ক্লিয়ারেন্স ও জিডি" },
+  { prefix: "/gov-services-education", key: "govModEducation", apiKey: "apiEducationNotices", titleBn: "শিক্ষা ও বোর্ড ফলাফল" },
+  { prefix: "/gov-services-jobs", key: "govModJobs", apiKey: "apiGovJobs", titleBn: "সরকারি চাকরি ও সার্কুলার" },
+  { prefix: "/gov-services-bmet", key: "govModBmet", apiKey: "apiCitizenServices", titleBn: "বিএমইটি ও প্রবাসী সেবা" },
+  { prefix: "/gov-services-health_vaccine", key: "govModHealthVaccine", apiKey: "apiHealthTelemetry", titleBn: "স্বাস্থ্য ও টিকা সেবা" },
+  { prefix: "/gov-services-prizebond", key: "govModPrizebond", apiKey: "apiCitizenServices", titleBn: "প্রাইজবন্ড ড্র ও ফলাফল" },
+  { prefix: "/gov-services-share_market", key: "govModShareMarket", apiKey: "apiShareMarket", titleBn: "শেয়ার বাজার (DSE/CSE)" },
+  { prefix: "/gov-services-dncrp", key: "govModDncrp", apiKey: "apiCitizenServices", titleBn: "ভোক্তা অধিকার অভিযোগ" },
+  { prefix: "/gov-services-citizen_fees", key: "govModCitizenFees", apiKey: "apiCitizenServices", titleBn: "নাগরিক সরকারি ফি" },
+  { prefix: "/gov-services-public_demanded", key: "govModPublicDemanded", apiKey: "apiCitizenServices", titleBn: "জনপ্রিয় সরকারি সেবা" },
   { prefix: "/gov-services-smart_tools", key: "govModSmartTools", titleBn: "স্মার্ট নাগরিক টুলস" },
-  { prefix: "/gov-services", key: "menuGovServices", titleBn: "জাতীয় সরকারি সেবা হাব" },
+  { prefix: "/gov-services", key: "menuGovServices", apiKey: "apiCitizenServices", titleBn: "জাতীয় সরকারি সেবা হাব" },
 ];
 
 function getOrCreateDeviceId(): { deviceId: string; hasStoredId: boolean } {
@@ -104,8 +113,10 @@ function findDisabledSectionForPath(
   }
   for (const rule of ROUTE_TO_SECTION) {
     if (clean === rule.prefix || clean.startsWith(rule.prefix + "/")) {
-      if (!isSectionEnabled(rule.key)) {
-        return rule;
+      const sectionOff = !isSectionEnabled(rule.key);
+      const apiOff = rule.apiKey ? !isSectionEnabled(rule.apiKey) : false;
+      if (sectionOff || apiOff) {
+        return { ...rule, isApiUpgrade: apiOff && !sectionOff };
       }
       return null;
     }
@@ -189,5 +200,38 @@ export default function VisitorAndSectionGuard() {
     return () => document.removeEventListener("click", handleClick, true);
   }, [isSectionEnabled, settings.maintenanceNoticeText]);
 
-  return null;
+  const disabledCurrent = !loading ? findDisabledSectionForPath(pathname, isSectionEnabled) : null;
+
+  if (!disabledCurrent) return null;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+      <div className="rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950 dark:text-amber-200 shadow-xs">
+        <div className="flex items-center gap-2.5">
+          <Wrench className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
+          <div>
+            <span className="font-black">সিস্টেম আপগ্রেডেশন চলছে ({disabledCurrent.titleBn}): </span>
+            <span>
+              {settings.maintenanceNoticeText ||
+                "এই পেজের লাইভ ডেটা এপিআই/সেকশন অ্যাডমিন কর্তৃক সাময়িকভাবে আপগ্রেডের জন্য বন্ধ রাখা হয়েছে।"}
+            </span>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() =>
+            showMaintenanceWarning(
+              disabledCurrent.titleBn,
+              settings.maintenanceNoticeText ||
+                "এই পেজের লাইভ ডেটা এপিআই অ্যাডমিন কর্তৃক আপগ্রেডের জন্য সাময়িকভাবে বন্ধ রাখা হয়েছে।",
+              "শীঘ্রই পুনরায় চালু হবে"
+            )
+          }
+          className="px-3 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] shrink-0 self-start sm:self-auto cursor-pointer"
+        >
+          বিস্তারিত দেখুন
+        </button>
+      </div>
+    </div>
+  );
 }
