@@ -321,7 +321,7 @@ const jsonLdWebSite = {
           "@type": "SiteNavigationElement",
           "position": 7,
           "name": "সরকারি চাকরি ও বিশ্ববিদ্যালয় ভর্তি",
-          "url": "https://khujedekho.xyz/gov-services"
+          "url": "https://khujedekho.xyz/gov-services-jobs"
         },
         {
           "@type": "SiteNavigationElement",
@@ -360,8 +360,8 @@ const jsonLdWebSite = {
       ],
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+880-999",
-        "contactType": "Emergency Civic & Support Helpline",
+        "email": "admin@khujedekho.xyz",
+        "contactType": "customer support",
         "areaServed": "BD",
         "availableLanguage": ["Bengali", "English"],
       },
@@ -371,7 +371,7 @@ const jsonLdWebSite = {
       "@id": "https://khujedekho.xyz/#localbusiness",
       "name": "KhujeDekho (খুঁজে দেখো) - বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক ডিরেক্টরি",
       "url": "https://khujedekho.xyz/",
-      "telephone": "+880-999",
+      "email": "admin@khujedekho.xyz",
       "priceRange": "Free",
       "address": {
         "@type": "PostalAddress",
