@@ -1131,9 +1131,9 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
         </div>
 
-        {/* 16-SERVICE HORIZONTAL PILLS SELECTOR (1-CLICK SWITCHER) */}
-        <div className="px-3.5 py-3 sm:px-6 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60 overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-2 min-w-max">
+        {/* 16-SERVICE WRAPPED PILLS SELECTOR (ALL VISIBLE, 1-CLICK SWITCHER) */}
+        <div className="px-3.5 py-3 sm:px-6 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
               <span>বিভাগ পরিবর্তন:</span>
             </span>

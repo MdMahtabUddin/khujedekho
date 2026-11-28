@@ -370,7 +370,7 @@ export default function KitchenMarketPage() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
-                লাইভপ্রাইস (LivePrice.live) রিয়েল-টাইম স্ক্র্যাপার ও মনিটরিং সেল, টিসিবি খোলা ট্রাক সেল এবং কারওয়ান বাজার ও শ্যামবাজারের পাইকারি বনাম খুচরা বাজারদরের শতভাগ যাচাইকৃত লাইভ তথ্য এবং ডিজিটাল বাজারের ফর্দ ও বাজেট ক্যালকুলেটর।
+                টিসিবি খোলা ট্রাক সেল এবং কারওয়ান বাজার ও শ্যামবাজারের পাইকারি বনাম খুচরা বাজারদরের শতভাগ যাচাইকৃত লাইভ তথ্য এবং ডিজিটাল বাজারের ফর্দ ও বাজেট ক্যালকুলেটর।
               </p>
             </div>
 
@@ -650,7 +650,7 @@ export default function KitchenMarketPage() {
                         <div className="flex items-center gap-1.5 mt-1">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           <span className="text-[9px] font-mono text-emerald-700 dark:text-emerald-400 font-bold">
-                            LivePrice ভেরিফাইড
+                            বাজারদর ভেরিফাইড
                           </span>
                         </div>
                       </div>
