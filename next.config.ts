@@ -25,7 +25,13 @@ const nextConfig: NextConfig = {
     ];
 
     return [
-      // 301 Permanent Redirect from legacy Vercel domains to primary khujedekho.xyz
+      // 301 Permanent Redirect from www and legacy Vercel domains to primary khujedekho.xyz
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "www.khujedekho.xyz" }],
+        destination: "https://khujedekho.xyz/:path*",
+        permanent: true,
+      },
       {
         source: "/:path*",
         has: [{ type: "host" as const, value: "khujedekho.vercel.app" }],

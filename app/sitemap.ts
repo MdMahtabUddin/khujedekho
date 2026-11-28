@@ -2,6 +2,8 @@
 import { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 
+export const revalidate = 3600;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // Always enforce official production domain for Search Engine indexation
   const baseUrl = "https://khujedekho.xyz";
@@ -275,22 +277,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Category search queries for deep Google indexing
-  const categoryFilters = [
-    "hospital",
-    "pharmacy",
-    "market",
-    "restaurant",
-    "bank",
-    "emergency",
-  ];
-  const categoryUrls: MetadataRoute.Sitemap = categoryFilters.map((cat) => ({
-    url: `${baseUrl}/search?category=${cat}`,
-    lastModified: now,
-    changeFrequency: "daily",
-    priority: 0.85,
-  }));
-
   // Dynamic directory businesses (Hospitals, Pharmacies, Malls, Clinics, etc.)
   let businessUrls: MetadataRoute.Sitemap = [];
   try {
@@ -301,9 +287,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         const cleanSlug = encodeURIComponent(
           String(b.slug).trim().toLowerCase().replace(/\s+/g, "-")
         );
+        const parsedDate = b.updatedAt ? new Date(b.updatedAt) : now;
+        const safeLastMod = Number.isNaN(parsedDate.getTime()) ? now : parsedDate;
         return {
           url: `${baseUrl}/business/${cleanSlug}`,
-          lastModified: new Date(b.updatedAt || Date.now()),
+          lastModified: safeLastMod,
           changeFrequency: "daily",
           priority: b.verified ? 0.85 : 0.75,
         };
@@ -312,5 +300,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     console.error("Error generating business URLs for sitemap:", err);
   }
 
-  return [...coreHubUrls, ...categoryUrls, ...businessUrls];
+  return [...coreHubUrls, ...businessUrls];
 }
