@@ -7,6 +7,7 @@ import { allDivisionsCivic800 } from "./allDivisionsCivic800";
 import { dhakaCtgSylhetDistrictsPlaces } from "./dhakaCtgSylhetDistrictsPlaces";
 import { twentyEightDistricts50Places } from "./twentyEightDistricts50Places";
 import { remaining36DistrictsEmergency } from "./remaining36DistrictsEmergency";
+import { sixtyFourDistrictsExtraPlaces } from "./sixtyFourDistrictsExtraPlaces";
 
 export interface SeedDataPayload {
   businesses: Business[];
@@ -2506,6 +2507,7 @@ export function buildSeedDatabase(): SeedDataPayload {
     ...dhakaCtgSylhetDistrictsPlaces,
     ...twentyEightDistricts50Places,
     ...remaining36DistrictsEmergency,
+    ...sixtyFourDistrictsExtraPlaces,
   ];
 
   // Generate opening hours for the 500 civic places
@@ -2609,8 +2611,8 @@ export function buildSeedDatabase(): SeedDataPayload {
     }
   }
 
-  // Generate opening hours for remaining36DistrictsEmergency (all 64 districts coverage)
-  for (const place of remaining36DistrictsEmergency) {
+  // Generate opening hours for remaining36DistrictsEmergency & sixtyFourDistrictsExtraPlaces (all 64 districts coverage)
+  for (const place of [...remaining36DistrictsEmergency, ...sixtyFourDistrictsExtraPlaces]) {
     if (
       place.categoryId === "cat-hospital" ||
       place.categoryId === "cat-police" ||
@@ -2618,8 +2620,18 @@ export function buildSeedDatabase(): SeedDataPayload {
       place.categoryId === "cat-pharmacy"
     ) {
       openingHours.push(...generate24x7Hours(place.id));
-    } else {
+    } else if (place.categoryId === "cat-heritage" || place.categoryId === "cat-place") {
+      openingHours.push(...generateParkHours(place.id));
+    } else if (place.categoryId === "cat-govt") {
       openingHours.push(...generateOfficeHours(place.id));
+    } else {
+      openingHours.push(
+        ...generateWeeklyHours(place.id, {
+          weekdays: { open: "10:00", close: "21:00" },
+          friday: { open: "14:00", close: "21:30", note: "Jummah prayer break" },
+          saturday: { open: "10:00", close: "21:30" },
+        })
+      );
     }
   }
 
