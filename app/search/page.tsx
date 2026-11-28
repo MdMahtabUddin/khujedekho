@@ -151,137 +151,161 @@ function SearchPageContent() {
   ].filter(Boolean).length;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Top Search & Filter Bar */}
-      <div className="mb-6 rounded-3xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-        <form onSubmit={handleSearchSubmit} className="flex gap-2">
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
-            <input
-              type="text"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={
-                lang === "bn"
-                  ? "দোকান, হাসপাতাল, মার্কেট, ফার্মেসি বা এলাকার নাম লিখুন..."
-                  : "Search business, hospital, mall, pharmacy or location..."
-              }
-              className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-3 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-            />
-          </div>
-          <button
-            type="submit"
-            className="rounded-2xl bg-emerald-600 px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-emerald-700 active:scale-95 transition-all"
-          >
-            {t.search}
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowFiltersMobile(!showFiltersMobile)}
-            className="md:hidden flex items-center gap-1.5 rounded-2xl border border-zinc-200 px-3.5 py-3 text-xs font-bold text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
-          >
-            <SlidersHorizontal className="h-4 w-4" />
-            {activeFilterCount > 0 && (
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-[10px] text-white">
-                {activeFilterCount}
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pb-16">
+      {/* Clean Directory Header */}
+      <div className="border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                {lang === "bn" ? "বাংলাদেশ নাগরিক ডিরেক্টরি ও প্রতিষ্ঠান অনুসন্ধান" : "Bangladesh Civic Directory"}
+              </h1>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+                {lang === "bn"
+                  ? "সারাদেশের হাসপাতাল, ফার্মেসি, মার্কেট, ব্যাংক ও জরুরি সেবা প্রতিষ্ঠান খুঁজুন"
+                  : "Search hospitals, pharmacies, markets, banks, and civic services across Bangladesh"}
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-1.5 text-xs font-bold text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 self-start sm:self-auto">
+              <Building className="h-3.5 w-3.5 text-emerald-600" />
+              <span>
+                {loading
+                  ? lang === "bn" ? "লোড হচ্ছে..." : "Loading..."
+                  : lang === "bn" ? `${businesses.length} টি প্রতিষ্ঠান` : `${businesses.length} Places`}
               </span>
-            )}
-          </button>
-        </form>
+            </div>
+          </div>
 
-        {/* Division Quick Filter Bar */}
-        <div className="mt-3.5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-          <span className="font-bold text-zinc-500 dark:text-zinc-400 shrink-0 mr-1">
-            {lang === "bn" ? "বিভাগ:" : "Division:"}
-          </span>
-          {DIVISIONS.map((div) => (
-            <button
-              key={div.id}
-              onClick={() => {
-                setDivision(div.id);
-                setDistrict("");
-                setArea("");
-              }}
-              className={`rounded-full px-3 py-1 font-bold whitespace-nowrap transition-all shrink-0 ${
-                division === div.id
-                  ? "bg-emerald-600 text-white shadow-xs"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-emerald-50 hover:text-emerald-800 dark:bg-zinc-800 dark:text-zinc-300"
-              }`}
-            >
-              {lang === "bn" ? div.nameBn : div.nameEn}
-            </button>
-          ))}
-        </div>
+          {/* Search & Quick Filter Bar */}
+          <div className="mt-5 rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-950/50">
+            <form onSubmit={handleSearchSubmit} className="flex gap-2">
+              <div className="relative flex-1">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+                <input
+                  type="text"
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder={
+                    lang === "bn"
+                      ? "দোকান, হাসপাতাল, মার্কেট, ফার্মেসি বা এলাকার নাম লিখুন..."
+                      : "Search business, hospital, mall, pharmacy or location..."
+                  }
+                  className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                />
+              </div>
+              <button
+                type="submit"
+                className="rounded-xl bg-emerald-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95 transition-all cursor-pointer"
+              >
+                {t.search}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowFiltersMobile(!showFiltersMobile)}
+                className="md:hidden flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-xs font-bold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+                {activeFilterCount > 0 && (
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-[10px] text-white">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+            </form>
 
-        {/* Status Badges Row */}
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3 text-xs dark:border-zinc-800">
-          <span className="font-semibold text-zinc-500 mr-1">
-            {lang === "bn" ? "ফিল্টার:" : "Filter:"}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              if (!userLocation) detectLocation();
-              setSort(sort === "distance" ? "relevance" : "distance");
-            }}
-            className={`rounded-full px-3 py-1 font-bold transition-all flex items-center gap-1 cursor-pointer ${
-              sort === "distance"
-                ? "bg-emerald-600 text-white shadow-xs scale-102"
-                : "bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:border-emerald-700 dark:text-emerald-300"
-            }`}
-          >
-            <Navigation className="h-3 w-3" />
-            <span>{lang === "bn" ? "📍 কাছাকাছি প্রতিষ্ঠান (GPS)" : "📍 Nearby Places"}</span>
-          </button>
-          <button
-            onClick={() => setOpenStatus(openStatus === "open" ? "" : "open")}
-            className={`rounded-full px-3 py-1 font-semibold transition-colors ${
-              openStatus === "open"
-                ? "bg-emerald-600 text-white"
-                : "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
-            }`}
-          >
-            ● {lang === "bn" ? "এখন খোলা (Open Now)" : "Open Now"}
-          </button>
-          <button
-            onClick={() => setOpenStatus(openStatus === "closed" ? "" : "closed")}
-            className={`rounded-full px-3 py-1 font-semibold transition-colors ${
-              openStatus === "closed"
-                ? "bg-rose-600 text-white"
-                : "bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300"
-            }`}
-          >
-            ● {lang === "bn" ? "এখন বন্ধ (Closed)" : "Closed"}
-          </button>
-          <button
-            onClick={() => setVerifiedOnly(!verifiedOnly)}
-            className={`rounded-full px-3 py-1 font-semibold transition-colors ${
-              verifiedOnly
-                ? "bg-blue-600 text-white"
-                : "bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300"
-            }`}
-          >
-            ✓ {lang === "bn" ? "ভেরিফায়েড প্রতিষ্ঠান" : "Verified Only"}
-          </button>
+            {/* Division Quick Filter Bar */}
+            <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+              <span className="font-bold text-zinc-500 dark:text-zinc-400 shrink-0 mr-1">
+                {lang === "bn" ? "বিভাগ:" : "Division:"}
+              </span>
+              {DIVISIONS.map((div) => (
+                <button
+                  key={div.id}
+                  onClick={() => {
+                    setDivision(div.id);
+                    setDistrict("");
+                    setArea("");
+                  }}
+                  className={`rounded-lg px-3 py-1.5 font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer ${
+                    division === div.id
+                      ? "bg-emerald-600 text-white shadow-xs"
+                      : "bg-white border border-zinc-200/80 text-zinc-700 hover:bg-emerald-50 hover:text-emerald-800 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  {lang === "bn" ? div.nameBn : div.nameEn}
+                </button>
+              ))}
+            </div>
 
-          {activeFilterCount > 0 && (
-            <button
-              onClick={clearFilters}
-              className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-zinc-500 hover:text-rose-600"
-            >
-              <X className="h-3.5 w-3.5" />
-              <span>{lang === "bn" ? "ফিল্টার মুছুন" : "Clear filters"}</span>
-            </button>
-          )}
+            {/* Status Badges Row */}
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-zinc-200/70 pt-2.5 text-xs dark:border-zinc-800">
+              <button
+                type="button"
+                onClick={() => {
+                  if (!userLocation) detectLocation();
+                  setSort(sort === "distance" ? "relevance" : "distance");
+                }}
+                className={`rounded-lg px-3 py-1 font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  sort === "distance"
+                    ? "bg-emerald-600 text-white shadow-xs"
+                    : "bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50 dark:bg-zinc-900 dark:border-emerald-800 dark:text-emerald-300"
+                }`}
+              >
+                <Navigation className="h-3 w-3" />
+                <span>{lang === "bn" ? "কাছাকাছি (GPS)" : "Nearby (GPS)"}</span>
+              </button>
+              <button
+                onClick={() => setOpenStatus(openStatus === "open" ? "" : "open")}
+                className={`rounded-lg px-3 py-1 font-semibold transition-colors cursor-pointer ${
+                  openStatus === "open"
+                    ? "bg-emerald-600 text-white"
+                    : "bg-white text-emerald-800 border border-zinc-200 hover:bg-emerald-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-emerald-300"
+                }`}
+              >
+                {lang === "bn" ? "এখন খোলা" : "Open Now"}
+              </button>
+              <button
+                onClick={() => setOpenStatus(openStatus === "closed" ? "" : "closed")}
+                className={`rounded-lg px-3 py-1 font-semibold transition-colors cursor-pointer ${
+                  openStatus === "closed"
+                    ? "bg-rose-600 text-white"
+                    : "bg-white text-rose-700 border border-zinc-200 hover:bg-rose-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-rose-300"
+                }`}
+              >
+                {lang === "bn" ? "এখন বন্ধ" : "Closed"}
+              </button>
+              <button
+                onClick={() => setVerifiedOnly(!verifiedOnly)}
+                className={`rounded-lg px-3 py-1 font-semibold transition-colors cursor-pointer ${
+                  verifiedOnly
+                    ? "bg-blue-600 text-white"
+                    : "bg-white text-blue-700 border border-zinc-200 hover:bg-blue-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-blue-300"
+                }`}
+              >
+                {lang === "bn" ? "ভেরিফায়েড" : "Verified Only"}
+              </button>
+
+              {activeFilterCount > 0 && (
+                <button
+                  onClick={clearFilters}
+                  className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-zinc-500 hover:text-rose-600 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  <span>{lang === "bn" ? "ফিল্টার মুছুন" : "Clear filters"}</span>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {/* Desktop Left Sidebar Filters */}
         <aside
           className={`${
             showFiltersMobile ? "block" : "hidden"
-          } md:block md:col-span-1 space-y-5 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 h-fit`}
+          } md:block md:col-span-1 space-y-5 rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 h-fit`}
         >
           <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
             <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -291,34 +315,11 @@ function SearchPageContent() {
             {activeFilterCount > 0 && (
               <button
                 onClick={clearFilters}
-                className="text-xs text-rose-600 hover:underline font-bold"
+                className="text-xs text-rose-600 hover:underline font-bold cursor-pointer"
               >
                 {lang === "bn" ? "রিসেট" : "Reset"}
               </button>
             )}
-          </div>
-
-          {/* Division Filter in Sidebar */}
-          <div>
-            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5 flex items-center gap-1">
-              <Building className="h-3.5 w-3.5 text-zinc-500" />
-              <span>{lang === "bn" ? "বিভাগ (Division)" : "Division"}</span>
-            </label>
-            <select
-              value={division}
-              onChange={(e) => {
-                setDivision(e.target.value);
-                setDistrict("");
-                setArea("");
-              }}
-              className="w-full rounded-xl border border-zinc-200 p-2 text-xs text-zinc-900 focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-            >
-              {DIVISIONS.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {lang === "bn" ? d.nameBn : d.nameEn}
-                </option>
-              ))}
-            </select>
           </div>
 
           {/* Sort By */}
@@ -516,6 +517,7 @@ function SearchPageContent() {
             </div>
           )}
         </main>
+      </div>
       </div>
     </div>
   );

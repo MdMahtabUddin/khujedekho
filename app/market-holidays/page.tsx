@@ -91,131 +91,140 @@ export default function MarketHolidaysPage() {
     });
   }, [selectedDay, selectedCategory, search, todayNameBn]);
 
+  const openTodayCount = useMemo(
+    () => DHAKA_MARKET_HOLIDAYS.filter((m) => !m.offDayBn.includes(todayNameBn)).length,
+    [todayNameBn]
+  );
+  const closedTodayCount = useMemo(
+    () => DHAKA_MARKET_HOLIDAYS.filter((m) => m.offDayBn.includes(todayNameBn)).length,
+    [todayNameBn]
+  );
+
   return (
     <div className="min-h-screen bg-zinc-50 pb-20 dark:bg-zinc-950 font-sans">
-      {/* Header */}
-      <div className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-emerald-700 dark:text-zinc-400 mb-2 transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
-          </Link>
+      {/* Clean International Header */}
+      <header className="border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-emerald-700 dark:text-zinc-400 transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
+            </Link>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-xs">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/70 px-3 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
+              <Calendar className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+              <span>{formattedDateBn || `আজ ${todayNameBn}`} • ঢাকা সময় (লাইভ)</span>
+            </div>
+          </div>
+
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-sm">
                 <Store className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-zinc-100">
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
                   {lang === "bn"
-                    ? "ঢাকার সকল মার্কেট ও শপিং মলের সাপ্তাহিক ছুটির তালিকা ও গাইড"
+                    ? "ঢাকার মার্কেট ও শপিং মলের সাপ্তাহিক ছুটির তালিকা"
                     : "Dhaka Markets & Malls Weekly Holiday Guide"}
                 </h1>
-                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
-                  কেনাকাটা করতে যাওয়ার আগে জেনে নিন আজ কোন মার্কেট বন্ধ, কোন মার্কেট কেন বিখ্যাত ও কেনাকাটার সেরা টিপস।
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 max-w-2xl">
+                  কেনাকাটা করতে যাওয়ার আগে দেখে নিন আজ কোন মার্কেট খোলা বা বন্ধ, খোলার সময় এবং বিশেষায়িত পণ্যের তথ্য।
                 </p>
               </div>
             </div>
 
-            {/* Quick Cross-Nav Buttons */}
-            <div className="flex items-center gap-2">
-              <Link
-                href="/tourist-places"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 hover:bg-teal-100 dark:border-teal-900/60 dark:bg-teal-950/40 dark:text-teal-300"
+            {/* 3 Clean Interactive KPI Cards */}
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSelectedDay("all")}
+                className={`rounded-2xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                  selectedDay === "all"
+                    ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 ring-1 ring-indigo-500/30"
+                    : "border-zinc-200 bg-zinc-50/60 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900"
+                }`}
               >
-                <span>🏖️ দর্শনীয় স্থান</span>
-              </Link>
-              <Link
-                href="/hospitals"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                <span className="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider">মোট মার্কেট</span>
+                <span className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-100">
+                  {DHAKA_MARKET_HOLIDAYS.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSelectedDay(selectedDay === "today_open" ? "all" : "today_open")}
+                className={`rounded-2xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                  selectedDay === "today_open"
+                    ? "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 ring-1 ring-emerald-500/30"
+                    : "border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50 dark:border-emerald-900/50 dark:bg-emerald-950/20"
+                }`}
               >
-                <span>🏥 সরকারি হাসপাতাল</span>
-              </Link>
+                <span className="block text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
+                  আজ খোলা
+                </span>
+                <span className="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-300">
+                  {openTodayCount}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSelectedDay(selectedDay === "today" ? "all" : "today")}
+                className={`rounded-2xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                  selectedDay === "today"
+                    ? "border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 ring-1 ring-rose-500/30"
+                    : "border-rose-200/80 bg-rose-50/40 hover:bg-rose-50 dark:border-rose-900/50 dark:bg-rose-950/20"
+                }`}
+              >
+                <span className="block text-[10px] font-bold text-rose-700 dark:text-rose-400 uppercase tracking-wider">
+                  আজ বন্ধ
+                </span>
+                <span className="text-lg sm:text-xl font-black text-rose-700 dark:text-rose-300">
+                  {closedTodayCount}
+                </span>
+              </button>
             </div>
           </div>
 
-          {/* Today Banner */}
-          <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl bg-indigo-50 border border-indigo-200/80 p-3 text-xs text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-900">
-            <div className="flex items-center gap-2">
-              <span className="font-black text-sm">📅</span>
-              <span>
-                <strong>{formattedDateBn || `আজ ${todayNameBn}`}</strong>। নিচে আজকের বন্ধ বা খোলা মার্কেটগুলো এক ক্লিকে ফিল্টার করুন।
-              </span>
-            </div>
-            <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-indigo-200/70 dark:bg-indigo-900 text-indigo-950 dark:text-indigo-100 px-2.5 py-0.5 text-[11px] font-bold">
-              ঢাকা সময় (Asia/Dhaka) লাইভ
-            </span>
-          </div>
-
-          {/* Quick Division Emergency Hubs Banner */}
-          <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <Link
-              href="/hospitals"
-              className="flex items-center justify-between rounded-xl bg-rose-50/60 dark:bg-rose-950/30 p-2.5 border border-rose-200/60 dark:border-rose-900/50 hover:bg-rose-100/70 transition-colors"
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-base">🏥</span>
-                <div>
-                  <p className="font-bold text-rose-900 dark:text-rose-200">ঢাকা, চট্টগ্রাম ও সিলেট হাসপাতাল</p>
-                  <p className="text-[10px] text-rose-700/80 dark:text-rose-300">২৮টি জেলার বিশেষায়িত সরকারি সেবা</p>
-                </div>
+          {/* Unified Search & Filter Toolbar */}
+          <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50/70 dark:border-zinc-800 dark:bg-zinc-950/50 p-3.5 space-y-3">
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <div className="relative flex-1">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="মার্কেট, এলাকা, শাড়ি, ল্যাপটপ, জুতো বা পাইকারি খুঁজুন..."
+                  className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-xs font-semibold text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-hidden dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+                />
               </div>
-              <ChevronRight className="h-4 w-4 text-rose-500" />
-            </Link>
 
-            <Link
-              href="/ambulance"
-              className="flex items-center justify-between rounded-xl bg-amber-50/60 dark:bg-amber-950/30 p-2.5 border border-amber-200/60 dark:border-amber-900/50 hover:bg-amber-100/70 transition-colors"
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-base">🚑</span>
-                <div>
-                  <p className="font-bold text-amber-900 dark:text-amber-200">২৪/৭ জরুরি অ্যাম্বুলেন্স ও আইসিইউ</p>
-                  <p className="text-[10px] text-amber-700/80 dark:text-amber-300">লাইফ সাপোর্ট ও ফ্রিজিং অ্যাম্বুলেন্স</p>
-                </div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-amber-500" />
-            </Link>
-
-            <Link
-              href="/tourist-places"
-              className="flex items-center justify-between rounded-xl bg-teal-50/60 dark:bg-teal-950/30 p-2.5 border border-teal-200/60 dark:border-teal-900/50 hover:bg-teal-100/70 transition-colors"
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-base">🏖️</span>
-                <div>
-                  <p className="font-bold text-teal-900 dark:text-teal-200">দর্শনীয় স্থান ও ভ্রমণ ডিরেক্টরি</p>
-                  <p className="text-[10px] text-teal-700/80 dark:text-teal-300">সাজেক, রাতারগুল, কক্সবাজার, লালবাগ</p>
-                </div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-teal-500" />
-            </Link>
-          </div>
-
-          {/* Filters Bar */}
-          <div className="mt-5 space-y-3">
-            {/* Search Input */}
-            <div className="relative w-full max-w-lg">
-              <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-400" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="মার্কেট, এলাকা, শাড়ি, ল্যাপটপ, জুতো বা পাইকারি খুঁজুন..."
-                className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-xs font-bold text-zinc-900 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden"
-              />
+              {(search || selectedDay !== "all" || selectedCategory !== "all") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch("");
+                    setSelectedDay("all");
+                    setSelectedCategory("all");
+                  }}
+                  className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-zinc-600 hover:text-rose-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 shrink-0 cursor-pointer"
+                >
+                  ফিল্টার রিসেট
+                </button>
+              )}
             </div>
 
             {/* Day Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto w-full scrollbar-none pb-1">
+            <div className="flex items-center gap-1.5 overflow-x-auto w-full scrollbar-none">
               {[
-                { id: "all", label: "সকল মার্কেট" },
-                { id: "today", label: `🔴 আজকে বন্ধ (${todayNameBn})` },
-                { id: "today_open", label: `🟢 আজকে খোলা` },
+                { id: "all", label: "সব মার্কেট" },
+                { id: "today_open", label: "আজ খোলা" },
+                { id: "today", label: `আজ বন্ধ (${todayNameBn})` },
                 { id: "রবিবার", label: "রবিবার বন্ধ" },
                 { id: "সোমবার", label: "সোমবার বন্ধ" },
                 { id: "মঙ্গলবার", label: "মঙ্গলবার বন্ধ" },
@@ -227,10 +236,10 @@ export default function MarketHolidaysPage() {
                 <button
                   key={btn.id}
                   onClick={() => setSelectedDay(btn.id)}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition-colors ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                     selectedDay === btn.id
                       ? "bg-indigo-600 text-white shadow-xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+                      : "bg-white border border-zinc-200/80 text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
                   }`}
                 >
                   {btn.label}
@@ -239,15 +248,15 @@ export default function MarketHolidaysPage() {
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto w-full scrollbar-none pb-1">
+            <div className="flex items-center gap-1.5 overflow-x-auto w-full scrollbar-none pt-1 border-t border-zinc-200/60 dark:border-zinc-800/80">
               {CATEGORY_FILTERS.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     selectedCategory === cat.id
                       ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
-                      : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-800/80 dark:border-zinc-700 dark:text-zinc-300"
+                      : "text-zinc-600 hover:bg-white dark:text-zinc-400 dark:hover:bg-zinc-900"
                   }`}
                 >
                   {cat.label}
@@ -256,7 +265,7 @@ export default function MarketHolidaysPage() {
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div className="flex items-center justify-between">
@@ -269,100 +278,116 @@ export default function MarketHolidaysPage() {
         </div>
 
         {/* Markets Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredMarkets.map((m) => {
-            const isClosedToday = m.offDayBn.includes(todayNameBn);
+        {filteredMarkets.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 py-14 text-center space-y-3">
+            <Store className="h-9 w-9 text-zinc-400 mx-auto" />
+            <p className="text-sm font-bold text-zinc-700 dark:text-zinc-300">
+              এই ফিল্টারের সাথে কোনো মার্কেট পাওয়া যায়নি
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setSelectedDay("all");
+                setSelectedCategory("all");
+              }}
+              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 cursor-pointer"
+            >
+              সকল মার্কেট দেখুন
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredMarkets.map((m) => {
+              const isClosedToday = m.offDayBn.includes(todayNameBn);
 
-            return (
-              <div
-                key={m.id}
-                className={`rounded-3xl border p-5 shadow-xs flex flex-col justify-between space-y-3.5 transition-all ${
-                  isClosedToday
-                    ? "border-rose-400 bg-linear-to-br from-rose-50/70 via-white to-white dark:border-rose-900 dark:from-rose-950/20 dark:via-zinc-900 dark:bg-zinc-900 ring-2 ring-rose-500/10"
-                    : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5 dark:border-zinc-800">
-                    <span className="text-xs font-black text-zinc-700 dark:text-zinc-300 flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-indigo-600" />
-                      {m.areaBn}
-                    </span>
+              return (
+                <div
+                  key={m.id}
+                  className={`rounded-2xl border p-5 shadow-xs flex flex-col justify-between space-y-4 transition-all hover:shadow-md ${
+                    isClosedToday
+                      ? "border-rose-300/80 bg-rose-50/30 dark:border-rose-900/70 dark:bg-rose-950/15"
+                      : "border-zinc-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                      <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                        {m.areaBn}
+                      </span>
 
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
-                        isClosedToday
-                          ? "bg-rose-600 text-white animate-pulse"
-                          : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                      }`}
-                    >
-                      {isClosedToday ? "⚠️ আজ বন্ধ!" : `বন্ধ: ${m.offDayBn}`}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100 mt-2.5">
-                    {m.marketNameBn}
-                  </h3>
-                  <p className="text-[11px] text-zinc-400 dark:text-zinc-500 font-medium">
-                    {m.marketNameEn}
-                  </p>
-
-                  {/* Why it's popular */}
-                  {m.popularReasonBn && (
-                    <div className="mt-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 p-2.5 border border-amber-200/50 dark:border-amber-900/40 text-xs text-amber-950 dark:text-amber-200">
-                      <p>
-                        🔥 <strong>কেন এত জনপ্রিয়:</strong> {m.popularReasonBn}
-                      </p>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
+                          isClosedToday
+                            ? "bg-rose-600 text-white"
+                            : "bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300"
+                        }`}
+                      >
+                        {isClosedToday ? "আজ বন্ধ" : `বন্ধ: ${m.offDayBn}`}
+                      </span>
                     </div>
-                  )}
 
-                  {/* Specialty */}
-                  <div className="mt-2.5 space-y-1 text-xs text-zinc-600 dark:text-zinc-400">
-                    <p>
-                      🛍️ <strong>বিখ্যাত:</strong> {m.famousForBn}
+                    <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100 mt-3 leading-snug">
+                      {m.marketNameBn}
+                    </h3>
+                    <p className="text-[11px] text-zinc-400 dark:text-zinc-500 font-medium mt-0.5">
+                      {m.marketNameEn}
                     </p>
-                    {m.specialtyBn && (
-                      <p className="text-indigo-800 dark:text-indigo-300 font-semibold">
-                        💎 <strong>বিশেষত্ব:</strong> {m.specialtyBn}
+
+                    {m.popularReasonBn && (
+                      <p className="mt-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-2.5 border border-zinc-200/60 dark:border-zinc-700/60 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                        <strong className="text-zinc-900 dark:text-zinc-100">জনপ্রিয়তা:</strong> {m.popularReasonBn}
                       </p>
                     )}
-                    {m.shoppingTipsBn && (
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                        💡 <strong>টিপস:</strong> {m.shoppingTipsBn}
+
+                    <div className="mt-3 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      <p>
+                        <strong className="text-zinc-800 dark:text-zinc-200">বিখ্যাত:</strong> {m.famousForBn}
+                      </p>
+                      {m.specialtyBn && (
+                        <p className="text-indigo-700 dark:text-indigo-300 font-medium">
+                          <strong>বিশেষত্ব:</strong> {m.specialtyBn}
+                        </p>
+                      )}
+                      {m.shoppingTipsBn && (
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <strong>টিপস:</strong> {m.shoppingTipsBn}
+                        </p>
+                      )}
+                    </div>
+
+                    {m.halfDayBn && (
+                      <p className="mt-2.5 text-[11px] text-amber-700 dark:text-amber-400 font-semibold flex items-center gap-1.5">
+                        <Clock className="h-3 w-3 shrink-0" />
+                        <span>অর্ধদিবস: {m.halfDayBn}</span>
                       </p>
                     )}
                   </div>
 
-                  {m.halfDayBn && (
-                    <p className="mt-2 text-[11px] text-amber-700 dark:text-amber-400 font-bold flex items-center gap-1">
-                      <span>🌓</span>
-                      <span><strong>অর্ধদিবস:</strong> {m.halfDayBn}</span>
-                    </p>
-                  )}
-                </div>
+                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500">
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <Clock className="h-3.5 w-3.5 text-zinc-400" />
+                      {m.openTimeBn} – {m.closeTimeBn}
+                    </span>
 
-                <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500">
-                  <span className="flex items-center gap-1 font-medium">
-                    <Clock className="h-3 w-3" />
-                    {m.openTimeBn} – {m.closeTimeBn}
-                  </span>
-
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                      m.googleMapsQuery || m.marketNameBn + " " + m.areaBn
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-bold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                  >
-                    <Navigation className="h-3 w-3 text-indigo-600 dark:text-indigo-400" />
-                    <span>ম্যাপস</span>
-                  </a>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        m.googleMapsQuery || m.marketNameBn + " " + m.areaBn
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-bold text-zinc-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 transition-colors"
+                    >
+                      <Navigation className="h-3 w-3 text-indigo-600 dark:text-indigo-400" />
+                      <span>ম্যাপস</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </main>
     </div>
   );

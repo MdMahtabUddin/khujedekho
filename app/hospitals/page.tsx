@@ -145,105 +145,89 @@ export default function SpecializedHospitalsPage() {
   }, [selectedDistrict]);
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-8 px-4 sm:px-6 lg:px-8 space-y-8 font-sans">
-      {/* Top Breadcrumb */}
-      <div className="mx-auto max-w-7xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
-        </Link>
-        <div className="inline-flex items-center gap-2 rounded-full bg-rose-100 dark:bg-rose-950/80 px-3.5 py-1 text-xs font-bold text-rose-800 dark:text-rose-300">
-          <Activity className="h-3.5 w-3.5 text-rose-600 animate-pulse" />
-          <span>ঢাকা, চট্টগ্রাম ও সিলেট বিভাগের সকল জেলা সরকারি স্বাস্থ্যসেবা ও ওপিডি হাব</span>
-        </div>
-      </div>
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pb-16 space-y-6 font-sans">
+      {/* Clean Medical-Grade Header */}
+      <header className="border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-emerald-700 dark:text-zinc-400 transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
+            </Link>
 
-      {/* Hero Header */}
-      <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-r from-rose-950 via-zinc-900 to-teal-950 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden border border-rose-500/20 hover:border-rose-500/40 transition-all duration-500">
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-rose-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/15 rounded-full blur-3xl pointer-events-none animate-aurora-glow" />
-        <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-rose-200 backdrop-blur-md">
-            <Hospital className="h-4 w-4 text-rose-300" />
-            <span>৬৪ জেলা কভারেজ • বাংলাদেশের সব ৮ বিভাগ</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-rose-50/70 px-3 py-1 text-xs font-semibold text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+              <Hospital className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+              <span>৬৪ জেলা কভারেজ • সরকারি মেডিকেল ও জেলা হাসপাতাল</span>
+            </div>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-            জেলা সদর হাসপাতাল, মেডিকেল কলেজ ও ওপিডি গাইড
-          </h1>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex items-start gap-3.5 max-w-3xl">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-600 text-white shadow-sm">
+                <Hospital className="h-6 w-6" />
+              </div>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                  জেলা সদর হাসপাতাল, মেডিকেল কলেজ ও ওপিডি গাইড
+                </h1>
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                  বহির্বিভাগ (OPD) টিকিট কাউন্টার সময়সূচি (১০-৩০ টাকা), ২৪ ঘণ্টা জরুরি বিভাগ, ট্রমা হটলাইন, সরকারি আইসিইউ ও ব্লাড ব্যাংক তথ্য।
+                </p>
+              </div>
+            </div>
 
-          <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed">
-            ঢাকা (১৩ জেলা), চট্টগ্রাম (১১ জেলা) ও সিলেট (৪ জেলা) বিভাগের প্রতিটি সরকারি মেডিকেল কলেজ ও জেলা সদর হাসপাতালের 
-            বহির্বিভাগ (OPD) টিকিট কাউন্টার সময়সূচি, জরুরি বিভাগ ও ট্রমা হটলাইন, সিভিল সার্জন, ফায়ার সার্ভিস ও পুলিশ কন্ট্রোল রুম।
-          </p>
-
-          <div className="pt-2 flex flex-wrap gap-2 text-xs font-bold text-rose-200">
-            <span className="bg-white/10 px-3 py-1 rounded-full">✓ মাত্র ১০-৩০ টাকায় বিশেষজ্ঞ ডাক্তার ও ওপিডি টিকিট</span>
-            <span className="bg-white/10 px-3 py-1 rounded-full">✓ ২৪ ঘণ্টা জরুরি বিভাগ, ট্রমা ও ওটি সেবা</span>
-            <span className="bg-white/10 px-3 py-1 rounded-full">✓ সরকারি আইসিইউ, সেন্ট্রাল অক্সিজেন ও ব্লাড ব্যাংক</span>
+            {/* 1-Tap Emergency Hotlines */}
+            <div className="flex items-center gap-2 flex-wrap shrink-0">
+              <a
+                href="tel:16263"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs active:scale-95 transition-all"
+                title="স্বাস্থ্য বাতায়ন ১৬২৬৩ - ফ্রি ডাক্তার পরামর্শ"
+              >
+                <PhoneCall className="h-3.5 w-3.5" />
+                <span>স্বাস্থ্য বাতায়ন ১৬২৬৩</span>
+              </a>
+              <a
+                href="tel:999"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs active:scale-95 transition-all"
+                title="জাতীয় জরুরি সেবা ৯৯৯"
+              >
+                <Siren className="h-3.5 w-3.5" />
+                <span>জরুরি ৯৯৯</span>
+              </a>
+              <Link
+                href="/ambulance"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors"
+              >
+                <span>অ্যাম্বুলেন্স</span>
+              </Link>
+              <Link
+                href="/blood"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors"
+              >
+                <span>ব্লাড ব্যাংক</span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Real-Time Live OPD Counter & Emergency Telemetry Bar */}
-      <div className="mx-auto max-w-7xl rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-zinc-900 p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="relative flex h-3 w-3 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-600" />
-          </span>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-black text-zinc-900 dark:text-zinc-100">
+          {/* Integrated Live OPD Counter Bar */}
+          <div className="rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 shrink-0" />
+              <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
                 {telemetry?.opd?.statusTextBn || "ওপিডি কাউন্টার সময়: সকাল ৮:০০ - দুপুর ২:৩০ (১০ টাকায় টিকিট) • জরুরি বিভাগ ২৪ ঘণ্টা খোলা"}
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
-                {telemetry?.currentTimeBstBn || "লাইভ সময়"}
-              </span>
             </div>
-            <p className="text-[11px] text-zinc-500 mt-0.5">
-              {telemetry?.opd?.nextChangeBn || "সকাল ৮:০০ থেকে দুপুর ২:৩০ পর্যন্ত বহির্বিভাগে সরকারি টিকিট পাওয়া যায়।"}
-            </p>
+            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white dark:bg-zinc-900 border border-emerald-200/80 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold self-start sm:self-auto">
+              {telemetry?.currentTimeBstBn || "লাইভ সময়"}
+            </span>
           </div>
         </div>
+      </header>
 
-        {/* 1-Tap Emergency Hotlines */}
-        <div className="flex items-center gap-2 flex-wrap shrink-0">
-          <a
-            href="tel:16263"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs active:scale-95 transition-all"
-            title="স্বাস্থ্য বাতায়ন ১৬২৬৩ - ফ্রি ডাক্তার পরামর্শ"
-          >
-            <PhoneCall className="h-3.5 w-3.5" />
-            <span>স্বাস্থ্য বাতায়ন ১৬২৬৩</span>
-          </a>
-          <a
-            href="tel:999"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-xs active:scale-95 transition-all"
-            title="জাতীয় জরুরি সেবা ৯৯৯"
-          >
-            <Siren className="h-3.5 w-3.5" />
-            <span>জরুরি ৯৯৯</span>
-          </a>
-          <Link
-            href="/ambulance"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors"
-          >
-            <span>🚑 অ্যাম্বুলেন্স</span>
-          </Link>
-          <Link
-            href="/blood"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors"
-          >
-            <span>🩸 ব্লাড ব্যাংক</span>
-          </Link>
-        </div>
-      </div>
-
+      <div className="px-4 sm:px-6 lg:px-8 space-y-6">
       {/* DGHS (স্বাস্থ্য অধিদপ্তর) Live Systems: Bed, OPD, Emergency, Dengue & Facilities */}
       <div className="mx-auto max-w-7xl">
         <DghsSystemsPanel externalTelemetry={telemetry} />
@@ -655,6 +639,7 @@ export default function SpecializedHospitalsPage() {
             </div>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );
