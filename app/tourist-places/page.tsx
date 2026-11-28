@@ -291,124 +291,60 @@ export default function TouristPlacesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
       />
 
-      {/* =========================================================================
-          1. ULTRA MODERN HERO SECTION (International Travel Portal Standard)
-          ========================================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-teal-950 via-zinc-900 to-zinc-950 text-white border-b border-teal-900/40">
-        {/* Ambient Gradient Glows */}
-        <div className="absolute -top-24 -left-20 h-96 w-96 rounded-full bg-teal-500/20 blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 -right-24 h-96 w-96 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-          {/* Breadcrumb Navigation */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-teal-200/70 mb-5">
+      {/* Clean International Travel Header */}
+      <header className="border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-teal-700 dark:text-zinc-400 transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>{lang === "bn" ? "মূল পাতা" : "Home"}</span>
+              <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
             </Link>
-            <span>/</span>
-            <span className="text-teal-300 font-bold">
-              {lang === "bn" ? "নাগরিক ডিরেক্টরি" : "Civic Directory"}
-            </span>
-            <span>/</span>
-            <span className="text-white font-black">
-              {lang === "bn" ? "দর্শনীয় স্থান ও পর্যটন গাইড" : "Tourist Places"}
-            </span>
+
+            <a
+              href="tel:01320-107998"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rose-200/80 bg-rose-50/70 px-3 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300 transition-colors"
+            >
+              <PhoneCall className="h-3.5 w-3.5" />
+              <span>ট্যুরিস্ট পুলিশ: 01320-107998</span>
+            </a>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-4 max-w-3xl">
-              {/* Category Sub-badge */}
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-teal-200 backdrop-blur-md">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-                  </span>
-                  <span>{lang === "bn" ? "জাতীয় পর্যটন ও দর্শনীয় স্থান ডিরেক্টরি" : "National Tourism Directory"}</span>
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">
-                  <ShieldCheck className="h-3 w-3 text-emerald-300" />
-                  <span>ভেরিফায়েড টিকেট ফি ও সময়সূচি</span>
-                </span>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="flex items-start gap-3.5 max-w-3xl">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-teal-600 text-white shadow-xs">
+                <Compass className="h-6 w-6" />
               </div>
-
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-                {lang === "bn"
-                  ? "বাংলাদেশের দর্শনীয় স্থান ও পর্যটন নির্দেশিকা"
-                  : "Discover Bangladesh: Iconic Tourist Attractions & Guide"}
-              </h1>
-
-              {/* Description */}
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                {lang === "bn"
-                  ? "ঢাকা, চট্টগ্রাম ও সিলেট বিভাগের শীর্ষ প্রত্নতাত্ত্বিক কেল্লা, পাহাড়, সমুদ্র সৈকত ও হাওরের প্রবেশ ফি, দর্শনের সঠিক সময়সূচি, রুট নির্দেশিকা এবং ট্যুরিস্ট পুলিশ সাপোর্ট।"
-                  : "Comprehensive directory of 43+ curated historical forts, sea beaches, hills, and wetlands with verified ticket fees, operating hours, transit directions & 24/7 security contacts."}
-              </p>
-            </div>
-
-            {/* Quick Cross-hub Emergency Badges */}
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
-              <a
-                href="tel:01320-107998"
-                className="inline-flex items-center gap-2 rounded-2xl bg-rose-500/20 border border-rose-400/40 px-4 py-2.5 text-xs font-black text-rose-200 hover:bg-rose-500/30 transition-all shadow-sm active:scale-95"
-              >
-                <PhoneCall className="h-4 w-4 text-rose-300 animate-pulse" />
-                <span>ট্যুরিস্ট পুলিশ হটলাইন: 01320-107998</span>
-              </a>
-
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/hospitals"
-                  className="inline-flex items-center justify-center gap-1.5 flex-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-2 text-xs font-bold text-teal-100 transition-colors"
-                >
-                  <Building className="h-3.5 w-3.5 text-teal-300" />
-                  <span>হাসপাতাল</span>
-                </Link>
-                <Link
-                  href="/market-holidays"
-                  className="inline-flex items-center justify-center gap-1.5 flex-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-2 text-xs font-bold text-teal-100 transition-colors"
-                >
-                  <Calendar className="h-3.5 w-3.5 text-indigo-300" />
-                  <span>মার্কেট ছুটি</span>
-                </Link>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                  {lang === "bn"
+                    ? "বাংলাদেশের দর্শনীয় স্থান, ভ্রমণ ও অবসর গাইড"
+                    : "Discover Bangladesh: Tourist & Leisure Guide"}
+                </h1>
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                  {lang === "bn"
+                    ? "দেশের ৮ বিভাগের ঐতিহাসিক স্থান, পাহাড়, সমুদ্র, হাওর এবং জেলাভিত্তিক পার্ক ও নদীতীরের অবসর আড্ডাস্থলের সময়সূচি, ফি ও যাতায়াত নির্দেশিকা।"
+                    : "Explore all 8 divisions: iconic landmarks, hills, beaches, wetlands & local district leisure spots with timings, entry fees & transit routes."}
+                </p>
               </div>
             </div>
-          </div>
 
-          {/* 4-Stat Metric Strip */}
-          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-teal-800/40">
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-xl sm:text-2xl font-black text-teal-300">৪৩+</div>
-              <div className="text-xs text-zinc-300 font-semibold mt-0.5">নিবন্ধিত দর্শনীয় আকর্ষণ</div>
-            </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-xl sm:text-2xl font-black text-emerald-300">৩টি বিভাগ ও ২৮+ জেলা</div>
-              <div className="text-xs text-zinc-300 font-semibold mt-0.5">সম্পূর্ণ লাইভ কভারেজ</div>
-            </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-xl sm:text-2xl font-black text-amber-300">১০০% ভেরিফায়েড</div>
-              <div className="text-xs text-zinc-300 font-semibold mt-0.5">সরকারি টিকেট ফি ও সময়</div>
-            </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-xl sm:text-2xl font-black text-rose-300">২৪/৭ জরুরি হেল্প</div>
-              <div className="text-xs text-zinc-300 font-semibold mt-0.5">ট্যুরিস্ট পুলিশ ও ৯৯৯ সাপোর্ট</div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200/80 bg-teal-50/70 px-3.5 py-1.5 text-xs font-bold text-teal-800 dark:border-teal-900/60 dark:bg-teal-950/40 dark:text-teal-300 self-start lg:self-auto">
+              <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
+              <span>{BANGLADESH_TOURIST_PLACES.length}+ টি স্পট • ৮ বিভাগ</span>
             </div>
           </div>
         </div>
-      </section>
+      </header>
 
       {/* =========================================================================
           2. FEATURED SPOTLIGHT CARD (Editor's Choice Highlight)
           ========================================================================= */}
       {spotlightSpot && (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
-          <div className="rounded-3xl border border-teal-300/80 dark:border-teal-800/80 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 backdrop-blur-md">
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6">
+          <div className="rounded-2xl border border-teal-200/80 dark:border-teal-900/60 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-300/80 px-2.5 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">
