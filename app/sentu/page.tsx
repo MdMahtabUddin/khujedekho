@@ -3126,7 +3126,7 @@ export default function SentuAdminPage() {
                   <Mail className="h-10 w-10 text-zinc-300 dark:text-zinc-700 mx-auto mb-3" />
                   <p className="text-sm font-bold text-zinc-700 dark:text-zinc-300">এখনও কোনো বার্তা আসেনি</p>
                   <p className="text-xs text-zinc-500 mt-1">
-                    কেউ /contact পেজ থেকে বার্তা পাঠালে তা এখানে দেখাবে এবং khujedekho.bd@gmail.com-এ ফরোয়ার্ড হবে।
+                    কেউ /contact পেজ থেকে বার্তা পাঠালে তা এখানে দেখাবে এবং admin@khujedekho.xyz-এ ফরোয়ার্ড হবে।
                   </p>
                 </div>
               ) : (

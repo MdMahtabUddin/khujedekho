@@ -143,7 +143,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <div className="pt-2 text-sm text-zinc-200">
             <p>ওয়েবসাইট: <strong className="text-emerald-400">KhujeDekho (খুঁজে দেখো)</strong></p>
-            <p>অফিসিয়াল ইমেইল: <a href="mailto:khujedekho.bd@gmail.com" className="text-emerald-400 underline font-semibold">khujedekho.bd@gmail.com</a></p>
+            <p>অফিসিয়াল ইমেইল: <a href="mailto:admin@khujedekho.xyz" className="text-emerald-400 underline font-semibold">admin@khujedekho.xyz</a></p>
             <p>জরুরি সাপোর্ট লিংক: <Link href="/contact" className="text-emerald-400 underline font-semibold">সাপোর্ট ও যোগাযোগ ফর্ম</Link></p>
           </div>
         </section>

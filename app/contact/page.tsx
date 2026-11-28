@@ -35,7 +35,7 @@ export default function ContactPage() {
       }
 
       // Best-effort free email forwarding via FormSubmit.co (no API key or paid SMTP required)
-      fetch("https://formsubmit.co/ajax/khujedekho.bd@gmail.com", {
+      fetch("https://formsubmit.co/ajax/admin@khujedekho.xyz", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -111,10 +111,10 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs text-zinc-400 font-medium">অফিসিয়াল ইমেইল</p>
                     <a
-                      href="mailto:khujedekho.bd@gmail.com"
+                      href="mailto:admin@khujedekho.xyz"
                       className="text-white hover:text-emerald-400 font-semibold transition-colors break-all"
                     >
-                      khujedekho.bd@gmail.com
+                      admin@khujedekho.xyz
                     </a>
                   </div>
                 </div>
