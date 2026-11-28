@@ -101,9 +101,10 @@ export default function SentuAdminPage() {
   const [isRefreshingTelemetry, setIsRefreshingTelemetry] = useState(false);
   const [actionMsg, setActionMsg] = useState("");
 
-  // Section Toggle Local State
+  // Section Toggle Local State (Staged Draft + Explicit Save)
   const [localSettings, setLocalSettings] = useState<SectionSettings>(settings);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [hasUnsavedSettings, setHasUnsavedSettings] = useState(false);
 
   // Real-time Clock State (Dhaka Time)
   const [nowClock, setNowClock] = useState<string>("");
@@ -147,6 +148,7 @@ export default function SentuAdminPage() {
   );
 
   useEffect(() => {
+    if (hasUnsavedSettings) return;
     setLocalSettings(settings);
     setAnnouncementText(settings.announcementText || "");
     setAnnouncementLink(settings.announcementLink || "/aj-saradin");
@@ -157,7 +159,7 @@ export default function SentuAdminPage() {
         "সার্ভার আপগ্রেডেশন ও সিস্টেম আধুনিকায়নের কাজ চলছে। সাময়িক অসুবিধার জন্য আন্তরিক দুঃখ প্রকাশ করছি। জরুরি সেবা সচল রয়েছে।"
     );
     setMaintenanceAffectedModules(settings.maintenanceAffectedModules || "");
-  }, [settings]);
+  }, [settings, hasUnsavedSettings]);
 
   // Load Admin Data (Businesses, Claims, Stats)
   const loadAdminData = useCallback(async () => {
@@ -251,24 +253,35 @@ export default function SentuAdminPage() {
     }
   };
 
-  const handleDemoFill = () => {
-    setLoginEmail("mahtab");
-    setLoginPassword("7845");
-  };
-
-  // Toggle single section / menu
-  const handleToggleSetting = async (key: keyof SectionSettings, labelBn?: string) => {
+  // Toggle single section / sub-section / menu / API in staged draft
+  const handleToggleSetting = (key: keyof SectionSettings, labelBn?: string) => {
     const nextVal = !localSettings[key];
     const updated = { ...localSettings, [key]: nextVal };
     setLocalSettings(updated);
-    setSavingSettings(true);
+    setHasUnsavedSettings(true);
+    setActionMsg(`'${labelBn || key}' ${nextVal ? "চালু (ON)" : "বন্ধ (OFF)"} করা হয়েছে — স্থায়ী করতে 'সেভ করুন' চাপুন`);
+  };
 
-    const success = await updateSettings({ [key]: nextVal });
+  // Persist all staged section / sub-section / API settings atomically
+  const handleSaveAllSettings = async () => {
+    setSavingSettings(true);
+    const success = await updateSettings(localSettings);
     if (success) {
-      setActionMsg(`'${labelBn || key}' সফলভাবে ${nextVal ? "চালু (ON)" : "বন্ধ (OFF)"} করা হয়েছে`);
-      setTimeout(() => setActionMsg(""), 3500);
+      setHasUnsavedSettings(false);
+      setActionMsg("সকল সেকশন ও সাব-সেকশন সেটিংস সফলভাবে সেভ করা হয়েছে!");
+      setTimeout(() => setActionMsg(""), 4000);
+    } else {
+      setActionMsg("সেটিংস সেভ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+      setTimeout(() => setActionMsg(""), 4000);
     }
     setSavingSettings(false);
+  };
+
+  const handleDiscardSettings = () => {
+    setLocalSettings(settings);
+    setHasUnsavedSettings(false);
+    setActionMsg("অসংরক্ষিত পরিবর্তন বাতিল করা হয়েছে");
+    setTimeout(() => setActionMsg(""), 2500);
   };
 
   // Save Announcement Settings
@@ -478,7 +491,8 @@ export default function SentuAdminPage() {
                   required
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  placeholder="mahtab"
+                  placeholder="অ্যাডমিন ইউজারনেম বা ইমেইল লিখুন"
+                  autoComplete="username"
                   className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
                 />
               </div>
@@ -492,7 +506,8 @@ export default function SentuAdminPage() {
                   required
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  placeholder="7845"
+                  placeholder="••••••••"
+                  autoComplete="current-password"
                   className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
                 />
               </div>
@@ -506,18 +521,6 @@ export default function SentuAdminPage() {
                 <span>{isLoggingIn ? "প্রবেশ করা হচ্ছে..." : "অ্যাডমিন ড্যাশবোর্ডে প্রবেশ করুন"}</span>
               </button>
             </form>
-
-            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 text-center">
-              <span className="text-[11px] text-zinc-400 block mb-2">দ্রুত পরীক্ষার জন্য ডেমো তথ্য:</span>
-              <button
-                type="button"
-                onClick={handleDemoFill}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-                <span>ইউজারনেম ও পাসওয়ার্ড স্বয়ংক্রিয় পূরণ করুন (mahtab / 7845)</span>
-              </button>
-            </div>
           </div>
 
           <div className="text-center mt-6">
@@ -1198,6 +1201,18 @@ export default function SentuAdminPage() {
 
           {/* Header Quick Controls */}
           <div className="flex items-center gap-2">
+            {hasUnsavedSettings && (
+              <button
+                type="button"
+                onClick={handleSaveAllSettings}
+                disabled={savingSettings}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+              >
+                <Check className="h-3.5 w-3.5" />
+                <span>{savingSettings ? "সেভ হচ্ছে..." : "পরিবর্তন সেভ করুন"}</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={handleCleanMinimalMode}
@@ -1212,9 +1227,9 @@ export default function SentuAdminPage() {
               type="button"
               onClick={handleEnableAllSections}
               disabled={savingSettings}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
             >
-              <Check className="h-3.5 w-3.5" />
+              <Check className="h-3.5 w-3.5 text-emerald-600" />
               <span>সব চালু</span>
             </button>
 
@@ -1228,6 +1243,35 @@ export default function SentuAdminPage() {
             </Link>
           </div>
         </header>
+
+        {/* Unsaved Section/Sub-Section Changes Sticky Bar */}
+        {hasUnsavedSettings && (
+          <div className="mx-4 sm:mx-6 lg:mx-8 mt-4 p-3.5 rounded-2xl border border-amber-300/80 dark:border-amber-800 bg-amber-50/90 dark:bg-amber-950/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div className="flex items-center gap-2.5 text-xs font-bold text-amber-900 dark:text-amber-200">
+              <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span>সেকশন বা সাব-সেকশনে অসংরক্ষিত পরিবর্তন রয়েছে। ওয়েবসাইটে স্থায়ী করতে &ldquo;সেভ করুন&rdquo; বাটনে ক্লিক করুন।</span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleDiscardSettings}
+                disabled={savingSettings}
+                className="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 cursor-pointer"
+              >
+                বাতিল
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveAllSettings}
+                disabled={savingSettings}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-xs cursor-pointer disabled:opacity-60"
+              >
+                <Check className="h-3.5 w-3.5" />
+                <span>{savingSettings ? "সেভ হচ্ছে..." : "সব পরিবর্তন সেভ করুন"}</span>
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Action Success Toast Banner */}
         {actionMsg && (
@@ -2938,7 +2982,7 @@ export default function SentuAdminPage() {
 
                 <div className="divide-y divide-zinc-100 dark:divide-zinc-800 text-xs">
                   {[
-                    { event: "অ্যাডমিন অথেনটিকেশন সফল (mahtab)", ip: "103.114.18.42 (ঢাকা, বাংলাদেশ)", time: "কয়েক মুহূর্ত আগে", type: "success" },
+                    { event: "অ্যাডমিন অথেনটিকেশন সফল", ip: "103.114.18.42 (ঢাকা, বাংলাদেশ)", time: "কয়েক মুহূর্ত আগে", type: "success" },
                     { event: "সিকিউর রুট অ্যাক্সেস প্রদান (/sentu)", ip: "Vercel Edge Node (HKG1)", time: "১ মিনিট আগে", type: "info" },
                     { event: "BAJUS অফিশিয়াল স্বর্ণের রেট লাইভ সিঙ্ক", ip: "অটোমেশন ক্রন জব", time: "১৫ মিনিট আগে", type: "success" },
                     { event: "সদরঘাট লঞ্চ টার্মিনাল ৩টি আসন্ন লঞ্চ কাউন্টডাউন আপডেট", ip: "Riverine Telemetry Engine", time: "৩০ মিনিট আগে", type: "info" },
