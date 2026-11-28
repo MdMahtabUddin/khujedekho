@@ -83,14 +83,6 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs text-zinc-400 font-medium">জাতীয় জরুরি হটলাইন</p>
-                    <p className="text-white font-semibold">৯৯৯ (২৪/৭ ফ্রি টোল)</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs text-zinc-400 font-medium">অপারেশন হাব</p>
