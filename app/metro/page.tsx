@@ -275,20 +275,33 @@ export default function MetroPage() {
                 </p>
               </div>
             </div>
+
+            {/* Direction Legend */}
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-0.5">
+                ↓ মতিঝিলমুখী
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-600 text-white px-2.5 py-0.5">
+                ↑ উত্তরামুখী
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2.5">
             {METRO_STATIONS.map((st) => {
               const isSelected = st.id === trackedStationId;
-              const hasTrain = systemStatus.activeTrains.some(
+              const trainsAtStation = systemStatus.activeTrains.filter(
                 (t) => t.currentStationId === st.id
               );
+              const hasDownTrain = trainsAtStation.some((t) => t.direction === "DOWN");
+              const hasUpTrain = trainsAtStation.some((t) => t.direction === "UP");
+              const hasTrain = trainsAtStation.length > 0;
 
               return (
                 <button
                   key={st.id}
                   onClick={() => setTrackedStationId(st.id)}
-                  className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between min-h-[92px] cursor-pointer ${
+                  className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between min-h-[96px] cursor-pointer ${
                     isSelected
                       ? "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 ring-2 ring-emerald-500/30"
                       : hasTrain
@@ -296,9 +309,9 @@ export default function MetroPage() {
                       : "border-zinc-200/80 bg-zinc-50/60 dark:border-zinc-800 dark:bg-zinc-800/40 hover:border-zinc-300 dark:hover:border-zinc-700"
                   }`}
                 >
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex items-start justify-between gap-1 w-full">
                     <span
-                      className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-black ${
+                      className={`h-5 w-5 shrink-0 rounded-full flex items-center justify-center text-[10px] font-black ${
                         isSelected
                           ? "bg-emerald-600 text-white"
                           : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-200"
@@ -308,9 +321,18 @@ export default function MetroPage() {
                     </span>
 
                     {hasTrain && (
-                      <span className="rounded-full bg-emerald-600 text-white text-[9px] px-1.5 py-0.5 font-bold">
-                        ট্রেন
-                      </span>
+                      <div className="flex flex-col items-end gap-1">
+                        {hasDownTrain && (
+                          <span className="rounded-full bg-emerald-600 text-white text-[9px] px-1.5 py-0.5 font-bold leading-none whitespace-nowrap">
+                            ↓ মতিঝিল
+                          </span>
+                        )}
+                        {hasUpTrain && (
+                          <span className="rounded-full bg-sky-600 text-white text-[9px] px-1.5 py-0.5 font-bold leading-none whitespace-nowrap">
+                            ↑ উত্তরা
+                          </span>
+                        )}
+                      </div>
                     )}
                   </div>
 
