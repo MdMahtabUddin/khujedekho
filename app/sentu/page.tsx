@@ -174,7 +174,39 @@ export default function SentuAdminPage() {
       }
 
       if (teleRes.status === "fulfilled" && teleRes.value.ok) {
-        const tJson = await teleRes.value.json();
+        let tJson = await teleRes.value.json();
+        if (typeof window !== "undefined") {
+          try {
+            const BACKUP_KEY = "kd_admin_visitor_logs_backup";
+            const rawBackup = window.localStorage.getItem(BACKUP_KEY);
+            const serverDevs = tJson?.visitorAnalytics?.deviceLogs || [];
+            if (rawBackup) {
+              const backup = JSON.parse(rawBackup);
+              const backupDevs = backup?.deviceLogs || [];
+              if (backupDevs.length > serverDevs.length) {
+                const mergeRes = await fetch("/api/admin/telemetry", {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    deviceLogs: backupDevs,
+                    topPages: backup?.topPages || [],
+                  }),
+                });
+                if (mergeRes.ok) {
+                  const merged = await mergeRes.json();
+                  if (merged?.visitorAnalytics) {
+                    tJson = { ...tJson, visitorAnalytics: merged.visitorAnalytics };
+                  }
+                }
+              }
+            }
+            if (tJson?.visitorAnalytics) {
+              window.localStorage.setItem(BACKUP_KEY, JSON.stringify(tJson.visitorAnalytics));
+            }
+          } catch {
+            // ignore storage errors
+          }
+        }
         setTelemetry(tJson);
       }
     } catch (err) {
@@ -315,7 +347,39 @@ export default function SentuAdminPage() {
     try {
       const res = await fetch("/api/admin/telemetry?_t=" + Date.now());
       if (res.ok) {
-        const tJson = await res.json();
+        let tJson = await res.json();
+        if (typeof window !== "undefined") {
+          try {
+            const BACKUP_KEY = "kd_admin_visitor_logs_backup";
+            const rawBackup = window.localStorage.getItem(BACKUP_KEY);
+            const serverDevs = tJson?.visitorAnalytics?.deviceLogs || [];
+            if (rawBackup) {
+              const backup = JSON.parse(rawBackup);
+              const backupDevs = backup?.deviceLogs || [];
+              if (backupDevs.length > serverDevs.length) {
+                const mergeRes = await fetch("/api/admin/telemetry", {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    deviceLogs: backupDevs,
+                    topPages: backup?.topPages || [],
+                  }),
+                });
+                if (mergeRes.ok) {
+                  const merged = await mergeRes.json();
+                  if (merged?.visitorAnalytics) {
+                    tJson = { ...tJson, visitorAnalytics: merged.visitorAnalytics };
+                  }
+                }
+              }
+            }
+            if (tJson?.visitorAnalytics) {
+              window.localStorage.setItem(BACKUP_KEY, JSON.stringify(tJson.visitorAnalytics));
+            }
+          } catch {
+            // ignore
+          }
+        }
         setTelemetry(tJson);
         setActionMsg("লাইভ মনিটরিং ডেটা সফলভাবে সিঙ্ক হয়েছে");
         setTimeout(() => setActionMsg(""), 3000);
@@ -1117,17 +1181,17 @@ export default function SentuAdminPage() {
             </button>
 
             <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-sm sm:text-base font-black text-zinc-950 dark:text-white">
-                  স্বাগতম, মাহতাব! (Chief Administrator - Mahtab) • /sentu
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h1 className="text-sm sm:text-base font-extrabold tracking-tight text-zinc-950 dark:text-white">
+                  অ্যাডমিন কন্ট্রোল সেন্টার
                 </h1>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-[10px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>১৮টি পোর্টাল সচল</span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span>সিস্টেম সচল</span>
                 </span>
               </div>
               <p className="text-[11px] text-zinc-500 font-medium">
-                ঢাকা লাইভ সময়: <span className="font-mono text-zinc-700 dark:text-zinc-300">{nowClock}</span>
+                ঢাকা সময়: <span className="font-mono text-zinc-700 dark:text-zinc-300">{nowClock}</span>
               </p>
             </div>
           </div>
@@ -1138,9 +1202,9 @@ export default function SentuAdminPage() {
               type="button"
               onClick={handleCleanMinimalMode}
               disabled={savingSettings}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-black shadow-xs transition-all cursor-pointer active:scale-95 disabled:opacity-60"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
               <span>ক্লিন মোড</span>
             </button>
 
@@ -1148,16 +1212,16 @@ export default function SentuAdminPage() {
               type="button"
               onClick={handleEnableAllSections}
               disabled={savingSettings}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-xs transition-all cursor-pointer active:scale-95 disabled:opacity-60"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
             >
               <Check className="h-3.5 w-3.5" />
-              <span>সব অন</span>
+              <span>সব চালু</span>
             </button>
 
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-bold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-750 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-bold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span className="hidden xs:inline">সাইট দেখুন</span>
@@ -1190,24 +1254,28 @@ export default function SentuAdminPage() {
             <div className="space-y-6 animate-in fade-in duration-200">
               {/* 4 Hero KPI Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2 shadow-2xs">
+                <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2 shadow-2xs">
                   <div className="flex items-center justify-between text-zinc-500">
-                    <span className="text-xs font-bold">🏢 মোট প্রতিষ্ঠান</span>
-                    <Store className="h-4 w-4 text-emerald-600" />
+                    <span className="text-xs font-bold">মোট প্রতিষ্ঠান</span>
+                    <span className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+                      <Store className="h-3.5 w-3.5" />
+                    </span>
                   </div>
-                  <div className="text-2xl font-black text-zinc-900 dark:text-white font-mono">
-                    {toBnDigit(adminData?.businesses?.length || 2707)}+
+                  <div className="text-2xl font-extrabold text-zinc-900 dark:text-white font-mono">
+                    {toBnDigit(adminData?.businesses?.length || 2950)}+
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-zinc-400">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-400">
                     <span>৬৪ জেলা কাভারেজ</span>
-                    <span className="text-emerald-600 font-bold">৮৪% ভেরিফাইড</span>
+                    <span className="text-emerald-600 font-bold">ভেরিফাইড</span>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2 shadow-2xs">
+                <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2 shadow-2xs">
                   <div className="flex items-center justify-between text-zinc-500">
-                    <span className="text-xs font-bold">🏛️ চলমান সরকারি সার্কুলার</span>
-                    <Briefcase className="h-4 w-4 text-sky-600" />
+                    <span className="text-xs font-bold">চলমান সরকারি সার্কুলার</span>
+                    <span className="p-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
+                      <Briefcase className="h-3.5 w-3.5" />
+                    </span>
                   </div>
                   <div className="text-2xl font-black text-zinc-900 dark:text-white font-mono">
                     {toBnDigit(184)}টি

@@ -1,6 +1,7 @@
 // lib/visitorTelemetry.ts - Persistent Unique Device & Page Visit Analytics Store
 import fs from "fs";
 import path from "path";
+import os from "os";
 
 export interface DeviceVisitRecord {
   deviceId: string;
@@ -31,6 +32,7 @@ interface TelemetryStore {
 }
 
 const TELEMETRY_FILE_PATH = path.join(process.cwd(), "data", "visitor_telemetry.json");
+const TMP_TELEMETRY_FILE_PATH = path.join(os.tmpdir(), "khujedekho_visitor_telemetry.json");
 
 let memoryStore: TelemetryStore = {
   devices: {},
@@ -41,18 +43,21 @@ let initialized = false;
 
 function loadStore(): TelemetryStore {
   if (initialized) return memoryStore;
-  try {
-    if (fs.existsSync(TELEMETRY_FILE_PATH)) {
-      const raw = fs.readFileSync(TELEMETRY_FILE_PATH, "utf-8");
-      const parsed = JSON.parse(raw);
-      memoryStore = {
-        devices: parsed.devices || {},
-        pages: parsed.pages || {},
-        hourlyToday: parsed.hourlyToday || {},
-      };
+  for (const filePath of [TMP_TELEMETRY_FILE_PATH, TELEMETRY_FILE_PATH]) {
+    try {
+      if (fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
+        const raw = fs.readFileSync(/*turbopackIgnore: true*/ filePath, "utf-8");
+        const parsed = JSON.parse(raw);
+        memoryStore = {
+          devices: parsed.devices || {},
+          pages: parsed.pages || {},
+          hourlyToday: parsed.hourlyToday || {},
+        };
+        break;
+      }
+    } catch {
+      // try next path
     }
-  } catch (err) {
-    console.warn("Could not load visitor_telemetry.json:", err);
   }
   initialized = true;
   return memoryStore;
@@ -60,14 +65,65 @@ function loadStore(): TelemetryStore {
 
 function saveStore(store: TelemetryStore) {
   memoryStore = store;
-  try {
-    const dir = path.dirname(TELEMETRY_FILE_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+  for (const filePath of [TMP_TELEMETRY_FILE_PATH, TELEMETRY_FILE_PATH]) {
+    try {
+      const dir = path.dirname(filePath);
+      if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
+        fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
+      }
+      fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(store), "utf-8");
+    } catch {
+      // On read-only serverless filesystems, /tmp succeeds while process.cwd() may be read-only
     }
-    fs.writeFileSync(TELEMETRY_FILE_PATH, JSON.stringify(store), "utf-8");
-  } catch (err) {
-    console.warn("Could not persist visitor_telemetry.json:", err);
+  }
+}
+
+export function mergeTelemetryBackup(backup: {
+  deviceLogs?: DeviceVisitRecord[];
+  topPages?: { path: string; totalViews: number; lastVisited: string }[];
+}) {
+  const store = loadStore();
+  let changed = false;
+
+  if (Array.isArray(backup.deviceLogs)) {
+    for (const dev of backup.deviceLogs) {
+      if (!dev?.deviceId) continue;
+      const existing = store.devices[dev.deviceId];
+      if (!existing) {
+        store.devices[dev.deviceId] = dev;
+        changed = true;
+      } else {
+        if ((dev.totalHits || 0) > existing.totalHits) {
+          existing.totalHits = dev.totalHits;
+          existing.totalVisits = Math.max(existing.totalVisits, dev.totalVisits || 1);
+          existing.pagesVisited = { ...dev.pagesVisited, ...existing.pagesVisited };
+          changed = true;
+        }
+      }
+    }
+  }
+
+  if (Array.isArray(backup.topPages)) {
+    for (const pg of backup.topPages) {
+      if (!pg?.path) continue;
+      const existing = store.pages[pg.path];
+      if (!existing) {
+        store.pages[pg.path] = {
+          path: pg.path,
+          totalViews: pg.totalViews || 1,
+          uniqueDevices: [],
+          lastVisited: pg.lastVisited || new Date().toISOString(),
+        };
+        changed = true;
+      } else if ((pg.totalViews || 0) > existing.totalViews) {
+        existing.totalViews = pg.totalViews;
+        changed = true;
+      }
+    }
+  }
+
+  if (changed) {
+    saveStore(store);
   }
 }
 

@@ -4,7 +4,27 @@ import { db } from "@/lib/db";
 import { BANGLADESH_FOREX_RATES, BAJUS_GOLD_SILVER_RATES } from "@/lib/forexRatesData";
 import { getMetroSystemStatus } from "@/lib/metroLiveTracking";
 import { getDhakaMarketsToday, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
-import { getVisitorAnalyticsSnapshot, recordVisitorHit } from "@/lib/visitorTelemetry";
+import {
+  getVisitorAnalyticsSnapshot,
+  mergeTelemetryBackup,
+  recordVisitorHit,
+} from "@/lib/visitorTelemetry";
+
+export async function PUT(req: Request) {
+  try {
+    const body = await req.json().catch(() => ({}));
+    mergeTelemetryBackup({
+      deviceLogs: body.deviceLogs,
+      topPages: body.topPages,
+    });
+    return NextResponse.json({
+      success: true,
+      visitorAnalytics: getVisitorAnalyticsSnapshot(),
+    });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message || "Failed to merge telemetry" }, { status: 500 });
+  }
+}
 
 export async function POST(req: Request) {
   try {
