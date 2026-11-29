@@ -138,6 +138,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.96,
     },
     {
+      url: `${baseUrl}/prayer-times`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.98,
+    },
+    {
       url: `${baseUrl}/house-rent`,
       lastModified: now,
       changeFrequency: "daily",
