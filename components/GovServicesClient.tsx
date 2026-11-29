@@ -394,13 +394,13 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
     });
   };
 
-  // 4. SMART CIVIC TOOLS (ELECTRICITY, LAND AREA, ZAKAT)
-  const requestedTool = (searchParams?.get("tool") as "electricity" | "land" | "zakat") || "land";
-  const [smartToolTab, setSmartToolTab] = useState<"electricity" | "land" | "zakat">(requestedTool);
+  // 4. SMART CIVIC TOOLS (ELECTRICITY, LAND AREA, ZAKAT, AGE)
+  const requestedTool = (searchParams?.get("tool") as "electricity" | "land" | "zakat" | "age") || "land";
+  const [smartToolTab, setSmartToolTab] = useState<"electricity" | "land" | "zakat" | "age">(requestedTool);
 
   useEffect(() => {
     const t = searchParams?.get("tool");
-    if (t === "electricity" || t === "land" || t === "zakat") {
+    if (t === "electricity" || t === "land" || t === "zakat" || t === "age") {
       setSmartToolTab(t);
     }
   }, [searchParams]);
@@ -433,6 +433,32 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
     () => calculateZakat(zCash, zBank, zGoldGrams, zSilverGrams, zStock, zDebts),
     [zCash, zBank, zGoldGrams, zSilverGrams, zStock, zDebts]
   );
+
+  // Age Calculator state
+  const [ageBirthDate, setAgeBirthDate] = useState<string>("2000-01-15");
+  const [ageTargetDate, setAgeTargetDate] = useState<string>(() => new Date().toISOString().split("T")[0]);
+  const ageCalculation = useMemo(() => {
+    const b = new Date(ageBirthDate);
+    const t = new Date(ageTargetDate);
+    if (Number.isNaN(b.getTime()) || Number.isNaN(t.getTime()) || t < b) {
+      return null;
+    }
+    let years = t.getFullYear() - b.getFullYear();
+    let months = t.getMonth() - b.getMonth();
+    let days = t.getDate() - b.getDate();
+    if (days < 0) {
+      const prevMonth = new Date(t.getFullYear(), t.getMonth(), 0);
+      days += prevMonth.getDate();
+      months -= 1;
+    }
+    if (months < 0) {
+      months += 12;
+      years -= 1;
+    }
+    const totalDays = Math.floor((t.getTime() - b.getTime()) / (1000 * 60 * 60 * 24));
+    const within32 = years < 32 || (years === 32 && months === 0 && days === 0);
+    return { years, months, days, totalDays, within32 };
+  }, [ageBirthDate, ageTargetDate]);
 
   // 5. HEALTHCARE & MEDICAL GUIDE STATE
   const [healthSubTab, setHealthSubTab] = useState<"medical_costs" | "hospital_beds" | "vaccines" | "free_medicines">("medical_costs");
@@ -677,14 +703,14 @@ ${gdApplicantName || "[আপনার নাম]"}
     {
       id: "smart_tools",
       titleBn: "স্মার্ট নাগরিক ক্যালকুলেটর",
-      subtitleBn: "বিদ্যুৎ বিল, জমির মাপ ও যাকাত হিসাব",
-      badgeBn: "৩টি টুল",
+      subtitleBn: "বিদ্যুৎ বিল, জমির মাপ, যাকাত ও বয়স হিসাব",
+      badgeBn: "৪টি টুল",
       icon: Calculator,
       activeGrad: "from-purple-600 via-violet-600 to-indigo-700 text-white shadow-lg shadow-purple-600/25 ring-2 ring-purple-500/40",
       iconColor: "text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60",
-      heroTitleBn: "বিইআরসি বিদ্যুৎ বিল স্ল্যাব, জমির শতক-কাঠা কনভার্টার ও যাকাত ক্যালকুলেটর",
+      heroTitleBn: "বিদ্যুৎ বিল, জমির শতক-কাঠা, যাকাত ও বয়স ক্যালকুলেটর",
       heroDescBn:
-        "মাসিক ব্যবহৃত ইউনিট থেকে ভ্যাটসহ বিদ্যুৎ বিল হিসাব, শতক-কাঠা-বিঘা-বর্গফুট রূপান্তর এবং স্বর্ণ-রৌপ্য নিসাব অনুযায়ী যাকাত হিসাব করুন।",
+        "মাসিক ব্যবহৃত ইউনিট থেকে ভ্যাটসহ বিদ্যুৎ বিল, শতক-কাঠা-বিঘা রূপান্তর, নিসাব অনুযায়ী যাকাত এবং সরকারি চাকরির বয়স নির্ভুলভাবে হিসাব করুন।",
       category: "stream",
     },
     {
@@ -1046,7 +1072,7 @@ ${gdApplicantName || "[আপনার নাম]"}
         ];
       case "smart_tools":
         return [
-          { label: "ইউটিলিটি ক্যালকুলেটর", value: "৪টি আধুনিক টুলস", sub: "ভূমি, বিদ্যুৎ, স্বর্ণ ও যাকাত", color: "text-emerald-400" },
+          { label: "ইউটিলিটি ক্যালকুলেটর", value: "৪টি আধুনিক টুলস", sub: "ভূমি, বিদ্যুৎ, যাকাত ও বয়স", color: "text-emerald-400" },
           { label: "হিসাব নির্ভুলতা", value: "১০০% স্ট্যান্ডার্ড", sub: "সরকারি গেজেট ও বিধিমালা", color: "text-teal-300" },
           { label: "ডাটা নিরাপত্তা", value: "ইন-ব্রাউজার হিসাব", sub: "কোনো তথ্য সংরক্ষিত হয় না", color: "text-sky-300" },
         ];
@@ -2429,32 +2455,27 @@ ${gdApplicantName || "[আপনার নাম]"}
       {/* TAB CONTENT 4: SMART CIVIC UTILITY CALCULATORS */}
       {activeTab === "smart_tools" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
-          {/* Sub-tools Navigation — 4-Column Visible Switcher */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-white dark:bg-zinc-900 p-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xs">
+          {/* Sub-tools Navigation — Clean 4-Column International Switcher */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 bg-white dark:bg-zinc-900 p-2 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 shadow-xs">
             {[
-              { id: "land", label: "📐 জমির হিসাব ও শতক-কাঠা কনভার্টার" },
-              { id: "electricity", label: "⚡ বিদ্যুৎ বিল স্ল্যাব ক্যালকুলেটর" },
+              { id: "land", label: "📐 জমির হিসাব ও শতক-কাঠা" },
+              { id: "electricity", label: "⚡ বিদ্যুৎ বিল ক্যালকুলেটর" },
               { id: "zakat", label: "🪙 যাকাত হিসাব ক্যালকুলেটর" },
+              { id: "age", label: "🎂 বয়স ক্যালকুলেটর (চাকরি)" },
             ].map((st) => (
               <button
                 key={st.id}
+                type="button"
                 onClick={() => setSmartToolTab(st.id as any)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
+                className={`px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                   smartToolTab === st.id
-                    ? "bg-emerald-600 text-white shadow-sm"
-                    : "bg-zinc-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
+                    : "bg-zinc-50 dark:bg-zinc-800/60 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                 }`}
               >
                 {st.label}
               </button>
             ))}
-            <Link
-              href="/forex"
-              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-center bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 hover:bg-amber-100 flex items-center justify-center gap-1.5"
-            >
-              <span>🥇 স্বর্ণের দাম ও রেমিট্যান্স হাব</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            </Link>
           </div>
 
           {/* Sub-tool 1: Electricity Bill Calculator */}
@@ -2754,6 +2775,122 @@ ${gdApplicantName || "[আপনার নাম]"}
                     ৳ {zakatCalculation.zakatPayableTk.toLocaleString("bn-BD")}
                   </p>
                   <span className="text-[10px] text-zinc-500 block">সম্পদ নিসাব অতিক্রম করলে বছরে ১ বার প্রদেয়</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Sub-tool 4: Age Calculator (Govt Job & General) */}
+          {smartToolTab === "age" && (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                      সরকারি চাকরি ও সাধারণ হিসাব
+                    </span>
+                    <h3 className="text-base font-black text-zinc-900 dark:text-white mt-2">
+                      জন্ম তারিখ ও হিসাবের তারিখ দিন
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1.5">
+                      জন্ম তারিখ (Date of Birth):
+                    </label>
+                    <input
+                      type="date"
+                      value={ageBirthDate}
+                      onChange={(e) => setAgeBirthDate(e.target.value)}
+                      className="w-full font-mono font-bold p-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-zinc-700 dark:text-zinc-300 block mb-1.5">
+                      যে তারিখ পর্যন্ত হিসাব করবেন:
+                    </label>
+                    <input
+                      type="date"
+                      value={ageTargetDate}
+                      onChange={(e) => setAgeTargetDate(e.target.value)}
+                      className="w-full font-mono font-bold p-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                </div>
+
+                {ageCalculation ? (
+                  <div className="grid grid-cols-3 gap-3 pt-1">
+                    <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-center">
+                      <p className="text-2xl sm:text-3xl font-black font-mono text-emerald-600 dark:text-emerald-400">
+                        {ageCalculation.years.toLocaleString("bn-BD")}
+                      </p>
+                      <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300">বছর</span>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 text-center">
+                      <p className="text-2xl sm:text-3xl font-black font-mono text-zinc-900 dark:text-white">
+                        {ageCalculation.months.toLocaleString("bn-BD")}
+                      </p>
+                      <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300">মাস</span>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 text-center">
+                      <p className="text-2xl sm:text-3xl font-black font-mono text-zinc-900 dark:text-white">
+                        {ageCalculation.days.toLocaleString("bn-BD")}
+                      </p>
+                      <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300">দিন</span>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs font-bold text-rose-500">
+                    অনুগ্রহ করে সঠিক তারিখ দিন (জন্ম তারিখ হিসাবের তারিখের চেয়ে ছোট হতে হবে)।
+                  </p>
+                )}
+              </div>
+
+              {/* Age Result Summary */}
+              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs flex flex-col justify-between space-y-4">
+                <div className="space-y-3 text-xs">
+                  <span
+                    className={`px-3 py-1 rounded-full font-black text-xs inline-block ${
+                      ageCalculation?.within32
+                        ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                        : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                    }`}
+                  >
+                    {ageCalculation
+                      ? ageCalculation.within32
+                        ? "✅ ৩২ বছরের সরকারি চাকরির সীমার মধ্যে"
+                        : "ℹ️ ৩২ বছর অতিক্রান্ত"
+                      : "তারিখ যাচাই করুন"}
+                  </span>
+
+                  {ageCalculation && (
+                    <div className="space-y-2 pt-2">
+                      <div className="flex justify-between">
+                        <span className="text-zinc-500">মোট বয়স (দিনে):</span>
+                        <span className="font-mono font-bold text-zinc-900 dark:text-white">
+                          {ageCalculation.totalDays.toLocaleString("bn-BD")} দিন
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-zinc-500">মোট মাস (প্রায়):</span>
+                        <span className="font-mono text-zinc-700 dark:text-zinc-300">
+                          {(ageCalculation.years * 12 + ageCalculation.months).toLocaleString("bn-BD")} মাস
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-center space-y-1">
+                  <span className="text-xs font-bold text-emerald-900 dark:text-emerald-300">পূর্ণ বয়স</span>
+                  <p className="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">
+                    {ageCalculation
+                      ? `${ageCalculation.years.toLocaleString("bn-BD")} বছর ${ageCalculation.months.toLocaleString("bn-BD")} মাস ${ageCalculation.days.toLocaleString("bn-BD")} দিন`
+                      : "—"}
+                  </p>
+                  <span className="text-[10px] text-zinc-500 block">বিসিএস ও সরকারি চাকরির আবেদনের জন্য উপযোগী</span>
                 </div>
               </div>
             </div>

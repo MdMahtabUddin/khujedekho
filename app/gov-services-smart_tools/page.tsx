@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
 
 export const metadata: Metadata = {
-  title: "নাগরিক স্মার্ট টুলস ও ক্যালকুলেটর | KhujeDekho",
-  description: "জমির পরিমাপ, বিদ্যুৎ বিল ক্যালকুলেটর, যাকাত ক্যালকুলেটর ও নাগরিক সেবা টুলস।",
+  title: "জমি পরিমাপ, বিদ্যুৎ বিল, যাকাত ও বয়স ক্যালকুলেটর | KhujeDekho",
+  description: "জমির পরিমাপ (শতক-কাঠা-বিঘা), বিদ্যুৎ বিল, যাকাত ক্যালকুলেটর এবং সরকারি চাকরির বয়স হিসাব ক্যালকুলেটর।",
   alternates: {
     canonical: "https://khujedekho.xyz/gov-services-smart_tools",
   },

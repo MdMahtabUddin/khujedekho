@@ -86,7 +86,6 @@ export function Footer() {
                 <li><Link href="/electricity" className="hover:text-white transition-colors">বিদ্যুৎ ও লোডশেডিং</Link></li>
                 <li><Link href="/holidays" className="hover:text-white transition-colors">সরকারি ছুটির দিন</Link></li>
                 <li><Link href="/prayer-times" className="hover:text-white transition-colors">নামাজের সময়সূচি</Link></li>
-                <li><Link href="/calculators" className="hover:text-white transition-colors">নাগরিক ক্যালকুলেটর</Link></li>
                 <li><Link href="/search" className="hover:text-white transition-colors">প্রতিষ্ঠান ডিরেক্টরি</Link></li>
               </ul>
             </div>
