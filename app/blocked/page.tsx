@@ -14,9 +14,9 @@ export default function BlockedPage() {
         <div className="mx-auto h-14 w-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
           <ShieldAlert className="h-7 w-7" />
         </div>
-        <h1 className="text-xl font-black text-white">অস্বাভাবিক ট্রাফিক শনাক্ত হয়েছে</h1>
+        <h1 className="text-xl font-black text-white">অস্বাভাবিক ট্রাফিক ও নিরাপত্তা ব্লক</h1>
         <p className="text-xs text-zinc-400 leading-relaxed">
-          নিরাপত্তা ও DDoS সুরক্ষার কারণে আপনার IP থেকে সাময়িকভাবে অতিরিক্ত রিকোয়েস্ট সীমিত করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট পর আবার চেষ্টা করুন।
+          নিরাপত্তা ও DDoS/হ্যাকিং সুরক্ষার কারণে আপনার IP থেকে সাময়িকভাবে অ্যাক্সেস সীমিত করা হয়েছে (প্রথমবার ২৫ মিনিট, এবং পুনরায় অস্বাভাবিক চেষ্টা করলে ৪৫ ঘণ্টা পর্যন্ত স্বয়ংক্রিয় ব্লক কার্যকর হয়)।
         </p>
         <Link
           href="/"

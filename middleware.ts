@@ -3,9 +3,19 @@ import type { NextRequest } from "next/server";
 
 const WINDOW_MS = 10 * 1000; // 10 seconds sliding window
 const MAX_REQUESTS_PER_WINDOW = 120; // >120 dynamic requests in 10s from 1 IP = DDoS/flood
-const BAN_DURATION_MS = 5 * 60 * 1000; // 5-minute deflection
+const FIRST_BAN_MS = 25 * 60 * 1000; // 1st offense: 25 minutes
+const REPEAT_BAN_MS = 45 * 60 * 60 * 1000; // Repeat offense: 45 hours
+const STRIKE_MEMORY_MS = 72 * 60 * 60 * 1000; // Remember strike history up to 72 hours
 
-const ipRateMap = new Map<string, { count: number; windowStart: number; bannedUntil: number }>();
+interface IpGuardRecord {
+  count: number;
+  windowStart: number;
+  bannedUntil: number;
+  strikes: number;
+  lastBanDurationMs: number;
+}
+
+const ipRateMap = new Map<string, IpGuardRecord>();
 
 const BLOCKED_SCANNER_PATHS = [
   "/.env",
@@ -14,7 +24,10 @@ const BLOCKED_SCANNER_PATHS = [
   "/wp-admin",
   "/xmlrpc.php",
   "/phpmyadmin",
+  "/etc/passwd",
 ];
+
+const HACKING_QUERY_RE = /(<script|%3cscript|union\s+select|\.\.\/|\.\.%2f|eval\(|base64_decode)/i;
 
 function getVisitorIp(req: NextRequest): string {
   return (
@@ -25,8 +38,41 @@ function getVisitorIp(req: NextRequest): string {
   );
 }
 
+function applyEscalatingBan(ip: string, now: number): IpGuardRecord {
+  const existing = ipRateMap.get(ip);
+  const nextStrikes = (existing?.strikes || 0) + 1;
+  const banDuration = nextStrikes >= 2 ? REPEAT_BAN_MS : FIRST_BAN_MS;
+  const updated: IpGuardRecord = {
+    count: existing?.count || 1,
+    windowStart: existing?.windowStart || now,
+    bannedUntil: now + banDuration,
+    strikes: nextStrikes,
+    lastBanDurationMs: banDuration,
+  };
+  ipRateMap.set(ip, updated);
+  return updated;
+}
+
+function deflectRequest(req: NextRequest, pathname: string, isRepeatBan: boolean) {
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.json(
+      {
+        error: isRepeatBan
+          ? "Repeated attack detected. IP blocked for 45 hours."
+          : "Unusual traffic detected. IP blocked for 25 minutes.",
+      },
+      { status: 429 }
+    );
+  }
+  const deflectionTarget = process.env.DDOS_REDIRECT_URL || "/blocked";
+  const url = deflectionTarget.startsWith("http")
+    ? new URL(deflectionTarget)
+    : new URL(`/blocked?tier=${isRepeatBan ? "45h" : "25m"}`, req.url);
+  return NextResponse.redirect(url, { status: 307 });
+}
+
 export function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
 
   // Never intercept static assets, Next internals, or the deflection page itself
   if (
@@ -42,58 +88,50 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
+  const ip = getVisitorIp(req);
+  const now = Date.now();
   const lowerPath = pathname.toLowerCase();
-  const deflectionTarget = process.env.DDOS_REDIRECT_URL || "/blocked";
 
-  // Immediately deflect common vulnerability scanner probes
-  if (BLOCKED_SCANNER_PATHS.some((p) => lowerPath.startsWith(p))) {
-    const url = deflectionTarget.startsWith("http")
-      ? new URL(deflectionTarget)
-      : new URL("/blocked", req.url);
-    return NextResponse.redirect(url, { status: 307 });
+  // Check active ban first
+  if (ip !== "unknown") {
+    const existing = ipRateMap.get(ip);
+    if (existing && existing.bannedUntil > now) {
+      return deflectRequest(req, pathname, existing.strikes >= 2);
+    }
   }
 
-  const ip = getVisitorIp(req);
+  // Immediately block & escalate hacking/scanner probes
+  if (
+    BLOCKED_SCANNER_PATHS.some((p) => lowerPath.startsWith(p)) ||
+    HACKING_QUERY_RE.test(pathname + search)
+  ) {
+    const rec = ip !== "unknown" ? applyEscalatingBan(ip, now) : null;
+    return deflectRequest(req, pathname, (rec?.strikes || 1) >= 2);
+  }
+
   if (ip !== "unknown") {
-    const now = Date.now();
     const record = ipRateMap.get(ip);
 
-    if (record && record.bannedUntil > now) {
-      if (pathname.startsWith("/api/")) {
-        return NextResponse.json(
-          { error: "Too many requests. Temporary protection active." },
-          { status: 429 }
-        );
-      }
-      const url = deflectionTarget.startsWith("http")
-        ? new URL(deflectionTarget)
-        : new URL("/blocked", req.url);
-      return NextResponse.redirect(url, { status: 307 });
-    }
-
     if (!record || now - record.windowStart > WINDOW_MS) {
-      ipRateMap.set(ip, { count: 1, windowStart: now, bannedUntil: 0 });
+      ipRateMap.set(ip, {
+        count: 1,
+        windowStart: now,
+        bannedUntil: 0,
+        strikes: record?.strikes || 0,
+        lastBanDurationMs: record?.lastBanDurationMs || 0,
+      });
     } else {
       record.count += 1;
       if (record.count > MAX_REQUESTS_PER_WINDOW) {
-        record.bannedUntil = now + BAN_DURATION_MS;
-        if (pathname.startsWith("/api/")) {
-          return NextResponse.json(
-            { error: "Rate limit exceeded. Redirected by DDoS Shield." },
-            { status: 429 }
-          );
-        }
-        const url = deflectionTarget.startsWith("http")
-          ? new URL(deflectionTarget)
-          : new URL("/blocked", req.url);
-        return NextResponse.redirect(url, { status: 307 });
+        const updated = applyEscalatingBan(ip, now);
+        return deflectRequest(req, pathname, updated.strikes >= 2);
       }
     }
 
     // Prevent unbounded memory growth
     if (ipRateMap.size > 5000) {
       for (const [k, v] of ipRateMap.entries()) {
-        if (now - v.windowStart > BAN_DURATION_MS) {
+        if (now - v.windowStart > STRIKE_MEMORY_MS && v.bannedUntil < now) {
           ipRateMap.delete(k);
         }
       }
