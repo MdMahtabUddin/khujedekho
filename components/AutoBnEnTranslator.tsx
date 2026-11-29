@@ -30,6 +30,21 @@ const FAST_DICT: Record<string, string> = {
   "যাতায়াত ও ভ্রমণ": "Transit & Travel",
   "জরুরি ও বাজারদর": "Emergency & Markets",
   "সরকারি ও নাগরিক সেবা": "Govt & Civic Services",
+  "স্মার্ট ট্রানজিট হাব": "Smart Transit Hub",
+  "মেট্রোরেল, বাস, ট্রেন, লঞ্চ ও ফ্লাইট লাইভ শিডিউল": "Metro Rail, Bus, Train, Launch & Flight Live Schedule",
+  "দেশের প্রধান ৫টি গণপরিবহন মাধ্যমের রিয়েল-টাইম সময়সূচি, রুট ও ভাড়া এক জায়গায়": "Real-time schedules, routes and fares of 5 major public transit modes in one place",
+  "মেট্রোরেল": "Metro Rail",
+  "বাস রুট": "Bus Routes",
+  "ঢাকা লোকাল": "Dhaka Local",
+  "বাংলাদেশ রেলওয়ে": "Bangladesh Railway",
+  "লঞ্চ শিডিউল": "Launch Schedule",
+  "সদরঘাট টার্মিনাল": "Sadarghat Terminal",
+  "ফ্লাইট / প্লেন": "Flight / Plane",
+  "বিমানবন্দর ও FIDS": "Airports & FIDS",
+  "ঢাকা মেট্রোরেল (MRT Line-6)": "Dhaka Metro Rail (MRT Line-6)",
+  "লাইভ স্টেশন রাডার": "Live Station Radar",
+  "বন্ধু AI": "Bondhu AI",
+  "লাইভ": "Live",
 };
 
 const BN_TO_EN_DIGITS: Record<string, string> = {
@@ -138,8 +153,13 @@ export function AutoBnEnTranslator({ lang }: { lang: Language }) {
           });
           if (res.ok && !cancelled) {
             const data = await res.json();
-            const map = data?.translations || {};
-            Object.assign(cacheRef.current, map);
+            const map: Record<string, string> = data?.translations || {};
+            // Only cache strings that actually translated (no remaining Bengali characters)
+            for (const [k, v] of Object.entries(map)) {
+              if (typeof v === "string" && v.trim() && !BENGALI_CHAR_RE.test(v)) {
+                cacheRef.current[k] = v;
+              }
+            }
             try {
               localStorage.setItem("kd_bn_en_cache_v1", JSON.stringify(cacheRef.current));
             } catch {
