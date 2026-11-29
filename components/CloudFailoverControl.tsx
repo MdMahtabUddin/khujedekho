@@ -417,10 +417,16 @@ export default function CloudFailoverControl({
               সর্বশেষ ৭ দিনের ইউনিক ডিভাইস ও মোট পেজ-ভিউ রেকর্ড
             </p>
           </div>
-          {telemetry?.visitorAnalytics?.highestVisitorDay && (
+          {(telemetry?.visitorAnalytics?.peakVisitorDay || telemetry?.visitorAnalytics?.highestVisitorDay) && (
             <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-              সর্বোচ্চ: {telemetry.visitorAnalytics.highestVisitorDay.dateBn} (
-              {toBnDigit(telemetry.visitorAnalytics.highestVisitorDay.unique || 0)} জন)
+              সর্বোচ্চ:{" "}
+              {(telemetry.visitorAnalytics.peakVisitorDay || telemetry.visitorAnalytics.highestVisitorDay).dateBn} (
+              {toBnDigit(
+                (telemetry.visitorAnalytics.peakVisitorDay || telemetry.visitorAnalytics.highestVisitorDay).uniqueCount ??
+                  (telemetry.visitorAnalytics.peakVisitorDay || telemetry.visitorAnalytics.highestVisitorDay).unique ??
+                  0
+              )}{" "}
+              জন)
             </span>
           )}
         </div>

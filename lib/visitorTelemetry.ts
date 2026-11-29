@@ -450,6 +450,25 @@ export function getVisitorAnalyticsSnapshot() {
     };
   }
 
+  const dailyTraffic = dailyBuckets
+    .map((b) => ({
+      dateKey: b.dateKey,
+      dateBn: b.dateBn,
+      unique: b.uniqueIds.length,
+      hits: b.hits,
+    }))
+    .sort((a, b) => a.dateKey.localeCompare(b.dateKey))
+    .slice(-7);
+
+  if (dailyTraffic.length === 0 && deviceList.length > 0) {
+    dailyTraffic.push({
+      dateKey: `${y}-${m}-${d}`,
+      dateBn: dhakaDate.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }),
+      unique: deviceList.length,
+      hits: totalPageViews,
+    });
+  }
+
   return {
     uniqueVisitors,
     totalPageViews,
@@ -458,6 +477,7 @@ export function getVisitorAnalyticsSnapshot() {
     topPages,
     deviceLogs,
     hourlyCurve,
+    dailyTraffic,
     peakVisitorDay,
     retentionDays: 7,
   };
