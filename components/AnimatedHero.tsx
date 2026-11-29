@@ -417,6 +417,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                 id="hero-main-heading"
                 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.18]"
               >
+                <span className="sr-only">KhujeDekho (খুঁজে দেখো) — </span>
                 {lang === "bn" ? (
                   <>
                     <span>সব নাগরিক তথ্য ও সেবা</span>
@@ -438,8 +439,8 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
               <p className="text-xs sm:text-sm text-emerald-100/75 max-w-xl font-normal leading-relaxed">
                 {lang === "bn"
-                  ? "মেট্রোরেল ও বাস রুট, জরুরি হাসপাতাল ও ৯৯৯ হেল্পলাইন, মার্কেট ছুটির তালিকা, কাঁচাবাজার, স্বর্ণ-ফরেক্স এবং সরকারি চাকরির রিয়েল-টাইম তথ্য।"
-                  : "Live Metro & bus routes, 24/7 hospitals & 999 helplines, market schedules, daily bajaar, gold/forex & government services."}
+                  ? "KhujeDekho (খুঁজে দেখো): মেট্রোরেল ও বাস রুট, জরুরি হাসপাতাল ও হেল্পলাইন, মার্কেট ছুটির তালিকা, কাঁচাবাজার, স্বর্ণ-ফরেক্স এবং সরকারি চাকরির রিয়েল-টাইম তথ্য।"
+                  : "KhujeDekho: Live Metro & bus routes, 24/7 hospitals & civic helplines, market schedules, daily bajaar, gold/forex & government services."}
               </p>
             </div>
 

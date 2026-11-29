@@ -34,7 +34,9 @@ export const metadata: Metadata = {
     "KhujeDekho (খুঁজে দেখো) — সঠিক সময়ে সঠিক ঠিকানায়। ঢাকা সিটি ও আন্তঃজেলা বাস রুট ও লাইভ ভাড়া, মেট্রোরেল (MRT-6) সময়সূচী, বাংলাদেশ রেলওয়ে ট্রেনের টিকিট ও শিডিউল, সদরঘাট লঞ্চ ও কেবিন ভাড়া, ফেরিঘাট লাইভ কিউ, কারওয়ান বাজার কাঁচাবাজার দরদাম, সরকারি চাকরির সার্কুলার, বিশ্ববিদ্যালয় ভর্তি, টিসিবি ট্রাক সেল এবং জরুরি নাগরিক সেবার ১ নম্বর সুপার-অ্যাপ।",
   keywords: [
     "khujedekho",
+    "khujdedekho",
     "khuje dekho",
+    "khuze dekho",
     "KhujeDekho",
     "Khuje Dekho",
     "খুঁজে দেখো",
@@ -43,6 +45,8 @@ export const metadata: Metadata = {
     "খুঁজেদেখো",
     "khujedekho.xyz",
     "khujedekho bd",
+    "khujedekho bangladesh",
+    "khujedekho official",
     "khujedekho app",
     "kholaache",
     "সঠিক সময়ে সঠিক ঠিকানায়",
@@ -219,7 +223,9 @@ const jsonLdWebSite = {
       "alternateName": [
         "খুঁজে দেখো",
         "khujedekho",
+        "khujdedekho",
         "khuje dekho",
+        "khuze dekho",
         "খুজে দেখো",
         "খুজেদেখো",
         "খুঁজেদেখো",
@@ -345,7 +351,9 @@ const jsonLdWebSite = {
       "alternateName": [
         "খুঁজে দেখো",
         "khujedekho",
+        "khujdedekho",
         "khuje dekho",
+        "khuze dekho",
         "খুজে দেখো",
         "খুজেদেখো",
         "খুঁজেদেখো",
