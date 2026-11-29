@@ -915,25 +915,6 @@ export function Navbar() {
             )}
           </div>
 
-          {/* 1.5 Tourist & Leisure Places */}
-          <Link
-            href="/tourist-places"
-            className="hidden lg:inline-flex items-center gap-1.5 rounded-lg px-2.5 h-8 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/70 transition-colors whitespace-nowrap shrink-0"
-            title={lang === "bn" ? "সারা দেশের দর্শনীয় স্থান ও অবসর আড্ডা স্পট" : "Bangladesh Tourist & Leisure Places"}
-          >
-            <span>{lang === "bn" ? "দর্শনীয় স্থান" : "Explore"}</span>
-          </Link>
-
-          {/* 2. Emergency Hub */}
-          <Link
-            href="/emergency-helpline"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg px-2.5 h-8 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-600 dark:hover:text-rose-400 transition-colors whitespace-nowrap shrink-0"
-            title={lang === "bn" ? "জরুরি হেল্পলাইন, অ্যাম্বুলেন্স ও হাসপাতাল" : "Emergency Helplines, Ambulance & Hospital"}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
-            <span>{lang === "bn" ? "জরুরি সেবা" : "Emergency"}</span>
-          </Link>
-
           {/* 2.5 Quick Bondhu AI Assistant Button */}
           <button
             type="button"
