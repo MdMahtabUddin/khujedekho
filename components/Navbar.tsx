@@ -304,43 +304,27 @@ export function Navbar() {
                   onClick={() => setCivicMenuOpen(false)}
                 />
 
-                {/* Perfectly Centered, Solid Opaque Mega Menu Dropdown */}
-                <div className="fixed left-1/2 -translate-x-1/2 top-14 sm:top-16 w-[min(1080px,calc(100vw-24px))] max-h-[calc(100vh-76px)] overflow-y-auto rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-2xl z-50 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
+                {/* Compact, Sleek International Mega Menu Dropdown */}
+                <div className="fixed left-1/2 -translate-x-1/2 top-14 sm:top-16 w-[min(860px,calc(100vw-24px))] max-h-[calc(100vh-80px)] overflow-y-auto rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-2xl z-50 space-y-3 animate-in fade-in zoom-in-95 duration-150 [&_li_a>div>span:nth-child(2)]:hidden [&_li_a]:items-center [&_li_a]:py-1 [&_li_a]:px-2 [&_li_a]:rounded-lg [&_li_a]:border-0">
+                  <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
                     <div className="flex items-center gap-2">
-                      <div className="h-7 w-7 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-                        <Sparkles className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <h3 className="text-xs sm:text-sm font-black text-zinc-900 dark:text-zinc-100 leading-snug">
-                          {lang === "bn"
-                            ? "বাংলাদেশ ট্রানজিট, জরুরি সেবা, ইউটিলিটি ও নাগরিক ডিরেক্টরি"
-                            : "Bangladesh Transit, Emergency, Utilities & Civic Directory"}
-                        </h3>
-                        <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
-                          {lang === "bn"
-                            ? "২৪+ নাগরিক ই-সেবা, লাইভ ট্র্যাকার ও ক্যালকুলেটর এক প্ল্যাটফর্মে"
-                            : "24+ civic services, live trackers & calculators in one place"}
-                        </p>
-                      </div>
+                      <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <h3 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                        {lang === "bn" ? "সব নাগরিক সেবা ও ডিরেক্টরি" : "All Civic Services & Directory"}
+                      </h3>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[10px] text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 hidden sm:inline-block">
-                        {lang === "bn" ? "সব সেবা ও ক্যালকুলেটর লাইভ" : "All Services Live"}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setCivicMenuOpen(false)}
-                        className="p-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors cursor-pointer"
-                        title={lang === "bn" ? "বন্ধ করুন" : "Close"}
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setCivicMenuOpen(false)}
+                      className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+                      title={lang === "bn" ? "বন্ধ করুন" : "Close"}
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
                   {/* Column 1: যাতায়াত ও ট্রানজিট */}
                   <div className="space-y-2">
                     <div className="text-[11px] font-black uppercase text-sky-700 dark:text-sky-400 tracking-wider flex items-center gap-1">
