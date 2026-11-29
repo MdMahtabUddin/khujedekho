@@ -278,20 +278,21 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Right side navigation items: Civic Hub -> Emergency -> Lang/Auth */}
-        <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0">
-          {/* 1. Civic Hub (নাগরিক সেবা - ২৪+) Mega Dropdown */}
+        {/* Right side navigation items: Clean International Nav Links + Utility Controls */}
+        <div className="flex items-center gap-1 sm:gap-1.5 lg:gap-2 shrink-0">
+          {/* 1. Civic Hub (নাগরিক সেবা) Mega Dropdown */}
           <div className="relative shrink-0" ref={dropdownRef}>
             <button
               onClick={() => setCivicMenuOpen(!civicMenuOpen)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/70 text-zinc-800 dark:text-zinc-100 px-3 sm:px-3.5 h-8 text-xs font-bold transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 h-8 text-xs font-semibold transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
+                civicMenuOpen
+                  ? "bg-zinc-100 dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400"
+                  : "text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/70"
+              }`}
             >
               <Compass className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>{lang === "bn" ? "নাগরিক সেবা" : "Civic Hub"}</span>
-              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">
-                {lang === "bn" ? "২৪+" : "24+"}
-              </span>
-              <ChevronDown className={`h-3 w-3 text-zinc-500 transition-transform duration-200 ${civicMenuOpen ? "rotate-180" : ""}`} />
+              <span>{lang === "bn" ? "নাগরিক সেবা" : "Services"}</span>
+              <ChevronDown className={`h-3 w-3 text-zinc-400 transition-transform duration-200 ${civicMenuOpen ? "rotate-180" : ""}`} />
             </button>
 
             {/* Mega Menu Dropdown (Structured 4-Column Layout — All Services & Calculators Visible) */}
@@ -914,25 +915,23 @@ export function Navbar() {
             )}
           </div>
 
-          {/* 1.5 Tourist & Leisure Places (ভ্রমণ ও দর্শনীয় স্থান) */}
+          {/* 1.5 Tourist & Leisure Places */}
           <Link
             href="/tourist-places"
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 border border-teal-200/80 dark:border-teal-800/70 text-teal-800 dark:text-teal-300 px-3 h-8 text-xs font-bold transition-all active:scale-95 whitespace-nowrap shrink-0"
+            className="hidden lg:inline-flex items-center gap-1.5 rounded-lg px-2.5 h-8 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/70 transition-colors whitespace-nowrap shrink-0"
             title={lang === "bn" ? "সারা দেশের দর্শনীয় স্থান ও অবসর আড্ডা স্পট" : "Bangladesh Tourist & Leisure Places"}
           >
-            <Compass className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
-            <span>{lang === "bn" ? "দর্শনীয় স্থান" : "Tourist Places"}</span>
+            <span>{lang === "bn" ? "দর্শনীয় স্থান" : "Explore"}</span>
           </Link>
 
-          {/* 2. Emergency Hub (জরুরি সেবা) */}
+          {/* 2. Emergency Hub */}
           <Link
             href="/emergency-helpline"
-            className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 border border-rose-200/80 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 px-3 h-8 text-xs font-bold transition-all active:scale-95 whitespace-nowrap shrink-0"
-            title={lang === "bn" ? "জরুরি হেল্পলাইন (৯৯৯), অ্যাম্বুলেন্স ও হাসপাতাল" : "Emergency Helplines, Ambulance & Hospital"}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg px-2.5 h-8 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-600 dark:hover:text-rose-400 transition-colors whitespace-nowrap shrink-0"
+            title={lang === "bn" ? "জরুরি হেল্পলাইন, অ্যাম্বুলেন্স ও হাসপাতাল" : "Emergency Helplines, Ambulance & Hospital"}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
-            <span className="hidden xs:inline">{lang === "bn" ? "জরুরি সেবা" : "Emergency"}</span>
-            <span className="xs:hidden">{lang === "bn" ? "জরুরি" : "SOS"}</span>
+            <span>{lang === "bn" ? "জরুরি সেবা" : "Emergency"}</span>
           </Link>
 
           {/* 2.5 Quick Bondhu AI Assistant Button */}
@@ -943,27 +942,28 @@ export function Navbar() {
                 window.dispatchEvent(new CustomEvent("open-bondhu"));
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition-all active:scale-95 cursor-pointer shrink-0"
+            className="hidden md:inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer shrink-0"
             title={lang === "bn" ? "বন্ধু AI ডিজিটাল সহকারী খুলুন" : "Open Bondhu AI Assistant"}
           >
-            <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span className="hidden xs:inline">বন্ধু AI</span>
-            <span className="xs:hidden">AI</span>
+            <Sparkles className="h-3.5 w-3.5 shrink-0" />
+            <span>{lang === "bn" ? "বন্ধু AI" : "Bondhu AI"}</span>
           </button>
 
-          {/* 3. Language Switcher (Same horizontal line) */}
+          <div className="hidden sm:block h-4 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5 shrink-0" />
+
+          {/* 3. Language Switcher */}
           <button
             onClick={toggleLang}
-            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-850 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-750 transition-all cursor-pointer group shadow-2xs hover:border-emerald-500/40 shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg bg-zinc-100/80 hover:bg-zinc-200/70 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/70 transition-colors cursor-pointer shrink-0"
             title={lang === "bn" ? "Switch to English" : "বাংলায় দেখুন"}
             aria-label="Switch Language"
           >
-            <Globe className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <div className="flex items-center text-[10px] font-bold leading-none tracking-tight">
+            <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <div className="flex items-center text-[11px] font-bold leading-none">
               <span className={lang === "bn" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400 dark:text-zinc-500"}>
                 বাং
               </span>
-              <span className="text-zinc-300 dark:text-zinc-650 mx-0.5 font-normal">/</span>
+              <span className="text-zinc-300 dark:text-zinc-600 mx-0.5 font-normal">/</span>
               <span className={lang === "en" ? "text-emerald-600 dark:text-emerald-400 font-black" : "text-zinc-400 dark:text-zinc-500"}>
                 EN
               </span>
@@ -973,14 +973,14 @@ export function Navbar() {
           {/* Quick Theme Switcher (Light / Dark) */}
           <button
             onClick={toggleTheme}
-            className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-850 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-750 transition-all cursor-pointer group shadow-2xs hover:border-amber-400 dark:hover:border-indigo-400 shrink-0"
+            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-zinc-100/80 hover:bg-zinc-200/70 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/70 transition-colors cursor-pointer shrink-0"
             title={resolvedTheme === "dark" ? (lang === "bn" ? "☀️ লাইট মোড চালু করুন" : "Switch to Light Mode") : (lang === "bn" ? "🌙 ডার্ক মোড চালু করুন" : "Switch to Dark Mode")}
             aria-label="Toggle Light and Dark Theme"
           >
             {resolvedTheme === "dark" ? (
-              <Sun className="h-4 w-4 text-amber-400 transition-transform group-hover:rotate-45" />
+              <Sun className="h-4 w-4 text-amber-400" />
             ) : (
-              <Moon className="h-4 w-4 text-indigo-600 dark:text-indigo-400 transition-transform group-hover:-rotate-12" />
+              <Moon className="h-4 w-4 text-zinc-700" />
             )}
           </button>
 
