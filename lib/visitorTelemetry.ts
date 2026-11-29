@@ -115,6 +115,57 @@ function saveStore(store: TelemetryStore) {
   }
 }
 
+const CLOUD_TELEMETRY_KEY = "khujedekho:visitor_telemetry:v1";
+
+function getCloudRedisConfig(): { url: string; token: string } | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
+  if (!url || !token) return null;
+  return { url: url.replace(/\/+$/, ""), token };
+}
+
+export async function syncTelemetryFromCloud(): Promise<void> {
+  const cfg = getCloudRedisConfig();
+  if (!cfg) return;
+  try {
+    const res = await fetch(`${cfg.url}/get/${encodeURIComponent(CLOUD_TELEMETRY_KEY)}`, {
+      headers: { Authorization: `Bearer ${cfg.token}` },
+      cache: "no-store",
+    });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (typeof json?.result === "string" && json.result.trim()) {
+      const parsed = JSON.parse(json.result);
+      memoryStore = {
+        devices: parsed.devices || {},
+        pages: parsed.pages || {},
+        hourlyToday: parsed.hourlyToday || {},
+        dailyVisitors: parsed.dailyVisitors || {},
+      };
+      initialized = true;
+    }
+  } catch {
+    // Fallback to local /tmp store silently
+  }
+}
+
+export async function syncTelemetryToCloud(): Promise<void> {
+  const cfg = getCloudRedisConfig();
+  if (!cfg) return;
+  try {
+    await fetch(`${cfg.url}/set/${encodeURIComponent(CLOUD_TELEMETRY_KEY)}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(JSON.stringify(memoryStore)),
+    });
+  } catch {
+    // Ignore transient cloud sync failure
+  }
+}
+
 export function mergeTelemetryBackup(backup: {
   deviceLogs?: DeviceVisitRecord[];
   topPages?: { path: string; totalViews: number; lastVisited: string }[];

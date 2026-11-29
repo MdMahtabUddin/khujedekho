@@ -11,15 +11,19 @@ import {
   getVisitorAnalyticsSnapshot,
   mergeTelemetryBackup,
   recordVisitorHit,
+  syncTelemetryFromCloud,
+  syncTelemetryToCloud,
 } from "@/lib/visitorTelemetry";
 
 export async function PUT(req: Request) {
   try {
+    await syncTelemetryFromCloud();
     const body = await req.json().catch(() => ({}));
     mergeTelemetryBackup({
       deviceLogs: body.deviceLogs,
       topPages: body.topPages,
     });
+    await syncTelemetryToCloud();
     return NextResponse.json({
       success: true,
       visitorAnalytics: getVisitorAnalyticsSnapshot(),
@@ -31,6 +35,7 @@ export async function PUT(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    await syncTelemetryFromCloud();
     const body = await req.json().catch(() => ({}));
     const deviceId = typeof body.deviceId === "string" && body.deviceId.trim() ? body.deviceId.trim() : "";
     const pagePath = typeof body.path === "string" && body.path.trim() ? body.path.trim() : "/";
@@ -42,14 +47,19 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "deviceId required" }, { status: 400 });
     }
 
+    const cfIp = req.headers.get("cf-connecting-ip")?.trim();
     const forwarded = req.headers.get("x-forwarded-for");
-    const ip = (forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip")) || "Unknown";
+    const ip =
+      cfIp ||
+      req.headers.get("x-real-ip")?.trim() ||
+      (forwarded ? forwarded.split(",")[0].trim() : "") ||
+      "Unknown";
     const userAgent = req.headers.get("user-agent") || "";
 
-    // Extract location from Vercel Edge geo headers
-    const rawCity = req.headers.get("x-vercel-ip-city");
-    const rawRegion = req.headers.get("x-vercel-ip-country-region");
-    const rawCountry = req.headers.get("x-vercel-ip-country");
+    // Extract location from Vercel Edge or Cloudflare geo headers
+    const rawCity = req.headers.get("x-vercel-ip-city") || req.headers.get("cf-ipcity");
+    const rawRegion = req.headers.get("x-vercel-ip-country-region") || req.headers.get("cf-region");
+    const rawCountry = req.headers.get("x-vercel-ip-country") || req.headers.get("cf-ipcountry");
     const city = rawCity ? decodeURIComponent(rawCity) : "";
     const locationParts = [city, rawRegion, rawCountry].filter(Boolean);
     const location = locationParts.length > 0 ? locationParts.join(", ") : "";
@@ -64,6 +74,7 @@ export async function POST(req: Request) {
       hasStoredId,
       isNewSession,
     });
+    await syncTelemetryToCloud();
 
     return NextResponse.json({ success: true });
   } catch (err: any) {
@@ -75,6 +86,7 @@ export async function GET() {
   const startTime = Date.now();
 
   try {
+    await syncTelemetryFromCloud();
     const dhakaNow = new Date(
       new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" })
     );
