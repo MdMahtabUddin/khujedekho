@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useCivicTheme } from "./CivicThemeContext";
 import { useUserLocation } from "./LocationContext";
+import { useSectionSettings } from "./SectionSettingsContext";
 import { Logo } from "./Logo";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { parseMultiScriptQuery } from "@/lib/searchHelper";
@@ -46,6 +47,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   const { lang, t } = useLanguage();
   const { theme } = useCivicTheme();
   const { userLocation, locationName, detectLocation } = useUserLocation();
+  const { settings } = useSectionSettings();
   const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -658,6 +660,48 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
             </div>
           </div>
         </div>
+
+        {/* Admin-Controlled Hero Sponsor / Advertisement Slot */}
+        {settings.heroAdActive && (
+          <div className="mt-6 rounded-2xl border border-amber-400/30 bg-gradient-to-r from-amber-500/15 via-emerald-950/60 to-zinc-900/90 backdrop-blur-xl p-4 sm:p-5 shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                {settings.heroAdImageUrl ? (
+                  <img
+                    src={settings.heroAdImageUrl}
+                    alt={settings.heroAdTitle || "Sponsored"}
+                    className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl object-cover border border-white/15 shrink-0"
+                  />
+                ) : null}
+                <div className="min-w-0 space-y-1">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/35 text-amber-200 text-[10px] font-black uppercase tracking-wider">
+                    {settings.heroAdBadge || "বিজ্ঞাপন • Sponsored"}
+                  </span>
+                  <h2 className="text-sm sm:text-base font-black text-white truncate">
+                    {settings.heroAdTitle || "স্পনসরড বিজ্ঞাপন"}
+                  </h2>
+                  {settings.heroAdDescription && (
+                    <p className="text-xs text-emerald-100/80 line-clamp-2">
+                      {settings.heroAdDescription}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {settings.heroAdLink && (
+                <a
+                  href={settings.heroAdLink}
+                  target={settings.heroAdLink.startsWith("http") ? "_blank" : undefined}
+                  rel={settings.heroAdLink.startsWith("http") ? "noopener noreferrer sponsored" : undefined}
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2.5 transition-all shadow-md"
+                >
+                  <span>{settings.heroAdCtaText || "বিস্তারিত দেখুন"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

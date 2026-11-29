@@ -9,6 +9,7 @@ import { useSectionSettings } from "@/components/SectionSettingsContext";
 import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettingsTypes";
 import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import CloudFailoverControl from "@/components/CloudFailoverControl";
+import HeroAdControl from "@/components/HeroAdControl";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
   ShieldCheck,
@@ -74,6 +75,7 @@ type AdminTab =
   | "sections"
   | "gov_modules"
   | "announcement"
+  | "hero_ad"
   | "market_override"
   | "api_health"
   | "businesses"
@@ -973,6 +975,33 @@ export default function SentuAdminPage() {
                     LIVE
                   </span>
                 )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("hero_ad");
+                  setIsSidebarOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  activeTab === "hero_ad"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
+                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <Megaphone className="h-4 w-4 text-amber-500" />
+                  <span>হিরো বিজ্ঞাপন (Hero Ad)</span>
+                </div>
+                <span
+                  className={`text-[9px] font-black px-1.5 py-0.2 rounded-full ${
+                    localSettings.heroAdActive
+                      ? "bg-emerald-500 text-white"
+                      : "bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
+                  }`}
+                >
+                  {localSettings.heroAdActive ? "ON" : "OFF"}
+                </span>
               </button>
 
               <button
@@ -3240,6 +3269,28 @@ export default function SentuAdminPage() {
                 </div>
               )}
             </div>
+          )}
+
+          {/* ========================================================================= */}
+          {/* TAB: HERO SECTION SPONSOR / AD CONTROL                                    */}
+          {/* ========================================================================= */}
+          {activeTab === "hero_ad" && (
+            <HeroAdControl
+              localSettings={localSettings}
+              saving={savingSettings}
+              onSaveHeroAd={async (patch) => {
+                setSavingSettings(true);
+                try {
+                  const next = { ...localSettings, ...patch };
+                  setLocalSettings(next);
+                  await updateSettings(next);
+                  setHasUnsavedSettings(false);
+                  setActionMsg("হিরো বিজ্ঞাপন সেটিংস সফলভাবে সেভ হয়েছে।");
+                } finally {
+                  setSavingSettings(false);
+                }
+              }}
+            />
           )}
 
           {/* ========================================================================= */}

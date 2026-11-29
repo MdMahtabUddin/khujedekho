@@ -94,6 +94,15 @@ export interface SectionSettings {
   cloudFailoverActive: boolean;
   cloudLastHealthStatus: string;
   cloudLastCheckedAt: string;
+
+  // 9. Hero Section Advertisement / Sponsor Control
+  heroAdActive: boolean;
+  heroAdBadge: string;
+  heroAdTitle: string;
+  heroAdDescription: string;
+  heroAdImageUrl: string;
+  heroAdLink: string;
+  heroAdCtaText: string;
 }
 
 export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
@@ -191,4 +200,13 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   cloudFailoverActive: false,
   cloudLastHealthStatus: "HEALTHY",
   cloudLastCheckedAt: "",
+
+  // Hero Section Advertisement / Sponsor Control
+  heroAdActive: false,
+  heroAdBadge: "বিজ্ঞাপন • Sponsored",
+  heroAdTitle: "আপনার ব্র্যান্ড বা প্রতিষ্ঠানের বিজ্ঞাপন দিন KhujeDekho-তে",
+  heroAdDescription: "প্রতিদিন হাজারো ভিজিটরের সামনে আপনার সার্ভিস, অফার বা প্রতিষ্ঠান তুলে ধরুন।",
+  heroAdImageUrl: "",
+  heroAdLink: "/contact",
+  heroAdCtaText: "বিস্তারিত দেখুন",
 };
