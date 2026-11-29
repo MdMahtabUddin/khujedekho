@@ -991,16 +991,16 @@ export default function SentuAdminPage() {
               >
                 <div className="flex items-center gap-2.5">
                   <Megaphone className="h-4 w-4 text-amber-500" />
-                  <span>হিরো বিজ্ঞাপন (Hero Ad)</span>
+                  <span>বিজ্ঞাপন ম্যানেজার (Ads)</span>
                 </div>
                 <span
                   className={`text-[9px] font-black px-1.5 py-0.2 rounded-full ${
-                    localSettings.heroAdActive
+                    localSettings.heroAdActive || localSettings.midAdActive || localSettings.floatingAdActive
                       ? "bg-emerald-500 text-white"
                       : "bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
                   }`}
                 >
-                  {localSettings.heroAdActive ? "ON" : "OFF"}
+                  {localSettings.heroAdActive || localSettings.midAdActive || localSettings.floatingAdActive ? "ON" : "OFF"}
                 </span>
               </button>
 

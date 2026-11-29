@@ -8,6 +8,7 @@ import { useLanguage } from "@/components/LanguageContext";
 import { useUserLocation } from "@/components/LocationContext";
 import { BusinessCard } from "@/components/BusinessCard";
 import { AnimatedHero } from "@/components/AnimatedHero";
+import { MidSponsorBanner } from "@/components/SponsorAdSlots";
 import { DhakaLiveAlertTicker } from "@/components/DhakaLiveAlertTicker";
 import { TodayMarketScheduleSection } from "@/components/TodayMarketScheduleSection";
 import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
@@ -1951,6 +1952,9 @@ export default function HomePage() {
             )}
           </div>
         </section>
+
+        {/* Admin-Controlled Mid-Page Sponsor Banner */}
+        <MidSponsorBanner />
 
       </div>
     </div>

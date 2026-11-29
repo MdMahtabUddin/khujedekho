@@ -103,6 +103,23 @@ export interface SectionSettings {
   heroAdImageUrl: string;
   heroAdLink: string;
   heroAdCtaText: string;
+
+  // 10. Mid-Page & Floating Sponsor Ad Slots
+  midAdActive: boolean;
+  midAdBadge: string;
+  midAdTitle: string;
+  midAdDescription: string;
+  midAdImageUrl: string;
+  midAdLink: string;
+  midAdCtaText: string;
+
+  floatingAdActive: boolean;
+  floatingAdBadge: string;
+  floatingAdTitle: string;
+  floatingAdDescription: string;
+  floatingAdImageUrl: string;
+  floatingAdLink: string;
+  floatingAdCtaText: string;
 }
 
 export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
@@ -209,4 +226,20 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   heroAdImageUrl: "",
   heroAdLink: "/contact",
   heroAdCtaText: "বিস্তারিত দেখুন",
+
+  midAdActive: false,
+  midAdBadge: "স্পনসরড • Sponsored",
+  midAdTitle: "আপনার ব্যবসার প্রচার করুন KhujeDekho-তে",
+  midAdDescription: "হাজারো দৈনিক ভিজিটরের কাছে পৌঁছে দিন আপনার ব্র্যান্ড ও বিশেষ অফার।",
+  midAdImageUrl: "",
+  midAdLink: "/contact",
+  midAdCtaText: "অফার দেখুন",
+
+  floatingAdActive: false,
+  floatingAdBadge: "বিজ্ঞাপন",
+  floatingAdTitle: "বিশেষ স্পনসরড অফার",
+  floatingAdDescription: "KhujeDekho পার্টনার অফার দেখতে ক্লিক করুন।",
+  floatingAdImageUrl: "",
+  floatingAdLink: "/contact",
+  floatingAdCtaText: "দেখুন",
 };

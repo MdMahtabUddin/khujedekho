@@ -17,6 +17,7 @@ import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { BondhuChatbot } from "@/components/BondhuChatbot";
+import { FloatingSponsorCard } from "@/components/SponsorAdSlots";
 import MaintenanceWarningModal from "@/components/MaintenanceWarningModal";
 import VisitorAndSectionGuard from "@/components/VisitorAndSectionGuard";
 
@@ -464,6 +465,7 @@ export default function RootLayout({
               <MaintenanceWarningModal />
               <VisitorAndSectionGuard />
               <BondhuChatbot />
+              <FloatingSponsorCard />
               <MobileNav />
                             <Analytics />
             </SectionSettingsProvider>
