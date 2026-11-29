@@ -2,12 +2,13 @@
   "name": "KhujeDekho (খুঁজে দেখো) - সঠিক সময়ে সঠিক ঠিকানায়",
   "short_name": "KhujeDekho",
   "id": "khujedekho-app-bd",
-  "description": "সঠিক সময়ে সঠিক ঠিকানায় — বাংলাদেশের দোকান, প্রতিষ্ঠান ও জরুরি সেবার লাইভ সময়সূচি ও অফলাইন হেল্পলাইন।",
+  "description": "সঠিক সময়ে সঠিক ঠিকানায় — বাংলাদেশের বাস, মেট্রোরেল, ট্রেন, হাসপাতাল, বাজারদর, নামাজের সময় ও নাগরিক সেবার সুপার-অ্যাপ।",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#ffffff",
+  "background_color": "#09090b",
   "theme_color": "#059669",
   "categories": ["utilities", "travel", "navigation", "lifestyle"],
   "icons": [
@@ -19,24 +20,37 @@
     },
     {
       "src": "/logo-app-icon.jpg",
-      "sizes": "512x512",
+      "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any"
+    },
+    {
+      "src": "/logo-app-icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
-    {
-      "name": "জরুরি হাসপাতাল ও আইসিইউ",
-      "short_name": "হাসপাতাল",
-      "description": "কাছের ২৪/৭ হাসপাতাল ও জরুরি হেল্পলাইন",
-      "url": "/hospitals",
-      "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
-    },
     {
       "name": "বাস ও মেট্রোরেল রুট",
       "short_name": "বাস রুট",
       "description": "ঢাকার বাসের রুট ও মেট্রোরেল শিডিউল",
       "url": "/buses",
+      "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "আজকের নামাজের সময়সূচি",
+      "short_name": "নামাজ",
+      "description": "৮ বিভাগের নামাজ ও সেহরি-ইফতার সময়",
+      "url": "/prayer-times",
+      "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "জরুরি হাসপাতাল ও আইসিইউ",
+      "short_name": "হাসপাতাল",
+      "description": "কাছের ২৪/৭ হাসপাতাল ও জরুরি হেল্পলাইন",
+      "url": "/hospitals",
       "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
     },
     {

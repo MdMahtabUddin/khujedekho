@@ -1,7 +1,8 @@
 // public/sw.js - KhujeDekho Offline Service Worker for Progressive Web App (PWA)
-const CACHE_NAME = "khujedekho-v1";
+const CACHE_NAME = "khujedekho-v2";
 const OFFLINE_URLS = [
   "/",
+  "/app",
   "/manifest.json",
   "/logo-icon.svg",
   "/logo-app-icon.jpg",
@@ -28,12 +29,6 @@ const EMERGENCY_OFFLINE_PAGE = `<!DOCTYPE html>
   <h1>📡 আপনি অফলাইনে আছেন (Offline Mode)</h1>
   <p>ইন্টারনেট সংযোগ না থাকলেও নিচের জাতীয় জরুরি নম্বরগুলোতে সরাসরি কল করা যাবে:</p>
   
-  <div class="card">
-    <h2>🚨 জাতীয় জরুরি হেল্পলাইন</h2>
-    <p>পুলিশ, ফায়ার সার্ভিস ও জরুরি অ্যাম্বুলেন্স (২৪ ঘণ্টা সচল)</p>
-    <a href="tel:999" class="btn btn-red">📞 কল করুন ৯৯৯ (999)</a>
-  </div>
-
   <div class="card">
     <h2>🏥 জাতীয় স্বাস্থ্য বাতায়ন</h2>
     <p>সরকারি সার্বক্ষণিক ডাক্তার পরামর্শ ও জরুরি স্বাস্থ্যসেবা</p>

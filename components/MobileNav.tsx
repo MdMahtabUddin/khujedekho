@@ -55,7 +55,7 @@ export function MobileNav() {
             <Link
               key={item.label}
               href={item.href}
-              className={`flex flex-col items-center justify-center gap-1 py-1 transition-colors ${
+              className={`flex flex-col items-center justify-center gap-1 py-1 min-h-[44px] active:scale-95 transition-all ${
                 item.isActive
                   ? "text-emerald-600 dark:text-emerald-400 font-semibold"
                   : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
