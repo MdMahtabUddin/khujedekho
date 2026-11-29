@@ -144,6 +144,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.98,
     },
     {
+      url: `${baseUrl}/calculators`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.97,
+    },
+    {
       url: `${baseUrl}/house-rent`,
       lastModified: now,
       changeFrequency: "daily",
