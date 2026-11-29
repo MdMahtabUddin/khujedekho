@@ -3,6 +3,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { Language, translations } from "@/lib/i18n";
+import { AutoBnEnTranslator } from "@/components/AutoBnEnTranslator";
 
 interface LanguageContextType {
   lang: Language;
@@ -47,6 +48,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         toggleLang,
       }}
     >
+      <AutoBnEnTranslator lang={lang} />
       {children}
     </LanguageContext.Provider>
   );

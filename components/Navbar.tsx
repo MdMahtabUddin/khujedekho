@@ -44,7 +44,6 @@ import {
   HeartPulse,
   Moon,
   Sun,
-  Sliders,
   ArrowRight,
   ShieldAlert,
   Briefcase,
@@ -67,7 +66,7 @@ import {
 export function Navbar() {
   const { theme } = useCivicTheme();
   const { lang, toggleLang, t } = useLanguage();
-  const { resolvedTheme, toggleTheme, setIsLayoutModalOpen } = useThemeAndLayout();
+  const { resolvedTheme, toggleTheme } = useThemeAndLayout();
   const { user, logout } = useAuth();
   const { settings, isSectionEnabled } = useSectionSettings();
   const router = useRouter();
@@ -985,16 +984,6 @@ export function Navbar() {
             )}
           </button>
 
-          {/* User Layout Customization Preferences */}
-          <button
-            onClick={() => setIsLayoutModalOpen(true)}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-850 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-750 text-zinc-700 dark:text-zinc-300 text-xs font-bold transition-all cursor-pointer group shadow-2xs hover:border-emerald-500/40 shrink-0"
-            title={lang === "bn" ? "লেআউট ও ডিসপ্লে কাস্টমাইজ করুন" : "Customize Layout & Display"}
-          >
-            <Sliders className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span className="text-[11px] font-bold hidden md:inline">{lang === "bn" ? "লেআউট" : "Layout"}</span>
-          </button>
-
           {/* 4. User / Login Button (Same horizontal line) */}
           {user ? (
             <div className="relative group shrink-0">
@@ -1133,11 +1122,11 @@ export function Navbar() {
             <span>{lang === "bn" ? "ভাষা: বাংলা | Switch to English" : "Language: English | বাংলায় দেখুন"}</span>
           </button>
 
-          {/* Mobile Theme & Layout Controls */}
-          <div className="grid grid-cols-2 gap-2 pt-1">
+          {/* Mobile Theme Control */}
+          <div className="pt-1">
             <button
               onClick={toggleTheme}
-              className="flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 px-3 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-200"
+              className="w-full flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 px-3 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-200"
             >
               {resolvedTheme === "dark" ? (
                 <>
@@ -1150,17 +1139,6 @@ export function Navbar() {
                   <span>{lang === "bn" ? "🌙 ডার্ক মোড" : "Dark Mode"}</span>
                 </>
               )}
-            </button>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setIsLayoutModalOpen(true);
-              }}
-              className="flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 px-3 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-200"
-            >
-              <Sliders className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-              <span>{lang === "bn" ? "🎨 লেআউট পছন্দ" : "Layout Prefs"}</span>
             </button>
           </div>
 
