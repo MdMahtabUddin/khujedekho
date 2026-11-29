@@ -134,15 +134,20 @@ export async function syncTelemetryFromCloud(): Promise<void> {
     });
     if (!res.ok) return;
     const json = await res.json();
-    if (typeof json?.result === "string" && json.result.trim()) {
-      const parsed = JSON.parse(json.result);
-      memoryStore = {
-        devices: parsed.devices || {},
-        pages: parsed.pages || {},
-        hourlyToday: parsed.hourlyToday || {},
-        dailyVisitors: parsed.dailyVisitors || {},
-      };
-      initialized = true;
+    if (json?.result) {
+      let parsed: any = typeof json.result === "string" ? JSON.parse(json.result) : json.result;
+      if (typeof parsed === "string") {
+        parsed = JSON.parse(parsed);
+      }
+      if (parsed && typeof parsed === "object" && parsed.devices) {
+        memoryStore = {
+          devices: parsed.devices || {},
+          pages: parsed.pages || {},
+          hourlyToday: parsed.hourlyToday || {},
+          dailyVisitors: parsed.dailyVisitors || {},
+        };
+        initialized = true;
+      }
     }
   } catch {
     // Fallback to local /tmp store silently
@@ -153,13 +158,13 @@ export async function syncTelemetryToCloud(): Promise<void> {
   const cfg = getCloudRedisConfig();
   if (!cfg) return;
   try {
-    await fetch(`${cfg.url}/set/${encodeURIComponent(CLOUD_TELEMETRY_KEY)}`, {
+    await fetch(cfg.url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${cfg.token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(JSON.stringify(memoryStore)),
+      body: JSON.stringify(["SET", CLOUD_TELEMETRY_KEY, JSON.stringify(memoryStore)]),
     });
   } catch {
     // Ignore transient cloud sync failure
