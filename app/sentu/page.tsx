@@ -8,6 +8,7 @@ import { useAuth } from "@/components/AuthContext";
 import { useSectionSettings } from "@/components/SectionSettingsContext";
 import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettingsTypes";
 import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
+import CloudFailoverControl from "@/components/CloudFailoverControl";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
   ShieldCheck,
@@ -62,6 +63,7 @@ import {
   SlidersHorizontal,
   ChevronDown,
   Mail,
+  Cloud,
 } from "lucide-react";
 
 type AdminTab =
@@ -80,6 +82,7 @@ type AdminTab =
   | "contact_messages"
   | "holidays"
   | "telemetry"
+  | "cloud_routing"
   | "audit_security"
   | "settings";
 
@@ -1152,6 +1155,27 @@ export default function SentuAdminPage() {
                 </div>
                 <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
                   ৮৪ms
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("cloud_routing");
+                  setIsSidebarOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  activeTab === "cloud_routing"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
+                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <Cloud className="h-4 w-4 text-sky-500" />
+                  <span>ক্লাউড ও ফেইলওভার</span>
+                </div>
+                <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400">
+                  {localSettings.cloudPrimaryProvider === "cloudflare" ? "CF" : localSettings.cloudPrimaryProvider === "nginx" ? "NGX" : "VCL"}
                 </span>
               </button>
 
@@ -3216,6 +3240,29 @@ export default function SentuAdminPage() {
                 </div>
               )}
             </div>
+          )}
+
+          {/* ========================================================================= */}
+          {/* TAB: CLOUD ROUTING & FAILOVER CONTROL                                     */}
+          {/* ========================================================================= */}
+          {activeTab === "cloud_routing" && (
+            <CloudFailoverControl
+              localSettings={localSettings}
+              telemetry={telemetry}
+              saving={savingSettings}
+              onSaveCloudSettings={async (patch) => {
+                setSavingSettings(true);
+                try {
+                  const next = { ...localSettings, ...patch };
+                  setLocalSettings(next);
+                  await updateSettings(next);
+                  setHasUnsavedSettings(false);
+                  setActionMsg("ক্লাউড রাউটিং ও ফেইলওভার সেটিংস সফলভাবে সেভ হয়েছে।");
+                } finally {
+                  setSavingSettings(false);
+                }
+              }}
+            />
           )}
 
           {/* ========================================================================= */}

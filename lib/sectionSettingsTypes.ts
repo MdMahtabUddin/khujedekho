@@ -83,6 +83,17 @@ export interface SectionSettings {
   maintenanceNoticeActive: boolean; // স্ক্রলিং নোটিশ বারে আপগ্রেড/রক্ষণাবেক্ষণ এলার্ট দেখাবে কি না
   maintenanceNoticeText: string;   // স্ক্রলিং নোটিশের কাস্টম টেক্সট
   maintenanceAffectedModules: string; // যে যে মডিউলে আপগ্রেডের কাজ চলছে (কমা দিয়ে আলাদা করা)
+
+  // 8. Cloud Routing & Failover Control (Vercel / Cloudflare / Nginx)
+  cloudPrimaryProvider: "vercel" | "cloudflare" | "nginx";
+  cloudSecondaryProvider: "cloudflare" | "vercel" | "nginx";
+  cloudPrimaryUrl: string;
+  cloudSecondaryUrl: string;
+  cloudAutoFailover: boolean;
+  cloudTrafficSplitPercent: number;
+  cloudFailoverActive: boolean;
+  cloudLastHealthStatus: string;
+  cloudLastCheckedAt: string;
 }
 
 export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
@@ -169,4 +180,15 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   maintenanceNoticeActive: false,
   maintenanceNoticeText: "জরুরি রক্ষণাবেক্ষণ ও সিস্টেম আপগ্রেডের কাজ চলমান থাকায় সাময়িকভাবে কয়েকটি সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি। জরুরি সহায়তায় কল করুন: ৩৩৩ বা ১৬২৬৩ (টোল-ফ্রি)।",
   maintenanceAffectedModules: "",
+
+  // Cloud Routing & Failover Control
+  cloudPrimaryProvider: "vercel",
+  cloudSecondaryProvider: "cloudflare",
+  cloudPrimaryUrl: "https://khujedekho.xyz",
+  cloudSecondaryUrl: "https://khujedekho.vercel.app",
+  cloudAutoFailover: true,
+  cloudTrafficSplitPercent: 100,
+  cloudFailoverActive: false,
+  cloudLastHealthStatus: "HEALTHY",
+  cloudLastCheckedAt: "",
 };
