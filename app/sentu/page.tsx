@@ -97,7 +97,11 @@ export default function SentuAdminPage() {
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // Login Form State for Non-Admin
+  // Login & Security Gate State for Non-Admin
+  const [gateUnlocked, setGateUnlocked] = useState(false);
+  const [gateCode, setGateCode] = useState("");
+  const [gateError, setGateError] = useState("");
+  const [verifyingGate, setVerifyingGate] = useState(false);
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [loginError, setLoginError] = useState("");
@@ -241,8 +245,38 @@ export default function SentuAdminPage() {
       loadAdminData();
     } else {
       setLoading(false);
+      fetch("/api/admin/verify-gate", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d) => {
+          if (d?.unlocked) setGateUnlocked(true);
+        })
+        .catch(() => {});
     }
   }, [user, loadAdminData]);
+
+  const handleGateSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setVerifyingGate(true);
+    setGateError("");
+    try {
+      const res = await fetch("/api/admin/verify-gate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: gateCode }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setGateError(data?.error || "ভুল অ্যাক্সেস কোড।");
+        return;
+      }
+      setGateUnlocked(true);
+      setGateCode("");
+    } catch {
+      setGateError("নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+    } finally {
+      setVerifyingGate(false);
+    }
+  };
 
   // Handle Quick Login
   const handleLoginSubmit = async (e?: React.FormEvent) => {
@@ -483,62 +517,103 @@ export default function SentuAdminPage() {
             <ShieldCheck className="h-7 w-7" />
           </div>
           <h1 className="text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
-            KhujeDekho কেন্দ্রীয় অ্যাডমিন কমান্ড সেন্টার (/sentu)
+            KhujeDekho কেন্দ্রীয় অ্যাডমিন কমান্ড সেন্টার
           </h1>
           <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
-            ওয়েবসাইটের সকল মেনু, সেকশন ও রিয়েল-টাইম সার্ভিস নিয়ন্ত্রণ করতে অ্যাডমিন হিসেবে প্রবেশ করুন
+            {gateUnlocked
+              ? "ওয়েবসাইটের সকল মেনু, সেকশন ও রিয়েল-টাইম সার্ভিস নিয়ন্ত্রণ করতে অ্যাডমিন হিসেবে প্রবেশ করুন"
+              : "প্রবেশের আগে অনুগ্রহ করে নিরাপত্তা অ্যাক্সেস কোড (Access Code) প্রদান করুন"}
           </p>
         </div>
 
         <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
           <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-xl space-y-6">
-            {loginError && (
-              <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
-                <span>{loginError}</span>
-              </div>
+            {!gateUnlocked ? (
+              <>
+                {gateError && (
+                  <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs flex items-center gap-2">
+                    <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+                    <span>{gateError}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleGateSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
+                      Submit Your Access Code
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={gateCode}
+                      onChange={(e) => setGateCode(e.target.value)}
+                      placeholder="সিকিউরিটি অ্যাক্সেস কোড লিখুন"
+                      autoComplete="off"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={verifyingGate}
+                    className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-3 text-xs font-black shadow-md shadow-emerald-600/25 transition-all cursor-pointer active:scale-98 disabled:opacity-70 flex items-center justify-center gap-2"
+                  >
+                    {verifyingGate ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
+                    <span>{verifyingGate ? "যাচাই করা হচ্ছে..." : "Submit Code"}</span>
+                  </button>
+                </form>
+              </>
+            ) : (
+              <>
+                {loginError && (
+                  <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs flex items-center gap-2">
+                    <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+                    <span>{loginError}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleLoginSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
+                      অ্যাডমিন ইউজারনেম বা ইমেইল (Username / Email)
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="অ্যাডমিন ইউজারনেম বা ইমেইল লিখুন"
+                      autoComplete="username"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
+                      পাসওয়ার্ড
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      placeholder="••••••••"
+                      autoComplete="current-password"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isLoggingIn}
+                    className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-3 text-xs font-black shadow-md shadow-emerald-600/25 transition-all cursor-pointer active:scale-98 disabled:opacity-70 flex items-center justify-center gap-2"
+                  >
+                    {isLoggingIn ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
+                    <span>{isLoggingIn ? "প্রবেশ করা হচ্ছে..." : "অ্যাডমিন ড্যাশবোর্ডে প্রবেশ করুন"}</span>
+                  </button>
+                </form>
+              </>
             )}
-
-            <form onSubmit={handleLoginSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
-                  অ্যাডমিন ইউজারনেম বা ইমেইল (Username / Email)
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={loginEmail}
-                  onChange={(e) => setLoginEmail(e.target.value)}
-                  placeholder="অ্যাডমিন ইউজারনেম বা ইমেইল লিখুন"
-                  autoComplete="username"
-                  className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1">
-                  পাসওয়ার্ড
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={loginPassword}
-                  onChange={(e) => setLoginPassword(e.target.value)}
-                  placeholder="••••••••"
-                  autoComplete="current-password"
-                  className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-2.5 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoggingIn}
-                className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-3 text-xs font-black shadow-md shadow-emerald-600/25 transition-all cursor-pointer active:scale-98 disabled:opacity-70 flex items-center justify-center gap-2"
-              >
-                {isLoggingIn ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
-                <span>{isLoggingIn ? "প্রবেশ করা হচ্ছে..." : "অ্যাডমিন ড্যাশবোর্ডে প্রবেশ করুন"}</span>
-              </button>
-            </form>
           </div>
 
           <div className="text-center mt-6">
@@ -3332,7 +3407,7 @@ export default function SentuAdminPage() {
                   <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
                     A+ (৯৯.৪%)
                   </div>
-                  <p className="text-[11px] text-zinc-500">এনক্রিপ্টেড রুট (/sentu), HTTP-Only Cookie ও CSRF প্রটেকশন সক্রিয়</p>
+                  <p className="text-[11px] text-zinc-500">এনক্রিপ্টেড অ্যাডমিন রুট, HTTP-Only Cookie ও CSRF প্রটেকশন সক্রিয়</p>
                 </div>
 
                 <div className="p-5 rounded-3xl bg-linear-to-br from-sky-500/15 to-blue-500/5 border border-sky-300 dark:border-sky-800 space-y-2 shadow-xs">
@@ -3386,7 +3461,7 @@ export default function SentuAdminPage() {
                 <div className="divide-y divide-zinc-100 dark:divide-zinc-800 text-xs">
                   {[
                     { event: "অ্যাডমিন অথেনটিকেশন সফল", ip: "103.114.18.42 (ঢাকা, বাংলাদেশ)", time: "কয়েক মুহূর্ত আগে", type: "success" },
-                    { event: "সিকিউর রুট অ্যাক্সেস প্রদান (/sentu)", ip: "Vercel Edge Node (HKG1)", time: "১ মিনিট আগে", type: "info" },
+                    { event: "সিকিউর রুট অ্যাক্সেস প্রদান", ip: "Vercel Edge Node (HKG1)", time: "১ মিনিট আগে", type: "info" },
                     { event: "BAJUS অফিশিয়াল স্বর্ণের রেট লাইভ সিঙ্ক", ip: "অটোমেশন ক্রন জব", time: "১৫ মিনিট আগে", type: "success" },
                     { event: "সদরঘাট লঞ্চ টার্মিনাল ৩টি আসন্ন লঞ্চ কাউন্টডাউন আপডেট", ip: "Riverine Telemetry Engine", time: "৩০ মিনিট আগে", type: "info" },
                     { event: "সরকারি চাকরি পোর্টাল ১৮টি সোর্স পল সিঙ্ক", ip: "Civic Monitor Engine", time: "১ ঘণ্টা আগে", type: "success" },
