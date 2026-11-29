@@ -142,84 +142,53 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
 
   return (
     <div
-      className={`group relative flex flex-col justify-between rounded-3xl border bg-white/95 dark:bg-zinc-900/90 backdrop-blur-md p-5 sm:p-6 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden ${
+      className={`group relative flex flex-col justify-between rounded-2xl border bg-white dark:bg-zinc-900 p-4 sm:p-5 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 ${
         isEmergency
-          ? "border-rose-200/90 hover:border-rose-400 dark:border-rose-900/50 dark:hover:border-rose-600/80 hover:shadow-rose-500/10"
-          : "border-zinc-200/80 hover:border-emerald-400/80 dark:border-zinc-800 dark:hover:border-emerald-600/80 hover:shadow-emerald-500/10"
+          ? "border-rose-200/80 hover:border-rose-400/80 dark:border-rose-900/50 dark:hover:border-rose-700"
+          : "border-zinc-200/80 hover:border-emerald-400/70 dark:border-zinc-800 dark:hover:border-emerald-700"
       }`}
     >
-      {/* Top Subtle Animated Accent Bar */}
-      <div
-        className={`absolute top-0 left-0 right-0 h-1.5 transition-all duration-300 ${
-          isEmergency
-            ? "bg-gradient-to-r from-rose-500 via-red-500 to-amber-500 opacity-90"
-            : "bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 opacity-0 group-hover:opacity-100"
-        }`}
-      />
-
-      {/* Ambient Radial Hover Glow */}
-      <div
-        className={`absolute -top-24 -right-24 h-48 w-48 rounded-full blur-3xl pointer-events-none transition-opacity duration-500 opacity-0 group-hover:opacity-20 ${
-          isEmergency ? "bg-rose-500" : "bg-emerald-500"
-        }`}
-      />
-
-      {/* Card Shimmer Sheen on Hover */}
-      <div className="absolute inset-0 -translate-x-full group-hover:animate-card-sheen bg-gradient-to-r from-transparent via-white/10 dark:via-white/5 to-transparent pointer-events-none" />
-
-      <div>
-        {/* Top Badges Header */}
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
+      <div className="space-y-3">
+        {/* Clean 1-line Header: Category + Verified Icon + Bookmark */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             {displayCategory && (
               <span
-                className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-bold shadow-2xs transition-transform group-hover:scale-102 ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-[11px] font-semibold truncate ${
                   isEmergency
-                    ? "bg-rose-50 text-rose-800 border border-rose-200/90 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800"
-                    : "bg-zinc-100/90 text-zinc-800 border border-zinc-200/80 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700"
+                    ? "bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+                    : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                 }`}
               >
-                {business.categoryId === "cat-hospital" && <Hospital className="h-3.5 w-3.5 text-rose-600 animate-pulse" />}
-                {business.categoryId === "cat-police" && <ShieldAlert className="h-3.5 w-3.5 text-rose-600" />}
-                {business.categoryId === "cat-fire" && <Flame className="h-3.5 w-3.5 text-amber-600 animate-bounce" />}
-                {business.categoryId === "cat-university" && <GraduationCap className="h-3.5 w-3.5 text-blue-600" />}
-                {business.categoryId === "cat-school" && <BookOpen className="h-3.5 w-3.5 text-indigo-600" />}
-                <span>{displayCategory}</span>
+                {business.categoryId === "cat-hospital" && <Hospital className="h-3 w-3 text-rose-500 shrink-0" />}
+                {business.categoryId === "cat-police" && <ShieldAlert className="h-3 w-3 text-rose-500 shrink-0" />}
+                {business.categoryId === "cat-fire" && <Flame className="h-3 w-3 text-amber-500 shrink-0" />}
+                {business.categoryId === "cat-university" && <GraduationCap className="h-3 w-3 text-blue-500 shrink-0" />}
+                {business.categoryId === "cat-school" && <BookOpen className="h-3 w-3 text-indigo-500 shrink-0" />}
+                <span className="truncate">{displayCategory}</span>
               </span>
             )}
 
-            {/* Live GPS Distance Badge */}
-            {distanceText && (
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/60 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/90 dark:border-emerald-800 shadow-2xs">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-400"></span>
-                </span>
-                <span>{distanceText} দূরে</span>
-              </span>
-            )}
-
-            {business.ownerVerified && (
-              <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                <ShieldCheck className="h-3 w-3 text-emerald-600" />
-                <span>{t.ownerVerified}</span>
-              </span>
-            )}
-            {business.verified && !business.ownerVerified && (
-              <span className="inline-flex items-center gap-1 rounded-xl bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                <CheckCircle className="h-3 w-3 text-blue-600" />
-                <span>{t.verified}</span>
+            {(business.ownerVerified || business.verified) && (
+              <span
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 shrink-0"
+                title={business.ownerVerified ? t.ownerVerified : t.verified}
+              >
+                {business.ownerVerified ? (
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                ) : (
+                  <CheckCircle className="h-3.5 w-3.5 text-blue-500" />
+                )}
               </span>
             )}
           </div>
 
-          {/* Bookmark Button */}
           <button
             onClick={handleToggleFavorite}
             disabled={saving}
-            className={`rounded-xl p-2 transition-all active:scale-90 ${
+            className={`rounded-lg p-1.5 transition-colors shrink-0 cursor-pointer ${
               isSaved
-                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 scale-105"
+                ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400"
                 : "text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
             }`}
             title="Save to favorites"
@@ -228,123 +197,95 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
           </button>
         </div>
 
-        {/* Business Name with Subtle Micro-Interaction */}
-        <div className="mt-3.5">
-          <Link href={`/business/${business.slug}`} className="group/title block">
-            <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-1 tracking-tight">
+        {/* Clean Title + Single-Line Address & Distance */}
+        <div>
+          <Link href={`/business/${business.slug}`} className="block">
+            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-50 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-1 tracking-tight">
               {displayName}
             </h3>
           </Link>
-          {secondaryName && secondaryName !== displayName && (
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1 mt-0.5 font-medium">
-              {secondaryName}
-            </p>
-          )}
-        </div>
-
-        {/* PRIMARY VALUE PROPOSITION: Real-Time Open/Closed Status Badge */}
-        <div className="mt-3.5 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
-          {liveStatus ? (
-            <StatusBadge
-              status={liveStatus.status}
-              nextChange={liveStatus.nextChange}
-              banglaReason={liveStatus.banglaReason}
-              size="md"
-              showSubtitle={true}
-            />
-          ) : (
-            <div className="h-6 w-24 bg-zinc-100 rounded-full animate-pulse" />
-          )}
-
-          {isEmergency && (
-            <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-md border border-rose-200/80 dark:border-rose-900 animate-pulse">
-              🚨 24/7 ইমার্জেন্সি
-            </span>
-          )}
-        </div>
-
-        {/* Today's Hours, Address & Distance */}
-        <div className="mt-3.5 space-y-2 text-xs text-zinc-600 dark:text-zinc-400 rounded-2xl bg-zinc-50/80 dark:bg-zinc-850/60 p-3 border border-zinc-100 dark:border-zinc-800/80">
-          {liveStatus && (
-            <div className="flex items-center gap-2">
-              <div className="p-1 rounded-lg bg-zinc-200/60 dark:bg-zinc-750 text-zinc-600 dark:text-zinc-300 shrink-0">
-                <Clock className="h-3.5 w-3.5" />
-              </div>
-              <span className="font-semibold text-zinc-800 dark:text-zinc-200 line-clamp-1">
-                {lang === "bn" ? `আজকের সময়: ${liveStatus.banglaTodayHoursDisplay}` : `Today: ${liveStatus.todayHoursDisplay}`}
+          <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+            <span className="line-clamp-1">{displayAddress}</span>
+            {distanceText && (
+              <span className="shrink-0 font-semibold text-emerald-600 dark:text-emerald-400">
+                • {distanceText}
               </span>
-            </div>
-          )}
-          <div className="flex items-start gap-2">
-            <div className="p-1 rounded-lg bg-zinc-200/60 dark:bg-zinc-750 text-zinc-600 dark:text-zinc-300 shrink-0 mt-0.5">
-              <MapPin className="h-3.5 w-3.5" />
-            </div>
-            <span className="line-clamp-1 font-medium">
-              {displayAddress}
-              {distanceText && (
-                <strong className="text-emerald-700 dark:text-emerald-400 font-bold ml-1">
-                  ({distanceText} দূরে)
-                </strong>
-              )}
-            </span>
-          </div>
+            )}
+          </p>
         </div>
 
-        {/* 3 Modern Action Buttons: Call, Map, WhatsApp */}
-        <div className="mt-3.5 grid grid-cols-3 gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-          <a
-            href={`tel:${business.phone || "999"}`}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2 px-2 text-xs font-bold transition-all shadow-xs active:scale-95 group/call ${
-              isEmergency
-                ? "bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white shadow-rose-600/20"
-                : "bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white shadow-emerald-600/20"
-            }`}
-          >
-            <PhoneCall className="h-3.5 w-3.5 group-hover/call:rotate-12 transition-transform duration-200" />
-            <span>{lang === "bn" ? "কল" : "Call"}</span>
-          </a>
+        {/* Compact Status & Hours Row (No Wrapping) */}
+        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80">
+          <div className="flex items-center gap-2 min-w-0 whitespace-nowrap">
+            {liveStatus ? (
+              <StatusBadge
+                status={liveStatus.status}
+                nextChange={liveStatus.nextChange}
+                banglaReason={liveStatus.banglaReason}
+                size="sm"
+                showSubtitle={false}
+              />
+            ) : (
+              <div className="h-5 w-20 bg-zinc-100 dark:bg-zinc-800 rounded-full animate-pulse" />
+            )}
+            {isEmergency && (
+              <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-md whitespace-nowrap">
+                24/7
+              </span>
+            )}
+          </div>
 
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-750 text-zinc-800 dark:text-zinc-200 py-2 px-2 text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-95 group/map"
-          >
-            <Map className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 group-hover/map:scale-110 transition-transform duration-200" />
-            <span>{lang === "bn" ? "ম্যাপ" : "Map"}</span>
-          </a>
-
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300/80 dark:border-emerald-800/80 bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 py-2 px-2 text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-95 group/wa"
-            title="হোয়াটসঅ্যাপে শেয়ার করুন"
-          >
-            <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 group-hover/wa:scale-110 transition-transform duration-200" />
-            <span>{lang === "bn" ? "হোয়াটসঅ্যাপ" : "WhatsApp"}</span>
-          </a>
+          {liveStatus && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 truncate">
+              <Clock className="h-3 w-3 shrink-0" />
+              <span className="truncate">
+                {lang === "bn" ? liveStatus.banglaTodayHoursDisplay : liveStatus.todayHoursDisplay}
+              </span>
+            </span>
+          )}
         </div>
       </div>
 
-      {/* Card Footer */}
-      <div className="mt-4 flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800/80 pt-3 text-xs">
-        <div className="flex items-center gap-1.5 text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
-          <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
-          <span>
-            {isEmergency
-              ? (lang === "bn" ? "২৪/৭ জরুরি সেবা" : "24/7 Emergency")
-              : business.confidenceScore === "HIGH"
-              ? (lang === "bn" ? "উচ্চ নির্ভরযোগ্য" : "High Confidence")
-              : (lang === "bn" ? "যাচাইকৃত তথ্য" : "Verified Data")}
-          </span>
-        </div>
+      {/* Clean Action Bar */}
+      <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center gap-2">
+        <a
+          href={`tel:${business.phone || "16263"}`}
+          className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl h-9 px-3 text-xs font-bold transition-colors ${
+            isEmergency
+              ? "bg-rose-600 hover:bg-rose-700 text-white"
+              : "bg-emerald-600 hover:bg-emerald-700 text-white"
+          }`}
+        >
+          <PhoneCall className="h-3.5 w-3.5" />
+          <span>{lang === "bn" ? "কল" : "Call"}</span>
+        </a>
+
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 h-9 px-3 text-xs font-semibold transition-colors"
+        >
+          <Map className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span>{lang === "bn" ? "ম্যাপ" : "Map"}</span>
+        </a>
+
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 h-9 w-9 transition-colors shrink-0"
+          title={lang === "bn" ? "হোয়াটসঅ্যাপে শেয়ার করুন" : "Share on WhatsApp"}
+        >
+          <MessageCircle className="h-4 w-4" />
+        </a>
 
         <Link
           href={`/business/${business.slug}`}
-          className="inline-flex items-center gap-1.5 font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 group-hover:translate-x-1 transition-transform"
+          className="inline-flex items-center justify-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-emerald-500/50 text-zinc-700 dark:text-zinc-200 hover:text-emerald-600 dark:hover:text-emerald-400 h-9 px-3 text-xs font-semibold transition-colors shrink-0"
         >
-          <span>{t.viewDetails}</span>
+          <span>{lang === "bn" ? "বিস্তারিত" : "Details"}</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
