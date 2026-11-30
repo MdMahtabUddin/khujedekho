@@ -48,7 +48,7 @@ export default function ForexRatesPage() {
   const fetchLiveRates = useCallback(async () => {
     setIsRefreshing(true);
     try {
-      const res = await fetch("/api/forex", { cache: "no-store" });
+      const res = await fetch(`/api/forex?t=${Date.now()}`, { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
         if (json.success) {
@@ -69,7 +69,7 @@ export default function ForexRatesPage() {
 
   useEffect(() => {
     fetchLiveRates();
-    const interval = setInterval(fetchLiveRates, 60 * 60 * 1000);
+    const interval = setInterval(fetchLiveRates, 5 * 60 * 1000);
     return () => clearInterval(interval);
   }, [fetchLiveRates]);
 
@@ -209,34 +209,37 @@ export default function ForexRatesPage() {
               </div>
             </div>
 
-            {/* Quick Hero Currency Ticker Highlight */}
+            {/* Live Quick Hero Currency Ticker Highlight */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
-              {[
-                { code: "USD", name: "ডলার", flag: "🇺🇸", rate: "১২৩.৫১", delta: "+৳০.৪৫", up: true },
-                { code: "SAR", name: "সৌদি রিয়াল", flag: "🇸🇦", rate: "৩২.৯২", delta: "+৳০.১৪", up: true },
-                { code: "AED", name: "দিরহাম", flag: "🇦🇪", rate: "৩৩.৬২", delta: "+৳০.১৩", up: true },
-                { code: "MYR", name: "রিঙ্গিত", flag: "🇲🇾", rate: "২৮.৮৫", delta: "+৳০.২২", up: true },
-                { code: "EUR", name: "ইউরো", flag: "🇪🇺", rate: "১৩৪.৪৮", delta: "-৳০.৬৪", up: false },
-                { code: "GBP", name: "পাউন্ড", flag: "🇬🇧", rate: "১৫৯.৫০", delta: "+৳০.৭৫", up: true },
-              ].map((item) => (
-                <div
-                  key={item.code}
-                  className="p-2.5 rounded-xl bg-black/20 border border-white/10 text-center space-y-0.5"
-                >
-                  <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-zinc-300">
-                    <span>{item.flag}</span>
-                    <span>{item.code}</span>
-                  </div>
-                  <div className="text-base font-black font-mono text-white">৳{item.rate}</div>
+              {["USD", "SAR", "AED", "MYR", "EUR", "GBP"].map((code) => {
+                const c = currencies.find((item) => item.code === code) || currencies[0];
+                if (!c) return null;
+                const isUp = c.trend === "up";
+                const isDown = c.trend === "down";
+                const deltaSign = isDown ? "-" : isUp ? "+" : "";
+                const deltaVal = toBnDigit((c.changeTk || 0).toFixed(2));
+                return (
                   <div
-                    className={`text-[10px] font-black ${
-                      item.up ? "text-emerald-400" : "text-rose-400"
-                    }`}
+                    key={c.code}
+                    className="p-2.5 rounded-xl bg-black/20 border border-white/10 text-center space-y-0.5"
                   >
-                    {item.delta}
+                    <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-zinc-300">
+                      <span>{c.flagEmoji}</span>
+                      <span>{c.code}</span>
+                    </div>
+                    <div className="text-base font-black font-mono text-white">
+                      ৳{toBnDigit((c.remittanceIncentiveRateTk || 0).toFixed(2))}
+                    </div>
+                    <div
+                      className={`text-[10px] font-black ${
+                        isDown ? "text-rose-400" : isUp ? "text-emerald-400" : "text-zinc-300"
+                      }`}
+                    >
+                      {isUp || isDown ? `${deltaSign}৳${deltaVal}` : "স্থিতিশীল"}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
