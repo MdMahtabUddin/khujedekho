@@ -145,7 +145,7 @@ export default function SentuAdminPage() {
   const [businessSearch, setBusinessSearch] = useState("");
   const [businessStatusFilter, setBusinessStatusFilter] = useState<"ALL" | "APPROVED" | "PENDING" | "REJECTED">("ALL");
   const [deviceLogSearch, setDeviceLogSearch] = useState("");
-  const [deviceLogFilter, setDeviceLogFilter] = useState<"ALL" | "Mobile" | "Desktop">("ALL");
+  const [deviceLogFilter, setDeviceLogFilter] = useState<"ALL" | "BD" | "HUMAN" | "BOT" | "Mobile" | "Desktop">("ALL");
 
   // Announcement state editor
   const [announcementText, setAnnouncementText] = useState(localSettings.announcementText || "");
@@ -1986,9 +1986,18 @@ export default function SentuAdminPage() {
                   const allDevs: any[] = va.deviceLogs || [];
                   const q = deviceLogSearch.trim().toLowerCase();
                   const filteredDevs = allDevs.filter((dev) => {
-                    if (deviceLogFilter !== "ALL" && dev.deviceType !== deviceLogFilter) return false;
+                    const locLower = (dev.location || "").toLowerCase();
+                    const isBd = locLower.includes(", bd") || locLower.includes("dhaka") || locLower.includes("bangladesh");
+                    const visitedPages = Object.keys(dev.pagesVisited || {});
+                    const isLikelyHuman = isBd || visitedPages.some((p) => p !== "/") || (dev.totalHits || 0) >= 3;
+
+                    if (deviceLogFilter === "BD" && !isBd) return false;
+                    if (deviceLogFilter === "HUMAN" && !isLikelyHuman) return false;
+                    if (deviceLogFilter === "BOT" && isLikelyHuman) return false;
+                    if ((deviceLogFilter === "Mobile" || deviceLogFilter === "Desktop") && dev.deviceType !== deviceLogFilter) return false;
+
                     if (!q) return true;
-                    const pagesStr = Object.keys(dev.pagesVisited || {}).join(" ").toLowerCase();
+                    const pagesStr = visitedPages.join(" ").toLowerCase();
                     return (
                       (dev.deviceId || "").toLowerCase().includes(q) ||
                       (dev.deviceName || "").toLowerCase().includes(q) ||
@@ -2028,9 +2037,12 @@ export default function SentuAdminPage() {
                             />
                           </div>
 
-                          <div className="inline-flex rounded-xl bg-zinc-100 dark:bg-zinc-800 p-0.5 border border-zinc-200 dark:border-zinc-700 text-[11px] font-bold">
+                          <div className="inline-flex flex-wrap rounded-xl bg-zinc-100 dark:bg-zinc-800 p-0.5 border border-zinc-200 dark:border-zinc-700 text-[11px] font-bold">
                             {[
                               { id: "ALL", label: "সব" },
+                              { id: "BD", label: "বাংলাদেশ (BD)" },
+                              { id: "HUMAN", label: "আসল ইউজার" },
+                              { id: "BOT", label: "বট/ক্রলার" },
                               { id: "Mobile", label: "মোবাইল" },
                               { id: "Desktop", label: "ডেস্কটপ" },
                             ].map((f) => (
