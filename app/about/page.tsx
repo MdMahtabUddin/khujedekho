@@ -4,7 +4,7 @@ import { Sparkles, Compass, Bus, ShoppingCart, Hospital, ShieldCheck, ArrowLeft,
 import { Logo } from "@/components/Logo";
 
 export const metadata: Metadata = {
-  title: "আমাদের সম্পর্কে (About Us) | KhujeDekho (খুঁজে দেখো)",
+  title: "আমাদের সম্পর্কে (About Us)",
   description:
     "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর রিয়েল-টাইম গণপরিবহন, বাজার দর ও নাগরিক সেবা ডিরেক্টরি সুপার-অ্যাপ। আমাদের লক্ষ্য ও ভিশন সম্পর্কে জানুন।",
   alternates: {

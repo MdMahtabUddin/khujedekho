@@ -2,41 +2,44 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ডলার ও বৈদেশিক মুদ্রার লাইভ বিনিময় হার ও কার্ব মার্কেট রেট | KhujeDekho",
+  title: "আজকের ডলার ও বৈদেশিক মুদ্রার লাইভ রেট, প্রবাসী রেমিট্যান্স (+২.৫% প্রণোদনা) ও কার্ব মার্কেট দর",
   description:
-    "বাংলাদেশ ব্যাংক ও মানি এক্সচেঞ্জ রেট অনুযায়ী মার্কিন ডলার (USD), ইউরো (EUR), সৌদি রিয়াল (SAR), ইউএই দিরহাম (AED), মালয়েশিয়ান রিঙ্গিত ও ব্রিটিশ পাউন্ডের অফিশিয়াল ও কার্ব মার্কেট লাইভ ক্রয়-বিক্রয় রেট।",
+    "বাংলাদেশ ব্যাংক ও মানি এক্সচেঞ্জ রেট অনুযায়ী মার্কিন ডলার (USD), ইউরো (EUR), সৌদি রিয়াল (SAR), ইউএই দিরহাম (AED), মালয়েশিয়ান রিঙ্গিত ও ব্রিটিশ পাউন্ডের অফিশিয়াল, ২.৫% রেমিট্যান্স প্রণোদনা ও কার্ব মার্কেট লাইভ রেট।",
   keywords: [
     "আজকের ডলারের দাম",
     "dollar rate in bangladesh today",
     "সৌদি রিয়াল আজকের রেট",
-    "saudi riyal rate in bd",
+    "saudi riyal rate in bd today",
+    "দুবাই দিরহাম রেট আজকের",
+    "মালয়েশিয়ান রিঙ্গিত আজকের রেট",
     "বাংলাদেশ ব্যাংক মানি এক্সচেঞ্জ রেট",
     "কার্ব মার্কেট ডলার রেট",
+    "প্রবাসী রেমিট্যান্স রেট আজকে",
     "ইউরো রেট বাংলাদেশ",
-    "আজকের টাকার মান",
+    "khujedekho forex",
   ],
   alternates: {
     canonical: "https://khujedekho.xyz/forex",
   },
   openGraph: {
-    title: "ডলার ও বৈদেশিক মুদ্রার লাইভ রেট | KhujeDekho",
-    description: "ডলার, রিয়াল, দিরহাম ও ইউরোর আজকের লাইভ কার্ব মার্কেট ও ব্যাংক রেট।",
+    title: "আজকের ডলার, রিয়াল, দিরহাম ও প্রবাসী রেমিট্যান্স লাইভ রেট | KhujeDekho",
+    description: "ডলার, রিয়াল, দিরহাম ও ইউরোর আজকের লাইভ ব্যাংক, রেমিট্যান্স প্রণোদনা ও খোলাবাজার রেট।",
     url: "https://khujedekho.xyz/forex",
     type: "website",
     images: [
       {
-        url: "/logo-app-icon.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
-        alt: "Bangladesh Forex & Currency Rates - KhujeDekho",
+        height: 630,
+        alt: "Bangladesh Forex & Remittance Rates - KhujeDekho",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ডলার ও বৈদেশিক মুদ্রার লাইভ রেট | KhujeDekho",
-    description: "আজকের ডলার ও রিয়ালের লাইভ ব্যাংক ও খোলাবাজার রেট।",
-    images: ["/logo-app-icon.jpg"],
+    title: "আজকের ডলার ও প্রবাসী রেমিট্যান্স লাইভ রেট | KhujeDekho",
+    description: "আজকের ডলার, রিয়াল ও দিরহামের লাইভ ব্যাংক ও খোলাবাজার রেট।",
+    images: ["/opengraph-image"],
   },
 };
 

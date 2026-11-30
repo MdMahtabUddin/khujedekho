@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "আজকের নামাজের সময়সূচি, সেহরি-ইফতার ও বাংলা ক্যালেন্ডার ২০২৬ | KhujeDekho",
+  title: "আজকের নামাজের সময়সূচি, সেহরি-ইফতার ও বাংলা ক্যালেন্ডার ২০২৬",
   description:
     "ঢাকা, চট্টগ্রাম, সিলেট, রাজশাহী, খুলনা, বরিশাল, রংপুর ও ময়মনসিংহ বিভাগের আজকের নামাজের সঠিক সময়সূচি (ফজর, যোহর, আসর, মাগরিব, এশা), লাইভ ওয়াক্ত কাউন্টডাউন, সেহরি ও ইফতারের সময় এবং বাংলা বঙ্গাব্দ দিনপঞ্জি।",
   keywords: [
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-app-icon.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
+        height: 630,
         alt: "KhujeDekho - আজকের নামাজের সময়সূচি",
       },
     ],

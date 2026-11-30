@@ -59,6 +59,8 @@ export function Footer() {
                 <li><Link href="/buses" className="hover:text-white transition-colors">বাস রুট ও ভাড়া</Link></li>
                 <li><Link href="/trains" className="hover:text-white transition-colors">আন্তঃনগর ট্রেন</Link></li>
                 <li><Link href="/launches" className="hover:text-white transition-colors">লঞ্চ ও নৌপরিবহন</Link></li>
+                <li><Link href="/flights" className="hover:text-white transition-colors">বিমান ফ্লাইট স্ট্যাটাস</Link></li>
+                <li><Link href="/tolls" className="hover:text-white transition-colors">সেতু ও এক্সপ্রেসওয়ে টোল</Link></li>
                 <li><Link href="/tourist-places" className="hover:text-white transition-colors">দর্শনীয় স্থান</Link></li>
               </ul>
             </div>
@@ -68,10 +70,12 @@ export function Footer() {
                 জরুরি ও বাজারদর
               </h4>
               <ul className="space-y-1.5">
-                <li><Link href="/emergency-helpline" className="hover:text-white transition-colors">জাতীয় হেল্পলাইন</Link></li>
-                <li><Link href="/hospitals" className="hover:text-white transition-colors">সরকারি হাসপাতাল</Link></li>
+                <li><Link href="/gold" className="hover:text-white transition-colors">আজকের স্বর্ণের দাম (BAJUS)</Link></li>
+                <li><Link href="/forex" className="hover:text-white transition-colors">ডলার ও রেমিট্যান্স রেট</Link></li>
                 <li><Link href="/bajaar" className="hover:text-white transition-colors">আজকের কাঁচাবাজার</Link></li>
-                <li><Link href="/gold" className="hover:text-white transition-colors">স্বর্ণের দাম (BAJUS)</Link></li>
+                <li><Link href="/tcb-trucks" className="hover:text-white transition-colors">টিসিবি ট্রাক সেল</Link></li>
+                <li><Link href="/hospitals" className="hover:text-white transition-colors">সরকারি হাসপাতাল ও ICU</Link></li>
+                <li><Link href="/blood" className="hover:text-white transition-colors">ব্লাড ব্যাংক ও রক্তদাতা</Link></li>
                 <li><Link href="/market-holidays" className="hover:text-white transition-colors">মার্কেট ছুটির দিন</Link></li>
               </ul>
             </div>
@@ -82,12 +86,12 @@ export function Footer() {
               </h4>
               <ul className="space-y-1.5">
                 <li><Link href="/gov-services-jobs" className="hover:text-white transition-colors">সরকারি চাকরি</Link></li>
-                <li><Link href="/gov-services-education" className="hover:text-white transition-colors">শিক্ষা ও ভর্তি</Link></li>
+                <li><Link href="/gov-services-passport" className="hover:text-white transition-colors">ই-পাসপোর্ট ও এনআইডি</Link></li>
+                <li><Link href="/gov-services-land_mutation" className="hover:text-white transition-colors">ভূমি ই-নামজারি ও খতিয়ান</Link></li>
                 <li><Link href="/electricity" className="hover:text-white transition-colors">বিদ্যুৎ ও লোডশেডিং</Link></li>
-                <li><Link href="/holidays" className="hover:text-white transition-colors">সরকারি ছুটির দিন</Link></li>
+                <li><Link href="/post-codes" className="hover:text-white transition-colors">৬৪ জেলার পোস্ট কোড</Link></li>
                 <li><Link href="/prayer-times" className="hover:text-white transition-colors">নামাজের সময়সূচি</Link></li>
                 <li><Link href="/app" className="hover:text-emerald-400 text-emerald-300 font-semibold transition-colors">মোবাইল অ্যাপ ইনস্টল</Link></li>
-                <li><Link href="/search" className="hover:text-white transition-colors">প্রতিষ্ঠান ডিরেক্টরি</Link></li>
               </ul>
             </div>
           </div>

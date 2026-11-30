@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "সরকারি চাকরির সার্কুলার, বিশ্ববিদ্যালয় ভর্তি, এসএসসি-এইচএসসি, আয়কর ও নাগরিক সেবা | KhujeDekho",
+  title: "সরকারি চাকরির সার্কুলার, বিশ্ববিদ্যালয় ভর্তি, এসএসসি-এইচএসসি, আয়কর ও নাগরিক সেবা",
   description:
     "সরকারি চাকরির নতুন সার্কুলার ও আবেদনের লাইভ ডেডলাইন ট্র্যাকিং, সকল পাবলিক বিশ্ববিদ্যালয় ভর্তি বিজ্ঞপ্তি (ঢাকা বিশ্ববিদ্যালয়, গুচ্ছ, মেডিকেল), এসএসসি ও এইচএসসি পরীক্ষার রুটিন ও ফলাফল, অনলাইন আয়কর রিটার্ন (e-Return) গাইডলাইন এবং জাতীয় নাগরিক সেবা নির্দেশিকা।",
   keywords: [
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-app-icon.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
+        height: 630,
         alt: "Bangladesh Citizen Services & Pulse Hub - KhujeDekho",
       },
     ],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "সরকারি চাকরি, শিক্ষা, টিকাদান ও শেয়ার বাজার | KhujeDekho",
     description: "নাগরিক সেবা, চাকরির ডেডলাইন, আয়কর ও শেয়ার বাজারের লাইভ নির্দেশিকা।",
-    images: ["/logo-app-icon.jpg"],
+    images: ["/opengraph-image"],
   },
 };
 

@@ -164,8 +164,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/forex`,
       lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.85,
+      changeFrequency: "hourly",
+      priority: 0.98,
     },
     {
       url: `${baseUrl}/airports`,
@@ -219,7 +219,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/gold`,
       lastModified: now,
       changeFrequency: "hourly",
-      priority: 0.96,
+      priority: 0.98,
     },
     {
       url: `${baseUrl}/fuel-cng`,

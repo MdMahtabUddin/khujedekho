@@ -48,9 +48,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "website",
       images: [
         {
-          url: "/logo-app-icon.jpg",
+          url: "/opengraph-image",
           width: 1200,
-          height: 1200,
+          height: 630,
           alt: `${nameBn} - KhujeDekho`,
         },
       ],
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       card: "summary_large_image",
       title: `${nameBn} | KhujeDekho`,
       description: `${desc} ঠিকানা: ${address}`,
-      images: ["/logo-app-icon.jpg"],
+      images: ["/opengraph-image"],
     },
   };
 }

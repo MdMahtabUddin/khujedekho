@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ঢাকা ওয়াসা পানি সরবরাহ ও তিতাস গ্যাস লাইভ পোর্টাল | KhujeDekho",
+  title: "ঢাকা ওয়াসা পানি সরবরাহ ও তিতাস গ্যাস লাইভ পোর্টাল",
   description:
     "ঢাকা ওয়াসা (DWASA) মোডস জোন ১-১০ পানি সরবরাহ পরিস্থিতি, পানির গাড়ি (Bowser) অনলাইন বুকিং ১৬১৬২, তিতাস গ্যাস লো-প্রেশার এলাকা মনিটর ও অভিযোগ হটলাইন ১৬৪৯৬ এবং বিইআরসি সরকারি এলপিজি সিলিন্ডার মূল্য তালিকা।",
   keywords: [
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-app-icon.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
+        height: 630,
         alt: "WASA Water & Titas Gas Live Portal - KhujeDekho",
       },
     ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ঢাকা ওয়াসা পানি ও তিতাস গ্যাস লাইভ ট্র্যাকার | KhujeDekho",
     description: "ওয়াসার পানির গাড়ি, অভিযোগ হটলাইন ও তিতাস গ্যাস লাইভ আপডেট।",
-    images: ["/logo-app-icon.jpg"],
+    images: ["/opengraph-image"],
   },
 };
 

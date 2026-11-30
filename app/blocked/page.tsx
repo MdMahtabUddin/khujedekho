@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Security Check | KhujeDekho",
+  title: "Security Check",
   robots: { index: false, follow: false },
 };
 

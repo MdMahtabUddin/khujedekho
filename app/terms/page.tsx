@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FileCheck2, AlertCircle, ArrowLeft, ShieldAlert, Scale, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "ব্যবহারের শর্তাবলী (Terms of Service) | KhujeDekho (খুঁজে দেখো)",
+  title: "ব্যবহারের শর্তাবলী (Terms of Service)",
   description:
     "KhujeDekho (খুঁজে দেখো) ব্যবহারের সাধারণ নিয়ম ও আইনি শর্তাবলী সম্পর্কে অবগত হোন।",
   alternates: {

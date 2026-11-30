@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "যোগাযোগ করুন (Contact Us) - KhujeDekho",
+  title: "যোগাযোগ করুন (Contact Us)",
   description:
     "KhujeDekho (খুঁজে দেখো) টিমের সাথে যোগাযোগ করুন। তথ্য সংশোধন, নতুন প্রতিষ্ঠান যুক্ত করা বা যেকোনো পরামর্শের জন্য মেসেজ পাঠান।",
   alternates: {

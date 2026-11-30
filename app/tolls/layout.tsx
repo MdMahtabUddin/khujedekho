@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "পদ্মা সেতু, ঢাকা এলিভেটেড এক্সপ্রেসওয়ে ও জাতীয় টোল প্লাজার লাইভ কিউ ও টোল চার্ট ২০২৬ | KhujeDekho",
+  title: "পদ্মা সেতু, ঢাকা এলিভেটেড এক্সপ্রেসওয়ে ও জাতীয় টোল প্লাজার লাইভ কিউ ও টোল চার্ট ২০২৬",
   description:
     "পদ্মা সেতু (মাওয়া ও জাজিরা প্লাজা), ঢাকা এলিভেটেড এক্সপ্রেসওয়ে র​্যাম্প, বঙ্গবন্ধু টানেল, যমুনা সেতু ও মেঘনা সেতুর লাইভ টোল কিউ, গাড়ির ক্যাটাগরিভিত্তিক অফিশিয়াল টোল ভাড়ার চার্ট এবং ফাস্ট্যাগ (FASTag/ETC) লেন নির্দেশিকা।",
   keywords: [
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-app-icon.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
+        height: 630,
         alt: "Bangladesh Bridge & Expressway Toll Rates - KhujeDekho",
       },
     ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "পদ্মা সেতু ও এক্সপ্রেসওয়ে টোল চার্ট | KhujeDekho",
     description: "জাতীয় সেতু ও এক্সপ্রেসওয়ের লাইভ টোল প্লাজা ও যানবাহনের ক্যাটাগরিভিত্তিক টোল রেট।",
-    images: ["/logo-app-icon.jpg"],
+    images: ["/opengraph-image"],
   },
 };
 

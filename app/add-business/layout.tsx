@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "আপনার দোকান বা প্রতিষ্ঠান যুক্ত করুন | KhujeDekho",
+  title: "আপনার দোকান বা প্রতিষ্ঠান যুক্ত করুন",
   description:
     "আপনার দোকান, ফার্মেসি, ক্লিনিক, রেস্টুরেন্ট বা জরুরি সেবাকে KhujeDekho ডিরেক্টরিতে সম্পূর্ণ বিনামূল্যে যুক্ত করুন। ক্রেতাদের কাছে সঠিক সময়ে আপনার সঠিক ঠিকানা পৌঁছে দিন।",
   keywords: [

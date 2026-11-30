@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ShieldCheck, Lock, Eye, FileText, ArrowLeft, Mail, Info } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "গোপনীয়তা নীতিমালা (Privacy Policy) | KhujeDekho (খুঁজে দেখো)",
+  title: "গোপনীয়তা নীতিমালা (Privacy Policy)",
   description:
     "KhujeDekho (খুঁজে দেখো) প্ল্যাটফর্মের গোপনীয়তা নীতিমালা, কুকিজ ও গুগল অ্যাডসেন্স ডেটা পলিসি সম্পর্কে বিস্তারিত জানুন।",
   alternates: {

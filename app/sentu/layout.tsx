@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Command Center | KhujeDekho",
+  title: "Admin Command Center",
   robots: { index: false, follow: false },
 };
 

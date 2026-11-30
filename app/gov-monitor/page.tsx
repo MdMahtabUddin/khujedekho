@@ -4,12 +4,6 @@ import Link from "next/link";
 import GovOfficialMonitorHub from "@/components/GovOfficialMonitorHub";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
-export const metadata = {
-  title: "সরকারি নোটিশ, নিয়োগ, গেজেট ও দরপত্র লাইভ মনিটর (২০ ক্যাটাগরি ও ১৮ সরকারি সোর্স) | খুঁজে দেখো",
-  description:
-    "গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ১৮টি প্রধান অফিসিয়াল পোর্টাল (bangladesh.gov.bd, alljobs.teletalk.com.bd, bpsc.gov.bd, dpe.gov.bd, dshe.gov.bd, eprocure.gov.bd, nbr.gov.bd ও গেজেট পোর্টাল) থেকে ২০টি ক্যাটাগরিতে রিয়েল-টাইম তথ্য মনিটরিং।",
-};
-
 export default function GovMonitorPage() {
   return (
     <main className="min-h-screen bg-zinc-50/70 dark:bg-zinc-950 py-6 sm:py-10 px-4 sm:px-6 lg:px-8">

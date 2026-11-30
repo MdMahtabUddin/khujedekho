@@ -1,19 +1,22 @@
-﻿import React, { Suspense } from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { GovServicesContent } from "@/components/GovServicesClient";
+import { buildGovServiceMetadata, buildGovServiceJsonLd } from "@/lib/govServicesSeo";
 
-export const metadata: Metadata = {
-  title: "আয়কর, ভ্যাট ও ইউটিলিটি বিল গাইড | KhujeDekho",
-  description: "অনলাইন আয়কর রিটার্ন, ই-টিআইএন ও বিদ্যুৎ-গ্যাস-পানি বিল পরিশোধের নিয়ম।",
-  alternates: {
-    canonical: "https://khujedekho.xyz/gov-services-tax_bills",
-  },
-};
+export const metadata: Metadata = buildGovServiceMetadata("tax_bills");
+
+const jsonLd = buildGovServiceJsonLd("tax_bills");
 
 export default function GovServicesTaxBillsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen p-8 text-center text-xs text-zinc-500">লোড হচ্ছে...</div>}>
-      <GovServicesContent initialTab="tax_bills" />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Suspense fallback={<div className="min-h-screen p-8 text-center text-xs text-zinc-500">লোড হচ্ছে...</div>}>
+        <GovServicesContent initialTab="tax_bills" />
+      </Suspense>
+    </>
   );
 }

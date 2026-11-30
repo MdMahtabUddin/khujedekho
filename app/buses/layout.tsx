@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ঢাকা লোকাল বাস রুট ও ভাড়া ফাইন্ডার, বাংলাদেশ এক্সপ্রেস বাস লাইভ শিডিউল ও টোল প্লাজা | KhujeDekho",
+  title: "ঢাকা লোকাল বাস রুট ও ভাড়া ফাইন্ডার, বাংলাদেশ এক্সপ্রেস বাস লাইভ শিডিউল ও টোল প্লাজা",
   description:
     "ঢাকা সিটির সব লোকাল বাসের রুট ও স্টপেজ, বিআরটিএ সরকারি ও হাফ পাস ভাড়া ক্যালকুলেটর। গ্রিন লাইন, হানিফ, সোহাগ, শ্যামলী, এনা সহ আন্তঃজেলা বাস ট্র্যাকিং, পদ্মা সেতু ও এক্সপ্রেসওয়ে টোল রাডার।",
   keywords: [
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-app-icon.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
+        height: 630,
         alt: "Bangladesh Buses & Tolls Hub - KhujeDekho",
       },
     ],
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "বাংলাদেশ এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও ঢাকা লোকাল বাস রুট ফাইন্ডার | KhujeDekho",
     description: "ঢাকা সিটি লোকাল বাস ও দূরপাল্লার শীর্ষ অপারেটরদের লাইভ ট্র্যাকিং, সময়সূচি ও ভাড়া চার্ট।",
-    images: ["/logo-app-icon.jpg"],
+    images: ["/opengraph-image"],
   },
 };
 

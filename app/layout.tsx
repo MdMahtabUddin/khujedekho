@@ -10,7 +10,6 @@ import { LocationProvider } from "@/components/LocationContext";
 import { SectionSettingsProvider } from "@/components/SectionSettingsContext";
 import { Navbar } from "@/components/Navbar";
 import { MobileNav } from "@/components/MobileNav";
-import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { PwaRegister } from "@/components/PwaRegister";
@@ -28,11 +27,12 @@ const geistMono = { variable: "font-mono" };
 export const metadata: Metadata = {
   metadataBase: new URL("https://khujedekho.xyz"),
   title: {
-    default: "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ বাস রুট, মেট্রো, ট্রেন, কাঁচাবাজার ও নাগরিক সেবা",
+    default:
+      "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ ট্রানজিট, স্বর্ণের দাম, বৈদেশিক মুদ্রা, হাসপাতাল ও নাগরিক সেবা",
     template: "%s | KhujeDekho (খুঁজে দেখো)",
   },
   description:
-    "KhujeDekho (খুঁজে দেখো) — সঠিক সময়ে সঠিক ঠিকানায়। ঢাকা সিটি ও আন্তঃজেলা বাস রুট ও লাইভ ভাড়া, মেট্রোরেল (MRT-6) সময়সূচী, বাংলাদেশ রেলওয়ে ট্রেনের টিকিট ও শিডিউল, সদরঘাট লঞ্চ ও কেবিন ভাড়া, ফেরিঘাট লাইভ কিউ, কারওয়ান বাজার কাঁচাবাজার দরদাম, সরকারি চাকরির সার্কুলার, বিশ্ববিদ্যালয় ভর্তি, টিসিবি ট্রাক সেল এবং জরুরি নাগরিক সেবার ১ নম্বর সুপার-অ্যাপ।",
+    "KhujeDekho (খুঁজে দেখো) — সঠিক সময়ে সঠিক ঠিকানায়। ঢাকা বাস রুট ও ভাড়া, মেট্রোরেল (MRT-6), ট্রেন শিডিউল, সদরঘাট লঞ্চ, বাজুস আজকের স্বর্ণের দাম, প্রবাসী রেমিট্যান্স ও ডলার রেট, জরুরি হাসপাতাল ও ব্লাড ব্যাংক, কাঁচাবাজার দরদাম, লোডশেডিং, সরকারি চাকরি ও নাগরিক সেবার ১ নম্বর সুপার-অ্যাপ।",
   keywords: [
     "khujedekho",
     "khujdedekho",
@@ -49,86 +49,38 @@ export const metadata: Metadata = {
     "khujedekho bangladesh",
     "khujedekho official",
     "khujedekho app",
-    "kholaache",
     "সঠিক সময়ে সঠিক ঠিকানায়",
-    "পাবলিক বিশ্ববিদ্যালয় ভর্তি ২০২৬",
-    "বিশ্ববিদ্যালয় ভর্তি সার্কুলার ২০২৬",
-    "জিএসটি গুচ্ছ ভর্তি ২০২৬",
-    "মেডিকেল ভর্তি ২০২৬ dgme",
-    "সরকারি চাকরির সার্কুলার ২০২৬",
-    "আজকের সরকারি চাকরি নিয়োগ বিজ্ঞপ্তি",
-    "বিসিএস প্রিলিমিনারি সার্কুলার",
-    "প্রাইমারি শিক্ষক নিয়োগ বিজ্ঞপ্তি",
-    "টিসিবি ট্রাক সেল আজকের লোকেশন",
-    "টিসিবি ফ্যামিলি কার্ড পণ্যের দাম",
-    "TCB truck sale location dhaka",
-    "বাংলাদেশ পোস্ট কোড ডিরেক্টরি",
-    "ঢাকা পোস্ট কোড তালিকা",
-    "৬৪ জেলার থানা পোস্ট কোড",
-    "ঢাকা বাস রুট",
-    "ঢাকা লোকাল বাসের রুট ও স্টপেজ",
-    "ঢাকা বাসের লাইভ ট্র্যাকিং",
-    "ঢাকা বাসের সরকারি ভাড়া চার্ট",
-    "শিক্ষার্থী হাফ পাস বাস ঢাকা",
-    "ঢাকা চাকা বাস রুট ও ভাড়া",
-    "গুলশান চাকা এসি বাস",
-    "হাতিরঝিল চক্রাকার বাস কাউন্টার",
-    "Dhaka bus route map live",
-    "BRTA bus fare chart dhaka",
-    "ঢাকা মেট্রোরেল সময়সূচী ও ভাড়া",
-    "এমআরটি লাইন ৬ স্টেশন লিস্ট",
-    "মেট্রোরেল পিক অফ-পিক সময়",
-    "Dhaka metro rail MRT 6 schedule",
-    "মেট্রোরেল টিকিট কাটার নিয়ম র‍্যাপিড পাস",
-    "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ২০২৬",
-    "Bangladesh railway train schedule live",
-    "অনলাইন ট্রেন টিকিট সহজ",
-    "ট্রেন ট্র্যাকিং লাইভ লোকেশন",
-    "ঢাকা থেকে চট্টগ্রাম ট্রেন টিকিট",
-    "সদরঘাট লঞ্চ সময়সূচী",
-    "Sadarghat launch schedule live",
-    "সেন্টমার্টিন লঞ্চ টিকিট ও ভাড়া ২০২৬",
-    "সুন্দরবন ক্রুজ প্যাকেজ ও টিকিট",
-    "মনপুরা লঞ্চ সময় ও কেবিন ভাড়া",
-    "বিআইডব্লিউটিসি ফেরিঘাট লাইভ কিউ রাডার",
-    "কারওয়ান বাজার ও শ্যামবাজার আজকের কাঁচাবাজার দরদাম",
-    "আজকের বাজার দর ঢাকা",
-    "আলু পেঁয়াজ ডিম ব্রয়লার মুরগি আজকের দাম",
-    "আজকের স্বর্ণের দাম bajus",
-    "স্বর্ণের দাম কত আজকে",
-    "ডলার রেট বাংলাদেশ ব্যাংক ২০২৬",
+    "আজকের স্বর্ণের দাম",
+    "bajus gold price today",
+    "২২ ক্যারেট স্বর্ণের দাম কত আজকে",
+    "আজকের ডলারের রেট",
     "প্রবাসী রেমিট্যান্স রেট আজকের",
-    "জরুরি হাসপাতাল ঢাকা",
-    "Emergency hospital helpline 999",
-    "২৪ ঘণ্টা ফার্মেসি ঢাকা",
-    "জরুরি অ্যাম্বুলেন্স সার্ভিস",
-    "ব্লাড ব্যাংক ঢাকা রক্তদাতা",
-    "লাইভ লোডশেডিং ঢাকা",
-    "Dhaka live loadshedding schedule",
-    "ডেসকো ডিপিডিসি বিদ্যুৎ বিভ্রাট",
-    "ঢাকা ওয়াসা পানির বিল পেমেন্ট",
-    "তিতাস গ্যাস প্রিপেইড কার্ড রিচার্জ",
-    "পল্লী বিদ্যুৎ প্রিপেইড মিটার রিচার্জ ও বিল",
+    "ঢাকা বাস রুট ও ভাড়া",
+    "ঢাকা মেট্রোরেল সময়সূচী ও ভাড়া",
+    "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল",
+    "সদরঘাট লঞ্চ সময়সূচী",
+    "আজকের কাঁচাবাজার দরদাম",
+    "টিসিবি ট্রাক সেল আজকের লোকেশন",
+    "সরকারি চাকরির সার্কুলার ২০২৬",
+    "বিশ্ববিদ্যালয় ভর্তি সার্কুলার ২০২৬",
+    "ই-পাসপোর্ট আবেদন ও ফি",
+    "এনআইডি ও স্মার্ট কার্ড সেবা",
+    "ভূমি ই-নামজারি ও খতিয়ান",
+    "বিআরটিএ ড্রাইভিং লাইসেন্স গাইড",
+    "জরুরি হাসপাতাল ও অ্যাম্বুলেন্স ঢাকা",
+    "ব্লাড ব্যাংক ও রক্তদাতা ডিরেক্টরি",
+    "লাইভ লোডশেডিং ও বিদ্যুৎ বিল",
     "ঢাকার মার্কেট ছুটির তালিকা",
-    "Dhaka market off day list",
-    "আজ কি মার্কেট বন্ধ",
-    "দোকান খোলার সময়",
-    "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে টোল",
-    "পদ্মা সেতু টোল চার্ট ২০২৬",
-    "বিআরটিএ ড্রাইভিং লাইসেন্স ফি ও নিয়ম",
-    "অনলাইন জিডি করার নিয়ম পুলিশ",
-    "পাসপোর্ট অফিস ই-পাসপোর্ট আবেদন নির্দেশিকা",
-    "নামাজের সময়সূচি ২০২৬ ঢাকা",
-    "আজকের নামাজের সময়",
-    "বাংলা ক্যালেন্ডার ১৪৩১ ১৪৩২",
+    "বাংলাদেশ ৬৪ জেলার পোস্ট কোড",
+    "আজকের নামাজের সময়সূচি ঢাকা",
     "সরকারি ছুটির তালিকা ২০২৬",
   ],
-  authors: [{ name: "KhujeDekho Team", url: "https://khujedekho.xyz" }],
+  authors: [{ name: "KhujeDekho", url: "https://khujedekho.xyz" }],
   creator: "KhujeDekho",
   publisher: "KhujeDekho",
   applicationName: "KhujeDekho",
-  category: "Civic Transit & Local Discovery",
-  classification: "Public Transit, Utilities & Emergency Civic Services",
+  category: "Civic Transit, Finance & Public Services",
+  classification: "Public Transit, Gold & Forex Rates, Utilities & Emergency Civic Services",
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -142,13 +94,9 @@ export const metadata: Metadata = {
     ],
     shortcut: "/logo-icon.svg",
   },
+  // Self-referencing canonical per route automatically resolved against metadataBase
   alternates: {
-    canonical: "https://khujedekho.xyz",
-    languages: {
-      "bn-BD": "https://khujedekho.xyz",
-      "en-US": "https://khujedekho.xyz",
-      "x-default": "https://khujedekho.xyz",
-    },
+    canonical: "./",
   },
   robots: {
     index: true,
@@ -175,22 +123,25 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "googlef72a5cfacf6143ad",
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
   },
   openGraph: {
-    title: "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ ট্রানজিট ও নাগরিক সেবা",
+    title: "KhujeDekho (খুঁজে দেখো) - বাংলাদেশের ১ নম্বর লাইভ ট্রানজিট, বাজারদর ও নাগরিক সেবা",
     description:
-      "খুঁজে দেখো (KhujeDekho) — লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল, কাঁচাবাজার ও মার্কেট ছুটির তালিকা — সঠিক সময়ে সঠিক ঠিকানায়।",
+      "খুঁজে দেখো (KhujeDekho) — বাস রুট, মেট্রোরেল, ট্রেন, বাজুস স্বর্ণের দাম, রেমিট্যান্স রেট, জরুরি হাসপাতাল, কাঁচাবাজার ও সরকারি সেবা এক ঠিকানায়।",
     url: "https://khujedekho.xyz",
-    siteName: "KhujeDekho",
+    siteName: "KhujeDekho (খুঁজে দেখো)",
     locale: "bn_BD",
     alternateLocale: ["en_US"],
     type: "website",
     images: [
       {
-        url: "/logo-app-icon.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
-        alt: "KhujeDekho - খুঁজে দেখো",
+        height: 630,
+        alt: "KhujeDekho (খুঁজে দেখো) - Bangladesh Live Civic & Utility Super-App",
       },
     ],
   },
@@ -198,8 +149,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KhujeDekho (খুঁজে দেখো) - সঠিক সময়ে সঠিক ঠিকানায়",
     description:
-      "খুঁজে দেখো (KhujeDekho) — লাইভ বাস রুট, মেট্রো, ট্রেন, জরুরি হাসপাতাল ও কাঁচাবাজার দরদাম।",
-    images: ["/logo-app-icon.jpg"],
+      "খুঁজে দেখো (KhujeDekho) — বাস রুট, মেট্রোরেল, ট্রেন, বাজুস স্বর্ণের দাম, ডলার রেট, হাসপাতাল ও সরকারি সেবা।",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -219,195 +170,121 @@ const jsonLdWebSite = {
     {
       "@type": "WebSite",
       "@id": "https://khujedekho.xyz/#website",
-      "url": "https://khujedekho.xyz/",
-      "name": "KhujeDekho",
-      "alternateName": [
+      url: "https://khujedekho.xyz/",
+      name: "KhujeDekho (খুঁজে দেখো)",
+      alternateName: [
+        "KhujeDekho",
         "খুঁজে দেখো",
-        "khujedekho",
-        "khujdedekho",
+        "khujedekho.xyz",
+        "Khuje Dekho",
         "khuje dekho",
+        "khujdedekho",
         "khuze dekho",
         "খুজে দেখো",
-        "খুজেদেখো",
         "খুঁজেদেখো",
-        "Khuje Dekho Bangladesh",
+        "খুজেদেখো",
+        "KhujeDekho Bangladesh",
         "KhujeDekho BD",
-        "khujedekho.xyz"
       ],
-      "description": "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর সঠিক সময়ে সঠিক ঠিকানায় গণপরিবহন, জরুরি সেবা, পাইকারি বাজার ও নাগরিক ইউটিলিটি ডিরেক্টরি সুপার-অ্যাপ।",
-      "inLanguage": ["bn-BD", "en-US"],
-      "publisher": {
-        "@id": "https://khujedekho.xyz/#organization"
+      description:
+        "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের গণপরিবহন, বাজুস স্বর্ণের দাম, বৈদেশিক মুদ্রা, জরুরি স্বাস্থ্যসেবা, কাঁচাবাজার ও সরকারি নাগরিক সেবার সমন্বিত ডিজিটাল প্ল্যাটফর্ম।",
+      inLanguage: ["bn-BD", "en-US"],
+      publisher: {
+        "@id": "https://khujedekho.xyz/#organization",
       },
-      "potentialAction": {
+      potentialAction: {
         "@type": "SearchAction",
-        "target": {
+        target: {
           "@type": "EntryPoint",
-          "urlTemplate": "https://khujedekho.xyz/search?q={search_term_string}"
+          urlTemplate: "https://khujedekho.xyz/search?q={search_term_string}",
         },
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://khujedekho.xyz/#webapp",
-      "name": "KhujeDekho - খুঁজে দেখো (সুপার অ্যাপ)",
-      "url": "https://khujedekho.xyz/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All (Android, iOS, Windows, macOS, Linux)",
-      "browserRequirements": "Requires JavaScript. Requires HTML5.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "BDT"
+        "query-input": "required name=search_term_string",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "2450",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "featureList": [
-        "ঢাকা সিটি লোকাল বাস ও আন্তঃজেলা বাস রুট এবং বিআরটিএ সরকারি ও শিক্ষার্থী হাফ পাস ভাড়া চার্ট",
-        "ঢাকা মেট্রোরেল (MRT Line-6) লাইভ ট্র্যাকার, স্টেশন কাউন্টডাউন ও ভাড়া ক্যালকুলেটর",
-        "বাংলাদেশ রেলওয়ে আন্তঃনগর ট্রেন শিডিউল, টিকিট প্রাপ্যতা ও লাইভ ট্র্যাকিং",
-        "সদরঘাট লঞ্চ শিডিউল, সেন্টমার্টিন শিপ, সুন্দরবন ক্রুজ ও বিআইডব্লিউটিসি ফেরিঘাট লাইভ কিউ",
-        "কারওয়ান বাজার ও শ্যামবাজারের প্রতিদিনের তাজা পাইকারি ও খুচরা কাঁচাবাজার দরদাম",
-        "চলমান সরকারি চাকরির সার্কুলার ও মন্ত্রণালয় নিয়োগ বিজ্ঞপ্তি",
-        "সকল পাবলিক বিশ্ববিদ্যালয় ভর্তি বিজ্ঞপ্তি, জিএসটি গুচ্ছ ও মেডিকেল ভর্তি তথ্য",
-        "টিসিবির ভর্তুকি মূল্যের ভ্রাম্যমাণ ট্রাকের আজকের পয়েন্ট ও পণ্য মূল্য তালিকা",
-        "বাংলাদেশ ৬৪ জেলার পোস্ট কোড ও থানা ডিরেক্টরি",
-        "জরুরি সরকারি ও বেসরকারি হাসপাতাল, আইসিইউ বেড এবং ২৪/৭ অ্যাম্বুলেন্স হটলাইন",
-        "বাজুস স্বর্ণের দাম এবং রিয়েল-টাইম প্রবাসী রেমিট্যান্স ও বৈদেশিক মুদ্রা দর",
-        "৫ ওয়াক্ত লাইভ নামাজের সময়সূচি, পরবর্তী ওয়াক্তের কাউন্টডাউন ও বঙ্গাব্দ দিনপঞ্জি"
-      ]
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://khujedekho.xyz/#sitenavigation",
-      "name": "KhujeDekho মূল নাগরিক ট্রানজিট ও সেবা নেভিগেশন",
-      "itemListElement": [
-        {
-          "@type": "SiteNavigationElement",
-          "position": 1,
-          "name": "ঢাকা লোকাল ও আন্তঃজেলা বাস রুট",
-          "url": "https://khujedekho.xyz/buses"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 2,
-          "name": "ঢাকা মেট্রোরেল লাইভ ট্র্যাকার",
-          "url": "https://khujedekho.xyz/metro"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 3,
-          "name": "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল",
-          "url": "https://khujedekho.xyz/trains"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 4,
-          "name": "লঞ্চ শিডিউল ও ফেরিঘাট লাইভ কিউ",
-          "url": "https://khujedekho.xyz/launches"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 5,
-          "name": "কারওয়ান বাজার লাইভ কাঁচাবাজার দরদাম",
-          "url": "https://khujedekho.xyz/bajaar"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 6,
-          "name": "টিসিবি ট্রাক সেল আজকের লোকেশন",
-          "url": "https://khujedekho.xyz/tcb-trucks"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 7,
-          "name": "সরকারি চাকরি ও বিশ্ববিদ্যালয় ভর্তি",
-          "url": "https://khujedekho.xyz/gov-services-jobs"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 8,
-          "name": "বাংলাদেশ ৬৪ জেলার পোস্ট কোড",
-          "url": "https://khujedekho.xyz/post-codes"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 9,
-          "name": "জরুরি হাসপাতাল ও অ্যাম্বুলেন্স",
-          "url": "https://khujedekho.xyz/hospitals"
-        }
-      ]
     },
     {
       "@type": "Organization",
       "@id": "https://khujedekho.xyz/#organization",
-      "name": "KhujeDekho",
-      "legalName": "KhujeDekho",
-      "alternateName": [
+      name: "KhujeDekho",
+      legalName: "KhujeDekho",
+      alternateName: [
         "খুঁজে দেখো",
-        "khujedekho",
-        "khujdedekho",
-        "khuje dekho",
-        "khuze dekho",
-        "খুজে দেখো",
-        "খুজেদেখো",
+        "Khuje Dekho",
+        "khujedekho.xyz",
         "খুঁজেদেখো",
-        "khujedekho.xyz"
       ],
-      "url": "https://khujedekho.xyz/",
-      "logo": "https://khujedekho.xyz/logo-app-icon.jpg",
-      "image": "https://khujedekho.xyz/logo-app-icon.jpg",
-      "description": "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর গণপরিবহন, জরুরি সেবা, পাইকারি বাজার ও নাগরিক ইউটিলিটি ডিরেক্টরি সুপার-অ্যাপ।",
-      "sameAs": [
-        "https://khujedekho.xyz"
+      url: "https://khujedekho.xyz/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://khujedekho.xyz/logo-app-icon.jpg",
+        width: 512,
+        height: 512,
+      },
+      image: "https://khujedekho.xyz/opengraph-image",
+      description:
+        "বাংলাদেশের গণপরিবহন রুট, স্বর্ণ ও মুদ্রার লাইভ বাজারদর, জরুরি হাসপাতাল ও নাগরিক সেবার উন্মুক্ত তথ্য ডিরেক্টরি।",
+      areaServed: {
+        "@type": "Country",
+        name: "Bangladesh",
+      },
+      knowsAbout: [
+        "BAJUS Gold & Silver Price in Bangladesh",
+        "Bangladesh Foreign Exchange & Remittance Rates",
+        "Dhaka Metro Rail MRT-6 Schedule & Fare",
+        "Dhaka Bus Routes & BRTA Fare Chart",
+        "Bangladesh Railway Intercity Train Schedule",
+        "BIWTA Launch & Ferry Terminal Schedule",
+        "Emergency Hospitals, ICU & Blood Banks in Bangladesh",
+        "DESCO, DPDC & Polli Bidyut Load Shedding & Electricity Bill",
+        "Bangladesh Government Services, e-Passport, NID & Land Mutation",
       ],
-      "contactPoint": {
+      contactPoint: {
         "@type": "ContactPoint",
-        "email": "admin@khujedekho.xyz",
-        "contactType": "customer support",
-        "areaServed": "BD",
-        "availableLanguage": ["Bengali", "English"],
+        email: "admin@khujedekho.xyz",
+        contactType: "customer support",
+        areaServed: "BD",
+        availableLanguage: ["Bengali", "English"],
       },
     },
     {
-      "@type": "LocalBusiness",
-      "@id": "https://khujedekho.xyz/#localbusiness",
-      "name": "KhujeDekho (খুঁজে দেখো) - বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক ডিরেক্টরি",
-      "url": "https://khujedekho.xyz/",
-      "email": "admin@khujedekho.xyz",
-      "priceRange": "Free",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Dhaka",
-        "addressCountry": "BD"
+      "@type": "WebApplication",
+      "@id": "https://khujedekho.xyz/#webapp",
+      name: "KhujeDekho (খুঁজে দেখো)",
+      url: "https://khujedekho.xyz/",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Android, iOS, Windows, macOS, Linux",
+      inLanguage: ["bn-BD", "en-US"],
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "BDT",
       },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 23.8103,
-        "longitude": 90.4125
+      publisher: {
+        "@id": "https://khujedekho.xyz/#organization",
       },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday"
-          ],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://khujedekho.xyz/#sitenavigation",
+      name: "KhujeDekho প্রধান নাগরিক সেবা নেভিগেশন",
+      itemListElement: [
+        { "@type": "SiteNavigationElement", position: 1, name: "আজকের স্বর্ণের দাম (BAJUS)", url: "https://khujedekho.xyz/gold" },
+        { "@type": "SiteNavigationElement", position: 2, name: "ডলার ও রেমিট্যান্স রেট", url: "https://khujedekho.xyz/forex" },
+        { "@type": "SiteNavigationElement", position: 3, name: "ঢাকা ও আন্তঃজেলা বাস রুট", url: "https://khujedekho.xyz/buses" },
+        { "@type": "SiteNavigationElement", position: 4, name: "মেট্রোরেল MRT-6 সময়সূচি", url: "https://khujedekho.xyz/metro" },
+        { "@type": "SiteNavigationElement", position: 5, name: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল", url: "https://khujedekho.xyz/trains" },
+        { "@type": "SiteNavigationElement", position: 6, name: "সদরঘাট লঞ্চ ও নৌপরিবহন", url: "https://khujedekho.xyz/launches" },
+        { "@type": "SiteNavigationElement", position: 7, name: "জরুরি হাসপাতাল ও আইসিইউ", url: "https://khujedekho.xyz/hospitals" },
+        { "@type": "SiteNavigationElement", position: 8, name: "ব্লাড ব্যাংক ও রক্তদাতা", url: "https://khujedekho.xyz/blood" },
+        { "@type": "SiteNavigationElement", position: 9, name: "বিদ্যুৎ ও লাইভ লোডশেডিং", url: "https://khujedekho.xyz/electricity" },
+        { "@type": "SiteNavigationElement", position: 10, name: "আজকের কাঁচাবাজার দরদাম", url: "https://khujedekho.xyz/bajaar" },
+        { "@type": "SiteNavigationElement", position: 11, name: "সরকারি চাকরি সার্কুলার", url: "https://khujedekho.xyz/gov-services-jobs" },
+        { "@type": "SiteNavigationElement", position: 12, name: "ই-পাসপোর্ট ও এনআইডি সেবা", url: "https://khujedekho.xyz/gov-services-passport" },
+        { "@type": "SiteNavigationElement", position: 13, name: "মার্কেট সাপ্তাহিক ছুটির দিন", url: "https://khujedekho.xyz/market-holidays" },
+        { "@type": "SiteNavigationElement", position: 14, name: "নামাজের সময়সূচি", url: "https://khujedekho.xyz/prayer-times" },
+        { "@type": "SiteNavigationElement", position: 15, name: "৬৪ জেলার পোস্ট কোড", url: "https://khujedekho.xyz/post-codes" },
+        { "@type": "SiteNavigationElement", position: 16, name: "প্রতিষ্ঠান ও দোকান সার্চ", url: "https://khujedekho.xyz/search" },
+      ],
     },
   ],
 };
@@ -418,27 +295,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`}>
+    <html
+      lang="bn"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden w-full`}
+    >
       <head>
-        <meta name="google-site-verification" content="googlef72a5cfacf6143ad" />
         <meta name="geo.region" content="BD" />
         <meta name="geo.placename" content="Dhaka, Bangladesh" />
         <meta name="geo.position" content="23.8103;90.4125" />
         <meta name="ICBM" content="23.8103, 90.4125" />
-        <meta name="revisit-after" content="1 days" />
         <meta name="rating" content="general" />
-        <meta name="target" content="all" />
-        <meta name="audience" content="all" />
         <meta name="coverage" content="Bangladesh" />
         <meta name="distribution" content="Global" />
-        <meta name="HandheldFriendly" content="True" />
-        <meta name="MobileOptimized" content="320" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://khujedekho.xyz" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/logo-icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/logo-app-icon.jpg" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("kholaache_theme")||"light";var isDark=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;if(isDark){r.classList.add("dark");r.classList.remove("light");r.style.colorScheme="dark";}else{r.classList.remove("dark");r.classList.add("light");r.style.colorScheme="light";}}catch(e){}})();`,
@@ -453,28 +325,28 @@ export default function RootLayout({
         <GoogleAnalytics />
         <PwaRegister />
         <ThemeAndLayoutProvider>
-        <LanguageProvider>
-          <CivicThemeProvider>
-          <AuthProvider>
-            <LocationProvider>
-              <SectionSettingsProvider>
-              <PwaInstallPrompt />
-              <Navbar />
-              <LayoutPreferencesModal />
-              <main className="flex-1 pb-20 md:pb-12">{children}</main>
-              <MaintenanceWarningModal />
-              <VisitorAndSectionGuard />
-              <BondhuChatbot />
-              <FloatingSponsorCard />
-              <MobileNav />
-                            <Analytics />
-            </SectionSettingsProvider>
-            </LocationProvider>
+          <LanguageProvider>
+            <CivicThemeProvider>
+              <AuthProvider>
+                <LocationProvider>
+                  <SectionSettingsProvider>
+                    <PwaInstallPrompt />
+                    <Navbar />
+                    <LayoutPreferencesModal />
+                    <main className="flex-1 pb-20 md:pb-12">{children}</main>
+                    <MaintenanceWarningModal />
+                    <VisitorAndSectionGuard />
+                    <BondhuChatbot />
+                    <FloatingSponsorCard />
+                    <MobileNav />
+                    <Analytics />
+                  </SectionSettingsProvider>
+                </LocationProvider>
 
-            <Footer />
-          </AuthProvider>
-          </CivicThemeProvider>
-        </LanguageProvider>
+                <Footer />
+              </AuthProvider>
+            </CivicThemeProvider>
+          </LanguageProvider>
         </ThemeAndLayoutProvider>
       </body>
     </html>

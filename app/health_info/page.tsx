@@ -1,17 +1,7 @@
 ﻿import React from "react";
 import Link from "next/link";
-import type { Metadata } from "next";
 import UnifiedHealthHub from "@/components/UnifiedHealthHub";
 import { ArrowLeft } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "জরুরি স্বাস্থ্য ২৪/৭, DGHS, সরকারি হাসপাতাল ও টিকা গাইড | KhujeDekho",
-  description:
-    "স্বাস্থ্য অধিদপ্তর (DGHS) লাইভ সিস্টেমস, ৫৯+ সরকারি মেডিকেল কলেজ ও জেলা হাসপাতাল, ওপিডি কাউন্টার, অ্যাম্বুলেন্স, মেডিকেল টেস্ট ফি, বেড-আইসিইউ চার্জ ও ইপিআই টিকাদান তথ্য।",
-  alternates: {
-    canonical: "https://khujedekho.xyz/health_info",
-  },
-};
 
 export default function HealthInfoPage() {
   return (

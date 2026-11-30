@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "বাংলাদেশ সেন্ট্রাল লাইভ ট্রানজিট ও ট্রাফিক রাডার | KhujeDekho",
+  title: "বাংলাদেশ সেন্ট্রাল লাইভ ট্রানজিট ও ট্রাফিক রাডার",
   description:
     "মেট্রোরেল, আন্তঃনগর ট্রেন, দূরপাল্লার বাস, সদরঘাট লঞ্চ, জরুরি অ্যাম্বুলেন্স বহর, সিএনজি পাম্প রেশনিং এবং এক্সপ্রেসওয়ে টোল প্লাজার একীভূত রিয়েল-টাইম মনিটর ও লাইভ ট্র্যাকিং রাডার।",
   keywords: [
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-app-icon.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
+        height: 630,
         alt: "Central Live Transit Radar - KhujeDekho",
       },
     ],
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "বাংলাদেশ লাইভ ট্রানজিট ও নাগরিক রাডার | KhujeDekho",
     description: "সব বাহন ও নাগরিক সেবার কেন্দ্রীয় রিয়েল-টাইম লাইভ মনিটর।",
-    images: ["/logo-app-icon.jpg"],
+    images: ["/opengraph-image"],
   },
 };
 
