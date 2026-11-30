@@ -4,7 +4,7 @@ import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { BAJUS_GOLD_SILVER_RATES, BHORI_IN_GRAMS, BajusMetalRate } from "@/lib/forexRatesData";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export interface LiveCurrencyRate {
   code: string;
@@ -244,55 +244,152 @@ export async function GET() {
     };
   });
 
-  // 4. BAJUS Official Gold & Silver Rates (Live fetched from bajus.org/gold-price with resilient fallback)
-  let isLiveBajus = false;
-  const liveBajusGramMap: Record<string, number> = {};
-  try {
-    const bajusRes = await fetch("https://www.bajus.org/gold-price", {
-      cache: "no-store",
-      signal: AbortSignal.timeout(6000),
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
-      },
-    });
-    if (bajusRes.ok) {
-      const html = await bajusRes.text();
-      const rowRegex = /<tr[\s\S]*?<\/tr>/gi;
-      let match: RegExpExecArray | null;
-      while ((match = rowRegex.exec(html)) !== null) {
-        const cleanRow = match[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-        const priceMatch = cleanRow.match(/([\d,]+)\s*BDT\/GRAM/i);
-        if (!priceMatch) continue;
-        const gramPrice = Number(priceMatch[1].replace(/,/g, ""));
-        if (!Number.isFinite(gramPrice) || gramPrice <= 0) continue;
+  // 4. BAJUS Official Gold & Silver Rates (Parallel multi-source live scrape + Upstash Redis history)
+  const CLOUD_GOLD_KEY = "khujedekho:bajus_gold:v1";
 
-        const upper = cleanRow.toUpperCase();
-        if (upper.includes("22 KARAT") && upper.includes("GOLD")) liveBajusGramMap["gold-22k"] = gramPrice;
-        else if (upper.includes("21 KARAT") && upper.includes("GOLD")) liveBajusGramMap["gold-21k"] = gramPrice;
-        else if (upper.includes("18 KARAT") && upper.includes("GOLD")) liveBajusGramMap["gold-18k"] = gramPrice;
-        else if (upper.includes("TRADITIONAL") && upper.includes("GOLD")) liveBajusGramMap["gold-traditional"] = gramPrice;
-        else if (upper.includes("22 KARAT") && upper.includes("SILVER")) liveBajusGramMap["silver-22k"] = gramPrice;
-        else if (upper.includes("21 KARAT") && upper.includes("SILVER")) liveBajusGramMap["silver-21k"] = gramPrice;
-        else if (upper.includes("18 KARAT") && upper.includes("SILVER")) liveBajusGramMap["silver-18k"] = gramPrice;
-        else if (upper.includes("TRADITIONAL") && upper.includes("SILVER")) liveBajusGramMap["silver-traditional"] = gramPrice;
+  async function fetchBajusDirect(): Promise<Record<string, number>> {
+    const map: Record<string, number> = {};
+    try {
+      const bajusRes = await fetch("https://www.bajus.org/gold-price", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(6500),
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
+        },
+      });
+      if (bajusRes.ok) {
+        const html = await bajusRes.text();
+        const rowRegex = /<tr[\s\S]*?<\/tr>/gi;
+        let match: RegExpExecArray | null;
+        while ((match = rowRegex.exec(html)) !== null) {
+          const cleanRow = match[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          const priceMatch = cleanRow.match(/([\d,]+)\s*BDT\/GRAM/i);
+          if (!priceMatch) continue;
+          const gramPrice = Number(priceMatch[1].replace(/,/g, ""));
+          if (!Number.isFinite(gramPrice) || gramPrice <= 0) continue;
+
+          const upper = cleanRow.toUpperCase();
+          if (upper.includes("22 KARAT") && upper.includes("GOLD")) map["gold-22k"] = gramPrice;
+          else if (upper.includes("21 KARAT") && upper.includes("GOLD")) map["gold-21k"] = gramPrice;
+          else if (upper.includes("18 KARAT") && upper.includes("GOLD")) map["gold-18k"] = gramPrice;
+          else if (upper.includes("TRADITIONAL") && upper.includes("GOLD")) map["gold-traditional"] = gramPrice;
+          else if (upper.includes("22 KARAT") && upper.includes("SILVER")) map["silver-22k"] = gramPrice;
+          else if (upper.includes("21 KARAT") && upper.includes("SILVER")) map["silver-21k"] = gramPrice;
+          else if (upper.includes("18 KARAT") && upper.includes("SILVER")) map["silver-18k"] = gramPrice;
+          else if (upper.includes("TRADITIONAL") && upper.includes("SILVER")) map["silver-traditional"] = gramPrice;
+        }
       }
-      if (liveBajusGramMap["gold-22k"]) {
-        isLiveBajus = true;
+    } catch {
+      // Fallback handled by mirror source
+    }
+    return map;
+  }
+
+  async function fetchGoldBdMirror(): Promise<Record<string, number>> {
+    const map: Record<string, number> = {};
+    try {
+      const mirrorRes = await fetch("https://goldbd.org/", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(6500),
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        },
+      });
+      if (mirrorRes.ok) {
+        const html = await mirrorRes.text();
+        const patterns: Array<[string, RegExp]> = [
+          ["gold-22k", /the\s+22K\s+gold\s+price\s+in\s+Bangladesh\s+is[\s\S]{0,120}?\(([\d,]+)\s*BDT\s*per\s*gram/i],
+          ["gold-21k", /the\s+21K\s+gold\s+price\s+in\s+Bangladesh\s+is[\s\S]{0,120}?\(([\d,]+)\s*BDT\s*per\s*gram/i],
+          ["gold-18k", /the\s+18K\s+gold\s+price\s+in\s+Bangladesh\s+is[\s\S]{0,120}?\(([\d,]+)\s*BDT\s*per\s*gram/i],
+          ["gold-traditional", /the\s+traditional\s+gold\s+price\s+in\s+Bangladesh\s+is[\s\S]{0,120}?\(([\d,]+)\s*BDT\s*per\s*gram/i],
+          ["silver-22k", /the\s+22K\s+silver\s+price\s+in\s+Bangladesh\s+is[\s\S]{0,120}?\(([\d,]+)\s*BDT\s*per\s*gram/i],
+          ["silver-21k", /the\s+21K\s+silver\s+price\s+in\s+Bangladesh\s+is[\s\S]{0,120}?\(([\d,]+)\s*BDT\s*per\s*gram/i],
+          ["silver-18k", /the\s+18K\s+silver\s+price\s+in\s+Bangladesh\s+is[\s\S]{0,120}?\(([\d,]+)\s*BDT\s*per\s*gram/i],
+          ["silver-traditional", /the\s+traditional\s+silver\s+price\s+in\s+Bangladesh\s+is[\s\S]{0,120}?\(([\d,]+)\s*BDT\s*per\s*gram/i],
+        ];
+        for (const [id, re] of patterns) {
+          const m = html.match(re);
+          if (m?.[1]) {
+            const val = Number(m[1].replace(/,/g, ""));
+            if (Number.isFinite(val) && val > 0) map[id] = val;
+          }
+        }
+      }
+    } catch {
+      // ignore mirror error
+    }
+    return map;
+  }
+
+  const redisUrl = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "").replace(/\/+$/, "");
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
+
+  let cachedGoldState: { current?: Record<string, number>; previous?: Record<string, number> } = {};
+  if (redisUrl && redisToken) {
+    try {
+      const rRes = await fetch(`${redisUrl}/get/${encodeURIComponent(CLOUD_GOLD_KEY)}`, {
+        headers: { Authorization: `Bearer ${redisToken}` },
+        cache: "no-store",
+      });
+      if (rRes.ok) {
+        const rJson = await rRes.json();
+        if (typeof rJson?.result === "string" && rJson.result.trim()) {
+          let parsed = JSON.parse(rJson.result);
+          if (typeof parsed === "string") parsed = JSON.parse(parsed);
+          if (parsed && typeof parsed === "object") cachedGoldState = parsed;
+        }
+      }
+    } catch {
+      // ignore redis read error
+    }
+  }
+
+  let isLiveBajus = false;
+  const [directRes, mirrorRes] = await Promise.allSettled([fetchBajusDirect(), fetchGoldBdMirror()]);
+  const directMap = directRes.status === "fulfilled" ? directRes.value : {};
+  const mirrorMap = mirrorRes.status === "fulfilled" ? mirrorRes.value : {};
+
+  let liveBajusGramMap: Record<string, number> = { ...mirrorMap, ...directMap };
+  if (liveBajusGramMap["gold-22k"]) {
+    isLiveBajus = true;
+    // Persist latest BAJUS price + automatically track previous price when a rate change occurs
+    if (redisUrl && redisToken) {
+      try {
+        const prevCachedCurrent = cachedGoldState.current || {};
+        const prevStoredPrev = cachedGoldState.previous || {};
+        const nextPrevious: Record<string, number> = { ...prevStoredPrev };
+        for (const [k, newVal] of Object.entries(liveBajusGramMap)) {
+          const oldVal = prevCachedCurrent[k];
+          if (oldVal && oldVal > 0 && oldVal !== newVal) {
+            nextPrevious[k] = oldVal;
+          }
+        }
+        cachedGoldState = { current: liveBajusGramMap, previous: nextPrevious };
+        await fetch(redisUrl, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${redisToken}`, "Content-Type": "application/json" },
+          body: JSON.stringify(["SET", CLOUD_GOLD_KEY, JSON.stringify(cachedGoldState)]),
+        });
+      } catch {
+        // ignore redis write error
       }
     }
-  } catch (err) {
-    console.warn("Live BAJUS scrape warning, using fallback rates:", err);
+  } else if (cachedGoldState.current?.["gold-22k"]) {
+    liveBajusGramMap = cachedGoldState.current;
+    isLiveBajus = true;
   }
 
   const goldRates: BajusMetalRate[] = BAJUS_GOLD_SILVER_RATES.map((baseItem) => {
     const liveGram = liveBajusGramMap[baseItem.id];
     if (liveGram && liveGram > 0) {
       const liveBhori = Math.round(liveGram * BHORI_IN_GRAMS);
-      const prevGram = baseItem.pricePerGramTk;
-      const prevBhori = baseItem.pricePerBhoriTk;
+      const prevGram = cachedGoldState.previous?.[baseItem.id] || (liveGram !== baseItem.pricePerGramTk ? baseItem.pricePerGramTk : baseItem.previousPricePerGramTk);
+      const prevBhori = Math.round(prevGram * BHORI_IN_GRAMS);
       const diffGram = liveGram - prevGram;
       const diffBhori = liveBhori - prevBhori;
       const trend: "up" | "down" | "stable" =
@@ -301,10 +398,10 @@ export async function GET() {
         ...baseItem,
         pricePerGramTk: liveGram,
         pricePerBhoriTk: liveBhori,
-        previousPricePerGramTk: diffGram !== 0 ? prevGram : baseItem.previousPricePerGramTk,
-        previousPricePerBhoriTk: diffBhori !== 0 ? prevBhori : baseItem.previousPricePerBhoriTk,
-        changeTkPerGram: diffGram !== 0 ? Math.abs(diffGram) : baseItem.changeTkPerGram,
-        changeTkPerBhori: diffBhori !== 0 ? Math.abs(diffBhori) : baseItem.changeTkPerBhori,
+        previousPricePerGramTk: prevGram,
+        previousPricePerBhoriTk: prevBhori,
+        changeTkPerGram: Math.abs(diffGram),
+        changeTkPerBhori: Math.abs(diffBhori),
         trend,
         lastUpdatedSessionBn: dhakaCtx.hourlySessionBn,
       };
@@ -352,7 +449,7 @@ export async function GET() {
     },
     {
       headers: {
-        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=1800",
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
       },
     }
   );
