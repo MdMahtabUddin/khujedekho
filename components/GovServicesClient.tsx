@@ -3,9 +3,8 @@
 // app/gov-services/page.tsx - Comprehensive Bangladesh National Civic Portal: Govt Jobs, Education, Vaccines, Tax/Bills, Share Market & Fees
 import { toBnDigit, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
 
-import React, { useState, useEffect, useMemo, useCallback, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useLanguage } from "@/components/LanguageContext";
 import { useSectionSettings } from "@/components/SectionSettingsContext";
 import type { SectionSettings } from "@/lib/sectionSettingsTypes";
@@ -106,7 +105,6 @@ import { MedicalTestItem, MEDICAL_TEST_FEES, GOVT_HOSPITAL_BED_CHARGES, GOVT_FRE
 export function GovServicesContent({ initialTab }: { initialTab?: string }) {
   const { lang } = useLanguage();
   const { isSectionEnabled } = useSectionSettings();
-  const searchParams = useSearchParams();
 
   // Tab state (7 Live Stream Modules + 10 Dedicated Citizen Services)
   type TabKey =
@@ -127,16 +125,18 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
     | "dncrp"
     | "bmet"
     | "citizen_fees";
-  const requestedTab = (initialTab as TabKey) || (searchParams?.get("tab") as TabKey) || "jobs";
+  const requestedTab = (initialTab as TabKey) || "jobs";
   const [activeTab, setActiveTab] = useState<TabKey>(requestedTab);
   const [showAllServicesGrid, setShowAllServicesGrid] = useState<boolean>(false);
   const [menuFilter, setMenuFilter] = useState<"all" | "citizen" | "stream">("all");
   const [menuSearch, setMenuSearch] = useState("");
 
-  // Sync with query param if it changes
+  // Sync with query param on client if present
   useEffect(() => {
-    const t = searchParams?.get("tab") as TabKey | null;
-    if (t) {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("tab") as TabKey | null;
+    if (t && !initialTab) {
       setActiveTab(t);
       if ([
         "nid",
@@ -154,7 +154,11 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
         setFeeSubTab("all");
       }
     }
-  }, [searchParams]);
+    const srv = params.get("service") as CitizenSubTabKey | null;
+    if (srv) {
+      setFeeSubTab(srv);
+    }
+  }, [initialTab]);
 
   // Clock for real-time countdown updates
   const [ticker, setTicker] = useState(0);
@@ -395,15 +399,15 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
   };
 
   // 4. SMART CIVIC TOOLS (ELECTRICITY, LAND AREA, ZAKAT, AGE)
-  const requestedTool = (searchParams?.get("tool") as "electricity" | "land" | "zakat" | "age") || "land";
-  const [smartToolTab, setSmartToolTab] = useState<"electricity" | "land" | "zakat" | "age">(requestedTool);
+  const [smartToolTab, setSmartToolTab] = useState<"electricity" | "land" | "zakat" | "age">("land");
 
   useEffect(() => {
-    const t = searchParams?.get("tool");
+    if (typeof window === "undefined") return;
+    const t = new URLSearchParams(window.location.search).get("tool");
     if (t === "electricity" || t === "land" || t === "zakat" || t === "age") {
       setSmartToolTab(t);
     }
-  }, [searchParams]);
+  }, []);
 
   // Electricity state
   const [electricUnits, setElectricUnits] = useState<number>(160);
@@ -570,8 +574,22 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
     | "public_demanded"
     | "dncrp"
     | "bmet";
-  const requestedService = (searchParams?.get("service") as CitizenSubTabKey) || "all";
-  const [feeSubTab, setFeeSubTab] = useState<CitizenSubTabKey>(requestedService);
+  const citizenSubTabs: CitizenSubTabKey[] = [
+    "gd_police",
+    "brta",
+    "passport",
+    "nid",
+    "land_mutation",
+    "bdris",
+    "public_demanded",
+    "dncrp",
+    "bmet",
+  ];
+  const initialFeeSubTab: CitizenSubTabKey =
+    initialTab && citizenSubTabs.includes(initialTab as CitizenSubTabKey)
+      ? (initialTab as CitizenSubTabKey)
+      : "all";
+  const [feeSubTab, setFeeSubTab] = useState<CitizenSubTabKey>(initialFeeSubTab);
   const [citizenSearchQuery, setCitizenSearchQuery] = useState<string>("");
 
   // Interactive GD Draft Generator State inside citizen_fees

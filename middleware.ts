@@ -29,6 +29,9 @@ const BLOCKED_SCANNER_PATHS = [
 
 const HACKING_QUERY_RE = /(<script|%3cscript|union\s+select|\.\.\/|\.\.%2f|eval\(|base64_decode)/i;
 
+const SEARCH_CRAWLER_UA_RE =
+  /(Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Mediapartners-Google|Bingbot|AdIdxBot|Slurp|DuckDuckBot|Applebot|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|IndexNow)/i;
+
 function getVisitorIp(req: NextRequest): string {
   return (
     req.headers.get("cf-connecting-ip")?.trim() ||
@@ -83,6 +86,8 @@ export function middleware(req: NextRequest) {
     pathname === "/sw.js" ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
+    pathname === "/opengraph-image" ||
+    pathname === "/khujedekho8f4a2b9c1d7e3f5a.txt" ||
     pathname.startsWith("/logo-")
   ) {
     return NextResponse.next();
@@ -107,6 +112,17 @@ export function middleware(req: NextRequest) {
   ) {
     const rec = ip !== "unknown" ? applyEscalatingBan(ip, now) : null;
     return deflectRequest(req, pathname, (rec?.strikes || 1) >= 2);
+  }
+
+  // Allow search engine & social preview crawlers on safe GET/HEAD public routes without rate-throttling
+  const ua = req.headers.get("user-agent") || "";
+  if (
+    (req.method === "GET" || req.method === "HEAD") &&
+    !pathname.startsWith("/api/admin") &&
+    !pathname.startsWith("/sentu") &&
+    SEARCH_CRAWLER_UA_RE.test(ua)
+  ) {
+    return NextResponse.next();
   }
 
   if (ip !== "unknown") {

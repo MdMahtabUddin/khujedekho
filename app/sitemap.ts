@@ -291,6 +291,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Dynamic directory businesses (Hospitals, Pharmacies, Malls, Clinics, etc.)
   let businessUrls: MetadataRoute.Sitemap = [];
+  const directoryBaselineDate = new Date("2026-11-28T00:00:00.000Z");
   try {
     const businesses = db.getBusinesses();
     businessUrls = businesses
@@ -299,12 +300,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         const cleanSlug = encodeURIComponent(
           String(b.slug).trim().toLowerCase().replace(/\s+/g, "-")
         );
-        const parsedDate = b.updatedAt ? new Date(b.updatedAt) : now;
-        const safeLastMod = Number.isNaN(parsedDate.getTime()) ? now : parsedDate;
+        const parsedDate = b.updatedAt ? new Date(b.updatedAt) : directoryBaselineDate;
+        const safeLastMod = Number.isNaN(parsedDate.getTime())
+          ? directoryBaselineDate
+          : parsedDate;
         return {
           url: `${baseUrl}/business/${cleanSlug}`,
           lastModified: safeLastMod,
-          changeFrequency: "daily",
+          changeFrequency: "weekly",
           priority: b.verified ? 0.85 : 0.75,
         };
       });

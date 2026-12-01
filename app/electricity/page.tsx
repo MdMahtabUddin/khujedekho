@@ -1,9 +1,8 @@
 // app/electricity/page.tsx - Ultra-Premium Animated Bangladesh Electricity, Gas & Water 3-in-1 Live Tracking Portal
 "use client";
 
-import React, { useState, useEffect, Suspense, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useLanguage } from "@/components/LanguageContext";
 import {
   getNationalGridStatus,
@@ -169,15 +168,7 @@ const METRO_HUBS: MetropolitanHub[] = [
 
 function ElectricityPageContent() {
   const { lang } = useLanguage();
-  const searchParams = useSearchParams();
-  const urlTab = searchParams.get("tab") as UtilityTab | null;
-
-  const [activeTab, setActiveTab] = useState<UtilityTab>(() => {
-    if (urlTab && ["all", "electricity", "gas", "water"].includes(urlTab)) {
-      return urlTab;
-    }
-    return "all";
-  });
+  const [activeTab, setActiveTab] = useState<UtilityTab>("all");
 
   // Electricity filters
   const [selectedDistributor, setSelectedDistributor] = useState<string>("ALL");
@@ -199,12 +190,14 @@ function ElectricityPageContent() {
   const [gridStatus, setGridStatus] = useState<NationalGridStatus>(() => getNationalGridStatus());
   const [outageList, setOutageList] = useState<AreaOutageSchedule[]>(() => getLiveElectricityOutages());
 
-  // Sync tab with URL if changed
+  // Sync tab with URL on client if present
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const urlTab = new URLSearchParams(window.location.search).get("tab") as UtilityTab | null;
     if (urlTab && ["all", "electricity", "gas", "water"].includes(urlTab)) {
       setActiveTab(urlTab);
     }
-  }, [urlTab]);
+  }, []);
 
   // Live timer tick
   useEffect(() => {
@@ -1738,18 +1731,5 @@ function ElectricityPageContent() {
 }
 
 export default function ElectricityPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center justify-center space-y-4">
-          <div className="h-10 w-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-bold text-zinc-500">
-            নাগরিক ইউটিলিটি লাইভ রাডার লোড হচ্ছে...
-          </p>
-        </div>
-      }
-    >
-      <ElectricityPageContent />
-    </Suspense>
-  );
+  return <ElectricityPageContent />;
 }
