@@ -38,26 +38,36 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             <div
               style={{
-                width: "52px",
-                height: "52px",
-                borderRadius: "14px",
-                background: "#10b981",
+                width: "54px",
+                height: "54px",
+                borderRadius: "15px",
+                background: "linear-gradient(135deg, #10b981 0%, #059669 55%, #064e3b 100%)",
+                border: "1px solid rgba(255,255,255,0.22)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "26px",
-                fontWeight: 800,
-                color: "#052e16",
               }}
             >
-              KD
+              <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+                <circle cx="18" cy="18" r="8.5" stroke="#FFFFFF" strokeWidth="3.2" />
+                <path
+                  d="M24.4 24.4L30.5 30.5"
+                  stroke="#FFFFFF"
+                  strokeWidth="3.4"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M21.8 14.2L19.1 21.8L17.5 18.5L14.2 16.9L21.8 14.2Z"
+                  fill="#A7F3D0"
+                />
+              </svg>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "30px", fontWeight: 800, letterSpacing: "-0.5px" }}>
-                KhujeDekho.xyz
+                KhujeDekho
               </span>
               <span style={{ fontSize: "15px", color: "#a7f3d0", fontWeight: 600 }}>
-                Bangladesh Civic & Live Utility Platform
+                khujedekho.xyz • Bangladesh Civic Platform
               </span>
             </div>
           </div>
