@@ -1,4 +1,4 @@
-// lib/visitorTelemetry.ts - Persistent Unique Device & Page Visit Analytics Store
+// lib/visitorTelemetry.ts - Strict Date-Partitioned (Asia/Dhaka) Unique Device & Page Visit Analytics Store
 import fs from "fs";
 import path from "path";
 import os from "os";
@@ -12,9 +12,9 @@ export interface DeviceVisitRecord {
   browser: string;
   firstSeen: string;
   lastSeen: string;
-  totalVisits: number; // Returning visit/session count (does not inflate uniqueVisitors)
-  totalHits: number; // Total page views from this device
-  pagesVisited: Record<string, number>; // path -> hit count
+  totalVisits: number;
+  totalHits: number;
+  pagesVisited: Record<string, number>;
   recentPaths: { path: string; timestamp: string }[];
 }
 
@@ -26,30 +26,186 @@ export interface PageStatRecord {
 }
 
 export interface DailyVisitorBucket {
-  dateKey: string;
+  dateKey: string; // "YYYY-MM-DD" strictly in Asia/Dhaka timezone
   dateBn: string;
   uniqueIds: string[];
   hits: number;
+  devices?: Record<string, DeviceVisitRecord>;
+  pages?: Record<string, PageStatRecord>;
+}
+
+export interface DayVisitorSnapshot {
+  dateKey: string;
+  dateBn: string;
+  uniqueVisitors: number;
+  totalPageViews: number;
+  mobilePct: number;
+  topPages: {
+    path: string;
+    totalViews: number;
+    uniqueVisitors: number;
+    lastVisited: string;
+  }[];
+  deviceLogs: DeviceVisitRecord[];
+  hourlyCurve: {
+    hourBn: string;
+    hits: number;
+    pct: string;
+  }[];
 }
 
 interface TelemetryStore {
   devices: Record<string, DeviceVisitRecord>;
   pages: Record<string, PageStatRecord>;
   hourlyToday: Record<string, number>; // "YYYY-MM-DD-HH" -> hits
-  dailyVisitors?: Record<string, DailyVisitorBucket>; // "YYYY-MM-DD" -> daily stats
+  dailyVisitors: Record<string, DailyVisitorBucket>; // "YYYY-MM-DD" -> isolated daily bucket
+  migratedV2?: boolean;
 }
 
-const RETENTION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days auto-delete for visitor logs
+const RETENTION_DAYS = 14;
+const RETENTION_MS = RETENTION_DAYS * 24 * 60 * 60 * 1000;
 const TELEMETRY_FILE_PATH = path.join(process.cwd(), "data", "visitor_telemetry.json");
 const TMP_TELEMETRY_FILE_PATH = path.join(os.tmpdir(), "khujedekho_visitor_telemetry.json");
+const CLOUD_TELEMETRY_KEY = "khujedekho:visitor_telemetry:v1";
 
 let memoryStore: TelemetryStore = {
   devices: {},
   pages: {},
   hourlyToday: {},
   dailyVisitors: {},
+  migratedV2: true,
 };
 let initialized = false;
+
+const dhakaPartsFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Dhaka",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+
+const dhakaBnDateFormatter = new Intl.DateTimeFormat("bn-BD", {
+  timeZone: "Asia/Dhaka",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+export function getDhakaDateParts(input?: Date | string | number): {
+  dateKey: string;
+  hourKey: string;
+  dateBn: string;
+} {
+  let d = input !== undefined ? new Date(input) : new Date();
+  if (!Number.isFinite(d.getTime())) {
+    d = new Date();
+  }
+  const parts = dhakaPartsFormatter.formatToParts(d);
+  const year = parts.find((p) => p.type === "year")?.value || "2026";
+  const month = parts.find((p) => p.type === "month")?.value || "01";
+  const day = parts.find((p) => p.type === "day")?.value || "01";
+  const rawHour = parts.find((p) => p.type === "hour")?.value || "00";
+  const hourKey = rawHour === "24" ? "00" : rawHour.padStart(2, "0");
+  const dateKey = `${year}-${month}-${day}`;
+  const dateBn = dhakaBnDateFormatter.format(d);
+  return { dateKey, hourKey, dateBn };
+}
+
+function getDhakaYesterdayKey(todayDateKey: string): { dateKey: string; dateBn: string } {
+  const [y, m, d] = todayDateKey.split("-").map(Number);
+  // Noon in Dhaka minus 24h safely lands on yesterday in Dhaka
+  const noonDhakaUtcMs = Date.UTC(y, (m || 1) - 1, d || 1, 6, 0, 0) - 24 * 60 * 60 * 1000;
+  const { dateKey, dateBn } = getDhakaDateParts(noonDhakaUtcMs);
+  return { dateKey, dateBn };
+}
+
+function ensureDailyMigration(store: TelemetryStore): boolean {
+  if (!store.dailyVisitors) store.dailyVisitors = {};
+  if (store.migratedV2) return false;
+
+  let changed = false;
+
+  // Partition any legacy multi-day device records strictly into their exact Asia/Dhaka dateKey
+  for (const dev of Object.values(store.devices || {})) {
+    if (!dev?.deviceId) continue;
+
+    const recent = Array.isArray(dev.recentPaths) && dev.recentPaths.length > 0
+      ? dev.recentPaths
+      : [{ path: Object.keys(dev.pagesVisited || {})[0] || "/", timestamp: dev.lastSeen || new Date().toISOString() }];
+
+    const byDate: Record<string, { paths: { path: string; timestamp: string }[]; pages: Record<string, number> }> = {};
+    for (const rp of recent) {
+      const { dateKey } = getDhakaDateParts(rp.timestamp || dev.lastSeen);
+      if (!byDate[dateKey]) {
+        byDate[dateKey] = { paths: [], pages: {} };
+      }
+      const cleanP = (rp.path || "/").split("?")[0] || "/";
+      byDate[dateKey].paths.push({ path: cleanP, timestamp: rp.timestamp || dev.lastSeen });
+      byDate[dateKey].pages[cleanP] = (byDate[dateKey].pages[cleanP] || 0) + 1;
+    }
+
+    for (const [dKey, info] of Object.entries(byDate)) {
+      const sampleTs = info.paths[0]?.timestamp || dev.lastSeen;
+      const { dateBn } = getDhakaDateParts(sampleTs);
+      const bucket: DailyVisitorBucket = store.dailyVisitors[dKey] || {
+        dateKey: dKey,
+        dateBn,
+        uniqueIds: [],
+        hits: 0,
+        devices: {},
+        pages: {},
+      };
+      if (!bucket.devices) bucket.devices = {};
+      if (!bucket.pages) bucket.pages = {};
+
+      if (!bucket.devices[dev.deviceId]) {
+        const hitsForDay = info.paths.length;
+        const timestamps = info.paths.map((p) => new Date(p.timestamp).getTime()).filter(Number.isFinite);
+        const firstIso = timestamps.length > 0 ? new Date(Math.min(...timestamps)).toISOString() : dev.firstSeen;
+        const lastIso = timestamps.length > 0 ? new Date(Math.max(...timestamps)).toISOString() : dev.lastSeen;
+
+        bucket.devices[dev.deviceId] = {
+          ...dev,
+          firstSeen: firstIso,
+          lastSeen: lastIso,
+          totalVisits: 1,
+          totalHits: hitsForDay,
+          pagesVisited: info.pages,
+          recentPaths: info.paths,
+        };
+
+        if (!bucket.uniqueIds.includes(dev.deviceId)) {
+          bucket.uniqueIds.push(dev.deviceId);
+        }
+        bucket.hits = Math.max(bucket.hits || 0, Object.values(bucket.devices).reduce((s, x) => s + (x.totalHits || 0), 0));
+
+        for (const [pg, cnt] of Object.entries(info.pages)) {
+          const pRec = bucket.pages[pg] || {
+            path: pg,
+            totalViews: 0,
+            uniqueDevices: [],
+            lastVisited: lastIso,
+          };
+          pRec.totalViews += cnt;
+          if (!pRec.uniqueDevices.includes(dev.deviceId)) {
+            pRec.uniqueDevices.push(dev.deviceId);
+          }
+          if (new Date(lastIso).getTime() > new Date(pRec.lastVisited).getTime()) {
+            pRec.lastVisited = lastIso;
+          }
+          bucket.pages[pg] = pRec;
+        }
+        store.dailyVisitors[dKey] = bucket;
+        changed = true;
+      }
+    }
+  }
+
+  store.migratedV2 = true;
+  return changed;
+}
 
 function loadStore(): TelemetryStore {
   if (initialized) return memoryStore;
@@ -63,7 +219,9 @@ function loadStore(): TelemetryStore {
           pages: parsed.pages || {},
           hourlyToday: parsed.hourlyToday || {},
           dailyVisitors: parsed.dailyVisitors || {},
+          migratedV2: Boolean(parsed.migratedV2),
         };
+        ensureDailyMigration(memoryStore);
         break;
       }
     } catch {
@@ -78,7 +236,7 @@ function pruneOldLogs(store: TelemetryStore): boolean {
   const cutoffMs = Date.now() - RETENTION_MS;
   let pruned = false;
 
-  for (const [id, dev] of Object.entries(store.devices)) {
+  for (const [id, dev] of Object.entries(store.devices || {})) {
     const lastMs = new Date(dev.lastSeen).getTime();
     if (!Number.isFinite(lastMs) || lastMs < cutoffMs) {
       delete store.devices[id];
@@ -86,14 +244,22 @@ function pruneOldLogs(store: TelemetryStore): boolean {
     }
   }
 
-  for (const key of Object.keys(store.hourlyToday)) {
+  for (const key of Object.keys(store.hourlyToday || {})) {
     const parts = key.split("-");
     if (parts.length >= 3) {
-      const bucketMs = new Date(`${parts[0]}-${parts[1]}-${parts[2]}T00:00:00Z`).getTime();
+      const bucketMs = new Date(`${parts[0]}-${parts[1]}-${parts[2]}T00:00:00+06:00`).getTime();
       if (Number.isFinite(bucketMs) && bucketMs < cutoffMs) {
         delete store.hourlyToday[key];
         pruned = true;
       }
+    }
+  }
+
+  for (const key of Object.keys(store.dailyVisitors || {})) {
+    const bucketMs = new Date(`${key}T00:00:00+06:00`).getTime();
+    if (Number.isFinite(bucketMs) && bucketMs < cutoffMs) {
+      delete store.dailyVisitors[key];
+      pruned = true;
     }
   }
 
@@ -110,12 +276,10 @@ function saveStore(store: TelemetryStore) {
       }
       fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(store), "utf-8");
     } catch {
-      // On read-only serverless filesystems, /tmp succeeds while process.cwd() may be read-only
+      // On read-only serverless filesystems, /tmp succeeds
     }
   }
 }
-
-const CLOUD_TELEMETRY_KEY = "khujedekho:visitor_telemetry:v1";
 
 function getCloudRedisConfig(): { url: string; token: string } | null {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
@@ -145,7 +309,11 @@ export async function syncTelemetryFromCloud(): Promise<void> {
           pages: parsed.pages || {},
           hourlyToday: parsed.hourlyToday || {},
           dailyVisitors: parsed.dailyVisitors || {},
+          migratedV2: Boolean(parsed.migratedV2),
         };
+        if (ensureDailyMigration(memoryStore)) {
+          await syncTelemetryToCloud();
+        }
         initialized = true;
       }
     }
@@ -172,51 +340,54 @@ export async function syncTelemetryToCloud(): Promise<void> {
 }
 
 export function mergeTelemetryBackup(backup: {
+  dateKey?: string;
   deviceLogs?: DeviceVisitRecord[];
-  topPages?: { path: string; totalViews: number; lastVisited: string }[];
 }) {
   const store = loadStore();
-  let changed = false;
+  const { dateKey: todayKey } = getDhakaDateParts();
 
-  if (Array.isArray(backup.deviceLogs)) {
+  // Strictly refuse merging undated or stale-date client backups into today
+  if (!backup?.dateKey || backup.dateKey !== todayKey) {
+    return;
+  }
+
+  let changed = false;
+  if (Array.isArray(backup.deviceLogs) && backup.deviceLogs.length > 0) {
+    const { dateBn } = getDhakaDateParts();
+    const dayBucket: DailyVisitorBucket = store.dailyVisitors[todayKey] || {
+      dateKey: todayKey,
+      dateBn,
+      uniqueIds: [],
+      hits: 0,
+      devices: {},
+      pages: {},
+    };
+    if (!dayBucket.devices) dayBucket.devices = {};
+    if (!dayBucket.pages) dayBucket.pages = {};
+
     for (const dev of backup.deviceLogs) {
       if (!dev?.deviceId) continue;
-      const existing = store.devices[dev.deviceId];
-      if (!existing) {
-        store.devices[dev.deviceId] = dev;
-        changed = true;
-      } else {
-        if ((dev.totalHits || 0) > existing.totalHits) {
-          existing.totalHits = dev.totalHits;
-          existing.totalVisits = Math.max(existing.totalVisits, dev.totalVisits || 1);
-          existing.pagesVisited = { ...dev.pagesVisited, ...existing.pagesVisited };
-          changed = true;
+      // Double-check the device record itself belongs to today in Dhaka time
+      const devDateKey = getDhakaDateParts(dev.lastSeen).dateKey;
+      if (devDateKey !== todayKey) continue;
+
+      if (!dayBucket.devices[dev.deviceId]) {
+        dayBucket.devices[dev.deviceId] = dev;
+        if (!dayBucket.uniqueIds.includes(dev.deviceId)) {
+          dayBucket.uniqueIds.push(dev.deviceId);
         }
-      }
-    }
-  }
-
-  if (Array.isArray(backup.topPages)) {
-    for (const pg of backup.topPages) {
-      if (!pg?.path) continue;
-      const existing = store.pages[pg.path];
-      if (!existing) {
-        store.pages[pg.path] = {
-          path: pg.path,
-          totalViews: pg.totalViews || 1,
-          uniqueDevices: [],
-          lastVisited: pg.lastVisited || new Date().toISOString(),
-        };
-        changed = true;
-      } else if ((pg.totalViews || 0) > existing.totalViews) {
-        existing.totalViews = pg.totalViews;
         changed = true;
       }
     }
-  }
 
-  if (changed) {
-    saveStore(store);
+    if (changed) {
+      dayBucket.hits = Object.values(dayBucket.devices).reduce(
+        (sum, d) => sum + (d.totalHits || 1),
+        0
+      );
+      store.dailyVisitors[todayKey] = dayBucket;
+      saveStore(store);
+    }
   }
 }
 
@@ -266,46 +437,69 @@ export function recordVisitorHit(params: {
   isNewSession?: boolean;
 }) {
   const store = loadStore();
-  const nowIso = new Date().toISOString();
+  ensureDailyMigration(store);
+
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const { dateKey, hourKey, dateBn } = getDhakaDateParts(now);
+
   const cleanPath = (params.pagePath || "/").split("?")[0] || "/";
   const { deviceType, browser, deviceName: parsedName } = parseUserAgent(params.userAgent);
   const deviceName = params.deviceNameHint?.trim() || parsedName;
-  const location = params.location?.trim() || (params.ip === "::1" || params.ip === "127.0.0.1" ? "Localhost (Dev)" : "Bangladesh / Global");
+  const location =
+    params.location?.trim() ||
+    (params.ip === "::1" || params.ip === "127.0.0.1" ? "Localhost (Dev)" : "Bangladesh / Global");
 
-  // Strict 1-row-per-MAC/Device deduplication:
-  // If client has no stored ID (e.g., stateless bot or fresh session), match existing device by same IP + browser + deviceName
+  // Ensure today's isolated bucket exists
+  const dayBucket: DailyVisitorBucket = store.dailyVisitors[dateKey] || {
+    dateKey,
+    dateBn,
+    uniqueIds: [],
+    hits: 0,
+    devices: {},
+    pages: {},
+  };
+  if (!dayBucket.devices) dayBucket.devices = {};
+  if (!dayBucket.pages) dayBucket.pages = {};
+
+  // Deduplicate stateless bot/session within the SAME date bucket by IP + browser + deviceName
   let effectiveDeviceId = params.deviceId;
-  if (!store.devices[effectiveDeviceId] && !params.hasStoredId && params.ip && params.ip !== "Unknown") {
-    const existingByIpUa = Object.values(store.devices).find(
+  if (
+    !dayBucket.devices[effectiveDeviceId] &&
+    !params.hasStoredId &&
+    params.ip &&
+    params.ip !== "Unknown"
+  ) {
+    const existingTodayByIpUa = Object.values(dayBucket.devices).find(
       (d) => d.ip === params.ip && d.browser === browser && d.deviceName === deviceName
     );
-    if (existingByIpUa) {
-      effectiveDeviceId = existingByIpUa.deviceId;
+    if (existingTodayByIpUa) {
+      effectiveDeviceId = existingTodayByIpUa.deviceId;
     }
   }
 
-  // 1. Update or create device record (deduplicated by effectiveDeviceId)
-  const existing = store.devices[effectiveDeviceId];
-  if (existing) {
-    const lastSeenMs = new Date(existing.lastSeen).getTime();
-    const gapMins = (Date.now() - lastSeenMs) / 60000;
+  // 1. Update strictly TODAY's device record (never carries over yesterday's counts)
+  const existingToday = dayBucket.devices[effectiveDeviceId];
+  if (existingToday) {
+    const lastSeenMs = new Date(existingToday.lastSeen).getTime();
+    const gapMins = (now.getTime() - lastSeenMs) / 60000;
     const incrementVisit = params.isNewSession || gapMins >= 30 ? 1 : 0;
 
-    existing.lastSeen = nowIso;
-    existing.ip = params.ip || existing.ip;
-    existing.deviceName = deviceName || existing.deviceName || parsedName;
-    existing.location = params.location?.trim() || existing.location || location;
-    existing.deviceType = deviceType;
-    existing.browser = browser;
-    existing.totalVisits += incrementVisit;
-    existing.totalHits += 1;
-    existing.pagesVisited[cleanPath] = (existing.pagesVisited[cleanPath] || 0) + 1;
-    existing.recentPaths = [
+    existingToday.lastSeen = nowIso;
+    existingToday.ip = params.ip || existingToday.ip;
+    existingToday.deviceName = deviceName || existingToday.deviceName || parsedName;
+    existingToday.location = params.location?.trim() || existingToday.location || location;
+    existingToday.deviceType = deviceType;
+    existingToday.browser = browser;
+    existingToday.totalVisits += incrementVisit;
+    existingToday.totalHits += 1;
+    existingToday.pagesVisited[cleanPath] = (existingToday.pagesVisited[cleanPath] || 0) + 1;
+    existingToday.recentPaths = [
       { path: cleanPath, timestamp: nowIso },
-      ...(existing.recentPaths || []).slice(0, 14),
+      ...(existingToday.recentPaths || []).slice(0, 19),
     ];
   } else {
-    store.devices[effectiveDeviceId] = {
+    dayBucket.devices[effectiveDeviceId] = {
       deviceId: effectiveDeviceId,
       ip: params.ip || "Unknown",
       deviceName,
@@ -321,72 +515,69 @@ export function recordVisitorHit(params: {
     };
   }
 
-  // 2. Update page stats (deduplicated by effectiveDeviceId)
-  const pageRec = store.pages[cleanPath] || {
+  if (!dayBucket.uniqueIds.includes(effectiveDeviceId)) {
+    dayBucket.uniqueIds.push(effectiveDeviceId);
+  }
+  dayBucket.hits += 1;
+
+  // 2. Update strictly TODAY's page stats
+  const dayPage = dayBucket.pages[cleanPath] || {
     path: cleanPath,
     totalViews: 0,
     uniqueDevices: [],
     lastVisited: nowIso,
   };
-  pageRec.totalViews += 1;
-  pageRec.lastVisited = nowIso;
-  if (!pageRec.uniqueDevices.includes(effectiveDeviceId)) {
-    pageRec.uniqueDevices.push(effectiveDeviceId);
+  dayPage.totalViews += 1;
+  dayPage.lastVisited = nowIso;
+  if (!dayPage.uniqueDevices.includes(effectiveDeviceId)) {
+    dayPage.uniqueDevices.push(effectiveDeviceId);
   }
-  store.pages[cleanPath] = pageRec;
+  dayBucket.pages[cleanPath] = dayPage;
 
-  // 3. Update Dhaka hourly & daily buckets (for peak visitor tracking)
-  const dhakaDate = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
-  const y = dhakaDate.getFullYear();
-  const m = String(dhakaDate.getMonth() + 1).padStart(2, "0");
-  const d = String(dhakaDate.getDate()).padStart(2, "0");
-  const h = String(dhakaDate.getHours()).padStart(2, "0");
-  const dateKey = `${y}-${m}-${d}`;
-  const bucketKey = `${dateKey}-${h}`;
+  store.dailyVisitors[dateKey] = dayBucket;
+
+  // 3. Update Dhaka hourly bucket ("YYYY-MM-DD-HH")
+  const bucketKey = `${dateKey}-${hourKey}`;
   store.hourlyToday[bucketKey] = (store.hourlyToday[bucketKey] || 0) + 1;
 
-  if (!store.dailyVisitors) store.dailyVisitors = {};
-  const existingDay = store.dailyVisitors[dateKey] || {
-    dateKey,
-    dateBn: dhakaDate.toLocaleDateString("bn-BD", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }),
-    uniqueIds: [],
-    hits: 0,
-  };
-  existingDay.hits += 1;
-  if (!existingDay.uniqueIds.includes(effectiveDeviceId)) {
-    existingDay.uniqueIds.push(effectiveDeviceId);
-  }
-  store.dailyVisitors[dateKey] = existingDay;
+  // Keep rolling active-now reference in store.devices for 5-min online check
+  store.devices[effectiveDeviceId] = dayBucket.devices[effectiveDeviceId];
 
   pruneOldLogs(store);
   saveStore(store);
 }
 
-export function getVisitorAnalyticsSnapshot() {
-  const store = loadStore();
-  if (pruneOldLogs(store)) {
-    saveStore(store);
-  }
-  const deviceList = Object.values(store.devices).map((d) => ({
+function buildDaySnapshot(
+  store: TelemetryStore,
+  dateKey: string,
+  fallbackDateBn?: string
+): DayVisitorSnapshot {
+  const bucket = store.dailyVisitors?.[dateKey];
+  const dateBn =
+    bucket?.dateBn ||
+    fallbackDateBn ||
+    getDhakaDateParts(`${dateKey}T12:00:00+06:00`).dateBn;
+
+  const deviceMap = bucket?.devices || {};
+  const deviceList = Object.values(deviceMap).map((d) => ({
     ...d,
     deviceName: d.deviceName || `${d.deviceType} (${d.browser})`,
     location: d.location || (d.ip === "::1" || d.ip === "127.0.0.1" ? "Localhost" : "Unknown"),
   }));
-  const nowMs = Date.now();
 
   const uniqueVisitors = deviceList.length;
-  const totalPageViews = Object.values(store.pages).reduce((acc, p) => acc + p.totalViews, 0);
-  const activeNowCount = deviceList.filter(
-    (d) => nowMs - new Date(d.lastSeen).getTime() <= 5 * 60 * 1000
-  ).length;
-  const mobileCount = deviceList.filter((d) => d.deviceType === "Mobile").length;
-  const mobilePct = uniqueVisitors > 0 ? Math.round((mobileCount / uniqueVisitors) * 1000) / 10 : 0;
+  const pageMap = bucket?.pages || {};
+  const computedPageViews = Object.values(pageMap).reduce((acc, p) => acc + p.totalViews, 0);
+  const totalPageViews =
+    computedPageViews > 0
+      ? computedPageViews
+      : deviceList.reduce((acc, d) => acc + (d.totalHits || 0), 0);
 
-  const topPages = Object.values(store.pages)
+  const mobileCount = deviceList.filter((d) => d.deviceType === "Mobile").length;
+  const mobilePct =
+    uniqueVisitors > 0 ? Math.round((mobileCount / uniqueVisitors) * 1000) / 10 : 0;
+
+  const topPages = Object.values(pageMap)
     .map((p) => ({
       path: p.path,
       totalViews: p.totalViews,
@@ -397,88 +588,150 @@ export function getVisitorAnalyticsSnapshot() {
 
   const deviceLogs = [...deviceList]
     .sort((a, b) => new Date(b.lastSeen).getTime() - new Date(a.lastSeen).getTime())
-    .slice(0, 100);
+    .slice(0, 150);
 
-  const dhakaDate = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
-  const y = dhakaDate.getFullYear();
-  const m = String(dhakaDate.getMonth() + 1).padStart(2, "0");
-  const d = String(dhakaDate.getDate()).padStart(2, "0");
-  const hours = [6, 8, 10, 12, 14, 16, 18, 20, 22, 0];
+  const hours = [0, 6, 8, 10, 12, 14, 16, 18, 20, 22];
   const hourlyRaw = hours.map((hr) => {
-    const k1 = `${y}-${m}-${d}-${String(hr).padStart(2, "0")}`;
-    const k2 = `${y}-${m}-${d}-${String((hr + 1) % 24).padStart(2, "0")}`;
+    let hits = 0;
+    if (hr === 0) {
+      // Midnight to 6 AM window (00..05) so night-time visits right after 12 AM are clearly visible!
+      for (let h = 0; h < 6; h++) {
+        hits += store.hourlyToday[`${dateKey}-${String(h).padStart(2, "0")}`] || 0;
+      }
+    } else {
+      const k1 = `${dateKey}-${String(hr).padStart(2, "0")}`;
+      const k2 = `${dateKey}-${String((hr + 1) % 24).padStart(2, "0")}`;
+      hits = (store.hourlyToday[k1] || 0) + (store.hourlyToday[k2] || 0);
+    }
     return {
       hourBn:
         hr === 0
-          ? "রাত ১২"
+          ? "রাত ১২-৫"
           : hr < 12
           ? `${hr}টা`
           : hr === 12
           ? "১২টা"
           : `${hr - 12}টা`,
-      hits: (store.hourlyToday[k1] || 0) + (store.hourlyToday[k2] || 0),
+      hits,
     };
   });
   const maxHourly = Math.max(1, ...hourlyRaw.map((h) => h.hits));
   const hourlyCurve = hourlyRaw.map((h) => ({
     ...h,
-    pct: `${Math.max(8, Math.round((h.hits / maxHourly) * 100))}%`,
+    pct: h.hits === 0 ? "6%" : `${Math.max(12, Math.round((h.hits / maxHourly) * 100))}%`,
   }));
 
-  // Compute Peak Visitor Day (সর্বোচ্চ ভিজিটর আসার দিন)
-  const dailyBuckets = Object.values(store.dailyVisitors || {});
+  return {
+    dateKey,
+    dateBn,
+    uniqueVisitors,
+    totalPageViews,
+    mobilePct,
+    topPages,
+    deviceLogs,
+    hourlyCurve,
+  };
+}
+
+export function getVisitorAnalyticsSnapshot() {
+  const store = loadStore();
+  let dirty = ensureDailyMigration(store);
+  if (pruneOldLogs(store)) {
+    dirty = true;
+  }
+  if (dirty) {
+    saveStore(store);
+  }
+
+  const nowMs = Date.now();
+  const { dateKey: todayDateKey, dateBn: todayDateBn } = getDhakaDateParts(nowMs);
+  const { dateKey: yesterdayDateKey, dateBn: yesterdayDateBn } = getDhakaYesterdayKey(todayDateKey);
+
+  // Active in last 5 minutes across live sessions
+  const activeNowCount = Object.values(store.dailyVisitors?.[todayDateKey]?.devices || {}).filter(
+    (d) => nowMs - new Date(d.lastSeen).getTime() <= 5 * 60 * 1000
+  ).length;
+
+  // Build isolated snapshots for Today, Yesterday, and all stored dates (up to 14 days)
+  const allDateKeys = Array.from(
+    new Set([todayDateKey, yesterdayDateKey, ...Object.keys(store.dailyVisitors || {})])
+  )
+    .sort((a, b) => b.localeCompare(a))
+    .slice(0, RETENTION_DAYS);
+
+  const dailySnapshots: Record<string, DayVisitorSnapshot> = {};
+  for (const dk of allDateKeys) {
+    const fb =
+      dk === todayDateKey
+        ? todayDateBn
+        : dk === yesterdayDateKey
+        ? yesterdayDateBn
+        : undefined;
+    dailySnapshots[dk] = buildDaySnapshot(store, dk, fb);
+  }
+
+  const todaySnapshot = dailySnapshots[todayDateKey];
+
+  const availableDates = allDateKeys.map((dk) => ({
+    dateKey: dk,
+    dateBn: dailySnapshots[dk].dateBn,
+    isToday: dk === todayDateKey,
+    isYesterday: dk === yesterdayDateKey,
+    uniqueVisitors: dailySnapshots[dk].uniqueVisitors,
+    totalPageViews: dailySnapshots[dk].totalPageViews,
+  }));
+
+  // Peak Visitor Day across recorded daily snapshots
+  const nonEmptyDays = availableDates.filter((d) => d.uniqueVisitors > 0 || d.totalPageViews > 0);
   let peakVisitorDay: { dateKey: string; dateBn: string; uniqueCount: number; hits: number } | null = null;
-  if (dailyBuckets.length > 0) {
-    const best = dailyBuckets.reduce((top, cur) =>
-      cur.uniqueIds.length > top.uniqueIds.length ||
-      (cur.uniqueIds.length === top.uniqueIds.length && cur.hits > top.hits)
+  if (nonEmptyDays.length > 0) {
+    const best = nonEmptyDays.reduce((top, cur) =>
+      cur.uniqueVisitors > top.uniqueVisitors ||
+      (cur.uniqueVisitors === top.uniqueVisitors && cur.totalPageViews > top.totalPageViews)
         ? cur
         : top
     );
     peakVisitorDay = {
       dateKey: best.dateKey,
       dateBn: best.dateBn,
-      uniqueCount: best.uniqueIds.length,
-      hits: best.hits,
+      uniqueCount: best.uniqueVisitors,
+      hits: best.totalPageViews,
     };
-  } else if (deviceList.length > 0) {
+  } else {
     peakVisitorDay = {
-      dateKey: `${y}-${m}-${d}`,
-      dateBn: dhakaDate.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }),
-      uniqueCount: deviceList.length,
-      hits: totalPageViews,
+      dateKey: todayDateKey,
+      dateBn: todayDateBn,
+      uniqueCount: 0,
+      hits: 0,
     };
   }
 
-  const dailyTraffic = dailyBuckets
-    .map((b) => ({
-      dateKey: b.dateKey,
-      dateBn: b.dateBn,
-      unique: b.uniqueIds.length,
-      hits: b.hits,
-    }))
+  const dailyTraffic = [...availableDates]
     .sort((a, b) => a.dateKey.localeCompare(b.dateKey))
-    .slice(-7);
-
-  if (dailyTraffic.length === 0 && deviceList.length > 0) {
-    dailyTraffic.push({
-      dateKey: `${y}-${m}-${d}`,
-      dateBn: dhakaDate.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }),
-      unique: deviceList.length,
-      hits: totalPageViews,
-    });
-  }
+    .slice(-7)
+    .map((d) => ({
+      dateKey: d.dateKey,
+      dateBn: d.dateBn,
+      unique: d.uniqueVisitors,
+      hits: d.totalPageViews,
+    }));
 
   return {
-    uniqueVisitors,
-    totalPageViews,
+    // Top-level fields strictly reflect TODAY (Asia/Dhaka) — never yesterday or cumulative!
+    todayDateKey,
+    todayDateBn,
+    yesterdayDateKey,
+    uniqueVisitors: todaySnapshot.uniqueVisitors,
+    totalPageViews: todaySnapshot.totalPageViews,
     activeNowCount,
-    mobilePct,
-    topPages,
-    deviceLogs,
-    hourlyCurve,
+    mobilePct: todaySnapshot.mobilePct,
+    topPages: todaySnapshot.topPages,
+    deviceLogs: todaySnapshot.deviceLogs,
+    hourlyCurve: todaySnapshot.hourlyCurve,
+    availableDates,
+    dailySnapshots,
     dailyTraffic,
     peakVisitorDay,
-    retentionDays: 7,
+    retentionDays: RETENTION_DAYS,
   };
 }

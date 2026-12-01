@@ -20,8 +20,8 @@ export async function PUT(req: Request) {
     await syncTelemetryFromCloud();
     const body = await req.json().catch(() => ({}));
     mergeTelemetryBackup({
+      dateKey: body.dateKey,
       deviceLogs: body.deviceLogs,
-      topPages: body.topPages,
     });
     await syncTelemetryToCloud();
     return NextResponse.json({

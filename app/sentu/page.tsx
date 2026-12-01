@@ -146,6 +146,7 @@ export default function SentuAdminPage() {
   const [businessStatusFilter, setBusinessStatusFilter] = useState<"ALL" | "APPROVED" | "PENDING" | "REJECTED">("ALL");
   const [deviceLogSearch, setDeviceLogSearch] = useState("");
   const [deviceLogFilter, setDeviceLogFilter] = useState<"ALL" | "BD" | "HUMAN" | "BOT" | "Mobile" | "Desktop">("ALL");
+  const [selectedLogDate, setSelectedLogDate] = useState<string>("");
 
   // Announcement state editor
   const [announcementText, setAnnouncementText] = useState(localSettings.announcementText || "");
@@ -201,19 +202,23 @@ export default function SentuAdminPage() {
         let tJson = await teleRes.value.json();
         if (typeof window !== "undefined") {
           try {
-            const BACKUP_KEY = "kd_admin_visitor_logs_backup";
+            const BACKUP_KEY = "kd_admin_visitor_logs_backup_v2";
             const rawBackup = window.localStorage.getItem(BACKUP_KEY);
+            const serverTodayKey = tJson?.visitorAnalytics?.todayDateKey || "";
             const serverDevs = tJson?.visitorAnalytics?.deviceLogs || [];
-            if (rawBackup) {
+            if (rawBackup && serverTodayKey) {
               const backup = JSON.parse(rawBackup);
               const backupDevs = backup?.deviceLogs || [];
-              if (backupDevs.length > serverDevs.length) {
+              if (
+                backup?.todayDateKey === serverTodayKey &&
+                backupDevs.length > serverDevs.length
+              ) {
                 const mergeRes = await fetch("/api/admin/telemetry", {
                   method: "PUT",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({
+                    dateKey: serverTodayKey,
                     deviceLogs: backupDevs,
-                    topPages: backup?.topPages || [],
                   }),
                 });
                 if (mergeRes.ok) {
@@ -415,19 +420,23 @@ export default function SentuAdminPage() {
         let tJson = await res.json();
         if (typeof window !== "undefined") {
           try {
-            const BACKUP_KEY = "kd_admin_visitor_logs_backup";
+            const BACKUP_KEY = "kd_admin_visitor_logs_backup_v2";
             const rawBackup = window.localStorage.getItem(BACKUP_KEY);
+            const serverTodayKey = tJson?.visitorAnalytics?.todayDateKey || "";
             const serverDevs = tJson?.visitorAnalytics?.deviceLogs || [];
-            if (rawBackup) {
+            if (rawBackup && serverTodayKey) {
               const backup = JSON.parse(rawBackup);
               const backupDevs = backup?.deviceLogs || [];
-              if (backupDevs.length > serverDevs.length) {
+              if (
+                backup?.todayDateKey === serverTodayKey &&
+                backupDevs.length > serverDevs.length
+              ) {
                 const mergeRes = await fetch("/api/admin/telemetry", {
                   method: "PUT",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({
+                    dateKey: serverTodayKey,
                     deviceLogs: backupDevs,
-                    topPages: backup?.topPages || [],
                   }),
                 });
                 if (mergeRes.ok) {
@@ -1716,13 +1725,15 @@ export default function SentuAdminPage() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60">
-                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 block">ইউনিক ভিজিটর (ডিভাইস)</span>
+                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 block">
+                      আজকের ইউনিক ভিজিটর ({telemetry?.visitorAnalytics?.todayDateBn || "আজ"})
+                    </span>
                     <span className="text-xl font-black font-mono text-zinc-900 dark:text-white">
                       {toBnDigit(telemetry?.visitorAnalytics?.uniqueVisitors ?? 0)} জন
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/60">
-                    <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 block">মোট পেজভিউ</span>
+                    <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 block">আজকের পেজভিউ</span>
                     <span className="text-xl font-black font-mono text-zinc-900 dark:text-white">
                       {toBnDigit(telemetry?.visitorAnalytics?.totalPageViews ?? 0)}
                     </span>
@@ -1734,7 +1745,7 @@ export default function SentuAdminPage() {
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/60">
-                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 block">সবচেয়ে জনপ্রিয় পেজ</span>
+                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 block">আজকের শীর্ষ পেজ</span>
                     <span className="text-sm font-black font-mono text-zinc-900 dark:text-white truncate block mt-1">
                       {telemetry?.visitorAnalytics?.topPages?.[0]?.path || "/"}
                     </span>
@@ -1807,7 +1818,10 @@ export default function SentuAdminPage() {
           
           {/* TAB: LIVE TRAFFIC & REAL-TIME ANALYTICS */}
           {activeTab === "live_analytics" && (() => {
-            const va = telemetry?.visitorAnalytics || {
+            const rawVa = telemetry?.visitorAnalytics || {
+              todayDateKey: "",
+              todayDateBn: "আজ",
+              yesterdayDateKey: "",
               uniqueVisitors: 0,
               totalPageViews: 0,
               activeNowCount: 0,
@@ -1815,48 +1829,148 @@ export default function SentuAdminPage() {
               topPages: [],
               deviceLogs: [],
               hourlyCurve: [],
+              availableDates: [],
+              dailySnapshots: {},
             };
+            const effectiveDateKey = selectedLogDate || rawVa.todayDateKey || "";
+            const isViewingToday = !effectiveDateKey || effectiveDateKey === rawVa.todayDateKey;
+            const activeDaySnapshot =
+              (effectiveDateKey && rawVa.dailySnapshots?.[effectiveDateKey]) || {
+                dateKey: effectiveDateKey,
+                dateBn: isViewingToday
+                  ? rawVa.todayDateBn || "আজ"
+                  : effectiveDateKey
+                  ? new Date(`${effectiveDateKey}T12:00:00+06:00`).toLocaleDateString("bn-BD", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })
+                  : "আজ",
+                uniqueVisitors: isViewingToday ? rawVa.uniqueVisitors : 0,
+                totalPageViews: isViewingToday ? rawVa.totalPageViews : 0,
+                mobilePct: isViewingToday ? rawVa.mobilePct : 0,
+                topPages: isViewingToday ? rawVa.topPages : [],
+                deviceLogs: isViewingToday ? rawVa.deviceLogs : [],
+                hourlyCurve: isViewingToday ? rawVa.hourlyCurve : [],
+              };
+
+            const va = {
+              ...rawVa,
+              uniqueVisitors: activeDaySnapshot.uniqueVisitors,
+              totalPageViews: activeDaySnapshot.totalPageViews,
+              mobilePct: activeDaySnapshot.mobilePct,
+              topPages: activeDaySnapshot.topPages,
+              deviceLogs: activeDaySnapshot.deviceLogs,
+              hourlyCurve: activeDaySnapshot.hourlyCurve,
+            };
+            const availableDates: any[] = rawVa.availableDates || [];
+
             return (
               <div className="space-y-6 animate-in fade-in duration-200">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/70 px-4 py-3 text-xs text-sky-900 dark:text-sky-200">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-sky-600 shrink-0" />
-                    <span>
-                      <strong>রিয়েল ভিজিটর ও ডিভাইস আইডি ট্র্যাকিং:</strong> প্রতিটি ইউনিক ডিভাইস (<code className="font-mono font-bold">XX:XX:XX:XX:XX:XX</code>) একবারই ইউনিক ভিজিটর হিসেবে গণনা হয়; একই ডিভাইস থেকে বারবার এলে শুধু ভিজিট সংখ্যা ও ভিজিটকৃত পেজ আপডেট হয়। (নিরাপত্তার কারণে ওয়েব ব্রাউজার হার্ডওয়্যার NIC MAC দেয় না, তাই স্থায়ী ডিভাইস-ফিঙ্গারপ্রিন্ট ID ব্যবহৃত হয়েছে।)
-                    </span>
+                {/* STRICT DATE-BY-DATE SELECTOR BAR */}
+                <div className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3 shadow-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-extrabold text-zinc-900 dark:text-white">
+                          📅 তারিখ অনুযায়ী ভিজিটর লগ ও কাউন্ট ({activeDaySnapshot.dateBn})
+                        </span>
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                          {isViewingToday ? "আজকের লাইভ হিসাব (রাত ১২টায় রিসেট)" : "নির্বাচিত তারিখের আর্কাইভ"}
+                        </span>
+                      </div>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                        বাংলাদেশ সময় (Asia/Dhaka) অনুযায়ী প্রতিদিনের ভিজিটর সংখ্যা ও লগ সম্পূর্ণ আলাদা রাখা হয় — একদিনের হিসাব অন্যদিনে যোগ হয় না।
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <input
+                        type="date"
+                        value={effectiveDateKey}
+                        max={rawVa.todayDateKey || undefined}
+                        onChange={(e) => setSelectedLogDate(e.target.value)}
+                        className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-1.5 text-xs font-bold text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleRefreshTelemetry}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-bold hover:opacity-90 cursor-pointer shrink-0"
+                      >
+                        <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingTelemetry ? "animate-spin" : ""}`} />
+                        <span>রিফ্রেশ</span>
+                      </button>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleRefreshTelemetry}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-sky-200 dark:border-sky-800 text-xs font-bold text-sky-700 dark:text-sky-300 hover:bg-sky-100/60 cursor-pointer shrink-0"
-                  >
-                    <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingTelemetry ? "animate-spin" : ""}`} />
-                    <span>রিফ্রেশ</span>
-                  </button>
+
+                  {/* Quick Date Pills */}
+                  {availableDates.length > 0 && (
+                    <div className="flex items-center gap-1.5 flex-wrap pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                      {availableDates.slice(0, 8).map((dItem: any) => {
+                        const isSelected = effectiveDateKey === dItem.dateKey;
+                        const labelPrefix = dItem.isToday
+                          ? "আজ"
+                          : dItem.isYesterday
+                          ? "গতকাল"
+                          : dItem.dateBn;
+                        return (
+                          <button
+                            key={dItem.dateKey}
+                            type="button"
+                            onClick={() => setSelectedLogDate(dItem.dateKey)}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                              isSelected
+                                ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+                                : "bg-zinc-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300 border-zinc-200/80 dark:border-zinc-700 hover:border-emerald-400"
+                            }`}
+                          >
+                            <span>
+                              {dItem.isToday || dItem.isYesterday
+                                ? `${labelPrefix} (${dItem.dateBn})`
+                                : labelPrefix}
+                            </span>
+                            <span
+                              className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono ${
+                                isSelected
+                                  ? "bg-white/20 text-white"
+                                  : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-200"
+                              }`}
+                            >
+                              {toBnDigit(dItem.uniqueVisitors)} জন
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
                 {/* 4 Real KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="rounded-2xl border border-emerald-300/80 dark:border-emerald-800 bg-linear-to-br from-emerald-500/10 to-teal-500/5 p-4 space-y-1.5 shadow-xs">
                     <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-300">
-                      <span className="text-xs font-black">🟢 ইউনিক ভিজিটর (ডিভাইস)</span>
+                      <span className="text-xs font-black">
+                        🟢 {isViewingToday ? "আজকের ইউনিক ভিজিটর" : `${activeDaySnapshot.dateBn}-এর ভিজিটর`}
+                      </span>
                       <Users className="h-4 w-4 text-emerald-600" />
                     </div>
                     <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
                       {toBnDigit(va.uniqueVisitors)} জন
                     </div>
-                    <p className="text-[11px] text-zinc-500">একই ডিভাইসে ডুপ্লিকেট গণনা বন্ধ</p>
+                    <p className="text-[11px] text-zinc-500">শুধুমাত্র {activeDaySnapshot.dateBn} তারিখের ইউনিক ডিভাইস</p>
                   </div>
 
                   <div className="rounded-2xl border border-sky-300/80 dark:border-sky-800 bg-linear-to-br from-sky-500/10 to-blue-500/5 p-4 space-y-1.5 shadow-xs">
                     <div className="flex items-center justify-between text-sky-800 dark:text-sky-300">
-                      <span className="text-xs font-black">📈 মোট পেজভিউ (রিয়েল)</span>
+                      <span className="text-xs font-black">
+                        📈 {isViewingToday ? "আজকের মোট পেজভিউ" : "ওই দিনের মোট পেজভিউ"}
+                      </span>
                       <Eye className="h-4 w-4 text-sky-600" />
                     </div>
                     <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
                       {toBnDigit(va.totalPageViews)}
                     </div>
-                    <p className="text-[11px] text-zinc-500">সকল পেজের মোট ভিজিট সংখ্যা</p>
+                    <p className="text-[11px] text-zinc-500">{activeDaySnapshot.dateBn} তারিখের মোট পেজ ভিজিট</p>
                   </div>
 
                   <div className="rounded-2xl border border-purple-300/80 dark:border-purple-800 bg-linear-to-br from-purple-500/10 to-indigo-500/5 p-4 space-y-1.5 shadow-xs">
@@ -2014,10 +2128,10 @@ export default function SentuAdminPage() {
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
                             <h3 className="font-extrabold text-base sm:text-lg tracking-tight text-zinc-900 dark:text-white">
-                              ডিভাইস, MAC-Style ID ও লোকেশন ভিত্তিক ভিজিটর লগ
+                              ভিজিটর ডিভাইস লগ — {activeDaySnapshot.dateBn}
                             </h3>
                             <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                              মোট ইউনিক ডিভাইস: {toBnDigit(allDevs.length)}
+                              এই তারিখে ইউনিক ডিভাইস: {toBnDigit(allDevs.length)}
                             </span>
                           </div>
                           <p className="text-xs text-zinc-500 dark:text-zinc-400">
