@@ -1,22 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <defs>
-    <linearGradient id="kd-master-bg" x1="52" y1="26" x2="460" y2="486" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pin-master-grad" x1="22" y1="10" x2="98" y2="108" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#10B981" />
-      <stop offset="55%" stop-color="#059669" />
-      <stop offset="100%" stop-color="#064E3B" />
+      <stop offset="100%" stop-color="#0D9488" />
     </linearGradient>
   </defs>
-
-  <!-- Modern Squircle Base -->
-  <rect x="24" y="24" width="464" height="464" rx="128" fill="url(#kd-master-bg)" />
-  <rect x="30" y="30" width="452" height="452" rx="122" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="8" />
-
-  <!-- Geometric Search Lens Ring -->
-  <circle cx="228" cy="228" r="106" stroke="#FFFFFF" stroke-width="36" />
-
-  <!-- 45-Degree Precision Handle -->
-  <path d="M306 306L382 382" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" />
-
-  <!-- North-East Discovery Compass Dart -->
-  <path d="M275 181L241 276L221 234L179 214L275 181Z" fill="#A7F3D0" />
+  <ellipse cx="60" cy="112" rx="18" ry="3.5" fill="#059669" fill-opacity="0.22" />
+  <path d="M60 104C51 89 22 66 22 43A38 38 0 1 1 98 43C98 66 69 89 60 104Z" fill="url(#pin-master-grad)" />
+  <path d="M32 34A31 31 0 0 1 59 15" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M75 60L88 73A4.2 4.2 0 0 1 82 79L69 66Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+  <circle cx="85" cy="76" r="3.2" fill="#10B981" />
+  <circle cx="58" cy="43" r="24" fill="#FFFFFF" stroke="#F1F5F9" stroke-width="2.5" />
+  <circle cx="58" cy="25" r="1.5" fill="#64748B" />
+  <circle cx="76" cy="43" r="1.5" fill="#64748B" />
+  <circle cx="58" cy="61" r="1.5" fill="#64748B" />
+  <circle cx="40" cy="43" r="1.5" fill="#64748B" />
+  <line x1="58" y1="43" x2="58" y2="31" stroke="#0F172A" stroke-width="3" stroke-linecap="round" />
+  <line x1="58" y1="43" x2="70" y2="36" stroke="#059669" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="58" cy="43" r="2.8" fill="#0F172A" />
 </svg>

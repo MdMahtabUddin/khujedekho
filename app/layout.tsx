@@ -11,6 +11,7 @@ import { SectionSettingsProvider } from "@/components/SectionSettingsContext";
 import { Navbar } from "@/components/Navbar";
 import { MobileNav } from "@/components/MobileNav";
 import { Footer } from "@/components/Footer";
+import { BrandIntroPreloader } from "@/components/BrandIntroPreloader";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/next";
@@ -330,6 +331,7 @@ export default function RootLayout({
               <AuthProvider>
                 <LocationProvider>
                   <SectionSettingsProvider>
+                    <BrandIntroPreloader />
                     <PwaInstallPrompt />
                     <Navbar />
                     <LayoutPreferencesModal />
