@@ -114,6 +114,24 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/manifest.json",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
+        source: "/sw.js",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
         source: "/logo-icon.svg",
         headers: [
           {

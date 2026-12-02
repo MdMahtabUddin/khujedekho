@@ -1,8 +1,8 @@
 // app/search/page.tsx - Complete Search & Explorer for All 1,425+ Places Across Bangladesh
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "@/components/LanguageContext";
 import { useUserLocation } from "@/components/LocationContext";
 import { BusinessCard } from "@/components/BusinessCard";
@@ -34,19 +34,34 @@ const DIVISIONS = [
 ];
 
 function SearchPageContent() {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const { lang, t } = useLanguage();
   const { userLocation, locationName, detectLocation, detecting } = useUserLocation();
 
-  const [q, setQ] = useState(searchParams.get("q") || "");
-  const [division, setDivision] = useState(searchParams.get("division") || "");
-  const [category, setCategory] = useState(searchParams.get("category") || "");
-  const [openStatus, setOpenStatus] = useState(searchParams.get("openStatus") || "");
-  const [district, setDistrict] = useState(searchParams.get("district") || "");
-  const [area, setArea] = useState(searchParams.get("area") || "");
-  const [verifiedOnly, setVerifiedOnly] = useState(searchParams.get("verified") === "true");
-  const [sort, setSort] = useState(searchParams.get("sort") || "relevance");
+  const [q, setQ] = useState("");
+  const [division, setDivision] = useState("");
+  const [category, setCategory] = useState("");
+  const [openStatus, setOpenStatus] = useState("");
+  const [district, setDistrict] = useState("");
+  const [area, setArea] = useState("");
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [sort, setSort] = useState("relevance");
+  const [urlHydrated, setUrlHydrated] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const rawQ = sp.get("q") || "";
+    if (rawQ && rawQ !== "{search_term_string}") setQ(rawQ);
+    if (sp.get("division")) setDivision(sp.get("division") || "");
+    if (sp.get("category")) setCategory(sp.get("category") || "");
+    if (sp.get("openStatus")) setOpenStatus(sp.get("openStatus") || "");
+    if (sp.get("district")) setDistrict(sp.get("district") || "");
+    if (sp.get("area")) setArea(sp.get("area") || "");
+    if (sp.get("verified") === "true") setVerifiedOnly(true);
+    if (sp.get("sort")) setSort(sp.get("sort") || "relevance");
+    setUrlHydrated(true);
+  }, []);
 
   const [businesses, setBusinesses] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -80,8 +95,9 @@ function SearchPageContent() {
     loadMetadata();
   }, []);
 
-  // Fetch businesses whenever search criteria changes
+  // Fetch businesses whenever search criteria changes (after initial URL hydration)
   useEffect(() => {
+    if (!urlHydrated) return;
     async function fetchResults() {
       setLoading(true);
       const params = new URLSearchParams();
@@ -114,7 +130,7 @@ function SearchPageContent() {
     }
 
     fetchResults();
-  }, [q, division, category, openStatus, district, area, verifiedOnly, sort, userLocation]);
+  }, [urlHydrated, q, division, category, openStatus, district, area, verifiedOnly, sort, userLocation]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -524,9 +540,5 @@ function SearchPageContent() {
 }
 
 export default function SearchPage() {
-  return (
-    <Suspense fallback={<div className="p-10 text-center font-bold text-zinc-500">Loading search...</div>}>
-      <SearchPageContent />
-    </Suspense>
-  );
+  return <SearchPageContent />;
 }

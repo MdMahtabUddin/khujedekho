@@ -77,6 +77,14 @@ function deflectRequest(req: NextRequest, pathname: string, isRepeatBan: boolean
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
+  // Canonicalize literal Schema.org SearchAction placeholder URLs probed by Googlebot
+  if (
+    pathname === "/search" &&
+    (search.includes("search_term_string") || search.includes("%7Bsearch_term_string%7D"))
+  ) {
+    return NextResponse.redirect(new URL("/search", req.url), { status: 301 });
+  }
+
   // Never intercept static assets, Next internals, or the deflection page itself
   if (
     pathname.startsWith("/_next") ||
