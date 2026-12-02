@@ -1,4 +1,4 @@
-// app/launches/page.tsx - Ultra-Premium Animated Bangladesh Waterways & Real-Time Launch Tracking Engine
+// app/launches/page.tsx - Clean Modern International Standard Bangladesh Waterways & Live Launch Hub
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -11,42 +11,30 @@ import {
 } from "@/lib/ferryWaterwaysLive";
 import {
   getAllLiveLaunches,
-  getLiveLaunchStatus,
   DynamicLaunchTracking,
   BANGLADESH_LAUNCH_DATABASE,
 } from "@/lib/launchLiveTracking";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
   Ship,
-  Anchor,
   Clock,
-  ArrowLeft,
-  ArrowRight,
   Search,
   Phone,
-  ShieldCheck,
   AlertCircle,
   ExternalLink,
-  LifeBuoy,
-  Radio,
   Truck,
   Car,
   Bus,
   Gauge,
-  Compass,
   AlertTriangle,
   X,
-  ChevronRight,
   ChevronDown,
   ChevronUp,
-  Waves,
-  Sparkles,
   MapPin,
-  Calendar,
   CheckCircle2,
   RefreshCw,
-  Palmtree,
-  Trees,
+  ArrowUpRight,
+  SlidersHorizontal,
 } from "lucide-react";
 
 type ProcessedLaunch = (typeof BANGLADESH_LAUNCH_DATABASE)[number] & {
@@ -55,7 +43,6 @@ type ProcessedLaunch = (typeof BANGLADESH_LAUNCH_DATABASE)[number] & {
   departureTimeFormatted: string;
   diffMins: number;
   countdownLabel: string;
-  statusBadgeClass: string;
   statusType: "upcoming" | "boarding" | "departing" | "sailing";
   deckFare: string;
   acFare: string;
@@ -71,7 +58,6 @@ export default function LaunchSchedulePage() {
   const [isFerryRadarOpen, setIsFerryRadarOpen] = useState<boolean>(true);
   const [isRiverWarningOpen, setIsRiverWarningOpen] = useState<boolean>(false);
 
-  // 1. Current Real-Time Dhaka Minutes & Day Clock
   const [dhakaNowMins, setDhakaNowMins] = useState<number>(() => {
     const now = new Date();
     const utc = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -79,7 +65,6 @@ export default function LaunchSchedulePage() {
     return bst.getHours() * 60 + bst.getMinutes();
   });
 
-  // Live BST Clock String
   const [currentTimeStr, setCurrentTimeStr] = useState<string>("");
   const [liveLaunches, setLiveLaunches] = useState<DynamicLaunchTracking[]>([]);
 
@@ -94,7 +79,7 @@ export default function LaunchSchedulePage() {
       const ampm = hours >= 12 ? "PM" : "AM";
       const h12 = hours % 12 || 12;
       const pad = (n: number) => (n < 10 ? "0" + n : n);
-      setCurrentTimeStr(`${h12}:${pad(mins)}:${pad(secs)} ${ampm} (BST)`);
+      setCurrentTimeStr(`${h12}:${pad(mins)}:${pad(secs)} ${ampm} BST`);
       setDhakaNowMins(hours * 60 + mins);
       setLiveLaunches(getAllLiveLaunches(launchDirection));
     };
@@ -104,7 +89,6 @@ export default function LaunchSchedulePage() {
     return () => clearInterval(interval);
   }, [launchDirection]);
 
-  // 2. Compute Real-time Departure & Countdown for all launches
   const processedAllLaunches: ProcessedLaunch[] = useMemo(() => {
     return BANGLADESH_LAUNCH_DATABASE.map((launch: any): ProcessedLaunch => {
       const baseHour = launch.baseDepartureHour || 20.0;
@@ -113,7 +97,6 @@ export default function LaunchSchedulePage() {
       const depMins = depH * 60 + depM;
 
       let diffMins = depMins - dhakaNowMins;
-      // If it departed more than 4 hours ago, consider it for tomorrow
       if (diffMins < -240) {
         diffMins += 24 * 60;
       }
@@ -124,31 +107,26 @@ export default function LaunchSchedulePage() {
       const departureTimeFormatted = `${toBnDigit(h12)}:${toBnDigit(mPad)} ${ampm}`;
 
       let countdownLabel = "";
-      let statusBadgeClass = "";
       let statusType: "upcoming" | "boarding" | "departing" | "sailing" = "upcoming";
 
       if (diffMins > 60) {
         const hrs = Math.floor(diffMins / 60);
         const mins = diffMins % 60;
-        countdownLabel = `আর ${toBnDigit(hrs)} ঘণ্টা ${toBnDigit(mins)} মি. পর ছাড়বে`;
-        statusBadgeClass = "bg-cyan-500/15 text-cyan-200 border-cyan-400/40";
+        countdownLabel = `${toBnDigit(hrs)} ঘণ্টা ${toBnDigit(mins)} মি. পর`;
         statusType = "upcoming";
       } else if (diffMins > 0 && diffMins <= 60) {
-        countdownLabel = `বোর্ডিং চলছে (${toBnDigit(diffMins)} মি. বাকি)`;
-        statusBadgeClass = "bg-amber-500/25 text-amber-200 border-amber-400/60 animate-pulse font-bold";
+        countdownLabel = `বোর্ডিং (${toBnDigit(diffMins)} মি. বাকি)`;
         statusType = "boarding";
       } else if (diffMins <= 0 && diffMins >= -45) {
-        countdownLabel = "এখন ছাড়ছে (গেট ক্লোজিং)";
-        statusBadgeClass = "bg-emerald-500/25 text-emerald-200 border-emerald-400/60 animate-pulse font-bold";
+        countdownLabel = "এখন ছাড়ছে";
         statusType = "departing";
       } else {
         countdownLabel = "নদীতে চলমান";
-        statusBadgeClass = "bg-blue-500/15 text-blue-200 border-blue-400/30";
         statusType = "sailing";
       }
 
-      const deckFare = launch.cabins?.[3]?.fareBn || launch.cabins?.[0]?.fareBn || "৩৫০ ৳";
-      const acFare = launch.cabins?.[1]?.fareBn || launch.cabins?.[0]?.fareBn || "১,২০০+ ৳";
+      const deckFare = launch.cabins?.[3]?.fareBn || launch.cabins?.[0]?.fareBn || "৳৩৫০";
+      const acFare = launch.cabins?.[1]?.fareBn || launch.cabins?.[0]?.fareBn || "৳১,২০০+";
 
       return {
         ...launch,
@@ -157,7 +135,6 @@ export default function LaunchSchedulePage() {
         departureTimeFormatted,
         diffMins,
         countdownLabel,
-        statusBadgeClass,
         statusType,
         deckFare,
         acFare,
@@ -166,12 +143,12 @@ export default function LaunchSchedulePage() {
     }).sort((a, b) => a.sortWeight - b.sortWeight);
   }, [dhakaNowMins]);
 
-  // 3. Top 3 Real-time Upcoming Launches for Hero Card
-  const top3RealtimeLaunches: ProcessedLaunch[] = useMemo(() => {
-    return processedAllLaunches.slice(0, 3);
-  }, [processedAllLaunches]);
+  const top3RealtimeLaunches = useMemo(
+    () => processedAllLaunches.slice(0, 3),
+    [processedAllLaunches]
+  );
 
-  // Real-time Dynamic Ferry Ghat Queues
+  // BIWTC Ferry Ghats
   const [ferryGhats, setFerryGhats] = useState<FerryGhatLiveStatus[]>(() => getLiveFerryGhats());
   const [ferryFilter, setFerryFilter] = useState<string>("all");
   const [ferryRefreshKey, setFerryRefreshKey] = useState<number>(0);
@@ -190,9 +167,12 @@ export default function LaunchSchedulePage() {
     setIsRefreshingFerry(true);
     const nextKey = ferryRefreshKey + 1;
     setFerryRefreshKey(nextKey);
-    const freshData = getLiveFerryGhats(undefined, nextKey);
-    setFerryGhats(freshData);
-    setLastRefreshedNotice(lang === "bn" ? "ঘাট নিয়ন্ত্রণ কক্ষ থেকে সর্বশেষ তথ্য সফলভাবে সিঙ্ক হয়েছে!" : "Successfully synced latest data from BIWTC Ferry Control Rooms!");
+    setFerryGhats(getLiveFerryGhats(undefined, nextKey));
+    setLastRefreshedNotice(
+      lang === "bn"
+        ? "ঘাট নিয়ন্ত্রণ কক্ষ থেকে সর্বশেষ তথ্য সিঙ্ক হয়েছে।"
+        : "Synced latest telemetry from BIWTC Ferry Control Rooms."
+    );
     setTimeout(() => {
       setIsRefreshingFerry(false);
       setTimeout(() => setLastRefreshedNotice(""), 3500);
@@ -214,7 +194,6 @@ export default function LaunchSchedulePage() {
     return true;
   });
 
-  // Filter launches with Saint Martin, Sundarbans, Monpura and All Regions
   const filteredLiveLaunches = useMemo(() => {
     return liveLaunches.filter((l) => {
       if (selectedRouteFilter !== "all") {
@@ -252,11 +231,29 @@ export default function LaunchSchedulePage() {
         } else if (selectedRouteFilter === "chandpur") {
           if (!l.routeBn.includes("চাঁদপুর") && !l.routeEn.includes("Chandpur")) return false;
         } else if (selectedRouteFilter === "bhola") {
-          if (!l.routeBn.includes("ভোলা") && !l.routeBn.includes("চরফ্যাশন") && !l.routeEn.includes("Bhola") && !l.routeEn.includes("Fasson")) return false;
+          if (
+            !l.routeBn.includes("ভোলা") &&
+            !l.routeBn.includes("চরফ্যাশন") &&
+            !l.routeEn.includes("Bhola") &&
+            !l.routeEn.includes("Fasson")
+          )
+            return false;
         } else if (selectedRouteFilter === "patuakhali") {
-          if (!l.routeBn.includes("পটুয়াখালী") && !l.routeBn.includes("বরগুনা") && !l.routeBn.includes("ঝালকাঠি") && !l.routeEn.includes("Patuakhali") && !l.routeEn.includes("Barguna")) return false;
+          if (
+            !l.routeBn.includes("পটুয়াখালী") &&
+            !l.routeBn.includes("বরগুনা") &&
+            !l.routeBn.includes("ঝালকাঠি") &&
+            !l.routeEn.includes("Patuakhali") &&
+            !l.routeEn.includes("Barguna")
+          )
+            return false;
         } else if (selectedRouteFilter === "highspeed") {
-          if (l.serviceCategory !== "day_highspeed" && !l.vesselNameBn.includes("গ্রিন লাইন") && !l.vesselNameBn.includes("ওয়াটার বাস")) return false;
+          if (
+            l.serviceCategory !== "day_highspeed" &&
+            !l.vesselNameBn.includes("গ্রিন লাইন") &&
+            !l.vesselNameBn.includes("ওয়াটার বাস")
+          )
+            return false;
         } else if (selectedRouteFilter === "steamer") {
           if (l.serviceCategory !== "biwtc_steamer") return false;
         }
@@ -278,618 +275,402 @@ export default function LaunchSchedulePage() {
   }, [liveLaunches, selectedRouteFilter, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 pb-28 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* ========================================================================= */}
-      {/* 1. CLEAN NAUTICAL NAVIGATION HEADER */}
-      {/* ========================================================================= */}
-      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-xl">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3.5">
-          <div className="flex items-center justify-between gap-3">
-            {/* Left: Back Link & Waterways Identity */}
-            <div className="flex items-center gap-3">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-400 hover:text-cyan-400 transition-colors p-1.5 -ml-1.5 rounded-lg hover:bg-white/5"
-                title={lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}
-              >
-                <ArrowLeft className="h-4 w-4" />
-                <span className="hidden sm:inline">{lang === "bn" ? "মূল পাতা" : "Home"}</span>
+    <div className="min-h-screen bg-zinc-50/70 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pb-20">
+      {/* ===================================================================== */}
+      {/* 1. CLEAN INTERNATIONAL HEADER                                         */}
+      {/* ===================================================================== */}
+      <header className="border-b border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 sm:py-6 space-y-4">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <nav className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+              <Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+                {lang === "bn" ? "হোম" : "Home"}
               </Link>
-              <div className="h-4 w-px bg-zinc-800 hidden sm:block" />
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-600 text-white shrink-0">
-                  <Ship className="h-4 w-4" />
-                </div>
-                <div>
-                  <h1 className="text-sm sm:text-base font-black tracking-tight text-white">
-                    {lang === "bn" ? "বাংলাদেশ নৌপরিবহন ও লাইভ লঞ্চ" : "Bangladesh Waterways & Launches"}
-                  </h1>
-                </div>
+              <span>/</span>
+              <span className="text-zinc-900 dark:text-zinc-100 font-medium">
+                {lang === "bn" ? "লঞ্চ ও নৌপরিবহন" : "Launches & Waterways"}
+              </span>
+            </nav>
+
+            <div className="flex items-center gap-4">
+              <Link
+                href="/buses"
+                className="hidden sm:inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white font-medium transition-colors"
+              >
+                <span>{lang === "bn" ? "বাস রুট" : "Bus Routes"}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/trains"
+                className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white font-medium transition-colors"
+              >
+                <span>{lang === "bn" ? "ট্রেন সময়সূচি" : "Train Schedule"}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                  {lang === "bn"
+                    ? "বাংলাদেশ নৌপরিবহন, লঞ্চ ও ফেরিঘাট হাব"
+                    : "Bangladesh Waterways, Launches & Ferry Hub"}
+                </h1>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span>{currentTimeStr || "BST Live"}</span>
+                </span>
               </div>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                {lang === "bn"
+                  ? "সদরঘাট, টেকনাফ ও মোংলা থেকে বরিশাল, চাঁদপুর, ভোলা, সেন্টমার্টিন ও সুন্দরবন রুটের লঞ্চ সময়সূচি, কেবিন ভাড়া এবং ফেরিঘাট লাইভ কিউ।"
+                  : "Live launch schedules, cabin fares, river channel positions, and BIWTC ferry ghat queue status."}
+              </p>
             </div>
 
-            {/* Right: Live BST Clock, Port Signal & Helpline */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
               <button
                 type="button"
                 onClick={() => setIsRiverWarningOpen(!isRiverWarningOpen)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 hover:border-amber-400/60 px-2.5 py-1 text-[11px] font-bold text-amber-300 transition-colors cursor-pointer"
-                title="আবহাওয়া অধিদপ্তর নদীবন্দর সতর্ক সংকেত নির্দেশিকা"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-amber-200 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/40 text-xs font-semibold text-amber-800 dark:text-amber-300 cursor-pointer"
               >
-                <AlertTriangle className="h-3 w-3 text-amber-400 shrink-0" />
-                <span className="hidden sm:inline">নদী সংকেত:</span>
-                <span className="font-mono text-emerald-400">১ নং</span>
+                <AlertTriangle className="h-3.5 w-3.5" />
+                <span>{lang === "bn" ? "নদী সংকেত: ১ নং" : "Signal: #1"}</span>
               </button>
-
-              <div className="hidden lg:flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-mono text-cyan-300">
-                <Clock className="h-3 w-3 text-cyan-400" />
-                <span>{currentTimeStr || "BST"}</span>
-              </div>
 
               <a
                 href="tel:16111"
-                className="inline-flex items-center gap-1 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white px-3 py-1 text-[11px] font-bold transition-colors shrink-0"
-                title="বিআইডব্লিউটিএ নদীবন্দর জরুরি হেল্পলাইন"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold transition-colors"
               >
-                <Phone className="h-3 w-3" />
-                <span>১৬১১১</span>
+                <Phone className="h-3.5 w-3.5" />
+                <span>BIWTA ১৬১১১</span>
               </a>
             </div>
           </div>
-        </div>
-      </header>
 
-      {/* ========================================================================= */}
-      {/* 2. BMD RIVER PORT WARNING DRAWER / ADVISORY (COLLAPSIBLE) */}
-      {/* ========================================================================= */}
-      {isRiverWarningOpen && (
-        <section className="bg-amber-950/40 border-b border-amber-500/30 px-4 sm:px-6 py-4 animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="mx-auto max-w-7xl flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
-                <AlertCircle className="h-5 w-5" />
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <strong className="text-sm font-black text-amber-200">
-                    বাংলাদেশ আবহাওয়া অধিদপ্তর (BMD) অভ্যন্তরীণ নদীবন্দর বুলেটিন
-                  </strong>
-                  <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.2 text-[10px] font-black">
-                    স্বাভাবিক চলাচল
-                  </span>
+          {isRiverWarningOpen && (
+            <div className="rounded-xl border border-amber-200/80 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-3.5 flex items-start justify-between gap-3 text-xs">
+              <div className="flex items-start gap-2.5">
+                <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <div className="font-bold text-amber-900 dark:text-amber-200">
+                    {lang === "bn"
+                      ? "আবহাওয়া অধিদপ্তর (BMD) অভ্যন্তরীণ নদীবন্দর বুলেটিন — স্বাভাবিক চলাচল"
+                      : "BMD Inland River Port Bulletin — Normal Operation"}
+                  </div>
+                  <p className="text-zinc-600 dark:text-zinc-300">
+                    {BMD_RIVER_WARNING.meaningBn} — {BMD_RIVER_WARNING.instructionsBn}
+                  </p>
                 </div>
-                <p className="text-zinc-300">
-                  {BMD_RIVER_WARNING.meaningBn} — {BMD_RIVER_WARNING.instructionsBn}
-                </p>
               </div>
-            </div>
-            <div className="flex items-center gap-2 self-end md:self-auto shrink-0">
               <button
                 type="button"
                 onClick={() => setIsRiverWarningOpen(false)}
-                className="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-300 text-xs font-bold transition-colors cursor-pointer"
+                className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
               >
-                বন্ধ করুন ✕
+                <X className="h-4 w-4" />
               </button>
             </div>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </header>
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-        {/* ========================================================================= */}
-        {/* 3. EXECUTIVE REAL-TIME DEPARTURE HUB: HERO COUNTDOWN & TELEMETRY */}
-        {/* ========================================================================= */}
-        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-5 sm:p-7 space-y-5">
-          {/* Top Bar: Live Telemetry Status & Booking Link */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
-            <div className="flex items-start sm:items-center gap-3.5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-600 text-white shrink-0">
-                <Compass className="h-6 w-6" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-lg sm:text-2xl font-black text-white tracking-tight">
-                    {lang === "bn" ? "লাইভ লঞ্চ ট্র্যাকিং ও অনলাইন কেবিন বুকিং" : "Live Launch Telemetry & Cabin Booking"}
-                  </h2>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold border border-cyan-500/30">
-                    ৫৫টি নৌযান ও ক্রুজ লাইভ
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+        {/* =================================================================== */}
+        {/* 2. COMPACT NEXT 3 UPCOMING DEPARTURES                               */}
+        {/* =================================================================== */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-zinc-900 dark:text-white">
+              {lang === "bn" ? "পরবর্তী ৩টি আসন্ন লঞ্চ ছাড়ার সময়" : "Next 3 Upcoming Departures"}
+            </h2>
+            <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              {lang === "bn" ? "সদরঘাট / মূল ঘাট সময়সূচি" : "Terminal schedule"}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {top3RealtimeLaunches.map((launch, idx) => (
+              <div
+                key={launch.id}
+                className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col justify-between gap-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                      #{toBnDigit(idx + 1)} • {launch.departureTimeFormatted}
+                    </span>
+                    <h3 className="text-sm font-bold text-zinc-950 dark:text-white truncate mt-0.5">
+                      {lang === "bn" ? launch.vesselNameBn : launch.vesselNameEn}
+                    </h3>
+                  </div>
+
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold shrink-0 ${
+                      launch.statusType === "boarding"
+                        ? "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
+                        : launch.statusType === "departing"
+                        ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                    }`}
+                  >
+                    {launch.countdownLabel}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-300/80 mt-1 max-w-3xl">
-                  {lang === "bn"
-                    ? "সেন্টমার্টিন দ্বীপ, সুন্দরবন ইকো-সাফারি, মনপুরা, হাতিয়া, বরিশাল ও চাঁদপুর রুটের সব লঞ্চের রিয়েল-টাইম কাউন্টডাউন, নটিক্যাল গতি, কেবিন ভাড়া এবং সরাসরি কল।"
-                    : "Live countdown, nautical knots speed, pontoon boarding times, cabin fares, and direct agent booking dialer."}
-                </p>
-              </div>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <a
-                href="https://shohoz.com/launch-tickets"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white text-xs font-black shadow-lg shadow-cyan-600/30 transition-all hover:scale-102 active:scale-95"
-              >
-                <span>অনলাইন লঞ্চ টিকিট</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-
-              <a
-                href="tel:16111"
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-200 text-xs font-bold border border-white/15 transition-all"
-                title="বিআইডব্লিউটিএ নদীবন্দর হেল্পলাইন"
-              >
-                <Phone className="h-3.5 w-3.5 text-cyan-400" />
-                <span>১৬১১১</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Metrics Bar */}
-          <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
-              <span className="text-[11px] text-cyan-300 font-bold block mb-0.5">🏝️ সেন্টমার্টিন পর্যটন</span>
-              <strong className="text-base sm:text-lg font-mono font-black text-white">৫টি সি-ক্রুজ ও জাহাজ</strong>
-            </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
-              <span className="text-[11px] text-emerald-300 font-bold block mb-0.5">🌲 সুন্দরবন ও মোংলা</span>
-              <strong className="text-base sm:text-lg font-mono font-black text-white">৩টি সাফারি ক্রুজ</strong>
-            </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
-              <span className="text-[11px] text-teal-300 font-bold block mb-0.5">🌊 মনপুরা ও নিঝুম দ্বীপ</span>
-              <strong className="text-base sm:text-lg font-mono font-black text-white">৬টি আইল্যান্ড এক্সপ্রেস</strong>
-            </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
-              <span className="text-[11px] text-amber-300 font-bold block mb-0.5">🏛️ দক্ষিণাঞ্চল ও চাঁদপুর</span>
-              <strong className="text-base sm:text-lg font-mono font-black text-white">৪১টি বিলাসবহুল লঞ্চ</strong>
-            </div>
-          </div>
-
-          {/* Top 3 Real-time Upcoming Launches Countdown Section */}
-          <div className="relative z-10 mt-6 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black uppercase text-cyan-300 tracking-wider flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse" />
-                <span>বর্তমান সময়ের সাথে সিঙ্ক করা পরবর্তী ৩টি আসন্ন লঞ্চ:</span>
-              </span>
-              <span className="text-[11px] text-zinc-400 font-mono hidden sm:inline">
-                স্বয়ংক্রিয় লাইভ সিঙ্ক
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {top3RealtimeLaunches.map((ln: ProcessedLaunch) => (
-                <div
-                  key={ln.id}
-                  className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-4 sm:p-5 text-white hover:border-cyan-400/80 hover:bg-white/10 hover:shadow-xl hover:shadow-cyan-500/10 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group/card flex flex-col justify-between space-y-3.5"
-                >
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-500 opacity-80 group-hover/card:opacity-100 transition-opacity" />
-
-                  {/* Card Top: Pontoon + Departure Time */}
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-[10px] font-bold text-cyan-200 truncate">
-                      📍 {ln.departurePointBn}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 font-mono text-xs font-black text-white shrink-0 tracking-wide">
-                      {ln.departureTimeFormatted}
-                    </span>
-                  </div>
-
-                  {/* Vessel Name & Route */}
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-white group-hover/card:text-cyan-300 transition-colors leading-tight">
-                      {ln.vesselNameBn}
-                    </h3>
-                    <p className="text-xs text-zinc-300 flex items-center gap-1.5 mt-1 font-medium truncate">
-                      <span className="text-cyan-400 font-bold truncate">{ln.departurePointBn.split(" ")[0]}</span>
-                      <ArrowRight className="h-3 w-3 text-zinc-400 shrink-0" />
-                      <span className="text-white font-bold truncate">{ln.destinationBn}</span>
-                    </p>
-                  </div>
-
-                  {/* Live Real-Time Countdown Strip */}
-                  <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-black border ${ln.statusBadgeClass}`}>
-                    <span className="h-2 w-2 rounded-full bg-cyan-400 animate-ping shrink-0" />
-                    <span className="truncate">{ln.countdownLabel}</span>
-                  </div>
-
-                  {/* Fare Strip & Action Buttons */}
-                  <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-                    <div>
-                      <span className="text-[10px] text-zinc-400 block font-medium">ভাড়া তালিকা</span>
-                      <span className="font-mono text-xs font-bold text-white">
-                        ডেক: {ln.deckFare} | এসি: {ln.acFare}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <a
-                        href={`tel:${ln.contactNumber.split(",")[0].trim()}`}
-                        className="p-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white transition-all shadow-xs active:scale-95"
-                        title="লঞ্চ বুকিং নম্বরে কল করুন"
-                      >
-                        <Phone className="h-3.5 w-3.5" />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const trackingObj = getLiveLaunchStatus(ln.id, "up");
-                          setSelectedLaunchModal(trackingObj);
-                        }}
-                        className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-zinc-200 border border-white/10 transition-all cursor-pointer active:scale-95"
-                      >
-                        কেবিন
-                      </button>
-                    </div>
-                  </div>
+                <div className="text-xs text-zinc-600 dark:text-zinc-400 truncate">
+                  {lang === "bn" ? launch.routeBn : launch.routeEn}
                 </div>
-              ))}
-            </div>
+
+                <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs">
+                  <span className="text-zinc-500 dark:text-zinc-400 tabular-nums">
+                    {lang === "bn" ? "ডেক:" : "Deck:"}{" "}
+                    <strong className="text-zinc-900 dark:text-white">{launch.deckFare}</strong>
+                  </span>
+                  <span className="text-zinc-500 dark:text-zinc-400 tabular-nums">
+                    {lang === "bn" ? "কেবিন:" : "Cabin:"}{" "}
+                    <strong className="text-zinc-900 dark:text-white">{launch.acFare}</strong>
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* ========================================================================= */}
-        {/* 4. PRIMARY CONTROLS: ROUTE FILTER CHIPS, SEARCH & UP/DOWN DIRECTION */}
-        {/* ========================================================================= */}
-        <section className="space-y-4">
-          {/* Up & Down Direction Toggle */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-zinc-900 border border-zinc-800 p-2 sm:p-2.5 rounded-2xl shadow-md">
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+        {/* =================================================================== */}
+        {/* 3. UNIFIED DIRECTION, ROUTE FILTER & SEARCH TOOLBAR                 */}
+        {/* =================================================================== */}
+        <section className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3.5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            {/* Direction Switcher */}
+            <div className="inline-flex rounded-xl bg-zinc-100 dark:bg-zinc-800 p-0.5 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setLaunchDirection("up")}
-                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                   launchDirection === "up"
-                    ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-md shadow-emerald-700/30 ring-1 ring-emerald-400/50"
-                    : "bg-zinc-800/80 hover:bg-zinc-800 text-zinc-300"
+                    ? "bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white shadow-2xs"
+                    : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
                 }`}
               >
-                <Ship className="h-4 w-4" />
-                <span>{lang === "bn" ? "🚢 আপ-লাইন (ঢাকা / টেকনাফ / মোংলা ➔ গন্তব্য)" : "🚢 Outbound Up-Line"}</span>
+                {lang === "bn" ? "আপ-লাইন (ঢাকা ➔ গন্তব্য)" : "Outbound (From Terminal)"}
               </button>
-
               <button
                 type="button"
                 onClick={() => setLaunchDirection("down")}
-                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                   launchDirection === "down"
-                    ? "bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 text-white shadow-md shadow-cyan-700/30 ring-1 ring-cyan-400/50"
-                    : "bg-zinc-800/80 hover:bg-zinc-800 text-zinc-300"
+                    ? "bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white shadow-2xs"
+                    : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
                 }`}
               >
-                <Anchor className="h-4 w-4" />
-                <span>{lang === "bn" ? "⚓ ডাউন-লাইন (গন্তব্য ➔ ঢাকা / মূল ঘাট)" : "⚓ Inbound Down-Line"}</span>
+                {lang === "bn" ? "ডাউন-লাইন (গন্তব্য ➔ ঢাকা)" : "Inbound (To Terminal)"}
               </button>
             </div>
 
-            <div className="text-[11px] font-bold px-2 text-zinc-400 flex items-center gap-1.5 self-center sm:self-auto">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>
-                {launchDirection === "up"
-                  ? (lang === "bn" ? "সদরঘাট, টেকনাফ ও মোংলা থেকে গন্তব্যের উদ্দেশ্যে" : "Outbound departing terminals")
-                  : (lang === "bn" ? "সেন্টমার্টিন, সুন্দরবন, মনপুরা ও দক্ষিণাঞ্চল থেকে ঢাকামুখী" : "Inbound returning towards terminals")}
-              </span>
-            </div>
-          </div>
-
-          {/* Destination Route Filter Chips Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
-              {[
-                { id: "all", labelBn: "🌟 সকল নৌপথ ও ক্রুজ (৫৫)", labelEn: "All Vessels (55)" },
-                { id: "saint-martin", labelBn: "🏝️ সেন্টমার্টিন দ্বীপ (৫টি জাহাজ)", labelEn: "🏝️ Saint Martin (5)" },
-                { id: "sundarban", labelBn: "🌲 সুন্দরবন ও মোংলা (৩টি ক্রুজ)", labelEn: "🌲 Sundarban (3)" },
-                { id: "monpura", labelBn: "🌊 মনপুরা ও নিঝুম দ্বীপ (৬টি)", labelEn: "🌊 Monpura & Nijhum (6)" },
-                { id: "barishal", labelBn: "🏛️ ঢাকা ⇄ বরিশাল", labelEn: "Dhaka - Barishal" },
-                { id: "chandpur", labelBn: "🛶 ঢাকা ⇄ চাঁদপুর", labelEn: "Dhaka - Chandpur" },
-                { id: "bhola", labelBn: "🌊 ঢাকা ⇄ ভোলা ও ইলিশা", labelEn: "Dhaka - Bhola" },
-                { id: "patuakhali", labelBn: "⚓ পটুয়াখালী ও বরগুনা", labelEn: "Patuakhali & Barguna" },
-                { id: "highspeed", labelBn: "⚡ দ্রুততম ওয়াটার বাস", labelEn: "High-Speed Catamaran" },
-                { id: "steamer", labelBn: "🚢 বিআইডব্লিউটিসি স্টিমার", labelEn: "BIWTC Steamer" },
-              ].map((chip) => {
-                const isActive = selectedRouteFilter === chip.id;
-                return (
-                  <button
-                    key={chip.id}
-                    type="button"
-                    onClick={() => setSelectedRouteFilter(chip.id)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap shadow-xs ${
-                      isActive
-                        ? "bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-md shadow-cyan-600/30 ring-1 ring-cyan-400"
-                        : "bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800"
-                    }`}
-                  >
-                    {lang === "bn" ? chip.labelBn : chip.labelEn}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Smart Search Bar */}
-            <div className="relative w-full md:w-80 shrink-0">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+            {/* Search Input */}
+            <div className="relative w-full md:w-80">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={lang === "bn" ? "লঞ্চের নাম বা গন্তব্য খুঁজুন (উদা: কর্ণফুলী, মানামী)..." : "Search launch or destination..."}
-                className="w-full pl-10 pr-9 py-2.5 rounded-xl text-xs bg-zinc-900 border border-zinc-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-white placeholder-zinc-500 shadow-inner"
+                placeholder={
+                  lang === "bn"
+                    ? "লঞ্চের নাম বা গন্তব্য খুঁজুন (যেমন: মানামী, বরিশাল)..."
+                    : "Search vessel or route..."
+                }
+                className="w-full h-9 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800/60 pl-9 pr-8 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs font-bold cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                 >
-                  ✕
+                  <X className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
           </div>
 
-          {/* Results Counter & Search Indicator */}
-          <div className="flex items-center justify-between text-xs text-zinc-400 px-1">
-            <span>
-              মোট <strong className="text-cyan-400 font-mono text-sm">{toBnDigit(filteredLiveLaunches.length)}</strong>টি নৌযান প্রদর্শিত হচ্ছে
-              {selectedRouteFilter !== "all" && ` (${selectedRouteFilter})`}
-            </span>
-            <span className="text-[11px] text-zinc-500 hidden sm:inline">
-              নটিক্যাল টেলিমেট্রি ও কেবিন ভাড়া সরাসরি কার্ডে সংযুক্ত
-            </span>
+          {/* Clean Route Filter Chips */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none text-xs pt-2 border-t border-zinc-100 dark:border-zinc-800">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-zinc-400 shrink-0 mr-1" />
+            {[
+              { id: "all", labelBn: `সব নৌযান (${toBnDigit(liveLaunches.length)})`, labelEn: `All (${liveLaunches.length})` },
+              { id: "barishal", labelBn: "ঢাকা ⇄ বরিশাল", labelEn: "Barishal" },
+              { id: "chandpur", labelBn: "ঢাকা ⇄ চাঁদপুর", labelEn: "Chandpur" },
+              { id: "bhola", labelBn: "ভোলা ও ইলিশা", labelEn: "Bhola" },
+              { id: "patuakhali", labelBn: "পটুয়াখালী ও বরগুনা", labelEn: "Patuakhali" },
+              { id: "saint-martin", labelBn: "সেন্টমার্টিন", labelEn: "Saint Martin" },
+              { id: "sundarban", labelBn: "সুন্দরবন ও মোংলা", labelEn: "Sundarban" },
+              { id: "monpura", labelBn: "মনপুরা ও হাতিয়া", labelEn: "Monpura" },
+              { id: "highspeed", labelBn: "ওয়াটার বাস", labelEn: "High-Speed" },
+              { id: "steamer", labelBn: "স্টিমার", labelEn: "Steamer" },
+            ].map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                onClick={() => setSelectedRouteFilter(chip.id)}
+                className={`px-3 py-1 rounded-full font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  selectedRouteFilter === chip.id
+                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                    : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                }`}
+              >
+                {lang === "bn" ? chip.labelBn : chip.labelEn}
+              </button>
+            ))}
           </div>
         </section>
 
-        {/* ========================================================================= */}
-        {/* 5. UNIFIED MASTER LAUNCH & CRUISE GRID (INTERNATIONAL STANDARD) */}
-        {/* ========================================================================= */}
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredLiveLaunches.map((launch) => {
-            const isTouristCruise = launch.serviceCategory === "tourist_cruise";
-            const isSaintMartin = launch.destinationBn.includes("সেন্টমার্টিন") || launch.routeBn.includes("সেন্টমার্টিন");
-            const isSundarban = launch.destinationBn.includes("সুন্দরবন") || launch.routeBn.includes("সুন্দরবন") || launch.routeBn.includes("মোংলা");
-            const isMonpura = launch.destinationBn.includes("মনপুরা") || launch.destinationBn.includes("হাতিয়া") || launch.destinationBn.includes("নিঝুম দ্বীপ");
+        {/* =================================================================== */}
+        {/* 4. CLEAN LAUNCH & CRUISE LISTING GRID                               */}
+        {/* =================================================================== */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+            <span>
+              {lang === "bn"
+                ? `${toBnDigit(filteredLiveLaunches.length)}টি নৌযান প্রদর্শিত হচ্ছে`
+                : `Showing ${filteredLiveLaunches.length} vessels`}
+            </span>
+          </div>
 
-            return (
-              <div
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredLiveLaunches.map((launch) => (
+              <article
                 key={launch.id}
-                className={`rounded-3xl border bg-zinc-900/90 p-5 sm:p-6 shadow-xl transition-all duration-300 flex flex-col justify-between space-y-4 relative overflow-hidden group hover:-translate-y-1 hover:shadow-2xl ${
-                  isSaintMartin
-                    ? "border-amber-500/30 hover:border-amber-400 hover:shadow-amber-500/10"
-                    : isSundarban
-                    ? "border-emerald-500/30 hover:border-emerald-400 hover:shadow-emerald-500/10"
-                    : isMonpura
-                    ? "border-teal-500/30 hover:border-teal-400 hover:shadow-teal-500/10"
-                    : "border-zinc-800 hover:border-cyan-400/80 hover:shadow-cyan-500/10"
-                }`}
+                className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
               >
-                {/* Animated Gradient Accent Strip at Top of Card */}
-                <div
-                  className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r opacity-90 group-hover:opacity-100 transition-opacity ${
-                    isSaintMartin
-                      ? "from-amber-400 via-orange-400 to-rose-400"
-                      : isSundarban
-                      ? "from-emerald-400 via-teal-400 to-lime-400"
-                      : isMonpura
-                      ? "from-teal-400 via-cyan-400 to-sky-400"
-                      : "from-cyan-500 via-teal-400 to-indigo-500"
-                  }`}
-                />
-
-                <div className="space-y-3.5">
-                  {/* Category Pill + Direction Badge */}
-                  <div className="flex items-start justify-between gap-2 border-b border-zinc-800 pb-3">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                        {isSaintMartin ? (
-                          <span className="rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 text-[10px] font-black inline-flex items-center gap-1">
-                            <Palmtree className="h-3 w-3 text-amber-400" />
-                            <span>সেন্টমার্টিন সি-ক্রুজ</span>
-                          </span>
-                        ) : isSundarban ? (
-                          <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 text-[10px] font-black inline-flex items-center gap-1">
-                            <Trees className="h-3 w-3 text-emerald-400" />
-                            <span>সুন্দরবন সাফারি ক্রুজ</span>
-                          </span>
-                        ) : isMonpura ? (
-                          <span className="rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 px-2.5 py-0.5 text-[10px] font-black inline-flex items-center gap-1">
-                            <Waves className="h-3 w-3 text-teal-400" />
-                            <span>মনপুরা ও উপকূলীয় এক্সপ্রেস</span>
-                          </span>
-                        ) : launch.serviceCategory === "day_highspeed" ? (
-                          <span className="rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 px-2.5 py-0.5 text-[10px] font-black">
-                            ⚡ দিনের দ্রুততম ওয়াটার বাস
-                          </span>
-                        ) : (
-                          <span className="rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2.5 py-0.5 text-[10px] font-black">
-                            🚢 নাইট লাক্সারি সার্ভিস
-                          </span>
-                        )}
-
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                          launch.direction === "up"
-                            ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/40"
-                            : "bg-cyan-950/80 text-cyan-300 border-cyan-500/40"
-                        }`}>
-                          {launch.direction === "up" ? "আপ-লাইন" : "ডাউন-লাইন"}
-                        </span>
-                      </div>
-
-                      {/* Vessel Name */}
-                      <h3 className="text-base sm:text-lg font-black text-white group-hover:text-cyan-300 transition-colors leading-tight">
-                        {launch.vesselNameBn}
+                {/* Header */}
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="text-base font-bold text-zinc-950 dark:text-white truncate">
+                        {lang === "bn" ? launch.vesselNameBn : launch.vesselNameEn}
                       </h3>
-                      <p className="text-[11px] font-medium text-zinc-400 mt-0.5">
-                        {launch.vesselNameEn}
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                        {lang === "bn" ? launch.routeBn : launch.routeEn}
                       </p>
                     </div>
 
-                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-black border shrink-0 ${launch.liveStatusColor}`}>
-                      {launch.liveStatusBn}
+                    <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10.5px] font-semibold text-zinc-700 dark:text-zinc-300 shrink-0 tabular-nums">
+                      {toBnDigit(launch.progressPercent)}%
                     </span>
                   </div>
 
-                  {/* Route & Pontoon Information */}
-                  <div className="rounded-2xl bg-zinc-950/70 border border-zinc-800/80 p-3 space-y-2 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-zinc-400 uppercase font-black">নৌরুট ও টার্মিনাল</span>
-                      <span className="text-[10px] font-mono text-zinc-400">
-                        ধারণক্ষমতা: {toBnDigit(launch.passengerCapacity)} জন
-                      </span>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-2 text-zinc-300">
-                        <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-                        <span className="text-zinc-400 text-[11px]">ছেড়ে যাওয়ার স্থান:</span>
-                        <strong className="text-white text-xs font-bold truncate">{launch.departurePointBn}</strong>
-                      </div>
-                      <div className="flex items-center gap-2 text-zinc-300">
-                        <span className="h-2 w-2 rounded-full bg-cyan-400 shrink-0" />
-                        <span className="text-zinc-400 text-[11px]">গন্তব্য ঘাট:</span>
-                        <strong className="text-white text-xs font-bold truncate">{launch.destinationBn}</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Live Nautical Telemetry: Speed, Channel & Progress */}
-                  <div className="rounded-2xl bg-white/5 border border-white/5 p-3.5 space-y-2.5">
+                  {/* Departure -> Arrival & Progress */}
+                  <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-zinc-300 flex items-center gap-1.5">
-                        <Gauge className="h-4 w-4 text-cyan-400" />
-                        <span>নটিক্যাল গতি:</span>
-                        <strong className="font-mono text-cyan-300">
-                          {toBnDigit(launch.liveSpeedKnots)} নট
-                        </strong>
-                        <span className="text-zinc-500 font-mono text-[10px]">
-                          ({toBnDigit(launch.liveSpeedKmH)} কিমি/ঘণ্টা)
+                      <div>
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-100 block">
+                          {launch.departurePointBn}
                         </span>
-                      </span>
-
-                      <span className="font-mono text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
-                        {toBnDigit(launch.progressPercent)}% সমাপ্ত
-                      </span>
-                    </div>
-
-                    {/* Animated Progress Bar */}
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[10px] text-zinc-400 font-mono">
-                        <span>{launch.departureTimeStr}</span>
-                        <span className="text-cyan-400 font-bold">
-                          {launch.progressPercent < 100 ? "নদীতে ভাসমান" : "ঘাটে নোঙর"}
+                        <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 tabular-nums">
+                          {launch.departureTimeStr}
                         </span>
-                        <span>{launch.expectedArrivalTimeStr}</span>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden relative">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 transition-all duration-700"
-                          style={{ width: `${launch.progressPercent}%` }}
-                        />
+                      <div className="text-right">
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-100 block">
+                          {launch.destinationBn}
+                        </span>
+                        <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
+                          {launch.expectedArrivalTimeStr}
+                        </span>
                       </div>
                     </div>
 
-                    {/* River Channel Location */}
-                    <div className="text-[11px] text-zinc-300 pt-1 space-y-1">
-                      <p className="truncate">
-                        <strong className="text-cyan-300">🌊 বর্তমান অবস্থান: </strong>
-                        {launch.currentRiverLocationBn}
-                      </p>
-                      <p className="text-zinc-400 truncate">
-                        <strong>পরবর্তী ঘাট: </strong>
-                        {launch.nextStoppageBn} ({launch.etaNextStopBn})
-                      </p>
+                    <div className="h-1 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-emerald-500"
+                        style={{ width: `${launch.progressPercent}%` }}
+                      />
                     </div>
                   </div>
 
-                  {/* Cabin Fares Grid directly on the Card */}
-                  <div className="space-y-1.5 pt-1">
-                    <span className="text-[10px] font-black uppercase text-zinc-400 flex items-center justify-between">
-                      <span>🎫 অফিসিয়াল কেবিন ভাড়া তালিকা:</span>
-                      <span className="text-cyan-400 font-normal">বিআইডব্লিউটিএ অনুমোদিত</span>
+                  {/* River Channel & Speed */}
+                  <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800/50 rounded-lg px-2.5 py-1.5">
+                    <span className="inline-flex items-center gap-1.5 truncate">
+                      <MapPin className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <span className="truncate">{launch.currentRiverLocationBn}</span>
                     </span>
+                    <span className="font-mono tabular-nums shrink-0 ml-2 inline-flex items-center gap-1">
+                      <Gauge className="h-3 w-3" />
+                      <span>{toBnDigit(launch.liveSpeedKnots)} kt</span>
+                    </span>
+                  </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-xs">
-                      {launch.cabins.slice(0, 4).map((cabin, cIdx) => (
-                        <div
-                          key={cIdx}
-                          className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-2 text-zinc-300"
-                        >
-                          <span className="text-[10px] text-zinc-400 block truncate font-medium">
-                            {cabin.typeBn}
-                          </span>
-                          <div className="flex items-center justify-between mt-0.5">
-                            <strong className="font-mono text-xs font-black text-white">
-                              {cabin.fareBn}
-                            </strong>
-                            <span className={`text-[9px] font-bold ${cabin.colorClass}`}>
-                              {cabin.availabilityBn}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                  {/* Clean Cabin Fare Grid */}
+                  <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                    {launch.cabins.slice(0, 4).map((cabin, cIdx) => (
+                      <div key={cIdx} className="flex items-baseline justify-between gap-1">
+                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                          {cabin.typeBn}
+                        </span>
+                        <span className="font-mono font-semibold text-zinc-900 dark:text-white tabular-nums shrink-0">
+                          {cabin.fareBn}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Card Action Buttons: Call, Modal, Online Booking */}
-                <div className="pt-3 border-t border-zinc-800 flex items-center justify-between gap-2 text-xs">
+                {/* Clean Action Bar */}
+                <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedLaunchModal(launch)}
-                    className="font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1 cursor-pointer"
+                    className="flex-1 h-9 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800/60 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors cursor-pointer"
                   >
-                    <span>স্টপেজ ও কেবিন</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
+                    {lang === "bn" ? "স্টপেজ ও কেবিন" : "Stops & Cabins"}
                   </button>
 
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={`tel:${launch.contactNumber.split(",")[0].trim()}`}
-                      className="rounded-xl bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-zinc-200 border border-white/15 transition-all inline-flex items-center gap-1 active:scale-95"
-                      title="বুকিং এজেন্টের সাথে কথা বলুন"
-                    >
-                      <Phone className="h-3 w-3 text-cyan-400" />
-                      <span>কল</span>
-                    </a>
+                  <a
+                    href={`tel:${launch.contactNumber.split(",")[0].trim()}`}
+                    className="h-9 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white hover:bg-zinc-50 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1 transition-colors"
+                    title="কল করুন"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-emerald-600" />
+                    <span>{lang === "bn" ? "কল" : "Call"}</span>
+                  </a>
 
-                    <a
-                      href={launch.onlineBookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-xl bg-cyan-600 hover:bg-cyan-500 px-3.5 py-1.5 text-xs font-black text-white transition-all shadow-md shadow-cyan-600/30 inline-flex items-center gap-1 active:scale-95"
-                    >
-                      <span>বুকিং</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
+                  <a
+                    href={launch.onlineBookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-9 px-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold inline-flex items-center gap-1 transition-colors"
+                  >
+                    <span>{lang === "bn" ? "বুকিং" : "Book"}</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
                 </div>
-              </div>
-            );
-          })}
+              </article>
+            ))}
+          </div>
         </section>
 
-        {/* ========================================================================= */}
-        {/* 6. INTEGRATED BIWTC FERRY GHAT LIVE QUEUE (SEAMLESS EXPANDABLE SECTION) */}
-        {/* ========================================================================= */}
-        <section className="rounded-3xl border border-zinc-800 bg-zinc-900/90 shadow-xl overflow-hidden">
-          {/* Header Bar */}
-          <div className="p-5 sm:p-6 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-zinc-900 via-zinc-900 to-cyan-950/40">
+        {/* =================================================================== */}
+        {/* 5. BIWTC FERRY GHAT LIVE QUEUE RADAR                                */}
+        {/* =================================================================== */}
+        <section className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+          <div className="p-5 border-b border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-600 text-white shadow-lg shadow-cyan-600/30 shrink-0">
-                <Truck className="h-5 w-5" />
+              <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                <Ship className="h-5 w-5" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-black text-white">
-                    {lang === "bn" ? "বিআইডব্লিউটিসি ফেরিঘাট লাইভ কিউ রাডার" : "BIWTC Ferry Terminals Live Queue Radar"}
-                  </h3>
-                  <span className="flex h-2 w-2 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  পদ্মা, মেঘনা ও যমুনা নৌরুটের প্রতিটি ফেরিঘাটে অপেক্ষমাণ বাস-ট্রাকের লাইভ সংখ্যা ও পারাপার সময়
+                <h2 className="text-base font-bold text-zinc-950 dark:text-white">
+                  {lang === "bn"
+                    ? "বিআইডব্লিউটিসি ফেরিঘাট লাইভ কিউ"
+                    : "BIWTC Ferry Ghat Live Queue"}
+                </h2>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  {lang === "bn"
+                    ? "পদ্মা, মেঘনা ও যমুনা নৌরুটের ফেরিঘাটে অপেক্ষমাণ যানবাহন ও পারাপার সময়"
+                    : "Waiting vehicles and crossing duration across major ferry terminals"}
                 </p>
               </div>
             </div>
@@ -899,16 +680,16 @@ export default function LaunchSchedulePage() {
                 type="button"
                 onClick={handleManualFerryRefresh}
                 disabled={isRefreshingFerry}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-3 py-1.5 text-xs font-bold transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                className="h-9 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
-                <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingFerry ? "animate-spin text-cyan-400" : ""}`} />
-                <span>রিফ্রেশ</span>
+                <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingFerry ? "animate-spin" : ""}`} />
+                <span>{lang === "bn" ? "রিফ্রেশ" : "Refresh"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsFerryRadarOpen(!isFerryRadarOpen)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 px-3 py-1.5 text-xs font-bold transition-all cursor-pointer"
+                className="h-9 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>{isFerryRadarOpen ? "লুকান" : "দেখুন"}</span>
                 {isFerryRadarOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
@@ -916,153 +697,128 @@ export default function LaunchSchedulePage() {
             </div>
           </div>
 
-          {/* Sync Toast */}
           {lastRefreshedNotice && (
-            <div className="mx-6 mt-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 p-2.5 text-xs text-emerald-300 flex items-center gap-2 animate-in fade-in">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+            <div className="mx-5 mt-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-3 py-2 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>{lastRefreshedNotice}</span>
             </div>
           )}
 
           {isFerryRadarOpen && (
-            <div className="p-5 sm:p-6 space-y-6 animate-in fade-in duration-200">
-              {/* 4 Stats KPI Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div className="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-3.5">
-                  <span className="text-[11px] font-bold text-amber-400 block mb-1">
-                    🚛 অপেক্ষমাণ পণ্যবাহী ট্রাক
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-white">
-                    {toBnDigit(totalWaitingTrucksAll)}
+            <div className="p-5 space-y-5">
+              {/* Compact 4-Metric Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3">
+                  <span className="text-zinc-500 block">{lang === "bn" ? "সচল ফেরি" : "Active Ferries"}</span>
+                  <strong className="text-base font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400 mt-0.5 block">
+                    {toBnDigit(totalActiveFerriesAll)} / {toBnDigit(totalFerriesAssignedAll)}
                   </strong>
                 </div>
-
-                <div className="rounded-2xl border border-blue-500/30 bg-blue-950/20 p-3.5">
-                  <span className="text-[11px] font-bold text-blue-400 block mb-1">
-                    🚌 অপেক্ষমাণ যাত্রীবাহী বাস
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-white">
+                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3">
+                  <span className="text-zinc-500 block">{lang === "bn" ? "অপেক্ষমাণ বাস" : "Waiting Buses"}</span>
+                  <strong className="text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-white mt-0.5 block">
                     {toBnDigit(totalWaitingBusesAll)}
                   </strong>
                 </div>
-
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
-                  <span className="text-[11px] font-bold text-emerald-400 block mb-1">
-                    🚗 অপেক্ষমাণ ছোট গাড়ি ও মাইক্রো
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-white">
-                    {toBnDigit(totalWaitingCarsAll)}
+                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3">
+                  <span className="text-zinc-500 block">{lang === "bn" ? "অপেক্ষমাণ ট্রাক" : "Waiting Trucks"}</span>
+                  <strong className="text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-white mt-0.5 block">
+                    {toBnDigit(totalWaitingTrucksAll)}
                   </strong>
                 </div>
-
-                <div className="rounded-2xl border border-cyan-500/30 bg-cyan-950/20 p-3.5">
-                  <span className="text-[11px] font-bold text-cyan-400 block mb-1">
-                    ⛴️ সচল ফেরি বহর
-                  </span>
-                  <strong className="text-xl sm:text-2xl font-black font-mono text-white">
-                    {toBnDigit(totalActiveFerriesAll)}/{toBnDigit(totalFerriesAssignedAll)}
+                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3">
+                  <span className="text-zinc-500 block">{lang === "bn" ? "ছোট গাড়ি" : "Small Cars"}</span>
+                  <strong className="text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-white mt-0.5 block">
+                    {toBnDigit(totalWaitingCarsAll)}
                   </strong>
                 </div>
               </div>
 
-              {/* River Filter Pills */}
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+              {/* Ferry Region Filter */}
+              <div className="flex items-center gap-1.5 flex-wrap text-xs">
                 {[
-                  { id: "all", label: "সকল ফেরিঘাট (৭টি)" },
-                  { id: "padma", label: "🌊 পদ্মা নদী (পাটুরিয়া ও শিমুলিয়া)" },
-                  { id: "meghna", label: "🌊 মেঘনা নদী (হরিণা ও ইলিশা)" },
-                  { id: "jamuna", label: "🌊 যমুনা ও ব্রহ্মপুত্র (আরিচা ও চিলমারী)" },
-                  { id: "barishal-bhola", label: "🌊 বরিশাল-ভোলা (লাহারহাট)" },
+                  { id: "all", bn: "সকল ফেরিঘাট", en: "All Ghats" },
+                  { id: "padma", bn: "পাটুরিয়া-দৌলতদিয়া", en: "Paturia" },
+                  { id: "meghna", bn: "চাঁদপুর-শরীয়তপুর", en: "Meghna" },
+                  { id: "jamuna", bn: "আরিচা-কাজিরহাট", en: "Jamuna" },
+                  { id: "barishal-bhola", bn: "লাহারহাট-ভেদুরিয়া", en: "Barishal-Bhola" },
                 ].map((f) => (
                   <button
                     key={f.id}
                     type="button"
                     onClick={() => setFerryFilter(f.id)}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-black whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-full font-medium transition-colors cursor-pointer ${
                       ferryFilter === f.id
-                        ? "bg-cyan-600 text-white shadow-xs"
-                        : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                        ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                        : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
                     }`}
                   >
-                    {f.label}
+                    {lang === "bn" ? f.bn : f.en}
                   </button>
                 ))}
               </div>
 
-              {/* Ferry Ghats Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Ferry Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredFerryGhats.map((ghat) => (
                   <div
                     key={ghat.id}
-                    className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5 shadow-md hover:border-cyan-500/50 transition-all space-y-3"
+                    className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/30 p-4 space-y-3"
                   >
-                    <div className="flex items-start justify-between gap-2 border-b border-zinc-800 pb-3">
+                    <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="rounded-full bg-cyan-500/20 text-cyan-300 px-2 py-0.5 text-[10px] font-black uppercase inline-block mb-1">
-                          🌊 {ghat.riverBn}
+                        <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+                          {lang === "bn" ? ghat.ghatNameBn : ghat.ghatNameEn}
+                        </h3>
+                        <span className="text-[11px] text-zinc-500">
+                          {ghat.routeBn}
                         </span>
-                        <h4 className="text-base font-black text-white">
-                          {ghat.ghatNameBn}
-                        </h4>
-                        <p className="text-xs text-zinc-400 mt-0.5">
-                          {ghat.connectingDistrictsBn}
-                        </p>
                       </div>
-
-                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-black border shrink-0 ${ghat.queueColor} flex items-center gap-1.5`}>
-                        <span className="h-1.5 w-1.5 rounded-full bg-current animate-ping" />
-                        <span>{ghat.queueStatusBn}</span>
+                      <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 shrink-0">
+                        {toBnDigit(ghat.activeFerriesCount)}/{toBnDigit(ghat.totalFerriesAssigned)} সচল
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                      <div className="rounded-xl border border-amber-500/20 bg-amber-950/20 p-2.5">
-                        <Truck className="h-3.5 w-3.5 text-amber-400 mx-auto mb-1" />
-                        <span className="text-[10px] text-zinc-400 block font-bold">ট্রাক</span>
-                        <strong className="text-sm font-mono font-black text-white">
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200/70 dark:border-zinc-800 p-2">
+                      <div>
+                        <Truck className="h-3.5 w-3.5 text-zinc-400 mx-auto mb-0.5" />
+                        <span className="font-mono font-bold text-zinc-900 dark:text-white block">
                           {toBnDigit(ghat.waitingTrucksCount)}
-                        </strong>
+                        </span>
+                        <span className="text-[10px] text-zinc-500">ট্রাক</span>
                       </div>
-
-                      <div className="rounded-xl border border-blue-500/20 bg-blue-950/20 p-2.5">
-                        <Bus className="h-3.5 w-3.5 text-blue-400 mx-auto mb-1" />
-                        <span className="text-[10px] text-zinc-400 block font-bold">বাস</span>
-                        <strong className="text-sm font-mono font-black text-white">
+                      <div className="border-l border-zinc-100 dark:border-zinc-800">
+                        <Bus className="h-3.5 w-3.5 text-zinc-400 mx-auto mb-0.5" />
+                        <span className="font-mono font-bold text-zinc-900 dark:text-white block">
                           {toBnDigit(ghat.waitingBusesCount)}
-                        </strong>
+                        </span>
+                        <span className="text-[10px] text-zinc-500">বাস</span>
                       </div>
-
-                      <div className="rounded-xl border border-emerald-500/20 bg-emerald-950/20 p-2.5">
-                        <Car className="h-3.5 w-3.5 text-emerald-400 mx-auto mb-1" />
-                        <span className="text-[10px] text-zinc-400 block font-bold">ছোট গাড়ি</span>
-                        <strong className="text-sm font-mono font-black text-white">
+                      <div className="border-l border-zinc-100 dark:border-zinc-800">
+                        <Car className="h-3.5 w-3.5 text-zinc-400 mx-auto mb-0.5" />
+                        <span className="font-mono font-bold text-zinc-900 dark:text-white block">
                           {toBnDigit(ghat.waitingSmallCarsCount)}
-                        </strong>
+                        </span>
+                        <span className="text-[10px] text-zinc-500">গাড়ি</span>
                       </div>
                     </div>
 
-                    <div className="rounded-xl bg-white/5 p-3 text-xs space-y-1 text-zinc-300">
-                      <p className="flex items-center justify-between">
-                        <span className="text-zinc-400">অপেক্ষার সময়:</span>
-                        <strong className="text-white">{ghat.approxWaitTimeBn}</strong>
-                      </p>
-                      <p className="flex items-center justify-between">
-                        <span className="text-zinc-400">পারাপার সময়:</span>
-                        <strong className="text-white">{ghat.crossingDurationBn}</strong>
-                      </p>
-                      <p className="text-[11px] text-zinc-400 pt-0.5">
-                        <span className="text-amber-400 font-bold">চ্যানেল অবস্থা: </span>
-                        {ghat.channelConditionBn}
-                      </p>
+                    <div className="space-y-1 text-xs text-zinc-600 dark:text-zinc-400">
+                      <div className="flex justify-between">
+                        <span>অপেক্ষা:</span>
+                        <strong className="text-zinc-900 dark:text-white">{ghat.approxWaitTimeBn}</strong>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>পারাপার:</span>
+                        <strong className="text-zinc-900 dark:text-white">{ghat.crossingDurationBn}</strong>
+                      </div>
                     </div>
 
-                    <div className="pt-2 border-t border-zinc-800 flex items-center justify-between text-xs">
-                      <span className="text-[10px] text-zinc-400 font-mono">
-                        সচল ফেরি: {toBnDigit(ghat.activeFerriesCount)}/{toBnDigit(ghat.totalFerriesAssigned)}টি
-                      </span>
+                    <div className="pt-2 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between text-xs">
+                      <span className="text-[11px] text-zinc-500 truncate">{ghat.channelConditionBn}</span>
                       <a
                         href={`tel:${ghat.controlRoomPhone.split(" ")[0]}`}
-                        className="font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1 text-[11px]"
+                        className="font-semibold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1 shrink-0 ml-2"
                       >
                         <Phone className="h-3 w-3" />
                         <span>{ghat.controlRoomPhone}</span>
@@ -1076,106 +832,117 @@ export default function LaunchSchedulePage() {
         </section>
       </main>
 
-      {/* ========================================================================= */}
-      {/* 7. INTERACTIVE LAUNCH ROUTE & CABIN MODAL */}
-      {/* ========================================================================= */}
+      {/* ===================================================================== */}
+      {/* 6. CLEAN LAUNCH ROUTE & CABIN MODAL                                   */}
+      {/* ===================================================================== */}
       {selectedLaunchModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl text-white space-y-5">
-            <div className="flex items-start justify-between border-b border-zinc-800 pb-3">
+        <div
+          onClick={() => setSelectedLaunchModal(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl"
+          >
+            <div className="p-5 border-b border-zinc-100 dark:border-zinc-800 flex items-start justify-between gap-4">
               <div>
-                <span className="rounded-xl bg-cyan-600 px-3 py-1 text-xs font-black text-white shadow-xs">
-                  🚢 {selectedLaunchModal.vesselNameBn}
-                </span>
-                <h3 className="text-lg font-black text-white mt-1.5">
-                  {selectedLaunchModal.routeBn}
+                <h3 className="text-lg font-bold text-zinc-950 dark:text-white">
+                  {selectedLaunchModal.vesselNameBn}
                 </h3>
-                <p className="text-xs text-zinc-400">
-                  {selectedLaunchModal.departurePointBn} ➔ {selectedLaunchModal.destinationBn}
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  {selectedLaunchModal.routeBn} • {selectedLaunchModal.departurePointBn} →{" "}
+                  {selectedLaunchModal.destinationBn}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedLaunchModal(null)}
-                className="rounded-full bg-white/10 p-2 text-zinc-400 hover:text-white hover:bg-white/20 cursor-pointer"
+                className="h-8 w-8 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Nautical live gauge */}
-            <div className="rounded-2xl bg-cyan-950/40 border border-cyan-500/30 p-3.5 text-xs text-cyan-200 flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                <Gauge className="h-4 w-4 text-cyan-400" />
-                <span>নটিক্যাল গতি: </span>
-                <strong className="font-mono text-white">{toBnDigit(selectedLaunchModal.liveSpeedKnots)} knots ({toBnDigit(selectedLaunchModal.liveSpeedKmH)} km/h)</strong>
-              </span>
-              <span className="font-mono font-bold text-xs text-zinc-300">
-                ধারণক্ষমতা: {toBnDigit(selectedLaunchModal.passengerCapacity)} জন
-              </span>
-            </div>
+            <div className="p-5 space-y-5">
+              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800 p-3 text-xs flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300">
+                  <Gauge className="h-4 w-4 text-emerald-600" />
+                  <span>নটিক্যাল গতি:</span>
+                  <strong className="font-mono text-zinc-900 dark:text-white">
+                    {toBnDigit(selectedLaunchModal.liveSpeedKnots)} knots ({toBnDigit(selectedLaunchModal.liveSpeedKmH)} km/h)
+                  </strong>
+                </span>
+                <span className="font-mono text-zinc-600 dark:text-zinc-300">
+                  ধারণক্ষমতা: {toBnDigit(selectedLaunchModal.passengerCapacity)} জন
+                </span>
+              </div>
 
-            {/* Stoppages Timeline */}
-            <div>
-              <h4 className="text-xs font-black uppercase text-zinc-400 mb-2">
-                📍 নৌরুট স্টপেজ টাইমলাইন ও নদী চ্যানেল:
-              </h4>
               <div className="space-y-2">
-                {selectedLaunchModal.stoppages.map((stop, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-xs"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`h-2.5 w-2.5 rounded-full ${
-                          stop.isPassed ? "bg-emerald-400" : stop.isCurrent ? "bg-cyan-400 animate-ping" : "bg-zinc-600"
-                        }`}
-                      />
-                      <span className="font-bold text-white">
-                        {stop.stopNameBn}
+                <h4 className="text-xs font-bold uppercase text-zinc-500 tracking-wider">
+                  স্টপেজ সময়সূচি
+                </h4>
+                <div className="divide-y divide-zinc-100 dark:divide-zinc-800 rounded-xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden">
+                  {selectedLaunchModal.stoppages.map((stop, idx) => (
+                    <div
+                      key={idx}
+                      className={`px-3.5 py-2.5 flex items-center justify-between text-xs ${
+                        stop.isCurrent ? "bg-emerald-50/70 dark:bg-emerald-950/30" : "bg-white dark:bg-zinc-900"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`h-2.5 w-2.5 rounded-full ${
+                            stop.isPassed
+                              ? "bg-emerald-600"
+                              : stop.isCurrent
+                              ? "bg-emerald-500 ring-4 ring-emerald-500/20"
+                              : "bg-zinc-300 dark:bg-zinc-700"
+                          }`}
+                        />
+                        <span className="font-semibold text-zinc-900 dark:text-white">
+                          {stop.stopNameBn}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-500 tabular-nums">
+                        <span>{toBnDigit(stop.distanceKm)} কিমি</span>
+                        <strong className="text-zinc-900 dark:text-white">{stop.scheduledTimeStr}</strong>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h4 className="text-xs font-bold uppercase text-zinc-500 tracking-wider">
+                  কেবিন ভাড়া ও প্রাপ্যতা
+                </h4>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  {selectedLaunchModal.cabins.map((c, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/40 p-2.5 flex items-center justify-between"
+                    >
+                      <div>
+                        <span className="font-semibold text-zinc-900 dark:text-white block">
+                          {c.typeBn}
+                        </span>
+                        <strong className="font-mono text-emerald-700 dark:text-emerald-400">
+                          {c.fareBn}
+                        </strong>
+                      </div>
+                      <span className="text-[10.5px] font-medium text-zinc-500 dark:text-zinc-400">
+                        {c.availabilityBn}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
-                      <span>{toBnDigit(stop.distanceKm)} কিমি</span>
-                      <strong className="text-cyan-300">{stop.scheduledTimeStr}</strong>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Cabin Fares */}
-            <div>
-              <h4 className="text-xs font-black uppercase text-zinc-400 mb-2">
-                🎫 কেবিন ভাড়ার সম্পূর্ণ তালিকা ও প্রাপ্যতা:
-              </h4>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                {selectedLaunchModal.cabins.map((c, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-zinc-800 bg-zinc-950 p-2.5 flex items-center justify-between"
-                  >
-                    <div>
-                      <span className="font-bold text-white block truncate">
-                        {c.typeBn}
-                      </span>
-                      <strong className="font-mono text-cyan-400 text-xs">
-                        {c.fareBn}
-                      </strong>
-                    </div>
-                    <span className={`text-[10px] font-bold ${c.colorClass}`}>
-                      {c.availabilityBn}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-zinc-800 flex items-center justify-between">
+            <div className="px-5 py-3.5 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900 flex items-center justify-between">
               <a
                 href={`tel:${selectedLaunchModal.contactNumber.split(",")[0].trim()}`}
-                className="font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 text-xs"
+                className="font-semibold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1.5 text-xs"
               >
                 <Phone className="h-3.5 w-3.5" />
                 <span>{selectedLaunchModal.contactNumber.split(",")[0]}</span>
@@ -1185,9 +952,10 @@ export default function LaunchSchedulePage() {
                 href={selectedLaunchModal.onlineBookingUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl bg-cyan-600 px-4 py-2 text-xs font-black text-white hover:bg-cyan-500 transition-colors shadow-lg shadow-cyan-600/30"
+                className="h-9 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-xs font-semibold text-white dark:text-zinc-900 inline-flex items-center gap-1.5"
               >
-                অনলাইনে টিকিট কাটুন ↗
+                <span>অনলাইনে টিকিট কাটুন</span>
+                <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
