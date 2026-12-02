@@ -1,4 +1,4 @@
-// app/trains/page.tsx - Bangladesh Railway Live Train Tracker & Station Progress System
+// app/trains/page.tsx - Clean Modern International Standard Bangladesh Railway Live Hub
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -9,31 +9,18 @@ import {
   BANGLADESH_INTERCITY_TRAINS,
   LiveTrain,
   getTrainLiveState,
-  TrainLiveState,
 } from "@/lib/trainLiveTracking";
 import {
-  ArrowLeft,
   Train,
   Clock,
-  MapPin,
-  Calendar,
   ExternalLink,
   Search,
-  RefreshCw,
-  Sparkles,
-  ChevronRight,
   X,
-  Gauge,
-  CheckCircle2,
-  AlertCircle,
-  PhoneCall,
   Ticket,
   SlidersHorizontal,
-  Compass,
-  Radio,
-  Eye,
-  Flame,
-  Zap,
+  ArrowUpRight,
+  ChevronRight,
+  MapPin,
 } from "lucide-react";
 
 export default function TrainsSchedulePage() {
@@ -47,7 +34,6 @@ export default function TrainsSchedulePage() {
   const [autoRefreshSecs, setAutoRefreshSecs] = useState<number>(15);
   const [selectedTrain, setSelectedTrain] = useState<LiveTrain | null>(null);
 
-  // Live Clock & 1-second Refresh
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
@@ -71,7 +57,7 @@ export default function TrainsSchedulePage() {
     return () => clearInterval(interval);
   }, []);
 
-  // Real-time Next 3 Upcoming Trains Countdown Calculation (Updated Every Second)
+  // Next 3 upcoming trains countdown
   const upcomingTrainsCountdown = useMemo(() => {
     const now = new Date();
     const dhakaNowStr = now.toLocaleTimeString("en-US", {
@@ -103,7 +89,6 @@ export default function TrainsSchedulePage() {
       let departsTomorrow = false;
 
       if (diffSec <= 0) {
-        // Already departed today, next run is tomorrow
         diffSec += 24 * 3600;
         departsTomorrow = true;
       }
@@ -121,16 +106,13 @@ export default function TrainsSchedulePage() {
       };
     });
 
-    // Sort by diffSec ascending (soonest departure first)
     candidates.sort((a, b) => a.diffSec - b.diffSec);
-
-    // Return the top 3 upcoming trains
     return candidates.slice(0, 3);
   }, [currentTime]);
 
   const destinations = useMemo(
     () => [
-      { id: "all", nameBn: "সব গন্তব্য (৪১টি ট্রেন)", nameEn: "All Routes" },
+      { id: "all", nameBn: `সব গন্তব্য (${toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)})`, nameEn: `All (${BANGLADESH_INTERCITY_TRAINS.length})` },
       { id: "চট্টগ্রাম", nameBn: "চট্টগ্রাম", nameEn: "Chattogram" },
       { id: "কক্সবাজার", nameBn: "কক্সবাজার", nameEn: "Cox's Bazar" },
       { id: "সিলেট", nameBn: "সিলেট", nameEn: "Sylhet" },
@@ -138,16 +120,14 @@ export default function TrainsSchedulePage() {
       { id: "খুলনা", nameBn: "খুলনা", nameEn: "Khulna" },
       { id: "রংপুর", nameBn: "রংপুর", nameEn: "Rangpur" },
       { id: "পঞ্চগড়", nameBn: "পঞ্চগড়", nameEn: "Panchagarh" },
-      { id: "চিলাহাটি", nameBn: "চিলাহাটি (নীলফামারী)", nameEn: "Chilahati" },
+      { id: "চিলাহাটি", nameBn: "চিলাহাটি", nameEn: "Chilahati" },
       { id: "দেওয়ানগঞ্জ", nameBn: "দেওয়ানগঞ্জ", nameEn: "Dewanganj" },
-      { id: "তারাকান্দি", nameBn: "তারাকান্দি", nameEn: "Tarakandi" },
-      { id: "ময়মনসিংহ", nameBn: "ময়মনসিংহ/জামালপুর", nameEn: "Mymensingh" },
-      { id: "মোহনগঞ্জ", nameBn: "মোহনগঞ্জ (নেত্রকোণা)", nameEn: "Mohanganj" },
+      { id: "ময়মনসিংহ", nameBn: "ময়মনসিংহ", nameEn: "Mymensingh" },
       { id: "কিশোরগঞ্জ", nameBn: "কিশোরগঞ্জ", nameEn: "Kishoreganj" },
       { id: "লালমনিরহাট", nameBn: "লালমনিরহাট", nameEn: "Lalmonirhat" },
       { id: "বেনাপোল", nameBn: "বেনাপোল", nameEn: "Benapole" },
       { id: "চাঁদপুর", nameBn: "চাঁদপুর", nameEn: "Chandpur" },
-      { id: "পাবনা", nameBn: "পাবনা/ঢালারচর", nameEn: "Pabna" },
+      { id: "পাবনা", nameBn: "পাবনা", nameEn: "Pabna" },
     ],
     []
   );
@@ -157,26 +137,25 @@ export default function TrainsSchedulePage() {
       if (selectedDest !== "all" && !t.destinationBn.includes(selectedDest) && !t.originBn.includes(selectedDest)) {
         return false;
       }
-
       if (zoneFilter === "eastern" && t.zone !== "পূর্বাঞ্চল") return false;
       if (zoneFilter === "western" && t.zone !== "পশ্চিমাঞ্চল") return false;
 
       const [h] = t.departureTime.split(":").map(Number);
       if (timeFilter === "morning" && (h < 6 || h >= 12)) return false;
       if (timeFilter === "afternoon" && (h < 12 || h >= 18)) return false;
-      if (timeFilter === "night" && (h >= 6 && h < 18)) return false;
+      if (timeFilter === "night" && h >= 6 && h < 18) return false;
 
       if (search.trim()) {
         const q = search.toLowerCase();
-        return (
+        const match =
           t.nameBn.toLowerCase().includes(q) ||
           t.nameEn.toLowerCase().includes(q) ||
+          t.trainNo.toLowerCase().includes(q) ||
           t.destinationBn.toLowerCase().includes(q) ||
           t.destinationEn.toLowerCase().includes(q) ||
           t.originBn.toLowerCase().includes(q) ||
-          t.originEn.toLowerCase().includes(q) ||
-          t.trainNo.includes(q)
-        );
+          t.stations.some((s) => s.stationNameBn.toLowerCase().includes(q) || s.stationNameEn.toLowerCase().includes(q));
+        if (!match) return false;
       }
       return true;
     });
@@ -186,701 +165,549 @@ export default function TrainsSchedulePage() {
     } else if (sortBy === "seats") {
       return [...list].sort(
         (a, b) =>
-          b.ticketAvailability.shovonSeats +
-          b.ticketAvailability.snigdhaSeats -
+          b.ticketAvailability.shovonSeats + b.ticketAvailability.snigdhaSeats -
           (a.ticketAvailability.shovonSeats + a.ticketAvailability.snigdhaSeats)
       );
-    } else {
-      // dep_time
-      return [...list].sort((a, b) => a.departureTime.localeCompare(b.departureTime));
     }
+    return [...list].sort((a, b) => a.departureTime.localeCompare(b.departureTime));
   }, [selectedDest, zoneFilter, timeFilter, search, sortBy]);
 
   const selectedTrainLive = selectedTrain ? getTrainLiveState(selectedTrain) : null;
 
   return (
-    <div className="min-h-screen bg-zinc-50 pb-20 dark:bg-zinc-950 font-sans">
-      {/* Clean International Railway Header */}
-      <header className="border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-emerald-700 dark:text-zinc-400 transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
-            </Link>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                <span>
-                  {lang === "bn"
-                    ? `BST ${currentTime || "লাইভ"}`
-                    : `BST ${currentTime || "LIVE"}`}
-                </span>
-              </div>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
-                <Clock className="h-3 w-3 text-emerald-600" />
-                <span>{autoRefreshSecs}s</span>
+    <div className="min-h-screen bg-zinc-50/70 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pb-20">
+      {/* ===================================================================== */}
+      {/* 1. CLEAN INTERNATIONAL HEADER                                         */}
+      {/* ===================================================================== */}
+      <header className="border-b border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 sm:py-6 space-y-4">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <nav className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+              <Link href="/" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+                {lang === "bn" ? "হোম" : "Home"}
+              </Link>
+              <span>/</span>
+              <span className="text-zinc-900 dark:text-zinc-100 font-medium">
+                {lang === "bn" ? "বাংলাদেশ রেলওয়ে" : "Bangladesh Railway"}
               </span>
-            </div>
+            </nav>
+
+            <Link
+              href="/buses"
+              className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white font-medium transition-colors"
+            >
+              <span>{lang === "bn" ? "ঢাকা ও আন্তঃজেলা বাস" : "Dhaka & Intercity Buses"}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="flex items-start gap-3.5 max-w-3xl">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-xs">
-                <Train className="h-6 w-6" />
-              </div>
-              <div>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
                   {lang === "bn"
-                    ? "বাংলাদেশ আন্তঃনগর ট্রেন: লাইভ অবস্থান ও টিকিট"
-                    : "Bangladesh Intercity Trains: Live Status & Tickets"}
+                    ? "বাংলাদেশ রেলওয়ে আন্তঃনগর ট্রেন সময়সূচি"
+                    : "Bangladesh Railway Intercity Schedule"}
                 </h1>
-                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
-                  {lang === "bn"
-                    ? `${toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)}টি আন্তঃনগর ট্রেনের লাইভ অবস্থান, স্টপেজ সময়সূচি, পূর্বাঞ্চল-পশ্চিমাঞ্চল রুট ও ই-টিকিট প্রাপ্যতা।`
-                    : `${BANGLADESH_INTERCITY_TRAINS.length} intercity trains live running status, schedule, and e-ticket availability.`}
-                </p>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span>{lang === "bn" ? `লাইভ ${currentTime || "BST"}` : `Live ${currentTime || "BST"}`}</span>
+                </span>
               </div>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
+                {lang === "bn"
+                  ? `${toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)}টি আন্তঃনগর ট্রেনের লাইভ অবস্থান, স্টপেজ সময়সূচি, ভাড়া ও আসন প্রাপ্যতা।`
+                  : `Live status, route stoppages, ticket fares, and seat availability for ${BANGLADESH_INTERCITY_TRAINS.length} intercity trains.`}
+              </p>
             </div>
 
-            <a
-              href="https://eticket.railway.gov.bd"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-xs font-bold shadow-xs transition-colors self-start lg:self-auto shrink-0"
-            >
-              <Ticket className="h-4 w-4" />
-              <span>{lang === "bn" ? "রেলওয়ে ই-টিকিট পোর্টাল" : "Railway E-Ticket"}</span>
-            </a>
+            <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
+              <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 text-xs text-zinc-600 dark:text-zinc-300 tabular-nums">
+                <Clock className="h-3.5 w-3.5 text-zinc-400" />
+                <span>{autoRefreshSecs}s</span>
+              </span>
+
+              <a
+                href="https://eticket.railway.gov.bd"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold transition-colors"
+              >
+                <Ticket className="h-3.5 w-3.5" />
+                <span>{lang === "bn" ? "রেলওয়ে ই-টিকিট" : "E-Ticket Portal"}</span>
+              </a>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* LIVE COUNTDOWN: NEXT 3 UPCOMING TRAINS */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
-        <div className="rounded-3xl bg-white dark:bg-zinc-900 p-5 sm:p-6 border border-zinc-200/90 dark:border-zinc-800 shadow-xs space-y-5">
-          {/* Countdown Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-            <div className="flex items-center gap-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-500 shrink-0" />
-              <div>
-                <h2 className="text-base sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-                  <span>পরবর্তী ৩টি আসন্ন ট্রেনের লাইভ কাউন্টডাউন</span>
-                </h2>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  বর্তমান সময় ({currentTime || "লাইভ"}) অনুযায়ী ছাড়ার সময় ও রিয়েল-টাইম টাইমার
-                </p>
-              </div>
-            </div>
-
-            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 px-3 py-1 rounded-full self-start sm:self-auto">
-              প্রতি সেকেন্ডে আপডেট
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        {/* =================================================================== */}
+        {/* 2. COMPACT NEXT 3 UPCOMING DEPARTURES                               */}
+        {/* =================================================================== */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-zinc-900 dark:text-white">
+              {lang === "bn" ? "পরবর্তী ৩টি আসন্ন ট্রেন" : "Next 3 Departures"}
+            </h2>
+            <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              {lang === "bn" ? "রিয়েল-টাইম কাউন্টডাউন" : "Live countdown"}
             </span>
           </div>
 
-          {/* The 3 Upcoming Train Live Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {upcomingTrainsCountdown.map(({ train, diffSec, departsTomorrow, isOffToday, hours, mins, secs }, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {upcomingTrainsCountdown.map(({ train, departsTomorrow, isOffToday, hours, mins, secs }, idx) => (
               <div
                 key={train.id}
-                className="rounded-2xl bg-zinc-50/70 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-400 transition-all p-4 space-y-3.5 flex flex-col justify-between"
+                className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col justify-between gap-3"
               >
-                {/* Top Train Meta */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 text-[11px] font-bold">
-                      আসন্ন #{toBnDigit(idx + 1)}
-                    </span>
-
-                    <span className="text-[11px] font-mono font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded-lg border border-amber-200/80 dark:border-amber-800">
-                      {departsTomorrow ? "আগামীকাল " : "আজ "}
-                      {train.departureTimeFormatted}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-base font-black text-zinc-900 dark:text-white">
-                      {train.nameBn}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                        #{toBnDigit(idx + 1)}
+                      </span>
+                      <span>•</span>
+                      <span className="font-mono">{train.trainNo}</span>
+                      <span>•</span>
+                      <span>{train.zone}</span>
+                    </div>
+                    <h3 className="text-sm font-bold text-zinc-950 dark:text-white truncate mt-0.5">
+                      {lang === "bn" ? train.nameBn : train.nameEn}
                     </h3>
-                    <div className="flex items-center gap-1.5 text-xs text-zinc-500 font-mono mt-0.5">
-                      <span>নং {train.trainNo}</span>
-                      <span>•</span>
-                      <span>{train.typeBn}</span>
-                      <span>•</span>
-                      <span className="text-emerald-700 dark:text-emerald-400 font-semibold">{train.zone}</span>
-                    </div>
                   </div>
 
-                  {/* Route Corridor */}
-                  <div className="flex items-center justify-between text-xs font-bold pt-1 text-zinc-700 dark:text-zinc-200">
-                    <span className="truncate max-w-[110px]">{train.originBn}</span>
-                    <span className="text-emerald-600 px-1 font-mono">➔</span>
-                    <span className="truncate max-w-[120px] text-emerald-700 dark:text-emerald-300 text-right">{train.destinationBn}</span>
-                  </div>
-                </div>
-
-                {/* Digital Countdown Clock Box */}
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700 space-y-1 text-center">
-                  <span className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold block">
-                    {departsTomorrow ? "ছাড়তে বাকি (আগামীকাল)" : "ছাড়ার সময় বাকি:"}
+                  <span className="text-[11px] font-medium tabular-nums text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md shrink-0">
+                    {departsTomorrow ? (lang === "bn" ? "আগামীকাল " : "Tmrw ") : ""}
+                    {train.departureTimeFormatted}
                   </span>
-
-                  <div className="grid grid-cols-3 gap-1.5 font-mono">
-                    <div className="p-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700">
-                      <span className="text-lg font-black text-zinc-900 dark:text-white block">
-                        {toBnDigit(String(hours).padStart(2, "0"))}
-                      </span>
-                      <span className="text-[9px] text-zinc-500 uppercase">ঘণ্টা</span>
-                    </div>
-                    <div className="p-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700">
-                      <span className="text-lg font-black text-emerald-700 dark:text-emerald-400 block">
-                        {toBnDigit(String(mins).padStart(2, "0"))}
-                      </span>
-                      <span className="text-[9px] text-zinc-500 uppercase">মিনিট</span>
-                    </div>
-                    <div className="p-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700">
-                      <span className="text-lg font-black text-amber-600 dark:text-amber-400 block">
-                        {toBnDigit(String(secs).padStart(2, "0"))}
-                      </span>
-                      <span className="text-[9px] text-zinc-500 uppercase">সেকেন্ড</span>
-                    </div>
-                  </div>
-
-                  {isOffToday && (
-                    <span className="text-[10px] text-amber-700 dark:text-amber-400 block font-bold pt-0.5">
-                      আজ সাপ্তাহিক বন্ধ (পরবর্তী শিডিউল)
-                    </span>
-                  )}
                 </div>
 
-                {/* Seat Preview & Booking Links */}
-                <div className="space-y-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-700/60 text-xs">
-                  <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
-                    <span>শোভন: <strong className="text-emerald-700 dark:text-emerald-300 font-bold">{toBnDigit(train.ticketAvailability.shovonSeats)}</strong></span>
-                    <span>স্নিগ্ধা: <strong className="text-sky-700 dark:text-sky-300 font-bold">{toBnDigit(train.ticketAvailability.snigdhaSeats)}</strong></span>
-                    <span>এসি: <strong className="text-purple-300 font-bold">{toBnDigit(train.ticketAvailability.acSeats)}</strong></span>
+                <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-300">
+                  <span className="truncate">{lang === "bn" ? train.originBn : train.originEn}</span>
+                  <span className="text-zinc-400 px-2">→</span>
+                  <span className="truncate font-semibold text-zinc-900 dark:text-white">
+                    {lang === "bn" ? train.destinationBn : train.destinationEn}
+                  </span>
+                </div>
+
+                <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+                  <div className="font-mono text-sm font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+                    {toBnDigit(String(hours).padStart(2, "0"))}:
+                    {toBnDigit(String(mins).padStart(2, "0"))}:
+                    {toBnDigit(String(secs).padStart(2, "0"))}
+                    {isOffToday && (
+                      <span className="ml-1.5 text-[10px] font-sans font-medium text-amber-600 dark:text-amber-400">
+                        (আজ বন্ধ)
+                      </span>
+                    )}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 pt-0.5">
+                  <div className="flex items-center gap-2 text-xs">
                     <button
                       type="button"
                       onClick={() => setSelectedTrain(train)}
-                      className="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition-colors cursor-pointer text-center"
+                      className="text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white font-semibold cursor-pointer"
                     >
-                      স্টপেজ দেখুন
+                      {lang === "bn" ? "স্টপেজ" : "Stops"}
                     </button>
                     <a
                       href={train.ticketAvailability.bookingUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition-colors text-center shadow-xs"
+                      className="text-emerald-700 dark:text-emerald-400 hover:underline font-semibold"
                     >
-                      ই-টিকিট বুকিং →
+                      {lang === "bn" ? "টিকিট →" : "Book →"}
                     </a>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </div>
+        </section>
 
-      {/* Control & Search Bar */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
-        <div className="rounded-3xl border border-zinc-200/90 bg-white p-5 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-          {/* Destination Quick Filters */}
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none text-xs">
-              <span className="text-[11px] font-bold text-zinc-400 shrink-0 uppercase tracking-wider flex items-center gap-1">
-                <SlidersHorizontal className="h-3 w-3" />
-                <span>{lang === "bn" ? "গন্তব্য অনুযায়ী:" : "Destinations:"}</span>
-              </span>
-
-              {destinations.map((d) => (
+        {/* =================================================================== */}
+        {/* 3. UNIFIED SEARCH & FILTER TOOLBAR                                  */}
+        {/* =================================================================== */}
+        <section className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3.5">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={
+                  lang === "bn"
+                    ? "ট্রেনের নাম, নম্বর বা স্টেশন লিখুন (যেমন: সোনার বাংলা, ৭৮৭, কক্সবাজার)..."
+                    : "Search train name, number or station..."
+                }
+                className="w-full h-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800/60 pl-9 pr-9 text-xs sm:text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+              />
+              {search && (
                 <button
-                  key={d.id}
-                  onClick={() => setSelectedDest(d.id)}
-                  className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all border ${
-                    selectedDest === d.id
-                      ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
+                  type="button"
+                  onClick={() => setSearch("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* Zone & Time Filters */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex rounded-xl bg-zinc-100 dark:bg-zinc-800 p-0.5 text-xs font-semibold">
+                {[
+                  { id: "all", bn: "সব সময়", en: "Any" },
+                  { id: "morning", bn: "সকাল", en: "Morning" },
+                  { id: "afternoon", bn: "দুপুর", en: "Day" },
+                  { id: "night", bn: "রাত", en: "Night" },
+                ].map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTimeFilter(t.id as any)}
+                    className={`px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                      timeFilter === t.id
+                        ? "bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white shadow-2xs"
+                        : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+                    }`}
+                  >
+                    {lang === "bn" ? t.bn : t.en}
+                  </button>
+                ))}
+              </div>
+
+              <div className="inline-flex rounded-xl bg-zinc-100 dark:bg-zinc-800 p-0.5 text-xs font-semibold">
+                {[
+                  { id: "all", bn: "সব জোন", en: "All" },
+                  { id: "eastern", bn: "পূর্বাঞ্চল", en: "East" },
+                  { id: "western", bn: "পশ্চিমাঞ্চল", en: "West" },
+                ].map((z) => (
+                  <button
+                    key={z.id}
+                    type="button"
+                    onClick={() => setZoneFilter(z.id as any)}
+                    className={`px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                      zoneFilter === z.id
+                        ? "bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white shadow-2xs"
+                        : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+                    }`}
+                  >
+                    {lang === "bn" ? z.bn : z.en}
+                  </button>
+                ))}
+              </div>
+
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as any)}
+                className="h-9 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 focus:outline-none"
+              >
+                <option value="dep_time">{lang === "bn" ? "ছাড়ার সময় অনুযায়ী" : "Departure Time"}</option>
+                <option value="duration">{lang === "bn" ? "কম সময়সাপেক্ষ" : "Fastest"}</option>
+                <option value="seats">{lang === "bn" ? "বেশি খালি সিট" : "Most Seats"}</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Destination Chips */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none text-xs pt-1 border-t border-zinc-100 dark:border-zinc-800">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-zinc-400 shrink-0 mr-1" />
+            {destinations.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => setSelectedDest(d.id)}
+                className={`px-3 py-1 rounded-full font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  selectedDest === d.id
+                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                    : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                }`}
+              >
+                {lang === "bn" ? d.nameBn : d.nameEn}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* =================================================================== */}
+        {/* 4. CLEAN TRAIN LISTING GRID                                         */}
+        {/* =================================================================== */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+            <span>
+              {lang === "bn"
+                ? `${toBnDigit(filteredTrains.length)}টি ট্রেন পাওয়া গেছে`
+                : `${filteredTrains.length} trains found`}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredTrains.map((train) => {
+              const live = getTrainLiveState(train);
+              const isSelected = selectedTrain?.id === train.id;
+
+              return (
+                <article
+                  key={train.id}
+                  className={`rounded-2xl border bg-white dark:bg-zinc-900 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors ${
+                    isSelected
+                      ? "border-emerald-500 ring-2 ring-emerald-500/15"
+                      : "border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700"
                   }`}
                 >
-                  {lang === "bn" ? d.nameBn : d.nameEn}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Time of Day, Zone & Sort Filters */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-xs">
-            {/* Time of Day Tabs */}
-            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700 shrink-0">
-              <button
-                type="button"
-                onClick={() => setTimeFilter("all")}
-                className={`px-3 py-1 rounded-xl font-bold transition-all ${
-                  timeFilter === "all"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                সব সময়
-              </button>
-              <button
-                type="button"
-                onClick={() => setTimeFilter("morning")}
-                className={`px-3 py-1 rounded-xl font-bold transition-all ${
-                  timeFilter === "morning"
-                    ? "bg-white dark:bg-zinc-900 text-amber-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                🌅 সকাল (০৬-১২)
-              </button>
-              <button
-                type="button"
-                onClick={() => setTimeFilter("afternoon")}
-                className={`px-3 py-1 rounded-xl font-bold transition-all ${
-                  timeFilter === "afternoon"
-                    ? "bg-white dark:bg-zinc-900 text-sky-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                ☀️ দুপুর (১২-১৮)
-              </button>
-              <button
-                type="button"
-                onClick={() => setTimeFilter("night")}
-                className={`px-3 py-1 rounded-xl font-bold transition-all ${
-                  timeFilter === "night"
-                    ? "bg-white dark:bg-zinc-900 text-purple-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                🌙 রাত (১৮-০৬)
-              </button>
-            </div>
-
-            {/* Zone Filter */}
-            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700 shrink-0">
-              <button
-                type="button"
-                onClick={() => setZoneFilter("all")}
-                className={`px-3 py-1 rounded-xl font-bold transition-all ${
-                  zoneFilter === "all"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                সব জোন
-              </button>
-              <button
-                type="button"
-                onClick={() => setZoneFilter("eastern")}
-                className={`px-3 py-1 rounded-xl font-bold transition-all ${
-                  zoneFilter === "eastern"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                পূর্বাঞ্চল
-              </button>
-              <button
-                type="button"
-                onClick={() => setZoneFilter("western")}
-                className={`px-3 py-1 rounded-xl font-bold transition-all ${
-                  zoneFilter === "western"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                পশ্চিমাঞ্চল
-              </button>
-            </div>
-
-            {/* Sort Filter */}
-            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-zinc-200 dark:border-zinc-700 shrink-0">
-              <span className="text-[10px] text-zinc-400 px-1 font-bold">সাজান:</span>
-              <button
-                type="button"
-                onClick={() => setSortBy("dep_time")}
-                className={`px-2.5 py-1 rounded-xl font-bold transition-all ${
-                  sortBy === "dep_time"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                ⏰ সময়সূচি
-              </button>
-              <button
-                type="button"
-                onClick={() => setSortBy("duration")}
-                className={`px-2.5 py-1 rounded-xl font-bold transition-all ${
-                  sortBy === "duration"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                ⚡ দ্রুততম
-              </button>
-              <button
-                type="button"
-                onClick={() => setSortBy("seats")}
-                className={`px-2.5 py-1 rounded-xl font-bold transition-all ${
-                  sortBy === "seats"
-                    ? "bg-white dark:bg-zinc-900 text-emerald-600 shadow-2xs"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
-              >
-                🎫 আসন প্রাপ্যতা
-              </button>
-            </div>
-          </div>
-
-          {/* Search Bar */}
-          <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                lang === "bn"
-                  ? "ট্রেনের নাম, ট্রেন নম্বর বা গন্তব্য খুঁজুন... (যেমন: সোনার বাংলা, ৭৮৭, চট্টগ্রাম, কক্সবাজার, পদ্মা)"
-                  : "Search train name, number or destination... (e.g. Sonar Bangla, 787, Chattogram, Cox's Bazar)"
-              }
-              className="w-full rounded-2xl border border-zinc-200 pl-10 pr-10 py-3 text-xs sm:text-sm bg-zinc-50 dark:bg-zinc-800/80 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
-            />
-            {search && (
-              <button
-                onClick={() => setSearch("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Train Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredTrains.map((train) => {
-            const live = getTrainLiveState(train);
-            const isSelected = selectedTrain?.id === train.id;
-
-            return (
-              <div
-                key={train.id}
-                className={`rounded-3xl border transition-all p-5 shadow-xs hover:shadow-lg flex flex-col justify-between space-y-4 relative overflow-hidden group bg-white dark:bg-zinc-900 ${
-                  isSelected
-                    ? "border-emerald-500 ring-2 ring-emerald-500/20"
-                    : "border-zinc-200/90 dark:border-zinc-800"
-                }`}
-              >
-                {/* Top Header: Train Name & Number */}
-                <div className="flex items-start justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-2.5 rounded-2xl bg-emerald-600 text-white shadow-xs">
-                      <Train className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100">
+                  {/* Card Header */}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="text-base font-bold text-zinc-950 dark:text-white truncate">
                         {lang === "bn" ? train.nameBn : train.nameEn}
                       </h3>
-                      <div className="flex items-center gap-2 text-[11px] text-zinc-400 font-mono">
-                        <span>
-                          {lang === "bn" ? "ট্রেন নং" : "Train No"}: {train.trainNo}
-                        </span>
+                      <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 font-mono">
+                        <span>#{train.trainNo}</span>
                         <span>•</span>
-                        <span>{lang === "bn" ? train.typeBn : train.typeEn}</span>
+                        <span className="font-sans">{lang === "bn" ? train.zone : train.zoneEn}</span>
+                        <span>•</span>
+                        <span className="font-sans truncate">
+                          {lang === "bn" ? `বন্ধ: ${train.offDayBn}` : `Off: ${train.offDayEn}`}
+                        </span>
                       </div>
                     </div>
-                  </div>
-
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${live.statusBadgeColor}`}
-                  >
-                    {live.status === "EN_ROUTE" && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
-                    )}
-                    <span>{lang === "bn" ? live.statusBadgeBn : live.statusBadgeEn}</span>
-                  </span>
-                </div>
-
-                {/* Route Visualizer */}
-                <div className="space-y-3 py-1">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] text-zinc-400 uppercase font-bold block">
-                        {lang === "bn" ? "প্রস্থান" : "Departure"}
-                      </span>
-                      <p className="font-black text-sm text-zinc-900 dark:text-zinc-100">
-                        {lang === "bn" ? train.originBn : train.originEn}
-                      </p>
-                      <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                        {train.departureTime}
-                      </span>
-                    </div>
-
-                    {/* Animated Trail */}
-                    <div className="flex-1 mx-3 flex flex-col items-center">
-                      <span className="text-[10px] font-bold text-zinc-400 font-mono mb-1">
-                        {Math.floor(train.totalDurationMin / 60)}h {train.totalDurationMin % 60}m
-                      </span>
-                      <div className="relative w-full flex items-center justify-center">
-                        <div className="h-1 w-full bg-zinc-200 dark:bg-zinc-700 rounded-full" />
-                        <div
-                          style={{ width: `${live.progressPercent}%` }}
-                          className="absolute left-0 h-1 bg-emerald-500 rounded-full transition-all duration-500"
-                        />
-                        <div className="absolute animate-plane-pulse">
-                          <Train className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                        </div>
-                      </div>
-                      <span className="text-[9px] text-zinc-400 mt-1">
-                        {lang === "bn" ? train.routeType : train.routeTypeEn}
-                      </span>
-                    </div>
-
-                    <div className="text-right">
-                      <span className="text-[10px] text-zinc-400 uppercase font-bold block">
-                        {lang === "bn" ? "গন্তব্য" : "Arrival"}
-                      </span>
-                      <p className="font-black text-sm text-zinc-900 dark:text-zinc-100">
-                        {lang === "bn" ? train.destinationBn : train.destinationEn}
-                      </p>
-                      <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                        {train.arrivalTime}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Live Segment / Current Station Alert */}
-                  <div className="p-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-100 dark:border-zinc-800 text-xs flex items-center justify-between">
-                    <div className="flex items-center gap-1.5">
-                      <Radio className="h-3 w-3 text-emerald-600 animate-pulse shrink-0" />
-                      <span className="text-zinc-700 dark:text-zinc-300 font-semibold truncate max-w-[200px]">
-                        {lang === "bn" ? live.currentSegmentBn : live.currentSegmentEn}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-mono font-bold text-zinc-400 shrink-0">
-                      {live.currentSpeedKmH} km/h
-                    </span>
-                  </div>
-                </div>
-
-                {/* Ticket Availability Section (NEW FEATURE) */}
-                <div className="rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-850 p-3 space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-zinc-600 dark:text-zinc-300 flex items-center gap-1">
-                      <Ticket className="h-3.5 w-3.5 text-amber-500" />
-                      <span>{lang === "bn" ? "টিকিট প্রাপ্যতা:" : "Ticket Availability:"}</span>
-                    </span>
 
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${train.ticketAvailability.badgeColor}`}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold shrink-0 ${live.statusBadgeColor}`}
                     >
-                      {lang === "bn"
-                        ? train.ticketAvailability.statusBn
-                        : train.ticketAvailability.statusEn}
+                      <span>{lang === "bn" ? live.statusBadgeBn : live.statusBadgeEn}</span>
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-1 text-center text-[10px] font-bold">
-                    <div className="p-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700">
-                      <span className="text-zinc-400 block">{lang === "bn" ? "শোভন চেয়ার" : "Shovon"}</span>
-                      <span className="text-emerald-600 font-mono font-black text-xs">
-                        {train.ticketAvailability.shovonSeats} {lang === "bn" ? "সিট" : "Seats"}
-                      </span>
+                  {/* Route & Progress */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                          {lang === "bn" ? train.originBn : train.originEn}
+                        </p>
+                        <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                          {train.departureTime}
+                        </span>
+                      </div>
+
+                      <div className="flex-1 px-2 flex flex-col items-center">
+                        <span className="text-[10px] font-mono text-zinc-400 mb-1 tabular-nums">
+                          {Math.floor(train.totalDurationMin / 60)}h {train.totalDurationMin % 60}m
+                        </span>
+                        <div className="w-full h-1 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                          <div
+                            style={{ width: `${live.progressPercent}%` }}
+                            className="h-full bg-emerald-500 rounded-full"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="text-right">
+                        <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                          {lang === "bn" ? train.destinationBn : train.destinationEn}
+                        </p>
+                        <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                          {train.arrivalTime}
+                        </span>
+                      </div>
                     </div>
-                    <div className="p-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700">
-                      <span className="text-zinc-400 block">{lang === "bn" ? "স্নিগ্ধা" : "Snigdha"}</span>
-                      <span className="text-sky-600 font-mono font-black text-xs">
-                        {train.ticketAvailability.snigdhaSeats} {lang === "bn" ? "সিট" : "Seats"}
+
+                    {/* Live Location Line */}
+                    <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800/50 rounded-lg px-2.5 py-1.5">
+                      <span className="inline-flex items-center gap-1.5 truncate">
+                        <MapPin className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span className="truncate">
+                          {lang === "bn" ? live.currentSegmentBn : live.currentSegmentEn}
+                        </span>
                       </span>
-                    </div>
-                    <div className="p-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-700">
-                      <span className="text-zinc-400 block">{lang === "bn" ? "এসি সিট" : "AC Seat"}</span>
-                      <span className="text-purple-600 font-mono font-black text-xs">
-                        {train.ticketAvailability.acSeats} {lang === "bn" ? "সিট" : "Seats"}
+                      <span className="font-mono tabular-nums shrink-0 ml-2">
+                        {live.currentSpeedKmH} km/h
                       </span>
                     </div>
                   </div>
-                </div>
 
-                {/* Bottom Action Buttons */}
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <button
-                    onClick={() => setSelectedTrain(train)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 py-2.5 text-xs font-black transition-colors"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                    <span>{lang === "bn" ? "স্টপেজ ও বিস্তারিত" : "Route Details"}</span>
-                  </button>
+                  {/* Clean Seat Availability Row (Typographic Dividers) */}
+                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 grid grid-cols-3 gap-2 text-center">
+                    <div>
+                      <span className="text-[10.5px] text-zinc-500 dark:text-zinc-400 block">
+                        {lang === "bn" ? "শোভন" : "Shovon"}
+                      </span>
+                      <span className="text-xs font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
+                        {toBnDigit(train.ticketAvailability.shovonSeats)}
+                      </span>
+                    </div>
+                    <div className="border-l border-zinc-100 dark:border-zinc-800">
+                      <span className="text-[10.5px] text-zinc-500 dark:text-zinc-400 block">
+                        {lang === "bn" ? "স্নিগ্ধা" : "Snigdha"}
+                      </span>
+                      <span className="text-xs font-bold font-mono tabular-nums text-sky-700 dark:text-sky-400">
+                        {toBnDigit(train.ticketAvailability.snigdhaSeats)}
+                      </span>
+                    </div>
+                    <div className="border-l border-zinc-100 dark:border-zinc-800">
+                      <span className="text-[10.5px] text-zinc-500 dark:text-zinc-400 block">
+                        {lang === "bn" ? "এসি সিট" : "AC Seat"}
+                      </span>
+                      <span className="text-xs font-bold font-mono tabular-nums text-purple-700 dark:text-purple-400">
+                        {toBnDigit(train.ticketAvailability.acSeats)}
+                      </span>
+                    </div>
+                  </div>
 
-                  <a
-                    href={train.ticketAvailability.bookingUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white py-2.5 text-xs font-black shadow-2xs transition-colors"
-                  >
-                    <span>{lang === "bn" ? "ই-টিকিট কাটুন" : "Book Ticket"}</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+                  {/* Clean Action Bar */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTrain(train)}
+                      className="h-9 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800/60 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      {lang === "bn" ? "স্টপেজ ও ভাড়া" : "Stops & Fare"}
+                    </button>
 
-      {/* ========================================================================= */}
-      {/* INTERACTIVE TRAIN ROUTE & STOPPAGES DETAILS MODAL */}
-      {/* ========================================================================= */}
+                    <a
+                      href={train.ticketAvailability.bookingUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="h-9 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors"
+                    >
+                      <span>{lang === "bn" ? "ই-টিকিট" : "Book"}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+
+      {/* ===================================================================== */}
+      {/* 5. CLEAN TRAIN ROUTE & STOPPAGES MODAL                                */}
+      {/* ===================================================================== */}
       {selectedTrain && selectedTrainLive && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto animate-fade-in">
-          <div className="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-6">
+        <div
+          onClick={() => setSelectedTrain(null)}
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-6"
+          >
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-950 text-white p-5 sm:p-6 relative">
+            <div className="border-b border-zinc-200/80 dark:border-zinc-800 p-5 flex items-start justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-lg font-bold text-zinc-950 dark:text-white">
+                    {lang === "bn" ? selectedTrain.nameBn : selectedTrain.nameEn}
+                  </h3>
+                  <span
+                    className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${selectedTrainLive.statusBadgeColor}`}
+                  >
+                    {lang === "bn" ? selectedTrainLive.statusBadgeBn : selectedTrainLive.statusBadgeEn}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                  #{selectedTrain.trainNo} • {lang === "bn" ? selectedTrain.zone : selectedTrain.zoneEn} •{" "}
+                  {lang === "bn"
+                    ? `সাপ্তাহিক বন্ধ: ${selectedTrain.offDayBn}`
+                    : `Off Day: ${selectedTrain.offDayEn}`}
+                </p>
+              </div>
+
               <button
+                type="button"
                 onClick={() => setSelectedTrain(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all"
-                title={lang === "bn" ? "বন্ধ করুন" : "Close"}
+                className="h-8 w-8 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
-
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pr-10">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-2xl bg-emerald-600 text-white shadow-md">
-                    <Train className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-black">
-                      {lang === "bn" ? selectedTrain.nameBn : selectedTrain.nameEn}
-                    </h3>
-                    <p className="text-xs text-emerald-200/80">
-                      {lang === "bn" ? "ট্রেন নম্বর" : "Train No"}: {selectedTrain.trainNo} •{" "}
-                      {lang === "bn" ? selectedTrain.zone : selectedTrain.zoneEn} •{" "}
-                      {lang === "bn" ? `সাপ্তাহিক বন্ধ: ${selectedTrain.offDayBn}` : `Off Day: ${selectedTrain.offDayEn}`}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-black ${selectedTrainLive.statusBadgeColor}`}
-                  >
-                    <span>
-                      {lang === "bn"
-                        ? selectedTrainLive.statusBadgeBn
-                        : selectedTrainLive.statusBadgeEn}
-                    </span>
-                  </span>
-                </div>
-              </div>
             </div>
 
-            {/* Modal Content Body */}
-            <div className="p-5 sm:p-6 space-y-6 max-h-[75vh] overflow-y-auto">
-              {/* Telemetry Dashboard */}
+            {/* Modal Body */}
+            <div className="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
+              {/* Telemetry Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700">
-                  <span className="text-[10px] font-bold text-zinc-400 block">
-                    {lang === "bn" ? "বর্তমান সেকশন:" : "Current Location:"}
+                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800">
+                  <span className="text-[10.5px] text-zinc-500 block">
+                    {lang === "bn" ? "বর্তমান অবস্থান" : "Current"}
                   </span>
-                  <span className="font-black text-zinc-900 dark:text-zinc-100 text-xs block mt-0.5">
+                  <span className="font-bold text-zinc-900 dark:text-white block mt-0.5">
                     {lang === "bn" ? selectedTrainLive.currentStationNameBn : selectedTrainLive.currentStationNameEn}
                   </span>
                 </div>
-
-                <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700">
-                  <span className="text-[10px] font-bold text-zinc-400 block">
-                    {lang === "bn" ? "পরবর্তী স্টপ:" : "Next Stoppage:"}
+                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800">
+                  <span className="text-[10.5px] text-zinc-500 block">
+                    {lang === "bn" ? "পরবর্তী স্টপ" : "Next Stop"}
                   </span>
-                  <span className="font-black text-emerald-600 text-xs block mt-0.5">
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400 block mt-0.5">
                     {lang === "bn" ? selectedTrainLive.nextStationNameBn : selectedTrainLive.nextStationNameEn}
                   </span>
                 </div>
-
-                <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700">
-                  <span className="text-[10px] font-bold text-zinc-400 block">
-                    {lang === "bn" ? "চলমান গতি:" : "Current Speed:"}
+                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800">
+                  <span className="text-[10.5px] text-zinc-500 block">
+                    {lang === "bn" ? "গতি" : "Speed"}
                   </span>
-                  <span className="font-black text-sky-600 font-mono text-sm block mt-0.5">
+                  <span className="font-bold font-mono tabular-nums text-zinc-900 dark:text-white block mt-0.5">
                     {selectedTrainLive.currentSpeedKmH} km/h
                   </span>
                 </div>
-
-                <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700">
-                  <span className="text-[10px] font-bold text-zinc-400 block">
-                    {lang === "bn" ? "বিলম্ব অবস্থা:" : "Schedule Status:"}
+                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800">
+                  <span className="text-[10.5px] text-zinc-500 block">
+                    {lang === "bn" ? "সময়ানুবর্তিতা" : "Status"}
                   </span>
-                  <span className="font-black text-amber-600 text-xs block mt-0.5">
+                  <span className="font-bold text-zinc-900 dark:text-white block mt-0.5">
                     {lang === "bn" ? selectedTrainLive.delayTextBn : selectedTrainLive.delayTextEn}
                   </span>
                 </div>
               </div>
 
-              {/* Station Progression Timeline */}
-              <div className="space-y-3">
-                <h4 className="text-xs font-black uppercase text-zinc-500 tracking-wider">
-                  {lang === "bn"
-                    ? "রুট ম্যাপ ও স্টপেজ সময়সূচি (Stoppages Timeline):"
-                    : "Route Stoppages & Timings:"}
+              {/* Stoppages Timeline */}
+              <div className="space-y-2.5">
+                <h4 className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
+                  {lang === "bn" ? "স্টপেজ সময়সূচি" : "Route Stoppages"}
                 </h4>
-
-                <div className="relative pl-6 space-y-4 border-l-2 border-emerald-500/30 ml-3">
+                <div className="divide-y divide-zinc-100 dark:divide-zinc-800 rounded-xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden">
                   {selectedTrain.stations.map((station, idx) => {
                     const isPassed = selectedTrainLive.passedStationIndices.includes(idx);
                     const isCurrent = selectedTrainLive.currentStationIndex === idx;
-
                     return (
-                      <div key={station.stationCode} className="relative group">
-                        {/* Dot indicator */}
-                        <div
-                          className={`absolute -left-[31px] top-1 h-4 w-4 rounded-full border-2 transition-all ${
-                            isCurrent
-                              ? "bg-emerald-500 border-white ring-4 ring-emerald-500/30 animate-pulse"
-                              : isPassed
-                              ? "bg-emerald-600 border-white"
-                              : "bg-white border-zinc-300 dark:bg-zinc-800 dark:border-zinc-600"
-                          }`}
-                        />
-
-                        <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700 flex items-center justify-between text-xs">
-                          <div>
-                            <div className="font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                              <span>{lang === "bn" ? station.stationNameBn : station.stationNameEn}</span>
+                      <div
+                        key={station.stationCode}
+                        className={`px-3.5 py-2.5 flex items-center justify-between text-xs ${
+                          isCurrent ? "bg-emerald-50/70 dark:bg-emerald-950/30" : "bg-white dark:bg-zinc-900"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className={`h-2.5 w-2.5 rounded-full shrink-0 ${
+                              isCurrent
+                                ? "bg-emerald-500 ring-4 ring-emerald-500/20"
+                                : isPassed
+                                ? "bg-emerald-600"
+                                : "bg-zinc-300 dark:bg-zinc-700"
+                            }`}
+                          />
+                          <div className="min-w-0">
+                            <div className="font-semibold text-zinc-900 dark:text-white flex items-center gap-1.5">
+                              <span className="truncate">
+                                {lang === "bn" ? station.stationNameBn : station.stationNameEn}
+                              </span>
                               <span className="text-[10px] font-mono text-zinc-400">
                                 ({station.stationCode})
                               </span>
-                              {isCurrent && (
-                                <span className="bg-emerald-100 text-emerald-800 text-[9px] px-2 py-0.2 rounded font-black">
-                                  {lang === "bn" ? "বর্তমান অবস্থান" : "Current Location"}
-                                </span>
-                              )}
                             </div>
-                            <span className="text-[10px] text-zinc-500">
-                              {lang === "bn" ? "প্ল্যাটফর্ম" : "Platform"}: {station.platform} •{" "}
-                              {station.distanceKm} km
+                            <span className="text-[11px] text-zinc-500">
+                              {lang === "bn" ? "প্ল্যাটফর্ম" : "Platform"} {station.platform} • {station.distanceKm} km
                             </span>
                           </div>
+                        </div>
 
-                          <div className="text-right font-mono">
-                            <span className="text-zinc-400 block text-[10px]">
-                              {lang === "bn" ? "আগমন / প্রস্থান" : "Arr / Dep"}
-                            </span>
-                            <span className="font-bold text-zinc-800 dark:text-zinc-200">
-                              {station.scheduledArrival} - {station.scheduledDeparture}
-                            </span>
-                          </div>
+                        <div className="text-right font-mono tabular-nums text-zinc-700 dark:text-zinc-300 shrink-0 ml-2">
+                          {station.scheduledArrival} – {station.scheduledDeparture}
                         </div>
                       </div>
                     );
@@ -888,92 +715,56 @@ export default function TrainsSchedulePage() {
                 </div>
               </div>
 
-              {/* Coach Classes & Ticket Fare Matrix */}
-              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/80 dark:bg-zinc-800/50 p-4 space-y-3">
-                <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-700 pb-2">
-                  <span className="text-xs font-black uppercase text-zinc-700 dark:text-zinc-200">
-                    {lang === "bn" ? "ভাড়া তালিকা ও আসন ব্যবস্থা" : "Ticket Fares & Seating Classes"}
+              {/* Fare Matrix */}
+              <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-zinc-900 dark:text-white">
+                    {lang === "bn" ? "আসন ভেদে ভাড়া" : "Ticket Fares"}
                   </span>
-                  <span className="text-xs text-amber-600 font-bold">
-                    {lang === "bn" ? "ভ্যাট ও সার্ভিস চার্জ অন্তর্ভুক্ত" : "VAT & Taxes Included"}
+                  <span className="text-[11px] text-zinc-500">
+                    {lang === "bn" ? "ভ্যাট ও চার্জ সহ" : "Incl. VAT"}
                   </span>
                 </div>
-
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
-                    <span className="text-zinc-400 font-semibold block">
-                      {lang === "bn" ? "শোভন চেয়ার" : "Shovon Chair"}
-                    </span>
-                    <span className="text-base font-black font-mono text-zinc-900 dark:text-zinc-100 mt-1 block">
-                      ৳ {selectedTrain.fare.shovonChair}
-                    </span>
-                  </div>
-
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
-                    <span className="text-zinc-400 font-semibold block">
-                      {lang === "bn" ? "স্নিগ্ধা (এসি চেয়ার)" : "Snigdha (AC Chair)"}
-                    </span>
-                    <span className="text-base font-black font-mono text-zinc-900 dark:text-zinc-100 mt-1 block">
-                      ৳ {selectedTrain.fare.snigdha}
-                    </span>
-                  </div>
-
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
-                    <span className="text-zinc-400 font-semibold block">
-                      {lang === "bn" ? "এসি সিট" : "AC Seat"}
-                    </span>
-                    <span className="text-base font-black font-mono text-zinc-900 dark:text-zinc-100 mt-1 block">
-                      ৳ {selectedTrain.fare.acSeat}
-                    </span>
-                  </div>
-
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
-                    <span className="text-zinc-400 font-semibold block">
-                      {lang === "bn" ? "এসি বার্থ (কেবিন)" : "AC Berth (Cabin)"}
-                    </span>
-                    <span className="text-base font-black font-mono text-zinc-900 dark:text-zinc-100 mt-1 block">
-                      ৳ {selectedTrain.fare.acBerth || "--"}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Direct Booking CTA */}
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-zinc-200 dark:border-zinc-700">
-                  <div className="text-xs text-zinc-500">
-                    {lang === "bn"
-                      ? selectedTrain.ticketAvailability.noticeBn
-                      : selectedTrain.ticketAvailability.noticeEn}
-                  </div>
-
-                  <a
-                    href={selectedTrain.ticketAvailability.bookingUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 text-xs font-black shadow-md transition-all self-end sm:self-auto"
-                  >
-                    <Ticket className="h-4 w-4" />
-                    <span>
-                      {lang === "bn" ? "রেলওয়ে অফিশিয়াল ই-টিকিট বুকিং" : "Book via Bangladesh Railway"}
-                    </span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
+                  {[
+                    { label: lang === "bn" ? "শোভন চেয়ার" : "Shovon", val: selectedTrain.fare.shovonChair },
+                    { label: lang === "bn" ? "স্নিগ্ধা" : "Snigdha", val: selectedTrain.fare.snigdha },
+                    { label: lang === "bn" ? "এসি সিট" : "AC Seat", val: selectedTrain.fare.acSeat },
+                    { label: lang === "bn" ? "এসি বার্থ" : "AC Berth", val: selectedTrain.fare.acBerth || "--" },
+                  ].map((f) => (
+                    <div
+                      key={f.label}
+                      className="p-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800"
+                    >
+                      <span className="text-[10.5px] text-zinc-500 block">{f.label}</span>
+                      <span className="text-sm font-bold font-mono tabular-nums text-zinc-900 dark:text-white mt-0.5 block">
+                        ৳{f.val}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="border-t border-zinc-100 dark:border-zinc-800 p-4 bg-zinc-50 dark:bg-zinc-850 flex items-center justify-between">
-              <span className="text-[11px] text-zinc-400">
-                {lang === "bn"
-                  ? "উৎস: বাংলাদেশ রেলওয়ে সেন্ট্রাল টাইমটেবিল ও ই-টিকিটিং পোর্টাল"
-                  : "Source: Bangladesh Railway Central Timetable & E-Ticketing"}
-              </span>
+            <div className="border-t border-zinc-100 dark:border-zinc-800 px-5 py-3.5 bg-zinc-50/70 dark:bg-zinc-900 flex items-center justify-between gap-3">
               <button
+                type="button"
                 onClick={() => setSelectedTrain(null)}
-                className="px-4 py-1.5 rounded-xl bg-zinc-200 dark:bg-zinc-700 hover:bg-zinc-300 text-xs font-bold text-zinc-800 dark:text-zinc-200 transition-colors"
+                className="h-9 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer"
               >
                 {lang === "bn" ? "বন্ধ করুন" : "Close"}
               </button>
+              <a
+                href={selectedTrain.ticketAvailability.bookingUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+              >
+                <Ticket className="h-3.5 w-3.5" />
+                <span>{lang === "bn" ? "ই-টিকিট কাটুন" : "Book E-Ticket"}</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         </div>
