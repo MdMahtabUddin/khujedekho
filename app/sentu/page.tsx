@@ -202,7 +202,7 @@ export default function SentuAdminPage() {
         let tJson = await teleRes.value.json();
         if (typeof window !== "undefined") {
           try {
-            const BACKUP_KEY = "kd_admin_visitor_logs_backup_v2";
+            const BACKUP_KEY = "kd_admin_visitor_logs_backup_v3";
             const rawBackup = window.localStorage.getItem(BACKUP_KEY);
             const serverTodayKey = tJson?.visitorAnalytics?.todayDateKey || "";
             const serverDevs = tJson?.visitorAnalytics?.deviceLogs || [];
@@ -420,7 +420,7 @@ export default function SentuAdminPage() {
         let tJson = await res.json();
         if (typeof window !== "undefined") {
           try {
-            const BACKUP_KEY = "kd_admin_visitor_logs_backup_v2";
+            const BACKUP_KEY = "kd_admin_visitor_logs_backup_v3";
             const rawBackup = window.localStorage.getItem(BACKUP_KEY);
             const serverTodayKey = tJson?.visitorAnalytics?.todayDateKey || "";
             const serverDevs = tJson?.visitorAnalytics?.deviceLogs || [];
@@ -2100,8 +2100,8 @@ export default function SentuAdminPage() {
                   const allDevs: any[] = va.deviceLogs || [];
                   const q = deviceLogSearch.trim().toLowerCase();
                   const filteredDevs = allDevs.filter((dev) => {
-                    const locLower = (dev.location || "").toLowerCase();
-                    const isBd = locLower.includes(", bd") || locLower.includes("dhaka") || locLower.includes("bangladesh");
+                    const locLower = (dev.location || "").toLowerCase().trim();
+                    const isBd = /,\s*bd$/i.test(locLower) || locLower.includes("dhaka") || locLower.includes("bangladesh");
                     const visitedPages = Object.keys(dev.pagesVisited || {});
 
                     if (deviceLogFilter === "BD" && !isBd) return false;

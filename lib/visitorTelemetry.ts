@@ -392,7 +392,7 @@ export function mergeTelemetryBackup(backup: {
 }
 
 const BOT_UA_RE =
-  /(bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|googleother|adsbot|mediapartners|headlesschrome|puppeteer|playwright|lighthouse|pagespeed|ahrefs|semrush|mj12bot|yandex|baiduspider|duckduckbot|facebookexternalhit|twitterbot|whatsapp|telegrambot|applebot|gptbot|claudebot|bytespider|vercel|curl|wget|python-requests|go-http-client)/i;
+  /(bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|googleother|adsbot|mediapartners|headlesschrome|puppeteer|playwright|lighthouse|pagespeed|ahrefs|semrush|mj12bot|yandex|baiduspider|duckduckbot|facebookexternalhit|meta-externalagent|twitterbot|whatsapp|telegrambot|applebot|gptbot|claudebot|bytespider|vercel|curl|wget|python-requests|go-http-client)/i;
 
 const CLOUD_CRAWLER_IP_PREFIXES = [
   "74.125.", // Googlebot / Google WRS
@@ -400,19 +400,60 @@ const CLOUD_CRAWLER_IP_PREFIXES = [
   "64.233.", // Google
   "142.250.", // Google
   "172.217.", // Google
-  "34.122.", // Google Cloud
-  "13.57.", // AWS US-West (Vercel/Bots)
-  "54.183.", // AWS US-West
+  "34.", // Google Cloud / Crawlers
+  "35.", // Google Cloud
+  "31.13.", // Meta / Facebook Crawler (Clonee IE, Lulea SE, etc.)
+  "173.252.", // Meta / Facebook Crawler (DeKalb IL, etc.)
+  "69.63.", // Meta / Facebook
+  "69.171.", // Meta / Facebook
+  "66.220.", // Meta / Facebook
+  "157.55.", // Bing / Microsoft
+  "207.46.", // Bing / Microsoft
+  "40.", // Microsoft Azure
+  "20.", // Microsoft Azure
+  "13.", // AWS / Azure
   "54.", // AWS EC2
   "52.", // AWS EC2
+  "18.", // AWS EC2
+  "3.", // AWS EC2
+  "104.168.", // ColoCrossing Datacenter
+  "192.3.", // ColoCrossing Datacenter
+  "198.23.", // ColoCrossing Datacenter
   "147.185.", // Cloud / Scanner
   "205.169.", // Cloud / Scanner
   "178.128.", // DigitalOcean
+  "104.131.", // DigitalOcean
+  "104.248.", // DigitalOcean
+  "134.209.", // DigitalOcean
+  "137.184.", // DigitalOcean
+  "138.197.", // DigitalOcean
+  "142.93.", // DigitalOcean
+  "143.198.", // DigitalOcean
+  "146.190.", // DigitalOcean
+  "157.230.", // DigitalOcean
+  "159.65.", // DigitalOcean
+  "159.89.", // DigitalOcean
+  "161.35.", // DigitalOcean
+  "164.90.", // DigitalOcean
+  "165.22.", // DigitalOcean
+  "167.71.", // DigitalOcean
+  "167.99.", // DigitalOcean
+  "188.166.", // DigitalOcean
+  "206.189.", // DigitalOcean
   "202.181.", // Datacenter
+  "65.108.", // Hetzner
+  "65.109.", // Hetzner
+  "95.216.", // Hetzner
+  "95.217.", // Hetzner
+  "116.202.", // Hetzner
+  "135.181.", // Hetzner
+  "142.132.", // Hetzner
+  "168.119.", // Hetzner
+  "195.201.", // Hetzner
 ];
 
 const DATACENTER_CITY_RE =
-  /(council bluffs,\s*ia,\s*us|ashburn,\s*va,\s*us|boardman,\s*or,\s*us|san jose,\s*ca,\s*us|mountain view,\s*ca,\s*us|the dalles,\s*or,\s*us|boydton,\s*va,\s*us|des moines,\s*ia,\s*us|santa clara,\s*ca,\s*us|chicago,\s*il,\s*us|dallas,\s*tx,\s*us|amsterdam,\s*nh,\s*nl|tokyo,\s*13,\s*jp|taipei,\s*04,\s*tw)/i;
+  /(council bluffs,\s*ia,\s*us|ashburn,\s*va,\s*us|boardman,\s*or,\s*us|san jose,\s*ca,\s*us|mountain view,\s*ca,\s*us|the dalles,\s*or,\s*us|boydton,\s*va,\s*us|des moines,\s*ia,\s*us|santa clara,\s*ca,\s*us|chicago,\s*il,\s*us|dallas,\s*tx,\s*us|buffalo,\s*ny,\s*us|dekalb,\s*il,\s*us|clonee,\s*l,\s*ie|lule.*,\s*bd,\s*se|amsterdam,\s*nh,\s*nl|tokyo,\s*13,\s*jp|taipei,\s*04,\s*tw)/i;
 
 export function isBotTraffic(params: {
   userAgent?: string;
@@ -435,10 +476,10 @@ export function isBotDeviceRecord(dev: DeviceVisitRecord): boolean {
   if (BOT_UA_RE.test(nameAndBrowser)) return true;
   if (isBotTraffic({ ip: dev.ip, location: dev.location })) return true;
 
-  // Non-BD Linux/Server single-route probe heuristic
-  const locLower = (dev.location || "").toLowerCase();
+  // Non-BD Linux/Server probe heuristic
+  const locLower = (dev.location || "").toLowerCase().trim();
   const isBd =
-    locLower.includes(", bd") ||
+    /,\s*bd$/i.test(locLower) ||
     locLower.includes("dhaka") ||
     locLower.includes("bangladesh") ||
     locLower.includes("localhost");
