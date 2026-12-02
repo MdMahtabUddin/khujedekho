@@ -1,5 +1,5 @@
 // public/sw.js - KhujeDekho Offline Service Worker for Progressive Web App (PWA)
-const CACHE_NAME = "khujedekho-v2";
+const CACHE_NAME = "khujedekho-v3";
 const OFFLINE_URLS = [
   "/",
   "/app",

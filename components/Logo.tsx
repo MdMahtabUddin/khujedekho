@@ -1,5 +1,5 @@
-// components/Logo.tsx - Official Peaceful Color-Flowing KhujeDekho Brand Identity (No Sparkles)
-// Visual Motif: Location Pin + Search Magnifier + Clock Dial ("সঠিক সময়ে সঠিক ঠিকানায়")
+// components/Logo.tsx - Official Dynamic & Peaceful Animated KhujeDekho Identity (Sparkles Removed)
+// Visual Motif: Precision Location Pin + Search Magnifier + Live 12-Dot Clock Dial ("সঠিক সময়ে সঠিক ঠিকানায়")
 "use client";
 
 import React, { useEffect, useState, useId } from "react";
@@ -34,11 +34,15 @@ export function Logo({
 
   const [currentThemeIndex, setCurrentThemeIndex] = useState(effectiveIndex);
   const [prevThemeIndex, setPrevThemeIndex] = useState(effectiveIndex);
+  const [isShifting, setIsShifting] = useState(false);
 
   useEffect(() => {
     if (effectiveIndex !== currentThemeIndex) {
       setPrevThemeIndex(currentThemeIndex);
       setCurrentThemeIndex(effectiveIndex);
+      setIsShifting(true);
+      const timer = setTimeout(() => setIsShifting(false), 1400);
+      return () => clearTimeout(timer);
     }
   }, [effectiveIndex, currentThemeIndex]);
 
@@ -65,22 +69,22 @@ export function Logo({
     md: "text-[10px]",
     lg: "text-xs",
     xl: "text-xs sm:text-sm",
-    hero: "text-xs sm:text-sm",
+    hero: "text-xs sm:text-sm md:text-base",
   };
 
   const isDark = variant === "dark" || variant === "white" || variant === "hero";
 
   const content = (
-    <div className={`group inline-flex items-center gap-2.5 sm:gap-3 select-none ${className}`}>
+    <div className={`group flex items-center gap-2.5 sm:gap-3 ${className}`}>
       {/* ===================================================================== */}
-      {/* 1. PEACEFUL COLOR-SHIFTING EMBLEM: PIN + SEARCH MAGNIFIER + CLOCK     */}
+      {/* 1. ORIGINAL PIN + SEARCH MAGNIFIER + 12-DOT CLOCK DIAL EMBLEM         */}
       {/* ===================================================================== */}
       <div
-        className={`relative ${iconSizes[size]} shrink-0 transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+        className={`relative ${iconSizes[size]} shrink-0 transition-transform duration-500 ease-out group-hover:scale-105 select-none`}
       >
-        {/* Soft Peaceful Ambient Halo */}
+        {/* Peaceful Ambient Living Halo behind pin */}
         <div
-          className="absolute -inset-1.5 rounded-full blur-md opacity-25 transition-colors duration-[1800ms] ease-in-out -z-10"
+          className="absolute -inset-1.5 rounded-full blur-md opacity-35 transition-colors duration-[1500ms] ease-in-out -z-10"
           style={{ backgroundColor: activeTheme.accent }}
         />
 
@@ -115,21 +119,21 @@ export function Logo({
               height="60"
               filterUnits="userSpaceOnUse"
             >
-              <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#0f172a" floodOpacity="0.16" />
+              <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#0f172a" floodOpacity="0.18" />
             </filter>
           </defs>
 
-          {/* Soft Oval Ground Shadow */}
+          {/* 1. Soft Oval Ground Shadow */}
           <ellipse
             cx="50"
             cy="110"
-            rx="17"
-            ry="3.5"
+            rx="18"
+            ry="4"
             fill={activeTheme.pinGradFrom}
-            className="transition-colors duration-[1800ms] ease-in-out opacity-20"
+            className="transition-colors duration-[1500ms] ease-in-out opacity-25"
           />
 
-          {/* Smooth Cross-Dissolving Location Pin Body */}
+          {/* 2. Dual Cross-fading Location Pin Body */}
           {CIVIC_THEMES.map((t, idx) => {
             const isCurrent = idx === currentThemeIndex;
             const isPrev = idx === prevThemeIndex;
@@ -139,118 +143,133 @@ export function Logo({
                 key={t.id}
                 d="M 50 100 C 42 86, 15 64, 15 42 A 35 35 0 1 1 85 42 C 85 64, 58 86, 50 100 Z"
                 fill={`url(#pin-grad-${uid}-${idx})`}
-                className="transition-opacity duration-[1800ms] ease-in-out"
+                className="transition-opacity duration-[1500ms] ease-in-out"
                 style={{ opacity: isCurrent ? 1 : 0 }}
               />
             );
           })}
 
-          {/* Subtle Specular Highlight on Pin */}
+          {/* Subtle Top Inner Gloss Curve on Pin */}
           <path
-            d="M 24 34 A 29 29 0 0 1 49 16"
+            d="M 23 35 A 30 30 0 0 1 50 16"
             stroke="#ffffff"
-            strokeWidth="2.2"
+            strokeWidth="2.5"
             strokeLinecap="round"
-            className="opacity-35"
+            className="opacity-40"
           />
 
-          {/* Magnifying Search Handle */}
+          {/* 3. Magnifying Search Lens Frame & Handle */}
           <path
             d="M 64 58 L 76 70 A 4 4 0 0 1 70 76 L 58 64 Z"
             fill="#FFFFFF"
             stroke="#E2E8F0"
             strokeWidth="1.2"
+            className="drop-shadow-sm"
           />
           <circle
             cx="73"
             cy="73"
-            r="3"
+            r="3.2"
             fill={activeTheme.accent}
-            className="transition-colors duration-[1800ms] ease-in-out"
+            className="transition-colors duration-[1500ms] ease-in-out"
           />
 
           {/* Circular Lens Glass */}
           <circle
             cx="48"
             cy="42"
-            r="22"
+            r="22.5"
             fill="#FFFFFF"
             stroke="#F1F5F9"
-            strokeWidth="2.2"
+            strokeWidth="2.5"
             filter={`url(#lens-shadow-${uid})`}
           />
 
-          {/* Minimal Cardinal Clock Marks (Clean International Precision) */}
-          {[0, 90, 180, 270].map((deg) => {
+          {/* 4. Clock Dial Face (12 Dots + Dashed Track + Hands) */}
+          <circle
+            cx="48"
+            cy="42"
+            r="18"
+            fill="none"
+            stroke="#E2E8F0"
+            strokeWidth="1"
+            strokeDasharray="1.5 2"
+          />
+
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
             const rad = (deg * Math.PI) / 180;
-            const x = 48 + 16 * Math.sin(rad);
-            const y = 42 - 16 * Math.cos(rad);
+            const x = 48 + 15.5 * Math.sin(rad);
+            const y = 42 - 15.5 * Math.cos(rad);
+            const isCardinal = deg % 90 === 0;
             return (
               <circle
                 key={deg}
                 cx={x}
                 cy={y}
-                r="1.35"
-                fill="#64748B"
-                className="opacity-65"
+                r={isCardinal ? 1.2 : 0.8}
+                fill={isCardinal ? "#047857" : "#94A3B8"}
               />
             );
           })}
+
+          {/* Clock Pivot Center */}
+          <circle cx="48" cy="42" r="2.8" fill="#0F172A" />
 
           {/* Hour Hand */}
           <line
             x1="48"
             y1="42"
             x2="48"
-            y2="31"
-            stroke="#0F172A"
-            strokeWidth="2.6"
+            y2="30"
+            stroke="#047857"
+            strokeWidth="2.8"
             strokeLinecap="round"
           />
 
-          {/* Calm, Unhurried Minute Hand (Peaceful 28s Sweep) */}
+          {/* Peaceful Smooth Minute Hand */}
           <g
             style={{ transformOrigin: "48px 42px" }}
-            className="animate-[spin_28s_linear_infinite]"
+            className="animate-[spin_18s_linear_infinite]"
           >
             <line
               x1="48"
               y1="42"
               x2="48"
-              y2="27"
-              stroke={activeTheme.pinGradFrom}
+              y2="26"
+              stroke={activeTheme.accent}
               strokeWidth="2.2"
               strokeLinecap="round"
-              className="transition-colors duration-[1800ms] ease-in-out"
+              className="transition-colors duration-[1500ms] ease-in-out"
+            />
+            <circle
+              cx="48"
+              cy="25.5"
+              r="1.5"
+              fill={activeTheme.accent}
+              className="transition-colors duration-[1500ms] ease-in-out"
             />
           </g>
-
-          {/* Center Pivot */}
-          <circle cx="48" cy="42" r="2.6" fill="#0F172A" />
         </svg>
       </div>
 
       {/* ===================================================================== */}
-      {/* 2. WORDMARK: "khujedekho" WITH PEACEFUL COLOR FLOW (NO SPARKLES)      */}
+      {/* 2. BRAND WORDMARK: "khujedekho" (PEACEFUL COLOR SHIFT, NO SPARKLES)   */}
       {/* ===================================================================== */}
       {!iconOnly && (
         <div className="flex flex-col text-left">
-          <div
-            className={`flex items-baseline font-black tracking-tight ${textSizes[size]} leading-none`}
-          >
+          <div className={`flex items-baseline font-black tracking-tight ${textSizes[size]} leading-none`}>
             <span
               className={
                 isDark
-                  ? "text-white font-black tracking-tight font-sans"
+                  ? "text-white font-black tracking-tight font-sans drop-shadow-sm"
                   : "text-zinc-900 dark:text-white font-black tracking-tight font-sans"
               }
             >
               khuje
             </span>
 
-            {/* "dekho" - Peaceful Cross-Dissolving Multi-Theme Gradient */}
-            <span className="relative inline-block ml-[1px]">
-              {/* Single accessible text node for clean SEO & layout sizing */}
+            {/* "dekho" - Peaceful Cross-Dissolving Multi-Color Flow (Sparkles Removed!) */}
+            <span className="relative inline-block ml-0.5 overflow-hidden">
               <span className="opacity-0 select-none font-black tracking-tight font-sans">
                 dekho
               </span>
@@ -265,7 +284,9 @@ export function Logo({
                     aria-hidden="true"
                     className={`absolute inset-0 bg-gradient-to-r ${
                       isDark ? themeItem.darkTextGradient : themeItem.textGradient
-                    } bg-clip-text text-transparent font-black tracking-tight font-sans transition-opacity duration-[1800ms] ease-in-out select-none pointer-events-none`}
+                    } bg-clip-text text-transparent font-black tracking-tight font-sans animate-logo-chroma transition-opacity duration-[1500ms] ease-in-out select-none pointer-events-none ${
+                      isCurrent && isShifting ? "animate-color-sweep" : ""
+                    }`}
                     style={{ opacity: isCurrent ? 1 : 0 }}
                   >
                     dekho
@@ -276,18 +297,20 @@ export function Logo({
           </div>
 
           {/* ================================================================= */}
-          {/* 3. CALM SLOGAN: "সঠিক সময়ে সঠিক ঠিকানায়"                          */}
+          {/* 3. SLOGAN: "সঠিক সময়ে সঠিক ঠিকানায়"                              */}
           {/* ================================================================= */}
           {showTagline && (
             <div
-              className={`flex items-center gap-1.5 pt-1 ${taglineSizes[size]} font-semibold tracking-normal leading-none ${
-                isDark ? "text-emerald-200/85" : "text-zinc-500 dark:text-zinc-400"
+              className={`flex items-center gap-1.5 pt-1 ${taglineSizes[size]} font-bold tracking-normal leading-none ${
+                isDark ? "text-emerald-300/90" : "text-zinc-600 dark:text-zinc-300"
               }`}
             >
-              <span
-                style={{ backgroundColor: activeTheme.accent }}
-                className="inline-flex rounded-full h-1.5 w-1.5 shrink-0 transition-colors duration-[1800ms] ease-in-out"
-              />
+              <span className="relative flex h-1.5 w-1.5 shrink-0">
+                <span
+                  style={{ backgroundColor: activeTheme.accent }}
+                  className="relative inline-flex rounded-full h-1.5 w-1.5 transition-colors duration-[1500ms] ease-in-out"
+                />
+              </span>
               <span className="tracking-wide whitespace-nowrap">
                 সঠিক সময়ে সঠিক ঠিকানায়
               </span>
@@ -303,7 +326,7 @@ export function Logo({
       <Link
         href="/"
         aria-label="KhujeDekho - সঠিক সময়ে সঠিক ঠিকানায়"
-        className="inline-flex items-center focus:outline-none"
+        className="inline-flex items-center"
       >
         {content}
       </Link>

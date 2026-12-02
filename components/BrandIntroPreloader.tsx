@@ -5,8 +5,6 @@ import React, { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { CIVIC_THEMES } from "./CivicThemeContext";
 
-const SESSION_KEY = "khujedekho_peaceful_intro_shown_v1";
-
 export function BrandIntroPreloader() {
   const [visible, setVisible] = useState(false);
   const [entered, setEntered] = useState(false);
@@ -25,23 +23,14 @@ export function BrandIntroPreloader() {
 
     if (isBot || prefersReduced) return;
 
-    try {
-      if (window.sessionStorage.getItem(SESSION_KEY) === "1") {
-        return;
-      }
-      window.sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // Proceed once if sessionStorage is restricted
-    }
-
+    // RootLayout mounts once when opening/reloading the website (never during internal <Link> clicks)
     setVisible(true);
 
-    // Gentle entrance frame
     const enterTimer = window.setTimeout(() => {
       setEntered(true);
     }, 40);
 
-    // Peaceful color flow across "dekho" & pin during intro (Emerald -> Sky -> Gold -> Emerald)
+    // Peaceful color flow across "dekho" & pin during intro
     const paletteSequence = [0, 1, 5, 0];
     let step = 0;
     const colorTimer = window.setInterval(() => {
@@ -49,12 +38,10 @@ export function BrandIntroPreloader() {
       setIntroThemeIdx(paletteSequence[step]);
     }, 520);
 
-    // Begin smooth velvet fade-out
     const exitTimer = window.setTimeout(() => {
       setExiting(true);
     }, 1950);
 
-    // Unmount cleanly after fade completes
     const removeTimer = window.setTimeout(() => {
       setVisible(false);
     }, 2550);
@@ -73,7 +60,7 @@ export function BrandIntroPreloader() {
 
   const dismissEarly = () => {
     setExiting(true);
-    window.setTimeout(() => setVisible(false), 450);
+    window.setTimeout(() => setVisible(false), 400);
   };
 
   return (
@@ -92,7 +79,7 @@ export function BrandIntroPreloader() {
 
       {/* Delicate Concentric Ripple Ring */}
       <div
-        className={`absolute h-44 w-44 sm:h-56 sm:w-56 rounded-full border border-white/[0.06] transition-all duration-[1600ms] ease-out pointer-events-none ${
+        className={`absolute h-48 w-48 sm:h-60 sm:w-60 rounded-full border border-white/[0.06] transition-all duration-[1600ms] ease-out pointer-events-none ${
           entered ? "scale-125 opacity-100" : "scale-75 opacity-0"
         }`}
       />
