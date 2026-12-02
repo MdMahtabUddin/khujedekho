@@ -273,7 +273,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
     {
       nameBn: "থানা ও ৯৯৯",
       nameEn: "Emergency",
-      href: "/search?category=police",
+      href: "/police-services",
       icon: ShieldAlert,
       badgeBn: "হেল্পলাইন",
       color: "bg-red-500/15 text-red-300 border-red-400/30 hover:border-red-400 hover:bg-red-500/25",

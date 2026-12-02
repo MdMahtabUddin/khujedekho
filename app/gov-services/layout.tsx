@@ -27,12 +27,12 @@ export const metadata: Metadata = {
     "DSE live share market index",
   ],
   alternates: {
-    canonical: "https://khujedekho.xyz/gov-services",
+    canonical: "https://khujedekho.xyz/gov-services-jobs",
   },
   openGraph: {
     title: "সরকারি চাকরি, প্রাইজবন্ড, শিক্ষা, বিদ্যুৎ বিল ও শেয়ার বাজার হাব | KhujeDekho",
     description: "চাকরির ডেডলাইন, প্রাইজবন্ড ড্র চেকার, বিশ্ববিদ্যালয় ভর্তি, বিদ্যুৎ বিল স্ল্যাব ক্যালকুলেটর ও শেয়ার বাজার লাইভ।",
-    url: "https://khujedekho.xyz/gov-services",
+    url: "https://khujedekho.xyz/gov-services-jobs",
     type: "website",
     images: [
       {
@@ -67,7 +67,7 @@ const govServicesJsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "সরকারি নাগরিক সেবা ও লাইভ পালস",
-          "item": "https://khujedekho.xyz/gov-services",
+          "item": "https://khujedekho.xyz/gov-services-jobs",
         },
       ],
     },

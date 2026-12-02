@@ -2070,7 +2070,7 @@ export function CityLiveHub() {
               </Link>
 
               <Link
-                href="/search?category=police"
+                href="/police-services"
                 className="rounded-2xl border border-zinc-200/90 bg-white p-4 hover:border-blue-300 dark:border-zinc-800 dark:bg-zinc-850 transition-all flex items-center justify-between group"
               >
                 <div className="flex items-center gap-3">

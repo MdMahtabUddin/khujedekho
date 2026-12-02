@@ -55,19 +55,28 @@ export default function TouristPlacesPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  // Sync with URL query parameters on initial mount
+  // Sync with URL query parameters or #hash category on mount and hash change
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (typeof window === "undefined") return;
+    const applyFromLocation = () => {
       const params = new URLSearchParams(window.location.search);
-      const cat = params.get("category");
+      const hashCat = window.location.hash.replace(/^#/, "").trim();
+      const cat = params.get("category") || hashCat;
       const div = params.get("division");
       const dist = params.get("district");
       const q = params.get("q");
-      if (cat) setSelectedCategory(cat);
+      if (cat && ["all", "nature", "beach", "water", "heritage", "hill", "park", "island"].includes(cat)) {
+        setSelectedCategory(cat);
+      } else if (params.get("category")) {
+        setSelectedCategory(params.get("category")!);
+      }
       if (div) setSelectedDivision(div);
       if (dist) setSelectedDistrict(dist);
       if (q) setSearch(q);
-    }
+    };
+    applyFromLocation();
+    window.addEventListener("hashchange", applyFromLocation);
+    return () => window.removeEventListener("hashchange", applyFromLocation);
   }, []);
 
   // Available districts based on selectedDivision

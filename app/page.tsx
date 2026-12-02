@@ -1387,25 +1387,25 @@ export default function HomePage() {
               {/* Quick Highlight Category Pills */}
               <div className="flex items-center gap-2 flex-wrap pt-1">
                 <Link
-                  href="/tourist-places?category=nature"
+                  href="/tourist-places#nature"
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white border border-white/10 transition-colors"
                 >
                   <span>⛰️ পাহাড় ও মেঘ (সাজেক)</span>
                 </Link>
                 <Link
-                  href="/tourist-places?category=beach"
+                  href="/tourist-places#beach"
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white border border-white/10 transition-colors"
                 >
                   <span>🏖️ সমুদ্র ও সৈকত (কক্সবাজার)</span>
                 </Link>
                 <Link
-                  href="/tourist-places?category=water"
+                  href="/tourist-places#water"
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white border border-white/10 transition-colors"
                 >
                   <span>💦 হাওর ও জলাবন (রাতারগুল)</span>
                 </Link>
                 <Link
-                  href="/tourist-places?category=heritage"
+                  href="/tourist-places#heritage"
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white border border-white/10 transition-colors"
                 >
                   <span>🏛️ কেল্লা ও প্রাচীন নগর (লালবাগ)</span>
@@ -1602,7 +1602,7 @@ export default function HomePage() {
                         <span>অফিসিয়াল পোর্টাল</span>
                       </a>
                       <Link
-                        href="/gov-services"
+                        href="/gov-services-jobs"
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-teal-700 to-indigo-700 hover:from-teal-600 hover:to-indigo-600 text-white text-xs font-black transition-all shadow-md shadow-indigo-700/25 active:scale-95 cursor-pointer"
                       >
                         <span>মূল পোর্টাল</span>

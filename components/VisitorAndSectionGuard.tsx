@@ -56,7 +56,7 @@ const ROUTE_TO_SECTION: {
   { prefix: "/gov-services-citizen_fees", key: "govModCitizenFees", apiKey: "apiCitizenServices", titleBn: "নাগরিক সরকারি ফি" },
   { prefix: "/gov-services-public_demanded", key: "govModPublicDemanded", apiKey: "apiCitizenServices", titleBn: "জনপ্রিয় সরকারি সেবা" },
   { prefix: "/gov-services-smart_tools", key: "govModSmartTools", titleBn: "স্মার্ট নাগরিক টুলস" },
-  { prefix: "/gov-services", key: "menuGovServices", apiKey: "apiCitizenServices", titleBn: "জাতীয় সরকারি সেবা হাব" },
+  { prefix: "/gov-services-jobs", key: "menuGovServices", apiKey: "apiCitizenServices", titleBn: "জাতীয় সরকারি সেবা হাব" },
 ];
 
 function getOrCreateDeviceId(): { deviceId: string; hasStoredId: boolean } {

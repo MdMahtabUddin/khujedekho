@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* standard config options */
+  trailingSlash: false,
   compress: true,
   async redirects() {
     const govTabs = [

@@ -315,5 +315,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     console.error("Error generating business URLs for sitemap:", err);
   }
 
-  return [...coreHubUrls, ...businessUrls];
+  // Deduplicate strictly by lowercase URL so sitemap.xml never contains duplicate <loc> entries
+  const seenUrls = new Set<string>();
+  const allEntries: MetadataRoute.Sitemap = [];
+  for (const item of [...coreHubUrls, ...businessUrls]) {
+    const norm = item.url.trim().toLowerCase().replace(/\/+$/, "");
+    if (!seenUrls.has(norm)) {
+      seenUrls.add(norm);
+      allEntries.push(item);
+    }
+  }
+
+  return allEntries;
 }

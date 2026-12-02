@@ -392,7 +392,7 @@ export async function GET() {
       sourceBn: "ডিজিটাল সেবা",
       timeAgoBn: "সার্বক্ষণিক",
       readingTimeBn: "৩ মিনিট পাঠ",
-      href: "/gov-services-smart_tools?tool=land",
+      href: "/gov-services-smart_tools#land",
     },
   ];
 

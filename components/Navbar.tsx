@@ -399,7 +399,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/buses?tab=tolls"
+                          href="/tolls"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
                         >
@@ -789,7 +789,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/gov-services-smart_tools?tool=land"
+                          href="/gov-services-smart_tools#land"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/60 text-zinc-800 dark:text-zinc-200 transition-colors"
                         >
@@ -802,7 +802,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/gov-services-smart_tools?tool=electricity"
+                          href="/gov-services-smart_tools#electricity"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-white dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors"
                         >
@@ -1187,7 +1187,7 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "সদরঘাট লঞ্চ" : "Launches"}</span>
               </Link>
               <Link
-                href="/buses?tab=tolls"
+                href="/tolls"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >
@@ -1244,7 +1244,7 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "জরুরি অ্যাম্বুলেন্স" : "Ambulance"}</span>
               </Link>
               <Link
-                href="/gov-services"
+                href="/gov-services-jobs"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
               >
@@ -1411,7 +1411,7 @@ export function Navbar() {
                 )}
               </Link>
               <Link
-                href="/gov-services-smart_tools?tool=land"
+                href="/gov-services-smart_tools#land"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50/70 p-2.5 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
               >
@@ -1419,7 +1419,7 @@ export function Navbar() {
                 <span className="truncate font-bold">{lang === "bn" ? "জমির হিসাব (শতক-কাঠা)" : "Land Area Calc"}</span>
               </Link>
               <Link
-                href="/gov-services-smart_tools?tool=electricity"
+                href="/gov-services-smart_tools#electricity"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >

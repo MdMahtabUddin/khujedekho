@@ -14,7 +14,7 @@ export default function TollsRedirectPage() {
   useEffect(() => {
     // Automatically redirect to the unified Buses & Tolls Hub
     const timer = setTimeout(() => {
-      router.replace("/buses?tab=tolls");
+      router.replace("/tolls");
     }, 100);
     return () => clearTimeout(timer);
   }, [router]);
@@ -45,7 +45,7 @@ export default function TollsRedirectPage() {
 
         <div className="pt-2">
           <Link
-            href="/buses?tab=tolls"
+            href="/tolls"
             className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 to-indigo-600 hover:from-amber-700 hover:to-indigo-700 text-white py-3 px-5 text-sm font-black shadow-lg shadow-amber-600/20 active:scale-95 transition-all"
           >
             <span>{lang === "bn" ? "বাস ও টোল হাব ওপেন করুন" : "Open Buses & Tolls Hub"}</span>

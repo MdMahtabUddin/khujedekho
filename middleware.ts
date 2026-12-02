@@ -32,6 +32,20 @@ const HACKING_QUERY_RE = /(<script|%3cscript|union\s+select|\.\.\/|\.\.%2f|eval\
 const SEARCH_CRAWLER_UA_RE =
   /(Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Mediapartners-Google|Bingbot|AdIdxBot|Slurp|DuckDuckBot|Applebot|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|IndexNow)/i;
 
+const UI_FILTER_QUERY_RE =
+  /(?:^|[?&])(q|category|division|district|area|openNow|openStatus|verified|sort|tab|tool|service|tier)=/i;
+
+function nextWithSeoHeaders(req: NextRequest): NextResponse {
+  const res = NextResponse.next();
+  const { pathname, search } = req.nextUrl;
+  // Prevent parameterized filter/search URLs from creating duplicate index entries in Google Search Console
+  if (!pathname.startsWith("/api/") && search && UI_FILTER_QUERY_RE.test(search)) {
+    res.headers.set("X-Robots-Tag", "noindex, follow");
+    res.headers.set("Link", `<https://khujedekho.xyz${pathname}>; rel="canonical"`);
+  }
+  return res;
+}
+
 function getVisitorIp(req: NextRequest): string {
   return (
     req.headers.get("cf-connecting-ip")?.trim() ||
@@ -130,7 +144,7 @@ export function middleware(req: NextRequest) {
     !pathname.startsWith("/sentu") &&
     SEARCH_CRAWLER_UA_RE.test(ua)
   ) {
-    return NextResponse.next();
+    return nextWithSeoHeaders(req);
   }
 
   if (ip !== "unknown") {
@@ -162,7 +176,7 @@ export function middleware(req: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  return nextWithSeoHeaders(req);
 }
 
 export const config = {

@@ -323,7 +323,7 @@ export default function PostCodesPage() {
 
           {/* 5. Land Area Calculator */}
           <Link
-            href="/gov-services-smart_tools?tool=land"
+            href="/gov-services-smart_tools#land"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-950/70 border border-sky-300/80 dark:border-sky-800 text-sky-950 dark:text-sky-200 font-black transition-all shadow-2xs"
           >
             <span>📐 জমির হিসাব ও পরিমাপ</span>
@@ -339,7 +339,7 @@ export default function PostCodesPage() {
 
           {/* 7. All Civic Services 16-in-1 */}
           <Link
-            href="/gov-services"
+            href="/gov-services-jobs"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold transition-all"
           >
             <span>🏛️ ১৬টি সরকারি সেবা হাব</span>

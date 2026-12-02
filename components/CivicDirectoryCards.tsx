@@ -181,7 +181,7 @@ export function CivicDirectoryCards() {
       tagEn: "Govt Challan Fees",
       descBn: "৪৮ ও ৬৪ পাতার ৫/১০ বছর মেয়াদি ই-পাসপোর্ট, এনআইডি সংশোধন ও ড্রাইভিং লাইসেন্স সরকারি চালান ফি।",
       descEn: "E-Passport fees (48/64 pages, 5/10 years), NID correction challan fees & BRTA driving licenses.",
-      href: "/gov-services",
+      href: "/gov-services-jobs",
       badgeColor: "bg-emerald-500/10 text-emerald-700 border-emerald-300/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
       accentBg: "from-emerald-500/10 to-teal-500/5",
       borderHover: "hover:border-emerald-400 dark:hover:border-emerald-600",
@@ -209,9 +209,9 @@ export function CivicDirectoryCards() {
       actionTextEn: "Explore Tourist Spots",
       isLive: true,
       quickPills: [
-        { label: "⛰️ পাহাড় ও সাজেক", href: "/tourist-places?category=nature" },
-        { label: "🏖️ সমুদ্র সৈকত", href: "/tourist-places?category=beach" },
-        { label: "🏛️ দুর্গ ও কেল্লা", href: "/tourist-places?category=heritage" },
+        { label: "⛰️ পাহাড় ও সাজেক", href: "/tourist-places#nature" },
+        { label: "🏖️ সমুদ্র সৈকত", href: "/tourist-places#beach" },
+        { label: "🏛️ দুর্গ ও কেল্লা", href: "/tourist-places#heritage" },
       ],
     },
   ];

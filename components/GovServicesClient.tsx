@@ -403,10 +403,17 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const t = new URLSearchParams(window.location.search).get("tool");
-    if (t === "electricity" || t === "land" || t === "zakat" || t === "age") {
-      setSmartToolTab(t);
-    }
+    const syncToolFromLocation = () => {
+      const hashTool = window.location.hash.replace(/^#/, "").trim();
+      const queryTool = new URLSearchParams(window.location.search).get("tool") || "";
+      const t = queryTool || hashTool;
+      if (t === "electricity" || t === "land" || t === "zakat" || t === "age") {
+        setSmartToolTab(t);
+      }
+    };
+    syncToolFromLocation();
+    window.addEventListener("hashchange", syncToolFromLocation);
+    return () => window.removeEventListener("hashchange", syncToolFromLocation);
   }, []);
 
   // Electricity state
@@ -4748,7 +4755,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     </div>
                     <div className="pt-2 border-t border-amber-200/60 dark:border-zinc-700 flex items-center justify-between text-xs">
                       <Link
-                        href="/gov-services-smart_tools?tool=land"
+                        href="/gov-services-smart_tools#land"
                         className="font-bold text-amber-700 dark:text-amber-400 hover:underline"
                       >
                         📐 জমির মাপ ক্যালকুলেটর →

@@ -695,7 +695,7 @@ export default function SentuAdminPage() {
       key: "menuGovServices",
       titleBn: "১৭টি সরকারি সেবা ও সার্কুলার পোর্টাল",
       descBn: "সরকারি চাকরি, শিক্ষা বোর্ড, প্রাইজবন্ড, বিআরটিএ, পাসপোর্ট ও এনআইডি সেবা",
-      path: "/gov-services",
+      path: "/gov-services-jobs",
       icon: Landmark,
       badge: "১৭-ইন-১ সুপার হাব",
     },

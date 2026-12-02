@@ -156,7 +156,7 @@ export default function MaintenanceWarningModal() {
         {/* Footer Action Buttons */}
         <div className="pt-2 flex items-center justify-between gap-3">
           <Link
-            href="/gov-services"
+            href="/gov-services-jobs"
             onClick={() => setIsOpen(false)}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
           >
