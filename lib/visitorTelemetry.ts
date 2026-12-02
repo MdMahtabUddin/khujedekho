@@ -391,6 +391,61 @@ export function mergeTelemetryBackup(backup: {
   }
 }
 
+const BOT_UA_RE =
+  /(bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|googleother|adsbot|mediapartners|headlesschrome|puppeteer|playwright|lighthouse|pagespeed|ahrefs|semrush|mj12bot|yandex|baiduspider|duckduckbot|facebookexternalhit|twitterbot|whatsapp|telegrambot|applebot|gptbot|claudebot|bytespider|vercel|curl|wget|python-requests|go-http-client)/i;
+
+const CLOUD_CRAWLER_IP_PREFIXES = [
+  "74.125.", // Googlebot / Google WRS
+  "66.249.", // Googlebot
+  "64.233.", // Google
+  "142.250.", // Google
+  "172.217.", // Google
+  "34.122.", // Google Cloud
+  "13.57.", // AWS US-West (Vercel/Bots)
+  "54.183.", // AWS US-West
+  "54.", // AWS EC2
+  "52.", // AWS EC2
+  "147.185.", // Cloud / Scanner
+  "205.169.", // Cloud / Scanner
+  "178.128.", // DigitalOcean
+  "202.181.", // Datacenter
+];
+
+const DATACENTER_CITY_RE =
+  /(council bluffs,\s*ia,\s*us|ashburn,\s*va,\s*us|boardman,\s*or,\s*us|san jose,\s*ca,\s*us|mountain view,\s*ca,\s*us|the dalles,\s*or,\s*us|boydton,\s*va,\s*us|des moines,\s*ia,\s*us|santa clara,\s*ca,\s*us|chicago,\s*il,\s*us|dallas,\s*tx,\s*us|amsterdam,\s*nh,\s*nl|tokyo,\s*13,\s*jp|taipei,\s*04,\s*tw)/i;
+
+export function isBotTraffic(params: {
+  userAgent?: string;
+  ip?: string;
+  location?: string;
+}): boolean {
+  const ua = params.userAgent || "";
+  const ip = (params.ip || "").trim();
+  const loc = (params.location || "").trim();
+
+  if (BOT_UA_RE.test(ua)) return true;
+  if (CLOUD_CRAWLER_IP_PREFIXES.some((prefix) => ip.startsWith(prefix))) return true;
+  if (DATACENTER_CITY_RE.test(loc)) return true;
+  return false;
+}
+
+export function isBotDeviceRecord(dev: DeviceVisitRecord): boolean {
+  if (!dev) return true;
+  const nameAndBrowser = `${dev.deviceName || ""} ${dev.browser || ""}`;
+  if (BOT_UA_RE.test(nameAndBrowser)) return true;
+  if (isBotTraffic({ ip: dev.ip, location: dev.location })) return true;
+
+  // Non-BD Linux/Server single-route probe heuristic
+  const locLower = (dev.location || "").toLowerCase();
+  const isBd =
+    locLower.includes(", bd") ||
+    locLower.includes("dhaka") ||
+    locLower.includes("bangladesh") ||
+    locLower.includes("localhost");
+  if (!isBd && (dev.deviceName || "").toLowerCase().includes("linux")) return true;
+  return false;
+}
+
 function parseUserAgent(ua: string): {
   deviceType: "Mobile" | "Desktop";
   browser: string;
@@ -435,7 +490,18 @@ export function recordVisitorHit(params: {
   deviceNameHint?: string;
   hasStoredId?: boolean;
   isNewSession?: boolean;
-}) {
+}): boolean {
+  // Ignore automated bots, search crawlers, and datacenter probes — record ONLY real human users
+  if (
+    isBotTraffic({
+      userAgent: params.userAgent,
+      ip: params.ip,
+      location: params.location,
+    })
+  ) {
+    return false;
+  }
+
   const store = loadStore();
   ensureDailyMigration(store);
 
@@ -545,6 +611,7 @@ export function recordVisitorHit(params: {
 
   pruneOldLogs(store);
   saveStore(store);
+  return true;
 }
 
 function buildDaySnapshot(
@@ -559,19 +626,17 @@ function buildDaySnapshot(
     getDhakaDateParts(`${dateKey}T12:00:00+06:00`).dateBn;
 
   const deviceMap = bucket?.devices || {};
-  const deviceList = Object.values(deviceMap).map((d) => ({
-    ...d,
-    deviceName: d.deviceName || `${d.deviceType} (${d.browser})`,
-    location: d.location || (d.ip === "::1" || d.ip === "127.0.0.1" ? "Localhost" : "Unknown"),
-  }));
+  const deviceList = Object.values(deviceMap)
+    .filter((d) => !isBotDeviceRecord(d))
+    .map((d) => ({
+      ...d,
+      deviceName: d.deviceName || `${d.deviceType} (${d.browser})`,
+      location: d.location || (d.ip === "::1" || d.ip === "127.0.0.1" ? "Localhost" : "Unknown"),
+    }));
 
   const uniqueVisitors = deviceList.length;
   const pageMap = bucket?.pages || {};
-  const computedPageViews = Object.values(pageMap).reduce((acc, p) => acc + p.totalViews, 0);
-  const totalPageViews =
-    computedPageViews > 0
-      ? computedPageViews
-      : deviceList.reduce((acc, d) => acc + (d.totalHits || 0), 0);
+  const totalPageViews = deviceList.reduce((acc, d) => acc + (d.totalHits || 0), 0);
 
   const mobileCount = deviceList.filter((d) => d.deviceType === "Mobile").length;
   const mobilePct =
@@ -647,9 +712,9 @@ export function getVisitorAnalyticsSnapshot() {
   const { dateKey: todayDateKey, dateBn: todayDateBn } = getDhakaDateParts(nowMs);
   const { dateKey: yesterdayDateKey, dateBn: yesterdayDateBn } = getDhakaYesterdayKey(todayDateKey);
 
-  // Active in last 5 minutes across live sessions
+  // Active in last 5 minutes across real human live sessions
   const activeNowCount = Object.values(store.dailyVisitors?.[todayDateKey]?.devices || {}).filter(
-    (d) => nowMs - new Date(d.lastSeen).getTime() <= 5 * 60 * 1000
+    (d) => !isBotDeviceRecord(d) && nowMs - new Date(d.lastSeen).getTime() <= 5 * 60 * 1000
   ).length;
 
   // Build isolated snapshots for Today, Yesterday, and all stored dates (up to 14 days)

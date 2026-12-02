@@ -129,9 +129,18 @@ export default function VisitorAndSectionGuard() {
   const { isSectionEnabled, settings, loading } = useSectionSettings();
   const lastTrackedRef = useRef<string>("");
 
-  // 1. Track real page visit per unique deviceId
+  // 1. Track real page visit per unique deviceId (skip automated bots / headless crawlers)
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const nav = window.navigator as Navigator & { webdriver?: boolean };
+    if (
+      nav?.webdriver ||
+      /bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|headlesschrome|puppeteer|playwright|lighthouse|pagespeed|ahrefs|semrush|yandex|duckduck|applebot|facebookexternalhit|twitterbot|whatsapp|telegrambot|gptbot|claudebot|bytespider/i.test(
+        nav?.userAgent || ""
+      )
+    ) {
+      return;
+    }
     if (lastTrackedRef.current === pathname) return;
     lastTrackedRef.current = pathname;
 

@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     const locationParts = [city, rawRegion, rawCountry].filter(Boolean);
     const location = locationParts.length > 0 ? locationParts.join(", ") : "";
 
-    recordVisitorHit({
+    const recorded = recordVisitorHit({
       deviceId,
       pagePath,
       ip,
@@ -74,9 +74,11 @@ export async function POST(req: Request) {
       hasStoredId,
       isNewSession,
     });
-    await syncTelemetryToCloud();
+    if (recorded) {
+      await syncTelemetryToCloud();
+    }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, recorded });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || "Failed to record telemetry" }, { status: 500 });
   }

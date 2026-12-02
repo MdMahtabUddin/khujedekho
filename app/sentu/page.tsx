@@ -145,7 +145,7 @@ export default function SentuAdminPage() {
   const [businessSearch, setBusinessSearch] = useState("");
   const [businessStatusFilter, setBusinessStatusFilter] = useState<"ALL" | "APPROVED" | "PENDING" | "REJECTED">("ALL");
   const [deviceLogSearch, setDeviceLogSearch] = useState("");
-  const [deviceLogFilter, setDeviceLogFilter] = useState<"ALL" | "BD" | "HUMAN" | "BOT" | "Mobile" | "Desktop">("ALL");
+  const [deviceLogFilter, setDeviceLogFilter] = useState<"ALL" | "BD" | "Mobile" | "Desktop">("ALL");
   const [selectedLogDate, setSelectedLogDate] = useState<string>("");
 
   // Announcement state editor
@@ -2095,7 +2095,7 @@ export default function SentuAdminPage() {
                   </div>
                 </div>
 
-                {/* Per-Device / MAC-style Visitor Logs (International Standard) */}
+                {/* Per-Device / MAC-style Real User Logs (Bots Automatically Hidden) */}
                 {(() => {
                   const allDevs: any[] = va.deviceLogs || [];
                   const q = deviceLogSearch.trim().toLowerCase();
@@ -2103,11 +2103,8 @@ export default function SentuAdminPage() {
                     const locLower = (dev.location || "").toLowerCase();
                     const isBd = locLower.includes(", bd") || locLower.includes("dhaka") || locLower.includes("bangladesh");
                     const visitedPages = Object.keys(dev.pagesVisited || {});
-                    const isLikelyHuman = isBd || visitedPages.some((p) => p !== "/") || (dev.totalHits || 0) >= 3;
 
                     if (deviceLogFilter === "BD" && !isBd) return false;
-                    if (deviceLogFilter === "HUMAN" && !isLikelyHuman) return false;
-                    if (deviceLogFilter === "BOT" && isLikelyHuman) return false;
                     if ((deviceLogFilter === "Mobile" || deviceLogFilter === "Desktop") && dev.deviceType !== deviceLogFilter) return false;
 
                     if (!q) return true;
@@ -2128,14 +2125,17 @@ export default function SentuAdminPage() {
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
                             <h3 className="font-extrabold text-base sm:text-lg tracking-tight text-zinc-900 dark:text-white">
-                              ভিজিটর ডিভাইস লগ — {activeDaySnapshot.dateBn}
+                              রিয়েল ইউজার ভিজিটর লগ — {activeDaySnapshot.dateBn}
                             </h3>
                             <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                              এই তারিখে ইউনিক ডিভাইস: {toBnDigit(allDevs.length)}
+                              আসল ইউজার: {toBnDigit(allDevs.length)} জন
+                            </span>
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                              বট/ক্রলার ফিল্টার করা
                             </span>
                           </div>
                           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                            প্রতিটি MAC-Style ডিভাইস আইডি থেকে ১টিই ইউনিক এন্ট্রি — ডিভাইসের নাম, লোকেশন, মোট ভিজিট ও ভিজিটকৃত পেজসমূহ
+                            শুধুমাত্র আসল ভিজিটরদের ডিভাইস আইডি, লোকেশন, মোট ভিজিট ও ভিজিটকৃত পেজসমূহ (গুগল/সার্চ বট ও ডেটাসেন্টার ট্রাফিক স্বয়ংক্রিয়ভাবে বাদ দেওয়া হয়েছে)
                           </p>
                         </div>
 
@@ -2153,10 +2153,8 @@ export default function SentuAdminPage() {
 
                           <div className="inline-flex flex-wrap rounded-xl bg-zinc-100 dark:bg-zinc-800 p-0.5 border border-zinc-200 dark:border-zinc-700 text-[11px] font-bold">
                             {[
-                              { id: "ALL", label: "সব" },
+                              { id: "ALL", label: "সব রিয়েল ইউজার" },
                               { id: "BD", label: "বাংলাদেশ (BD)" },
-                              { id: "HUMAN", label: "আসল ইউজার" },
-                              { id: "BOT", label: "বট/ক্রলার" },
                               { id: "Mobile", label: "মোবাইল" },
                               { id: "Desktop", label: "ডেস্কটপ" },
                             ].map((f) => (
