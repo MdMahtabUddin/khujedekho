@@ -14,9 +14,9 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   jobs: {
     tab: "jobs",
     slug: "gov-services-jobs",
-    title: "চলমান সরকারি চাকরির সার্কুলার, বিসিএস ও ব্যাংক নিয়োগ বিজ্ঞপ্তি ২০২৬",
+    title: "সরকারি চাকরির সার্কুলার, বিসিএস ও ব্যাংক নিয়োগ ২০২৬",
     description:
-      "বাংলাদেশের সকল মন্ত্রণালয়, অধিদপ্তর, বিসিএস (BPSC), সরকারি ব্যাংক, প্রাথমিক শিক্ষক ও টেলিটক (alljobs.teletalk.com.bd) অনলাইন চাকরির সর্বশেষ নিয়োগ বিজ্ঞপ্তি ও আবেদনের শেষ তারিখ।",
+      "সকল মন্ত্রণালয়, বিসিএস (BPSC), সরকারি ব্যাংক, প্রাথমিক শিক্ষক ও টেলিটক (alljobs.teletalk.com.bd) অনলাইন চাকরির সর্বশেষ নিয়োগ বিজ্ঞপ্তি।",
     keywords: [
       "সরকারি চাকরির সার্কুলার ২০২৬",
       "আজকের সরকারি চাকরির খবর",
@@ -31,7 +31,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   education: {
     tab: "education",
     slug: "gov-services-education",
-    title: "শিক্ষা বোর্ড ফলাফল (SSC/HSC), জাতীয় বিশ্ববিদ্যালয় ও পাবলিক বিশ্ববিদ্যালয় ভর্তি গাইড",
+    title: "শিক্ষা বোর্ড ফলাফল (SSC/HSC) ও বিশ্ববিদ্যালয় ভর্তি ২০২৬",
     description:
       "এসএসসি, এইচএসসি ও সমমান পরীক্ষার ফলাফল দেখার নিয়ম, একাদশ শ্রেণি ভর্তি, ঢাবি, বুয়েট, মেডিকেল (DGME) ও জিএসটি গুচ্ছ বিশ্ববিদ্যালয় ভর্তি সার্কুলার ও সময়সূচী।",
     keywords: [
@@ -47,7 +47,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   prizebond: {
     tab: "prizebond",
     slug: "gov-services-prizebond",
-    title: "১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও অনলাইন নম্বর চেকার (বাংলাদেশ ব্যাংক)",
+    title: "১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও অনলাইন চেকার",
     description:
       "বাংলাদেশ ব্যাংকের ১০০ টাকা মূল্যমানের প্রাইজবন্ড ড্রয়ের সর্বশেষ ফলাফল, বিজয়ী নম্বর মেলানোর অটোমেটিক চেকার এবং পুরস্কারের অর্থ দাবির নিয়মাবলী।",
     keywords: [
@@ -62,7 +62,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   smart_tools: {
     tab: "smart_tools",
     slug: "gov-services-smart_tools",
-    title: "জমি পরিমাপ (শতাংশ-কাঠা-বিঘা), বিদ্যুৎ বিল, যাকাত ও বয়স ক্যালকুলেটর",
+    title: "জমি পরিমাপ, বিদ্যুৎ বিল, যাকাত ও বয়স ক্যালকুলেটর",
     description:
       "শতাংশ, কাঠা, বিঘা ও বর্গফুট জমি পরিমাপ ক্যালকুলেটর, বিইআরসি (BERC) স্ল্যাব অনুযায়ী আবাসিক বিদ্যুৎ বিল হিসাব, স্বর্ণ-রূপার নিসাব অনুযায়ী যাকাত ও নিখুঁত বয়স ক্যালকুলেটর।",
     keywords: [
@@ -78,7 +78,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   share_market: {
     tab: "share_market",
     slug: "gov-services-share_market",
-    title: "ঢাকা স্টক এক্সচেঞ্জ (DSE) শেয়ার বাজার সূচক, টপ গেইনার ও বিও অ্যাকাউন্ট গাইড",
+    title: "ঢাকা স্টক এক্সচেঞ্জ (DSE) শেয়ার বাজার সূচক ও গাইড",
     description:
       "ঢাকা স্টক এক্সচেঞ্জ (DSE) ও চট্টগ্রাম স্টক এক্সচেঞ্জ (CSE) লাইভ সূচক (DSEX), আজকের শীর্ষ লেনদেনকৃত শেয়ার, আইপিও (IPO) আবেদন ও বিও (BO) অ্যাকাউন্ট খোলার নিয়ম।",
     keywords: [
@@ -93,7 +93,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   tax_bills: {
     tab: "tax_bills",
     slug: "gov-services-tax_bills",
-    title: "ই-রিটার্ন আয়কর হিসাব, ই-টিন (e-TIN) ও ইউটিলিটি বিল পরিশোধ নির্দেশিকা",
+    title: "ই-রিটার্ন আয়কর, ই-টিন (e-TIN) ও ইউটিলিটি বিল গাইড",
     description:
       "জাতীয় রাজস্ব বোর্ড (NBR) অনলাইন ই-রিটার্ন দাখিল, করমুক্ত আয়ের সীমা, ই-টিন সনদ, ভ্যাট চালান কোড এবং গ্যাস-পানি-বিদ্যুৎ বিল পরিশোধের সরকারি নিয়মাবলী।",
     keywords: [
@@ -108,7 +108,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   health_vaccine: {
     tab: "health_vaccine",
     slug: "gov-services-health_vaccine",
-    title: "সরকারি ইপিআই (EPI) টিকাদান সময়সূচী, সুরক্ষা ও জরায়ুমুখ ক্যান্সার (HPV) ভ্যাকসিন",
+    title: "সরকারি ইপিআই (EPI) টিকাদান সময়সূচী ও HPV ভ্যাকসিন",
     description:
       "নবজাতক ও শিশুদের সরকারি বিনামূল্যে ইপিআই (EPI) টিকার পূর্ণাঙ্গ চার্ট, ভ্যাকসিন রেজিস্ট্রেশন (vaxepi.gov.bd), এইচপিভি টিকা ও সরকারি স্বাস্থ্যসেবা নির্দেশিকা।",
     keywords: [
@@ -123,7 +123,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   nid: {
     tab: "nid",
     slug: "gov-services-nid",
-    title: "নতুন ভোটার নিবন্ধন, এনআইডি (NID) সংশোধন, স্মার্ট কার্ড স্ট্যাটাস ও ফি তালিকা",
+    title: "নতুন ভোটার, এনআইডি (NID) সংশোধন ও স্মার্ট কার্ড সেবা",
     description:
       "জাতীয় পরিচয়পত্র (services.nidw.gov.bd) অনলাইন ডাউনলোড, ভুল সংশোধন ফি, হারানো এনআইডি উত্তোলন, নতুন ভোটার হতে প্রয়োজনীয় কাগজপত্র ও স্মার্ট কার্ড চেক করার নিয়ম।",
     keywords: [
@@ -138,7 +138,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   brta: {
     tab: "brta",
     slug: "gov-services-brta",
-    title: "বিআরটিএ (BRTA) ড্রাইভিং লাইসেন্স আবেদন, নবায়ন ফি ও গাড়ি রেজিস্ট্রেশন সেবা",
+    title: "বিআরটিএ (BRTA) ড্রাইভিং লাইসেন্স ও গাড়ি রেজিস্ট্রেশন ফি",
     description:
       "বিআরটিএ সার্ভিস পোর্টাল (BSP) লার্নার ও স্মার্ট কার্ড ড্রাইভিং লাইসেন্স করার নিয়ম, সরকারি ফি তালিকা, ডিজিটাল নাম্বার প্লেট, ট্যাক্স টোকেন ও ফিটনেস নবায়ন গাইড।",
     keywords: [
@@ -153,7 +153,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   passport: {
     tab: "passport",
     slug: "gov-services-passport",
-    title: "ই-পাসপোর্ট (e-Passport) অনলাইন আবেদন, সরকারি ফি চার্ট ও স্ট্যাটাস চেক",
+    title: "ই-পাসপোর্ট (e-Passport) আবেদন, ফি চার্ট ও স্ট্যাটাস চেক",
     description:
       "৪৮ ও ৬৪ পৃষ্ঠার ৫ ও ১০ বছর মেয়াদি ই-পাসপোর্ট (epassport.gov.bd) রেগুলার, এক্সপ্রেস ও সুপার এক্সপ্রেস সরকারি ফি, প্রয়োজনীয় কাগজপত্র, ই-চালান ও পুলিশ ভেরিফিকেশন গাইড।",
     keywords: [
@@ -168,7 +168,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   gd_police: {
     tab: "gd_police",
     slug: "gov-services-gd_police",
-    title: "অনলাইন জিডি (Online GD) করার নিয়ম ও পুলিশ ক্লিয়ারেন্স সার্টিফিকেট আবেদন",
+    title: "অনলাইন জিডি (Online GD) ও পুলিশ ক্লিয়ারেন্স আবেদন",
     description:
       "বাংলাদেশ পুলিশ অনলাইন জিডি পোর্টালে (gd.police.gov.bd) হারানো ও সাধারণ ডায়েরি করার ধাপ এবং বিদেশগামীদের অনলাইন পুলিশ ক্লিয়ারেন্স (pcc.police.gov.bd) ফি ও কাগজপত্র।",
     keywords: [
@@ -183,7 +183,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   land_mutation: {
     tab: "land_mutation",
     slug: "gov-services-land_mutation",
-    title: "ভূমি ই-নামজারি (Mutation), অনলাইন খতিয়ান (পর্চা) ও ভূমি উন্নয়ন কর (খাজনা)",
+    title: "ভূমি ই-নামজারি (Mutation), অনলাইন খতিয়ান ও খাজনা",
     description:
       "ভূমি মন্ত্রণালয়ের স্মার্ট ভূমি সেবা (land.gov.bd) — ১,১৭০ টাকা সরকারি ফিতে ই-নামজারি আবেদন, আরএস/বিএস/সিএস খতিয়ান বা পর্চা যাচাই এবং অনলাইনে জমির খাজনা পরিশোধের নিয়ম।",
     keywords: [
@@ -198,7 +198,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   bdris: {
     tab: "bdris",
     slug: "gov-services-bdris",
-    title: "অনলাইন জন্ম ও মৃত্যু নিবন্ধন আবেদন, যাচাই ও সংশোধন নিয়ম (BDRIS)",
+    title: "অনলাইন জন্ম ও মৃত্যু নিবন্ধন যাচাই ও সংশোধন (BDRIS)",
     description:
       "জন্ম ও মৃত্যু নিবন্ধন পোর্টালে (bdris.gov.bd) নতুন জন্ম নিবন্ধন সনদ আবেদন, ১৭ ডিজিট নম্বর দিয়ে অনলাইন যাচাই, নামের বানান বা জন্মতারিখ সংশোধন ও সরকারি ফি তালিকা।",
     keywords: [
@@ -213,7 +213,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   public_demanded: {
     tab: "public_demanded",
     slug: "gov-services-public_demanded",
-    title: "ট্রেড লাইসেন্স, চারিত্রিক সনদ, ওয়ারিশ সনদ ও সর্বাধিক ব্যবহৃত নাগরিক সেবা",
+    title: "ট্রেড লাইসেন্স, ওয়ারিশ ও চারিত্রিক সনদ আবেদন গাইড",
     description:
       "সিটি কর্পোরেশন ও ইউনিয়ন পরিষদের ট্রেড লাইসেন্স করার নিয়ম ও ফি, নাগরিকত্ব ও ওয়ারিশ সনদ, পারিবারিক সনদ এবং দৈনন্দিন জরুরি সরকারি সেবাসমূহের একীভূত নির্দেশিকা।",
     keywords: [
@@ -228,9 +228,9 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   dncrp: {
     tab: "dncrp",
     slug: "gov-services-dncrp",
-    title: "ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে (DNCRP) অনলাইন অভিযোগ ও হটলাইন ১৬১২১",
+    title: "ভোক্তা অধিকার (DNCRP) অনলাইন অভিযোগ ও হটলাইন ১৬১২১",
     description:
-      "পণ্যে ভেজাল, অতিরিক্ত মূল্য আদায়, ওজনে কারচুপি বা অনলাইন কেনাকাটায় প্রতারিত হলে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে (১৬১২১ / dncrp.gov.bd) অভিযোগ ও জরিমানার ২৫% প্রাপ্যতার নিয়ম।",
+      "পণ্যে ভেজাল, অতিরিক্ত দাম বা অনলাইন প্রতারণায় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে (১৬১২১ / dncrp.gov.bd) অনলাইন অভিযোগ করার নিয়ম।",
     keywords: [
       "ভোক্তা অধিকার অভিযোগ করার নিয়ম",
       "dncrp complaint online",
@@ -243,7 +243,7 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   bmet: {
     tab: "bmet",
     slug: "gov-services-bmet",
-    title: "বিএমইটি (BMET) রেজিস্ট্রেশন, আমি প্রবাসী ক্লিয়ারেন্স ও প্রবাসী কল্যাণ সেবা",
+    title: "বিএমইটি (BMET) রেজিস্ট্রেশন ও আমি প্রবাসী ক্লিয়ারেন্স",
     description:
       "বিদেশগামী কর্মীদের বিএমইটি (BMET) ডাটাবেজ নিবন্ধন, আমি প্রবাসী (Ami Probashi) ম্যানপাওয়ার ক্লিয়ারেন্স স্মার্ট কার্ড, পিডিও ট্রেনিং ও প্রবাসী কল্যাণ ব্যাংকের ঋণ সুবিধা।",
     keywords: [
@@ -258,9 +258,9 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
   citizen_fees: {
     tab: "citizen_fees",
     slug: "gov-services-citizen_fees",
-    title: "সকল সরকারি সেবার নির্ধারিত ফি তালিকা ২০২৬ (পাসপোর্ট, এনআইডি, বিআরটিএ ও ভূমি)",
+    title: "সকল সরকারি সেবার নির্ধারিত ফি তালিকা ২০২৬",
     description:
-      "বাংলাদেশ সরকারের নির্ধারিত অফিসিয়াল ফি চার্ট — ই-পাসপোর্ট, জাতীয় পরিচয়পত্র (NID), ড্রাইভিং লাইসেন্স, ভূমি ই-নামজারি, জন্ম নিবন্ধন ও পুলিশ ক্লিয়ারেন্সের প্রকৃত সরকারি ফি তালিকা।",
+      "ই-পাসপোর্ট, জাতীয় পরিচয়পত্র (NID), ড্রাইভিং লাইসেন্স, ভূমি ই-নামজারি, জন্ম নিবন্ধন ও পুলিশ ক্লিয়ারেন্সের প্রকৃত সরকারি ফি চার্ট।",
     keywords: [
       "সরকারি সেবার ফি তালিকা",
       "ই পাসপোর্ট সরকারি ফি",

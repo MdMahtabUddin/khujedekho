@@ -28,7 +28,12 @@ import {
 
 type HealthHubTab = "dghs" | "hospitals" | "ambulance" | "tests" | "beds" | "vaccines" | "benefits";
 
-export default function UnifiedHealthHub() {
+export default function UnifiedHealthHub({
+  headingAs = "h2",
+}: {
+  headingAs?: "h1" | "h2";
+}) {
+  const HeadingTag = headingAs;
   const [activeTab, setActiveTab] = useState<HealthHubTab>("dghs");
   const [testSearch, setTestSearch] = useState("");
   const [hospitalSearch, setHospitalSearch] = useState("");
@@ -103,9 +108,9 @@ export default function UnifiedHealthHub() {
               <span>{dghs?.portalOnline ? "DGHS পোর্টাল অনলাইন" : "২৪/৭ ভেরিফাইড সেবা"}</span>
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-900 dark:text-white">
+          <HeadingTag className="text-xl sm:text-2xl font-black tracking-tight text-zinc-900 dark:text-white">
             স্বাস্থ্যসেবা, হাসপাতাল ও জরুরি সহায়তা কেন্দ্র
-          </h2>
+          </HeadingTag>
         </div>
 
         {/* Quiet, High-Contrast Action Pills */}

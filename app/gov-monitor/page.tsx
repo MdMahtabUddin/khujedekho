@@ -31,6 +31,15 @@ export default function GovMonitorPage() {
           </div>
         </div>
 
+        <header className="space-y-1">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+            সরকারি নিয়োগ বিজ্ঞপ্তি, পরীক্ষার তারিখ ও লাইভ নোটিশ মনিটর
+          </h1>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            বিসিএস, টেলিটক অল-জবস, বাংলাদেশ ব্যাংক, মন্ত্রণালয়, এডমিট কার্ড ও সরকারি ফলাফলের যাচাইকৃত লাইভ আপডেট।
+          </p>
+        </header>
+
         <GovOfficialMonitorHub />
       </div>
     </main>

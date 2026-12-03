@@ -375,6 +375,47 @@ export default function AddBusinessPage() {
             </button>
           </form>
         )}
+
+        {/* Helpful SEO & Listing Guide */}
+        <section className="mt-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-4">
+          <h2 className="text-base font-bold text-zinc-900 dark:text-white">
+            {lang === "bn"
+              ? "কেন আপনার প্রতিষ্ঠান KhujeDekho (খুঁজে দেখো)-তে যুক্ত করবেন?"
+              : "Why list your business on KhujeDekho?"}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-zinc-600 dark:text-zinc-400">
+            <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3.5 space-y-1">
+              <div className="font-bold text-zinc-900 dark:text-zinc-100">
+                {lang === "bn" ? "১০০% ফ্রি ও ভেরিফাইড লিস্টিং" : "100% Free & Verified Listing"}
+              </div>
+              <p>
+                {lang === "bn"
+                  ? "কোনো ফি ছাড়াই আপনার দোকান, ফার্মেসি, হাসপাতাল, ব্যাংক, রেস্তোরাঁ বা অফিসের তথ্য যুক্ত করুন।"
+                  : "List your shop, pharmacy, hospital, bank, restaurant, or office completely free of charge."}
+              </p>
+            </div>
+            <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3.5 space-y-1">
+              <div className="font-bold text-zinc-900 dark:text-zinc-100">
+                {lang === "bn" ? "লাইভ খোলা/বন্ধ স্ট্যাটাস" : "Live Open/Closed Status"}
+              </div>
+              <p>
+                {lang === "bn"
+                  ? "গ্রাহকেরা রিয়েল-টাইমে দেখতে পারবেন আপনার প্রতিষ্ঠান এখন খোলা আছে কি না এবং শুক্রবারের সময়সূচি।"
+                  : "Customers instantly see whether you are open right now, including Friday Jummah schedules."}
+              </p>
+            </div>
+            <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3.5 space-y-1">
+              <div className="font-bold text-zinc-900 dark:text-zinc-100">
+                {lang === "bn" ? "গুগল সার্চ ও লোকাল ডিরেক্টরি" : "Google Search & Local Visibility"}
+              </div>
+              <p>
+                {lang === "bn"
+                  ? "সঠিক ঠিকানা, ফোন নম্বর ও ক্যাটাগরি যুক্ত থাকলে বাংলাদেশের ৬৪ জেলা থেকে গ্রাহকেরা সহজেই খুঁজে পাবেন।"
+                  : "Accurate address, phone, and category details help customers across all 64 districts find you."}
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

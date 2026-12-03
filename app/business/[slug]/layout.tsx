@@ -2,6 +2,10 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 
+export const dynamic = "force-static";
+export const dynamicParams = true;
+export const revalidate = 600;
+
 interface Props {
   params: Promise<{ slug: string }>;
   children: React.ReactNode;
@@ -9,11 +13,11 @@ interface Props {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const business = db.getBusinessBySlug(slug);
+  const business = db.getBusinessBySlug(decodeURIComponent(slug));
 
   if (!business) {
     return {
-      title: "প্রতিষ্ঠান বিবরণী | KhujeDekho (খুঁজে দেখো)",
+      title: "প্রতিষ্ঠান বিবরণী",
       description: "বাংলাদেশের নির্ভরযোগ্য প্রতিষ্ঠান, হাসপাতাল, ফার্মেসি ও নাগরিক ডিরেক্টরি।",
       robots: { index: false, follow: true },
     };
@@ -22,12 +26,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const nameBn = business.banglaName || business.name;
   const nameEn = business.name;
   const address = business.banglaAddress || business.address;
-  const desc = business.banglaDescription || business.description || "বাংলাদেশের সেরা প্রতিষ্ঠান ও জরুরি নাগরিক সেবা।";
+  const rawDesc =
+    business.banglaDescription || business.description || "বাংলাদেশের নির্ভরযোগ্য প্রতিষ্ঠান ও জরুরি নাগরিক সেবা।";
   const url = `https://khujedekho.xyz/business/${business.slug}`;
 
+  const compactTitle =
+    nameBn.length + nameEn.length <= 34 && nameBn !== nameEn
+      ? `${nameBn} (${nameEn}) — সময়সূচি ও ঠিকানা`
+      : `${nameBn} — সময়সূচি, ঠিকানা ও ফোন`;
+
+  const phoneBit = business.phone ? ` ফোন: ${business.phone}।` : "";
+  const fullDesc = `${rawDesc} ঠিকানা: ${address}।${phoneBit} লাইভ খোলা/বন্ধ স্ট্যাটাস দেখুন।`;
+  const compactDesc = fullDesc.length > 158 ? `${fullDesc.slice(0, 155).trim()}...` : fullDesc;
+
   return {
-    title: `${nameBn} (${nameEn}) - সময়সূচি, সঠিক ঠিকানা ও হেল্পলাইন`,
-    description: `${desc} ঠিকানা: ${address}। জরুরি ফোন: ${business.phone || "উপলব্ধ নয়"}। KhujeDekho তে লাইভ খোলা/বন্ধ স্ট্যাটাস ও ট্রানজিট রুট দেখুন।`,
+    title: compactTitle,
+    description: compactDesc,
     keywords: [
       nameBn,
       nameEn,
@@ -42,8 +56,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       canonical: url,
     },
     openGraph: {
-      title: `${nameBn} | KhujeDekho (খুঁজে দেখো)`,
-      description: `${desc} ঠিকানা: ${address}`,
+      title: `${nameBn} | KhujeDekho`,
+      description: compactDesc,
       url: url,
       type: "website",
       images: [
@@ -58,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     twitter: {
       card: "summary_large_image",
       title: `${nameBn} | KhujeDekho`,
-      description: `${desc} ঠিকানা: ${address}`,
+      description: compactDesc,
       images: ["/opengraph-image"],
     },
   };
@@ -66,7 +80,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BusinessLayout({ params, children }: Props) {
   const { slug } = await params;
-  const business = db.getBusinessBySlug(slug);
+  const business = db.getBusinessBySlug(decodeURIComponent(slug));
 
   let jsonLd = null;
   if (business) {

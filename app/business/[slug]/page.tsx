@@ -3,8 +3,14 @@ import { notFound } from "next/navigation";
 import { buildBusinessDetailPayload } from "@/lib/businessDetail";
 import { BusinessDetailClient } from "@/components/BusinessDetailClient";
 
-// Re-render at most every 10 minutes so live open/closed status stays fresh without hammering the server
+// On-Demand ISR: generate on first request, cache at Vercel Edge CDN for 10 minutes
+export const dynamic = "force-static";
+export const dynamicParams = true;
 export const revalidate = 600;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 export default async function BusinessDetailPage({
   params,

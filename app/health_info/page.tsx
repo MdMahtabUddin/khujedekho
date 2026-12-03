@@ -16,7 +16,7 @@ export default function HealthInfoPage() {
             <span>মূল পাতায় ফিরুন</span>
           </Link>
         </div>
-        <UnifiedHealthHub />
+        <UnifiedHealthHub headingAs="h1" />
       </div>
     </div>
   );

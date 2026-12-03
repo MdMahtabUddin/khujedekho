@@ -46,6 +46,19 @@ export default function TransitPage() {
         </div>
       </div>
 
+      <header className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+          {lang === "en"
+            ? "Bangladesh Live Transit & Commute Hub"
+            : "বাংলাদেশ লাইভ ট্রানজিট ও যাতায়াত হাব"}
+        </h1>
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          {lang === "en"
+            ? "Dhaka Metro Rail (MRT-6), City & Intercity Bus Routes, Bangladesh Railway Trains, Sadarghat Launches, and Flight Schedules in one place."
+            : "ঢাকা মেট্রোরেল (MRT-6), সিটি ও আন্তঃজেলা বাস রুট, বাংলাদেশ রেলওয়ে ট্রেন, সদরঘাট লঞ্চ ও বিমান ফ্লাইট সময়সূচি এক জায়গায়।"}
+        </p>
+      </header>
+
       <TransitFourTabsHub />
     </main>
   );
