@@ -52,21 +52,19 @@ function formatIsoToBnDate(iso?: string): string {
   return `${toBnDigit(d)} ${monthNames[m] || parts[1]} ${toBnDigit(y)}`;
 }
 
+// Helper to get current YYYY-MM in Asia/Dhaka timezone
+function getDhakaCurrentYearMonth(): string {
+  try {
+    return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" }).slice(0, 7);
+  } catch {
+    return "2026-12";
+  }
+}
+
 // Dynamic Recency helper so date calculation is 100% accurate in Asia/Dhaka time
 function computeClientRecencyBadge(publishedDateOrISO?: string): { streamBadgeBn: string; isNewlyPublished: boolean } {
   if (!publishedDateOrISO) {
     return { streamBadgeBn: "🟢 আবেদন চলমান", isNewlyPublished: false };
-  }
-
-  // Check Bengali date strings directly if passed
-  if (publishedDateOrISO.includes("১৪ নভেম্বর")) {
-    return { streamBadgeBn: "🔥 আজকের নতুন নিয়োগ", isNewlyPublished: true };
-  }
-  if (publishedDateOrISO.includes("১৩ নভেম্বর")) {
-    return { streamBadgeBn: "⚡ গতকালকের নিয়োগ", isNewlyPublished: false };
-  }
-  if (publishedDateOrISO.includes("১২ নভেম্বর")) {
-    return { streamBadgeBn: "📌 ২ দিন আগে প্রকাশিত", isNewlyPublished: false };
   }
 
   const now = new Date();
@@ -90,11 +88,11 @@ function computeClientRecencyBadge(publishedDateOrISO?: string): { streamBadgeBn
   if (diffDays <= 0) {
     return { streamBadgeBn: "🔥 আজকের নতুন নিয়োগ", isNewlyPublished: true };
   } else if (diffDays === 1) {
-    return { streamBadgeBn: "⚡ গতকালকের নিয়োগ", isNewlyPublished: false };
+    return { streamBadgeBn: "⚡ গতকালকের নিয়োগ", isNewlyPublished: true };
   } else if (diffDays === 2) {
-    return { streamBadgeBn: "📌 ২ দিন আগে প্রকাশিত", isNewlyPublished: false };
-  } else if (diffDays <= 4) {
-    return { streamBadgeBn: `📌 ${toBnDigit(diffDays)} দিন আগে প্রকাশিত`, isNewlyPublished: false };
+    return { streamBadgeBn: "📌 ২ দিন আগে প্রকাশিত", isNewlyPublished: true };
+  } else if (diffDays <= 7) {
+    return { streamBadgeBn: `📌 ${toBnDigit(diffDays)} দিন আগে প্রকাশিত`, isNewlyPublished: true };
   }
   return { streamBadgeBn: "🟢 আবেদন চলমান", isNewlyPublished: false };
 }
@@ -206,21 +204,19 @@ function buildInitialStream(): UnifiedGovStreamItem[] {
     });
   }
 
-  // Sort initial items: November 2026 circulars first, then urgent deadlines, then newest date
+  // Sort initial items strictly by newest publishedISO descending, then urgent deadlines
   items.sort((a, b) => {
-    const aIsNov = Boolean(a.publishedISO && a.publishedISO.startsWith("2026-11"));
-    const bIsNov = Boolean(b.publishedISO && b.publishedISO.startsWith("2026-11"));
-    if (aIsNov && !bIsNov) return -1;
-    if (!aIsNov && bIsNov) return 1;
+    const aTime = a.publishedISO ? new Date(a.publishedISO).getTime() : 0;
+    const bTime = b.publishedISO ? new Date(b.publishedISO).getTime() : 0;
+    const safeATime = isNaN(aTime) ? 0 : aTime;
+    const safeBTime = isNaN(bTime) ? 0 : bTime;
+    if (safeBTime !== safeATime) return safeBTime - safeATime;
 
     const aIsUrgent = a.daysRemaining !== undefined && a.daysRemaining <= 5;
     const bIsUrgent = b.daysRemaining !== undefined && b.daysRemaining <= 5;
     if (aIsUrgent && !bIsUrgent) return -1;
     if (!aIsUrgent && bIsUrgent) return 1;
-
-    const aTime = a.publishedISO ? new Date(a.publishedISO).getTime() : 0;
-    const bTime = b.publishedISO ? new Date(b.publishedISO).getTime() : 0;
-    return bTime - aTime;
+    return 0;
   });
 
   return items;
@@ -271,13 +267,17 @@ export default function GovOfficialMonitorHub() {
     return () => clearInterval(interval);
   }, [fetchLiveStream]);
 
+  const currentYearMonth = useMemo(() => getDhakaCurrentYearMonth(), []);
+
   // Compute real-time counts per stream type
   const counts = useMemo(() => {
     return {
       // সব নিয়োগ: শুধুমাত্র চাকরির নিয়োগ সার্কুলার (নোটিশ ছাড়া)
       all: streamItems.filter((i) => i.streamType === "job_circular").length,
       new_this_month: streamItems.filter(
-        (i) => i.streamType === "job_circular" && (i.isNewlyPublished || (i.publishedISO && i.publishedISO.startsWith("2026-11")))
+        (i) =>
+          i.streamType === "job_circular" &&
+          (i.isNewlyPublished || (i.publishedISO && i.publishedISO.startsWith(currentYearMonth)))
       ).length,
       job_circular: streamItems.filter((i) => i.streamType === "job_circular").length,
       exam_date: streamItems.filter((i) => i.streamType === "exam_date").length,
@@ -291,7 +291,7 @@ export default function GovOfficialMonitorHub() {
       ).length,
       official_notice: streamItems.filter((i) => i.streamType === "official_notice").length,
     };
-  }, [streamItems]);
+  }, [streamItems, currentYearMonth]);
 
   const totalVacancies = useMemo(() => {
     return streamItems.reduce((acc, item) => acc + (item.vacancies || 0), 0);
@@ -308,7 +308,7 @@ export default function GovOfficialMonitorHub() {
       } else if (activeStreamFilter === "new_this_month") {
         matchType =
           item.streamType === "job_circular" &&
-          (Boolean(item.isNewlyPublished) || Boolean(item.publishedISO && item.publishedISO.startsWith("2026-11")));
+          (Boolean(item.isNewlyPublished) || Boolean(item.publishedISO && item.publishedISO.startsWith(currentYearMonth)));
       } else if (activeStreamFilter === "deadline") {
         matchType =
           (item.streamType === "job_circular" || item.streamType === "deadline") &&
@@ -347,19 +347,17 @@ export default function GovOfficialMonitorHub() {
     } else if (sortBy === "vacancies_desc") {
       return [...list].sort((a, b) => (b.vacancies || 0) - (a.vacancies || 0));
     } else {
-      // "newest": November 2026 items first, then by publishedISO descending
+      // "newest": strictly sort by newest publishedISO descending (live December+ items first)
       return [...list].sort((a, b) => {
-        const aIsNov = Boolean(a.publishedISO && a.publishedISO.startsWith("2026-11"));
-        const bIsNov = Boolean(b.publishedISO && b.publishedISO.startsWith("2026-11"));
-        if (aIsNov && !bIsNov) return -1;
-        if (!aIsNov && bIsNov) return 1;
-
         const aTime = a.publishedISO ? new Date(a.publishedISO).getTime() : 0;
         const bTime = b.publishedISO ? new Date(b.publishedISO).getTime() : 0;
-        return bTime - aTime;
+        const safeATime = isNaN(aTime) ? 0 : aTime;
+        const safeBTime = isNaN(bTime) ? 0 : bTime;
+        if (safeBTime !== safeATime) return safeBTime - safeATime;
+        return (b.vacancies || 0) - (a.vacancies || 0);
       });
     }
-  }, [streamItems, activeStreamFilter, selectedSourceDomain, searchQuery, sortBy]);
+  }, [streamItems, activeStreamFilter, selectedSourceDomain, searchQuery, sortBy, currentYearMonth]);
 
   const handleCopyItem = (id: string, text: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {

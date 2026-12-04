@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { GOVT_JOB_CIRCULARS, GovtJobCircular } from "@/lib/citizenGovPulseData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export interface LiveNoticeBoardItem {
   id: string;
