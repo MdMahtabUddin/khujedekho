@@ -1426,49 +1426,33 @@ ${gdApplicantName || "[আপনার নাম]"}
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. UNIFIED MODERN INTERNATIONAL STANDARD ACTIVE SERVICE CARD             */}
+      {/* 2. CLEAN INTERNATIONAL EDITORIAL SERVICE HERO HEADER                      */}
       {/* ========================================================================= */}
       <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
-        <div className="rounded-3xl border border-zinc-800/80 hover:border-emerald-500/40 bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950/90 text-white p-5 sm:p-7 shadow-2xl relative overflow-hidden group transition-all duration-500 hover:shadow-emerald-950/30">
-          {/* Animated Traveling Border Beam (International Standard) */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 via-teal-300 to-transparent animate-beam-shimmer pointer-events-none" />
-
-          {/* Ambient Lighting Orbs with Silky Multi-layer Animation */}
-          <div className="absolute top-0 right-0 -mt-16 -mr-16 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none animate-aurora-glow" />
-          <div className="absolute bottom-0 left-1/3 -mb-16 h-64 w-64 rounded-full bg-teal-500/15 blur-3xl pointer-events-none animate-pulse-subtle" />
-          <div className="absolute -top-12 -left-12 h-48 w-48 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none animate-orbit-glow" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* Left Content Area */}
-            <div className="space-y-3.5 max-w-3xl">
+            <div className="space-y-3 max-w-3xl">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-black uppercase tracking-wider text-emerald-300 shadow-xs">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-                  </span>
-                  <span>{activeModule.category === "stream" ? "LIVE STREAM" : "VERIFIED CIVIC PORTAL"}</span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span>{activeModule.category === "stream" ? "লাইভ অফিশিয়াল স্ট্রিম" : "যাচাইকৃত নাগরিক পোর্টাল"}</span>
                 </span>
-                <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-zinc-300 border border-white/10 flex items-center gap-1.5 backdrop-blur-xs">
-                  <ActiveIcon className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>সক্রিয় বিভাগ: {activeModule.titleBn}</span>
+                <span className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                  <ActiveIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>{activeModule.titleBn}</span>
                 </span>
-                {activeModule.badgeBn && activeModule.badgeBn !== "LIVE STREAM" && (
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/30 text-[11px] font-black text-emerald-200 border border-emerald-400/30">
-                    {activeModule.badgeBn}
-                  </span>
-                )}
-                <span className="text-[11px] font-mono text-zinc-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-xs">
-                  <Clock className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>ঢাকা, বাংলাদেশ • {dhakaDateStr}</span>
+                <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-zinc-400" />
+                  <span>ঢাকা • {dhakaDateStr}</span>
                 </span>
               </div>
 
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight leading-snug">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-zinc-900 dark:text-white tracking-tight leading-snug">
                 {activeModule.heroTitleBn}
               </h1>
 
-              <p className="text-xs sm:text-sm text-zinc-300/90 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
                 {activeModule.heroDescBn}
               </p>
 
@@ -1477,10 +1461,10 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {portalInfo.hotline && (
                   <a
                     href={`tel:${portalInfo.hotline.replace(/[^0-9]/g, "")}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-black text-white transition-all shadow-xs active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
                   >
-                    <Phone className="h-3.5 w-3.5 text-emerald-400" />
-                    <span>হটলাইন {portalInfo.hotline}</span>
+                    <Phone className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span>হেল্পলাইন {portalInfo.hotline}</span>
                   </a>
                 )}
                 {portalInfo.portalUrl && (
@@ -1488,7 +1472,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     href={portalInfo.portalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition-all shadow-md shadow-emerald-700/30 active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>{portalInfo.portalName}</span>
@@ -1497,18 +1481,18 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
             </div>
 
-            {/* Right: Dynamic Context-Aware Metrics Strip with Glassmorphism */}
-            <div className="shrink-0 bg-white/5 backdrop-blur-md border border-white/10 hover:border-emerald-400/30 hover:bg-white/[0.08] rounded-2xl p-4 sm:p-5 shadow-2xl min-w-[260px] lg:min-w-[280px] transition-all duration-300">
-              <div className="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4 divide-y sm:divide-y-0 lg:divide-y divide-white/10">
+            {/* Right: Clean Key Metrics Strip */}
+            <div className="shrink-0 bg-zinc-50/90 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 min-w-[260px] lg:min-w-[280px]">
+              <div className="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-3.5 divide-y-0 lg:divide-y divide-zinc-200/80 dark:divide-zinc-700/80">
                 {getSectionMetrics(activeTab).map((m, idx) => (
-                  <div key={idx} className={idx > 0 ? "pt-2.5 lg:pt-3" : ""}>
-                    <span className="text-[10px] font-bold text-zinc-400 block uppercase tracking-wider">
+                  <div key={idx} className={idx > 0 ? "lg:pt-3" : ""}>
+                    <span className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 block uppercase tracking-wider">
                       {m.label}
                     </span>
-                    <p className={`text-sm sm:text-base font-black font-mono mt-0.5 ${m.color}`}>
+                    <p className="text-sm sm:text-base font-black font-mono mt-0.5 text-zinc-900 dark:text-white">
                       {m.value}
                     </p>
-                    <span className="text-[10px] text-zinc-400 font-medium block">
+                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">
                       {m.sub}
                     </span>
                   </div>

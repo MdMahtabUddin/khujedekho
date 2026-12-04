@@ -347,10 +347,13 @@ export default function GovOfficialMonitorHub() {
     } else if (sortBy === "vacancies_desc") {
       return [...list].sort((a, b) => (b.vacancies || 0) - (a.vacancies || 0));
     } else {
-      // "newest": strictly sort by newest publishedISO descending (live December+ items first)
+      // "newest": strictly chronological serial order (newest publishedISO <= today first, then higher vacancies)
+      const todayYMD = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
       return [...list].sort((a, b) => {
-        const aTime = a.publishedISO ? new Date(a.publishedISO).getTime() : 0;
-        const bTime = b.publishedISO ? new Date(b.publishedISO).getTime() : 0;
+        const aIso = a.publishedISO && a.publishedISO > todayYMD ? todayYMD : a.publishedISO || "";
+        const bIso = b.publishedISO && b.publishedISO > todayYMD ? todayYMD : b.publishedISO || "";
+        const aTime = aIso ? new Date(aIso).getTime() : 0;
+        const bTime = bIso ? new Date(bIso).getTime() : 0;
         const safeATime = isNaN(aTime) ? 0 : aTime;
         const safeBTime = isNaN(bTime) ? 0 : bTime;
         if (safeBTime !== safeATime) return safeBTime - safeATime;
@@ -368,30 +371,27 @@ export default function GovOfficialMonitorHub() {
   };
 
   const getBadgeStyle = (streamType: UnifiedStreamType, isUrgent: boolean, badgeText?: string) => {
-    if (badgeText?.includes("আজকের")) {
-      return "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs border border-emerald-500";
+    if (badgeText?.includes("আজকের") || badgeText?.includes("আবেদন শুরু")) {
+      return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
     }
-    if (badgeText?.includes("গতকালকের")) {
-      return "bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-xs border border-cyan-500";
-    }
-    if (badgeText?.includes("দিন আগে")) {
-      return "bg-teal-800 dark:bg-teal-900 text-teal-100 shadow-xs border border-teal-700";
+    if (badgeText?.includes("গতকালকের") || badgeText?.includes("দিন আগে")) {
+      return "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800";
     }
     switch (streamType) {
       case "job_circular":
-        return "bg-emerald-600 text-white border-emerald-600";
+        return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
       case "exam_date":
-        return "bg-amber-500 text-zinc-950 border-amber-500";
+        return "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800";
       case "admit_card":
-        return "bg-purple-600 text-white border-purple-600";
+        return "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800";
       case "result_viva":
-        return "bg-blue-600 text-white border-blue-600";
+        return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800";
       case "deadline":
-        return "bg-rose-600 text-white border-rose-600";
+        return "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800";
       default:
         return isUrgent
-          ? "bg-teal-600 text-white border-teal-600"
-          : "bg-zinc-800 text-white dark:bg-zinc-700 border-zinc-700";
+          ? "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800"
+          : "bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700";
     }
   };
 
@@ -934,14 +934,23 @@ export default function GovOfficialMonitorHub() {
           )}
         </div>
 
-        {/* Quick Helper Bar: Teletalk SMS Guide Toggle & Active Filter Indicator */}
+        {/* Quick Helper Bar: Serial Indicator & Teletalk SMS Guide Toggle */}
         <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-zinc-500 dark:text-zinc-400 font-medium">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               প্রদর্শিত হচ্ছে:{" "}
               <strong className="text-zinc-900 dark:text-white">
-                {toBnDigit(filteredStream.length)}টি যাচাইকৃত সরকারি বিজ্ঞপ্তি ও আপডেট
+                {toBnDigit(filteredStream.length)}টি যাচাইকৃত বিজ্ঞপ্তি
               </strong>
+            </span>
+            <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
+            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+              {sortBy === "deadline_asc"
+                ? "আবেদনের শেষ তারিখের ক্রমানুসারে"
+                : sortBy === "vacancies_desc"
+                ? "সর্বোচ্চ শূন্যপদের ক্রমানুসারে"
+                : "সর্বশেষ প্রকাশের তারিখ অনুযায়ী সিরিয়াল ক্রমে"}
             </span>
             {(activeStreamFilter !== "all" || selectedSourceDomain !== "all" || searchQuery) && (
               <button
@@ -951,9 +960,9 @@ export default function GovOfficialMonitorHub() {
                   setSelectedSourceDomain("all");
                   setSearchQuery("");
                 }}
-                className="text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer"
+                className="text-rose-600 dark:text-rose-400 font-semibold hover:underline cursor-pointer"
               >
-                ✕ ফিল্টার রিসেট করুন
+                রিসেট করুন
               </button>
             )}
           </div>
@@ -1031,75 +1040,66 @@ export default function GovOfficialMonitorHub() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-800/50 text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  <th className="py-3.5 px-4">ধরন (Type)</th>
-                  <th className="py-3.5 px-4">বিজ্ঞপ্তি ও প্রতিষ্ঠান (Notice & Organization)</th>
-                  <th className="py-3.5 px-4">শূন্যপদ / বিবরণ</th>
-                  <th className="py-3.5 px-4">অফিসিয়াল সোর্স</th>
-                  <th className="py-3.5 px-4">ডেডলাইন / সময়সূচি</th>
-                  <th className="py-3.5 px-4 text-right">অ্যাকশন</th>
+                <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-800/50 text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
+                  <th className="py-3.5 px-4 w-12">ক্রমিক</th>
+                  <th className="py-3.5 px-4">বিজ্ঞপ্তি ও প্রতিষ্ঠান</th>
+                  <th className="py-3.5 px-4">শূন্যপদ</th>
+                  <th className="py-3.5 px-4">প্রকাশের তারিখ</th>
+                  <th className="py-3.5 px-4">আবেদনের শেষ</th>
+                  <th className="py-3.5 px-4 text-right">আবেদন</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80 text-xs">
-                {filteredStream.map((item) => (
+                {filteredStream.map((item, idx) => (
                   <tr
                     key={item.id}
-                    className="hover:bg-emerald-50/30 dark:hover:bg-zinc-800/40 transition-colors"
+                    className="hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 transition-colors"
                   >
-                    <td className="py-3.5 px-4 align-top whitespace-nowrap">
-                      <span
-                        className={`inline-block px-2.5 py-1 rounded-lg text-[10px] font-black ${getBadgeStyle(
-                          item.streamType,
-                          item.isUrgent
-                        )}`}
-                      >
-                        {item.streamBadgeBn}
-                      </span>
+                    <td className="py-3.5 px-4 align-top font-mono font-bold text-zinc-400 dark:text-zinc-500 whitespace-nowrap">
+                      #{toBnDigit(idx + 1)}
                     </td>
-                    <td className="py-3.5 px-4 align-top max-w-md">
-                      <p className="font-black text-zinc-900 dark:text-zinc-100 leading-snug">
+                    <td className="py-3.5 px-4 align-top max-w-md space-y-1">
+                      <p className="font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
                         {item.titleBn}
                       </p>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        🏛️ {item.organizationBn} • প্রকাশ: {item.publishedDateBn}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                        <span>{item.organizationBn}</span>
+                        <span>•</span>
+                        <span className="font-mono text-zinc-500 dark:text-zinc-400">{item.sourceDomain}</span>
+                      </div>
                     </td>
                     <td className="py-3.5 px-4 align-top whitespace-nowrap">
                       {item.vacanciesBn ? (
-                        <span className="font-mono font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800">
+                        <span className="font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/80">
                           {item.vacanciesBn}
                         </span>
                       ) : (
-                        <span className="text-[11px] text-zinc-500">{item.streamBadgeEn}</span>
+                        <span className="text-[11px] text-zinc-500">বিজ্ঞপ্তি দেখুন</span>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 align-top whitespace-nowrap">
-                      <span className="font-mono text-[11px] font-bold text-sky-700 dark:text-sky-400">
-                        {item.sourceDomain}
-                      </span>
+                    <td className="py-3.5 px-4 align-top whitespace-nowrap text-zinc-700 dark:text-zinc-300 font-medium">
+                      {item.publishedDateBn}
                     </td>
                     <td className="py-3.5 px-4 align-top whitespace-nowrap">
                       <p
-                        className={`font-bold ${
+                        className={`font-semibold ${
                           item.isUrgent
                             ? "text-rose-600 dark:text-rose-400"
                             : "text-zinc-800 dark:text-zinc-200"
                         }`}
                       >
-                        {item.daysRemainingBn}
+                        {item.deadlineOrEventDateBn || "বিজ্ঞপ্তি অনুযায়ী"}
                       </p>
-                      {item.deadlineOrEventDateBn && (
-                        <p className="text-[10px] text-zinc-500">{item.deadlineOrEventDateBn}</p>
-                      )}
+                      <p className="text-[11px] text-zinc-500">{item.daysRemainingBn}</p>
                     </td>
                     <td className="py-3.5 px-4 align-top text-right whitespace-nowrap">
                       <a
                         href={item.actionUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-500 font-bold text-xs transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-500 dark:hover:text-white font-semibold text-xs transition-colors"
                       >
-                        <span>অফিসিয়াল লিংক</span>
+                        <span>আবেদন</span>
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     </td>
@@ -1110,209 +1110,157 @@ export default function GovOfficialMonitorHub() {
           </div>
         </div>
       ) : (
-        /* MODERN INTERNATIONAL EDITORIAL CARD STREAM (2-COLUMN HIGH-CLARITY GRID) */
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {filteredStream.map((item) => (
-            <div
+        /* MODERN INTERNATIONAL EDITORIAL CARD STREAM (CLEAN 2-COLUMN GRID) */
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+          {filteredStream.map((item, idx) => (
+            <article
               key={item.id}
-              className={`group rounded-3xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl hover:-translate-y-1 ${
+              className={`group rounded-2xl border transition-all duration-200 flex flex-col justify-between bg-white dark:bg-zinc-900 ${
                 item.isUrgent
-                  ? "border-emerald-500/70 dark:border-emerald-500/60 ring-1 ring-emerald-500/20"
-                  : "border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400 dark:hover:border-emerald-600"
-              }`}
+                  ? "border-rose-200 dark:border-rose-900/70 hover:border-rose-300"
+                  : "border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400/70 dark:hover:border-emerald-700"
+              } hover:shadow-md`}
             >
-              {/* Subtle Top Ambient Gradient Strip */}
-              <div
-                className={`h-1.5 w-full bg-gradient-to-r ${
-                  item.streamType === "job_circular"
-                    ? "from-emerald-500 via-teal-500 to-emerald-600"
-                    : item.streamType === "exam_date"
-                    ? "from-amber-500 via-orange-500 to-amber-600"
-                    : item.streamType === "admit_card"
-                    ? "from-purple-500 via-indigo-500 to-purple-600"
-                    : item.streamType === "result_viva"
-                    ? "from-blue-500 via-cyan-500 to-blue-600"
-                    : "from-teal-500 via-emerald-500 to-indigo-600"
-                }`}
-              />
-
               <div className="p-5 sm:p-6 space-y-4">
-                {/* Top Badges Row */}
+                {/* 1. Clean Top Meta Row: Serial + Status Pill + Verified Source */}
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2 flex-wrap">
+                    <span className="inline-flex items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[11px] font-mono font-bold text-zinc-500 dark:text-zinc-400">
+                      #{toBnDigit(idx + 1)}
+                    </span>
                     <span
-                      className={`px-3 py-1 rounded-full text-[11px] font-black tracking-wide flex items-center gap-1.5 shadow-2xs ${getBadgeStyle(
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getBadgeStyle(
                         item.streamType,
                         item.isUrgent,
                         item.streamBadgeBn
                       )}`}
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                      <span>{item.streamBadgeBn}</span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                      <span>{item.streamBadgeBn.replace(/^[🔥⚡📌🟢🆕🎟️🏆]+\s*/, "")}</span>
                     </span>
-
-                    {item.vacanciesBn && (
-                      <span className="px-3 py-1 rounded-full bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-950/80 dark:to-emerald-950/80 text-teal-800 dark:text-teal-200 border border-teal-200/80 dark:border-teal-800/80 text-xs font-black font-mono shadow-2xs flex items-center gap-1.5">
-                        <span className="text-[10px]">👥</span>
-                        <span>{item.vacanciesBn}</span>
-                      </span>
-                    )}
-
                     {item.isUrgent && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800 text-[11px] font-black animate-pulse">
-                        <Flame className="h-3 w-3 text-rose-600" />
-                        <span>জরুরি</span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[11px] font-semibold">
+                        <span>শেষ সময় আসন্ন</span>
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 font-mono text-[11px] font-bold border border-zinc-200/60 dark:border-zinc-750">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span>{item.sourceDomain}</span>
-                    </span>
-                  </div>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span>{item.sourceDomain}</span>
+                  </span>
                 </div>
 
-                {/* 1. FIRST IN CARD: Structured 3-Column Key Specs Strip (International Standard) */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div className="p-3 rounded-2xl bg-zinc-50/90 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-700/80 shadow-2xs">
-                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold uppercase tracking-wider">
-                      প্রকাশের তারিখ
-                    </span>
-                    <span className="font-black text-xs text-zinc-900 dark:text-zinc-100 mt-0.5 flex items-center gap-1.5">
-                      <span>📅</span>
-                      <span>{item.publishedDateBn}</span>
-                    </span>
-                  </div>
-
-                  <div
-                    className={`p-3 rounded-2xl border shadow-2xs ${
-                      item.isUrgent
-                        ? "bg-rose-50/80 dark:bg-rose-950/50 border-rose-200/90 dark:border-rose-800/90"
-                        : "bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-200/90 dark:border-emerald-800/90"
-                    }`}
-                  >
-                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold uppercase tracking-wider">
-                      {item.streamType === "exam_date" ? "পরীক্ষার সময়সূচি" : "ডেডলাইন / স্ট্যাটাস"}
-                    </span>
-                    <span
-                      className={`font-black text-xs mt-0.5 flex items-center gap-1 ${
-                        item.isUrgent
-                          ? "text-rose-700 dark:text-rose-300"
-                          : "text-emerald-800 dark:text-emerald-300"
-                      }`}
-                    >
-                      <span>⏰</span>
-                      <span>{item.daysRemainingBn}</span>
-                    </span>
-                  </div>
-
-                  <div className="p-3 rounded-2xl bg-zinc-50/90 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-700/80 shadow-2xs">
-                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block font-bold uppercase tracking-wider">
-                      সময়সীমা / সোর্স
-                    </span>
-                    <span
-                      className="font-bold text-xs text-zinc-900 dark:text-zinc-100 truncate block mt-0.5"
-                      title={`${item.deadlineOrEventDateBn || "আবেদন চলমান"} • ${item.sourceDomain}`}
-                    >
-                      {item.deadlineOrEventDateBn || "আবেদন চলমান"} • {item.sourceDomain}
-                    </span>
-                  </div>
-                </div>
-
-                {/* 2. SECOND IN CARD: Title & Organization */}
-                <div className="space-y-2">
-                  <h3 className="text-base sm:text-lg lg:text-[19px] font-black text-zinc-900 dark:text-zinc-50 leading-snug tracking-tight group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                {/* 2. Primary Title & Clean Official Organization */}
+                <div className="space-y-1.5">
+                  <h3 className="text-base sm:text-[17px] font-bold text-zinc-900 dark:text-zinc-50 leading-snug tracking-tight group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
                     {item.titleBn}
                   </h3>
-                  <div className="flex items-center gap-2 flex-wrap text-xs font-semibold text-zinc-600 dark:text-zinc-400">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 font-bold border border-zinc-200/60 dark:border-zinc-700/60">
-                      <span>🏛️</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-zinc-700 dark:text-zinc-300">
+                      <Building className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
                       <span>{item.organizationBn}</span>
                     </span>
                     {item.salaryGradeBn && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-200/60 dark:border-emerald-800/60 text-[11px]">
-                        <span>💰</span>
-                        <span>{item.salaryGradeBn}</span>
-                        {item.applicationFeeBn && <span className="opacity-75">• ফি {item.applicationFeeBn}</span>}
-                      </span>
-                    )}
-                    {item.referenceMemoNo && (
-                      <span className="font-mono text-[11px] bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1 rounded-xl text-zinc-500 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-700/60">
-                        স্মারক: {item.referenceMemoNo}
-                      </span>
+                      <>
+                        <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          {item.salaryGradeBn}
+                          {item.applicationFeeBn ? ` • ফি ${item.applicationFeeBn}` : ""}
+                        </span>
+                      </>
                     )}
                   </div>
                 </div>
 
-                {/* 3. THIRD IN CARD: Summary / Qualification */}
-                <p className="text-xs text-zinc-600 dark:text-zinc-300/90 leading-relaxed font-normal bg-zinc-50/60 dark:bg-zinc-850/40 p-3 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+                {/* 3. Structured 3-Metric Row (Zero Redundancy, Zero Cutoff) */}
+                <div className="grid grid-cols-3 gap-2 rounded-xl bg-zinc-50/90 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3 text-xs">
+                  <div>
+                    <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 block">
+                      শূন্যপদ
+                    </span>
+                    <span className="mt-0.5 block font-bold text-zinc-900 dark:text-zinc-100">
+                      {item.vacanciesBn || "বিজ্ঞপ্তি অনুযায়ী"}
+                    </span>
+                  </div>
+
+                  <div className="border-l border-zinc-200/80 dark:border-zinc-700/80 pl-2.5">
+                    <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 block">
+                      প্রকাশ
+                    </span>
+                    <span className="mt-0.5 block font-bold text-zinc-900 dark:text-zinc-100">
+                      {item.publishedDateBn}
+                    </span>
+                  </div>
+
+                  <div className="border-l border-zinc-200/80 dark:border-zinc-700/80 pl-2.5">
+                    <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 block">
+                      {item.streamType === "exam_date" ? "তারিখ" : "আবেদনের শেষ"}
+                    </span>
+                    <span
+                      className={`mt-0.5 block font-bold ${
+                        item.isUrgent
+                          ? "text-rose-600 dark:text-rose-400"
+                          : "text-emerald-700 dark:text-emerald-400"
+                      }`}
+                    >
+                      {item.deadlineOrEventDateBn && item.deadlineOrEventDateBn !== "বিজ্ঞপ্তি অনুযায়ী"
+                        ? item.deadlineOrEventDateBn
+                        : item.daysRemainingBn || "চলমান"}
+                    </span>
+                    {item.deadlineOrEventDateBn &&
+                      item.deadlineOrEventDateBn !== "বিজ্ঞপ্তি অনুযায়ী" &&
+                      item.daysRemainingBn && (
+                        <span className="text-[10px] text-zinc-500 dark:text-zinc-400 block">
+                          {item.daysRemainingBn}
+                        </span>
+                      )}
+                  </div>
+                </div>
+
+                {/* 4. Clean Concise Summary */}
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
                   {item.summaryBn}
                 </p>
 
-                {/* Urgent Deadline Countdown Callout Box */}
-                {(item.isUrgent || (item.daysRemaining !== undefined && item.daysRemaining <= 5)) && (
-                  <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50/50 to-rose-50 dark:from-rose-950/40 dark:via-zinc-850 dark:to-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs shadow-2xs">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="h-6 w-6 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 text-xs shadow-2xs animate-pulse">
-                        ⚠️
-                      </span>
-                      <span className="font-bold text-rose-900 dark:text-rose-200">
-                        আবেদনের সময় শেষ হতে চলেছে: <strong className="text-rose-700 dark:text-rose-300">{item.daysRemainingBn}</strong>
-                      </span>
-                    </div>
-                    {item.deadlineOrEventDateBn && (
-                      <span className="text-[11px] font-mono font-bold text-rose-700 dark:text-rose-300 bg-white/90 dark:bg-zinc-800 px-2 py-0.5 rounded-lg border border-rose-200 dark:border-rose-800 shrink-0">
-                        ডেডলাইন: {item.deadlineOrEventDateBn}
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                {/* Optional Teletalk SMS Code Box */}
+                {/* Optional Compact SMS Copy Bar */}
                 {item.smsInstructionBn && (
-                  <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/50 to-emerald-50 dark:from-emerald-950/40 dark:via-zinc-850 dark:to-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs shadow-2xs">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="h-6 w-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 text-xs shadow-2xs">
-                        📲
-                      </span>
-                      <span className="font-mono text-[11px] font-black text-emerald-950 dark:text-emerald-200 truncate">
-                        টেলিটক ১৬২২২ SMS: {item.smsInstructionBn}
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 text-xs">
+                    <span className="font-mono text-[11px] font-semibold text-emerald-900 dark:text-emerald-200 truncate">
+                      SMS (১৬২২২): {item.smsInstructionBn}
+                    </span>
                     <button
                       type="button"
                       onClick={() => handleCopyItem(item.id + "-sms", item.smsInstructionBn || "")}
-                      className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black shrink-0 transition-colors cursor-pointer shadow-2xs"
+                      className="px-2 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold shrink-0 transition-colors cursor-pointer"
                     >
-                      {copiedId === item.id + "-sms" ? "✓ কপি হয়েছে" : "কপি"}
+                      {copiedId === item.id + "-sms" ? "কপি হয়েছে" : "কপি"}
                     </button>
                   </div>
                 )}
               </div>
 
-              {/* Action Bar Footer */}
-              <div className="p-4 sm:px-6 bg-zinc-50/80 dark:bg-zinc-850/60 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2.5">
+              {/* 5. Clean Footer Action Bar */}
+              <div className="px-5 py-3.5 sm:px-6 bg-zinc-50/70 dark:bg-zinc-900/80 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2.5 rounded-b-2xl">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() =>
                       handleCopyItem(
                         item.id,
-                        `📌 ${item.titleBn}\n🏛️ ${item.organizationBn}\n⏰ ${item.daysRemainingBn}\n🔗 অফিসিয়াল লিংক: ${item.actionUrl}`
+                        `${item.titleBn}\n${item.organizationBn}\nশেষ সময়: ${item.deadlineOrEventDateBn || item.daysRemainingBn}\nলিংক: ${item.actionUrl}`
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200/90 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {copiedId === item.id ? (
                       <>
                         <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                        <span className="text-emerald-600 dark:text-emerald-400 font-black">কপি সম্পন্ন</span>
+                        <span className="text-emerald-600 dark:text-emerald-400">কপি হয়েছে</span>
                       </>
                     ) : (
                       <>
-                        <Share2 className="h-3.5 w-3.5 text-zinc-500" />
+                        <Share2 className="h-3.5 w-3.5 text-zinc-400" />
                         <span>শেয়ার / কপি</span>
                       </>
                     )}
@@ -1323,10 +1271,10 @@ export default function GovOfficialMonitorHub() {
                       href={item.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-zinc-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-emerald-500 hover:text-emerald-600 text-zinc-700 dark:text-zinc-200 text-xs font-bold transition-all shadow-2xs active:scale-95"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-emerald-500 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-colors"
                     >
                       <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span>সার্কুলার PDF</span>
+                      <span>PDF</span>
                     </a>
                   )}
                 </div>
@@ -1335,23 +1283,23 @@ export default function GovOfficialMonitorHub() {
                   href={item.actionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black transition-all shadow-md shadow-emerald-700/25 active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-white dark:bg-emerald-600 dark:hover:bg-emerald-500 text-xs font-semibold transition-colors"
                 >
                   <span>
                     {item.streamType === "admit_card"
                       ? "প্রবেশপত্র ডাউনলোড"
                       : item.streamType === "exam_date"
-                      ? "পরীক্ষার সূচি দেখুন"
+                      ? "পরীক্ষার সূচি"
                       : item.streamType === "result_viva"
                       ? "ফলাফল দেখুন"
                       : item.streamType === "job_circular"
-                      ? "আবেদন পোর্টাল"
+                      ? "আবেদন করুন"
                       : "প্রজ্ঞাপন দেখুন"}
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       )}

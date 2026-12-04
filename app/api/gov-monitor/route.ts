@@ -92,6 +92,66 @@ function getDhakaYearMonth(nowMs = Date.now()): string {
   return `${y}-${m}`;
 }
 
+function getDhakaTodayISO(nowMs = Date.now()): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(nowMs));
+  const y = parts.find((p) => p.type === "year")?.value || "2026";
+  const m = parts.find((p) => p.type === "month")?.value || "12";
+  const d = parts.find((p) => p.type === "day")?.value || "01";
+  return `${y}-${m}-${d}`;
+}
+
+const BN_TO_EN_DIGITS: Record<string, string> = {
+  "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4",
+  "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9",
+};
+
+function toEnDigits(str: string): string {
+  return str.replace(/[০-৯]/g, (d) => BN_TO_EN_DIGITS[d] || d);
+}
+
+function parseGovBdDateToISO(dateText: string, todayISO: string): string {
+  const clean = toEnDigits(dateText || "").trim();
+  // Match YYYY-MM-DD or YYYY/MM/DD
+  const ymd = clean.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+  if (ymd) {
+    const iso = `${ymd[1]}-${ymd[2].padStart(2, "0")}-${ymd[3].padStart(2, "0")}`;
+    return iso > todayISO ? todayISO : iso;
+  }
+  // Match DD-MM-YYYY or DD/MM/YYYY
+  const dmy = clean.match(/\b(\d{1,2})[-/](\d{1,2})[-/](20\d{2})\b/);
+  if (dmy) {
+    const iso = `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+    return iso > todayISO ? todayISO : iso;
+  }
+  return todayISO;
+}
+
+const DISTRICT_BN_MAP: Record<string, string> = {
+  dhaka: "ঢাকা", gazipur: "গাজীপুর", narayanganj: "নারায়ণগঞ্জ", tangail: "টাঙ্গাইল",
+  faridpur: "ফরিদপুর", rajbari: "রাজবাড়ী", gopalganj: "গোপালগঞ্জ", madaripur: "মাদারীপুর",
+  shariatpur: "শরীয়তপুর", munshiganj: "মুন্সীগঞ্জ", manikganj: "মানিকগঞ্জ", narsingdi: "নরসিংদী",
+  kishoreganj: "কিশোরগঞ্জ", chattogram: "চট্টগ্রাম", chittagong: "চট্টগ্রাম", feni: "ফেনী",
+  cumilla: "কুমিল্লা", comilla: "কুমিল্লা", noakhali: "নোয়াখালী", lakshmipur: "লক্ষ্মীপুর",
+  chandpur: "চাঁদপুর", brahmanbaria: "ব্রাহ্মণবাড়িয়া", "cox's bazar": "কক্সবাজার",
+  rangamati: "রাঙ্গামাটি", bandarban: "বান্দরবান", khagrachhari: "খাগড়াছড়ি",
+  sylhet: "সিলেট", moulvibazar: "মৌলভীবাজার", habiganj: "হবিগঞ্জ", sunamganj: "সুনামগঞ্জ",
+  rajshahi: "রাজশাহী", bogura: "বগুড়া", pabna: "পাবনা", sirajganj: "সিরাজগঞ্জ",
+  natore: "নাটোর", naogaon: "নওগাঁ", chapainawabganj: "চাঁপাইনবাবগঞ্জ", joypurhat: "জয়পুরহাট",
+  khulna: "খুলনা", jashore: "যশোর", jessore: "যশোর", satkhira: "সাতক্ষীরা",
+  bagerhat: "বাগেরহাট", kushtia: "কুষ্টিয়া", jhenaidah: "ঝিনাইদহ", magura: "মাগুরা",
+  narail: "নড়াইল", chuadanga: "চুয়াডাঙ্গা", meherpur: "মেহেরপুর",
+  barishal: "বরিশাল", patuakhali: "পটুয়াখালী", bhola: "ভোলা", pirojpur: "পিরোজপুর",
+  barguna: "বরগুনা", jhalokathi: "ঝালকাঠি",
+  rangpur: "রংপুর", dinajpur: "দিনাজপুর", kurigram: "কুড়িগ্রাম", gaibandha: "গাইবান্ধা",
+  nilphamari: "নীলফামারী", lalmonirhat: "লালমনিরহাট", thakurgaon: "ঠাকুরগাঁও", panchagarh: "পঞ্চগড়",
+  mymensingh: "ময়মনসিংহ", jamalpur: "জামালপুর", netrokona: "নেত্রকোণা", sherpur: "শেরপুর",
+};
+
 // Compute accurate recency relative to Asia/Dhaka today date
 function computeRecencyBadge(publishedISO: string, nowMs = Date.now()): {
   streamBadgeBn: string;
@@ -252,6 +312,7 @@ function detectStreamTypeFromText(title: string, rawCat = ""): {
 // 1. Live Scraper: Teletalk AllJobs, Bangladesh Bank, BPSC & NTRCA Notice Board
 async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<UnifiedGovStreamItem[]> {
   const results: UnifiedGovStreamItem[] = [];
+  const todayISO = getDhakaTodayISO(nowMs);
   try {
     const res = await fetch("https://board.akibh.dev/", {
       signal: AbortSignal.timeout(4500),
@@ -268,19 +329,33 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
       const rawCat = (tr.match(/data-category="([^"]*)"/i) || [])[1] || "job";
       const rawTitle = (tr.match(/<span\s+class="t">([^<]*)<\/span>/i) || [])[1] || "";
       const org = (tr.match(/<span\s+class="org">([^<]*)<\/span>/i) || [])[1] || "";
-      const published = (tr.match(/data-published="([^"]*)"/i) || [])[1] || "";
+      const rawPublished = (tr.match(/data-published="([^"]*)"/i) || [])[1] || "";
       const deadline = (tr.match(/data-deadline="([^"]*)"/i) || [])[1] || "";
       const link = (tr.match(/href="([^"]*)"/i) || [])[1] || "https://alljobs.teletalk.com.bd";
 
       if (!rawTitle || !link) continue;
 
-      const cleanTitle = rawTitle.replace(/&amp;/g, "&").replace(/&#39;/g, "'").trim();
+      const cleanTitle = rawTitle
+        .replace(/&amp;/g, "&")
+        .replace(/&#39;/g, "'")
+        .replace(/\bDistric\b/gi, "District")
+        .trim();
+
+      // Upstream board puts future application start dates in data-published — never show a future publication date!
+      const isFutureStartDate = Boolean(rawPublished && rawPublished > todayISO);
+      const effectivePublishedISO = !rawPublished
+        ? todayISO
+        : isFutureStartDate
+        ? todayISO
+        : rawPublished;
 
       let vacancies = 0;
       const postsMatch = org.match(/(\d+)\s*posts?/i) || cleanTitle.match(/(\d+)\s*posts?/i);
       if (postsMatch) {
         vacancies = parseInt(postsMatch[1], 10);
       }
+      const jobsCatMatch = org.match(/(\d+)\s*jobs?/i);
+      const jobsCategoryCount = jobsCatMatch ? parseInt(jobsCatMatch[1], 10) : 0;
 
       let daysRemaining: number | undefined = undefined;
       let daysRemainingBn = "লাইভ চলমান";
@@ -303,9 +378,9 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
       }
 
       const detected = detectStreamTypeFromText(cleanTitle, rawCat);
-      let finalStreamType = detected.streamType;
-      let finalBadgeBn = detected.streamBadgeBn;
-      let finalBadgeEn = detected.streamBadgeEn;
+      const finalStreamType = detected.streamType;
+      const finalBadgeBn = detected.streamBadgeBn;
+      const finalBadgeEn = detected.streamBadgeEn;
 
       if (finalStreamType === "job_circular" && daysRemaining !== undefined && daysRemaining <= 4) {
         isUrgent = true;
@@ -322,96 +397,94 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
         : "bangladesh.gov.bd";
 
       let titleBn = cleanTitle;
-      let organizationBn = org ? `${source} • ${org}` : source;
+      let organizationBn = source.toLowerCase().includes("teletalk")
+        ? "টেলিটক অল-জবস সরকারি পোর্টাল"
+        : source.toLowerCase().includes("bank")
+        ? "বাংলাদেশ ব্যাংক (কেন্দ্রীয় ব্যাংক)"
+        : "সরকারি নিয়োগ পোর্টাল";
 
-      if (cleanTitle.includes("DSCC") || cleanTitle.includes("Dhaka South City")) {
-        titleBn = `ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) — বিভিন্ন পদে নিয়োগ ২০২৬`;
-        organizationBn = `ঢাকা দক্ষিণ সিটি কর্পোরেশন (স্থানীয় সরকার বিভাগ)`;
-      } else if (cleanTitle.includes("CAG") || cleanTitle.includes("Comptroller and Auditor")) {
-        titleBn = `মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রকের কার্যালয় (CAG) — ৩৪৭ পদে বিশাল নিয়োগ`;
-        organizationBn = `সিএজি অডিট অধিদপ্তর (অর্থ মন্ত্রণালয়)`;
-      } else if (cleanTitle.includes("ITIIU") || cleanTitle.includes("Income Tax Intelligence")) {
-        titleBn = `কর গোয়েন্দা ও তদন্ত ইউনিট (ITIIU) — ৩৫ পদে নিয়োগ ২০২৬`;
-        organizationBn = `জাতীয় রাজস্ব বোর্ড (এনবিআর)`;
-      } else if (cleanTitle.includes("APSCL") || cleanTitle.includes("Ashuganj Power")) {
-        titleBn = `আশুগঞ্জ পাওয়ার স্টেশন কোম্পানি লি. (APSCL) — ৯০ পদে প্রকৌশলী ও কারিগরি নিয়োগ`;
-        organizationBn = `বিদ্যুৎ বিভাগ / বাংলাদেশ বিদ্যুৎ উন্নয়ন বোর্ড`;
-      } else if (cleanTitle.includes("CPGCBL") || cleanTitle.includes("Coal Power Generation")) {
-        titleBn = `কোল পাওয়ার জেনারেশন কোম্পানি (CPGCBL) — ২২ পদে সরাসরি নিয়োগ`;
-        organizationBn = `বিদ্যুৎ ও জ্বালানি মন্ত্রণালয়`;
-      } else if (cleanTitle.includes("DGMS") || cleanTitle.includes("Medical Service")) {
-        titleBn = `সামরিক চিকিৎসা মহাপরিদপ্তর (DGMS) — ৩০ পদে নিয়োগ ২০২৬`;
-        organizationBn = `প্রতিরক্ষা মন্ত্রণালয় / ডিজিএমএস`;
-      } else if (cleanTitle.includes("DCJAMALPUR") || cleanTitle.includes("Jamalpur")) {
-        titleBn = `জেলা প্রশাসকের কার্যালয়, জামালপুর — ৬৭ পদে বিশাল নিয়োগ ২০২৬`;
-        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস জামালপুর`;
-      } else if (cleanTitle.includes("DCRAJBARI") || cleanTitle.includes("Rajbari")) {
-        titleBn = `জেলা প্রশাসকের কার্যালয়, রাজবাড়ী — বিভিন্ন রাজস্ব পদে নিয়োগ`;
-        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস রাজবাড়ী`;
-      } else if (cleanTitle.includes("dcjhenaidah") || cleanTitle.includes("Jhenaidah")) {
-        titleBn = `জেলা প্রশাসকের কার্যালয়, ঝিনাইদহ — ১১ পদে সরাসরি নিয়োগ`;
-        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস ঝিনাইদহ`;
-      } else if (cleanTitle.includes("DCNETROKONA") || cleanTitle.includes("Netrokona")) {
-        titleBn = `জেলা প্রশাসকের কার্যালয়, নেত্রকোণা — ৮৬ পদে জরুরি নিয়োগ (সময় শেষ হচ্ছে)`;
-        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস নেত্রকোণা`;
-      } else if (cleanTitle.includes("DCCHUADANGA") || cleanTitle.includes("Chuadanga")) {
-        titleBn = `জেলা প্রশাসকের কার্যালয়, চুয়াডাঙ্গা — ২৭ পদে সরাসরি নিয়োগ`;
-        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস চুয়াডাঙ্গা`;
-      } else if (cleanTitle.includes("DCNARAIL") || cleanTitle.includes("Narail")) {
-        titleBn = `জেলা প্রশাসকের কার্যালয়, নড়াইল — ১৬ পদে সরাসরি নিয়োগ`;
-        organizationBn = `জনপ্রশাসন মন্ত্রণালয় / ডিসি অফিস নড়াইল`;
-      } else if (cleanTitle.includes("TAX19") || cleanTitle.includes("Zone-19")) {
-        titleBn = `কর অঞ্চল-১৯, ঢাকা — রাজস্ব খাতভুক্ত ৬০ পদে সরাসরি নিয়োগ ২০২৬`;
-        organizationBn = `জাতীয় রাজস্ব বোর্ড (এনবিআর)`;
-      } else if (cleanTitle.includes("TAXNAR") || cleanTitle.includes("Zone-Narayanganj")) {
-        titleBn = `কর অঞ্চল-নারায়ণগঞ্জ — রাজস্ব খাতভুক্ত ৪৫ পদে নিয়োগ ২০২৬`;
-        organizationBn = `জাতীয় রাজস্ব বোর্ড (এনবিআর)`;
-      } else if (cleanTitle.includes("NSD") || cleanTitle.includes("National Savings")) {
-        titleBn = `জাতীয় সঞ্চয় অধিদপ্তর (NSD) — ৯৫ পদে বিশাল নিয়োগ বিজ্ঞপ্তি`;
-        organizationBn = `অভ্যন্তরীণ সম্পদ বিভাগ / অর্থ মন্ত্রণালয়`;
-      } else if (cleanTitle.includes("BASB") || cleanTitle.includes("Armed Services Board")) {
-        titleBn = `বাংলাদেশ সশস্ত্র বাহিনী বোর্ড (BASB) — নিয়োগ বিজ্ঞপ্তি ২০২৬`;
-        organizationBn = `প্রতিরক্ষা মন্ত্রণালয়`;
-      } else if (cleanTitle.includes("HBRI") || cleanTitle.includes("Building Research")) {
-        titleBn = `গৃহায়ন ও গণপূর্ত গবেষণা ইনস্টিটিউট (HBRI) — ১৭ পদে নিয়োগ`;
-        organizationBn = `গৃহায়ন ও গণপূর্ত মন্ত্রণালয়`;
-      } else if (cleanTitle.includes("Petrobangla") || cleanTitle.includes("BOGMC")) {
-        titleBn = `পেট্রোবাংলা (Petrobangla) কেন্দ্রীয় নিয়োগ বিজ্ঞপ্তি — ৭৫৩ পদে নিয়োগ`;
-        organizationBn = `বাংলাদেশ তৈল, গ্যাস ও খনিজ সম্পদ কর্পোরেশন`;
-      } else if (cleanTitle.includes("BCIC") || cleanTitle.includes("Chemical Industries")) {
-        titleBn = `বাংলাদেশ কেমিক্যাল ইন্ডাস্ট্রিজ কর্পোরেশন (BCIC) — ৩৯০ পদে নিয়োগ (শেষ সময়)`;
-        organizationBn = `শিল্প মন্ত্রণালয় / বিসিআইসি`;
-      } else if (cleanTitle.includes("Deputy Commissioner") || cleanTitle.includes("DC Office")) {
-        titleBn = `জেলা প্রশাসকের কার্যালয় (DC Office) নিয়োগ — ${cleanTitle}`;
-      } else if (cleanTitle.includes("Bangladesh Bank") || source.toLowerCase().includes("bank")) {
-        titleBn = `বাংলাদেশ ব্যাংক (কেন্দ্রীয় ব্যাংক রিক্রুটমেন্ট) — ${cleanTitle}`;
-        organizationBn = `বাংলাদেশ ব্যাংক (কেন্দ্রীয় ব্যাংক)`;
+      // Clean district/ministry localization (no raw "teletalk-alljobs • 7 jobs · 22 posts" clutter)
+      const lowerTitle = cleanTitle.toLowerCase();
+      let matchedDistrictBn: string | null = null;
+      for (const [enKey, bnVal] of Object.entries(DISTRICT_BN_MAP)) {
+        if (lowerTitle.includes(enKey)) {
+          matchedDistrictBn = bnVal;
+          break;
+        }
       }
 
-      const rec = computeRecencyBadge(published || "", nowMs);
+      if (cleanTitle.includes("DSCC") || cleanTitle.includes("Dhaka South City")) {
+        titleBn = `ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) — বিভিন্ন পদে নিয়োগ বিজ্ঞপ্তি`;
+        organizationBn = `ঢাকা দক্ষিণ সিটি কর্পোরেশন (স্থানীয় সরকার বিভাগ)`;
+      } else if (cleanTitle.includes("CAG") || cleanTitle.includes("Comptroller and Auditor")) {
+        titleBn = `মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রকের কার্যালয় (CAG) — নিয়োগ বিজ্ঞপ্তি`;
+        organizationBn = `সিএজি অডিট অধিদপ্তর (অর্থ মন্ত্রণালয়)`;
+      } else if (cleanTitle.includes("Customs, Excise & VAT")) {
+        titleBn = matchedDistrictBn
+          ? `কাস্টমস, এক্সাইজ ও ভ্যাট কমিশনারেট, ${matchedDistrictBn} — নিয়োগ বিজ্ঞপ্তি`
+          : `কাস্টমস, এক্সাইজ ও ভ্যাট কমিশনারেট — নিয়োগ বিজ্ঞপ্তি`;
+        organizationBn = `জাতীয় রাজস্ব বোর্ড (এনবিআর)`;
+      } else if (cleanTitle.includes("Taxes Zone") || cleanTitle.includes("Commissioner of Taxes")) {
+        titleBn = matchedDistrictBn
+          ? `কর কমিশনারের কার্যালয় (${matchedDistrictBn}) — রাজস্ব খাতভুক্ত নিয়োগ`
+          : `কর অঞ্চল / কর কমিশনারের কার্যালয় — নিয়োগ বিজ্ঞপ্তি`;
+        organizationBn = `জাতীয় রাজস্ব বোর্ড (এনবিআর)`;
+      } else if (cleanTitle.includes("Prime Minister") || cleanTitle.includes("(NDR)")) {
+        titleBn = `প্রধানমন্ত্রীর / প্রধান উপদেষ্টার কার্যালয় (NDR) — নিয়োগ বিজ্ঞপ্তি`;
+        organizationBn = `প্রধানমন্ত্রীর / প্রধান উপদেষ্টার কার্যালয়`;
+      } else if (cleanTitle.includes("Ministry of Social Welfare")) {
+        titleBn = `সমাজকল্যাণ মন্ত্রণালয় — সরাসরি নিয়োগ বিজ্ঞপ্তি`;
+        organizationBn = `সমাজকল্যাণ মন্ত্রণালয়`;
+      } else if (cleanTitle.includes("Ministry of")) {
+        organizationBn = `বাংলাদেশ সচিবালয় / সংশ্লিষ্ট মন্ত্রণালয়`;
+      } else if (
+        (lowerTitle.includes("district") || lowerTitle.includes("deputy commissioner") || /\(dc[a-z]+\)/i.test(cleanTitle)) &&
+        matchedDistrictBn
+      ) {
+        titleBn = `জেলা প্রশাসকের কার্যালয়, ${matchedDistrictBn} — সরাসরি নিয়োগ বিজ্ঞপ্তি`;
+        organizationBn = `জনপ্রশাসন মন্ত্রণালয় • ডিসি অফিস ${matchedDistrictBn}`;
+      } else if (cleanTitle.includes("Bangladesh Bank") || sourceDomain === "erecruitment.bb.org.bd") {
+        organizationBn = `বাংলাদেশ ব্যাংক (ব্যাংকার্স সিলেকশন কমিটি)`;
+      }
+
+      const rec = computeRecencyBadge(effectivePublishedISO, nowMs);
+      const startNoticeBn = isFutureStartDate
+        ? `অনলাইন আবেদন শুরু হবে ${formatIsoToBnDate(rawPublished)}। `
+        : "";
+      const postBreakdownBn =
+        jobsCategoryCount > 1 && vacancies > 0
+          ? `${toBnDigit(jobsCategoryCount)}টি ক্যাটাগরিতে মোট ${toBnDigit(vacancies)}টি শূন্যপদ। `
+          : vacancies > 0
+          ? `মোট ${toBnDigit(vacancies)}টি শূন্যপদ। `
+          : "";
 
       results.push({
-        id: `live-tt-${i}-${published || i}`,
+        id: `live-tt-${i}-${effectivePublishedISO}`,
         streamType: finalStreamType,
-        streamBadgeBn: finalStreamType === "job_circular" ? rec.streamBadgeBn : finalBadgeBn,
+        streamBadgeBn:
+          isFutureStartDate && finalStreamType === "job_circular"
+            ? `🆕 আবেদন শুরু: ${formatIsoToBnDate(rawPublished)}`
+            : finalStreamType === "job_circular"
+            ? rec.streamBadgeBn
+            : finalBadgeBn,
         streamBadgeEn: finalBadgeEn,
         titleBn,
         titleEn: cleanTitle,
         organizationBn,
-        organizationEn: org || source,
+        organizationEn: source,
         sourceDomain,
         sourceUrl: link,
         actionUrl: link,
         pdfUrl: link.endsWith(".pdf") ? link : undefined,
-        publishedISO: published || new Date(nowMs).toISOString().split("T")[0],
-        publishedDateBn: published ? formatIsoToBnDate(published) : "সদ্য প্রকাশিত",
+        publishedISO: effectivePublishedISO,
+        publishedDateBn: formatIsoToBnDate(effectivePublishedISO),
         deadlineISO: deadline || undefined,
         deadlineOrEventDateBn: deadline ? formatIsoToBnDate(deadline) : undefined,
         daysRemaining,
         daysRemainingBn,
         vacancies: vacancies > 0 ? vacancies : undefined,
         vacanciesBn: vacancies > 0 ? `${toBnDigit(vacancies)}টি পদ` : undefined,
-        summaryBn: `${organizationBn}-এ বিভিন্ন শূন্যপদে সরাসরি অনলাইন আবেদন ও বিজ্ঞপ্তি। সার্কুলার ও টেলিটক আবেদন লিংকে ক্লিক করে বিস্তারিত দেখুন।`,
+        summaryBn: `${startNoticeBn}${postBreakdownBn}সরকারি অফিশিয়াল টেলিটক/ব্যাংক পোর্টালে প্রকাশিত যাচাইকৃত বিজ্ঞপ্তি।`,
         isUrgent,
         isNewlyPublished: rec.isNewlyPublished,
         isLiveScraped: true,
@@ -426,8 +499,11 @@ async function scrapeTeletalkAndRecruitmentBoard(nowMs: number): Promise<Unified
 // 1b. Live Scraper: Bd Govt Notice Daily Live Feed (bdgovtnotice.com - REST API + RSS Fallback)
 async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamItem[]> {
   const items: UnifiedGovStreamItem[] = [];
+  const todayISO = getDhakaTodayISO(nowMs);
   const bnMonthMap: Record<string, string> = {
-    "জানুয়ারি": "01", "ফেব্রুয়ারি": "02", "মার্চ": "03", "এপ্রিল": "04",
+    "জানুয়ারি": "01", "জানুয়ারি": "01",
+    "ফেব্রুয়ারি": "02", "ফেব্রুয়ারি": "02",
+    "মার্চ": "03", "এপ্রিল": "04",
     "মে": "05", "জুন": "06", "জুলাই": "07", "আগস্ট": "08",
     "সেপ্টেম্বর": "09", "অক্টোবর": "10", "নভেম্বর": "11", "ডিসেম্বর": "12",
     "January": "01", "February": "02", "March": "03", "April": "04",
@@ -450,16 +526,21 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
       if (Array.isArray(posts) && posts.length > 0) {
         for (let i = 0; i < posts.length; i++) {
           const p = posts[i];
-          const rawTitle = (p.title?.rendered || "")
-            .replace(/&#8211;/g, "-")
-            .replace(/&#8217;/g, "'")
+          const fullTitle = (p.title?.rendered || "")
+            .replace(/&#8211;|&ndash;/g, "-")
+            .replace(/&#8217;|&rsquo;/g, "'")
+            .replace(/&#8216;|&lsquo;/g, "'")
             .replace(/&#124;/g, "|")
-            .replace(/&amp;/g, "&")
+            .replace(/&#038;|&amp;/g, "&")
             .trim();
-          if (!rawTitle) continue;
+          if (!fullTitle) continue;
+
+          // Clean duplicate English SEO suffix after "|" for crisp uniform cards
+          const rawTitle = fullTitle.split("|")[0].replace(/\s+/g, " ").trim();
 
           const link = p.link || `https://bdgovtnotice.com/?p=${p.id}`;
-          const publishedISO = p.date ? p.date.split("T")[0] : new Date(nowMs).toISOString().split("T")[0];
+          const rawPub = p.date ? p.date.split("T")[0] : todayISO;
+          const publishedISO = rawPub > todayISO ? todayISO : rawPub;
           const content = p.content?.rendered || p.excerpt?.rendered || "";
 
           // Vacancies extraction from title or content
@@ -478,16 +559,19 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
           }
 
           // Organization extraction
-          let orgBn = rawTitle.split("|")[0].replace(/([০-৯\d]+)\s*পদে\s*/, "").replace(/নিয়োগ বিজ্ঞপ্তি.*$/, "").trim();
+          let orgBn = rawTitle
+            .replace(/([০-৯\d]+)\s*পদে\s*/, "")
+            .replace(/নিয়োগ বিজ্ঞপ্তি.*$/, "")
+            .trim();
           if (!orgBn || orgBn.length < 3) orgBn = "সরকারি দপ্তর / অধিদপ্তর";
 
           // Stream type detection
-          const detected = detectStreamTypeFromText(rawTitle);
-          let streamType = detected.streamType;
-          let streamBadgeBn = detected.streamBadgeBn;
-          let streamBadgeEn = detected.streamBadgeEn;
+          const detected = detectStreamTypeFromText(fullTitle);
+          const streamType = detected.streamType;
+          const streamBadgeBn = detected.streamBadgeBn;
+          const streamBadgeEn = detected.streamBadgeEn;
 
-          // Deadline extraction
+          // Deadline extraction (NFC normalized so "জানুয়ারি"/"জানুয়ারি" always match accurately)
           let deadlineISO: string | undefined = undefined;
           let deadlineBn: string = "বিজ্ঞপ্তি অনুযায়ী";
           let daysRemaining: number | undefined = undefined;
@@ -499,23 +583,25 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
           );
           if (dlMatch) {
             const day = dlMatch[1].replace(/[০-৯]/g, (d: string) => bnDigitsMap[d] || d).padStart(2, "0");
-            const monthName = dlMatch[2].trim();
+            const monthName = dlMatch[2].trim().normalize("NFC");
             const year = dlMatch[3].replace(/[০-৯]/g, (d: string) => bnDigitsMap[d] || d);
-            const month = bnMonthMap[monthName] || "12";
-            deadlineISO = `${year}-${month}-${day}`;
-            deadlineBn = `${toBnDigit(parseInt(day, 10))} ${monthName} ${toBnDigit(year)}`;
+            const month = bnMonthMap[monthName] || bnMonthMap[dlMatch[2].trim()];
+            if (month) {
+              deadlineISO = `${year}-${month}-${day}`;
+              deadlineBn = `${toBnDigit(parseInt(day, 10))} ${monthName} ${toBnDigit(year)}`;
 
-            const dDate = new Date(deadlineISO + "T23:59:59+06:00");
-            const diffMs = dDate.getTime() - nowMs;
-            daysRemaining = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-            if (daysRemaining < 0) continue; // Skip expired
-            isUrgent = daysRemaining <= 5;
-            daysRemainingBn =
-              daysRemaining === 0
-                ? "আজই শেষ দিন!"
-                : daysRemaining === 1
-                ? "আগামীকাল শেষ দিন!"
-                : `${toBnDigit(daysRemaining)} দিন বাকি`;
+              const dDate = new Date(deadlineISO + "T23:59:59+06:00");
+              const diffMs = dDate.getTime() - nowMs;
+              daysRemaining = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+              if (daysRemaining < 0) continue; // Skip expired
+              isUrgent = daysRemaining <= 5;
+              daysRemainingBn =
+                daysRemaining === 0
+                  ? "আজই শেষ দিন!"
+                  : daysRemaining === 1
+                  ? "আগামীকাল শেষ দিন!"
+                  : `${toBnDigit(daysRemaining)} দিন বাকি`;
+            }
           }
 
           const rec = computeRecencyBadge(publishedISO, nowMs);
@@ -528,8 +614,8 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
             titleBn: rawTitle,
             titleEn: `${orgBn} Recruitment Notice 2026`,
             organizationBn: orgBn,
-            organizationEn: "bdgovtnotice.com Live Feed",
-            sourceDomain: "bdgovtnotice.com",
+            organizationEn: "সরকারি বিজ্ঞপ্তি",
+            sourceDomain: applyUrl.includes("teletalk.com.bd") ? "alljobs.teletalk.com.bd" : "bdgovtnotice.com",
             sourceUrl: link,
             actionUrl: applyUrl,
             publishedISO,
@@ -540,7 +626,7 @@ async function scrapeBdGovtNoticeFeed(nowMs: number): Promise<UnifiedGovStreamIt
             daysRemainingBn,
             vacancies,
             vacanciesBn: vacancies ? `${toBnDigit(vacancies)}টি পদ` : undefined,
-            summaryBn: `${orgBn}-এ সরাসরি নিয়োগ/বিজ্ঞপ্তি। bdgovtnotice.com-এ প্রকাশিত রিয়েল-টাইম তথ্য ও অনলাইন আবেদন লিংক সংযুক্ত।`,
+            summaryBn: `${orgBn}-এ সরাসরি নিয়োগ বিজ্ঞপ্তি। যোগ্যতা, বয়স ও অনলাইন আবেদন লিংক বিস্তারিত নোটিশে দেওয়া আছে।`,
             isUrgent,
             isNewlyPublished: rec.isNewlyPublished,
             isLiveScraped: true,
@@ -698,6 +784,9 @@ async function scrapeOfficialGovBdPortals(nowMs: number): Promise<UnifiedGovStre
               : portal.url;
             const dateText = dateMatch ? dateMatch[1].replace(/<[^>]+>/g, "").trim() : "সদ্য প্রকাশিত";
             const detected = detectStreamTypeFromText(titleText);
+            const todayISO = getDhakaTodayISO(nowMs);
+            const parsedPubISO = parseGovBdDateToISO(dateText, todayISO);
+            const rec = computeRecencyBadge(parsedPubISO, nowMs);
 
             scrapedItems.push({
               id: `govbd-${portal.domain}-${addedFromPortal}-${Date.now().toString(36)}`,
@@ -712,8 +801,8 @@ async function scrapeOfficialGovBdPortals(nowMs: number): Promise<UnifiedGovStre
               sourceUrl: portal.url,
               actionUrl: fileUrl,
               pdfUrl: fileUrl.endsWith(".pdf") ? fileUrl : undefined,
-              publishedISO: new Date(nowMs).toISOString().split("T")[0],
-              publishedDateBn: dateText,
+              publishedISO: parsedPubISO,
+              publishedDateBn: parsedPubISO !== todayISO ? formatIsoToBnDate(parsedPubISO) : dateText,
               daysRemainingBn: "অফিসিয়াল প্রজ্ঞাপন",
               summaryBn: `${portal.orgBn}-এর অফিসিয়াল নোটিশ বোর্ডে প্রকাশিত সরকারি বিজ্ঞপ্তি।`,
               isUrgent:
@@ -721,7 +810,7 @@ async function scrapeOfficialGovBdPortals(nowMs: number): Promise<UnifiedGovStre
                 titleText.includes("ফলাফল") ||
                 titleText.includes("নিয়োগ") ||
                 titleText.includes("পরীক্ষা"),
-              isNewlyPublished: true,
+              isNewlyPublished: rec.isNewlyPublished,
               isLiveScraped: true,
             });
             addedFromPortal++;
@@ -896,16 +985,38 @@ export async function GET(request: Request) {
       ...scrapedGovBd,
     ];
     const seenTitles = new Set<string>();
+    const seenActionHostDeadline = new Set<string>();
     const deduped: UnifiedGovStreamItem[] = [];
 
     for (const item of combined) {
-      const normKey = item.titleBn.slice(0, 45).toLowerCase();
+      const normKey = item.titleBn.slice(0, 40).toLowerCase().replace(/\s+/g, " ");
       if (seenTitles.has(normKey)) continue;
+
+      // Also avoid English+Bangla duplicate for the same Teletalk subdomain + deadline
+      let hostDeadlineKey = "";
+      try {
+        const u = new URL(item.actionUrl);
+        if (u.hostname.endsWith(".teletalk.com.bd") && u.hostname !== "alljobs.teletalk.com.bd" && item.deadlineISO) {
+          hostDeadlineKey = `${u.hostname}|${item.deadlineISO}`;
+        }
+      } catch {}
+      if (hostDeadlineKey && seenActionHostDeadline.has(hostDeadlineKey)) continue;
+
       seenTitles.add(normKey);
+      if (hostDeadlineKey) seenActionHostDeadline.add(hostDeadlineKey);
       deduped.push(item);
     }
 
-    // Sort deduped strictly by newest publication date first (in Dhaka time), then urgent deadlines & vacancies
+    // Clamp any residual future publication date to Dhaka today and sort strictly chronologically
+    const todayISO = getDhakaTodayISO(nowMs);
+    for (const item of deduped) {
+      if (item.publishedISO && item.publishedISO > todayISO) {
+        item.publishedISO = todayISO;
+        item.publishedDateBn = formatIsoToBnDate(todayISO);
+      }
+    }
+
+    // Sort deduped strictly in chronological serial order (newest publishedISO first)
     deduped.sort((a, b) => {
       const aTime = a.publishedISO ? new Date(a.publishedISO).getTime() : 0;
       const bTime = b.publishedISO ? new Date(b.publishedISO).getTime() : 0;
@@ -913,14 +1024,15 @@ export async function GET(request: Request) {
       const safeBTime = isNaN(bTime) ? 0 : bTime;
       if (safeBTime !== safeATime) return safeBTime - safeATime;
 
-      // Tie-breaker 1: Urgent items (days remaining <= 5)
+      // Within the same day: prioritize higher vacancies first, then urgent deadlines
+      const vacDiff = (b.vacancies || 0) - (a.vacancies || 0);
+      if (vacDiff !== 0) return vacDiff;
+
       const aIsUrgent = a.daysRemaining !== undefined && a.daysRemaining <= 5;
       const bIsUrgent = b.daysRemaining !== undefined && b.daysRemaining <= 5;
       if (aIsUrgent && !bIsUrgent) return -1;
       if (!aIsUrgent && bIsUrgent) return 1;
-
-      // Tie-breaker 2: Highest vacancies
-      return (b.vacancies || 0) - (a.vacancies || 0);
+      return 0;
     });
 
     cachedStreamItems = deduped;
