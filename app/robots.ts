@@ -1,4 +1,4 @@
-﻿// app/robots.ts - Production Crawler Directive for KhujeDekho
+// app/robots.ts - Production Crawler Directive for KhujeDekho
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -41,6 +41,76 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "GPTBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "OAI-SearchBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "ChatGPT-User",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "ClaudeBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Claude-SearchBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Claude-User",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "PerplexityBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Perplexity-User",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Google-Extended",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Applebot-Extended",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "meta-externalagent",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Amazonbot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "CCBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "cohere-ai",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "YouBot",
         allow: "/",
         disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
