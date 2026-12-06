@@ -8,7 +8,7 @@ const HOST = "khujedekho.xyz";
 export async function GET() {
   try {
     const entries = sitemap();
-    const urlList = entries.map((e) => e.url).slice(0, 500);
+    const urlList = entries.map((e) => e.url);
 
     const payload = {
       host: HOST,
