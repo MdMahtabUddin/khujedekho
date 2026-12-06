@@ -75,7 +75,7 @@ The database is pre-seeded with 3 roles ready for testing:
 
 ---
 
-## 🗄️ Pre-Seeded Bangladesh Businesses (52 Total)
+## 🗄️ Pre-Seeded Bangladesh Businesses (3k+ Total)
 
 Realistic business data spanning all divisions:
 - **Dhaka**: New Market, Bashundhara City Shopping Mall, Jamuna Future Park, Aarong (Dhanmondi & Uttara), Lazz Pharma (24/7 Kalabagan), Tamanna Pharmacy (24/7 Mirpur), Bismillah Kabab (Overnight Nazira Bazar), Star Kabab & Restaurant (Dhanmondi Jummah break), Sultan's Dine (Bailey Road split hours), Agrani Bank Motijheel, Dutch-Bangla Bank Gulshan, Multiplan Computer City, Chandrima Super Market (currently under renovation), Persona Beauty Care, Meena Bazar, Agora, etc.
