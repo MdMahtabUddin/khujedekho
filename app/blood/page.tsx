@@ -286,8 +286,8 @@ export default function BloodDonationPage() {
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-3">
                 <Image
-                  src="/roktobondhu-icon.svg"
-                  alt="রক্তবন্ধু • RoktoBondhu লোগো"
+                  src="/jibonrekha-icon.svg"
+                  alt="জীবনরেখা • JibonRekha লোগো"
                   width={1024}
                   height={1024}
                   preload
@@ -295,8 +295,8 @@ export default function BloodDonationPage() {
                 />
                 <div>
                   <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
-                    রক্তবন্ধু <span className="text-red-500">•</span>{" "}
-                    <span className="text-red-600 dark:text-red-400">RoktoBondhu</span>
+                    জীবনরেখা <span className="text-red-500">•</span>{" "}
+                    <span className="text-red-600 dark:text-red-400">JibonRekha</span>
                   </p>
                   <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
                     KhujeDekho-এর ব্লাড ডোনেশন সাব-ব্র্যান্ড
