@@ -343,7 +343,7 @@ export default function DghsSystemsPanel({
               প্রধান সরকারি মেডিকেল ও জেলা সদর হাসপাতাল তালিকাভুক্ত।
             </span>
             <Link
-              href="/hospitals"
+              href="/health_info"
               className="inline-flex items-center gap-1.5 font-black text-teal-700 dark:text-teal-300 hover:underline"
             >
               <Hospital className="h-3.5 w-3.5" />

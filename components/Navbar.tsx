@@ -461,7 +461,7 @@ export function Navbar() {
                     <ul className="space-y-1">
                       <li>
                         <Link
-                          href="/hospitals"
+                          href="/health_info"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"
                         >
@@ -1205,7 +1205,7 @@ export function Navbar() {
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               <Link
-                href="/hospitals"
+                href="/health_info"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50/50 p-2.5 text-rose-950 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
               >

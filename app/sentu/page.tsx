@@ -2912,7 +2912,7 @@ export default function SentuAdminPage() {
               { key: "apiGovMonitor", ep: "GET /api/gov-monitor", name: "সরকারি পোর্টাল, BPPA টেন্ডার ও স্বাস্থ্য API", sources: "bppa.gov.bd + cabinet.gov.bd + dghs.gov.bd", pages: "/gov-monitor, /bppa-tenders" },
               { key: "apiCitizenServices", ep: "GET /api/citizen-services", name: "নাগরিক সেবা ও পোর্টাল স্ট্যাটাস API", sources: "bangladesh.gov.bd, nidw, passport", pages: "/gov-services*" },
               { key: "apiEducationNotices", ep: "GET /api/education-notices", name: "বিশ্ববিদ্যালয় ভর্তি ও SSC/HSC নোটিশ API", sources: "educationboardresults.gov.bd + dshe.gov.bd", pages: "/gov-services-education" },
-              { key: "apiHealthTelemetry", ep: "GET /api/health-telemetry", name: "DGHS স্বাস্থ্য বুলেটিন ও হাসপাতাল API", sources: "dghs.gov.bd + MIS Health", pages: "/health_info, /hospitals, /blood, /ambulance" },
+              { key: "apiHealthTelemetry", ep: "GET /api/health-telemetry", name: "DGHS স্বাস্থ্য বুলেটিন ও হাসপাতাল API", sources: "dghs.gov.bd + MIS Health", pages: "/health_info, /blood, /ambulance" },
               { key: "apiShohozBuses", ep: "GET /api/shohoz-buses", name: "সহজ আন্তঃজেলা বাস ও টিকিট API", sources: "shohoz.com API", pages: "/buses, /metro" },
               { key: "apiBdticketsBuses", ep: "GET /api/bdtickets-buses", name: "বিডিটিকিটস বাস রুট ও ভাড়া API", sources: "bdtickets.com API", pages: "/buses" },
               { key: "apiBdOpenData", ep: "GET /api/bd-open-data", name: "৬৪ জেলা ওপেন ডেটা ও জিও API", sources: "bdapi.vercel.app + OSM", pages: "/post-codes, /tourist-places" },

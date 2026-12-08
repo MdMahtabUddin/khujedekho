@@ -274,7 +274,7 @@ const jsonLdWebSite = {
         { "@type": "SiteNavigationElement", position: 4, name: "মেট্রোরেল MRT-6 সময়সূচি", url: "https://khujedekho.xyz/metro" },
         { "@type": "SiteNavigationElement", position: 5, name: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল", url: "https://khujedekho.xyz/trains" },
         { "@type": "SiteNavigationElement", position: 6, name: "সদরঘাট লঞ্চ ও নৌপরিবহন", url: "https://khujedekho.xyz/launches" },
-        { "@type": "SiteNavigationElement", position: 7, name: "জরুরি হাসপাতাল ও আইসিইউ", url: "https://khujedekho.xyz/hospitals" },
+        { "@type": "SiteNavigationElement", position: 7, name: "জরুরি হাসপাতাল ও আইসিইউ", url: "https://khujedekho.xyz/health_info" },
         { "@type": "SiteNavigationElement", position: 8, name: "ব্লাড ব্যাংক ও রক্তদাতা", url: "https://khujedekho.xyz/blood" },
         { "@type": "SiteNavigationElement", position: 9, name: "বিদ্যুৎ ও লাইভ লোডশেডিং", url: "https://khujedekho.xyz/electricity" },
         { "@type": "SiteNavigationElement", position: 10, name: "আজকের কাঁচাবাজার দরদাম", url: "https://khujedekho.xyz/bajaar" },

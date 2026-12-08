@@ -77,7 +77,7 @@ export default function EmergencyHelplinePage() {
 
         <div className="flex items-center gap-2 text-xs">
           <Link
-            href="/hospitals"
+            href="/health_info"
             className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-zinc-700 dark:text-zinc-300 font-semibold transition-colors"
           >
             <Hospital className="h-3.5 w-3.5 text-rose-500" />

@@ -11,6 +11,17 @@ export const metadata: Metadata = {
     "ব্লাড ব্যাংক বাংলাদেশ",
     "মেডিকেল টেস্ট ফি",
     "স্বাস্থ্য বাতায়ন ১৬২৬৩",
+    // Folded in from the former /hospitals page (merged into this hub)
+    "জরুরি হাসপাতাল ঢাকা",
+    "Dhaka emergency hospital list",
+    "ঢাকা মেডিকেল কলেজ হাসপাতাল ফোন নম্বর",
+    "আইসিইউ বেড হেল্পলাইন ঢাকা",
+    "ICU bed helpline bangladesh",
+    "চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল",
+    "সিলেট এম এ জি ওসমানী মেডিকেল",
+    "জাতীয় জরুরি হেল্পলাইন ৯৯৯",
+    "সরকারি হাসপাতাল তালিকা",
+    "dhaka 24/7 hospital emergency number",
   ],
   alternates: {
     canonical: "https://khujedekho.xyz/health_info",

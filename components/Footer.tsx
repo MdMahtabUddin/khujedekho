@@ -74,7 +74,7 @@ export function Footer() {
                 <li><Link href="/forex" className="hover:text-white transition-colors">ডলার ও রেমিট্যান্স রেট</Link></li>
                 <li><Link href="/bajaar" className="hover:text-white transition-colors">আজকের কাঁচাবাজার</Link></li>
                 <li><Link href="/tcb-trucks" className="hover:text-white transition-colors">টিসিবি ট্রাক সেল</Link></li>
-                <li><Link href="/hospitals" className="hover:text-white transition-colors">সরকারি হাসপাতাল ও ICU</Link></li>
+                <li><Link href="/health_info" className="hover:text-white transition-colors">সরকারি হাসপাতাল ও ICU</Link></li>
                 <li><Link href="/blood" className="hover:text-white transition-colors">ব্লাড ব্যাংক ও রক্তদাতা</Link></li>
                 <li><Link href="/market-holidays" className="hover:text-white transition-colors">মার্কেট ছুটির দিন</Link></li>
               </ul>

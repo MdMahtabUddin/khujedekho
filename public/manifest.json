@@ -50,7 +50,7 @@
       "name": "জরুরি হাসপাতাল ও আইসিইউ",
       "short_name": "হাসপাতাল",
       "description": "কাছের ২৪/৭ হাসপাতাল ও জরুরি হেল্পলাইন",
-      "url": "/hospitals",
+      "url": "/health_info",
       "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
     },
     {

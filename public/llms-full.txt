@@ -16,7 +16,7 @@
 - [Fuel and LPG](https://khujedekho.xyz/fuel-cng): Fuel, CNG and LPG prices in Bangladesh.
 - [Load shedding](https://khujedekho.xyz/electricity): Live load-shedding schedule and electricity outage tracker for Dhaka and Bangladesh.
 - [Gas and water](https://khujedekho.xyz/gas-water): Dhaka WASA water supply and Titas gas live portal.
-- [Hospitals](https://khujedekho.xyz/hospitals): Hospital directory and emergency health services in Bangladesh.
+- [Hospitals](https://khujedekho.xyz/health_info): Hospital directory and emergency health services in Bangladesh.
 - [Ambulance](https://khujedekho.xyz/ambulance): Ambulance services and contact numbers.
 - [Blood](https://khujedekho.xyz/blood): Blood donor search by blood group and district, donor registration, emergency blood requests, blood group compatibility chart and verified blood bank hotlines.
 - [Bazaar prices](https://khujedekho.xyz/bajaar): Daily kitchen market (bazaar) prices in Bangladesh.

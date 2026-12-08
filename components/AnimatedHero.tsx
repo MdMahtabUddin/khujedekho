@@ -219,7 +219,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
     {
       nameBn: "হাসপাতাল",
       nameEn: "Hospitals",
-      href: "/hospitals",
+      href: "/health_info",
       icon: Hospital,
       badgeBn: "২৪/৭ জরুরি",
       color: "bg-rose-500/15 text-rose-300 border-rose-400/30 hover:border-rose-400 hover:bg-rose-500/25",

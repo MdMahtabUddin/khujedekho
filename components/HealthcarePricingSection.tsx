@@ -412,7 +412,7 @@ export function HealthcarePricingSection() {
 
             <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-600 dark:text-zinc-400 flex items-center justify-between">
               <span>* টেস্টের মূল্য তালিকা সরকারি স্বাস্থ্য অধিদপ্তর (DGHS) ও হাসপাতালসমূহের অফিশিয়াল রেটচার্ট অনুযায়ী সংকলিত।</span>
-              <Link href="/hospitals" className="font-bold text-rose-600 hover:underline shrink-0">
+              <Link href="/health_info" className="font-bold text-rose-600 hover:underline shrink-0">
                 হাসপাতাল ডিরেক্টরি ➔
               </Link>
             </div>

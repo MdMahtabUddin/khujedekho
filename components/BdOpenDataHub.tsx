@@ -242,7 +242,7 @@ export default function BdOpenDataHub() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link href="/hospitals" className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-black">
+                  <Link href="/health_info" className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 text-xs font-black">
                     <Hospital className="h-3.5 w-3.5" />
                     <span>সকল সরকারি হাসপাতাল দেখুন</span>
                   </Link>

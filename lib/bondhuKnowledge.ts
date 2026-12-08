@@ -273,7 +273,7 @@ export const KNOWLEDGE_INTENTS: KnowledgeIntent[] = [
     getResponse: () => ({
       answer: "জরুরি চিকিৎসার জন্য সরকারি-বেসরকারি হাসপাতালের হটলাইন, ২৪ ঘণ্টা ব্লাড ব্যাংকের ফোন নম্বর ও অবিলম্বে অ্যাম্বুলেন্স ডাকার সরাসরি ড্রাইভারদের যোগাযোগের তালিকা রয়েছে।",
       links: [
-        { label: "জরুরি হাসপাতাল ও আইসিইউ ডিরেক্টরি", href: "/hospitals", icon: "🏥" },
+        { label: "জরুরি হাসপাতাল ও আইসিইউ ডিরেক্টরি", href: "/health_info", icon: "🏥" },
         { label: "ব্লাড ব্যাংক ও ডোনার হেল্পলাইন", href: "/blood", icon: "🩸" },
         { label: "জরুরি অ্যাম্বুলেন্স কল তালিকা", href: "/ambulance", icon: "🚑" },
       ],
@@ -538,7 +538,7 @@ export const KNOWLEDGE_INTENTS: KnowledgeIntent[] = [
         { label: "💼 সরকারি চাকরির মেগা সার্কুলার", href: "/gov-services-jobs", icon: "💼" },
         { label: "🚇 মেট্রোরেল সময়সূচী ও ভাড়া", href: "/metro", icon: "🚇" },
         { label: "🛂 ই-পাসপোর্ট ফি ও ক্যালকুলেটর", href: "/gov-services-passport", icon: "🛂" },
-        { label: "🏥 জরুরি রক্ত ও হাসপাতাল", href: "/hospitals", icon: "🏥" },
+        { label: "🏥 জরুরি রক্ত ও হাসপাতাল", href: "/health_info", icon: "🏥" },
       ],
       suggestions: [
         "আজকের কাঁচাবাজার দর",
@@ -596,7 +596,7 @@ export function queryBondhu(rawQuery: string): BondhuResponse {
       { label: "সরকারি ও নাগরিক সেবা পোর্টাল", href: "/gov_services", icon: "🏛️" },
       { label: "লাইভ কাঁচাবাজার দর", href: "/bajaar", icon: "🛒" },
       { label: "ঢাকা মেট্রোরেল ও বাস রুট", href: "/metro", icon: "🚇" },
-      { label: "জরুরি হাসপাতাল ও হেল্পলাইন", href: "/hospitals", icon: "🏥" },
+      { label: "জরুরি হাসপাতাল ও হেল্পলাইন", href: "/health_info", icon: "🏥" },
     ],
     suggestions: [
       "সরকারি চাকরির সার্কুলার",

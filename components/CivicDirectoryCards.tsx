@@ -163,7 +163,7 @@ export function CivicDirectoryCards() {
       tagEn: "24/7 Emergency Care",
       descBn: "ঢাকা ও সারাদেশের সরকারি-বেসরকারি বিশেষায়িত হাসপাতালের জরুরি ওপিডি, আইসিইউ বেড এবং দ্রুত অ্যাম্বুলেন্স কল।",
       descEn: "Specialized hospital OPD hours, real-time emergency ICU bed availability & fast ambulance dispatch.",
-      href: "/hospitals",
+      href: "/health_info",
       badgeColor: "bg-rose-500/10 text-rose-700 border-rose-300/60 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
       accentBg: "from-rose-500/10 to-red-500/5",
       borderHover: "hover:border-rose-400 dark:hover:border-rose-600",
