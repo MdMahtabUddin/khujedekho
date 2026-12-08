@@ -593,7 +593,7 @@ export function queryBondhu(rawQuery: string): BondhuResponse {
   return {
     answer: `আপনার প্রশ্নটির বিষয়ে আমাকে জানানোর জন্য ধন্যবাদ! "${rawQuery}" সম্পর্কিত সঠিক তথ্য ও সেবা পেতে নিচের জনপ্রিয় বিভাগগুলোতে একবার দেখে নিতে পারেন:`,
     links: [
-      { label: "সরকারি ও নাগরিক সেবা পোর্টাল", href: "/gov-services", icon: "🏛️" },
+      { label: "সরকারি ও নাগরিক সেবা পোর্টাল", href: "/gov_services", icon: "🏛️" },
       { label: "লাইভ কাঁচাবাজার দর", href: "/bajaar", icon: "🛒" },
       { label: "ঢাকা মেট্রোরেল ও বাস রুট", href: "/metro", icon: "🚇" },
       { label: "জরুরি হাসপাতাল ও হেল্পলাইন", href: "/hospitals", icon: "🏥" },

@@ -504,13 +504,13 @@ export default function KagojpotroHub() {
               </span>
             </div>
 
-            <h1 className="mt-6 max-w-3xl text-3xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-5xl sm:leading-[1.15]">
+            <h2 className="mt-6 max-w-3xl text-3xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-5xl sm:leading-[1.15]">
               দালাল ছাড়াই নিজের{" "}
               <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent dark:from-emerald-400 dark:to-teal-400">
                 কাগজপত্র
               </span>{" "}
               নিজে করুন
-            </h1>
+            </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 sm:text-base">
               পাসপোর্ট, জাতীয় পরিচয়পত্র (NID), জন্ম নিবন্ধন আর ড্রাইভিং লাইসেন্স — কোন সেবায়
               ঠিক কোন কাগজ লাগবে, সরকারি ফি কত, আর ধাপে ধাপে কীভাবে করবেন, সব এক জায়গায়।

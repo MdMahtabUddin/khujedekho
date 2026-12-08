@@ -18,11 +18,12 @@
 - [Gas and water](https://khujedekho.xyz/gas-water): Dhaka WASA water supply and Titas gas live portal.
 - [Hospitals](https://khujedekho.xyz/hospitals): Hospital directory and emergency health services in Bangladesh.
 - [Ambulance](https://khujedekho.xyz/ambulance): Ambulance services and contact numbers.
-- [Blood](https://khujedekho.xyz/blood): Blood donor and blood bank information.
+- [Blood](https://khujedekho.xyz/blood): Blood donor search by blood group and district, donor registration, emergency blood requests, blood group compatibility chart and verified blood bank hotlines.
 - [Bazaar prices](https://khujedekho.xyz/bajaar): Daily kitchen market (bazaar) prices in Bangladesh.
 - [Weather and AQI](https://khujedekho.xyz/weather-aqi): Weather forecast and air quality index for Bangladesh cities.
 - [Prayer times](https://khujedekho.xyz/prayer-times): Daily prayer (namaz) times for Bangladesh.
-- [Government services and jobs](https://khujedekho.xyz/gov-services-jobs): Government job circulars and citizen services (NID, passport, BRTA, land, tax and more).
+- [Government services — Kagojpotro](https://khujedekho.xyz/gov_services): Citizen services and document (Kagojpotro) hub — passport, NID, birth registration, driving licence, land, tax: required documents, government fees and step-by-step guidance.
+- [Government jobs](https://khujedekho.xyz/gov-services-jobs): Government job circulars, BCS and bank recruitment.
 - [Public holidays](https://khujedekho.xyz/holidays): Bangladesh government holiday calendar.
 - [Post codes](https://khujedekho.xyz/post-codes): Bangladesh post code directory.
 - [TCB truck sale](https://khujedekho.xyz/tcb-trucks): TCB truck sale locations and subsidised goods.
