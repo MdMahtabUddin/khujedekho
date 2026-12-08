@@ -2,7 +2,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { useUserLocation } from "@/components/LocationContext";
@@ -136,7 +135,7 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
     banglaAddress: "মিরপুর রোড, নিউ মার্কেট, ঢাকা-১২০৫",
     latitude: 23.7335,
     longitude: 90.3845,
-    phone: "+880 2-9661234",
+    phone: "",
     verified: true,
     ownerVerified: false,
     confidenceScore: "HIGH",
@@ -276,7 +275,7 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
     banglaAddress: "সিদ্দিক বাজার, ফুলবাড়িয়া, ঢাকা-১০০০",
     latitude: 23.722,
     longitude: 90.4085,
-    phone: "01730-336699",
+    phone: "",
     verified: true,
     ownerVerified: false,
     confidenceScore: "HIGH",
@@ -296,7 +295,7 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
     banglaAddress: "নাজিরাবাজার, বংশাল, পুরান ঢাকা",
     latitude: 23.7188,
     longitude: 90.4035,
-    phone: "01711-223344",
+    phone: "",
     verified: true,
     ownerVerified: false,
     confidenceScore: "HIGH",
@@ -316,7 +315,7 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
     banglaAddress: "চানখারপুল মোড়, ঢাকা-১০০০",
     latitude: 23.7251,
     longitude: 90.4002,
-    phone: "01722-556677",
+    phone: "",
     verified: true,
     ownerVerified: false,
     confidenceScore: "HIGH",
@@ -356,7 +355,7 @@ const POPULAR_FALLBACK_LISTINGS: any[] = [
     banglaAddress: "রোড ৮/এ, ধানমন্ডি, ঢাকা-১২০৯",
     latitude: 23.7485,
     longitude: 90.377,
-    phone: "+880 2-9665544",
+    phone: "",
     verified: true,
     ownerVerified: false,
     confidenceScore: "HIGH",
@@ -701,7 +700,6 @@ export default function HomePage() {
   const { isSectionEnabled, settings } = useSectionSettings();
   const { lang, t } = useLanguage();
   const { userLocation, locationName, detectLocation, detecting } = useUserLocation();
-  const router = useRouter();
 
   const [selectedDivision, setSelectedDivision] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
@@ -711,7 +709,7 @@ export default function HomePage() {
   const [visibleCount, setVisibleCount] = useState<number>(12);
   const [businesses, setBusinesses] = useState<any[]>(POPULAR_FALLBACK_LISTINGS);
   type HomeMainTab = "transit" | "prayer" | "markets" | "health" | "directory" | "bajaar" | "jobs";
-  const [activeHomeTab, setActiveHomeTab] = useState<HomeMainTab>("transit");
+  const [activeHomeTab, setActiveHomeTab] = useState<HomeMainTab | null>(null);
   const [loading, setLoading] = useState(false);
   const [isNightMode, setIsNightMode] = useState(false);
   const [stats, setStats] = useState({
@@ -844,8 +842,8 @@ export default function HomePage() {
   const availableHomeTabs = ALL_HOME_TABS.filter((t) => isSectionEnabled(t.key));
 
   useEffect(() => {
-    if (availableHomeTabs.length > 0 && !availableHomeTabs.some((t) => t.id === activeHomeTab)) {
-      setActiveHomeTab(availableHomeTabs[0].id as any);
+    if (activeHomeTab !== null && !availableHomeTabs.some((t) => t.id === activeHomeTab)) {
+      setActiveHomeTab(null);
     }
   }, [availableHomeTabs, activeHomeTab]);
 
@@ -1053,11 +1051,7 @@ export default function HomePage() {
                         );
                         return;
                       }
-                      if (tab.href) {
-                        router.push(tab.href);
-                        return;
-                      }
-                      setActiveHomeTab(tab.id as any);
+                      setActiveHomeTab((prev) => (prev === tab.id ? null : (tab.id as HomeMainTab)));
                     }}
                     className={`flex items-center justify-center gap-1.5 rounded-2xl px-2.5 py-2.5 text-xs font-bold transition-all cursor-pointer active:scale-95 w-full text-center border ${
                       !isTabEnabled
@@ -1120,6 +1114,15 @@ export default function HomePage() {
 
           {/* Tab Content Display Area with Clean Spacing & Animation */}
           <div className="space-y-6">
+            {/* No tab selected yet — information appears only after a tab is clicked */}
+            {activeHomeTab === null && (
+              <p className="py-2 text-center text-xs font-semibold text-zinc-400 dark:text-zinc-500 sm:text-sm">
+                {lang === "en"
+                  ? "Click any category above to view its information"
+                  : "তথ্য দেখতে উপরের যেকোনো একটি বিভাগে ক্লিক করুন"}
+              </p>
+            )}
+
             {/* Tab 1: Transit */}
             {activeHomeTab === "transit" && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-200">
