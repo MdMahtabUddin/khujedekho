@@ -52,8 +52,8 @@ const nextConfig: NextConfig = {
         destination: `/gov-services-${tab}`,
         permanent: true,
       })),
-      // Fallback redirect for bare /gov-services URL (default to jobs)
-      { source: "/gov-services", destination: "/gov-services-jobs", permanent: true },
+      // Fallback redirect for bare /gov-services URL (default to the কাগজপত্র portal landing)
+      { source: "/gov-services", destination: "/gov_services", permanent: true },
     ];
   },
   poweredByHeader: false,

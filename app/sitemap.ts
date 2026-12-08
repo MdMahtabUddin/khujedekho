@@ -173,6 +173,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     },
+    {
+      url: `${baseUrl}/gov_services`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
     ...[
       "jobs",
       "education",
