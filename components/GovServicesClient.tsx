@@ -106,7 +106,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
   const { lang } = useLanguage();
   const { isSectionEnabled } = useSectionSettings();
 
-  // Tab state (7 Live Stream Modules + 10 Dedicated Citizen Services)
+  // Tab state (3 Live Stream Modules + 9 Dedicated Citizen Services in the switcher)
   type TabKey =
     | "jobs"
     | "education"
@@ -125,7 +125,7 @@ export function GovServicesContent({ initialTab }: { initialTab?: string }) {
     | "dncrp"
     | "bmet"
     | "citizen_fees";
-  const requestedTab = (initialTab as TabKey) || "jobs";
+  const requestedTab = (initialTab as TabKey) || "prizebond";
   const [activeTab, setActiveTab] = useState<TabKey>(requestedTab);
   const [showAllServicesGrid, setShowAllServicesGrid] = useState<boolean>(false);
   const [menuFilter, setMenuFilter] = useState<"all" | "citizen" | "stream">("all");
@@ -687,32 +687,6 @@ ${gdApplicantName || "[আপনার নাম]"}
     category: "stream" | "citizen";
   }[] = [
     {
-      id: "jobs",
-      titleBn: "সরকারি চাকরি ও নিয়োগ",
-      subtitleBn: "সার্কুলার, পরীক্ষার তারিখ, প্রবেশপত্র ও ফলাফল",
-      badgeBn: "লাইভ নোটিশ",
-      icon: Briefcase,
-      activeGrad: "from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/40",
-      iconColor: "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60",
-      heroTitleBn: "সরকারি চাকরির সার্কুলার, পরীক্ষার তারিখ, প্রবেশপত্র ও নিয়োগ নোটিশ গাইড",
-      heroDescBn:
-        "বিপিএসসি (BPSC), প্রাথমিক, মাউশি ও টেলিটকের ১৮টি সরকারি পোর্টালের সকল সক্রিয় নিয়োগ বিজ্ঞপ্তি, পরীক্ষার সময়সূচি, প্রবেশপত্র ও ফলাফল লাইভ টাইমলাইন।",
-      category: "stream",
-    },
-    {
-      id: "education",
-      titleBn: "শিক্ষা বোর্ড ও ভর্তি",
-      subtitleBn: "এসএসসি, এইচএসসি ও বিশ্ববিদ্যালয় ভর্তি",
-      badgeBn: "লাইভ নোটিশ",
-      icon: GraduationCap,
-      activeGrad: "from-blue-600 via-indigo-600 to-blue-700 text-white shadow-lg shadow-blue-600/25 ring-2 ring-blue-500/40",
-      iconColor: "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60",
-      heroTitleBn: "এসএসসি-এইচএসসি বোর্ড ফলাফল, শিক্ষা মন্ত্রণালয় নোটিশ ও বিশ্ববিদ্যালয় ভর্তি গাইড",
-      heroDescBn:
-        "১১টি শিক্ষা বোর্ডের পরীক্ষা ও ফলাফলের লাইভ টাইমলাইন, খাতা পুনর্নিরীক্ষণ নিয়ম, মাউশি নোটিশ স্ট্রিম এবং পাবলিক ও গুচ্ছ বিশ্ববিদ্যালয় ভর্তি তথ্য।",
-      category: "stream",
-    },
-    {
       id: "prizebond",
       titleBn: "প্রাইজবন্ড ড্র ও চেকার",
       subtitleBn: "১০০ টাকা বন্ডের ফলাফল ও নম্বর যাচাই",
@@ -739,19 +713,6 @@ ${gdApplicantName || "[আপনার নাম]"}
       category: "stream",
     },
     {
-      id: "share_market",
-      titleBn: "ডিএসই শেয়ার বাজার লাইভ",
-      subtitleBn: "DSEX সূচক, টার্নওভার ও শীর্ষ শেয়ার",
-      badgeBn: "DSE লাইভ",
-      icon: TrendingUp,
-      activeGrad: "from-sky-600 via-cyan-600 to-blue-700 text-white shadow-lg shadow-sky-600/25 ring-2 ring-sky-500/40",
-      iconColor: "text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60",
-      heroTitleBn: "ঢাকা স্টক এক্সচেঞ্জ (DSE) ও সিএসই পুঁজিবাজার লাইভ সূচক ও লেনদেন চিত্র",
-      heroDescBn:
-        "DSEX, DSE30 ও DSES শরিয়াহ সূচকের রিয়েল-টাইম আপডেট, দৈনিক টার্নওভার এবং শীর্ষ দর বৃদ্ধি ও দর পতনের তালিকা।",
-      category: "stream",
-    },
-    {
       id: "tax_bills",
       titleBn: "আয়কর ও ইউটিলিটি বিল",
       subtitleBn: "NBR ই-রিটার্ন কর স্ল্যাব ও বিল গাইড",
@@ -762,19 +723,6 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "জাতীয় রাজস্ব বোর্ড (NBR) অনলাইন আয়কর হিসাব ও সরকারি ইউটিলিটি বিল গাইড",
       heroDescBn:
         "আপনার বার্ষিক আয় অনুযায়ী করমুক্ত সীমা ও প্রদেয় আয়কর হিসাব করুন এবং বিদ্যুৎ, গ্যাস ও ওয়াসা প্রিপেইড মিটার রিচার্জের নিয়ম জানুন।",
-      category: "stream",
-    },
-    {
-      id: "health_vaccine",
-      titleBn: "স্বাস্থ্যসেবা ও মেডিকেল খরচ নির্দেশিকা",
-      subtitleBn: "হাসপাতাল ফি, টেস্ট চার্জ, জরুরি হটলাইন ও ইপিআই টিকা",
-      badgeBn: "স্বাস্থ্য গাইড",
-      icon: HeartPulse,
-      activeGrad: "from-rose-600 via-pink-600 to-rose-700 text-white shadow-lg shadow-rose-600/25 ring-2 ring-rose-500/40",
-      iconColor: "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60",
-      heroTitleBn: "জাতীয় স্বাস্থ্যসেবা, সরকারি হাসপাতাল ফি, ডায়াগনস্টিক টেস্ট ও ইপিআই টিকাদান নির্দেশিকা",
-      heroDescBn:
-        "সরকারি হাসপাতালের ১০ টাকার ওপিডি টিকিট, বেড ও আইসিইউ চার্জ, ল্যাব টেস্টের সরকারি বনাম বেসরকারি খরচ তালিকা এবং শিশু-কিশোরী ইপিআই ভ্যাকসিনের সার্বিক তথ্য।",
       category: "stream",
     },
     // 10 DEDICATED FIRST-CLASS CITIZEN SERVICE MODULES
@@ -1125,7 +1073,7 @@ ${gdApplicantName || "[আপনার নাম]"}
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
       {/* ========================================================================= */}
-      {/* 1. TOP 16-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
+      {/* 1. TOP 12-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
       {/* ========================================================================= */}
       <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-md shadow-zinc-200/40 dark:shadow-none overflow-hidden backdrop-blur-md">
         
@@ -1170,19 +1118,19 @@ ${gdApplicantName || "[আপনার নাম]"}
               {showAllServicesGrid ? (
                 <>
                   <ChevronUp className="h-3.5 w-3.5" />
-                  <span>১৬টি সেবার গ্রিড লুকান</span>
+                  <span>১২টি সেবার গ্রিড লুকান</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>সকল ১৬টি সেবার গ্রিড দেখুন</span>
+                  <span>সকল ১২টি সেবার গ্রিড দেখুন</span>
                 </>
               )}
             </button>
           </div>
         </div>
 
-        {/* 16-SERVICE WRAPPED PILLS SELECTOR (ALL VISIBLE, 1-CLICK SWITCHER) */}
+        {/* 12-SERVICE WRAPPED PILLS SELECTOR (ALL VISIBLE, 1-CLICK SWITCHER) */}
         <div className="px-3.5 py-3 sm:px-6 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
@@ -1222,7 +1170,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
         </div>
 
-        {/* OPTIONAL EXPANDABLE FULL 16-SERVICE GRID (ONLY WHEN EXPLICITLY TOGGLED) */}
+        {/* OPTIONAL EXPANDABLE FULL 12-SERVICE GRID (ONLY WHEN EXPLICITLY TOGGLED) */}
         {showAllServicesGrid && (
           <div className="p-3.5 sm:p-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
             {/* Controls Bar: Category Segmented Switcher + Instant Search */}
@@ -1239,7 +1187,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 >
                   <span>সব সেবা</span>
                   <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                    {toBnDigit(16)}
+                    {toBnDigit(12)}
                   </span>
                 </button>
                 <button
@@ -1257,7 +1205,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </span>
                   <span>লাইভ স্ট্রিম</span>
                   <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                    {toBnDigit(7)}
+                    {toBnDigit(3)}
                   </span>
                 </button>
                 <button
