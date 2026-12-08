@@ -899,21 +899,6 @@ export function Navbar() {
             )}
           </div>
 
-          {/* 2.5 Quick Bondhu AI Assistant Button */}
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                window.dispatchEvent(new CustomEvent("open-bondhu"));
-              }
-            }}
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer shrink-0"
-            title={lang === "bn" ? "বন্ধু AI ডিজিটাল সহকারী খুলুন" : "Open Bondhu AI Assistant"}
-          >
-            <Sparkles className="h-3.5 w-3.5 shrink-0" />
-            <span>{lang === "bn" ? "বন্ধু AI" : "Bondhu AI"}</span>
-          </button>
-
           <div className="hidden sm:block h-4 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5 shrink-0" />
 
           {/* 3. Language Switcher */}
