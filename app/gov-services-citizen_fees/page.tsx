@@ -15,7 +15,7 @@ export default function GovServicesCitizenFeesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Suspense fallback={<div className="min-h-screen p-8 text-center text-xs text-zinc-500">লোড হচ্ছে...</div>}>
-        <GovServicesContent initialTab="citizen_fees" />
+        <GovServicesContent initialTab="citizen_fees" detail />
       </Suspense>
     </>
   );

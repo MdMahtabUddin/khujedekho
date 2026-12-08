@@ -102,7 +102,7 @@ import {
 } from "lucide-react";
 
 import { MedicalTestItem, MEDICAL_TEST_FEES, GOVT_HOSPITAL_BED_CHARGES, GOVT_FREE_HEALTH_BENEFITS } from "@/lib/healthHubData";
-export function GovServicesContent({ initialTab }: { initialTab?: string }) {
+export function GovServicesContent({ initialTab, detail = false }: { initialTab?: string; detail?: boolean }) {
   const { lang } = useLanguage();
   const { isSectionEnabled } = useSectionSettings();
 
@@ -1075,6 +1075,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       {/* ========================================================================= */}
       {/* 1. TOP 12-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
       {/* ========================================================================= */}
+      {!detail && (<>
       <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-md shadow-zinc-200/40 dark:shadow-none overflow-hidden backdrop-blur-md">
         
         {/* Top Header Bar: Breadcrumb + Portal Identity + Live Telemetry + View All Services Toggle */}
@@ -1391,6 +1392,20 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
         )}
       </div>
+      </>)}
+
+      {/* DETAIL MODE: slim back bar to the Kagojpotro hub (standalone module routes) */}
+      {detail && (
+        <div className="mx-auto max-w-7xl">
+          <Link
+            href="/gov_services"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 text-xs font-black text-emerald-700 dark:text-emerald-400 shadow-sm transition-all hover:bg-emerald-50 dark:hover:bg-zinc-800 hover:border-emerald-300 dark:hover:border-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+            <span>{lang === "bn" ? "কাগজপত্র হাব" : "Kagojpotro Hub"}</span>
+          </Link>
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* 2. CLEAN INTERNATIONAL EDITORIAL SERVICE HERO HEADER                      */}

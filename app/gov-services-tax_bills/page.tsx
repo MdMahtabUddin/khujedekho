@@ -15,7 +15,7 @@ export default function GovServicesTaxBillsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Suspense fallback={<div className="min-h-screen p-8 text-center text-xs text-zinc-500">লোড হচ্ছে...</div>}>
-        <GovServicesContent initialTab="tax_bills" />
+        <GovServicesContent initialTab="tax_bills" detail />
       </Suspense>
     </>
   );
