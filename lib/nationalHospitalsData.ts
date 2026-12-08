@@ -1477,63 +1477,6 @@ export const nationalSpecializedHospitals: PublicHospital[] = [
   // ADDITIONAL TERTIARY & EMERGENCY HOSPITALS - DHAKA, CHATTOGRAM & SYLHET
   // =========================================================================
   {
-    id: "mugda-medical",
-    name: "Mugda Medical College & Hospital",
-    nameBn: "মুগদা মেডিকেল কলেজ ও ৫০০ শয্যা হাসপাতাল",
-    shortCode: "MuMCH",
-    divisionId: "dhaka",
-    divisionBn: "ঢাকা বিভাগ",
-    districtBn: "ঢাকা",
-    districtEn: "Dhaka",
-    specialtyBn: "দক্ষিণ ও পূর্ব ঢাকার প্রধান টারশিয়ারি ৫০০ শয্যা রেফারেল হাসপাতাল",
-    locationBn: "মুগদা স্টেডিয়াম সংলগ্ন, ঢাকা-১২১৪",
-    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM",
-    opdTicketFee: 10,
-    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি ও ডেঙ্গু ট্রমা সেন্টার",
-    emergencyPhone: "02-7278235",
-    generalHotline: "02-7278236",
-    bloodBankPhone: "02-7278235",
-    fireServicePhone: "02-223355555",
-    civilSurgeonPhone: "02-9556100",
-    keyServicesBn: [
-      "৫০ শয্যা আইসিইউ ও আধুনিক এইচডিইউ",
-      "ডেঙ্গু, সংক্রামক রোগ ও ক্রিটিক্যাল কেয়ার ইউনিট",
-      "সরাসরি ডিজিটাল এক্স-রে, সিটি স্ক্যান ও সেন্ট্রাল ল্যাব",
-      "সরকারি ব্লাড ব্যাংক ও ফ্রি জরুরি ওষুধ"
-    ],
-    directionsBn: "কমলাপুর রেল স্টেশন বা মানিকনগর বিশ্বরোড থেকে রিকশায় ৫ মিনিট।",
-    googleMapsUrl: "https://maps.google.com/?q=23.7297,90.4326"
-  },
-  {
-    id: "kurmitola-general",
-    name: "Kurmitola General Hospital",
-    nameBn: "কুর্মিটোলা জেনারেল হাসপাতাল",
-    shortCode: "KGH",
-    divisionId: "dhaka",
-    divisionBn: "ঢাকা বিভাগ",
-    districtBn: "ঢাকা",
-    districtEn: "Dhaka",
-    specialtyBn: "উত্তর ঢাকা ও বিমানবন্দর সংলগ্ন ৫০০ শয্যা আধুনিক টারশিয়ারি হাসপাতাল",
-    locationBn: "বিমানবন্দর রোড, খিলক্ষেত / কুর্মিটোলা, ঢাকা-১২০৬",
-    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM",
-    opdTicketFee: 10,
-    emergencyOpenBn: "২৪ ঘণ্টা জরুরি ও ট্রমা সেন্টার চালু",
-    emergencyPhone: "02-55067200",
-    generalHotline: "02-55067201",
-    bloodBankPhone: "02-55067200",
-    policePhone: "01320-004800",
-    fireServicePhone: "02-55067209",
-    civilSurgeonPhone: "02-9556100",
-    keyServicesBn: [
-      "হাইওয়ে এক্সিডেন্ট ইমার্জেন্সি ট্রমা কেয়ার",
-      "আইসিইউ, সিসিইউ ও ডায়ালিসিস সুবিধা",
-      "আধুনিক অপারেশন থিয়েটার ও ল্যাবরেটরি",
-      "২৪ ঘণ্টা ফার্মেসি ও অ্যান্টিভেনম ইউনিট"
-    ],
-    directionsBn: "বিমানবন্দর মহাসড়কে র্যাডিসন হোটেলের ঠিক উল্টো পাশে। খিলক্ষেত ফুটওভার ব্রিজ সংলগ্ন।",
-    googleMapsUrl: "https://maps.google.com/?q=23.8189,90.4078"
-  },
-  {
     id: "ssmc-mitford",
     name: "Sir Salimullah Medical College & Mitford Hospital",
     nameBn: "স্যার সলিমুল্লাহ মেডিকেল কলেজ ও মিটফোর্ড হাসপাতাল",
@@ -1589,34 +1532,6 @@ export const nationalSpecializedHospitals: PublicHospital[] = [
     ],
     directionsBn: "উত্তরা আজমপুর বাসস্ট্যান্ড বা হাউস বিল্ডিং থেকে সেক্টর ৬ এর দিকে রিকশায় ৫ মিনিট।",
     googleMapsUrl: "https://maps.google.com/?q=23.8645,90.3985"
-  },
-  {
-    id: "nicrh-cancer",
-    name: "National Institute of Cancer Research & Hospital",
-    nameBn: "জাতীয় ক্যান্সার গবেষণা ইনস্টিটিউট ও হাসপাতাল",
-    shortCode: "NICRH",
-    divisionId: "dhaka",
-    divisionBn: "ঢাকা বিভাগ",
-    districtBn: "ঢাকা",
-    districtEn: "Dhaka",
-    specialtyBn: "বাংলাদেশের ক্যান্সার চিকিৎসা, কেমোথেরাপি ও রেডিওথেরাপির প্রধান জাতীয় রেফারেল প্রতিষ্ঠান",
-    locationBn: "টিবি গেট, মহাখালী, ঢাকা-১২১২",
-    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM",
-    opdTicketFee: 10,
-    emergencyOpenBn: "জরুরি ক্যান্সার কমপ্লিকেশন কেয়ার ২৪ ঘণ্টা খোলা",
-    emergencyPhone: "02-9880078",
-    generalHotline: "02-9880079",
-    bloodBankPhone: "02-9880078",
-    policePhone: "01320-005200",
-    civilSurgeonPhone: "02-9556100",
-    keyServicesBn: [
-      "আধুনিক লিনিয়ার এক্সিলারেটর রেডিওথেরাপি",
-      "ডে-কেয়ার কেমোথেরাপি ও অনকো-সার্জারি",
-      "হিস্টোপ্যাথোলজি ও মলিকুলার ক্যান্সার ল্যাব",
-      "প্যালিয়েটিভ কেয়ার ও পেইন ম্যানেজমেন্ট"
-    ],
-    directionsBn: "মহাখালী বাস টার্মিনাল বা কলেরা হাসপাতালের কাছাকাছি টিবি গেট দিয়ে সোজা ভেতরে।",
-    googleMapsUrl: "https://maps.google.com/?q=23.7778,90.4089"
   },
   {
     id: "ctg-general-hospital",
