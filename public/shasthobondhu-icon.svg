@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="স্বাস্থ্যবন্ধু • ShasthoBondhu লোগো">
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="#E11D48"/>
+  <path d="M 512 792 C 378 690 232 582 232 446 C 232 352 300 286 386 286 C 446 286 496 322 512 378 C 528 322 578 286 638 286 C 724 286 792 352 792 446 C 792 582 646 690 512 792 Z" fill="#FFFFFF"/>
+  <polyline points="308,516 428,516 472,424 548,612 592,516 716,516" fill="none" stroke="#E11D48" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

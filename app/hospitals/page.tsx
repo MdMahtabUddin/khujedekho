@@ -4,6 +4,7 @@
 
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useLanguage } from "@/components/LanguageContext";
 import DghsSystemsPanel from "@/components/DghsSystemsPanel";
 import {
@@ -11,28 +12,21 @@ import {
   DHAKA_DISTRICTS,
   CHATTOGRAM_DISTRICTS,
   SYLHET_DISTRICTS,
-  PublicHospital,
 } from "@/lib/nationalHospitalsData";
 import {
   Hospital,
-  Heart,
   Clock,
   Phone,
   ArrowLeft,
   Search,
   MapPin,
   ShieldAlert,
-  Activity,
   CheckCircle,
-  ExternalLink,
   Droplet,
   Flame,
   Siren,
-  Building,
   Navigation,
-  Compass,
   PhoneCall,
-  ChevronRight,
   ShieldCheck,
 } from "lucide-react";
 
@@ -148,7 +142,7 @@ export default function SpecializedHospitalsPage() {
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pb-16 space-y-6 font-sans">
       {/* Clean Medical-Grade Header */}
       <header className="border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/"
@@ -164,13 +158,33 @@ export default function SpecializedHospitalsPage() {
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center gap-3.5">
+            <Image
+              src="/shasthobondhu-icon.svg"
+              alt="স্বাস্থ্যবন্ধু • ShasthoBondhu লোগো"
+              width={1024}
+              height={1024}
+              preload
+              className="h-14 w-14 shrink-0"
+            />
+            <div>
+              <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
+                স্বাস্থ্যবন্ধু <span className="text-rose-500">•</span>{" "}
+                <span className="text-rose-600 dark:text-rose-400">ShasthoBondhu</span>
+              </p>
+              <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                KhujeDekho-এর স্বাস্থ্য সাব-ব্র্যান্ড
+              </p>
+            </div>
+          </div>
+
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex items-start gap-3.5 max-w-3xl">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-600 text-white shadow-sm">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-600 text-white shadow-sm ring-1 ring-rose-700/30">
                 <Hospital className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                <h1 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-black tracking-tight leading-tight text-zinc-900 dark:text-zinc-100">
                   জেলা সদর হাসপাতাল, মেডিকেল কলেজ ও ওপিডি গাইড
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
@@ -183,7 +197,7 @@ export default function SpecializedHospitalsPage() {
             <div className="flex items-center gap-2 flex-wrap shrink-0">
               <a
                 href="tel:16263"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs active:scale-95 transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm active:scale-95 transition-all"
                 title="স্বাস্থ্য বাতায়ন ১৬২৬৩ - ফ্রি ডাক্তার পরামর্শ"
               >
                 <PhoneCall className="h-3.5 w-3.5" />
@@ -191,7 +205,7 @@ export default function SpecializedHospitalsPage() {
               </a>
               <a
                 href="tel:999"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs active:scale-95 transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm active:scale-95 transition-all"
                 title="জাতীয় জরুরি সেবা ৯৯৯"
               >
                 <Siren className="h-3.5 w-3.5" />
@@ -199,21 +213,27 @@ export default function SpecializedHospitalsPage() {
               </a>
               <Link
                 href="/ambulance"
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm hover:border-rose-300 dark:hover:border-rose-800 hover:text-rose-700 dark:hover:text-rose-300 font-bold text-xs transition-colors"
               >
                 <span>অ্যাম্বুলেন্স</span>
               </Link>
               <Link
                 href="/blood"
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm hover:border-rose-300 dark:hover:border-rose-800 hover:text-rose-700 dark:hover:text-rose-300 font-bold text-xs transition-colors"
               >
                 <span>ব্লাড ব্যাংক</span>
+              </Link>
+              <Link
+                href="/health_info"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm hover:border-rose-300 dark:hover:border-rose-800 hover:text-rose-700 dark:hover:text-rose-300 font-bold text-xs transition-colors"
+              >
+                <span>{lang === "bn" ? "স্বাস্থ্য তথ্য হাব" : "Health Info Hub"}</span>
               </Link>
             </div>
           </div>
 
           {/* Integrated Live OPD Counter Bar */}
-          <div className="rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/25 px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 shrink-0" />
               <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
@@ -238,7 +258,7 @@ export default function SpecializedHospitalsPage() {
       {/* ========================================================================= */}
       <div className="mx-auto max-w-7xl space-y-4">
         {/* Division Selector Tabs */}
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-2 sm:p-3 shadow-xs">
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-2.5 sm:p-3 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             <span className="text-xs font-black text-zinc-500 uppercase tracking-wider px-2 shrink-0">
               বিভাগ বাছাই:
@@ -248,7 +268,7 @@ export default function SpecializedHospitalsPage() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedDivision === "all"
                   ? "bg-rose-600 text-white shadow-sm"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
               }`}
             >
               সব বিভাগ (৬৪ জেলা)
@@ -258,7 +278,7 @@ export default function SpecializedHospitalsPage() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
                 selectedDivision === "dhaka"
                   ? "bg-rose-600 text-white shadow-sm"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
               }`}
             >
               <span>🏛️ ঢাকা বিভাগ</span>
@@ -269,7 +289,7 @@ export default function SpecializedHospitalsPage() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
                 selectedDivision === "chattogram"
                   ? "bg-rose-600 text-white shadow-sm"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
               }`}
             >
               <span>🌊 চট্টগ্রাম বিভাগ</span>
@@ -280,7 +300,7 @@ export default function SpecializedHospitalsPage() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
                 selectedDivision === "sylhet"
                   ? "bg-rose-600 text-white shadow-sm"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
               }`}
             >
               <span>🍃 সিলেট বিভাগ</span>
@@ -290,7 +310,7 @@ export default function SpecializedHospitalsPage() {
         </div>
 
         {/* District Filter Pills */}
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3 shadow-xs">
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-4 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-black text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-rose-600" />
@@ -310,7 +330,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedDistrict("all")}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                 selectedDistrict === "all"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
               }`}
             >
@@ -322,8 +342,8 @@ export default function SpecializedHospitalsPage() {
                 onClick={() => setSelectedDistrict(dist)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                   selectedDistrict === dist
-                    ? "bg-rose-600 text-white shadow-xs scale-105"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-600"
+                    ? "bg-rose-600 text-white shadow-sm"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-600 dark:hover:text-rose-400"
                 }`}
               >
                 {dist}
@@ -335,13 +355,13 @@ export default function SpecializedHospitalsPage() {
         {/* Search & Specialty Filter */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="relative w-full sm:w-96">
-            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-zinc-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="জেলা বা হাসপাতালের নাম দিয়ে খুঁজুন (যেমন: কুমিল্লা, চমেক, তাজউদ্দীন)..."
-              className="w-full rounded-2xl border border-zinc-200 bg-white py-2 pl-10 pr-4 text-xs font-medium focus:border-rose-500 focus:outline-hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 shadow-xs"
+              className="w-full rounded-full border border-zinc-200 bg-white py-2.5 pl-11 pr-4 text-xs font-medium shadow-sm transition-shadow focus:border-rose-500 focus:outline-none focus:ring-4 focus:ring-rose-500/15 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             />
           </div>
 
@@ -350,7 +370,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("all")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "all"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -360,7 +380,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("cardiac")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "cardiac"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -370,7 +390,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("burn")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "burn"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -380,7 +400,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("ortho")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "ortho"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -390,7 +410,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("kidney")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "kidney"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -400,7 +420,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("eye")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "eye"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -410,7 +430,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("neuro")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "neuro"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -420,7 +440,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("child")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "child"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -430,7 +450,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("cancer")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "cancer"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -440,7 +460,7 @@ export default function SpecializedHospitalsPage() {
               onClick={() => setSelectedSpecialty("chest")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 selectedSpecialty === "chest"
-                  ? "bg-rose-700 text-white shadow-xs"
+                  ? "bg-rose-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
@@ -451,7 +471,7 @@ export default function SpecializedHospitalsPage() {
 
         {/* Selected District Emergency Quick Lifeline Bar */}
         {activeDistrictHospital && (
-          <div className="rounded-2xl border-2 border-rose-300 bg-rose-50/70 p-4 dark:border-rose-900 dark:bg-rose-950/40 shadow-sm animate-in fade-in">
+          <div className="rounded-3xl border border-rose-200 bg-rose-50/70 p-5 dark:border-rose-900/60 dark:bg-rose-950/40 shadow-sm ring-1 ring-rose-600/10 animate-in fade-in">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-black text-rose-800 dark:text-rose-300 uppercase tracking-wide">
@@ -466,7 +486,7 @@ export default function SpecializedHospitalsPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={`tel:${activeDistrictHospital.emergencyPhone}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 text-white px-3 py-1.5 text-xs font-bold hover:bg-rose-700 shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 text-white px-3 py-1.5 text-xs font-bold hover:bg-rose-700 shadow-sm"
                 >
                   <PhoneCall className="h-3.5 w-3.5" />
                   <span>হাসপাতাল ইমার্জেন্সি: {activeDistrictHospital.emergencyPhone}</span>
@@ -474,7 +494,7 @@ export default function SpecializedHospitalsPage() {
                 {activeDistrictHospital.policePhone && (
                   <a
                     href={`tel:${activeDistrictHospital.policePhone}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 text-white px-3 py-1.5 text-xs font-bold hover:bg-blue-700 shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 text-white px-3 py-1.5 text-xs font-bold hover:bg-blue-700 shadow-sm"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>পুলিশ: {activeDistrictHospital.policePhone}</span>
@@ -483,7 +503,7 @@ export default function SpecializedHospitalsPage() {
                 {activeDistrictHospital.fireServicePhone && (
                   <a
                     href={`tel:${activeDistrictHospital.fireServicePhone}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 text-white px-3 py-1.5 text-xs font-bold hover:bg-amber-700 shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 text-white px-3 py-1.5 text-xs font-bold hover:bg-amber-700 shadow-sm"
                   >
                     <Flame className="h-3.5 w-3.5" />
                     <span>ফায়ার স্টেশন: {activeDistrictHospital.fireServicePhone}</span>
@@ -491,7 +511,7 @@ export default function SpecializedHospitalsPage() {
                 )}
                 <a
                   href="tel:999"
-                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-3 py-1.5 text-xs font-black hover:opacity-90 shadow-xs"
+                  className="inline-flex items-center gap-1 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-3 py-1.5 text-xs font-black hover:opacity-90 shadow-sm"
                 >
                   <span>জরুরি ৯৯৯</span>
                 </a>
@@ -511,20 +531,20 @@ export default function SpecializedHospitalsPage() {
           {filteredHospitals.map((hospital) => (
             <div
               key={hospital.id}
-              className="rounded-3xl border border-zinc-200/90 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-xs flex flex-col justify-between space-y-4 hover:border-rose-300 dark:hover:border-rose-900 transition-colors relative overflow-hidden"
+              className="rounded-3xl border border-zinc-200/80 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5 flex flex-col justify-between space-y-4 hover:border-rose-300 dark:hover:border-rose-900 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
             >
               <div className="space-y-3">
                 {/* Header with Division & District Badges */}
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="rounded-lg bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-2.5 py-0.5 text-[11px] font-black text-rose-800 dark:text-rose-300">
+                      <span className="rounded-lg bg-rose-50 dark:bg-rose-950/60 px-2.5 py-0.5 text-[11px] font-black text-rose-800 dark:text-rose-300">
                         {hospital.shortCode}
                       </span>
-                      <span className="rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-2 py-0.5 text-[10px] font-bold text-zinc-700 dark:text-zinc-300">
+                      <span className="rounded-lg bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold text-zinc-700 dark:text-zinc-300">
                         {hospital.divisionBn}
                       </span>
-                      <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                      <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         জেলা: {hospital.districtBn}
                       </span>
                     </div>
@@ -537,7 +557,7 @@ export default function SpecializedHospitalsPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800 px-3 py-1.5 text-center shrink-0 border border-zinc-200 dark:border-zinc-700 shadow-2xs">
+                  <div className="rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 px-3.5 py-2 text-center shrink-0 ring-1 ring-rose-100 dark:ring-rose-900/50 shadow-sm">
                     <span className="text-[10px] text-zinc-500 font-bold block">ওপিডি টিকিট</span>
                     <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">
                       ৳ {hospital.opdTicketFee}
@@ -562,7 +582,7 @@ export default function SpecializedHospitalsPage() {
                 </div>
 
                 {/* District Emergency Hotlines Row */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-zinc-50 dark:bg-zinc-850 p-2.5 rounded-2xl border border-zinc-100 dark:border-zinc-800 text-[11px]">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-zinc-50 dark:bg-zinc-800/60 p-3 rounded-2xl ring-1 ring-zinc-950/5 dark:ring-white/5 text-[11px]">
                   <div>
                     <span className="text-zinc-400 block text-[9px] font-bold">🚨 পুলিশ কন্ট্রোল</span>
                     <a href={`tel:${hospital.policePhone}`} className="font-bold text-blue-600 dark:text-blue-400 hover:underline">
@@ -610,7 +630,7 @@ export default function SpecializedHospitalsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={`tel:${hospital.emergencyPhone}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 text-white px-3.5 py-2 text-xs font-black hover:bg-rose-700 active:scale-95 transition-all shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 text-white px-3.5 py-2 text-xs font-black hover:bg-rose-700 active:scale-95 transition-all shadow-sm"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     <span>জরুরি কল: {hospital.emergencyPhone}</span>

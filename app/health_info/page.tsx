@@ -5,8 +5,8 @@ import { ArrowLeft } from "lucide-react";
 
 export default function HealthInfoPage() {
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-8 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="mx-auto max-w-7xl space-y-5">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-10 px-4 sm:px-6 lg:px-8 font-sans">
+      <div className="mx-auto max-w-7xl space-y-6">
         <div>
           <Link
             href="/"
@@ -16,7 +16,7 @@ export default function HealthInfoPage() {
             <span>মূল পাতায় ফিরুন</span>
           </Link>
         </div>
-        <UnifiedHealthHub headingAs="h1" />
+        <UnifiedHealthHub headingAs="h1" brandLockup />
       </div>
     </div>
   );

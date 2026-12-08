@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { VACCINATION_SCHEDULE } from "@/lib/citizenGovPulseData";
 import {
   MEDICAL_TEST_FEES,
@@ -30,8 +31,10 @@ type HealthHubTab = "dghs" | "hospitals" | "ambulance" | "tests" | "beds" | "vac
 
 export default function UnifiedHealthHub({
   headingAs = "h2",
+  brandLockup = false,
 }: {
   headingAs?: "h1" | "h2";
+  brandLockup?: boolean;
 }) {
   const HeadingTag = headingAs;
   const [activeTab, setActiveTab] = useState<HealthHubTab>("dghs");
@@ -93,10 +96,31 @@ export default function UnifiedHealthHub({
   ];
 
   return (
-    <section className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
+    <section className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5 overflow-hidden">
       {/* Clean Minimalist Header */}
-      <div className="px-6 py-6 sm:px-8 border-b border-zinc-100 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div className="px-6 py-7 sm:px-8 border-b border-zinc-100 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1.5">
+          {brandLockup && (
+            <div className="flex flex-wrap items-center gap-3.5 pb-3 mb-1 border-b border-zinc-100 dark:border-zinc-800">
+              <Image
+                src="/shasthobondhu-icon.svg"
+                alt="স্বাস্থ্যবন্ধু • ShasthoBondhu লোগো"
+                width={1024}
+                height={1024}
+                preload
+                className="h-14 w-14 shrink-0"
+              />
+              <div>
+                <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
+                  স্বাস্থ্যবন্ধু <span className="text-rose-500">•</span>{" "}
+                  <span className="text-rose-600 dark:text-rose-400">ShasthoBondhu</span>
+                </p>
+                <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                  KhujeDekho-এর স্বাস্থ্য সাব-ব্র্যান্ড
+                </p>
+              </div>
+            </div>
+          )}
           <div className="flex items-center gap-2.5 flex-wrap">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400">
               <HeartPulse className="h-4 w-4" />
@@ -158,7 +182,7 @@ export default function UnifiedHealthHub({
               className={`inline-flex items-center gap-2 py-3.5 text-xs font-bold border-b-2 transition-colors shrink-0 cursor-pointer ${
                 active
                   ? "border-rose-600 text-rose-600 dark:border-rose-400 dark:text-rose-400"
-                  : "border-transparent text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  : "border-transparent text-zinc-500 hover:text-zinc-900 hover:border-zinc-300 dark:text-zinc-400 dark:hover:text-zinc-200 dark:hover:border-zinc-600"
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -175,7 +199,7 @@ export default function UnifiedHealthHub({
           <div className="space-y-6">
             {/* 4 Clean Executive Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 p-4 space-y-1">
+              <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-transparent p-4 space-y-1 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/10">
                 <span className="text-[11px] font-semibold text-zinc-500 flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5 text-emerald-600" />
                   <span>ওপিডি কাউন্টার (৳১০)</span>
@@ -186,7 +210,7 @@ export default function UnifiedHealthHub({
                 <p className="text-[11px] text-zinc-500 truncate">{opd?.nextChangeBn || "সরকারি ওপিডি টিকিট"}</p>
               </div>
 
-              <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 p-4 space-y-1">
+              <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-transparent p-4 space-y-1 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/10">
                 <span className="text-[11px] font-semibold text-zinc-500">জরুরি ও ভর্তি</span>
                 <div className="text-base font-black text-rose-600">২৪/৭ সার্বক্ষণিক</div>
                 <p className="text-[11px] text-zinc-500">ট্রায়াজ, ট্রমা, বার্ন ও কার্ডিয়াক</p>
@@ -195,7 +219,7 @@ export default function UnifiedHealthHub({
               <button
                 type="button"
                 onClick={() => setActiveTab("hospitals")}
-                className="text-left rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 hover:border-rose-400 dark:hover:border-rose-600 p-4 space-y-1 transition-all cursor-pointer group"
+                className="text-left rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 hover:border-rose-400 dark:hover:border-rose-600 p-4 space-y-1 shadow-sm transition-all cursor-pointer group"
               >
                 <span className="text-[11px] font-semibold text-zinc-500 flex items-center justify-between">
                   <span>তালিকাভুক্ত হাসপাতাল</span>
@@ -207,7 +231,7 @@ export default function UnifiedHealthHub({
                 <p className="text-[11px] text-zinc-500">মেডিকেল কলেজ ও জেলা সদর</p>
               </button>
 
-              <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 p-4 space-y-1">
+              <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-transparent p-4 space-y-1 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/10">
                 <span className="text-[11px] font-semibold text-zinc-500">ডেঙ্গু ও নিয়ন্ত্রণ কক্ষ</span>
                 <div className="text-base font-black text-teal-600">IEDCR • ১০৬৫৫</div>
                 <p className="text-[11px] text-zinc-500">DGHS: ০২-২২৩৩৮৫৯৩৫</p>
@@ -231,7 +255,7 @@ export default function UnifiedHealthHub({
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 px-4 py-3 transition-colors"
+                    className="flex items-center justify-between gap-2 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 hover:border-rose-300 dark:hover:border-rose-800 hover:shadow-sm hover:-translate-y-0.5 px-4 py-3 transition-all"
                   >
                     <div className="min-w-0">
                       <span className="text-xs font-bold text-zinc-900 dark:text-white block truncate">{p.nameBn}</span>
@@ -256,7 +280,7 @@ export default function UnifiedHealthHub({
                   value={hospitalSearch}
                   onChange={(e) => setHospitalSearch(e.target.value)}
                   placeholder="হাসপাতাল, জেলা বা বিভাগ খুঁজুন..."
-                  className="w-full pl-10 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs shadow-sm transition-shadow focus:outline-none focus:border-rose-500 focus:ring-4 focus:ring-rose-500/15"
                 />
               </div>
               <div className="flex items-center gap-3 text-xs">
@@ -269,7 +293,7 @@ export default function UnifiedHealthHub({
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800 max-h-96 overflow-y-auto">
+            <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm max-h-96 overflow-y-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-zinc-50 dark:bg-zinc-800/70 text-[11px] font-bold text-zinc-500 border-b border-zinc-200/80 dark:border-zinc-800 sticky top-0">
                   <tr>
@@ -281,7 +305,7 @@ export default function UnifiedHealthHub({
                 </thead>
                 <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                   {filteredHospitals.map((h) => (
-                    <tr key={h.id} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
+                    <tr key={h.id} className="odd:bg-white even:bg-zinc-50/60 hover:bg-rose-50/50 dark:odd:bg-transparent dark:even:bg-zinc-800/30 dark:hover:bg-zinc-800/50 transition-colors">
                       <td className="px-4 py-3">
                         <div className="font-bold text-zinc-900 dark:text-white">{h.nameBn}</div>
                         <div className="text-[11px] text-zinc-500">{h.specialtyBn}</div>
@@ -327,7 +351,7 @@ export default function UnifiedHealthHub({
                   value={testSearch}
                   onChange={(e) => setTestSearch(e.target.value)}
                   placeholder="টেস্ট খুঁজুন (CBC, X-Ray, MRI, Dengue)..."
-                  className="w-full pl-10 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-zinc-400"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs shadow-sm transition-shadow focus:outline-none focus:border-rose-500 focus:ring-4 focus:ring-rose-500/15"
                 />
               </div>
               <span className="text-xs text-zinc-500 font-medium">
@@ -335,7 +359,7 @@ export default function UnifiedHealthHub({
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800 max-h-96 overflow-y-auto">
+            <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm max-h-96 overflow-y-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-zinc-50 dark:bg-zinc-800/70 text-[11px] font-bold text-zinc-500 border-b border-zinc-200/80 dark:border-zinc-800 sticky top-0">
                   <tr>
@@ -347,7 +371,7 @@ export default function UnifiedHealthHub({
                 </thead>
                 <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                   {filteredTests.map((t) => (
-                    <tr key={t.id} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
+                    <tr key={t.id} className="odd:bg-white even:bg-zinc-50/60 hover:bg-rose-50/50 dark:odd:bg-transparent dark:even:bg-zinc-800/30 dark:hover:bg-zinc-800/50 transition-colors">
                       <td className="px-4 py-3 font-bold text-zinc-900 dark:text-white">{t.nameBn}</td>
                       <td className="px-4 py-3 text-zinc-500">{t.categoryBn}</td>
                       <td className="px-4 py-3 text-right font-mono font-black text-emerald-700 dark:text-emerald-400">
@@ -366,7 +390,7 @@ export default function UnifiedHealthHub({
 
         {/* 4. HOSPITAL BED & ICU (Clean International Table) */}
         {activeTab === "beds" && (
-          <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800">
+          <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
             <table className="w-full text-left text-xs">
               <thead className="bg-zinc-50 dark:bg-zinc-800/70 text-[11px] font-bold text-zinc-500 border-b border-zinc-200/80 dark:border-zinc-800">
                 <tr>
@@ -377,7 +401,7 @@ export default function UnifiedHealthHub({
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                 {GOVT_HOSPITAL_BED_CHARGES.map((bed) => (
-                  <tr key={bed.typeBn} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
+                  <tr key={bed.typeBn} className="odd:bg-white even:bg-zinc-50/60 hover:bg-rose-50/50 dark:odd:bg-transparent dark:even:bg-zinc-800/30 dark:hover:bg-zinc-800/50 transition-colors">
                     <td className="px-4 py-3 font-bold text-zinc-900 dark:text-white whitespace-nowrap">
                       {bed.typeBn}
                       <span className="block text-[10px] font-normal text-zinc-400">{bed.subBn}</span>
@@ -397,7 +421,7 @@ export default function UnifiedHealthHub({
         {activeTab === "vaccines" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {VACCINATION_SCHEDULE.map((v) => (
-              <div key={v.id} className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-4 space-y-1.5">
+              <div key={v.id} className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-950/20 p-4 space-y-1.5 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-black text-zinc-900 dark:text-white">{v.vaccineNameBn}</span>
                   <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">
@@ -417,7 +441,7 @@ export default function UnifiedHealthHub({
         {activeTab === "benefits" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {GOVT_FREE_HEALTH_BENEFITS.map((b) => (
-              <div key={b.titleBn} className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-5 space-y-2">
+              <div key={b.titleBn} className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-5 space-y-2 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-xs sm:text-sm font-black text-zinc-900 dark:text-white leading-snug">{b.titleBn}</h3>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 shrink-0">
