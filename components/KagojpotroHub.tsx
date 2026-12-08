@@ -564,7 +564,7 @@ export default function KagojpotroHub() {
               <Link
                 key={s.key}
                 href={s.href}
-                className="group flex flex-col rounded-3xl border border-zinc-200/80 bg-zinc-50/50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:bg-white hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 dark:border-zinc-800 dark:bg-zinc-800/40 dark:hover:border-emerald-900 dark:hover:bg-zinc-900"
+                className="group flex h-full cursor-pointer flex-col rounded-3xl border border-zinc-200/80 bg-zinc-50/50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:bg-white hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 dark:border-zinc-800 dark:bg-zinc-800/40 dark:hover:border-emerald-900 dark:hover:bg-zinc-900"
               >
                 <div className="flex items-center justify-between">
                   <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ring-1 ring-inset ${s.tint}`}>
