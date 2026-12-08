@@ -1,11 +1,12 @@
 // components/HospitalDirectory.tsx - Full district hospital directory with division/district/specialty
-// filters, live OPD telemetry bar, DGHS systems panel and per-district emergency lifeline.
+// filters, live OPD telemetry bar and per-district emergency lifeline.
 // Moved from the standalone /hospitals page into the /health_info hub (UnifiedHealthHub "hospitals" tab);
 // /hospitals now permanently redirects to /health_info. All data comes from lib/nationalHospitalsData.
+// The DGHS systems panel is intentionally NOT embedded here any more: its unique content lives once
+// in the hub's DGHS / beds / ambulance tabs, so nothing on /health_info is shown twice.
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
-import DghsSystemsPanel from "@/components/DghsSystemsPanel";
 import {
   nationalSpecializedHospitals,
   DHAKA_DISTRICTS,
@@ -164,11 +165,6 @@ export default function HospitalDirectory() {
             </span>
           </div>
 
-      {/* DGHS (স্বাস্থ্য অধিদপ্তর) Live Systems: Bed, OPD, Emergency, Dengue & Facilities */}
-      <div>
-        <DghsSystemsPanel externalTelemetry={telemetry} />
-      </div>
-
       {/* ========================================================================= */}
       {/* DIVISION & DISTRICT SELECTOR                                             */}
       {/* ========================================================================= */}
@@ -197,7 +193,7 @@ export default function HospitalDirectory() {
                   : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
               }`}
             >
-              <span>🏛️ ঢাকা বিভাগ</span>
+              <span>ঢাকা বিভাগ</span>
               <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">১৩ জেলা</span>
             </button>
             <button
@@ -208,7 +204,7 @@ export default function HospitalDirectory() {
                   : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
               }`}
             >
-              <span>🌊 চট্টগ্রাম বিভাগ</span>
+              <span>চট্টগ্রাম বিভাগ</span>
               <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">১১ জেলা</span>
             </button>
             <button
@@ -219,7 +215,7 @@ export default function HospitalDirectory() {
                   : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
               }`}
             >
-              <span>🍃 সিলেট বিভাগ</span>
+              <span>সিলেট বিভাগ</span>
               <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">৪ জেলা</span>
             </button>
           </div>
@@ -300,7 +296,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              ❤️ হৃদরোগ ও কার্ডিয়াক
+              হৃদরোগ ও কার্ডিয়াক
             </button>
             <button
               onClick={() => setSelectedSpecialty("burn")}
@@ -310,7 +306,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              🔥 বার্ন ও প্লাস্টিক
+              বার্ন ও প্লাস্টিক
             </button>
             <button
               onClick={() => setSelectedSpecialty("ortho")}
@@ -320,7 +316,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              🦴 হাড়ভাঙ্গা ও ট্রমা
+              হাড়ভাঙ্গা ও ট্রমা
             </button>
             <button
               onClick={() => setSelectedSpecialty("kidney")}
@@ -330,7 +326,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              🩺 কিডনি ও ডায়ালাইসিস
+              কিডনি ও ডায়ালাইসিস
             </button>
             <button
               onClick={() => setSelectedSpecialty("eye")}
@@ -340,7 +336,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              👁️ চক্ষু ও ছানি
+              চক্ষু ও ছানি
             </button>
             <button
               onClick={() => setSelectedSpecialty("neuro")}
@@ -350,7 +346,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              🧠 নিউরো ও স্ট্রোক
+              নিউরো ও স্ট্রোক
             </button>
             <button
               onClick={() => setSelectedSpecialty("child")}
@@ -360,7 +356,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              👶 শিশু ও পেডিয়াট্রিক
+              শিশু ও পেডিয়াট্রিক
             </button>
             <button
               onClick={() => setSelectedSpecialty("cancer")}
@@ -370,7 +366,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              🎗️ ক্যান্সার ও অনকোলজি
+              ক্যান্সার ও অনকোলজি
             </button>
             <button
               onClick={() => setSelectedSpecialty("chest")}
@@ -380,7 +376,7 @@ export default function HospitalDirectory() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
               }`}
             >
-              🫁 বক্ষব্যাধি ও ফুসফুস
+              বক্ষব্যাধি ও ফুসফুস
             </button>
           </div>
         </div>
@@ -500,19 +496,19 @@ export default function HospitalDirectory() {
                 {/* District Emergency Hotlines Row */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-zinc-50 dark:bg-zinc-800/60 p-3 rounded-2xl ring-1 ring-zinc-950/5 dark:ring-white/5 text-[11px]">
                   <div>
-                    <span className="text-zinc-400 block text-[9px] font-bold">🚨 পুলিশ কন্ট্রোল</span>
+                    <span className="text-zinc-400 block text-[9px] font-bold">পুলিশ কন্ট্রোল</span>
                     <a href={`tel:${hospital.policePhone}`} className="font-bold text-blue-600 dark:text-blue-400 hover:underline">
                       {hospital.policePhone || "999"}
                     </a>
                   </div>
                   <div>
-                    <span className="text-zinc-400 block text-[9px] font-bold">🚒 ফায়ার স্টেশন</span>
+                    <span className="text-zinc-400 block text-[9px] font-bold">ফায়ার স্টেশন</span>
                     <a href={`tel:${hospital.fireServicePhone}`} className="font-bold text-amber-600 dark:text-amber-400 hover:underline">
                       {hospital.fireServicePhone || "999"}
                     </a>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
-                    <span className="text-zinc-400 block text-[9px] font-bold">🩺 সিভিল সার্জন</span>
+                    <span className="text-zinc-400 block text-[9px] font-bold">সিভিল সার্জন</span>
                     <a href={`tel:${hospital.civilSurgeonPhone}`} className="font-bold text-teal-600 dark:text-teal-400 hover:underline">
                       {hospital.civilSurgeonPhone || hospital.generalHotline}
                     </a>
@@ -536,7 +532,7 @@ export default function HospitalDirectory() {
 
                 {/* Directions */}
                 <div className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-amber-50/60 dark:bg-amber-950/20 p-2.5 rounded-xl border border-amber-200/50 dark:border-amber-900/40">
-                  <span className="font-black text-amber-900 dark:text-amber-300">🧭 যাতায়াত: </span>
+                  <span className="font-black text-amber-900 dark:text-amber-300">যাতায়াত: </span>
                   <span>{hospital.directionsBn}</span>
                 </div>
               </div>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { VACCINATION_SCHEDULE } from "@/lib/citizenGovPulseData";
 import {
   MEDICAL_TEST_FEES,
@@ -14,6 +15,8 @@ import HospitalDirectory from "@/components/HospitalDirectory";
 import {
   Activity,
   BedDouble,
+  Bug,
+  CheckCircle2,
   Clock,
   ExternalLink,
   HeartPulse,
@@ -21,7 +24,6 @@ import {
   PhoneCall,
   Pill,
   Search,
-  ShieldCheck,
   Siren,
   Stethoscope,
   Syringe,
@@ -66,7 +68,31 @@ export default function UnifiedHealthHub({
   }, [testSearch]);
 
   const dghs = telemetry?.dghs;
-  const opd = telemetry?.opd;
+
+  // Canonical DGHS portal list for the whole page — merged once here (telemetry
+  // portals + the two portals that used to be duplicated in the DGHS panel),
+  // de-duplicated by URL so each portal appears exactly once.
+  const portalList = useMemo(() => {
+    const base: { nameBn: string; url: string }[] = dghs?.portals || [
+      { nameBn: "DGHS মূল পোর্টাল", url: "https://dghs.gov.bd" },
+      { nameBn: "DGHS হেলথ ড্যাশবোর্ড", url: "https://dashboard.dghs.gov.bd" },
+      { nameBn: "ই-অ্যাপয়েন্টমেন্ট", url: "https://eappointment.dghs.gov.bd" },
+      { nameBn: "ফ্যাসিলিটি রেজিস্ট্রি", url: "https://facilityregistry.dghs.gov.bd" },
+    ];
+    const extras: { nameBn: string; url: string }[] = [
+      { nameBn: "ই-অ্যাপয়েন্টমেন্ট", url: "https://eappointment.dghs.gov.bd" },
+      { nameBn: "HRM ও জনবল পোর্টাল", url: "https://hrm.dghs.gov.bd" },
+    ];
+    const seen = new Set<string>();
+    const merged: { nameBn: string; url: string }[] = [];
+    for (const p of [...base, ...extras]) {
+      if (!seen.has(p.url)) {
+        seen.add(p.url);
+        merged.push(p);
+      }
+    }
+    return merged;
+  }, [dghs]);
 
   const tabs: {
     id: HealthHubTab;
@@ -131,14 +157,7 @@ export default function UnifiedHealthHub({
             className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 text-xs font-bold transition-colors"
           >
             <PhoneCall className="h-3.5 w-3.5" />
-            <span>১৬২৬৩</span>
-          </a>
-          <a
-            href="tel:10655"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 px-3.5 py-2 text-xs font-bold text-zinc-800 dark:text-zinc-200 transition-colors"
-          >
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            <span>IEDCR ১০৬৫৫</span>
+            <span>স্বাস্থ্য বাতায়ন ১৬২৬৩</span>
           </a>
           <a
             href="tel:999"
@@ -187,16 +206,21 @@ export default function UnifiedHealthHub({
           <div className="space-y-6">
             {/* 4 Clean Executive Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-transparent p-4 space-y-1 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/10">
-                <span className="text-[11px] font-semibold text-zinc-500 flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-emerald-600" />
-                  <span>ওপিডি কাউন্টার (৳১০)</span>
+              <button
+                type="button"
+                onClick={() => setActiveTab("hospitals")}
+                className="text-left rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-zinc-200/70 dark:border-zinc-800 hover:border-rose-400 dark:hover:border-rose-600 p-4 space-y-1 shadow-sm transition-all cursor-pointer group"
+              >
+                <span className="text-[11px] font-semibold text-zinc-500 flex items-center justify-between">
+                  <span className="flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5 text-emerald-600" />
+                    <span>ওপিডি কাউন্টার (৳১০)</span>
+                  </span>
+                  <span className="text-[10px] font-bold text-rose-600 group-hover:underline">দেখুন →</span>
                 </span>
-                <div className={`text-base font-black ${opd?.isOpen ? "text-emerald-600" : "text-zinc-900 dark:text-white"}`}>
-                  {opd?.isOpen ? "এখন খোলা আছে" : "রবি–বৃহঃ ৮:০০–২:৩০"}
-                </div>
-                <p className="text-[11px] text-zinc-500 truncate">{opd?.nextChangeBn || "সরকারি ওপিডি টিকিট"}</p>
-              </div>
+                <div className="text-base font-black text-zinc-900 dark:text-white">লাইভ কাউন্টার স্ট্যাটাস</div>
+                <p className="text-[11px] text-zinc-500">সময়সূচি ও লাইভ অবস্থা হাসপাতাল ট্যাবে</p>
+              </button>
 
               <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-transparent p-4 space-y-1 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/10">
                 <span className="text-[11px] font-semibold text-zinc-500">জরুরি ও ভর্তি</span>
@@ -221,8 +245,8 @@ export default function UnifiedHealthHub({
 
               <div className="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/50 border border-transparent p-4 space-y-1 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/10">
                 <span className="text-[11px] font-semibold text-zinc-500">ডেঙ্গু ও নিয়ন্ত্রণ কক্ষ</span>
-                <div className="text-base font-black text-teal-600">IEDCR • ১০৬৫৫</div>
-                <p className="text-[11px] text-zinc-500">DGHS: ০২-২২৩৩৮৫৯৩৫</p>
+                <div className="text-base font-black text-teal-600">IEDCR • DGHS কন্ট্রোল রুম</div>
+                <p className="text-[11px] text-zinc-500">হটলাইন ও গাইড নিচের কন্ট্রোল রুম কার্ডে</p>
               </div>
             </div>
 
@@ -231,13 +255,8 @@ export default function UnifiedHealthHub({
               <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                 অফিসিয়াল DGHS সিস্টেমস ও পোর্টাল
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {(dghs?.portals || [
-                  { nameBn: "DGHS মূল পোর্টাল", url: "https://dghs.gov.bd" },
-                  { nameBn: "DGHS হেলথ ড্যাশবোর্ড", url: "https://dashboard.dghs.gov.bd" },
-                  { nameBn: "ই-অ্যাপয়েন্টমেন্ট", url: "https://eappointment.dghs.gov.bd" },
-                  { nameBn: "ফ্যাসিলিটি রেজিস্ট্রি", url: "https://facilityregistry.dghs.gov.bd" },
-                ]).map((p: { nameBn: string; url: string }) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+                {portalList.map((p: { nameBn: string; url: string }) => (
                   <a
                     key={p.url}
                     href={p.url}
@@ -254,6 +273,58 @@ export default function UnifiedHealthHub({
                 ))}
               </div>
             </div>
+            {/* OPD services + dengue control room (unique content formerly inside
+                the DGHS panel in the hospitals tab — now kept once, here) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-950/20 p-5 space-y-2.5 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                  <Stethoscope className="h-3.5 w-3.5 text-emerald-600" />
+                  <span>বহির্বিভাগে (OPD) যেসব সেবা পাবেন</span>
+                </h3>
+                <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                  <li className="flex items-start gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>মেডিসিন, সার্জারি, শিশু, গাইনি, চক্ষু, নাক-কান-গলা ও অর্থোপেডিকস</span>
+                  </li>
+                  <li className="flex items-start gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>সরকারি ডায়াগনস্টিক ল্যাবে স্বল্পমূল্যে রক্ত, এক্স-রে ও ইসিজি পরীক্ষা</span>
+                  </li>
+                </ul>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("benefits")}
+                  className="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                >
+                  প্রেসক্রিপশন অনুযায়ী ফ্রি ঔষধের বিস্তারিত: ‘ফ্রি ঔষধ ও অনুদান’ ট্যাবে →
+                </button>
+              </div>
+
+              <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-950/20 p-5 space-y-2.5 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                  <Bug className="h-3.5 w-3.5 text-amber-600" />
+                  <span>ডেঙ্গু ও রোগ নিয়ন্ত্রণ কক্ষ</span>
+                </h3>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  জ্বরের সাথে তীব্র মাথা/চোখে ব্যথা, পেট ব্যথা, বমি বা রক্তক্ষরণ হলে দেরি না করে নিকটস্থ সরকারি হাসপাতালের ডেঙ্গু কর্নারে NS1/CBC পরীক্ষা করান। সরকারি হাসপাতালে ডেঙ্গু পরীক্ষা ও ফ্লুইড সাপোর্ট স্বল্পমূল্যে/বিনামূল্যে পাওয়া যায়।
+                </p>
+                <div className="flex flex-wrap gap-2 pt-0.5">
+                  <a
+                    href="tel:10655"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-xs font-bold transition-colors"
+                  >
+                    <PhoneCall className="h-3.5 w-3.5" />
+                    <span>IEDCR: ১০৬৫৫</span>
+                  </a>
+                  <a
+                    href="tel:02223385935"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-700 px-3 py-1.5 text-xs font-bold text-zinc-800 dark:text-zinc-200 transition-colors"
+                  >
+                    <span>DGHS কন্ট্রোল রুম: ০২-২২৩৩৮৫৯৩৫</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -262,8 +333,53 @@ export default function UnifiedHealthHub({
 
         {/* 3. AMBULANCE & EMERGENCY */}
         {activeTab === "ambulance" && (
-          <div className="-m-2">
-            <AmbulanceDispatchSection />
+          <div className="space-y-6">
+            {/* Emergency admission guide (unique content formerly inside the DGHS panel) */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                জরুরি ভর্তি গাইড
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="rounded-2xl border border-rose-200/80 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-950/20 p-4 space-y-1.5 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5">
+                  <span className="text-xs font-black text-rose-800 dark:text-rose-300 block">
+                    ১. তাৎক্ষণিক জরুরি ট্রায়াজ (২৪/৭)
+                  </span>
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    সড়ক দুর্ঘটনা, বুকে ব্যথা, স্ট্রোক, শ্বাসকষ্ট বা অগ্নিদগ্ধ রোগীকে সরাসরি জরুরি বিভাগে (Emergency) নিয়ে যান — শুক্রবার বা রাতেও ২৪ ঘণ্টা খোলা থাকে।
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-950/20 p-4 space-y-1.5 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5">
+                  <span className="text-xs font-black text-zinc-900 dark:text-white block">
+                    ২. হাসপাতালে ভর্তি (Admission) নিয়ম
+                  </span>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    জরুরি বিভাগের ডিউটি ডাক্তারের ভর্তি স্লিপ নিয়ে অ্যাডমিশন কাউন্টারে ৳১৫-৳৩০ টাকা ফি জমা দিয়ে ওয়ার্ড বা বিশেষায়িত ইউনিটে ভর্তি হতে হয়।
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-950/20 p-4 space-y-1.5 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5">
+                  <span className="text-xs font-black text-zinc-900 dark:text-white block">
+                    ৩. জরুরি রেফারেল ও অ্যাম্বুলেন্স
+                  </span>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <Link
+                      href="/ambulance"
+                      className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition-colors"
+                    >
+                      অ্যাম্বুলেন্স ডিরেক্টরি
+                    </Link>
+                    <Link
+                      href="/blood"
+                      className="px-3 py-1.5 rounded-xl bg-zinc-200 dark:bg-zinc-700 text-zinc-900 dark:text-white text-xs font-bold hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors"
+                    >
+                      ব্লাড ব্যাংক
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="-m-2">
+              <AmbulanceDispatchSection />
+            </div>
           </div>
         )}
 
@@ -317,6 +433,7 @@ export default function UnifiedHealthHub({
 
         {/* 4. HOSPITAL BED & ICU (Clean International Table) */}
         {activeTab === "beds" && (
+          <div className="space-y-4">
           <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
             <table className="w-full text-left text-xs">
               <thead className="bg-zinc-50 dark:bg-zinc-800/70 text-[11px] font-bold text-zinc-500 border-b border-zinc-200/80 dark:border-zinc-800">
@@ -341,6 +458,25 @@ export default function UnifiedHealthHub({
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* Unique notes formerly inside the DGHS panel's bed tab */}
+          <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-950/20 p-5 space-y-2 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+              <BedDouble className="h-3.5 w-3.5 text-rose-600" />
+              <span>আইসিইউ ও বেড অকুপেন্সি নোট</span>
+            </h3>
+            <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+              <li className="flex items-start gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                <span>ঢাকা মেডিকেল, বিএসএমএমইউ, সোহরাওয়ার্দী, এনআইসিভিডি ও বিভাগীয় মেডিকেল কলেজগুলোতে সেন্ট্রাল অক্সিজেনসহ আইসিইউ সুবিধা রয়েছে।</span>
+              </li>
+              <li className="flex items-start gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                <span>মেডিকেল কলেজ ও সদর হাসপাতালে বেডের চাহিদা বেশি — গুরুতর রোগী নিয়ে রওনা হওয়ার আগে স্বাস্থ্য বাতায়ন হটলাইনে (উপরের বাটন) বা সংশ্লিষ্ট হাসপাতালের জরুরি বিভাগে কল করে আইসিইউ/শয্যা খালি আছে কি না জেনে নিন।</span>
+              </li>
+            </ul>
+          </div>
           </div>
         )}
 
