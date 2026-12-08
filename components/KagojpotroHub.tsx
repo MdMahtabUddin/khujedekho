@@ -14,6 +14,7 @@
 //   "সাধারণ নির্দেশনা" (general guidance) where the repo has no official list.
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -486,11 +487,19 @@ export default function KagojpotroHub() {
           />
           <div className="relative">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-600/25">
-                <FileText className="h-6 w-6" />
-              </span>
+              <Image
+                src="/kagojpotro-icon.svg"
+                alt="কাগজপত্র • Kagojpotro লোগো"
+                width={1024}
+                height={1024}
+                preload
+                className="h-14 w-14 shrink-0"
+              />
               <div>
-                <p className={eyebrowCls}>কাগজপত্র • Kagojpotro</p>
+                <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
+                  কাগজপত্র <span className="text-emerald-500">•</span>{" "}
+                  <span className="text-emerald-600 dark:text-emerald-400">Kagojpotro</span>
+                </p>
                 <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
                   KhujeDekho নাগরিক ডকুমেন্ট হাব
                 </p>
