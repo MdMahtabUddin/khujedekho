@@ -44,11 +44,11 @@ import { BRTA_LICENSE_STEPS } from "@/lib/brtaGuideData";
 /* Shared premium section styling (emerald accent, mirrors /blood)     */
 /* ------------------------------------------------------------------ */
 const sectionCls =
-  "scroll-mt-24 rounded-[1.75rem] border border-zinc-200/80 bg-white p-6 shadow-[0_10px_40px_-16px_rgba(0,0,0,0.14)] ring-1 ring-zinc-950/[0.02] transition-shadow duration-300 hover:shadow-[0_16px_48px_-16px_rgba(0,0,0,0.16)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/[0.03] sm:p-8";
+  "scroll-mt-24 rounded-[1.75rem] border border-zinc-200/70 bg-white p-6 shadow-[0_2px_6px_-2px_rgba(16,24,40,0.06),0_18px_44px_-20px_rgba(16,24,40,0.18)] ring-1 ring-zinc-950/[0.03] transition-all duration-300 hover:shadow-[0_4px_10px_-2px_rgba(16,24,40,0.07),0_24px_54px_-20px_rgba(5,150,105,0.22)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/[0.04] sm:p-9";
 const eyebrowCls =
-  "text-[11px] font-black uppercase tracking-[0.18em] text-emerald-600/90 dark:text-emerald-400";
+  "text-[11px] font-black uppercase tracking-[0.22em] text-emerald-600/90 dark:text-emerald-400";
 const inputCls =
-  "w-full rounded-xl border border-zinc-200 bg-zinc-50/60 px-3.5 py-2.5 text-sm font-bold text-zinc-800 shadow-[inset_0_1px_3px_rgba(0,0,0,0.05)] transition-all duration-300 hover:border-zinc-300 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/15 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-100 dark:hover:border-zinc-600 dark:focus:border-emerald-500 dark:focus:bg-zinc-900";
+  "w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-bold text-zinc-800 shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-all duration-300 hover:border-emerald-300 hover:shadow-[0_2px_8px_-2px_rgba(5,150,105,0.18)] focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/15 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-100 dark:hover:border-emerald-800 dark:focus:border-emerald-500 dark:focus:bg-zinc-900";
 const primaryBtnCls =
   "inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-black text-white shadow-lg shadow-emerald-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-xl hover:shadow-emerald-600/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/40 active:translate-y-0";
 const secondaryBtnCls =
@@ -67,7 +67,7 @@ function SectionHeader({
 }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600/[0.08] text-emerald-600 ring-1 ring-inset ring-emerald-600/15 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-600/25 ring-1 ring-inset ring-white/25">
         <Icon className="h-5 w-5" />
       </div>
       <div>
@@ -137,7 +137,7 @@ const DOC_SERVICES = [
     key: "passport",
     href: "/gov-services-passport",
     icon: Plane,
-    tint: "bg-emerald-50 text-emerald-600 ring-emerald-600/15 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20",
+    grad: "from-emerald-500 to-teal-600",
     title: "ই-পাসপোর্ট",
     desc: "৪৮/৬৪ পৃষ্ঠা ও ৫/১০ বছর মেয়াদ — সরকারি ফি ক্যালকুলেটর, ই-চালান ও পুলিশ ভেরিফিকেশন গাইড।",
     badge: "ফি ক্যালকুলেটরসহ",
@@ -146,7 +146,7 @@ const DOC_SERVICES = [
     key: "nid",
     href: "/gov-services-nid",
     icon: CreditCard,
-    tint: "bg-teal-50 text-teal-600 ring-teal-600/15 dark:bg-teal-500/10 dark:text-teal-400 dark:ring-teal-500/20",
+    grad: "from-teal-500 to-cyan-600",
     title: "জাতীয় পরিচয়পত্র (Smart NID)",
     desc: "নতুন ভোটার নিবন্ধন, নাম-জন্মতারিখ সংশোধন ও রি-ইস্যু — ফি চার্ট ও প্রয়োজনীয় কাগজপত্র।",
     badge: "হটলাইন ১০৫",
@@ -155,7 +155,7 @@ const DOC_SERVICES = [
     key: "bdris",
     href: "/gov-services-bdris",
     icon: FileText,
-    tint: "bg-cyan-50 text-cyan-600 ring-cyan-600/15 dark:bg-cyan-500/10 dark:text-cyan-400 dark:ring-cyan-500/20",
+    grad: "from-cyan-500 to-sky-600",
     title: "জন্ম ও মৃত্যু নিবন্ধন (BDRIS)",
     desc: "১৭ ডিজিটের অনলাইন জন্ম সনদ যাচাই, নতুন নিবন্ধন ও সংশোধনের ফি ও নিয়ম।",
     badge: "ফ্রি — ৳১০০",
@@ -164,7 +164,7 @@ const DOC_SERVICES = [
     key: "brta",
     href: "/gov-services-brta",
     icon: Car,
-    tint: "bg-sky-50 text-sky-600 ring-sky-600/15 dark:bg-sky-500/10 dark:text-sky-400 dark:ring-sky-500/20",
+    grad: "from-sky-500 to-blue-600",
     title: "ড্রাইভিং লাইসেন্স (BRTA)",
     desc: "লার্নার থেকে স্মার্ট কার্ড পর্যন্ত ৫ ধাপ, BSP পোর্টাল, ফি ও ট্রাফিক সাইন গাইড।",
     badge: "BSP পোর্টাল",
@@ -173,7 +173,7 @@ const DOC_SERVICES = [
     key: "land_mutation",
     href: "/gov-services-land_mutation",
     icon: Landmark,
-    tint: "bg-amber-50 text-amber-600 ring-amber-600/15 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/20",
+    grad: "from-amber-500 to-orange-600",
     title: "ভূমি ই-নামজারি ও খতিয়ান",
     desc: "দালাল ছাড়া নির্দিষ্ট সরকারি ফি ৳১,১৭০-এ ই-নামজারি, খতিয়ান পর্চা ও খাজনা পরিশোধ।",
     badge: "হটলাইন ১৬১২২",
@@ -182,7 +182,7 @@ const DOC_SERVICES = [
     key: "public_demanded",
     href: "/gov-services-public_demanded",
     icon: Briefcase,
-    tint: "bg-violet-50 text-violet-600 ring-violet-600/15 dark:bg-violet-500/10 dark:text-violet-400 dark:ring-violet-500/20",
+    grad: "from-violet-500 to-purple-600",
     title: "ই-টিন, ট্রেড লাইসেন্স ও PSR",
     desc: "ফ্রি ই-টিন, জিরো রিটার্ন (PSR), ই-ট্রেড লাইসেন্স ও ওয়ারিশ সনদের ধাপে ধাপে গাইড।",
     badge: "জনপ্রিয় সেবা",
@@ -472,22 +472,34 @@ export default function KagojpotroHub() {
   const [guideTab, setGuideTab] = useState<(typeof GUIDE_TABS)[number]>(GUIDE_TABS[0]);
 
   return (
-    <div className="bg-zinc-50/60 px-3 pb-2 pt-6 dark:bg-zinc-950 sm:px-6 sm:pt-10 lg:px-8">
+    <div className="bg-gradient-to-b from-emerald-50/70 via-zinc-50/60 to-zinc-50/60 px-3 pb-2 pt-6 dark:from-emerald-950/25 dark:via-zinc-950 dark:to-zinc-950 sm:px-6 sm:pt-10 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-8 sm:space-y-12">
         {/* ============================ HERO ============================ */}
-        <section className="relative overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white px-6 py-10 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 sm:px-10 sm:py-14">
+        <section className="relative overflow-hidden rounded-[2rem] border border-emerald-100/80 bg-white px-6 py-10 shadow-[0_24px_60px_-24px_rgba(5,150,105,0.35)] ring-1 ring-emerald-950/[0.04] dark:border-emerald-900/40 dark:bg-zinc-900 dark:shadow-black/50 sm:px-10 sm:py-14">
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-400/[0.07] blur-3xl dark:bg-emerald-500/[0.06]"
+            className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-teal-400/[0.06] blur-3xl dark:bg-teal-500/[0.05]"
+            className="pointer-events-none absolute inset-0 opacity-[0.55] [background-image:radial-gradient(rgba(5,150,105,0.13)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_60%_55%_at_75%_0%,black,transparent)] dark:opacity-40"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/[0.13] blur-3xl dark:bg-emerald-500/[0.09]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-teal-400/[0.11] blur-3xl dark:bg-teal-500/[0.07]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-24 right-1/4 h-56 w-56 rounded-full bg-cyan-400/[0.07] blur-3xl dark:bg-cyan-500/[0.05]"
           />
           <div className="relative">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-600/25">
-                <FileText className="h-6 w-6" />
+              <span className="flex h-14 w-14 items-center justify-center rounded-[1.15rem] bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-xl shadow-emerald-600/30 ring-1 ring-inset ring-white/25">
+                <FileText className="h-7 w-7" />
               </span>
               <div>
                 <p className={eyebrowCls}>কাগজপত্র • Kagojpotro</p>
@@ -495,7 +507,7 @@ export default function KagojpotroHub() {
                   KhujeDekho নাগরিক ডকুমেন্ট হাব
                 </p>
               </div>
-              <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white/80 px-3.5 py-1.5 text-[11px] font-black text-emerald-700 shadow-sm backdrop-blur transition-all duration-300 hover:shadow-md dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -504,7 +516,7 @@ export default function KagojpotroHub() {
               </span>
             </div>
 
-            <h2 className="mt-6 max-w-3xl text-3xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-5xl sm:leading-[1.15]">
+            <h2 className="mt-7 max-w-3xl text-3xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-[3.4rem] sm:leading-[1.12]">
               দালাল ছাড়াই নিজের{" "}
               <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent dark:from-emerald-400 dark:to-teal-400">
                 কাগজপত্র
@@ -536,13 +548,13 @@ export default function KagojpotroHub() {
               ].map((s) => (
                 <div
                   key={s.label}
-                  className="flex items-center gap-3.5 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-800/50"
+                  className="group flex items-center gap-3.5 rounded-2xl border border-zinc-200/70 bg-white/75 px-4 py-4 shadow-[0_2px_10px_-4px_rgba(16,24,40,0.12)] ring-1 ring-zinc-950/[0.02] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-[0_14px_30px_-12px_rgba(5,150,105,0.35)] dark:border-zinc-800 dark:bg-zinc-800/60 dark:hover:border-emerald-900"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600/[0.08] text-emerald-600 ring-1 ring-inset ring-emerald-600/15 dark:bg-emerald-500/10 dark:text-emerald-400">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25 ring-1 ring-inset ring-white/25 transition-transform duration-300 group-hover:scale-110">
                     <s.icon className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-base font-black text-zinc-900 dark:text-zinc-100">{s.value}</span>
+                    <span className="block bg-gradient-to-r from-emerald-700 to-teal-700 bg-clip-text text-lg font-black text-transparent dark:from-emerald-300 dark:to-teal-300">{s.value}</span>
                     <span className="block text-[11px] font-bold leading-snug text-zinc-500 dark:text-zinc-400">{s.label}</span>
                   </span>
                 </div>
@@ -559,26 +571,39 @@ export default function KagojpotroHub() {
             title="কোন কাগজের কাজ, কোথায় যাবেন"
             desc="প্রতিটি কার্ড সংশ্লিষ্ট সেবার পূর্ণ মডিউলে নিয়ে যাবে — সেখানে ফি চার্ট, ধাপ ও অফিসিয়াল পোর্টালের লিংক পাবেন।"
           />
-          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {DOC_SERVICES.map((s) => (
               <Link
                 key={s.key}
                 href={s.href}
-                className="group flex flex-col rounded-3xl border border-zinc-200/80 bg-zinc-50/50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:bg-white hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 dark:border-zinc-800 dark:bg-zinc-800/40 dark:hover:border-emerald-900 dark:hover:bg-zinc-900"
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200/70 bg-white p-6 shadow-[0_2px_6px_-2px_rgba(16,24,40,0.06),0_14px_34px_-18px_rgba(16,24,40,0.16)] ring-1 ring-zinc-950/[0.02] transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-200 hover:bg-gradient-to-b hover:from-emerald-50/70 hover:to-white hover:shadow-[0_24px_48px_-18px_rgba(5,150,105,0.35)] hover:ring-emerald-500/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/30 dark:hover:border-emerald-900 dark:hover:from-emerald-950/40 dark:hover:to-zinc-900"
               >
-                <div className="flex items-center justify-between">
-                  <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ring-1 ring-inset ${s.tint}`}>
-                    <s.icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${s.grad} opacity-60 transition-opacity duration-300 group-hover:opacity-100`}
+                />
+                <span
+                  aria-hidden
+                  className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br ${s.grad} opacity-[0.07] blur-2xl transition-opacity duration-300 group-hover:opacity-[0.14]`}
+                />
+                <div className="relative flex items-start justify-between gap-3">
+                  <span className={`flex h-14 w-14 items-center justify-center rounded-[1.1rem] bg-gradient-to-br ${s.grad} text-white shadow-lg ring-1 ring-inset ring-white/25 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110`}>
+                    <s.icon className="h-6 w-6" />
                   </span>
-                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-black text-zinc-500 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-zinc-700">
+                  <span className="rounded-full bg-zinc-50 px-3 py-1.5 text-[10px] font-black tracking-wide text-zinc-500 shadow-[inset_0_1px_2px_rgba(16,24,40,0.05)] ring-1 ring-zinc-200/80 transition-colors duration-300 group-hover:bg-white group-hover:text-emerald-700 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-zinc-700 dark:group-hover:text-emerald-300">
                     {s.badge}
                   </span>
                 </div>
-                <h3 className="mt-4 text-base font-black text-zinc-900 dark:text-zinc-100">{s.title}</h3>
-                <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">{s.desc}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400">
-                  কী কী লাগবে দেখুন
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                <h3 className="relative mt-5 text-[17px] font-black leading-snug tracking-tight text-zinc-900 dark:text-zinc-100">{s.title}</h3>
+                <p className="relative mt-2 line-clamp-3 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">{s.desc}</p>
+                <span aria-hidden className="min-h-5 flex-1" />
+                <span className="relative flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400">
+                    কী কী লাগবে দেখুন
+                  </span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600/[0.08] text-emerald-600 ring-1 ring-inset ring-emerald-600/15 transition-all duration-300 group-hover:bg-emerald-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-emerald-600/30 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
                 </span>
               </Link>
             ))}
@@ -729,7 +754,7 @@ export default function KagojpotroHub() {
               )}
 
               {result.feeNote && (
-                <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 text-[13px] font-bold text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-200">
+                <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 to-teal-50/60 px-4 py-3.5 text-[13px] font-bold text-emerald-800 shadow-[0_8px_24px_-12px_rgba(5,150,105,0.4)] dark:border-emerald-900/60 dark:from-emerald-950/50 dark:to-teal-950/30 dark:text-emerald-200">
                   {result.feeNote}
                 </div>
               )}
@@ -739,7 +764,8 @@ export default function KagojpotroHub() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-zinc-200/80 bg-zinc-50/60 p-5 dark:border-zinc-800 dark:bg-zinc-800/40 sm:p-6">
+              <div className="relative overflow-hidden rounded-3xl border border-zinc-200/70 bg-gradient-to-b from-zinc-50/80 to-white p-5 shadow-[0_14px_36px_-18px_rgba(16,24,40,0.22)] ring-1 ring-zinc-950/[0.02] dark:border-zinc-800 dark:from-zinc-800/50 dark:to-zinc-900 sm:p-6">
+                <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 opacity-70" />
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-sm font-black text-zinc-900 dark:text-zinc-100">
                     আপনার কাগজপত্রের তালিকা
@@ -769,10 +795,10 @@ export default function KagojpotroHub() {
                     return (
                       <li key={key}>
                         <label
-                          className={`flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 transition-all duration-300 ${
+                          className={`flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_20px_-10px_rgba(5,150,105,0.35)] ${
                             done
-                              ? "border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/30"
-                              : "border-zinc-200/80 bg-white hover:border-emerald-200 dark:border-zinc-700/70 dark:bg-zinc-900 dark:hover:border-emerald-900"
+                              ? "border-emerald-200 bg-emerald-50/80 dark:border-emerald-900/60 dark:bg-emerald-950/30"
+                              : "border-zinc-200/80 bg-white hover:border-emerald-300 dark:border-zinc-700/70 dark:bg-zinc-900 dark:hover:border-emerald-800"
                           }`}
                         >
                           <input
@@ -781,7 +807,7 @@ export default function KagojpotroHub() {
                             onChange={(e) =>
                               setChecked((prev) => ({ ...prev, [key]: e.target.checked }))
                             }
-                            className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-emerald-600"
+                            className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
                           />
                           <span
                             className={`text-[13px] font-bold leading-relaxed ${
@@ -801,7 +827,7 @@ export default function KagojpotroHub() {
                   })}
                 </ul>
                 {checkedCount === result.items.length && result.items.length > 0 && (
-                  <p className="mt-4 flex items-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-[13px] font-black text-white">
+                  <p className="mt-4 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3.5 text-[13px] font-black text-white shadow-lg shadow-emerald-600/25">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     সব কাগজ প্রস্তুত! এবার নিচের পোর্টাল থেকে সংশ্লিষ্ট সেবায় গিয়ে আবেদন করুন।
                   </p>
@@ -876,15 +902,31 @@ export default function KagojpotroHub() {
                   <option value="super">সুপার এক্সপ্রেস (অতীব জরুরি)</option>
                 </select>
               </div>
-              <div className="rounded-3xl bg-emerald-600 p-5 text-center text-white shadow-lg shadow-emerald-600/25">
-                <span className="text-[11px] font-bold text-emerald-100">
+              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-700 p-6 text-center text-white shadow-xl shadow-emerald-600/30 ring-1 ring-inset ring-white/20">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/[0.12] blur-2xl"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -bottom-14 -left-8 h-32 w-32 rounded-full bg-teal-300/[0.16] blur-2xl"
+                />
+                <span className="relative text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-100">
                   নির্ধারিত সরকারি ফি (১৫% ভ্যাটসহ)
                 </span>
-                <p className="mt-1 text-3xl font-black sm:text-4xl">
+                <p className="relative mt-1.5 text-4xl font-black tracking-tight drop-shadow-sm sm:text-[2.75rem]">
                   ৳ {feeAmount.toLocaleString("bn-BD")}
                 </p>
-                <span className="mt-1 block text-[11px] text-emerald-100">
-                  {feePages.toLocaleString("bn-BD")} পৃষ্ঠা • {feeYears.toLocaleString("bn-BD")} বছর • আনুমানিক সময়: {feeDays}
+                <span className="relative mt-3.5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold text-emerald-50">
+                  <span className="rounded-full bg-white/[0.14] px-2.5 py-1 ring-1 ring-inset ring-white/20">
+                    {feePages.toLocaleString("bn-BD")} পৃষ্ঠা
+                  </span>
+                  <span className="rounded-full bg-white/[0.14] px-2.5 py-1 ring-1 ring-inset ring-white/20">
+                    {feeYears.toLocaleString("bn-BD")} বছর
+                  </span>
+                  <span className="rounded-full bg-white/[0.14] px-2.5 py-1 ring-1 ring-inset ring-white/20">
+                    আনুমানিক সময়: {feeDays}
+                  </span>
                 </span>
               </div>
               <p className="text-[11px] leading-relaxed text-zinc-400 dark:text-zinc-500">{feePkg.noteBn}</p>
@@ -940,24 +982,26 @@ export default function KagojpotroHub() {
 
               {expiryInfo ? (
                 <div
-                  className={`rounded-3xl border p-5 ${
+                  className={`rounded-3xl border p-5 shadow-[0_14px_34px_-16px_rgba(16,24,40,0.25)] ring-1 ring-zinc-950/[0.02] ${
                     expiryInfo.days < 0
-                      ? "border-red-200 bg-red-50/80 dark:border-red-900/60 dark:bg-red-950/30"
+                      ? "border-red-200 bg-gradient-to-br from-red-50 to-white dark:border-red-900/60 dark:from-red-950/40 dark:to-zinc-900"
                       : expiryInfo.days <= 90
-                        ? "border-amber-200 bg-amber-50/80 dark:border-amber-900/60 dark:bg-amber-950/30"
-                        : "border-emerald-200 bg-emerald-50/80 dark:border-emerald-900/60 dark:bg-emerald-950/30"
+                        ? "border-amber-200 bg-gradient-to-br from-amber-50 to-white dark:border-amber-900/60 dark:from-amber-950/40 dark:to-zinc-900"
+                        : "border-emerald-200 bg-gradient-to-br from-emerald-50 to-white dark:border-emerald-900/60 dark:from-emerald-950/40 dark:to-zinc-900"
                   }`}
                 >
-                  <p className="flex items-center gap-2 text-sm font-black text-zinc-900 dark:text-zinc-100">
-                    <CalendarClock
-                      className={`h-5 w-5 ${
+                  <p className="flex items-center gap-2.5 text-sm font-black text-zinc-900 dark:text-zinc-100">
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-md ${
                         expiryInfo.days < 0
-                          ? "text-red-500"
+                          ? "bg-gradient-to-br from-red-500 to-rose-600 shadow-red-500/25"
                           : expiryInfo.days <= 90
-                            ? "text-amber-500"
-                            : "text-emerald-500"
+                            ? "bg-gradient-to-br from-amber-500 to-orange-600 shadow-amber-500/25"
+                            : "bg-gradient-to-br from-emerald-500 to-teal-600 shadow-emerald-500/25"
                       }`}
-                    />
+                    >
+                      <CalendarClock className="h-4.5 w-4.5" />
+                    </span>
                     {expiryInfo.days < 0
                       ? `মেয়াদ শেষ হয়ে গেছে ${Math.abs(expiryInfo.days).toLocaleString("bn-BD")} দিন আগে!`
                       : expiryInfo.days === 0
@@ -1027,9 +1071,9 @@ export default function KagojpotroHub() {
                 {guideTab.mistakes.map((m, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/60 px-4 py-3 text-[13px] font-bold leading-relaxed text-zinc-700 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-zinc-200"
+                    className="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-gradient-to-br from-amber-50/80 to-white px-4 py-3.5 text-[13px] font-bold leading-relaxed text-zinc-700 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all duration-300 hover:-translate-y-px hover:shadow-[0_10px_22px_-12px_rgba(217,119,6,0.45)] dark:border-amber-900/50 dark:from-amber-950/30 dark:to-zinc-900 dark:text-zinc-200"
                   >
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[10px] font-black text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-[10px] font-black text-white shadow-md shadow-amber-500/30 ring-2 ring-amber-100 dark:ring-amber-950">
                       {(i + 1).toLocaleString("bn-BD")}
                     </span>
                     {m}
@@ -1044,17 +1088,17 @@ export default function KagojpotroHub() {
               </h3>
               <ol className="mt-4 space-y-0">
                 {guideTab.steps.map((s, i) => (
-                  <li key={i} className="relative flex gap-4 pb-5 last:pb-0">
+                  <li key={i} className="group relative flex gap-4 pb-5 last:pb-0">
                     {i < guideTab.steps.length - 1 && (
                       <span
                         aria-hidden
-                        className="absolute left-[15px] top-9 h-[calc(100%-2rem)] w-px bg-zinc-200 dark:bg-zinc-700"
+                        className="absolute left-[17px] top-10 h-[calc(100%-2.25rem)] w-0.5 rounded-full bg-gradient-to-b from-emerald-400/70 via-emerald-200 to-emerald-100 dark:from-emerald-500/50 dark:via-emerald-800 dark:to-emerald-950"
                       />
                     )}
-                    <span className="z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-black text-white shadow-md shadow-emerald-600/25">
+                    <span className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-xs font-black text-white shadow-md shadow-emerald-600/30 ring-4 ring-emerald-50 transition-transform duration-300 group-hover:scale-110 dark:ring-emerald-950">
                       {(i + 1).toLocaleString("bn-BD")}
                     </span>
-                    <div className="pt-1">
+                    <div className="flex-1 rounded-2xl px-3 py-1.5 transition-colors duration-300 group-hover:bg-emerald-50/60 dark:group-hover:bg-emerald-950/20">
                       <h4 className="text-[13px] font-black text-zinc-900 dark:text-zinc-100">{s.title}</h4>
                       <p className="mt-0.5 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">{s.desc}</p>
                     </div>
