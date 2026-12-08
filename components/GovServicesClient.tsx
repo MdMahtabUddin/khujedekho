@@ -1130,12 +1130,12 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
         </div>
 
-        {/* 12-SERVICE WRAPPED PILLS SELECTOR (ALL VISIBLE, 1-CLICK SWITCHER) */}
-        <div className="px-3.5 py-3 sm:px-6 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
-              <span>বিভাগ পরিবর্তন:</span>
-            </span>
+        {/* 12-SERVICE SWITCHER — UNIFORM TILE GRID (CLEAN, ALIGNED, 1-CLICK) */}
+        <div className="px-3.5 py-4 sm:px-6 sm:py-5 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60">
+          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
+            বিভাগ পরিবর্তন
+          </p>
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 xl:grid-cols-4">
             {SERVICE_MODULES.map((mod) => {
               const Icon = mod.icon;
               const isActive = activeTab === mod.id;
@@ -1144,25 +1144,44 @@ ${gdApplicantName || "[আপনার নাম]"}
                 <button
                   key={mod.id}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => {
                     handleSelectTab(mod.id);
                   }}
-                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
+                  className={`group flex h-full min-h-[64px] w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-900 active:scale-[0.98] sm:px-3.5 ${
                     isUnderMaintenance
-                      ? "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800"
+                      ? "bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 dark:border-amber-800 shadow-sm hover:border-amber-400 hover:shadow-md hover:-translate-y-0.5"
                       : isActive
-                      ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white shadow-md shadow-emerald-700/25 ring-2 ring-emerald-400"
-                      : "bg-white dark:bg-zinc-850 text-zinc-700 dark:text-zinc-300 border border-zinc-200/90 dark:border-zinc-750 hover:border-emerald-400 dark:hover:border-emerald-600 hover:bg-emerald-50/60 dark:hover:bg-zinc-800"
+                      ? "bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-500/70 dark:border-emerald-500/60 shadow-md shadow-emerald-600/10 ring-1 ring-emerald-500/40"
+                      : "bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm hover:-translate-y-0.5 hover:border-emerald-400/70 dark:hover:border-emerald-600/60 hover:shadow-md"
                   }`}
                 >
-                  <span className={`flex h-4.5 w-4.5 items-center justify-center rounded-lg ${isActive ? "bg-white/20 text-white" : mod.iconColor}`}>
-                    <Icon className="h-3 w-3" />
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-2xs transition-transform duration-300 group-hover:scale-105 ${
+                      isUnderMaintenance
+                        ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
+                        : isActive
+                        ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
+                        : mod.iconColor
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <span>{mod.titleBn}</span>
+                  <span
+                    className={`flex-1 text-xs leading-snug font-black sm:text-[13px] ${
+                      isUnderMaintenance
+                        ? "text-amber-900 dark:text-amber-200"
+                        : isActive
+                        ? "text-emerald-950 dark:text-emerald-50"
+                        : "text-zinc-800 dark:text-zinc-100"
+                    }`}
+                  >
+                    {mod.titleBn}
+                  </span>
                   {isUnderMaintenance ? (
-                    <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-amber-500 text-zinc-950 font-black">আপগ্রেড</span>
+                    <span className="shrink-0 self-start rounded-md bg-amber-500 px-1.5 py-0.5 text-[9px] font-black text-zinc-950">আপগ্রেড</span>
                   ) : isActive ? (
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                    <span className="h-2 w-2 shrink-0 self-start mt-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   ) : null}
                 </button>
               );
