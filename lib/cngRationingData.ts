@@ -57,11 +57,7 @@ export function getLiveCngRationingStatus(bstDate: Date = getBstDate()): CngStat
         "সিলিন্ডার রি-টেস্টিং ছাড়া ৫ বছরের পুরোনো সিএনজি সিলিন্ডারে গ্যাস নেওয়া আইনত দণ্ডনীয়।",
         "সরকারি নির্ধারিত সিএনজি প্রতি ঘনমিটার দর ৪৩.০০ টাকা।",
       ],
-      hotlines: [
-        { titleBn: "তিতাস গ্যাস জরুরি কন্ট্রোল রুম", number: "16496" },
-        { titleBn: "বাখরাবাদ গ্যাস হেল্পলাইন", number: "16223" },
-        { titleBn: "পেট্রোবাংলা হটলাইন", number: "02-55012555" },
-      ],
+      hotlines: [{ titleBn: "তিতাস গ্যাস জরুরি কন্ট্রোল রুম", number: "16496" }, { titleBn: "বাখরাবাদ গ্যাস হেল্পলাইন", number: "16223" }, { titleBn: "পেট্রোবাংলা হটলাইন", number: "02-55012555" }],
     };
   } else {
     // Determine time until next rationing
@@ -92,11 +88,7 @@ export function getLiveCngRationingStatus(bstDate: Date = getBstDate()): CngStat
         "সিলিন্ডার রি-টেস্টিং ছাড়া ৫ বছরের পুরোনো সিএনজি সিলিন্ডারে গ্যাস নেওয়া আইনত দণ্ডনীয়।",
         "সরকারি নির্ধারিত সিএনজি প্রতি ঘনমিটার দর ৪৩.০০ টাকা।",
       ],
-      hotlines: [
-        { titleBn: "তিতাস গ্যাস জরুরি কন্ট্রোল রুম", number: "16496" },
-        { titleBn: "বাখরাবাদ গ্যাস হেল্পলাইন", number: "16223" },
-        { titleBn: "পেট্রোবাংলা হটলাইন", number: "02-55012555" },
-      ],
+      hotlines: [{ titleBn: "তিতাস গ্যাস জরুরি কন্ট্রোল রুম", number: "16496" }, { titleBn: "বাখরাবাদ গ্যাস হেল্পলাইন", number: "16223" }, { titleBn: "পেট্রোবাংলা হটলাইন", number: "02-55012555" }],
     };
   }
 }
@@ -140,7 +132,7 @@ export const PROMINENT_CNG_STATIONS: ProminentCngStation[] = [
     pressureState: "মাঝারি (Moderate)",
     pressureColor: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
     queueCarsEst: 18,
-    phone: "01769-012345",
+    phone: "",
   },
   {
     id: "southern-cng-uttara",
@@ -153,7 +145,7 @@ export const PROMINENT_CNG_STATIONS: ProminentCngStation[] = [
     pressureState: "উচ্চ প্রেশার (High Pressure)",
     pressureColor: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
     queueCarsEst: 20,
-    phone: "01712-887733",
+    phone: "",
   },
   {
     id: "padma-express-highway-cng",
@@ -166,6 +158,6 @@ export const PROMINENT_CNG_STATIONS: ProminentCngStation[] = [
     pressureState: "উচ্চ প্রেশার (High Pressure)",
     pressureColor: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
     queueCarsEst: 6,
-    phone: "01711-552233",
+    phone: "",
   },
 ];

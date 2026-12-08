@@ -103,7 +103,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 21.0, // 9:00 PM
     durationHours: 8.25,
     passengerCapacity: 1450,
-    contactNumber: "01711-344211, 01712-112233",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -136,7 +136,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 19.5, // 7:30 PM
     durationHours: 10.5,
     passengerCapacity: 1300,
-    contactNumber: "01713-982144, 01711-889900",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -168,7 +168,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.5, // 8:30 PM
     durationHours: 8.5,
     passengerCapacity: 1200,
-    contactNumber: "01712-654321",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -201,7 +201,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.5, // 6:30 PM
     durationHours: 12.0,
     passengerCapacity: 1100,
-    contactNumber: "01711-233445",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -233,7 +233,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.0, // 6:00 PM
     durationHours: 12.5,
     passengerCapacity: 1050,
-    contactNumber: "01712-990011",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -264,7 +264,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.0, // 8:00 PM
     durationHours: 6.5,
     passengerCapacity: 1150,
-    contactNumber: "01713-339245",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -295,7 +295,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 10.5, // 10:30 AM
     durationHours: 3.25,
     passengerCapacity: 750,
-    contactNumber: "01711-456789",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "day_highspeed" as const,
     cabins: [
@@ -326,7 +326,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 14.0, // 2:00 PM
     durationHours: 3.25,
     passengerCapacity: 700,
-    contactNumber: "01712-334455",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "day_highspeed" as const,
     cabins: [
@@ -356,7 +356,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 8.0, // 8:00 AM
     durationHours: 5.5,
     passengerCapacity: 600,
-    contactNumber: "01730-060000, 16301",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "day_highspeed" as const,
     cabins: [
@@ -418,7 +418,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.5, // 8:30 PM
     durationHours: 8.5,
     passengerCapacity: 1200,
-    contactNumber: "01711-344211, 01712-112233",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -450,7 +450,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 21.25, // 9:15 PM
     durationHours: 8.25,
     passengerCapacity: 1350,
-    contactNumber: "01711-344211",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -482,7 +482,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 21.5, // 9:30 PM
     durationHours: 8.0,
     passengerCapacity: 1400,
-    contactNumber: "01711-344211",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -514,7 +514,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.75, // 8:45 PM
     durationHours: 8.5,
     passengerCapacity: 1300,
-    contactNumber: "01713-982144",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -545,7 +545,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 19.75, // 7:45 PM
     durationHours: 9.5,
     passengerCapacity: 1250,
-    contactNumber: "01713-982144",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -577,7 +577,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 19.0, // 7:00 PM
     durationHours: 10.5,
     passengerCapacity: 1200,
-    contactNumber: "01713-982144",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -609,7 +609,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.75, // 8:45 PM
     durationHours: 8.5,
     passengerCapacity: 1250,
-    contactNumber: "01712-887766",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -641,7 +641,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 21.0, // 9:00 PM
     durationHours: 8.25,
     passengerCapacity: 1300,
-    contactNumber: "01712-887766",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -672,7 +672,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 21.25, // 9:15 PM
     durationHours: 8.0,
     passengerCapacity: 1350,
-    contactNumber: "01712-887766",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -703,7 +703,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.85, // 8:50 PM
     durationHours: 8.5,
     passengerCapacity: 1200,
-    contactNumber: "01715-554433",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -735,7 +735,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 21.15, // 9:10 PM
     durationHours: 8.25,
     passengerCapacity: 1250,
-    contactNumber: "01715-554433",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -766,7 +766,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.75, // 8:45 PM
     durationHours: 8.5,
     passengerCapacity: 1200,
-    contactNumber: "01711-998877",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -797,7 +797,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 21.0, // 9:00 PM
     durationHours: 8.25,
     passengerCapacity: 1300,
-    contactNumber: "01711-998877",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -829,7 +829,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.5, // 8:30 PM
     durationHours: 8.5,
     passengerCapacity: 1250,
-    contactNumber: "01712-445566",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -861,7 +861,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.75, // 6:45 PM
     durationHours: 11.0,
     passengerCapacity: 1100,
-    contactNumber: "01711-667788",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -893,7 +893,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 19.25, // 7:15 PM
     durationHours: 10.75,
     passengerCapacity: 1150,
-    contactNumber: "01712-556677",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -924,7 +924,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 20.5, // 8:30 PM
     durationHours: 6.5,
     passengerCapacity: 1200,
-    contactNumber: "01713-339245",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -954,7 +954,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 21.0, // 9:00 PM
     durationHours: 6.5,
     passengerCapacity: 1250,
-    contactNumber: "01713-339245",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -984,7 +984,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.5, // 6:30 PM
     durationHours: 10.5,
     passengerCapacity: 1050,
-    contactNumber: "01711-123456",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1015,7 +1015,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.75, // 6:45 PM
     durationHours: 11.5,
     passengerCapacity: 1100,
-    contactNumber: "01711-123456",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1046,7 +1046,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.0, // 6:00 PM
     durationHours: 12.0,
     passengerCapacity: 1150,
-    contactNumber: "01711-233445",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1077,7 +1077,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.0, // 6:00 PM
     durationHours: 12.5,
     passengerCapacity: 1050,
-    contactNumber: "01712-990011",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1108,7 +1108,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 8.0, // 8:00 AM
     durationHours: 3.25,
     passengerCapacity: 750,
-    contactNumber: "01711-456789",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "day_highspeed" as const,
     cabins: [
@@ -1137,7 +1137,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 12.5, // 12:30 PM
     durationHours: 3.25,
     passengerCapacity: 700,
-    contactNumber: "01712-334455",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "day_highspeed" as const,
     cabins: [
@@ -1166,7 +1166,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 14.5, // 2:30 PM
     durationHours: 3.25,
     passengerCapacity: 750,
-    contactNumber: "01713-778899",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "day_highspeed" as const,
     cabins: [
@@ -1195,7 +1195,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 9.5, // 9:30 AM
     durationHours: 3.25,
     passengerCapacity: 720,
-    contactNumber: "01712-114477",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "day_highspeed" as const,
     cabins: [
@@ -1224,7 +1224,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 13.5, // 1:30 PM
     durationHours: 3.25,
     passengerCapacity: 700,
-    contactNumber: "01711-882233",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "day_highspeed" as const,
     cabins: [
@@ -1253,7 +1253,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 17.75, // 5:45 PM
     durationHours: 13.5,
     passengerCapacity: 1100,
-    contactNumber: "01712-339900",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1284,7 +1284,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.0, // 6:00 PM
     durationHours: 13.5,
     passengerCapacity: 1050,
-    contactNumber: "01711-224466",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1315,7 +1315,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 17.25, // 5:15 PM
     durationHours: 14.0,
     passengerCapacity: 1000,
-    contactNumber: "01712-441133",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1346,7 +1346,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.5, // 6:30 PM
     durationHours: 10.0,
     passengerCapacity: 1050,
-    contactNumber: "01711-123456",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1528,7 +1528,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 9.5, // 9:30 AM
     durationHours: 2.0,
     passengerCapacity: 280,
-    contactNumber: "01711-454555, 01970-004455",
+    contactNumber: "",
     onlineBookingUrl: "https://greenlinebd.com",
     serviceCategory: "tourist_cruise" as const,
     cabins: [
@@ -1587,7 +1587,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 7.5, // 7:30 AM
     durationHours: 9.0,
     passengerCapacity: 95,
-    contactNumber: "01712-887766, 01819-445566",
+    contactNumber: "",
     onlineBookingUrl: "https://silvercruises.com",
     serviceCategory: "tourist_cruise" as const,
     cabins: [
@@ -1618,7 +1618,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 17.5, // 5:30 PM
     durationHours: 12.5,
     passengerCapacity: 1100,
-    contactNumber: "01712-345678, 01720-998877",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1650,7 +1650,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 18.0, // 6:00 PM
     durationHours: 13.0,
     passengerCapacity: 1050,
-    contactNumber: "01711-667788, 01713-889900",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1682,7 +1682,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 17.75, // 5:45 PM
     durationHours: 12.5,
     passengerCapacity: 980,
-    contactNumber: "01714-556677, 01815-334455",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [
@@ -1713,7 +1713,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 17.0, // 5:00 PM
     durationHours: 14.5,
     passengerCapacity: 1150,
-    contactNumber: "01715-998811, 01816-778899",
+    contactNumber: "",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "night_luxury" as const,
     cabins: [

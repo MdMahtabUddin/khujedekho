@@ -1121,6 +1121,7 @@ export default function BusRoutesPage() {
 
                       {/* Action Helpline & Live Radar Button */}
                       <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+                        {comp.counterHelpline && (
                         <a
                           href={`tel:${comp.counterHelpline}`}
                           className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2 transition-all shadow-xs cursor-pointer"
@@ -1128,6 +1129,7 @@ export default function BusRoutesPage() {
                           <Phone className="h-3.5 w-3.5" />
                           <span>কাউন্টারে কল: {comp.counterHelpline}</span>
                         </a>
+                        )}
 
                         <button
                           type="button"
@@ -1707,6 +1709,7 @@ export default function BusRoutesPage() {
                     </div>
 
                     <div className="flex items-center gap-1.5">
+                      {trip.driverPhone && (
                       <a
                         href={`tel:${trip.driverPhone}`}
                         title="কাউন্টার / সুপারভাইজারকে কল করুন"
@@ -1714,6 +1717,7 @@ export default function BusRoutesPage() {
                       >
                         <Phone className="h-3.5 w-3.5 text-emerald-600" />
                       </a>
+                      )}
 
                       <button
                         onClick={() => setSelectedBusForModal({ trip, liveState })}
@@ -2524,6 +2528,7 @@ export default function BusRoutesPage() {
                   কাউন্টার / সুপারভাইজার যোগাযোগ:
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
+                  {selectedBusForModal.trip.driverPhone && (
                   <a
                     href={`tel:${selectedBusForModal.trip.driverPhone}`}
                     className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-300 dark:border-emerald-800 px-3 py-1.5 rounded-xl hover:bg-emerald-100 transition-colors"
@@ -2531,9 +2536,12 @@ export default function BusRoutesPage() {
                     <Phone className="h-3.5 w-3.5 text-emerald-600" />
                     <span>কল: {selectedBusForModal.trip.driverPhone}</span>
                   </a>
+                  )}
+                  {selectedBusForModal.trip.hotline && (
                   <span className="text-[10px] font-mono text-zinc-500">
                     হটলাইন: {selectedBusForModal.trip.hotline}
                   </span>
+                  )}
                 </div>
               </div>
             </div>

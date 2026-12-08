@@ -627,6 +627,7 @@ export default function TcbTrucksPage() {
                           {nearestTruckSpotlight.dealerNameBn}
                         </strong>
                       </div>
+                      {nearestTruckSpotlight.dealerPhone && (
                       <a
                         href={`tel:${nearestTruckSpotlight.dealerPhone}`}
                         className="mt-1 inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition-colors shadow-2xs"
@@ -634,6 +635,7 @@ export default function TcbTrucksPage() {
                         <Phone className="h-3.5 w-3.5" />
                         <span>{nearestTruckSpotlight.dealerPhone}</span>
                       </a>
+                      )}
                     </div>
                   </div>
 
@@ -932,6 +934,7 @@ export default function TcbTrucksPage() {
                         </span>
                       </div>
 
+                      {spot.dealerPhone && (
                       <a
                         href={`tel:${spot.dealerPhone}`}
                         className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-white px-3.5 py-1.5 text-xs font-bold hover:bg-emerald-700 transition-colors shadow-2xs self-start sm:self-auto"
@@ -939,6 +942,7 @@ export default function TcbTrucksPage() {
                         <Phone className="h-3.5 w-3.5" />
                         <span>{spot.dealerPhone}</span>
                       </a>
+                      )}
                     </div>
                   </div>
                 ))}

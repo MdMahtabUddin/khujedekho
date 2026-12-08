@@ -60,7 +60,7 @@ export const launchRoutesData: LaunchService[] = [
       familyAc: 3800,
       vipAc: 6500,
     },
-    contactNumbers: ["01711-288288", "01712-445566", "01911-332211"],
+    contactNumbers: [],
     operator: "বিআইডব্লিউটিএ ও লঞ্চ মালিক সমিতি অনুমোদিত",
     facilities: [
       "Central Air Conditioned VIP Cabins",
@@ -109,7 +109,7 @@ export const launchRoutesData: LaunchService[] = [
       familyAc: 1500,
       vipAc: 2500,
     },
-    contactNumbers: ["01715-112233", "01819-445522"],
+    contactNumbers: [],
     operator: "ঢাকা-চাঁদপুর লঞ্চ অপারেটর্স",
     facilities: [
       "Rapid Commute to Hilsa Capital Chandpur",
@@ -152,7 +152,7 @@ export const launchRoutesData: LaunchService[] = [
       familyAc: 3200,
       vipAc: 5500,
     },
-    contactNumbers: ["01718-998877", "01922-334455"],
+    contactNumbers: [],
     operator: "ভোলা রিভার ট্রান্সপোর্ট অ্যাসোসিয়েশন",
     facilities: [
       "Modern Passenger Lounges",
@@ -195,7 +195,7 @@ export const launchRoutesData: LaunchService[] = [
       familyAc: 4000,
       vipAc: 7000,
     },
-    contactNumbers: ["01713-556677", "01817-667788"],
+    contactNumbers: [],
     operator: "পটুয়াখালী নৌযান অ্যাসোসিয়েশন",
     facilities: [
       "Direct link for travelers going to Kuakata Sea Beach",
@@ -235,7 +235,7 @@ export const launchRoutesData: LaunchService[] = [
       familyAc: 4500,
       vipAc: 7500,
     },
-    contactNumbers: ["01720-334488", "01815-998822"],
+    contactNumbers: [],
     operator: "হাতিয়া-উপকূলীয় নৌযান সমিতি",
     facilities: [
       "Heavy Coastal Certified River Vessels",

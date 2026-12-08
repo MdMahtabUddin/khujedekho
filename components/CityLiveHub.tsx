@@ -407,7 +407,7 @@ export function CityLiveHub() {
       area: "কলাবাগান, মিরপুর রোড",
       slug: "lazz-pharma-kalabagan",
       desc: "সার্বক্ষণিক মডেল ফার্মেসি, জরুরি প্রেসক্রিপশন ও বেবি কেয়ার সামগ্রী পাওয়া যায়।",
-      phone: "+880 1711-234567",
+      phone: "",
     },
     {
       name: "তামান্না ফার্মেসি মিরপুর ১০",
@@ -417,7 +417,7 @@ export function CityLiveHub() {
       area: "মিরপুর ১০ গোলচত্বর",
       slug: "tamanna-pharmacy-mirpur-10",
       desc: "মিরপুর ১০ মোড়ে ২৪ ঘণ্টা খোলা শতভাগ নির্ভরযোগ্য ওষুধের দোকান।",
-      phone: "+880 1711-445566",
+      phone: "",
     },
     {
       name: "আল-রাজি ফার্মেসি ফার্মগেট",
@@ -427,7 +427,7 @@ export function CityLiveHub() {
       area: "ফার্মগেট পুলিশ বক্স সংলগ্ন",
       slug: "al-razi-pharmacy-farmgate",
       desc: "মধ্যরাতে জরুরি ইনজেকশন, স্যালাইন ও লাইফ সেভিং মেডিসিন সেবা।",
-      phone: "01712-334455",
+      phone: "",
     },
     {
       name: "ঢাকা মেডিকেল কলেজ হাসপাতাল (DMCH)",
@@ -457,7 +457,7 @@ export function CityLiveHub() {
       area: "নাজিরা বাজার, পুরান ঢাকা",
       slug: "haji-biryani-nazira-bazar",
       desc: "রাত ১:০০ থেকে ২:০০ টা পর্যন্ত খাঁটি সরিষার তেলের খাসির বিরিয়ানি।",
-      phone: "01711-000000",
+      phone: "",
     },
     {
       name: "স্টার হোটেল অ্যান্ড কাবাব",
@@ -477,7 +477,7 @@ export function CityLiveHub() {
       area: "বিমানবন্দর সড়ক, কুর্মিটোলা",
       slug: "trust-filling-station-airport",
       desc: "সারারাত অকটেন, পেট্রোল, ডিজেল ও টায়ার প্রেশার চেক পয়েন্ট সচল।",
-      phone: "01713-112233",
+      phone: "",
     },
   ];
 
@@ -1134,6 +1134,7 @@ export function CityLiveHub() {
                   </div>
 
                   <div className="mt-4 pt-2.5 border-t border-zinc-200/60 dark:border-zinc-750 flex items-center justify-between">
+                    {item.phone ? (
                     <a
                       href={`tel:${item.phone}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 rounded-xl transition-colors"
@@ -1141,6 +1142,7 @@ export function CityLiveHub() {
                       <Phone className="h-3.5 w-3.5 text-emerald-600" />
                       <span>{lang === "bn" ? "কল করুন" : "Call"}</span>
                     </a>
+                    ) : <span />}
                     <Link
                       href={`/business/${item.slug}`}
                       className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"

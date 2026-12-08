@@ -628,6 +628,7 @@ export default function LaunchSchedulePage() {
                     {lang === "bn" ? "স্টপেজ ও কেবিন" : "Stops & Cabins"}
                   </button>
 
+                  {launch.contactNumber && (
                   <a
                     href={`tel:${launch.contactNumber.split(",")[0].trim()}`}
                     className="h-9 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white hover:bg-zinc-50 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1 transition-colors"
@@ -636,6 +637,7 @@ export default function LaunchSchedulePage() {
                     <Phone className="h-3.5 w-3.5 text-emerald-600" />
                     <span>{lang === "bn" ? "কল" : "Call"}</span>
                   </a>
+                  )}
 
                   <a
                     href={launch.onlineBookingUrl}
@@ -940,6 +942,7 @@ export default function LaunchSchedulePage() {
             </div>
 
             <div className="px-5 py-3.5 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900 flex items-center justify-between">
+              {selectedLaunchModal.contactNumber ? (
               <a
                 href={`tel:${selectedLaunchModal.contactNumber.split(",")[0].trim()}`}
                 className="font-semibold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1.5 text-xs"
@@ -947,6 +950,7 @@ export default function LaunchSchedulePage() {
                 <Phone className="h-3.5 w-3.5" />
                 <span>{selectedLaunchModal.contactNumber.split(",")[0]}</span>
               </a>
+              ) : <span />}
 
               <a
                 href={selectedLaunchModal.onlineBookingUrl}

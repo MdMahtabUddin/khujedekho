@@ -57,7 +57,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -107,7 +107,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "মহাখালী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -156,7 +156,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -206,7 +206,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "মহাখালী"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -266,7 +266,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -316,7 +316,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -365,7 +365,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01819-334455",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -415,7 +415,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -475,7 +475,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "টিটি পাড়া"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -525,7 +525,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "টিটি পাড়া"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -574,7 +574,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "টিটি পাড়া"
         ],
-        "counterHelpline": "01819-334455",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -624,7 +624,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "টিটি পাড়া"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -684,7 +684,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -734,7 +734,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -783,7 +783,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -833,7 +833,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -893,7 +893,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -943,7 +943,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -992,7 +992,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1042,7 +1042,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1102,7 +1102,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1152,7 +1152,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1201,7 +1201,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1251,7 +1251,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1311,7 +1311,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01729-556677",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1361,7 +1361,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1410,7 +1410,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1460,7 +1460,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1520,7 +1520,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1570,7 +1570,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1619,7 +1619,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1669,7 +1669,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1729,7 +1729,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1779,7 +1779,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1828,7 +1828,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1878,7 +1878,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -1938,7 +1938,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -1988,7 +1988,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2037,7 +2037,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2087,7 +2087,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2147,7 +2147,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "আরামবাগ"
         ],
-        "counterHelpline": "01729-556677",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2197,7 +2197,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "আরামবাগ"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2246,7 +2246,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "আরামবাগ"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2296,7 +2296,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "আরামবাগ"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2356,7 +2356,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2406,7 +2406,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2455,7 +2455,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2505,7 +2505,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2565,7 +2565,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2615,7 +2615,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2664,7 +2664,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2714,7 +2714,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2774,7 +2774,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2824,7 +2824,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2873,7 +2873,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -2923,7 +2923,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -2983,7 +2983,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "টিটি পাড়া",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01712-446688",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3033,7 +3033,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "টিটি পাড়া",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3082,7 +3082,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "টিটি পাড়া",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01817-554433",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3132,7 +3132,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "টিটি পাড়া",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01815-667788",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3192,7 +3192,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "ফকিরাপুল",
           "আরামবাগ"
         ],
-        "counterHelpline": "01712-446688",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3242,7 +3242,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "ফকিরাপুল",
           "আরামবাগ"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3291,7 +3291,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "ফকিরাপুল",
           "আরামবাগ"
         ],
-        "counterHelpline": "01817-554433",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3341,7 +3341,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "ফকিরাপুল",
           "আরামবাগ"
         ],
-        "counterHelpline": "01815-667788",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3401,7 +3401,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "ফকিরাপুল",
           "আরামবাগ"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3451,7 +3451,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "ফকিরাপুল",
           "আরামবাগ"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3500,7 +3500,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "ফকিরাপুল",
           "আরামবাগ"
         ],
-        "counterHelpline": "01819-334455",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3550,7 +3550,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "ফকিরাপুল",
           "আরামবাগ"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3610,7 +3610,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "কলাবাগান"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3660,7 +3660,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "কলাবাগান"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3709,7 +3709,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "কলাবাগান"
         ],
-        "counterHelpline": "01819-334455",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3759,7 +3759,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "কলাবাগান"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3819,7 +3819,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3869,7 +3869,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -3918,7 +3918,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -3968,7 +3968,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4028,7 +4028,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গুলিস্তান"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4078,7 +4078,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গুলিস্তান"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4127,7 +4127,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গুলিস্তান"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4177,7 +4177,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গুলিস্তান"
         ],
-        "counterHelpline": "01886-099999",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4237,7 +4237,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4287,7 +4287,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4336,7 +4336,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4386,7 +4386,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4446,7 +4446,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4496,7 +4496,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4545,7 +4545,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4595,7 +4595,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4655,7 +4655,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4705,7 +4705,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4754,7 +4754,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4804,7 +4804,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4864,7 +4864,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01729-556677",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -4914,7 +4914,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -4963,7 +4963,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5013,7 +5013,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5073,7 +5073,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5123,7 +5123,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5172,7 +5172,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5222,7 +5222,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5282,7 +5282,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "টিটি পাড়া",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01712-446688",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5332,7 +5332,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "টিটি পাড়া",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5381,7 +5381,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "টিটি পাড়া",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01817-554433",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5431,7 +5431,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "টিটি পাড়া",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01815-667788",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5490,7 +5490,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5539,7 +5539,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5587,7 +5587,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01886-099999",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5636,7 +5636,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5696,7 +5696,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5746,7 +5746,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5795,7 +5795,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5845,7 +5845,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -5905,7 +5905,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -5955,7 +5955,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6004,7 +6004,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6054,7 +6054,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6114,7 +6114,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গুলিস্তান",
           "ফার্মগেট"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6164,7 +6164,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গুলিস্তান",
           "ফার্মগেট"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6213,7 +6213,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গুলিস্তান",
           "ফার্মগেট"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6263,7 +6263,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গুলিস্তান",
           "ফার্মগেট"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6323,7 +6323,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মতিঝিল",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "গুলিস্তান ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6373,7 +6373,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মতিঝিল",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গুলিস্তান ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6422,7 +6422,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মতিঝিল",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গুলিস্তান ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6472,7 +6472,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মতিঝিল",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "গুলিস্তান ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6532,7 +6532,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "পোস্তগোলা",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "গুলিস্তান ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6582,7 +6582,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "পোস্তগোলা",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গুলিস্তান ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6631,7 +6631,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "পোস্তগোলা",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গুলিস্তান ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6681,7 +6681,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "পোস্তগোলা",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "গুলিস্তান ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6740,7 +6740,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "হেমায়েতপুর"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6789,7 +6789,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "হেমায়েতপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6837,7 +6837,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "হেমায়েতপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6886,7 +6886,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "হেমায়েতপুর"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -6946,7 +6946,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কাঁচপুর"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -6996,7 +6996,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কাঁচপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7045,7 +7045,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কাঁচপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7095,7 +7095,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কাঁচপুর"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7155,7 +7155,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7205,7 +7205,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7254,7 +7254,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7304,7 +7304,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01886-099999",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7364,7 +7364,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গুলিস্তান"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7414,7 +7414,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গুলিস্তান"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7463,7 +7463,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গুলিস্তান"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7513,7 +7513,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গুলিস্তান"
         ],
-        "counterHelpline": "01886-099999",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7573,7 +7573,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "পোস্তগোলা"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7623,7 +7623,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "পোস্তগোলা"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7672,7 +7672,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "পোস্তগোলা"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7722,7 +7722,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "পোস্তগোলা"
         ],
-        "counterHelpline": "01886-099999",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7781,7 +7781,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7830,7 +7830,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7878,7 +7878,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -7927,7 +7927,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "সায়েদাবাদ"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -7987,7 +7987,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "কুড়িল"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8037,7 +8037,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "কুড়িল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8086,7 +8086,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "কুড়িল"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8136,7 +8136,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "কুড়িল"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8196,7 +8196,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8246,7 +8246,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8295,7 +8295,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8345,7 +8345,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8404,7 +8404,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01712-446688",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8453,7 +8453,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8501,7 +8501,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01817-554433",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8550,7 +8550,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01815-667788",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8609,7 +8609,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01712-446688",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8658,7 +8658,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8706,7 +8706,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01817-554433",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8755,7 +8755,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01815-667788",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8815,7 +8815,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8865,7 +8865,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -8914,7 +8914,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01819-334455",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -8964,7 +8964,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "আরামবাগ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9024,7 +9024,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9074,7 +9074,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9123,7 +9123,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9173,7 +9173,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9233,7 +9233,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9283,7 +9283,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9332,7 +9332,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9382,7 +9382,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "ফকিরাপুল"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9442,7 +9442,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9492,7 +9492,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9541,7 +9541,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9591,7 +9591,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9651,7 +9651,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9701,7 +9701,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9750,7 +9750,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9800,7 +9800,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9860,7 +9860,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -9910,7 +9910,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -9959,7 +9959,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10009,7 +10009,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10069,7 +10069,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10119,7 +10119,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10168,7 +10168,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10218,7 +10218,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10278,7 +10278,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10328,7 +10328,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10377,7 +10377,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10427,7 +10427,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10487,7 +10487,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10537,7 +10537,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10586,7 +10586,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10636,7 +10636,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "মহাখালী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10696,7 +10696,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10746,7 +10746,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10795,7 +10795,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10845,7 +10845,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -10905,7 +10905,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -10955,7 +10955,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11004,7 +11004,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11054,7 +11054,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11114,7 +11114,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-778899",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11164,7 +11164,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11213,7 +11213,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11263,7 +11263,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "কল্যাণপুর",
           "শ্যামলী"
         ],
-        "counterHelpline": "01762-684400",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11323,7 +11323,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11373,7 +11373,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11422,7 +11422,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11472,7 +11472,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "কল্যাণপুর"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "গাবতলী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11532,7 +11532,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11582,7 +11582,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11631,7 +11631,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11681,7 +11681,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11741,7 +11741,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11791,7 +11791,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11840,7 +11840,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -11890,7 +11890,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -11950,7 +11950,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12000,7 +12000,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12049,7 +12049,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12099,7 +12099,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "বাবুবাজার"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12159,7 +12159,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01711-445566",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12209,7 +12209,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01711-600555",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12258,7 +12258,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01713-112233",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12308,7 +12308,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01714-225577",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12368,7 +12368,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01729-556677",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12418,7 +12418,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12467,7 +12467,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12517,7 +12517,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12576,7 +12576,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01729-556677",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12625,7 +12625,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12673,7 +12673,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12722,7 +12722,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "সায়েদাবাদ",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12782,7 +12782,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01729-556677",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12832,7 +12832,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12881,7 +12881,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -12931,7 +12931,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "গাবতলী",
           "যাত্রাবাড়ী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -12991,7 +12991,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01729-556677",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -13041,7 +13041,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -13090,7 +13090,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01712-889900",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -13140,7 +13140,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "যাত্রাবাড়ী",
           "গাবতলী"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "সায়েদাবাদ ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -13199,7 +13199,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -13248,7 +13248,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -13296,7 +13296,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01886-099999",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -13345,7 +13345,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -13404,7 +13404,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -13453,7 +13453,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -13501,7 +13501,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01886-099999",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -13550,7 +13550,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "আব্দুল্লাহপুর"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -13609,7 +13609,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কুড়িল বিশ্বরোড"
         ],
-        "counterHelpline": "01869-808080",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -13658,7 +13658,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কুড়িল বিশ্বরোড"
         ],
-        "counterHelpline": "01713-049544",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",
@@ -13706,7 +13706,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কুড়িল বিশ্বরোড"
         ],
-        "counterHelpline": "01886-099999",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "সুপার কুল এসি",
@@ -13755,7 +13755,7 @@ export const ALL_DISTRICTS_BUS_SERVICES: DistrictBusScheduleInfo[] = [
           "মহাখালী",
           "কুড়িল বিশ্বরোড"
         ],
-        "counterHelpline": "01711-232333",
+        "counterHelpline": "",
         "counterAddressBn": "মহাখালী ও আরামবাগ সেন্ট্রাল কাউন্টার",
         "features": [
           "পুশব্যাক আরামদায়ক সিট",

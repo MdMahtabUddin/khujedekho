@@ -936,7 +936,7 @@ export function BdTicketsLiveHub() {
                   <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">{scheduleModal.route.routeTitleBn}</span>
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  দূরত্ব: {scheduleModal.route.distanceKm} কিমি • আনুমানিক সময়: {scheduleModal.route.durationBn} • যোগাযোগ: {scheduleModal.operator.hotline}
+                  দূরত্ব: {scheduleModal.route.distanceKm} কিমি • আনুমানিক সময়: {scheduleModal.route.durationBn} • {scheduleModal.operator.hotline ? `যোগাযোগ: ${scheduleModal.operator.hotline}` : ""}
                 </p>
               </div>
 
@@ -1071,6 +1071,7 @@ export function BdTicketsLiveHub() {
                 <span className="text-zinc-500">সরাসরি সিট বুকিং ও ছাড়ার কাউন্টারের জন্য যোগাযোগ করুন</span>
               </div>
 
+              {scheduleModal.operator.hotline && (
               <a
                 href={`tel:${scheduleModal.operator.hotline}`}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3.5 py-1.5 shadow-xs transition-all active:scale-95"
@@ -1078,6 +1079,7 @@ export function BdTicketsLiveHub() {
                 <Phone className="h-3.5 w-3.5" />
                 <span>{scheduleModal.operator.hotline}</span>
               </a>
+              )}
             </div>
           </div>
         </div>
@@ -1097,13 +1099,6 @@ export function BdTicketsLiveHub() {
               কাউন্টার টিকিট সার্ভিস ও নিয়মিত শিডিউলের জন্য অনুমোদিত পরিবহন কোম্পানি তালিকা
             </p>
           </div>
-          <a
-            href="tel:01730060000"
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 px-3 py-1 text-xs font-bold"
-          >
-            <Phone className="h-3 w-3" />
-            <span>সেন্ট্রাল হটলাইন: ০১৭৩০-০৬০০০০</span>
-          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2">
@@ -1135,6 +1130,7 @@ export function BdTicketsLiveHub() {
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="text-zinc-500">যোগাযোগ/হটলাইন:</span>
+                  {op.hotline ? (
                   <a
                     href={`tel:${op.hotline}`}
                     className="font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
@@ -1142,6 +1138,9 @@ export function BdTicketsLiveHub() {
                     <Phone className="h-2.5 w-2.5" />
                     <span>{op.hotline}</span>
                   </a>
+                  ) : (
+                    <span className="font-bold text-zinc-400">—</span>
+                  )}
                 </div>
               </div>
             </div>

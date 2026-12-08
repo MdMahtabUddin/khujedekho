@@ -37,7 +37,7 @@ export const BDTICKETS_OPERATORS: BdTicketsOperator[] = [
     "nameBn": "গ্রীন লাইন পরিবহন",
     "category": "Luxury VIP & Sleeper",
     "badge": "প্রিমিয়াম ক্লাস",
-    "hotline": "01730-060000",
+    "hotline": "",
     "types": [
       "Scania Multi-Axle",
       "Double Decker",
@@ -157,7 +157,7 @@ export const BDTICKETS_OPERATORS: BdTicketsOperator[] = [
     "nameBn": "সাকুরা পরিবহন",
     "category": "Southern Highway Express",
     "badge": "পদ্মা সেতু ও দক্ষিণাঞ্চল",
-    "hotline": "01729-556677",
+    "hotline": "",
     "types": [
       "Hino 1J Non-AC",
       "Hyundai AC",
@@ -177,7 +177,7 @@ export const BDTICKETS_OPERATORS: BdTicketsOperator[] = [
     "nameBn": "ইকোনো সার্ভিস",
     "category": "Eastern Highway Express",
     "badge": "নোয়াখালী ও ফেনী স্পেশাল",
-    "hotline": "01713-112233",
+    "hotline": "",
     "types": [
       "Hino Non-AC",
       "Hino AC",
@@ -195,7 +195,7 @@ export const BDTICKETS_OPERATORS: BdTicketsOperator[] = [
     "nameBn": "সৌদিয়া কোচ সার্ভিস",
     "category": "Inter-District Express",
     "badge": "দক্ষিণ ও পূর্বাঞ্চল",
-    "hotline": "01819-212121",
+    "hotline": "",
     "types": [
       "Mercedes-Benz AC",
       "Scania AC",
@@ -214,7 +214,7 @@ export const BDTICKETS_OPERATORS: BdTicketsOperator[] = [
     "nameBn": "সেন্টমার্টিন পরিবহন",
     "category": "Coastal Tourism Special",
     "badge": "ট্যুরিজম ও সমুদ্রসৈকত",
-    "hotline": "01715-334455",
+    "hotline": "",
     "types": [
       "Hyundai Universe AC",
       "Sleeper Class",
@@ -232,7 +232,7 @@ export const BDTICKETS_OPERATORS: BdTicketsOperator[] = [
     "nameBn": "সিল্ক লাইন ট্রাভেলস",
     "category": "North-West AC Express",
     "badge": "রাজশাহী রুটের ঐতিহ্য",
-    "hotline": "01711-343434",
+    "hotline": "",
     "types": [
       "Scania AC",
       "Hyundai AC",
@@ -249,7 +249,7 @@ export const BDTICKETS_OPERATORS: BdTicketsOperator[] = [
     "nameBn": "নাবিল পরিবহন",
     "category": "North Bengal Super Express",
     "badge": "রংপুর ও দিনাজপুর স্পেশাল",
-    "hotline": "01711-445566",
+    "hotline": "",
     "types": [
       "Scania Multi-Axle AC",
       "Sleeper Coach",
@@ -3451,6 +3451,6 @@ export const BDTICKETS_TELEMETRY_STATS = {
   minFare: Math.min(...BDTICKETS_ROUTES.map(r => r.startingPrice)),
   maxFare: Math.max(...BDTICKETS_ROUTES.map(r => r.sleeperPrice)),
   lastUpdatedBn: "রিয়েল-টাইম আন্তঃজেলা বাস ট্র্যাকিং ডেটা",
-  helpline: "01730-060000",
+  helpline: "",
   officialPortal: "/buses"
 };

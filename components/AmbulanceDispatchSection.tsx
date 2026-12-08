@@ -114,15 +114,14 @@ export function AmbulanceDispatchSection({ full = false }: { full?: boolean }) {
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-100">
-                  জরুরি অ্যাম্বুলেন্স লাইভ ডিসপ্যাচ হাব
+                  জরুরি অ্যাম্বুলেন্স সেবা ও ডিসপ্যাচ তথ্য
                 </h2>
                 <span className="text-[10px] bg-rose-600 text-white font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" />
-                  <span>২৪ ঘণ্টা লাইভ</span>
+                  <span>জরুরি সেবা</span>
                 </span>
               </div>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                ঢাকা, চট্টগ্রাম ও সিলেট বিভাগ সহ সকল জেলার আইসিইউ ভেন্টিলেটর, কার্ডিয়াক এসি ও ফ্রিজিং অ্যাম্বুলেন্স।
+                জাতীয় জরুরি সেবা ৯৯৯, ফায়ার সার্ভিস ও যাচাইকৃত ডিসপ্যাচারদের মাধ্যমে অ্যাম্বুলেন্স পাওয়ার তথ্য এবং স্বচ্ছ ভাড়ার ধারণা।
               </p>
             </div>
           </div>
@@ -141,7 +140,7 @@ export function AmbulanceDispatchSection({ full = false }: { full?: boolean }) {
                 href="/health_info"
                 className="inline-flex items-center gap-1 rounded-2xl border border-zinc-200 dark:border-zinc-700 px-3.5 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               >
-                <span>সকল অ্যাম্বুলেন্স ({LIVE_AMBULANCE_FLEET.length}+)</span>
+                <span>অ্যাম্বুলেন্স সেবা ও ভাড়ার তালিকা</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             )}
@@ -247,7 +246,9 @@ export function AmbulanceDispatchSection({ full = false }: { full?: boolean }) {
               </div>
             </div>
 
-            {/* Search & Category Filter (from the former /ambulance page) */}
+            {/* Search & Category Filter (from the former /ambulance page) —
+                only shown when verified units exist */}
+            {LIVE_AMBULANCE_FLEET.length > 0 && (
             <div className="flex flex-col sm:flex-row items-center gap-3">
               <div className="relative w-full sm:w-80 shrink-0">
                 <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-zinc-400" />
@@ -276,9 +277,23 @@ export function AmbulanceDispatchSection({ full = false }: { full?: boolean }) {
                 ))}
               </div>
             </div>
+            )}
           </>
         )}
 
+        {LIVE_AMBULANCE_FLEET.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 p-5 text-center space-y-2">
+            <p className="text-sm font-black text-zinc-800 dark:text-zinc-100">
+              এই মুহূর্তে কোনো যাচাইকৃত অ্যাম্বুলেন্স ইউনিটের তালিকা আমাদের কাছে নেই
+            </p>
+            <p className="text-xs text-zinc-500 leading-relaxed">
+              জরুরি প্রয়োজনে জাতীয় জরুরি সেবা <strong className="text-rose-600">৯৯৯</strong>-এ কল করুন
+              অথবা উপরের সরকারি ডিসপ্যাচারদের নম্বরে যোগাযোগ করুন। যাচাই করা অপারেটর পাওয়া গেলে
+              তাদের তথ্য এখানে যোগ করা হবে।
+            </p>
+          </div>
+        ) : (
+          <>
         {/* Division Filter */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
           <span className="text-[11px] font-black text-zinc-400 uppercase tracking-wider shrink-0 mr-1">
@@ -302,11 +317,7 @@ export function AmbulanceDispatchSection({ full = false }: { full?: boolean }) {
         {full && (
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-zinc-500">
-              বর্তমানে মোট {filtered.length}টি রেডি অ্যাম্বুলেন্স ইউনিট তালিকাভুক্ত
-            </span>
-            <span className="text-xs text-emerald-600 font-bold flex items-center gap-1">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <span>গড় রেসপন্স টাইম: ৫ – ১০ মিনিট</span>
+              মোট {filtered.length}টি যাচাইকৃত অ্যাম্বুলেন্স ইউনিট তালিকাভুক্ত
             </span>
           </div>
         )}
@@ -356,6 +367,9 @@ export function AmbulanceDispatchSection({ full = false }: { full?: boolean }) {
             )
           )}
         </div>
+
+          </>
+        )}
 
         {/* Transparent Fare Reference Strip (compact form only — the full
             form shows the complete 5-category matrix above) */}

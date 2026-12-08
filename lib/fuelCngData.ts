@@ -170,7 +170,7 @@ export const POPULAR_CNG_PETROL_PUMPS: CngStationItem[] = [
     isOpen24Hours: true,
     status: "open",
     statusTextBn: "২৪ ঘণ্টা পেট্রোল-অকটেন সচল • সিএনজি রেশনিং ছাড়া উন্মুক্ত",
-    phone: "01711-223344",
+    phone: "",
     googleMapsUrl: "https://maps.google.com/?q=Trust+Filling+Station+Airport+Dhaka",
   },
   {
@@ -206,7 +206,7 @@ export const POPULAR_CNG_PETROL_PUMPS: CngStationItem[] = [
     isOpen24Hours: true,
     status: "open",
     statusTextBn: "সার্বক্ষণিক সচল • ডিজিটাল মিটার ও প্রিমিয়াম অকটেন",
-    phone: "01819-334455",
+    phone: "",
     googleMapsUrl: "https://maps.google.com/?q=Southern+Automobiles+Dhanmondi+Dhaka",
   },
   {
@@ -224,7 +224,7 @@ export const POPULAR_CNG_PETROL_PUMPS: CngStationItem[] = [
     isOpen24Hours: true,
     status: "open",
     statusTextBn: "ইভি ফাস্ট চার্জার সহ ২৪ ঘণ্টা ফুয়েল পাম্প",
-    phone: "01911-889900",
+    phone: "",
     googleMapsUrl: "https://maps.google.com/?q=Uttara+Filling+Station+Dhaka",
   },
   {
@@ -242,7 +242,7 @@ export const POPULAR_CNG_PETROL_PUMPS: CngStationItem[] = [
     isOpen24Hours: true,
     status: "open",
     statusTextBn: "সরকারি পদ্মা অয়েল অনুমোদিত মডেল ডিপো পাম্প",
-    phone: "031-712345",
+    phone: "",
     googleMapsUrl: "https://maps.google.com/?q=Padma+Oil+Agrabad+Chattogram",
   },
   {
@@ -260,7 +260,7 @@ export const POPULAR_CNG_PETROL_PUMPS: CngStationItem[] = [
     isOpen24Hours: true,
     status: "open",
     statusTextBn: "হাই প্রেসার গ্যাস কম্প্রেসার ও অকটেন রিফুয়েলিং",
-    phone: "0821-723456",
+    phone: "",
     googleMapsUrl: "https://maps.google.com/?q=Surma+CNG+Station+Sylhet",
   },
 ];
