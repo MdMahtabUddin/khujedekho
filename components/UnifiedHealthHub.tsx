@@ -362,7 +362,7 @@ export default function UnifiedHealthHub({
                   </span>
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Link
-                      href="/ambulance"
+                      href="#ambulance-directory"
                       className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition-colors"
                     >
                       অ্যাম্বুলেন্স ডিরেক্টরি
@@ -377,8 +377,8 @@ export default function UnifiedHealthHub({
                 </div>
               </div>
             </div>
-            <div className="-m-2">
-              <AmbulanceDispatchSection />
+            <div id="ambulance-directory" className="-m-2 scroll-mt-24">
+              <AmbulanceDispatchSection full />
             </div>
           </div>
         )}

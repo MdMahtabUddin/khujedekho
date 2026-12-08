@@ -84,7 +84,7 @@ export default function EmergencyHelplinePage() {
             <span>{lang === "en" ? "Hospitals" : "হাসপাতাল"}</span>
           </Link>
           <Link
-            href="/ambulance"
+            href="/health_info"
             className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-zinc-700 dark:text-zinc-300 font-semibold transition-colors"
           >
             <Ambulance className="h-3.5 w-3.5 text-amber-500" />

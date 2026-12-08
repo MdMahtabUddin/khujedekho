@@ -5,6 +5,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Train, Bus, Ship, Plane, Fuel, Receipt } from "lucide-react";
 import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
+import { LiveTransitAlerts } from "@/components/LiveTransitAlerts";
 import { useLanguage } from "@/components/LanguageContext";
 
 export default function TransitPage() {
@@ -58,6 +59,9 @@ export default function TransitPage() {
             : "ঢাকা মেট্রোরেল (MRT-6), সিটি ও আন্তঃজেলা বাস রুট, বাংলাদেশ রেলওয়ে ট্রেন, সদরঘাট লঞ্চ ও বিমান ফ্লাইট সময়সূচি এক জায়গায়।"}
         </p>
       </header>
+
+      {/* Live alert cards merged from the former /live-tracking hub */}
+      <LiveTransitAlerts />
 
       <TransitFourTabsHub />
     </main>

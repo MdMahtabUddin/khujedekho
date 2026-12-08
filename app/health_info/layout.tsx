@@ -22,6 +22,15 @@ export const metadata: Metadata = {
     "জাতীয় জরুরি হেল্পলাইন ৯৯৯",
     "সরকারি হাসপাতাল তালিকা",
     "dhaka 24/7 hospital emergency number",
+    // Folded in from the former /ambulance page (merged into this hub)
+    "জরুরি অ্যাম্বুলেন্স সার্ভিস ঢাকা",
+    "Ambulance service Dhaka 24/7",
+    "আইসিইউ অ্যাম্বুলেন্স ফোন নম্বর",
+    "ICU ambulance bangladesh",
+    "ফ্রিজার অ্যাম্বুলেন্স ঢাকা",
+    "ধানমন্ডি অ্যাম্বুলেন্স সার্ভিস",
+    "উত্তরা অ্যাম্বুলেন্স নম্বর",
+    "মিরপুর অ্যাম্বুলেন্স সার্ভিস",
   ],
   alternates: {
     canonical: "https://khujedekho.xyz/health_info",

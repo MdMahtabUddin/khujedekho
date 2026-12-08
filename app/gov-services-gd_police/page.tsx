@@ -1,22 +1,11 @@
-import React, { Suspense } from "react";
-import type { Metadata } from "next";
-import { GovServicesContent } from "@/components/GovServicesClient";
-import { buildGovServiceMetadata, buildGovServiceJsonLd } from "@/lib/govServicesSeo";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = buildGovServiceMetadata("gd_police");
-
-const jsonLd = buildGovServiceJsonLd("gd_police");
-
-export default function GovServicesGdPolicePage() {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <Suspense fallback={<div className="min-h-screen p-8 text-center text-xs text-zinc-500">লোড হচ্ছে...</div>}>
-        <GovServicesContent initialTab="gd_police" detail />
-      </Suspense>
-    </>
-  );
+// The standalone online-GD detail route has been removed — the module's
+// content already lives on /police-services (both render the same
+// lib/policeServicesData datasets), and its one extra detail (the GD
+// tracking number issued on submission) has been merged into the
+// "অনলাইন জিডি" tab there. The gd_police module code in
+// GovServicesClient is untouched.
+export default function GovServicesGdPoliceRedirectPage() {
+  permanentRedirect("/police-services#online-gd");
 }

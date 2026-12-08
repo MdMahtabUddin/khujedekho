@@ -256,7 +256,7 @@ export default function DghsSystemsPanel({
             </span>
             <div className="flex flex-wrap gap-2 pt-1">
               <Link
-                href="/ambulance"
+                href="/health_info"
                 className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition-colors"
               >
                 🚑 অ্যাম্বুলেন্স ডিরেক্টরি

@@ -197,7 +197,7 @@ ${applicantName || "[আপনার নাম]"}
         {activeTab === "online_gd" && (
           <div className="space-y-6">
             {/* Top Official Portal CTA */}
-            <div className="rounded-3xl border border-blue-200 dark:border-blue-900/60 bg-gradient-to-r from-blue-50/70 via-indigo-50/50 to-emerald-50/60 dark:from-blue-950/40 dark:via-zinc-900 dark:to-zinc-900 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div id="online-gd" className="scroll-mt-24 rounded-3xl border border-blue-200 dark:border-blue-900/60 bg-gradient-to-r from-blue-50/70 via-indigo-50/50 to-emerald-50/60 dark:from-blue-950/40 dark:via-zinc-900 dark:to-zinc-900 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <span className="text-[11px] font-black uppercase text-blue-700 dark:text-blue-400 tracking-wider">
                   অফিসিয়াল সরকারি সেবা
@@ -283,6 +283,22 @@ ${applicantName || "[আপনার নাম]"}
                     <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{s.desc}</p>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* GD tracking number & copy preservation (merged from the former
+                /gov-services-gd_police module — its step-5 tracking detail) */}
+            <div className="rounded-3xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/20 p-6 flex items-start gap-3">
+              <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h3 className="text-sm sm:text-base font-black text-zinc-900 dark:text-white">
+                  জিডি ট্র্যাকিং নম্বর ও কপি সংরক্ষণ করুন
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  আবেদন সাবমিট করার সাথে সাথেই আপনি একটি অনলাইন জিডি ট্র্যাকিং নম্বর ও কিউআর কোডসহ অফিসিয়াল PDF কপি পাবেন।
+                  কপিটি ডাউনলোড করে সংরক্ষণ করুন — পরবর্তীতে থানায় বা যেকোনো আইনি প্রয়োজনে এই ট্র্যাকিং নম্বর ও জিডি কপিটিই
+                  আপনার আবেদনের প্রমাণ হিসেবে লাগবে।
+                </p>
               </div>
             </div>
 

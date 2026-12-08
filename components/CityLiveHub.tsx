@@ -759,7 +759,7 @@ export function CityLiveHub() {
                   <span>{lang === "bn" ? "শেয়ার বাজার DSE লাইভ" : "DSE Stocks Live"}</span>
                 </Link>
                 <Link
-                  href="/gov-services-health_vaccine"
+                  href="/health_info"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-rose-300 dark:border-rose-700/60 px-2.5 py-1 text-rose-800 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0 shadow-2xs"
                 >
                   <Syringe className="h-3.5 w-3.5 text-rose-600 shrink-0" />
@@ -2052,7 +2052,7 @@ export function CityLiveHub() {
               </Link>
 
               <Link
-                href="/ambulance"
+                href="/health_info"
                 className="rounded-2xl border border-zinc-200/90 bg-white p-4 hover:border-emerald-300 dark:border-zinc-800 dark:bg-zinc-850 transition-all flex items-center justify-between group"
               >
                 <div className="flex items-center gap-3">

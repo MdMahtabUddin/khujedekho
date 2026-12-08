@@ -703,7 +703,7 @@ export default function SentuAdminPage() {
       key: "menuEmergency",
       titleBn: "জরুরি রক্ত, অ্যাম্বুলেন্স ও হাসপাতাল (SOS)",
       descBn: "নেভবারে তাৎক্ষণিক লাল রঙের জরুরি হেল্পলাইন ও ডোনার হাব বাটন",
-      path: "/ambulance",
+      path: "/health_info",
       icon: HeartPulse,
       badge: "২৪/৭ জরুরি হটলাইন",
     },

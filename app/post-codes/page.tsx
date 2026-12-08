@@ -331,7 +331,7 @@ export default function PostCodesPage() {
 
           {/* 6. Medical Costs & Healthcare */}
           <Link
-            href="/gov-services-health_vaccine"
+            href="/health_info"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-300/80 dark:border-rose-800 text-rose-950 dark:text-rose-200 font-black transition-all shadow-2xs"
           >
             <span>🏥 স্বাস্থ্যসেবা ও মেডিকেল ফি</span>

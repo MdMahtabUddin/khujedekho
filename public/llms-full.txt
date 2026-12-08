@@ -17,7 +17,7 @@
 - [Load shedding](https://khujedekho.xyz/electricity): Live load-shedding schedule and electricity outage tracker for Dhaka and Bangladesh.
 - [Gas and water](https://khujedekho.xyz/gas-water): Dhaka WASA water supply and Titas gas live portal.
 - [Hospitals](https://khujedekho.xyz/health_info): Hospital directory and emergency health services in Bangladesh.
-- [Ambulance](https://khujedekho.xyz/ambulance): Ambulance services and contact numbers.
+- [Ambulance & Health Hub](https://khujedekho.xyz/health_info): Ambulance services and contact numbers inside the ShasthoBondhu health hub.
 - [Blood](https://khujedekho.xyz/blood): Blood donor search by blood group and district, donor registration, emergency blood requests, blood group compatibility chart and verified blood bank hotlines.
 - [Bazaar prices](https://khujedekho.xyz/bajaar): Daily kitchen market (bazaar) prices in Bangladesh.
 - [Weather and AQI](https://khujedekho.xyz/weather-aqi): Weather forecast and air quality index for Bangladesh cities.
@@ -41,8 +41,7 @@
 
 ## More services
 
-- [Live tracking](https://khujedekho.xyz/live-tracking): Live bus, train and launch tracking in Bangladesh.
-- [Transit hub](https://khujedekho.xyz/transit): All public transit options in Bangladesh in one hub.
+- [Transit hub](https://khujedekho.xyz/transit): All public transit options in Bangladesh in one hub, with live bus, train and launch tracking plus CNG rationing and river-port weather alerts.
 - [TCB truck sale](https://khujedekho.xyz/tcb-trucks): TCB truck sale locations and subsidised essential goods prices.
 - [Market holidays](https://khujedekho.xyz/market-holidays): Dhaka market and shopping mall weekly holiday schedule.
 - [House rent](https://khujedekho.xyz/house-rent): House rent listings and guidance in Bangladesh.

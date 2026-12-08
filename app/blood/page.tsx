@@ -626,7 +626,7 @@ export default function BloodDonationPage() {
               </details>
             ))}
           </div>
-          <p className="mt-4 text-xs text-zinc-400">আরও জরুরি সহায়তা: <Link href="/emergency-helpline" className="font-bold text-red-600 hover:underline">জরুরি হেল্পলাইন</Link> · <Link href="/health_info" className="font-bold text-red-600 hover:underline">হাসপাতাল ডিরেক্টরি</Link> · <Link href="/ambulance" className="font-bold text-red-600 hover:underline">অ্যাম্বুলেন্স</Link></p>
+          <p className="mt-4 text-xs text-zinc-400">আরও জরুরি সহায়তা: <Link href="/emergency-helpline" className="font-bold text-red-600 hover:underline">জরুরি হেল্পলাইন</Link> · <Link href="/health_info" className="font-bold text-red-600 hover:underline">হাসপাতাল ডিরেক্টরি</Link> · <Link href="/health_info" className="font-bold text-red-600 hover:underline">অ্যাম্বুলেন্স</Link></p>
         </section>
       </main>
     </div>
