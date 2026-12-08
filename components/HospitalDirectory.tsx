@@ -12,7 +12,34 @@ import {
   DHAKA_DISTRICTS,
   CHATTOGRAM_DISTRICTS,
   SYLHET_DISTRICTS,
+  RAJSHAHI_DISTRICTS,
+  KHULNA_DISTRICTS,
+  BARISHAL_DISTRICTS,
+  RANGPUR_DISTRICTS,
+  MYMENSINGH_DISTRICTS,
 } from "@/lib/nationalHospitalsData";
+
+type DivisionFilter =
+  | "all"
+  | "dhaka"
+  | "chattogram"
+  | "sylhet"
+  | "rajshahi"
+  | "khulna"
+  | "barishal"
+  | "rangpur"
+  | "mymensingh";
+
+const ALL_DISTRICTS = [
+  ...DHAKA_DISTRICTS,
+  ...CHATTOGRAM_DISTRICTS,
+  ...SYLHET_DISTRICTS,
+  ...RAJSHAHI_DISTRICTS,
+  ...KHULNA_DISTRICTS,
+  ...BARISHAL_DISTRICTS,
+  ...RANGPUR_DISTRICTS,
+  ...MYMENSINGH_DISTRICTS,
+];
 import {
   Hospital,
   Clock,
@@ -31,7 +58,7 @@ import {
 
 export default function HospitalDirectory() {
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedDivision, setSelectedDivision] = useState<"all" | "dhaka" | "chattogram" | "sylhet">("all");
+  const [selectedDivision, setSelectedDivision] = useState<DivisionFilter>("all");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>("all");
   const [telemetry, setTelemetry] = useState<any>(null);
@@ -59,11 +86,16 @@ export default function HospitalDirectory() {
     if (selectedDivision === "dhaka") return [...DHAKA_DISTRICTS];
     if (selectedDivision === "chattogram") return [...CHATTOGRAM_DISTRICTS];
     if (selectedDivision === "sylhet") return [...SYLHET_DISTRICTS];
-    return [...DHAKA_DISTRICTS, ...CHATTOGRAM_DISTRICTS, ...SYLHET_DISTRICTS];
+    if (selectedDivision === "rajshahi") return [...RAJSHAHI_DISTRICTS];
+    if (selectedDivision === "khulna") return [...KHULNA_DISTRICTS];
+    if (selectedDivision === "barishal") return [...BARISHAL_DISTRICTS];
+    if (selectedDivision === "rangpur") return [...RANGPUR_DISTRICTS];
+    if (selectedDivision === "mymensingh") return [...MYMENSINGH_DISTRICTS];
+    return [...ALL_DISTRICTS];
   }, [selectedDivision]);
 
   // Handle Division change
-  const handleDivisionChange = (div: "all" | "dhaka" | "chattogram" | "sylhet") => {
+  const handleDivisionChange = (div: DivisionFilter) => {
     setSelectedDivision(div);
     setSelectedDistrict("all");
   };
@@ -216,6 +248,61 @@ export default function HospitalDirectory() {
               }`}
             >
               <span>সিলেট বিভাগ</span>
+              <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">৪ জেলা</span>
+            </button>
+            <button
+              onClick={() => handleDivisionChange("rajshahi")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
+                selectedDivision === "rajshahi"
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
+              }`}
+            >
+              <span>রাজশাহী বিভাগ</span>
+              <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">৮ জেলা</span>
+            </button>
+            <button
+              onClick={() => handleDivisionChange("khulna")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
+                selectedDivision === "khulna"
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
+              }`}
+            >
+              <span>খুলনা বিভাগ</span>
+              <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">১০ জেলা</span>
+            </button>
+            <button
+              onClick={() => handleDivisionChange("barishal")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
+                selectedDivision === "barishal"
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
+              }`}
+            >
+              <span>বরিশাল বিভাগ</span>
+              <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">৬ জেলা</span>
+            </button>
+            <button
+              onClick={() => handleDivisionChange("rangpur")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
+                selectedDivision === "rangpur"
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
+              }`}
+            >
+              <span>রংপুর বিভাগ</span>
+              <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">৮ জেলা</span>
+            </button>
+            <button
+              onClick={() => handleDivisionChange("mymensingh")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
+                selectedDivision === "mymensingh"
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-zinc-700 dark:hover:text-rose-300"
+              }`}
+            >
+              <span>ময়মনসিংহ বিভাগ</span>
               <span className="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-md">৪ জেলা</span>
             </button>
           </div>

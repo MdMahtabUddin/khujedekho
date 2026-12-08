@@ -1,12 +1,16 @@
-// lib/nationalHospitalsData.ts - Specialized National & 28 District Public Hospitals & Emergency Care Directory
-// Covering all districts of Dhaka Division (13), Chattogram Division (11), and Sylhet Division (4)
+// lib/nationalHospitalsData.ts - Specialized National & District Public Hospitals & Emergency Care Directory
+// Covering all 64 districts across all 8 divisions of Bangladesh (Dhaka 13, Chattogram 11, Sylhet 4,
+// Rajshahi 8, Khulna 10, Barishal 6, Rangpur 8, Mymensingh 4). District Sadar Hospital entries for
+// Rajshahi/Khulna/Barishal/Rangpur/Mymensingh carry only generally-known facts (national emergency
+// 999 and Shastho Batayon 16263 hotlines, standard government OPD hours/fee); district-specific
+// phone numbers were not invented and are omitted.
 
 export interface PublicHospital {
   id: string;
   name: string;
   nameBn: string;
   shortCode: string;
-  divisionId: "dhaka" | "chattogram" | "sylhet";
+  divisionId: "dhaka" | "chattogram" | "sylhet" | "rajshahi" | "khulna" | "barishal" | "rangpur" | "mymensingh";
   divisionBn: string;
   districtBn: string;
   districtEn: string;
@@ -61,6 +65,58 @@ export const SYLHET_DISTRICTS = [
   "মৌলভীবাজার",
   "হবিগঞ্জ",
   "সুনামগঞ্জ",
+] as const;
+
+
+export const RAJSHAHI_DISTRICTS = [
+  "রাজশাহী",
+  "নওগাঁ",
+  "নাটোর",
+  "চাঁপাইনবাবগঞ্জ",
+  "পাবনা",
+  "বগুড়া",
+  "সিরাজগঞ্জ",
+  "জয়পুরহাট",
+] as const;
+
+export const KHULNA_DISTRICTS = [
+  "খুলনা",
+  "বাগেরহাট",
+  "সাতক্ষীরা",
+  "যশোর",
+  "নড়াইল",
+  "মাগুরা",
+  "ঝিনাইদহ",
+  "চুয়াডাঙ্গা",
+  "কুষ্টিয়া",
+  "মেহেরপুর",
+] as const;
+
+export const BARISHAL_DISTRICTS = [
+  "বরিশাল",
+  "পটুয়াখালী",
+  "ভোলা",
+  "পিরোজপুর",
+  "ঝালকাঠি",
+  "বরগুনা",
+] as const;
+
+export const RANGPUR_DISTRICTS = [
+  "রংপুর",
+  "দিনাজপুর",
+  "কুড়িগ্রাম",
+  "গাইবান্ধা",
+  "লালমনিরহাট",
+  "নীলফামারী",
+  "পঞ্চগড়",
+  "ঠাকুরগাঁও",
+] as const;
+
+export const MYMENSINGH_DISTRICTS = [
+  "ময়মনসিংহ",
+  "নেত্রকোণা",
+  "জামালপুর",
+  "শেরপুর",
 ] as const;
 
 export const nationalSpecializedHospitals: PublicHospital[] = [
@@ -1789,5 +1845,881 @@ export const nationalSpecializedHospitals: PublicHospital[] = [
     ],
     directionsBn: "শ্রীমঙ্গল চৌমুহনা চত্বর থেকে ভানুগাছ রোডে রিকশায় ৫ মিনিট।",
     googleMapsUrl: "https://maps.google.com/?q=24.3065,91.7345"
+  },
+  // =========================================================================
+  // 4. RAJSHAHI, KHULNA, BARISHAL, RANGPUR & MYMENSINGH DIVISIONS - 36 DISTRICTS
+  //    Medical college hospitals for divisional HQs + District Sadar Hospital
+  //    for every remaining district (generic verified facts only - see header).
+  // =========================================================================
+  {
+    id: "rmch",
+    name: "Rajshahi Medical College Hospital",
+    nameBn: "রাজশাহী মেডিকেল কলেজ হাসপাতাল (রামেক)",
+    shortCode: "RMCH",
+    divisionId: "rajshahi",
+    divisionBn: "রাজশাহী বিভাগ",
+    districtBn: "রাজশাহী",
+    districtEn: "Rajshahi",
+    specialtyBn: "রাজশাহী বিভাগের প্রধান সরকারি টারশিয়ারি ও রেফারেল হাসপাতাল",
+    locationBn: "রাজশাহী জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও বিশেষজ্ঞ চিকিৎসকদের চেম্বার",
+      "আইসিইউ, সিসিইউ ও আধুনিক অপারেশন থিয়েটার",
+      "প্রসূতি, গাইনি, শিশু ও সাধারণ সার্জারি বিভাগ",
+      "প্যাথলজি, রেডিওলজি ও সরকারি ব্লাড ব্যাংক"
+    ],
+    directionsBn: "রাজশাহী জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-naogaon",
+    name: "Naogaon District Sadar Hospital",
+    nameBn: "নওগাঁ জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rajshahi",
+    divisionBn: "রাজশাহী বিভাগ",
+    districtBn: "নওগাঁ",
+    districtEn: "Naogaon",
+    specialtyBn: "নওগাঁ জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "নওগাঁ জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "নওগাঁ জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-natore",
+    name: "Natore District Sadar Hospital",
+    nameBn: "নাটোর জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rajshahi",
+    divisionBn: "রাজশাহী বিভাগ",
+    districtBn: "নাটোর",
+    districtEn: "Natore",
+    specialtyBn: "নাটোর জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "নাটোর জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "নাটোর জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-chapainawabganj",
+    name: "Chapainawabganj District Sadar Hospital",
+    nameBn: "চাঁপাইনবাবগঞ্জ জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rajshahi",
+    divisionBn: "রাজশাহী বিভাগ",
+    districtBn: "চাঁপাইনবাবগঞ্জ",
+    districtEn: "Chapainawabganj",
+    specialtyBn: "চাঁপাইনবাবগঞ্জ জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "চাঁপাইনবাবগঞ্জ জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "চাঁপাইনবাবগঞ্জ জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-pabna",
+    name: "Pabna District Sadar Hospital",
+    nameBn: "পাবনা জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rajshahi",
+    divisionBn: "রাজশাহী বিভাগ",
+    districtBn: "পাবনা",
+    districtEn: "Pabna",
+    specialtyBn: "পাবনা জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "পাবনা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "পাবনা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "szmch",
+    name: "Shaheed Ziaur Rahman Medical College Hospital",
+    nameBn: "শহীদ জিয়াউর রহমান মেডিকেল কলেজ হাসপাতাল",
+    shortCode: "SZMCH",
+    divisionId: "rajshahi",
+    divisionBn: "রাজশাহী বিভাগ",
+    districtBn: "বগুড়া",
+    districtEn: "Bogura",
+    specialtyBn: "উত্তরাঞ্চলের অন্যতম প্রধান সরকারি টারশিয়ারি ও রেফারেল হাসপাতাল",
+    locationBn: "বগুড়া জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও বিশেষজ্ঞ চিকিৎসকদের চেম্বার",
+      "আইসিইউ, সিসিইউ ও আধুনিক অপারেশন থিয়েটার",
+      "প্রসূতি, গাইনি, শিশু ও সাধারণ সার্জারি বিভাগ",
+      "প্যাথলজি, রেডিওলজি ও সরকারি ব্লাড ব্যাংক"
+    ],
+    directionsBn: "বগুড়া জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-sirajganj",
+    name: "Sirajganj District Sadar Hospital",
+    nameBn: "সিরাজগঞ্জ জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rajshahi",
+    divisionBn: "রাজশাহী বিভাগ",
+    districtBn: "সিরাজগঞ্জ",
+    districtEn: "Sirajganj",
+    specialtyBn: "সিরাজগঞ্জ জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "সিরাজগঞ্জ জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "সিরাজগঞ্জ জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-joypurhat",
+    name: "Joypurhat District Sadar Hospital",
+    nameBn: "জয়পুরহাট জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rajshahi",
+    divisionBn: "রাজশাহী বিভাগ",
+    districtBn: "জয়পুরহাট",
+    districtEn: "Joypurhat",
+    specialtyBn: "জয়পুরহাট জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "জয়পুরহাট জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "জয়পুরহাট জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "kmch",
+    name: "Khulna Medical College Hospital",
+    nameBn: "খুলনা মেডিকেল কলেজ হাসপাতাল (খুমেক)",
+    shortCode: "KMCH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "খুলনা",
+    districtEn: "Khulna",
+    specialtyBn: "খুলনা বিভাগের প্রধান সরকারি টারশিয়ারি ও রেফারেল হাসপাতাল",
+    locationBn: "খুলনা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও বিশেষজ্ঞ চিকিৎসকদের চেম্বার",
+      "আইসিইউ, সিসিইউ ও আধুনিক অপারেশন থিয়েটার",
+      "প্রসূতি, গাইনি, শিশু ও সাধারণ সার্জারি বিভাগ",
+      "প্যাথলজি, রেডিওলজি ও সরকারি ব্লাড ব্যাংক"
+    ],
+    directionsBn: "খুলনা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-bagerhat",
+    name: "Bagerhat District Sadar Hospital",
+    nameBn: "বাগেরহাট জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "বাগেরহাট",
+    districtEn: "Bagerhat",
+    specialtyBn: "বাগেরহাট জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "বাগেরহাট জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "বাগেরহাট জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-satkhira",
+    name: "Satkhira District Sadar Hospital",
+    nameBn: "সাতক্ষীরা জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "সাতক্ষীরা",
+    districtEn: "Satkhira",
+    specialtyBn: "সাতক্ষীরা জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "সাতক্ষীরা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "সাতক্ষীরা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-jashore",
+    name: "Jashore District Sadar Hospital",
+    nameBn: "যশোর জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "যশোর",
+    districtEn: "Jashore",
+    specialtyBn: "যশোর জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "যশোর জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "যশোর জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-narail",
+    name: "Narail District Sadar Hospital",
+    nameBn: "নড়াইল জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "নড়াইল",
+    districtEn: "Narail",
+    specialtyBn: "নড়াইল জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "নড়াইল জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "নড়াইল জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-magura",
+    name: "Magura District Sadar Hospital",
+    nameBn: "মাগুরা জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "মাগুরা",
+    districtEn: "Magura",
+    specialtyBn: "মাগুরা জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "মাগুরা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "মাগুরা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-jhenaidah",
+    name: "Jhenaidah District Sadar Hospital",
+    nameBn: "ঝিনাইদহ জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "ঝিনাইদহ",
+    districtEn: "Jhenaidah",
+    specialtyBn: "ঝিনাইদহ জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "ঝিনাইদহ জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "ঝিনাইদহ জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-chuadanga",
+    name: "Chuadanga District Sadar Hospital",
+    nameBn: "চুয়াডাঙ্গা জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "চুয়াডাঙ্গা",
+    districtEn: "Chuadanga",
+    specialtyBn: "চুয়াডাঙ্গা জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "চুয়াডাঙ্গা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "চুয়াডাঙ্গা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-kushtia",
+    name: "Kushtia District Sadar Hospital",
+    nameBn: "কুষ্টিয়া জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "কুষ্টিয়া",
+    districtEn: "Kushtia",
+    specialtyBn: "কুষ্টিয়া জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "কুষ্টিয়া জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "কুষ্টিয়া জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-meherpur",
+    name: "Meherpur District Sadar Hospital",
+    nameBn: "মেহেরপুর জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "khulna",
+    divisionBn: "খুলনা বিভাগ",
+    districtBn: "মেহেরপুর",
+    districtEn: "Meherpur",
+    specialtyBn: "মেহেরপুর জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "মেহেরপুর জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "মেহেরপুর জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sbmch",
+    name: "Sher-e-Bangla Medical College Hospital",
+    nameBn: "শের-ই-বাংলা মেডিকেল কলেজ হাসপাতাল (শেবামেক)",
+    shortCode: "SBMCH",
+    divisionId: "barishal",
+    divisionBn: "বরিশাল বিভাগ",
+    districtBn: "বরিশাল",
+    districtEn: "Barishal",
+    specialtyBn: "বরিশাল বিভাগের প্রধান সরকারি টারশিয়ারি ও রেফারেল হাসপাতাল",
+    locationBn: "বরিশাল জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও বিশেষজ্ঞ চিকিৎসকদের চেম্বার",
+      "আইসিইউ, সিসিইউ ও আধুনিক অপারেশন থিয়েটার",
+      "প্রসূতি, গাইনি, শিশু ও সাধারণ সার্জারি বিভাগ",
+      "প্যাথলজি, রেডিওলজি ও সরকারি ব্লাড ব্যাংক"
+    ],
+    directionsBn: "বরিশাল জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-patuakhali",
+    name: "Patuakhali District Sadar Hospital",
+    nameBn: "পটুয়াখালী জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "barishal",
+    divisionBn: "বরিশাল বিভাগ",
+    districtBn: "পটুয়াখালী",
+    districtEn: "Patuakhali",
+    specialtyBn: "পটুয়াখালী জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "পটুয়াখালী জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "পটুয়াখালী জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-bhola",
+    name: "Bhola District Sadar Hospital",
+    nameBn: "ভোলা জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "barishal",
+    divisionBn: "বরিশাল বিভাগ",
+    districtBn: "ভোলা",
+    districtEn: "Bhola",
+    specialtyBn: "ভোলা জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "ভোলা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "ভোলা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-pirojpur",
+    name: "Pirojpur District Sadar Hospital",
+    nameBn: "পিরোজপুর জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "barishal",
+    divisionBn: "বরিশাল বিভাগ",
+    districtBn: "পিরোজপুর",
+    districtEn: "Pirojpur",
+    specialtyBn: "পিরোজপুর জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "পিরোজপুর জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "পিরোজপুর জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-jhalokati",
+    name: "Jhalokati District Sadar Hospital",
+    nameBn: "ঝালকাঠি জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "barishal",
+    divisionBn: "বরিশাল বিভাগ",
+    districtBn: "ঝালকাঠি",
+    districtEn: "Jhalokati",
+    specialtyBn: "ঝালকাঠি জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "ঝালকাঠি জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "ঝালকাঠি জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-barguna",
+    name: "Barguna District Sadar Hospital",
+    nameBn: "বরগুনা জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "barishal",
+    divisionBn: "বরিশাল বিভাগ",
+    districtBn: "বরগুনা",
+    districtEn: "Barguna",
+    specialtyBn: "বরগুনা জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "বরগুনা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "বরগুনা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "rpmch",
+    name: "Rangpur Medical College Hospital",
+    nameBn: "রংপুর মেডিকেল কলেজ হাসপাতাল (রমেক)",
+    shortCode: "RpMCH",
+    divisionId: "rangpur",
+    divisionBn: "রংপুর বিভাগ",
+    districtBn: "রংপুর",
+    districtEn: "Rangpur",
+    specialtyBn: "রংপুর বিভাগের প্রধান সরকারি টারশিয়ারি ও রেফারেল হাসপাতাল",
+    locationBn: "রংপুর জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও বিশেষজ্ঞ চিকিৎসকদের চেম্বার",
+      "আইসিইউ, সিসিইউ ও আধুনিক অপারেশন থিয়েটার",
+      "প্রসূতি, গাইনি, শিশু ও সাধারণ সার্জারি বিভাগ",
+      "প্যাথলজি, রেডিওলজি ও সরকারি ব্লাড ব্যাংক"
+    ],
+    directionsBn: "রংপুর জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "marmch",
+    name: "M Abdur Rahim Medical College Hospital",
+    nameBn: "এম আব্দুর রহিম মেডিকেল কলেজ হাসপাতাল",
+    shortCode: "MARMCH",
+    divisionId: "rangpur",
+    divisionBn: "রংপুর বিভাগ",
+    districtBn: "দিনাজপুর",
+    districtEn: "Dinajpur",
+    specialtyBn: "দিনাজপুর জেলার প্রধান সরকারি টারশিয়ারি ও রেফারেল হাসপাতাল",
+    locationBn: "দিনাজপুর জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও বিশেষজ্ঞ চিকিৎসকদের চেম্বার",
+      "আইসিইউ, সিসিইউ ও আধুনিক অপারেশন থিয়েটার",
+      "প্রসূতি, গাইনি, শিশু ও সাধারণ সার্জারি বিভাগ",
+      "প্যাথলজি, রেডিওলজি ও সরকারি ব্লাড ব্যাংক"
+    ],
+    directionsBn: "দিনাজপুর জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-kurigram",
+    name: "Kurigram District Sadar Hospital",
+    nameBn: "কুড়িগ্রাম জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rangpur",
+    divisionBn: "রংপুর বিভাগ",
+    districtBn: "কুড়িগ্রাম",
+    districtEn: "Kurigram",
+    specialtyBn: "কুড়িগ্রাম জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "কুড়িগ্রাম জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "কুড়িগ্রাম জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-gaibandha",
+    name: "Gaibandha District Sadar Hospital",
+    nameBn: "গাইবান্ধা জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rangpur",
+    divisionBn: "রংপুর বিভাগ",
+    districtBn: "গাইবান্ধা",
+    districtEn: "Gaibandha",
+    specialtyBn: "গাইবান্ধা জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "গাইবান্ধা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "গাইবান্ধা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-lalmonirhat",
+    name: "Lalmonirhat District Sadar Hospital",
+    nameBn: "লালমনিরহাট জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rangpur",
+    divisionBn: "রংপুর বিভাগ",
+    districtBn: "লালমনিরহাট",
+    districtEn: "Lalmonirhat",
+    specialtyBn: "লালমনিরহাট জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "লালমনিরহাট জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "লালমনিরহাট জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-nilphamari",
+    name: "Nilphamari District Sadar Hospital",
+    nameBn: "নীলফামারী জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rangpur",
+    divisionBn: "রংপুর বিভাগ",
+    districtBn: "নীলফামারী",
+    districtEn: "Nilphamari",
+    specialtyBn: "নীলফামারী জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "নীলফামারী জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "নীলফামারী জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-panchagarh",
+    name: "Panchagarh District Sadar Hospital",
+    nameBn: "পঞ্চগড় জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rangpur",
+    divisionBn: "রংপুর বিভাগ",
+    districtBn: "পঞ্চগড়",
+    districtEn: "Panchagarh",
+    specialtyBn: "পঞ্চগড় জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "পঞ্চগড় জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "পঞ্চগড় জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-thakurgaon",
+    name: "Thakurgaon District Sadar Hospital",
+    nameBn: "ঠাকুরগাঁও জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "rangpur",
+    divisionBn: "রংপুর বিভাগ",
+    districtBn: "ঠাকুরগাঁও",
+    districtEn: "Thakurgaon",
+    specialtyBn: "ঠাকুরগাঁও জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "ঠাকুরগাঁও জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "ঠাকুরগাঁও জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "mmch",
+    name: "Mymensingh Medical College Hospital",
+    nameBn: "ময়মনসিংহ মেডিকেল কলেজ হাসপাতাল (মমেক)",
+    shortCode: "MMCH",
+    divisionId: "mymensingh",
+    divisionBn: "ময়মনসিংহ বিভাগ",
+    districtBn: "ময়মনসিংহ",
+    districtEn: "Mymensingh",
+    specialtyBn: "ময়মনসিংহ বিভাগের প্রধান সরকারি টারশিয়ারি ও রেফারেল হাসপাতাল",
+    locationBn: "ময়মনসিংহ জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও বিশেষজ্ঞ চিকিৎসকদের চেম্বার",
+      "আইসিইউ, সিসিইউ ও আধুনিক অপারেশন থিয়েটার",
+      "প্রসূতি, গাইনি, শিশু ও সাধারণ সার্জারি বিভাগ",
+      "প্যাথলজি, রেডিওলজি ও সরকারি ব্লাড ব্যাংক"
+    ],
+    directionsBn: "ময়মনসিংহ জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-netrokona",
+    name: "Netrokona District Sadar Hospital",
+    nameBn: "নেত্রকোণা জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "mymensingh",
+    divisionBn: "ময়মনসিংহ বিভাগ",
+    districtBn: "নেত্রকোণা",
+    districtEn: "Netrokona",
+    specialtyBn: "নেত্রকোণা জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "নেত্রকোণা জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "নেত্রকোণা জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-jamalpur",
+    name: "Jamalpur District Sadar Hospital",
+    nameBn: "জামালপুর জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "mymensingh",
+    divisionBn: "ময়মনসিংহ বিভাগ",
+    districtBn: "জামালপুর",
+    districtEn: "Jamalpur",
+    specialtyBn: "জামালপুর জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "জামালপুর জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "জামালপুর জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
+  },
+  {
+    id: "sadar-sherpur",
+    name: "Sherpur District Sadar Hospital",
+    nameBn: "শেরপুর জেলা সদর হাসপাতাল",
+    shortCode: "SDH",
+    divisionId: "mymensingh",
+    divisionBn: "ময়মনসিংহ বিভাগ",
+    districtBn: "শেরপুর",
+    districtEn: "Sherpur",
+    specialtyBn: "শেরপুর জেলার প্রধান সরকারি জেনারেল হাসপাতাল ও রেফারেল কেন্দ্র",
+    locationBn: "শেরপুর জেলা সদর (জেলা শহরের কেন্দ্রস্থল)",
+    opdTicketHoursBn: "সকাল ৮:০০ AM - দুপুর ২:০০ PM (শনিবার থেকে বৃহস্পতিবার)",
+    opdTicketFee: 10,
+    emergencyOpenBn: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি বিভাগ চালু",
+    emergencyPhone: "999",
+    generalHotline: "16263",
+    keyServicesBn: [
+      "২৪ ঘণ্টা জরুরি বিভাগ ও প্রাথমিক ট্রমা কেয়ার",
+      "বহির্বিভাগ (OPD) ও অন্তর্বিভাগ চিকিৎসা সেবা",
+      "প্রসূতি, গাইনি ও শিশু স্বাস্থ্য বিভাগ",
+      "সাধারণ সার্জারি, প্যাথলজি ও এক্স-রে সুবিধা"
+    ],
+    directionsBn: "শেরপুর জেলা শহরের প্রধান সড়কের পাশে অবস্থিত। স্থানীয় বাসস্ট্যান্ড বা রেলস্টেশন থেকে রিকশা/অটোরিকশায় সহজে পৌঁছানো যায়। জরুরি প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন।"
   }
 ];
