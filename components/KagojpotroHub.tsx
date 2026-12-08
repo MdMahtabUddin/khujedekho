@@ -18,17 +18,22 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   BellRing,
   Briefcase,
   Calculator,
   CalendarClock,
   Car,
   CheckCircle2,
+  ChevronDown,
   CreditCard,
   FileText,
+  Globe,
   Landmark,
   ListChecks,
   Plane,
+  Receipt,
+  Scale,
   ShieldCheck,
   TriangleAlert,
   Wallet,
@@ -187,6 +192,69 @@ const DOC_SERVICES = [
     title: "ই-টিন, ট্রেড লাইসেন্স ও PSR",
     desc: "ফ্রি ই-টিন, জিরো রিটার্ন (PSR), ই-ট্রেড লাইসেন্স ও ওয়ারিশ সনদের ধাপে ধাপে গাইড।",
     badge: "জনপ্রিয় সেবা",
+  },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* More gov services — revealed by the hero "সব সরকারি সেবা দেখুন"    */
+/* toggle. These 6 modules live on their own detail routes (they are   */
+/* no longer in the portal switcher below). Icons/tints mirror the     */
+/* portal's SERVICE_MODULES definitions in GovServicesClient.          */
+/* ------------------------------------------------------------------ */
+const MORE_SERVICES = [
+  {
+    key: "prizebond",
+    href: "/gov-services-prizebond",
+    icon: Award,
+    tint: "bg-amber-50 text-amber-600 ring-amber-600/15 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/20",
+    title: "প্রাইজবন্ড ড্র ও চেকার",
+    desc: "১০০ টাকা বন্ডের ফলাফল ও নম্বর যাচাই — সর্বশেষ ড্রয়ে পুরস্কার জিতেছেন কি না ১ ক্লিকে দেখুন।",
+    badge: "১১৭তম ড্র",
+  },
+  {
+    key: "smart_tools",
+    href: "/gov-services-smart_tools",
+    icon: Calculator,
+    tint: "bg-violet-50 text-violet-600 ring-violet-600/15 dark:bg-violet-500/10 dark:text-violet-400 dark:ring-violet-500/20",
+    title: "স্মার্ট নাগরিক ক্যালকুলেটর",
+    desc: "বিদ্যুৎ বিল, জমির মাপ, যাকাত ও বয়স হিসাব — ৪টি দরকারি ক্যালকুলেটর এক জায়গায়।",
+    badge: "৪টি টুল",
+  },
+  {
+    key: "tax_bills",
+    href: "/gov-services-tax_bills",
+    icon: Receipt,
+    tint: "bg-teal-50 text-teal-600 ring-teal-600/15 dark:bg-teal-500/10 dark:text-teal-400 dark:ring-teal-500/20",
+    title: "আয়কর ও ইউটিলিটি বিল",
+    desc: "NBR ই-রিটার্ন কর স্ল্যাব ও বিল গাইড — আয় অনুযায়ী প্রদেয় কর হিসাব করুন।",
+    badge: "e-Return",
+  },
+  {
+    key: "gd_police",
+    href: "/gov-services-gd_police",
+    icon: ShieldCheck,
+    tint: "bg-blue-50 text-blue-600 ring-blue-600/15 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20",
+    title: "অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স",
+    desc: "জিডি দরখাস্ত, এফআইআর ও ক্লিয়ারেন্স সনদ — ধাপে ধাপে পূর্ণ গাইড।",
+    badge: "১০০% ফ্রি / ৳৫০০",
+  },
+  {
+    key: "dncrp",
+    href: "/gov-services-dncrp",
+    icon: Scale,
+    tint: "bg-rose-50 text-rose-600 ring-rose-600/15 dark:bg-rose-500/10 dark:text-rose-400 dark:ring-rose-500/20",
+    title: "ভোক্তা অধিকার (২৫%) ও লিগ্যাল এইড",
+    desc: "১৬১২১ অভিযোগ ও ১৬৪৩০ ফ্রি আইনি সেবা — ভেজাল ও অতিরিক্ত দামের বিরুদ্ধে অভিযোগ করুন।",
+    badge: "নাগরিক অধিকার",
+  },
+  {
+    key: "bmet",
+    href: "/gov-services-bmet",
+    icon: Globe,
+    tint: "bg-indigo-50 text-indigo-600 ring-indigo-600/15 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-500/20",
+    title: "প্রবাসী কল্যাণ ও BMET কার্ড",
+    desc: "আমি প্রবাসী, স্মার্ট কার্ড ও প্রবাসী বাতায়ন — বিদেশগামীদের পূর্ণ গাইড।",
+    badge: "প্রবাসী বন্ধু",
   },
 ] as const;
 
@@ -469,6 +537,9 @@ export default function KagojpotroHub() {
     return { days };
   }, [expiryDate]);
 
+  /* Hero "সব সরকারি সেবা দেখুন" reveal panel */
+  const [showMoreServices, setShowMoreServices] = useState(false);
+
   /* Guide tabs */
   const [guideTab, setGuideTab] = useState<(typeof GUIDE_TABS)[number]>(GUIDE_TABS[0]);
 
@@ -531,10 +602,58 @@ export default function KagojpotroHub() {
                 <ListChecks className="h-4 w-4" />
                 আমার চেকলিস্ট তৈরি করুন
               </a>
-              <a href="#gov-portal" className={secondaryBtnCls}>
-                সব সরকারি সেবা দেখুন
-                <ArrowRight className="h-4 w-4" />
-              </a>
+              <button
+                type="button"
+                onClick={() => setShowMoreServices((v) => !v)}
+                aria-expanded={showMoreServices}
+                aria-controls="kagoj-more-services"
+                className={secondaryBtnCls}
+              >
+                {showMoreServices ? "কম দেখুন" : "সব সরকারি সেবা দেখুন"}
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-300 ${showMoreServices ? "rotate-180" : ""}`}
+                />
+              </button>
+            </div>
+
+            {/* আরও সরকারি সেবা — hero toggle দিয়ে খোলে (আলাদা ডিটেইল পেজে যায়) */}
+            <div
+              id="kagoj-more-services"
+              aria-hidden={!showMoreServices}
+              className={`grid transition-all duration-500 ease-in-out ${
+                showMoreServices
+                  ? "visible mt-7 grid-rows-[1fr] opacity-100"
+                  : "invisible grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className={eyebrowCls}>আরও সরকারি সেবা</p>
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+                  {MORE_SERVICES.map((s) => (
+                    <Link
+                      key={s.key}
+                      href={s.href}
+                      tabIndex={showMoreServices ? undefined : -1}
+                      className="group flex h-full cursor-pointer flex-col rounded-3xl border border-zinc-200/80 bg-zinc-50/50 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:bg-white hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 dark:border-zinc-800 dark:bg-zinc-800/40 dark:hover:border-emerald-900 dark:hover:bg-zinc-900 sm:p-5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ${s.tint}`}>
+                          <s.icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                        </span>
+                        <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-black text-zinc-500 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-zinc-700">
+                          {s.badge}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-sm font-black text-zinc-900 dark:text-zinc-100 sm:text-base">{s.title}</h3>
+                      <p className="mt-1.5 flex-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400 sm:text-[13px]">{s.desc}</p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400">
+                        বিস্তারিত দেখুন
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3">

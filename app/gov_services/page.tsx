@@ -8,7 +8,7 @@ import KagojpotroHub from "@/components/KagojpotroHub";
 // (components/KagojpotroHub.tsx: hero, document-service grid, personalised
 // checklist, passport fee calculator, expiry reminder, mistakes & steps)
 // above the same portal as the gov-services-* module pages, opening on the
-// portal default module (prizebond). Canonical home of the hub;
+// portal default module (passport). Canonical home of the hub;
 // /gov-services-jobs remains the standalone government-jobs module page.
 
 const GOV_SERVICES_URL = "https://khujedekho.xyz/gov_services";
@@ -107,7 +107,7 @@ export default function GovServicesHubPage() {
       <KagojpotroHub />
       <div id="gov-portal" className="scroll-mt-24">
         <Suspense fallback={<div className="min-h-screen p-8 text-center text-xs text-zinc-500">লোড হচ্ছে...</div>}>
-          <GovServicesContent initialTab="prizebond" />
+          <GovServicesContent initialTab="passport" />
         </Suspense>
       </div>
     </>

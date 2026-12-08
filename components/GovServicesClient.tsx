@@ -55,11 +55,9 @@ import {
   Briefcase,
   GraduationCap,
   HeartPulse,
-  Receipt,
   TrendingUp,
   TrendingDown,
   ShieldCheck,
-  Calculator,
   Search,
   Clock,
   Calendar,
@@ -83,7 +81,6 @@ import {
   ChevronUp,
   RefreshCw,
   Info,
-  Scale,
   Award,
   Share2,
   Download,
@@ -91,7 +88,6 @@ import {
   Radio,
   Car,
   Plane,
-  Globe,
   Landmark,
   FileBadge,
   Hospital,
@@ -106,7 +102,7 @@ export function GovServicesContent({ initialTab, detail = false }: { initialTab?
   const { lang } = useLanguage();
   const { isSectionEnabled } = useSectionSettings();
 
-  // Tab state (3 Live Stream Modules + 9 Dedicated Citizen Services in the switcher)
+  // Tab state (6 Dedicated Citizen Services in the switcher)
   type TabKey =
     | "jobs"
     | "education"
@@ -125,7 +121,7 @@ export function GovServicesContent({ initialTab, detail = false }: { initialTab?
     | "dncrp"
     | "bmet"
     | "citizen_fees";
-  const requestedTab = (initialTab as TabKey) || "prizebond";
+  const requestedTab = (initialTab as TabKey) || "passport";
   const [activeTab, setActiveTab] = useState<TabKey>(requestedTab);
   const [showAllServicesGrid, setShowAllServicesGrid] = useState<boolean>(false);
   const [menuFilter, setMenuFilter] = useState<"all" | "citizen" | "stream">("all");
@@ -686,46 +682,7 @@ ${gdApplicantName || "[আপনার নাম]"}
     heroDescBn: string;
     category: "stream" | "citizen";
   }[] = [
-    {
-      id: "prizebond",
-      titleBn: "প্রাইজবন্ড ড্র ও চেকার",
-      subtitleBn: "১০০ টাকা বন্ডের ফলাফল ও নম্বর যাচাই",
-      badgeBn: "১১৭তম ড্র",
-      icon: Award,
-      activeGrad: "from-amber-600 via-orange-600 to-amber-700 text-white shadow-lg shadow-amber-600/25 ring-2 ring-amber-500/40",
-      iconColor: "text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60",
-      heroTitleBn: "বাংলাদেশ ব্যাংক ১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও তাৎক্ষণিক নম্বর যাচাই",
-      heroDescBn:
-        "আপনার ৭ ডিজিটের প্রাইজবন্ড নম্বর লিখে ১ ক্লিকেই যাচাই করুন সর্বশেষ ড্র-সমূহে ৬ লাখ বা ১ লাখ টাকার পুরস্কার জিতেছেন কি না।",
-      category: "stream",
-    },
-    {
-      id: "smart_tools",
-      titleBn: "স্মার্ট নাগরিক ক্যালকুলেটর",
-      subtitleBn: "বিদ্যুৎ বিল, জমির মাপ, যাকাত ও বয়স হিসাব",
-      badgeBn: "৪টি টুল",
-      icon: Calculator,
-      activeGrad: "from-purple-600 via-violet-600 to-indigo-700 text-white shadow-lg shadow-purple-600/25 ring-2 ring-purple-500/40",
-      iconColor: "text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60",
-      heroTitleBn: "বিদ্যুৎ বিল, জমির শতক-কাঠা, যাকাত ও বয়স ক্যালকুলেটর",
-      heroDescBn:
-        "মাসিক ব্যবহৃত ইউনিট থেকে ভ্যাটসহ বিদ্যুৎ বিল, শতক-কাঠা-বিঘা রূপান্তর, নিসাব অনুযায়ী যাকাত এবং সরকারি চাকরির বয়স নির্ভুলভাবে হিসাব করুন।",
-      category: "stream",
-    },
-    {
-      id: "tax_bills",
-      titleBn: "আয়কর ও ইউটিলিটি বিল",
-      subtitleBn: "NBR ই-রিটার্ন কর স্ল্যাব ও বিল গাইড",
-      badgeBn: "e-Return",
-      icon: Receipt,
-      activeGrad: "from-teal-600 via-emerald-600 to-cyan-700 text-white shadow-lg shadow-teal-600/25 ring-2 ring-teal-500/40",
-      iconColor: "text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60",
-      heroTitleBn: "জাতীয় রাজস্ব বোর্ড (NBR) অনলাইন আয়কর হিসাব ও সরকারি ইউটিলিটি বিল গাইড",
-      heroDescBn:
-        "আপনার বার্ষিক আয় অনুযায়ী করমুক্ত সীমা ও প্রদেয় আয়কর হিসাব করুন এবং বিদ্যুৎ, গ্যাস ও ওয়াসা প্রিপেইড মিটার রিচার্জের নিয়ম জানুন।",
-      category: "stream",
-    },
-    // 10 DEDICATED FIRST-CLASS CITIZEN SERVICE MODULES
+    // 6 DEDICATED FIRST-CLASS CITIZEN SERVICE MODULES
     {
       id: "nid",
       titleBn: "জাতীয় পরিচয়পত্র (Smart NID)",
@@ -766,19 +723,6 @@ ${gdApplicantName || "[আপনার নাম]"}
       category: "citizen",
     },
     {
-      id: "gd_police",
-      titleBn: "অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স",
-      subtitleBn: "জিডি দরখাস্ত, এফআইআর ও ক্লিয়ারেন্স সনদ",
-      badgeBn: "১০০% ফ্রি / ৳৫০০",
-      icon: ShieldCheck,
-      activeGrad: "from-blue-600 via-indigo-600 to-blue-700 text-white shadow-lg shadow-blue-600/25 ring-2 ring-blue-500/40",
-      iconColor: "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60",
-      heroTitleBn: "বাংলাদেশ পুলিশ অনলাইন জিডি ড্রাফট জেনারেটর ও পুলিশ ক্লিয়ারেন্স সার্টিফিকেট গাইড",
-      heroDescBn:
-        "হারানো ও সংক্রান্ত ঘটনার তাৎক্ষণিক অনলাইন জিডি ড্রাফট তৈরি, এফআইআর পার্থক্য ও ৫০০ টাকা চালানে ক্লিয়ারেন্স আবেদন।",
-      category: "citizen",
-    },
-    {
       id: "land_mutation",
       titleBn: "ভূমি ই-নামজারি, খতিয়ান ও খাজনা",
       subtitleBn: "নামজারি ৳১,১৭০, পর্চা ও ১৬১২২",
@@ -815,32 +759,6 @@ ${gdApplicantName || "[আপনার নাম]"}
       heroTitleBn: "ই-টিন (e-TIN), জিরো রিটার্ন (PSR), ই-ট্রেড লাইসেন্স ও ওয়ারিশ সনদ গাইড",
       heroDescBn:
         "ব্যাংক লোন ও ট্রেড লাইসেন্সের জন্য ফ্রি ই-টিন ও জিরো রিটার্ন দাখিল এবং পৌরসভা/সিটি কর্পোরেশন সনদ প্রক্রিয়া।",
-      category: "citizen",
-    },
-    {
-      id: "dncrp",
-      titleBn: "ভোক্তা অধিকার (২৫%) ও লিগ্যাল এইড",
-      subtitleBn: "১৬১২১ অভিযোগ ও ১৬৪৩০ ফ্রি আইনি সেবা",
-      badgeBn: "নাগরিক অধিকার",
-      icon: Scale,
-      activeGrad: "from-rose-600 via-pink-600 to-rose-700 text-white shadow-lg shadow-rose-600/25 ring-2 ring-rose-500/40",
-      iconColor: "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60",
-      heroTitleBn: "জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP) ও সরকারি লিগ্যাল এইড গাইড",
-      heroDescBn:
-        "অতিরিক্ত দাম, ওজনে কারচুপি বা ভেজাল পণ্যের বিরুদ্ধে অভিযোগ করে জরিমানার ২৫% তাৎক্ষণিক ক্ষতিপূরণ এবং ফ্রি আইনি পরামর্শ।",
-      category: "citizen",
-    },
-    {
-      id: "bmet",
-      titleBn: "প্রবাসী কল্যাণ ও BMET কার্ড",
-      subtitleBn: "আমি প্রবাসী, স্মার্ট কার্ড ও প্রবাসী বাতায়ন",
-      badgeBn: "প্রবাসী বন্ধু",
-      icon: Globe,
-      activeGrad: "from-indigo-600 via-violet-600 to-blue-700 text-white shadow-lg shadow-indigo-600/25 ring-2 ring-indigo-500/40",
-      iconColor: "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60",
-      heroTitleBn: "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় এবং BMET স্মার্ট কার্ড হাব",
-      heroDescBn:
-        "আমি প্রবাসী অ্যাপে নিবন্ধন, প্রাক-বহির্গমন ওরিয়েন্টেশন (PDO), ৩ লাখ টাকার কল্যাণ বীমা ও প্রবাসী বাতায়ন ১৬১৩৫ সেবা।",
       category: "citizen",
     },
 
@@ -1073,7 +991,7 @@ ${gdApplicantName || "[আপনার নাম]"}
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
       {/* ========================================================================= */}
-      {/* 1. TOP 12-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
+      {/* 1. TOP 6-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
       {/* ========================================================================= */}
       {!detail && (<>
       <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-md shadow-zinc-200/40 dark:shadow-none overflow-hidden backdrop-blur-md">
@@ -1119,19 +1037,19 @@ ${gdApplicantName || "[আপনার নাম]"}
               {showAllServicesGrid ? (
                 <>
                   <ChevronUp className="h-3.5 w-3.5" />
-                  <span>১২টি সেবার গ্রিড লুকান</span>
+                  <span>৬টি সেবার গ্রিড লুকান</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>সকল ১২টি সেবার গ্রিড দেখুন</span>
+                  <span>সকল ৬টি সেবার গ্রিড দেখুন</span>
                 </>
               )}
             </button>
           </div>
         </div>
 
-        {/* 12-SERVICE SWITCHER — UNIFORM TILE GRID (CLEAN, ALIGNED, 1-CLICK) */}
+        {/* 6-SERVICE SWITCHER — UNIFORM TILE GRID (CLEAN, ALIGNED, 1-CLICK) */}
         <div className="px-3.5 py-4 sm:px-6 sm:py-5 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60">
           <p className="mb-3 text-[11px] font-black uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
             বিভাগ পরিবর্তন
@@ -1190,7 +1108,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
         </div>
 
-        {/* OPTIONAL EXPANDABLE FULL 12-SERVICE GRID (ONLY WHEN EXPLICITLY TOGGLED) */}
+        {/* OPTIONAL EXPANDABLE FULL 6-SERVICE GRID (ONLY WHEN EXPLICITLY TOGGLED) */}
         {showAllServicesGrid && (
           <div className="p-3.5 sm:p-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
             {/* Controls Bar: Category Segmented Switcher + Instant Search */}
@@ -1207,27 +1125,10 @@ ${gdApplicantName || "[আপনার নাম]"}
                 >
                   <span>সব সেবা</span>
                   <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                    {toBnDigit(12)}
+                    {toBnDigit(6)}
                   </span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setMenuFilter("stream")}
-                  className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
-                    menuFilter === "stream"
-                      ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
-                  }`}
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                  </span>
-                  <span>লাইভ স্ট্রিম</span>
-                  <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                    {toBnDigit(3)}
-                  </span>
-                </button>
+                
                 <button
                   type="button"
                   onClick={() => setMenuFilter("citizen")}
@@ -1238,9 +1139,9 @@ ${gdApplicantName || "[আপনার নাম]"}
                   }`}
                 >
                   <span className="h-2 w-2 rounded-full bg-indigo-500" />
-                  <span>৯টি নাগরিক ই-সেবা</span>
+                  <span>৬টি নাগরিক ই-সেবা</span>
                   <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                    {toBnDigit(9)}
+                    {toBnDigit(6)}
                   </span>
                 </button>
               </div>
@@ -1267,7 +1168,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
             </div>
 
-            {/* 16-Service Grid */}
+            {/* 6-Service Grid */}
             {displayedModules.length === 0 ? (
               <div className="text-center py-8 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700">
                 <p className="text-sm font-bold text-zinc-600 dark:text-zinc-400">
