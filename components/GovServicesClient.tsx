@@ -1396,10 +1396,14 @@ ${gdApplicantName || "[আপনার নাম]"}
       {/* 2. CLEAN INTERNATIONAL EDITORIAL SERVICE HERO HEADER                      */}
       {/* ========================================================================= */}
       <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
-        <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs">
+        <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04]">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* Left Content Area */}
-            <div className="space-y-3 max-w-3xl">
+            <div className="flex gap-4 max-w-3xl">
+              <div className={`hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-xs ${activeModule.iconColor}`}>
+                <ActiveIcon className="h-6 w-6" />
+              </div>
+              <div className="space-y-3 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -1446,10 +1450,11 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </a>
                 )}
               </div>
+              </div>
             </div>
 
             {/* Right: Clean Key Metrics Strip */}
-            <div className="shrink-0 bg-zinc-50/90 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 min-w-[260px] lg:min-w-[280px]">
+            <div className="shrink-0 bg-zinc-50/90 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xs min-w-[260px] lg:min-w-[280px]">
               <div className="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-3.5 divide-y-0 lg:divide-y divide-zinc-200/80 dark:divide-zinc-700/80">
                 {getSectionMetrics(activeTab).map((m, idx) => (
                   <div key={idx} className={idx > 0 ? "lg:pt-3" : ""}>
@@ -1489,7 +1494,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 onClick={() => setEduSubTab("university")}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
                   eduSubTab === "university"
-                    ? "bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-700 text-white shadow-md shadow-purple-600/25 scale-[1.02]"
+                    ? "bg-violet-600 text-white shadow-md shadow-violet-600/25 scale-[1.02]"
                     : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
@@ -1512,7 +1517,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 onClick={() => setEduSubTab("board")}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
                   eduSubTab === "board"
-                    ? "bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white shadow-md shadow-blue-600/25 scale-[1.02]"
+                    ? "bg-blue-600 text-white shadow-md shadow-blue-600/25 scale-[1.02]"
                     : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
@@ -1535,7 +1540,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 onClick={() => setEduSubTab("live_notices")}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
                   eduSubTab === "live_notices"
-                    ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-md shadow-emerald-600/25 scale-[1.02]"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25 scale-[1.02]"
                     : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
@@ -1759,7 +1764,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                       href={uni.applyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-700 hover:from-violet-500 hover:to-indigo-500 text-white font-black py-2.5 px-4 text-xs transition-all shadow-md shadow-violet-600/25 active:scale-95"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-black py-2.5 px-4 text-xs transition-all shadow-md shadow-violet-600/25 active:scale-95"
                     >
                       <span>অনলাইন ভর্তি পোর্টালে যান</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -2053,7 +2058,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                         href={edu.resultPortalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black py-3 px-4 text-xs transition-all shadow-md shadow-blue-600/25 active:scale-95"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black py-3 px-4 text-xs transition-all shadow-md shadow-blue-600/25 active:scale-95"
                       >
                         <span>অফিশিয়াল রেজাল্ট পোর্টালে যান</span>
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -2202,7 +2207,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                           href={notice.fileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs transition-all shadow-md shadow-emerald-700/25 active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs transition-all shadow-md shadow-emerald-700/25 active:scale-95"
                         >
                           <span>{notice.fileUrl.endsWith(".pdf") ? "অফিসিয়াল PDF" : "বিস্তারিত নোটিশ"}</span>
                           <ExternalLink className="h-3 w-3" />
@@ -2223,7 +2228,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       {activeTab === "prizebond" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
           {/* Header & Instant Checker Form */}
-          <div className="bg-gradient-to-r from-amber-500/10 via-yellow-500/5 to-emerald-500/10 dark:from-amber-950/30 dark:to-zinc-900 p-6 sm:p-8 rounded-3xl border border-amber-200 dark:border-amber-800/60 shadow-xs space-y-5">
+          <div className="bg-white dark:bg-zinc-900 p-6 sm:p-8 rounded-3xl border border-amber-200/80 dark:border-amber-800/50 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
                 <span className="text-xs font-black uppercase tracking-wider text-amber-800 bg-amber-100 dark:bg-amber-950 dark:text-amber-300 px-3 py-1 rounded-full border border-amber-300 dark:border-amber-800">
@@ -2350,7 +2355,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
 
           {/* Historical Draw Tables */}
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-6">
+          <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
               <div>
                 <h4 className="font-black text-base text-zinc-900 dark:text-white">
@@ -2457,7 +2462,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* Sub-tool 1: Electricity Bill Calculator */}
           {smartToolTab === "electricity" && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-1 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-5">
+              <div className="lg:col-span-1 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-5">
                 <div>
                   <span className="text-xs font-black uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950 px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-800">
                     বিইআরসি (BERC) অফিশিয়াল ট্যারিফ
@@ -2514,11 +2519,11 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
 
               {/* Breakdown Details */}
-              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4">
                 <h4 className="font-black text-sm text-zinc-900 dark:text-white">
                   ট্যারিফ স্ল্যাব অনুযায়ী খরচের হিসাব বিবরণী:
                 </h4>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 font-bold">
                       <tr>
@@ -2530,7 +2535,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     </thead>
                     <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                       {electricityCalculation.slabCharges.map((sc, idx) => (
-                        <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                        <tr key={idx} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                           <td className="py-2 px-3 font-semibold text-zinc-800 dark:text-zinc-200">{sc.slabNameBn}</td>
                           <td className="py-2 px-3 font-mono font-bold text-center text-zinc-600">{sc.slabUnits}</td>
                           <td className="py-2 px-3 font-mono text-right text-zinc-500">৳ {sc.ratePerUnit.toFixed(2)}</td>
@@ -2569,7 +2574,7 @@ ${gdApplicantName || "[আপনার নাম]"}
 
           {/* Sub-tool 2: Land Area Converter */}
           {smartToolTab === "land" && (
-            <div className="bg-white dark:bg-zinc-900 p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-6">
+            <div className="bg-white dark:bg-zinc-900 p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-6">
               <div className="max-w-xl space-y-4">
                 <div>
                   <h3 className="text-lg font-black text-zinc-900 dark:text-white">
@@ -2646,7 +2651,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* Sub-tool 3: Zakat Calculator */}
           {smartToolTab === "zakat" && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4">
                 <h3 className="text-base font-black text-zinc-900 dark:text-white">
                   যাকাতযোগ্য সম্পদ ও দেনার বিবরণী লিখুন
                 </h3>
@@ -2723,7 +2728,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
 
               {/* Zakat Result Summary */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs flex flex-col justify-between space-y-4">
+              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col justify-between space-y-4">
                 <div className="space-y-3 text-xs">
                   <span className={`px-3 py-1 rounded-full font-black text-xs inline-block ${
                     zakatCalculation.isZakatEligible
@@ -2759,7 +2764,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* Sub-tool 4: Age Calculator (Govt Job & General) */}
           {smartToolTab === "age" && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-5">
+              <div className="lg:col-span-2 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
@@ -2825,7 +2830,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
 
               {/* Age Result Summary */}
-              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs flex flex-col justify-between space-y-4">
+              <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col justify-between space-y-4">
                 <div className="space-y-3 text-xs">
                   <span
                     className={`px-3 py-1 rounded-full font-black text-xs inline-block ${
@@ -3048,7 +3053,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {healthSubTab === "medical_costs" && (
             <div className="space-y-6">
               {/* Search & Category Filter Toolbar */}
-              <div className="bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+              <div className="bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
                     <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white flex items-center gap-2">
@@ -3226,7 +3231,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {GOVT_HOSPITAL_BED_CHARGES.map((bed) => (
                   <div
                     key={bed.typeBn}
-                    className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between"
+                    className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] hover:shadow-lg transition-all flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
@@ -3325,7 +3330,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {filteredVaccines.map((vax) => (
                   <div
                     key={vax.id}
-                    className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs hover:shadow-lg transition-all space-y-3.5 flex flex-col justify-between"
+                    className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] hover:shadow-lg transition-all space-y-3.5 flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
@@ -3405,7 +3410,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {GOVT_FREE_HEALTH_BENEFITS.map((benefit) => (
                   <div
                     key={benefit.titleBn}
-                    className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs hover:shadow-lg transition-all space-y-4 flex flex-col justify-between"
+                    className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] hover:shadow-lg transition-all space-y-4 flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
@@ -3462,7 +3467,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       {activeTab === "tax_bills" && (
         <div className="mx-auto max-w-7xl space-y-8 animate-in fade-in duration-200">
           {/* Income Tax Calculator & Slabs */}
-          <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-5">
               <div>
                 <span className="rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 px-3 py-1 text-xs font-black">
@@ -3530,7 +3535,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               <h4 className="text-xs font-black text-zinc-500 uppercase tracking-wider mb-3">সরকারি আয়কর হার ও স্ল্যাব তালিকা:</h4>
               <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-zinc-50 dark:bg-zinc-800/80 border-b border-zinc-200 dark:border-zinc-800 text-zinc-500">
+                  <thead className="bg-zinc-50 dark:bg-zinc-800/80 border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 font-bold">
                     <tr>
                       <th className="py-2.5 px-4 font-bold">আয়সীমার স্তর (Income Tier)</th>
                       <th className="py-2.5 px-4 font-bold text-right">করের হার (%)</th>
@@ -3539,7 +3544,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </thead>
                   <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {INCOME_TAX_SLABS.map((slab, i) => (
-                      <tr key={i} className="hover:bg-zinc-50 dark:hover:bg-zinc-850">
+                      <tr key={i} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                         <td className="py-2.5 px-4 font-bold text-zinc-800 dark:text-zinc-200">{slab.tierBn}</td>
                         <td className="py-2.5 px-4 font-mono font-black text-right text-amber-700 dark:text-amber-400">
                           {slab.taxRatePercent}%
@@ -3563,7 +3568,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               {UTILITY_BILL_GUIDELINES.map((util) => (
                 <div
                   key={util.id}
-                  className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4"
+                  className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-4"
                 >
                   <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
                     <div>
@@ -3836,7 +3841,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
 
           {/* 5. Trading Tables with 4 Sub-Tabs */}
-          <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-3">
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
                 {[
@@ -3864,7 +3869,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               </span>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 text-zinc-500 font-bold">
@@ -3891,7 +3896,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   ).map((stock: any, idx: number) => {
                     const isPositive = stock.changePrice >= 0;
                     return (
-                      <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
+                      <tr key={idx} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-zinc-900 dark:text-white">
                           <div className="flex items-center gap-2">
                             <span>{stock.nameBn}</span>
@@ -3937,7 +3942,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
 
           {/* 6. BSEC Investor Safety & BO Account Advisory Guide */}
-          <div className="p-6 sm:p-7 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs space-y-4">
+          <div className="p-6 sm:p-7 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm space-y-4">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
                 <ShieldCheck className="h-6 w-6" />
@@ -4002,7 +4007,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* MODULE 1: ONLINE GD, FIR & POLICE CLEARANCE (gd_police)               */}
           {/* ===================================================================== */}
           {(feeSubTab === "all" || feeSubTab === "gd_police") && (
-            <div className="rounded-3xl border-2 border-blue-200 dark:border-blue-900/70 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm space-y-6">
+            <div className="rounded-3xl border border-blue-200/80 dark:border-blue-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-blue-100 dark:border-zinc-800 pb-4">
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 dark:bg-blue-950 px-3 py-0.5 text-[11px] font-black text-blue-800 dark:text-blue-300">
@@ -4293,7 +4298,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* MODULE 2: BRTA DRIVING LICENCE, VEHICLE REGISTRATION & SIGNS (brta)   */}
           {/* ===================================================================== */}
           {(feeSubTab === "all" || feeSubTab === "brta") && (
-            <div className="rounded-3xl border-2 border-sky-200 dark:border-sky-900/70 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm space-y-6">
+            <div className="rounded-3xl border border-sky-200/80 dark:border-sky-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sky-100 dark:border-zinc-800 pb-4">
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-2 rounded-full bg-sky-100 dark:bg-sky-950 px-3 py-0.5 text-[11px] font-black text-sky-800 dark:text-sky-300">
@@ -4372,7 +4377,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     </thead>
                     <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                       {brtaFeeList.map((brta, idx) => (
-                        <tr key={idx} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
+                        <tr key={idx} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                           <td className="py-3 px-4 font-black text-zinc-900 dark:text-white">
                             {brta.categoryBn}
                           </td>
@@ -4441,7 +4446,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* MODULE 3: e-PASSPORT INTERACTIVE CALCULATOR & FEE CHART (passport)    */}
           {/* ===================================================================== */}
           {(feeSubTab === "all" || feeSubTab === "passport") && (
-            <div className="rounded-3xl border-2 border-emerald-200 dark:border-emerald-900/70 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm space-y-6">
+            <div className="rounded-3xl border border-emerald-200/80 dark:border-emerald-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-100 dark:border-zinc-800 pb-4">
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 dark:bg-emerald-950 px-3 py-0.5 text-[11px] font-black text-emerald-800 dark:text-emerald-300">
@@ -4560,7 +4565,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </thead>
                   <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {ePassportFeeList.map((pass, idx) => (
-                      <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                      <tr key={idx} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                         <td className="py-3 px-4 font-black text-zinc-900 dark:text-white whitespace-nowrap">
                           {pass.pages.toLocaleString("bn-BD")} পৃষ্ঠা • {pass.validityYears.toLocaleString("bn-BD")} বছর মেয়াদ
                         </td>
@@ -4586,7 +4591,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* MODULE 4: SMART NID CORRECTION, RE-ISSUE & NEW VOTER (nid)            */}
           {/* ===================================================================== */}
           {(feeSubTab === "all" || feeSubTab === "nid") && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
                 <div>
                   <span className="text-[11px] font-black uppercase text-teal-700 dark:text-teal-300 bg-teal-100 dark:bg-teal-950 px-3 py-0.5 rounded-full">
@@ -4629,7 +4634,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </thead>
                   <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {nidServiceFeeList.map((nid, idx) => (
-                      <tr key={idx} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                      <tr key={idx} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                         <td className="py-3 px-4 font-black text-zinc-900 dark:text-white">{nid.serviceNameBn}</td>
                         <td className="py-3 px-4 font-bold text-zinc-500 whitespace-nowrap">{nid.type}</td>
                         <td className="py-3 px-4 font-mono font-black text-right text-emerald-700 dark:text-emerald-400 text-sm whitespace-nowrap">
@@ -4651,7 +4656,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* MODULE 5: LAND e-MUTATION, KHATIAN & LD TAX (land_mutation)           */}
           {/* ===================================================================== */}
           {(feeSubTab === "all" || feeSubTab === "land_mutation") && (
-            <div className="rounded-3xl border-2 border-amber-200 dark:border-amber-900/60 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+            <div className="rounded-3xl border border-amber-200/80 dark:border-amber-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-100 dark:border-zinc-800 pb-4">
                 <div>
                   <span className="text-[11px] font-black uppercase text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950 px-3 py-0.5 rounded-full">
@@ -4732,7 +4737,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* MODULE 6: BDRIS BIRTH & DEATH REGISTRATION (bdris)                    */}
           {/* ===================================================================== */}
           {(feeSubTab === "all" || feeSubTab === "bdris") && (
-            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+            <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-4">
                 <div>
                   <span className="text-[11px] font-black uppercase text-cyan-700 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-950 px-3 py-0.5 rounded-full">
@@ -4777,7 +4782,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </thead>
                   <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {BDRIS_FEE_LIST.map((b) => (
-                      <tr key={b.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                      <tr key={b.id} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                         <td className="py-3 px-4 font-black text-zinc-900 dark:text-white">{b.ageOrServiceBn}</td>
                         <td className="py-3 px-4 font-mono font-black text-right text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
                           {b.bdFeeTk === 0 ? "ফ্রি (৳০)" : `৳ ${b.bdFeeTk.toLocaleString("bn-BD")}`}
@@ -4801,7 +4806,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* MODULE 7: PUBLIC DEMANDED SERVICES (e-TIN, Trade Licence, Apostille)  */}
           {/* ===================================================================== */}
           {(feeSubTab === "all" || feeSubTab === "public_demanded") && (
-            <div className="rounded-3xl border-2 border-purple-200 dark:border-purple-900/60 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+            <div className="rounded-3xl border border-purple-200/80 dark:border-purple-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-5">
               <div className="border-b border-purple-100 dark:border-zinc-800 pb-4">
                 <span className="text-[11px] font-black uppercase text-purple-800 dark:text-purple-300 bg-purple-100 dark:bg-purple-950 px-3 py-0.5 rounded-full">
                   💼 সর্বাধিক চাহিদাসম্পন্ন নাগরিক, ব্যবসা ও প্রবাসী সরকারি সেবা
@@ -4864,7 +4869,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {(feeSubTab === "all" || feeSubTab === "dncrp") && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* DNCRP 25% Reward */}
-              <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4">
+              <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-4">
                 <div>
                   <span className="text-xs font-black uppercase text-emerald-700 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
                     ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ • হটলাইন ১৬১২১
@@ -4907,7 +4912,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
 
               {/* Legal Aid 16430 & ACC 106 */}
-              <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-4">
+              <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-4">
                 <div>
                   <span className="text-xs font-black uppercase text-blue-700 bg-blue-100 dark:bg-blue-950 px-2.5 py-0.5 rounded-full border border-blue-300 dark:border-blue-800">
                     আইন ও বিচার বিভাগ • টোল-ফ্রি হেল্পলাইন ১৬৪৩০ ও দুদক ১০৬
@@ -4958,7 +4963,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           {/* MODULE 9: PROBASHI KALYAN & BMET SMART CARD (bmet)                    */}
           {/* ===================================================================== */}
           {(feeSubTab === "all" || feeSubTab === "bmet" || activeTab === "bmet") && (
-            <div className="rounded-3xl border-2 border-indigo-200 dark:border-indigo-900/60 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-6">
+            <div className="rounded-3xl border border-indigo-200/80 dark:border-indigo-900/50 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-100 dark:border-zinc-800 pb-4">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
