@@ -4,6 +4,7 @@
 
 import React, { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useLanguage } from "@/components/LanguageContext";
 import { EMERGENCY_BLOOD_BANKS } from "@/lib/extraCivicData";
 import { DISTRICT_GEO_META } from "@/lib/districtCoords";
@@ -284,10 +285,24 @@ export default function BloodDonationPage() {
           <div className="mt-6 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-red-500 to-red-700 text-white shadow-lg shadow-red-600/30 ring-1 ring-white/25 ring-inset">
-                  <Droplets className="h-7 w-7" />
+                <Image
+                  src="/roktobondhu-icon.svg"
+                  alt="রক্তবন্ধু • RoktoBondhu লোগো"
+                  width={1024}
+                  height={1024}
+                  preload
+                  className="h-14 w-14 shrink-0"
+                />
+                <div>
+                  <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
+                    রক্তবন্ধু <span className="text-red-500">•</span>{" "}
+                    <span className="text-red-600 dark:text-red-400">RoktoBondhu</span>
+                  </p>
+                  <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                    KhujeDekho-এর ব্লাড ডোনেশন সাব-ব্র্যান্ড
+                  </p>
                 </div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-red-50 px-3.5 py-1.5 text-xs font-black text-red-700 ring-1 ring-inset ring-red-200/80 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900">
+                <span className="ml-auto inline-flex items-center gap-2 rounded-full bg-red-50 px-3.5 py-1.5 text-xs font-black text-red-700 ring-1 ring-inset ring-red-200/80 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
                   এক ব্যাগ রক্ত, একটি জীবন
                 </span>
