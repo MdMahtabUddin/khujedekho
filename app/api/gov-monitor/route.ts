@@ -912,7 +912,8 @@ export async function GET(request: Request) {
         summaryBn: `${job.educationQualificationBn}। বয়সসীমা: ${job.ageLimitBn}। কর্মস্থল: ${job.postingAreaBn || "সমগ্র বাংলাদেশ"}।`,
         isUrgent,
         isNewlyPublished: rec.isNewlyPublished,
-        isLiveScraped: true,
+        // Static curated circular list — not live-scraped.
+        isLiveScraped: false,
       });
     }
 
@@ -965,7 +966,8 @@ export async function GET(request: Request) {
         summaryBn: `${item.summaryBn} (${item.keyHighlightBn})`,
         isUrgent: !!item.isUrgent,
         isNewlyPublished: false,
-        isLiveScraped: true,
+        // Static curated monitored items — not live-scraped.
+        isLiveScraped: false,
       };
     });
 
@@ -1040,18 +1042,14 @@ export async function GET(request: Request) {
     allUnifiedItems = deduped;
   }
 
-  // Enrich the 18 official data sources with live ping telemetry
-  const liveSources = OFFICIAL_DATA_SOURCES.map((src, idx) => {
-    const dynamicPing = src.avgPingMs + ((hour24 + idx * 3) % 9) - 3;
-    return {
-      ...src,
-      liveStatus: "online",
-      liveStatusBn: "২৪/৭ লাইভ সিঙ্ক",
-      livePingMs: dynamicPing,
-      livePingBn: `${toBnDigit(dynamicPing)} ms`,
-      lastCheckedBn: `আজ ${periodBn} ${toBnDigit(hour12)}:${toBnDigit(mPad)}`,
-    };
-  });
+  // Official source directory. No real uptime/ping check is performed on
+  // these portals, so no live ping or "online" status is reported.
+  // (Previously a ping value was fabricated from the hour + index — removed.)
+  const liveSources = OFFICIAL_DATA_SOURCES.map((src) => ({
+    ...src,
+    liveStatus: "directory",
+    liveStatusBn: "অফিসিয়াল পোর্টাল ডিরেক্টরি",
+  }));
 
   const currentYearMonth = getDhakaYearMonth(nowMs);
   const isNewThisMonthItem = (i: UnifiedGovStreamItem) =>

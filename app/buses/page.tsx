@@ -2122,16 +2122,16 @@ export default function BusRoutesPage() {
             <div className="relative z-10 max-w-3xl space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-200 backdrop-blur-md">
                 <Radio className="h-4 w-4 text-amber-300 animate-pulse" />
-                <span>{lang === "bn" ? "টোল প্লাজা ও এক্সপ্রেসওয়ে রিয়েল-টাইম সার্ভিস" : "Toll Plaza & Expressway Real-Time Service"}</span>
+                <span>{lang === "bn" ? "টোল প্লাজা ও এক্সপ্রেসওয়ে সার্ভিস তথ্য" : "Toll Plaza & Expressway Service Info"}</span>
               </div>
 
               <h2 className="text-xl sm:text-3xl font-black tracking-tight">
-                {lang === "bn" ? "সেতু ও এক্সপ্রেসওয়ে টোল প্লাজা লাইভ কিউ" : "Bridge & Expressway Toll Plaza Live Queue"}
+                {lang === "bn" ? "সেতু ও এক্সপ্রেসওয়ে টোল প্লাজা কিউ তথ্য" : "Bridge & Expressway Toll Plaza Queue Info"}
               </h2>
 
               <p className="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
                 {lang === "bn"
-                  ? "পদ্মা সেতু ও যমুনা সেতু টোল প্লাজায় ইটিসি (ETC FastPass) ও নগদ লেনের লাইভ অপেক্ষার সময় এবং অফিশিয়াল দূরপাল্লার টোল রেট।"
+                  ? "পদ্মা সেতু ও যমুনা সেতু টোল প্লাজায় ইটিসি (ETC FastPass) ও নগদ লেনের আনুমানিক অপেক্ষার সময় এবং অফিশিয়াল দূরপাল্লার টোল রেট।"
                   : "Live wait times for Padma & Jamuna Bridge toll plazas with ETC FastPass vs Cash lane comparison."}
               </p>
 
@@ -2154,7 +2154,7 @@ export default function BusRoutesPage() {
               }`}
             >
               <Radio className="h-3.5 w-3.5 animate-pulse text-amber-300" />
-              <span>{lang === "bn" ? "টোল প্লাজা লাইভ কিউ ও ট্রাফিক" : "Live Toll Queue & Delays"}</span>
+              <span>{lang === "bn" ? "টোল প্লাজা কিউ ও ট্রাফিক (আনুমানিক)" : "Toll Queue & Delays (Estimated)"}</span>
             </button>
 
             <button

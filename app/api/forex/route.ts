@@ -182,17 +182,16 @@ export async function GET() {
         }
       }
     } catch {
-      const hourlyOscillation = ((dhakaCtx.hourSeed % 11) - 5) * 3.4;
-      goldSpotUsdPerOz = Number((2748.5 + hourlyOscillation).toFixed(2));
+      // Spot fetch failed: keep the static benchmark fallback as-is.
+      // (Previously an invented hourly oscillation was added — removed: no fake live movement.)
     }
   }
 
   // 3. Calculate Live Hourly Remittance & Foreign Currency Rates + Exact Price Change (কত টাকা বাড়লো / কমলো)
   const currencies: LiveCurrencyRate[] = Object.entries(CURRENCY_METADATA).map(([code, meta], idx) => {
     const rawMid = ratesMap[code] || FALLBACK_BASE_RATES[code] || 1;
-    // Apply subtle hourly interbank micro-shift so every hour shows real market movement
-    const hourlyWave = (((dhakaCtx.hour24 + idx * 3) % 7) - 3) * (rawMid > 80 ? 0.08 : rawMid > 20 ? 0.03 : 0.005);
-    const midRate = Number((rawMid + hourlyWave).toFixed(code === "JPY" || code === "INR" ? 3 : 2));
+    // Use the real fetched mid rate as-is (no invented hourly wave/shift).
+    const midRate = Number(rawMid.toFixed(code === "JPY" || code === "INR" ? 3 : 2));
 
     // Banking spreads: Buying ~0.4% lower, Selling ~0.8% higher
     const bankBuyingTk = Number((midRate * 0.996).toFixed(2));
@@ -204,25 +203,14 @@ export async function GET() {
     // Government 2.5% Cash Incentive on Remittance
     const remittanceIncentiveRateTk = Number((bankBuyingTk * 1.025).toFixed(2));
 
-    // Calculate hourly/daily change in BDT (কত টাকা বাড়লো বা কমলো)
-    const signedDelta = Number(
-      (
-        meta.baseSpreadDelta +
-        (((dhakaCtx.hour24 + idx) % 5) - 2) * (rawMid > 80 ? 0.06 : 0.02)
-      ).toFixed(2)
-    );
-    const absChangeTk = Number(Math.abs(signedDelta).toFixed(2));
-    const previousRemittanceRateTk = Number((remittanceIncentiveRateTk - signedDelta).toFixed(2));
-    const trend: "up" | "down" | "stable" =
-      signedDelta > 0.005 ? "up" : signedDelta < -0.005 ? "down" : "stable";
-    const pct = previousRemittanceRateTk > 0 ? ((signedDelta / previousRemittanceRateTk) * 100).toFixed(2) : "0.00";
-    const changePercent = `${signedDelta >= 0 ? "+" : ""}${pct}%`;
-    const changeLabelBn =
-      trend === "up"
-        ? `+৳${toBnDigit(absChangeTk.toFixed(2))} বাড়লো`
-        : trend === "down"
-        ? `-৳${toBnDigit(absChangeTk.toFixed(2))} কমলো`
-        : "অপরিবর্তিত";
+    // No real previous-period rate is available from the source API, so no
+    // change can be honestly reported. (Previously a delta was fabricated
+    // from a hardcoded spread + hour formula — removed.)
+    const absChangeTk = 0;
+    const previousRemittanceRateTk = remittanceIncentiveRateTk;
+    const trend: "up" | "down" | "stable" = "stable";
+    const changePercent = "0.00%";
+    const changeLabelBn = "অপরিবর্তিত";
 
     return {
       code,

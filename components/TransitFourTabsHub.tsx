@@ -340,7 +340,7 @@ export function TransitFourTabsHub() {
                     </div>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
                       {metroStatus?.isOpen
-                        ? `সচল: ${toBnDigit(metroStatus.activeTrainsCount)}টি ট্রেন • প্রতি ${toBnDigit(metroStatus.headwayMinutes)} মি. পরপর`
+                        ? `আনুমানিক সচল: ${toBnDigit(metroStatus.activeTrainsCount)}টি ট্রেন • প্রতি ${toBnDigit(metroStatus.headwayMinutes)} মি. পরপর (শিডিউলভিত্তিক)`
                         : "নিয়মিত সময়: সকাল ৭:১০ – রাত ৯:৪০ (শুক্রবার ৩:০০ PM)"}
                     </p>
                   </div>

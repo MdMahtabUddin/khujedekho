@@ -71,10 +71,10 @@ export function LiveTransitAlerts() {
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-400 flex items-center gap-1.5">
                 <Ship className="h-3.5 w-3.5 text-cyan-600" />
-                <span>আবহাওয়া অধিদপ্তর ও বিআইডব্লিউটিএ নদীবন্দর সংকেত</span>
+                <span>নদীবন্দর সতর্ক সংকেত — সাধারণ নির্দেশনা</span>
               </span>
               <span className="text-xs font-black bg-amber-500 text-white px-2.5 py-0.5 rounded-full">
-                সংকেত নং {BMD_RIVER_WARNING.signalNumber}
+                সাধারণ
               </span>
             </div>
 

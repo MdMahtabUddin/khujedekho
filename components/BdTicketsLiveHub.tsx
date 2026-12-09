@@ -467,14 +467,14 @@ export function BdTicketsLiveHub() {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 px-3 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span>আন্তঃজেলা লাইভ বাস ট্র্যাকিং • ৩,৭৮০+ ট্রিপ ও ১২৮+ রুট</span>
+              <span>আন্তঃজেলা বাস শিডিউল ডিরেক্টরি • ৩,৭৮০+ ট্রিপ ও ১২৮+ রুট</span>
             </span>
             <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-2 flex items-center gap-2">
               <Bus className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
               <span>আন্তঃজেলা এক্সপ্রেস বাস রুট, সময়সূচি ও ভাড়া</span>
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 max-w-2xl leading-relaxed">
-              বাংলাদেশের শীর্ষ ৮৩+ আন্তঃজেলা বাস কোম্পানির লাইভ বাস ট্রিপ, সর্বনিম্ন ভাড়া, এসি/স্লিপার রেট ও ছাড়ার সময়সূচি।
+              বাংলাদেশের শীর্ষ ৮৩+ আন্তঃজেলা বাস কোম্পানির বাস ট্রিপের শিডিউল, সর্বনিম্ন ভাড়া, এসি/স্লিপার রেট ও ছাড়ার সময়সূচি (সংগৃহীত তথ্য)।
             </p>
           </div>
 
@@ -492,7 +492,7 @@ export function BdTicketsLiveHub() {
         {/* 4 Clean Summary Metrics */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800">
           <div className="rounded-xl bg-zinc-50/80 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 p-3.5">
-            <span className="text-[11px] font-bold text-zinc-500">মোট লাইভ ট্রিপ</span>
+            <span className="text-[11px] font-bold text-zinc-500">মোট ট্রিপ (শিডিউল)</span>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-xl font-black text-zinc-900 dark:text-white font-mono">
                 {toBnDigit(SHOHOZ_STATS.totalTrips || 3787)}
@@ -815,7 +815,7 @@ export function BdTicketsLiveHub() {
                     <div className="mt-2 flex items-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
                       <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                       <span>
-                        সহজ (Shohoz) লাইভ ট্র্যাকিং: {toBnDigit(matchedShohozRoute.totalTrips)} টি বাস সক্রিয়
+                        সহজ (Shohoz) শিডিউল: {toBnDigit(matchedShohozRoute.totalTrips)} টি বাসের শিডিউল
                       </span>
                     </div>
                   )}
@@ -1025,7 +1025,7 @@ export function BdTicketsLiveHub() {
                         </span>
                         {trip.isRealTimeShohoz ? (
                           <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
-                            লাইভ শিডিউল
+                            শিডিউল
                           </span>
                         ) : (
                           <span className="text-[10px] text-zinc-400">প্রতিদিন নিয়মিত</span>

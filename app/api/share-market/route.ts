@@ -35,6 +35,11 @@ export async function GET() {
       const m = json?.market;
       if (m && Array.isArray(m.indices)) {
         isLiveDse = true;
+        // Live response received: start from empty mover lists so the static
+        // snapshot's gainers/losers are never served as live data when the
+        // snapshot itself carries no movers (e.g. pre-open).
+        topGainers = [];
+        topLosers = [];
 
         const findIdx = (key: string) => m.indices.find((i: any) => i.key === key);
         const liveDsex = findIdx("DSEX");
@@ -123,6 +128,20 @@ export async function GET() {
         totalVolume,
         topGainers,
         topLosers,
+        // When the live DSE snapshot responded, do not fill the fields it did
+        // not provide (movers list, advance/decline counts) with the authored
+        // static snapshot — that presented frozen sample data as today's live
+        // market. Serve empty/zero instead; the static snapshot is only used
+        // whole when the live fetch fails (isLiveDse: false).
+        ...(isLiveDse
+          ? {
+              mostActive: [] as typeof SHARE_MARKET_DATA.mostActive,
+              advancedCount: 0,
+              declinedCount: 0,
+              unchangedCount: 0,
+              totalIssuesTraded: 0,
+            }
+          : {}),
       },
     },
     {

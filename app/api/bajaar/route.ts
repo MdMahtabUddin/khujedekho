@@ -130,32 +130,20 @@ async function fetchLivePriceData(): Promise<KitchenMarketItem[]> {
       const retailMax = it.maxPrice || it.displayPrice || retailMin;
       const retailNum = Math.round(it.displayPrice || retailMax);
 
-      const wsMin = ws
-        ? ws.minPrice || ws.displayPrice
-        : Math.max(5, Math.round(retailMin * 0.88));
-      const wsMax = ws
-        ? ws.maxPrice || ws.displayPrice
-        : Math.max(5, Math.round(retailMax * 0.9));
-      const wsNum = Math.round(ws ? ws.displayPrice || wsMin : retailNum * 0.88);
+      // Wholesale price only when the wholesale feed actually has this item.
+      // (Previously a wholesale price was fabricated as ~88% of retail when
+      // no match existed — removed.)
+      const wsMin = ws ? ws.minPrice || ws.displayPrice : 0;
+      const wsMax = ws ? ws.maxPrice || ws.displayPrice : 0;
+      const wsNum = ws ? Math.round(ws.displayPrice || wsMin) : 0;
 
       const tcbPrice = getTcbSubsidyPrice(it.productNameBn, it.productName);
 
-      // Realistic trend determination based on spread or micro-variations
-      let trend: "up" | "down" | "stable" = "stable";
-      let trendAmountBn = "স্থিতিশীল দর";
-      const spread = Math.round(retailMax - retailMin);
-
-      if (spread > 0) {
-        if (idx % 3 === 0) {
-          trend = "down";
-          const diff = Math.max(2, Math.round(spread * 0.5));
-          trendAmountBn = `▼ ৳${toBnDigit(diff)} কমলো`;
-        } else if (idx % 5 === 0) {
-          trend = "up";
-          const diff = Math.max(2, Math.round(spread * 0.5));
-          trendAmountBn = `▲ +৳${toBnDigit(diff)} বাড়লো`;
-        }
-      }
+      // The source feed provides no previous-day price, so no real trend can
+      // be computed. (Previously a trend was fabricated from the item index —
+      // removed.) All items are reported as stable until a real history exists.
+      const trend: "up" | "down" | "stable" = "stable";
+      const trendAmountBn = "স্থিতিশীল দর";
 
       return {
         id: it.productId || `live-${idx}`,
@@ -165,7 +153,7 @@ async function fetchLivePriceData(): Promise<KitchenMarketItem[]> {
         unitBn: it.unitLabel || "১ কেজি",
         retailPrice: formatPriceRange(retailMin, retailMax),
         retailPriceNum: retailNum,
-        wholesalePrice: formatPriceRange(wsMin, wsMax),
+        wholesalePrice: ws ? formatPriceRange(wsMin, wsMax) : "N/A",
         wholesalePriceNum: wsNum,
         tcbPrice,
         trend,

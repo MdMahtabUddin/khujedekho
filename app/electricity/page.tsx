@@ -229,7 +229,7 @@ function ElectricityPageContent() {
     setSyncToastNotice(
       lang === "bn"
         ? "জাতীয় লোড ডেসপ্যাচ (NLDC), তিতাস গ্যাস গ্রিড ও ঢাকা ওয়াসা কন্ট্রোল রুম থেকে সর্বশেষ ডেটা সিঙ্ক সম্পন্ন!"
-        : "Live telemetry synced across National Grid, Titas Gas & Dhaka WASA Control!"
+        : "Utility information refreshed (time-of-day model estimates — not live telemetry)."
     );
     setTimeout(() => {
       setIsRefreshing(false);
@@ -342,7 +342,7 @@ function ElectricityPageContent() {
               </span>
               <span className="text-zinc-300 dark:text-zinc-700">•</span>
               <span className="rounded-full bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-cyan-500/15 text-zinc-800 dark:text-zinc-200 px-3 py-0.5 text-[10px] font-black uppercase tracking-wider border border-zinc-200 dark:border-zinc-700">
-                ⚡ বিদ্যুৎ • 🔥 গ্যাস • 💧 পানি ৩-ইন-১ লাইভ রাডার
+                ⚡ বিদ্যুৎ • 🔥 গ্যাস • 💧 পানি ৩-ইন-১ তথ্য রাডার
               </span>
             </div>
           </div>
@@ -356,8 +356,8 @@ function ElectricityPageContent() {
                 <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2 flex-wrap">
                   <span>
                     {lang === "bn"
-                      ? "বাংলাদেশ নাগরিক ইউটিলিটি লাইভ ট্র্যাকার"
-                      : "Bangladesh Civic Utilities Live Radar"}
+                      ? "বাংলাদেশ নাগরিক ইউটিলিটি তথ্য ট্র্যাকার"
+                      : "Bangladesh Civic Utilities Info Radar"}
                   </span>
                   <span className="text-xs bg-rose-500 text-white px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider animate-pulse">
                     LIVE
@@ -365,7 +365,7 @@ function ElectricityPageContent() {
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                   {lang === "bn"
-                    ? "একই পাতায় বিদ্যুৎ গ্রিড ও লোডশেডিং, তিতাস গ্যাস পাইপলাইন প্রেশার ও বিইআরসি এলপিজি, এবং ঢাকা ওয়াসা পানি ও বাউজার লাইভ মনিটরিং।"
+                    ? "একই পাতায় বিদ্যুৎ গ্রিড ও লোডশেডিং, তিতাস গ্যাস ও বিইআরসি এলপিজি, এবং ঢাকা ওয়াসা পানির তথ্য। দ্রষ্টব্য: এখানকার গ্রিড/প্রেশার চিত্র সময়ভিত্তিক আনুমানিক মডেল — BPDB, PGCB বা তিতাসের রিয়েল-টাইম টেলিমেট্রি নয়।"
                     : "Unified real-time tracking for Electricity Loadshedding, Titas Gas Pressure & LPG, and Dhaka WASA Water Telemetry."}
                 </p>
               </div>
@@ -379,7 +379,7 @@ function ElectricityPageContent() {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 px-3.5 py-2 text-xs font-bold hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all shadow-2xs active:scale-95 disabled:opacity-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin text-amber-500" : ""}`} />
-                <span>{lang === "bn" ? "লাইভ টেলিমেট্রি রিফ্রেশ" : "Refresh Telemetry"}</span>
+                <span>{lang === "bn" ? "তথ্য রিফ্রেশ" : "Refresh Telemetry"}</span>
               </button>
 
               <button
@@ -679,7 +679,7 @@ function ElectricityPageContent() {
                   <Layers className="h-5 w-5 text-indigo-500" />
                   <span>
                     {lang === "bn"
-                      ? "এলাকাভিত্তিক নাগরিক সেবা ৩-ইন-১ লাইভ স্ট্যাটাস"
+                      ? "এলাকাভিত্তিক নাগরিক সেবা ৩-ইন-১ স্ট্যাটাস (আনুমানিক)"
                       : "Area-Wise 3-in-1 Civic Utilities Health"}
                   </span>
                 </h2>
@@ -730,7 +730,7 @@ function ElectricityPageContent() {
                       </div>
 
                       <span className="text-[10px] font-mono text-zinc-400">
-                        লাইভ ট্র্যাকিং সক্রিয়
+                        মডেলভিত্তিক চিত্র সক্রিয়
                       </span>
                     </div>
 
@@ -884,7 +884,7 @@ function ElectricityPageContent() {
                   <Activity className="h-5 w-5 text-amber-500 animate-pulse" />
                   <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
                     {lang === "bn"
-                      ? "জাতীয় বিদ্যুৎ গ্রিড লাইভ ড্যাশবোর্ড (NLDC ও PGCB রিয়েল-টাইম)"
+                      ? "জাতীয় বিদ্যুৎ গ্রিড চিত্র (সময়ভিত্তিক আনুমানিক মডেল)"
                       : "National Power Grid Telemetry Dashboard"}
                   </h2>
                 </div>
@@ -1065,8 +1065,8 @@ function ElectricityPageContent() {
                   <Clock className="h-4 w-4 text-amber-600" />
                   <span>
                     {lang === "bn"
-                      ? "এলাকাভিত্তিক লাইভ বিদ্যুৎ সরবরাহ ও লোডশেডিং স্ট্যাটাস"
-                      : "Area-Wise Live Power Outages & Restoration Status"}
+                      ? "এলাকাভিত্তিক আনুমানিক বিদ্যুৎ সরবরাহ ও লোডশেডিং চিত্র"
+                      : "Area-Wise Estimated Power Outage Picture"}
                   </span>
                 </h3>
                 <span className="text-xs text-zinc-500 font-bold">
@@ -1213,8 +1213,8 @@ function ElectricityPageContent() {
                   </h2>
                   <p className="text-xs text-zinc-500 mt-0.5">
                     {lang === "bn"
-                      ? "ঢাকা ও আশেপাশের এলাকার গ্যাস পাইপলাইনের লাইভ প্রেসার (PSI) ও লো-প্রেশার ঘণ্টার মনিটরিং।"
-                      : "Live pipeline pressure (PSI) and peak pressure drop tracking across Dhaka regional sectors."}
+                      ? "ঢাকা ও আশেপাশের এলাকার গ্যাস পাইপলাইনের সাধারণ প্রেসার চিত্র ও লো-প্রেশার ঘণ্টার তথ্য।"
+                      : "General pipeline pressure picture and peak pressure-drop hours across Dhaka regional sectors."}
                   </p>
                 </div>
 
@@ -1263,7 +1263,7 @@ function ElectricityPageContent() {
                       <div className="space-y-2 text-xs">
                         <div className="rounded-2xl bg-orange-50/60 dark:bg-orange-950/20 border border-orange-200/60 dark:border-orange-900/30 p-3 space-y-1.5">
                           <div className="flex items-center justify-between text-[11px] font-bold text-orange-950 dark:text-orange-300">
-                            <span>লাইভ পাইপলাইন প্রেসার:</span>
+                            <span>পাইপলাইন প্রেসার (আনুমানিক):</span>
                             <strong className="font-mono text-sm">{sector.currentPsi}</strong>
                           </div>
                           <div className="text-[11px] text-zinc-600 dark:text-zinc-400">
@@ -1415,12 +1415,12 @@ function ElectricityPageContent() {
               <div>
                 <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                   <Droplets className="h-5 w-5 text-cyan-600" />
-                  <span>{lang === "bn" ? "ঢাকা ওয়াসা ১০টি মডস জোন লাইভ সাপ্লাই মনিটরিং" : "Dhaka WASA 10 MODS Zones Radar"}</span>
+                  <span>{lang === "bn" ? "ঢাকা ওয়াসা ১০টি মডস জোন সাপ্লাই তথ্য" : "Dhaka WASA 10 MODS Zones Radar"}</span>
                 </h2>
                 <p className="text-xs text-zinc-500 mt-0.5">
                   {lang === "bn"
                     ? "গভীর নলকূপ পাম্প সচলতা, ওয়াটার এটিএম বুথ, বাউজার পৌঁছানোর সময় এবং জোনাল নির্বাহী প্রকৌশলীর যোগাযোগ নম্বর।"
-                    : "Live deep tube well pump telemetry, Water ATMs, emergency bowzer delivery and zonal engineers."}
+                    : "Deep tube well pump info, Water ATMs, emergency bowzer delivery and zonal engineers."}
                 </p>
               </div>
 

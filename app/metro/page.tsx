@@ -112,7 +112,7 @@ export default function MetroPage() {
                   {lang === "bn" ? "ঢাকা মেট্রোরেল (MRT Line-6) লাইভ রাডার" : "Dhaka Metro Rail (MRT Line-6) Live"}
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  উত্তরা উত্তর ⇄ মতিঝিল ১৬ স্টেশনের পরবর্তী ট্রেন কাউন্টডাউন, লাইভ ট্র্যাক ও ভাড়া ক্যালকুলেটর।
+                  উত্তরা উত্তর ⇄ মতিঝিল ১৬ স্টেশনের পরবর্তী ট্রেন কাউন্টডাউন, শিডিউলভিত্তিক আনুমানিক ট্র্যাক ও ভাড়া ক্যালকুলেটর।
                 </p>
               </div>
             </div>
@@ -254,7 +254,7 @@ export default function MetroPage() {
           <div className="text-xs text-zinc-500 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
             <span className="font-medium text-emerald-700 dark:text-emerald-400">{systemStatus.statusMessageBn}</span>
             <span>
-              সচল ট্রেন: <strong className="text-zinc-900 dark:text-white font-mono">{systemStatus.activeTrainsCount} টি</strong>
+              আনুমানিক সচল ট্রেন (শিডিউলভিত্তিক): <strong className="text-zinc-900 dark:text-white font-mono">{systemStatus.activeTrainsCount} টি</strong>
             </span>
           </div>
         </section>
@@ -268,10 +268,10 @@ export default function MetroPage() {
               </div>
               <div>
                 <h3 className="font-black text-base sm:text-lg text-zinc-900 dark:text-white">
-                  ১৬টি স্টেশনের লাইভ ট্র্যাক ও অবস্থান
+                  ১৬টি স্টেশনের শিডিউলভিত্তিক আনুমানিক অবস্থান
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  যেকোনো স্টেশনে ক্লিক করে ওই স্টেশনের লাইভ আগমন কাউন্টডাউন দেখুন
+                  যেকোনো স্টেশনে ক্লিক করে ওই স্টেশনের আনুমানিক আগমন কাউন্টডাউন দেখুন
                 </p>
               </div>
             </div>

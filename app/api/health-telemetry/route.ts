@@ -89,15 +89,15 @@ export async function GET() {
       policeBloodBank: "২৪ ঘণ্টা সক্রিয় (রাজারবাগ)",
       sandhaniCentral: "সক্রিয় (ঢাকা মেডিকেল ও মিটফোর্ড ইউনিট)",
       badhanCentral: "সক্রিয় (টিএসসি ঢাকা বিশ্ববিদ্যালয়)",
-      lastVerifiedBn: "আজকের লাইভ ভেরিফাইড ডাটা",
+      lastVerifiedBn: "ব্লাড সার্ভিস কেন্দ্রসমূহের সাধারণ তথ্য",
     },
     ambulance: {
       govtNationalDispatch: "৯৯৯ (জাতীয় জরুরি সেবা - তাৎক্ষণিক ডিসপ্যাচ)",
       fireServiceEmergency: "১০২ / ০২-২২৩৩৫৫৫৫৫ (সাশ্রয়ী সরকারি রেট ৳৩০০-৳৫০০)",
       redCrescentAmbulance: "০২-৫৮১৫৪১৪৪ / ০১৮১৯-১১৪৮৮৮ (আইসিইউ ও এসি)",
       anjumanAmbulance: "০২-৯৩৩৬৬৫১ (বিনামূল্যে ও সাশ্রয়ী সেবা)",
-      activeFleetCount: "৫০০+ অ্যাম্বুলেন্স ভেরিফায়েড",
-      emergencyReadiness: "সারাদেশে জেলাভিত্তিক ২৪/৭ লাইভ রেসপন্স",
+      activeFleetCount: "সারাদেশে সরকারি ও বেসরকারি অ্যাম্বুলেন্স সেবা",
+      emergencyReadiness: "সারাদেশে জেলাভিত্তিক ২৪/৭ জরুরি সেবা",
     },
     hotlines: {
       dghsHealthHelp: "16263",

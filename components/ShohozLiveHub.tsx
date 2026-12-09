@@ -153,20 +153,20 @@ export function ShohozLiveHub({ initialOrigin = "", initialDestination = "" }: S
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-3 py-1 text-xs font-black text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <span>রিয়েল-টাইম বাস নেটওয়ার্ক ও লাইভ শিডিউল</span>
+              <span>বাস নেটওয়ার্ক ও শিডিউল ডিরেক্টরি</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
               আন্তঃজেলা এক্সপ্রেস বাসের সরাসরি সময়সূচি ও ভাড়ার তালিকা
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              বাংলাদেশের শীর্ষ ৮৩টি বাস কোম্পানির ৩,৭৮০+ লাইভ বাস ট্রিপ, ছাড়ার কাউন্টার ও সময়সূচি
+              বাংলাদেশের শীর্ষ ৮৩টি বাস কোম্পানির ৩,৭৮০+ বাস ট্রিপের শিডিউল, ছাড়ার কাউন্টার ও সময়সূচি
             </p>
           </div>
 
           <div className="flex items-center gap-2 self-start md:self-auto">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/70 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-3 py-1 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-              <span>প্রতিদিন স্বয়ংক্রিয় লাইভ আপডেট</span>
+              <span>সংগৃহীত শিডিউল তথ্য</span>
             </span>
           </div>
         </div>
@@ -175,7 +175,7 @@ export function ShohozLiveHub({ initialOrigin = "", initialDestination = "" }: S
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-700/60 shadow-2xs">
             <div className="flex items-center justify-between text-zinc-500 mb-1">
-              <span className="text-xs font-bold">মোট লাইভ বাস ট্রিপ</span>
+              <span className="text-xs font-bold">মোট বাস ট্রিপ (শিডিউল)</span>
               <Bus className="h-4 w-4 text-emerald-600" />
             </div>
             <div className="text-2xl font-black text-zinc-900 dark:text-zinc-100 font-mono">
@@ -489,7 +489,7 @@ export function ShohozLiveHub({ initialOrigin = "", initialDestination = "" }: S
             <span className="text-emerald-600 font-mono font-black text-sm">
               {toBnDigit(filteredRoutes.length)}
             </span>{" "}
-            টি ({toBnDigit(filteredTripsCount)} টি লাইভ বাস শিডিউল)
+            টি ({toBnDigit(filteredTripsCount)} টি বাস শিডিউল)
           </span>
           {fromQuery || toQuery ? (
             <span className="text-[11px] text-zinc-400">
@@ -589,7 +589,7 @@ export function ShohozLiveHub({ initialOrigin = "", initialDestination = "" }: S
                   <div className="p-5 sm:p-6 bg-zinc-50/70 dark:bg-zinc-950/50 space-y-3">
                     <div className="flex items-center justify-between text-xs font-bold text-zinc-600 dark:text-zinc-400 pb-2">
                       <span>এই রুটের বিস্তারিত ছাড়ার সময় ও কাউন্টার ({toBnDigit(routeSchedules.length)} টি):</span>
-                      <span className="text-[11px] text-zinc-400">লাইভ Shohoz ডাটা</span>
+                      <span className="text-[11px] text-zinc-400">Shohoz থেকে সংগৃহীত ডাটা</span>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">

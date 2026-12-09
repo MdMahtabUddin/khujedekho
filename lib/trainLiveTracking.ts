@@ -2017,7 +2017,7 @@ export function getTrainLiveState(train: LiveTrain, customDate?: Date): TrainLiv
       currentSegmentEn: `Arrived and terminated at ${train.destinationEn}`,
       currentSpeedKmH: 0,
       progressPercent: 100,
-      delayMinutes: 4,
+      delayMinutes: 0,
       delayTextBn: "সঠিক সময়ে পৌঁছেছে",
       delayTextEn: "Arrived On Time",
       passedStationIndices: train.stations.map((_, i) => i),
@@ -2046,8 +2046,17 @@ export function getTrainLiveState(train: LiveTrain, customDate?: Date): TrainLiv
   const diffFromStn = Math.abs(minutesSinceDeparture - currentStn.minutesFromOrigin);
   const isAtStation = diffFromStn <= 5 && currentStationIndex > 0;
 
-  const simulatedSpeed = isAtStation ? 0 : 72 + Math.floor((minutesSinceDeparture % 10) * 1.5);
-  const delayMinutes = 3 + (minutesSinceDeparture % 7);
+  // No real delay/speed feed exists for Bangladesh Railway trains here, so
+  // no delay is invented (previously delay was fabricated as 3 + mins % 7 and
+  // speed as 72 + (mins % 10) * 1.5 — removed). The speed shown is the
+  // timetable average for the whole route (total distance / scheduled time).
+  const totalDistanceKm = train.stations[train.stations.length - 1]?.distanceKm || 0;
+  const avgSpeedKmH =
+    train.totalDurationMin > 0
+      ? Math.round(totalDistanceKm / (train.totalDurationMin / 60))
+      : 0;
+  const displaySpeed = isAtStation ? 0 : avgSpeedKmH;
+  const delayMinutes = 0;
 
   if (isAtStation) {
     return {
@@ -2065,8 +2074,8 @@ export function getTrainLiveState(train: LiveTrain, customDate?: Date): TrainLiv
       currentSpeedKmH: 0,
       progressPercent,
       delayMinutes,
-      delayTextBn: `+${delayMinutes} মিনিট বিলম্ব`,
-      delayTextEn: `+${delayMinutes}m Delay`,
+      delayTextBn: "শিডিউল অনুযায়ী",
+      delayTextEn: "As per schedule",
       passedStationIndices,
       currentStationIndex,
       minutesSinceDeparture,
@@ -2075,8 +2084,8 @@ export function getTrainLiveState(train: LiveTrain, customDate?: Date): TrainLiv
 
   return {
     status: "EN_ROUTE",
-    statusBadgeBn: `লাইনে সচল (${simulatedSpeed} km/h)`,
-    statusBadgeEn: `In Motion (${simulatedSpeed} km/h)`,
+    statusBadgeBn: `লাইনে সচল (গড় গতি ${displaySpeed} km/h)`,
+    statusBadgeEn: `In Motion (Avg ${displaySpeed} km/h)`,
     statusBadgeColor: "bg-emerald-500/10 text-emerald-700 border-emerald-400/50 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
     currentStationNameBn: currentStn.stationNameBn,
     currentStationNameEn: currentStn.stationNameEn,
@@ -2085,11 +2094,11 @@ export function getTrainLiveState(train: LiveTrain, customDate?: Date): TrainLiv
     nextStationEta: nextStn ? nextStn.scheduledArrival : train.arrivalTimeFormatted,
     currentSegmentBn: `${currentStn.stationNameBn} ➔ ${nextStn ? nextStn.stationNameBn : train.destinationBn} সেকশনে চলমান`,
     currentSegmentEn: `In Transit: ${currentStn.stationNameEn} ➔ ${nextStn ? nextStn.stationNameEn : train.destinationEn}`,
-    currentSpeedKmH: simulatedSpeed,
+    currentSpeedKmH: displaySpeed,
     progressPercent,
     delayMinutes,
-    delayTextBn: `+${delayMinutes} মিনিট বিলম্ব`,
-    delayTextEn: `+${delayMinutes}m Delay`,
+    delayTextBn: "শিডিউল অনুযায়ী",
+    delayTextEn: "As per schedule",
     passedStationIndices,
     currentStationIndex,
     minutesSinceDeparture,

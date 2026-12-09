@@ -899,16 +899,16 @@ async function fetchCityWeather(city: (typeof BANGLADESH_CITIES_GEO)[0]): Promis
 // 4. Fetch Forex Rates to BDT
 async function fetchForexRates(): Promise<CurrencyRate[]> {
   const fallbackRates: CurrencyRate[] = [
-    { currencyCode: "USD", nameBn: "মার্কিন ডলার", nameEn: "US Dollar", flag: "🇺🇸", rateInBdt: 122.5, change24h: "+0.15%" },
-    { currencyCode: "SAR", nameBn: "সৌদি রিয়াল", nameEn: "Saudi Riyal", flag: "🇸🇦", rateInBdt: 32.65, change24h: "+0.05%" },
-    { currencyCode: "AED", nameBn: "ইউএই দিরহাম", nameEn: "UAE Dirham", flag: "🇦🇪", rateInBdt: 33.35, change24h: "+0.02%" },
-    { currencyCode: "MYR", nameBn: "মালয়েশিয়ান রিঙ্গিত", nameEn: "Malaysian Ringgit", flag: "🇲🇾", rateInBdt: 28.3, change24h: "+0.40%" },
-    { currencyCode: "EUR", nameBn: "ইউরো", nameEn: "Euro", flag: "🇪🇺", rateInBdt: 132.8, change24h: "-0.20%" },
-    { currencyCode: "GBP", nameBn: "ব্রিটিশ পাউন্ড", nameEn: "British Pound", flag: "🇬🇧", rateInBdt: 156.4, change24h: "+0.35%" },
-    { currencyCode: "SGD", nameBn: "সিঙ্গাপুর ডলার", nameEn: "Singapore Dollar", flag: "🇸🇬", rateInBdt: 92.15, change24h: "+0.10%" },
-    { currencyCode: "KWD", nameBn: "কুয়েতি দিনার", nameEn: "Kuwaiti Dinar", flag: "🇰🇼", rateInBdt: 398.5, change24h: "+0.08%" },
-    { currencyCode: "QAR", nameBn: "কাতারি রিয়াল", nameEn: "Qatari Riyal", flag: "🇶🇦", rateInBdt: 33.6, change24h: "+0.01%" },
-    { currencyCode: "INR", nameBn: "ভারতীয় রুপি", nameEn: "Indian Rupee", flag: "🇮🇳", rateInBdt: 1.44, change24h: "-0.05%" },
+    { currencyCode: "USD", nameBn: "মার্কিন ডলার", nameEn: "US Dollar", flag: "🇺🇸", rateInBdt: 122.5 },
+    { currencyCode: "SAR", nameBn: "সৌদি রিয়াল", nameEn: "Saudi Riyal", flag: "🇸🇦", rateInBdt: 32.65 },
+    { currencyCode: "AED", nameBn: "ইউএই দিরহাম", nameEn: "UAE Dirham", flag: "🇦🇪", rateInBdt: 33.35 },
+    { currencyCode: "MYR", nameBn: "মালয়েশিয়ান রিঙ্গিত", nameEn: "Malaysian Ringgit", flag: "🇲🇾", rateInBdt: 28.3 },
+    { currencyCode: "EUR", nameBn: "ইউরো", nameEn: "Euro", flag: "🇪🇺", rateInBdt: 132.8 },
+    { currencyCode: "GBP", nameBn: "ব্রিটিশ পাউন্ড", nameEn: "British Pound", flag: "🇬🇧", rateInBdt: 156.4 },
+    { currencyCode: "SGD", nameBn: "সিঙ্গাপুর ডলার", nameEn: "Singapore Dollar", flag: "🇸🇬", rateInBdt: 92.15 },
+    { currencyCode: "KWD", nameBn: "কুয়েতি দিনার", nameEn: "Kuwaiti Dinar", flag: "🇰🇼", rateInBdt: 398.5 },
+    { currencyCode: "QAR", nameBn: "কাতারি রিয়াল", nameEn: "Qatari Riyal", flag: "🇶🇦", rateInBdt: 33.6 },
+    { currencyCode: "INR", nameBn: "ভারতীয় রুপি", nameEn: "Indian Rupee", flag: "🇮🇳", rateInBdt: 1.44 },
   ];
 
   try {
@@ -937,16 +937,16 @@ async function fetchForexRates(): Promise<CurrencyRate[]> {
     };
 
     return [
-      { currencyCode: "USD", nameBn: "মার্কিন ডলার", nameEn: "US Dollar", flag: "🇺🇸", rateInBdt: Math.round(usdToBdt * 100) / 100, change24h: "+0.12%" },
-      { currencyCode: "SAR", nameBn: "সৌদি রিয়াল", nameEn: "Saudi Riyal", flag: "🇸🇦", rateInBdt: calcBdt("SAR", 32.65), change24h: "+0.05%" },
-      { currencyCode: "AED", nameBn: "ইউএই দিরহাম", nameEn: "UAE Dirham", flag: "🇦🇪", rateInBdt: calcBdt("AED", 33.35), change24h: "+0.02%" },
-      { currencyCode: "MYR", nameBn: "মালয়েশিয়ান রিঙ্গিত", nameEn: "Malaysian Ringgit", flag: "🇲🇾", rateInBdt: calcBdt("MYR", 28.3), change24h: "+0.40%" },
-      { currencyCode: "EUR", nameBn: "ইউরো", nameEn: "Euro", flag: "🇪🇺", rateInBdt: calcBdt("EUR", 132.8), change24h: "-0.18%" },
-      { currencyCode: "GBP", nameBn: "ব্রিটিশ পাউন্ড", nameEn: "British Pound", flag: "🇬🇧", rateInBdt: calcBdt("GBP", 156.4), change24h: "+0.32%" },
-      { currencyCode: "SGD", nameBn: "সিঙ্গাপুর ডলার", nameEn: "Singapore Dollar", flag: "🇸🇬", rateInBdt: calcBdt("SGD", 92.15), change24h: "+0.10%" },
-      { currencyCode: "KWD", nameBn: "কুয়েতি দিনার", nameEn: "Kuwaiti Dinar", flag: "🇰🇼", rateInBdt: calcBdt("KWD", 398.5), change24h: "+0.08%" },
-      { currencyCode: "QAR", nameBn: "কাতারি রিয়াল", nameEn: "Qatari Riyal", flag: "🇶🇦", rateInBdt: calcBdt("QAR", 33.6), change24h: "+0.01%" },
-      { currencyCode: "INR", nameBn: "ভারতীয় রুপি", nameEn: "Indian Rupee", flag: "🇮🇳", rateInBdt: calcBdt("INR", 1.44), change24h: "-0.05%" },
+      { currencyCode: "USD", nameBn: "মার্কিন ডলার", nameEn: "US Dollar", flag: "🇺🇸", rateInBdt: Math.round(usdToBdt * 100) / 100 },
+      { currencyCode: "SAR", nameBn: "সৌদি রিয়াল", nameEn: "Saudi Riyal", flag: "🇸🇦", rateInBdt: calcBdt("SAR", 32.65) },
+      { currencyCode: "AED", nameBn: "ইউএই দিরহাম", nameEn: "UAE Dirham", flag: "🇦🇪", rateInBdt: calcBdt("AED", 33.35) },
+      { currencyCode: "MYR", nameBn: "মালয়েশিয়ান রিঙ্গিত", nameEn: "Malaysian Ringgit", flag: "🇲🇾", rateInBdt: calcBdt("MYR", 28.3) },
+      { currencyCode: "EUR", nameBn: "ইউরো", nameEn: "Euro", flag: "🇪🇺", rateInBdt: calcBdt("EUR", 132.8) },
+      { currencyCode: "GBP", nameBn: "ব্রিটিশ পাউন্ড", nameEn: "British Pound", flag: "🇬🇧", rateInBdt: calcBdt("GBP", 156.4) },
+      { currencyCode: "SGD", nameBn: "সিঙ্গাপুর ডলার", nameEn: "Singapore Dollar", flag: "🇸🇬", rateInBdt: calcBdt("SGD", 92.15) },
+      { currencyCode: "KWD", nameBn: "কুয়েতি দিনার", nameEn: "Kuwaiti Dinar", flag: "🇰🇼", rateInBdt: calcBdt("KWD", 398.5) },
+      { currencyCode: "QAR", nameBn: "কাতারি রিয়াল", nameEn: "Qatari Riyal", flag: "🇶🇦", rateInBdt: calcBdt("QAR", 33.6) },
+      { currencyCode: "INR", nameBn: "ভারতীয় রুপি", nameEn: "Indian Rupee", flag: "🇮🇳", rateInBdt: calcBdt("INR", 1.44) },
     ];
   } catch (err) {
     console.warn("Forex API fetch failed, using fallback exchange rates:", err);

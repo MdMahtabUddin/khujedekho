@@ -96,7 +96,10 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
     headwayMinutes = 12;
   }
 
-  // Generate real-time simulated active train locations along the 16 stations
+  // Schedule-based ESTIMATE of train positions along the 16 stations (there
+  // is no real MRT-6 position feed). Consumers label this as an estimate.
+  // Occupancy is not estimated — no real crowding data exists (was previously
+  // fabricated as 85%+/45%+ by formula; now reported as 0 = unknown).
   const activeTrains: MetroLiveTrain[] = [];
   const stations = METRO_STATIONS;
   const activeInterval = headwayMinutes * 2; // mins cycle
@@ -118,7 +121,7 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
       etaNextStationMins: isAtStation ? 0 : 1,
       coachCount: 6,
       isAirConditioned: true,
-      occupancyPercent: currentMode === "PEAK" ? 85 + (i % 3) * 5 : 45 + (i % 4) * 8,
+      occupancyPercent: 0,
     });
   }
 
@@ -139,7 +142,7 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
       etaNextStationMins: isAtStation ? 0 : 1,
       coachCount: 6,
       isAirConditioned: true,
-      occupancyPercent: currentMode === "PEAK" ? 88 + (i % 3) * 4 : 40 + (i % 4) * 7,
+      occupancyPercent: 0,
     });
   }
 

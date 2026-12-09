@@ -170,8 +170,8 @@ export default function LaunchSchedulePage() {
     setFerryGhats(getLiveFerryGhats(undefined, nextKey));
     setLastRefreshedNotice(
       lang === "bn"
-        ? "ঘাট নিয়ন্ত্রণ কক্ষ থেকে সর্বশেষ তথ্য সিঙ্ক হয়েছে।"
-        : "Synced latest telemetry from BIWTC Ferry Control Rooms."
+        ? "আনুমানিক চিত্র আপডেট হয়েছে (সময়ভিত্তিক মডেল)।"
+        : "Estimate picture updated (time-of-day model)."
     );
     setTimeout(() => {
       setIsRefreshingFerry(false);
@@ -325,7 +325,7 @@ export default function LaunchSchedulePage() {
               </div>
               <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
                 {lang === "bn"
-                  ? "সদরঘাট, টেকনাফ ও মোংলা থেকে বরিশাল, চাঁদপুর, ভোলা, সেন্টমার্টিন ও সুন্দরবন রুটের লঞ্চ সময়সূচি, কেবিন ভাড়া এবং ফেরিঘাট লাইভ কিউ।"
+                  ? "সদরঘাট, টেকনাফ ও মোংলা থেকে বরিশাল, চাঁদপুর, ভোলা, সেন্টমার্টিন ও সুন্দরবন রুটের লঞ্চ সময়সূচি, কেবিন ভাড়া এবং ফেরিঘাটের আনুমানিক কিউ চিত্র।"
                   : "Live launch schedules, cabin fares, river channel positions, and BIWTC ferry ghat queue status."}
               </p>
             </div>
@@ -666,12 +666,12 @@ export default function LaunchSchedulePage() {
               <div>
                 <h2 className="text-base font-bold text-zinc-950 dark:text-white">
                   {lang === "bn"
-                    ? "বিআইডব্লিউটিসি ফেরিঘাট লাইভ কিউ"
+                    ? "বিআইডব্লিউটিসি ফেরিঘাট আনুমানিক কিউ চিত্র"
                     : "BIWTC Ferry Ghat Live Queue"}
                 </h2>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
                   {lang === "bn"
-                    ? "পদ্মা, মেঘনা ও যমুনা নৌরুটের ফেরিঘাটে অপেক্ষমাণ যানবাহন ও পারাপার সময়"
+                    ? "পদ্মা, মেঘনা ও যমুনা নৌরুটের ফেরিঘাটে আনুমানিক অপেক্ষমাণ যানবাহন ও পারাপার সময় (সময়ভিত্তিক মডেল — BIWTC-এর রিয়েল-টাইম ডেটা নয়)"
                     : "Waiting vehicles and crossing duration across major ferry terminals"}
                 </p>
               </div>
@@ -711,25 +711,25 @@ export default function LaunchSchedulePage() {
               {/* Compact 4-Metric Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3">
-                  <span className="text-zinc-500 block">{lang === "bn" ? "সচল ফেরি" : "Active Ferries"}</span>
+                  <span className="text-zinc-500 block">{lang === "bn" ? "আনুমানিক সচল ফেরি" : "Active Ferries (est.)"}</span>
                   <strong className="text-base font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400 mt-0.5 block">
                     {toBnDigit(totalActiveFerriesAll)} / {toBnDigit(totalFerriesAssignedAll)}
                   </strong>
                 </div>
                 <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3">
-                  <span className="text-zinc-500 block">{lang === "bn" ? "অপেক্ষমাণ বাস" : "Waiting Buses"}</span>
+                  <span className="text-zinc-500 block">{lang === "bn" ? "আনুমানিক অপেক্ষমাণ বাস" : "Waiting Buses (est.)"}</span>
                   <strong className="text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-white mt-0.5 block">
                     {toBnDigit(totalWaitingBusesAll)}
                   </strong>
                 </div>
                 <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3">
-                  <span className="text-zinc-500 block">{lang === "bn" ? "অপেক্ষমাণ ট্রাক" : "Waiting Trucks"}</span>
+                  <span className="text-zinc-500 block">{lang === "bn" ? "আনুমানিক অপেক্ষমাণ ট্রাক" : "Waiting Trucks (est.)"}</span>
                   <strong className="text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-white mt-0.5 block">
                     {toBnDigit(totalWaitingTrucksAll)}
                   </strong>
                 </div>
                 <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3">
-                  <span className="text-zinc-500 block">{lang === "bn" ? "ছোট গাড়ি" : "Small Cars"}</span>
+                  <span className="text-zinc-500 block">{lang === "bn" ? "আনুমানিক ছোট গাড়ি" : "Small Cars (est.)"}</span>
                   <strong className="text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-white mt-0.5 block">
                     {toBnDigit(totalWaitingCarsAll)}
                   </strong>
