@@ -98,7 +98,7 @@ import {
 } from "lucide-react";
 
 import { MedicalTestItem, MEDICAL_TEST_FEES, GOVT_HOSPITAL_BED_CHARGES, GOVT_FREE_HEALTH_BENEFITS } from "@/lib/healthHubData";
-export function GovServicesContent({ initialTab, detail = false }: { initialTab?: string; detail?: boolean }) {
+export function GovServicesContent({ initialTab, detail = false, hideNavigator = false }: { initialTab?: string; detail?: boolean; hideNavigator?: boolean }) {
   const { lang } = useLanguage();
   const { isSectionEnabled } = useSectionSettings();
 
@@ -992,8 +992,9 @@ ${gdApplicantName || "[আপনার নাম]"}
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
       {/* ========================================================================= */}
       {/* 1. TOP 6-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
+      {/* Hidden on the /gov_services hub (hideNavigator): the Kagojpotro hero grid above already navigates the modules there. */}
       {/* ========================================================================= */}
-      {!detail && (<>
+      {!detail && !hideNavigator && (<>
       <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-md shadow-zinc-200/40 dark:shadow-none overflow-hidden backdrop-blur-md">
         
         {/* Top Header Bar: Breadcrumb + Portal Identity + Live Telemetry + View All Services Toggle */}
