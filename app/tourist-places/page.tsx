@@ -45,11 +45,11 @@ import {
 } from "lucide-react";
 
 /* Hero button styling — mirrors Kagojpotro's primaryBtnCls/secondaryBtnCls
-   with the GhureDekho teal accent in place of emerald. */
+   with the GhureDekho orange accent in place of emerald. */
 const heroPrimaryBtnCls =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-teal-600 px-6 py-3 text-sm font-black text-white shadow-lg shadow-teal-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-teal-700 hover:shadow-xl hover:shadow-teal-600/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/40 active:translate-y-0";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 text-sm font-black text-white shadow-lg shadow-orange-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-700 hover:shadow-xl hover:shadow-orange-600/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-500/40 active:translate-y-0";
 const heroSecondaryBtnCls =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white/90 px-6 py-3 text-sm font-black text-zinc-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-200 hover:bg-teal-50 hover:text-teal-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/25 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-teal-900 dark:hover:bg-teal-950/30 dark:hover:text-teal-300";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white/90 px-6 py-3 text-sm font-black text-zinc-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-500/25 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-orange-900 dark:hover:bg-orange-950/30 dark:hover:text-orange-300";
 
 export default function TouristPlacesPage() {
   const { lang } = useLanguage();
@@ -301,7 +301,7 @@ export default function TouristPlacesPage() {
   const spotlightSpot = BANGLADESH_TOURIST_PLACES.find((p) => p.id === "tourist-coxs-bazar") || BANGLADESH_TOURIST_PLACES[0];
 
   return (
-    <div className="min-h-screen bg-zinc-50 pb-24 dark:bg-zinc-950 font-sans selection:bg-teal-500 selection:text-white">
+    <div className="min-h-screen bg-zinc-50 pb-24 dark:bg-zinc-950 font-sans selection:bg-orange-500 selection:text-white">
       {/* Schema.org Injections */}
       <script
         type="application/ld+json"
@@ -312,7 +312,7 @@ export default function TouristPlacesPage() {
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-teal-700 dark:text-zinc-400 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-orange-700 dark:text-zinc-400 transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
@@ -328,18 +328,18 @@ export default function TouristPlacesPage() {
       </div>
 
       {/* GhureDekho sub-brand hero — structure mirrors the Kagojpotro hero
-          (components/KagojpotroHub.tsx) 1:1, with the teal accent in place
+          (components/KagojpotroHub.tsx) 1:1, with the orange accent in place
           of emerald: floating card, tinted washes, lockup + pill, headline,
           description, CTA row and stats row. */}
       <header className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 mt-5">
         <section className="relative overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white px-6 py-10 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 sm:px-10 sm:py-14">
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-400/[0.07] blur-3xl dark:bg-teal-500/[0.06]"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-orange-400/[0.07] blur-3xl dark:bg-orange-500/[0.06]"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-emerald-400/[0.06] blur-3xl dark:bg-emerald-500/[0.05]"
+            className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-amber-400/[0.06] blur-3xl dark:bg-amber-500/[0.05]"
           />
           <div className="relative">
             {/* GhureDekho sub-brand lockup */}
@@ -354,17 +354,17 @@ export default function TouristPlacesPage() {
               />
               <div>
                 <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
-                  ঘুরে দেখো <span className="text-teal-500">•</span>{" "}
-                  <span className="text-teal-600 dark:text-teal-400">GhureDekho</span>
+                  ঘুরে দেখো <span className="text-orange-500">•</span>{" "}
+                  <span className="text-orange-600 dark:text-orange-400">GhureDekho</span>
                 </p>
                 <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
                   <AnimatedBrandLink />-এর ভ্রমণ সাব-ব্র্যান্ড
                 </p>
               </div>
-              <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-[11px] font-black text-teal-700 dark:border-teal-900 dark:bg-teal-950/60 dark:text-teal-300">
+              <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-[11px] font-black text-orange-700 dark:border-orange-900 dark:bg-orange-950/60 dark:text-orange-300">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-500" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
                 </span>
                 ৬৪ জেলার ১০০টি দর্শনীয় স্থান
               </span>
@@ -374,7 +374,7 @@ export default function TouristPlacesPage() {
               {lang === "bn" ? (
                 <>
                   বাংলাদেশের{" "}
-                  <span className="bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent dark:from-teal-400 dark:to-emerald-400">
+                  <span className="bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent dark:from-orange-400 dark:to-amber-400">
                     দর্শনীয় স্থান
                   </span>
                   , ভ্রমণ ও অবসর গাইড
@@ -382,7 +382,7 @@ export default function TouristPlacesPage() {
               ) : (
                 <>
                   Discover{" "}
-                  <span className="bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent dark:from-teal-400 dark:to-emerald-400">
+                  <span className="bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent dark:from-orange-400 dark:to-amber-400">
                     Bangladesh:
                   </span>{" "}
                   Tourist & Leisure Guide
@@ -416,7 +416,7 @@ export default function TouristPlacesPage() {
                   key={s.label}
                   className="flex items-center gap-3.5 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-800/50"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600/[0.08] text-teal-600 ring-1 ring-inset ring-teal-600/15 dark:bg-teal-500/10 dark:text-teal-400">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-600/[0.08] text-orange-600 ring-1 ring-inset ring-orange-600/15 dark:bg-orange-500/10 dark:text-orange-400">
                     <s.icon className="h-5 w-5" />
                   </span>
                   <span>
@@ -442,8 +442,8 @@ export default function TouristPlacesPage() {
                   <Sparkles className="h-3 w-3 text-amber-500" />
                   <span>সপ্তাহের নির্বাচিত আকর্ষণ • Spotlight</span>
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] font-bold text-teal-800 dark:bg-teal-950 dark:border-teal-800 dark:text-teal-300">
-                  <MapPin className="h-3 w-3 text-teal-600" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 border border-orange-200 px-2.5 py-0.5 text-[10px] font-bold text-orange-800 dark:bg-orange-950 dark:border-orange-800 dark:text-orange-300">
+                  <MapPin className="h-3 w-3 text-orange-600" />
                   <span>{spotlightSpot.districtBn}, {spotlightSpot.divisionBn}</span>
                 </span>
                 <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold text-zinc-600 dark:text-zinc-400">
@@ -461,7 +461,7 @@ export default function TouristPlacesPage() {
               </div>
 
               <div className="flex items-center gap-4 text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex-wrap">
-                <span className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-400 font-bold">
+                <span className="inline-flex items-center gap-1 text-orange-700 dark:text-orange-400 font-bold">
                   <Calendar className="h-3.5 w-3.5" />
                   <span>সেরা সময়: {spotlightSpot.bestTimeToVisitBn}</span>
                 </span>
@@ -477,7 +477,7 @@ export default function TouristPlacesPage() {
                 href={spotlightSpot.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-teal-600 px-6 py-3 text-sm font-black text-white shadow-lg shadow-teal-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-teal-700 hover:shadow-xl hover:shadow-teal-600/25 active:translate-y-0"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 text-sm font-black text-white shadow-lg shadow-orange-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-700 hover:shadow-xl hover:shadow-orange-600/25 active:translate-y-0"
               >
                 <Navigation className="h-4 w-4" />
                 <span>ম্যাপে লোকেশন দেখুন</span>
@@ -512,7 +512,7 @@ export default function TouristPlacesPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="স্পটের নাম, জেলা, বিভাগ বা আকর্ষণ খুঁজুন (যেমন: সাজেক, রাতারগুল, লালবাগ, সেন্ট মার্টিন)..."
-                className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-3 pl-11 pr-10 text-xs sm:text-sm font-semibold text-zinc-900 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500/50"
+                className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-3 pl-11 pr-10 text-xs sm:text-sm font-semibold text-zinc-900 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500/50"
               />
               {search && (
                 <button
@@ -557,7 +557,7 @@ export default function TouristPlacesPage() {
                   onClick={() => setViewMode("grid")}
                   className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                     viewMode === "grid"
-                      ? "bg-white dark:bg-zinc-700 text-teal-600 dark:text-teal-400 shadow-xs"
+                      ? "bg-white dark:bg-zinc-700 text-orange-600 dark:text-orange-400 shadow-xs"
                       : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
                   }`}
                   title="গ্রিড ভিউ"
@@ -568,7 +568,7 @@ export default function TouristPlacesPage() {
                   onClick={() => setViewMode("list")}
                   className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                     viewMode === "list"
-                      ? "bg-white dark:bg-zinc-700 text-teal-600 dark:text-teal-400 shadow-xs"
+                      ? "bg-white dark:bg-zinc-700 text-orange-600 dark:text-orange-400 shadow-xs"
                       : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
                   }`}
                   title="লিস্ট ভিউ"
@@ -586,7 +586,7 @@ export default function TouristPlacesPage() {
               <button
                 key={tag}
                 onClick={() => setSearch(tag)}
-                className="rounded-full bg-zinc-100 hover:bg-teal-50 hover:text-teal-800 dark:bg-zinc-800 dark:hover:bg-teal-950/60 dark:hover:text-teal-300 text-zinc-600 dark:text-zinc-400 px-3 py-1 font-semibold whitespace-nowrap transition-colors cursor-pointer"
+                className="rounded-full bg-zinc-100 hover:bg-orange-50 hover:text-orange-800 dark:bg-zinc-800 dark:hover:bg-orange-950/60 dark:hover:text-orange-300 text-zinc-600 dark:text-zinc-400 px-3 py-1 font-semibold whitespace-nowrap transition-colors cursor-pointer"
               >
                 {tag}
               </button>
@@ -609,7 +609,7 @@ export default function TouristPlacesPage() {
                   }}
                   className={`rounded-2xl px-4 py-2 text-xs font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
                     isSelected
-                      ? "bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-md shadow-teal-600/25"
+                      ? "bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-600/25"
                       : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
                   }`}
                 >
@@ -658,7 +658,7 @@ export default function TouristPlacesPage() {
         {/* Results Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
           <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-full bg-teal-600" />
+            <div className="h-3 w-3 rounded-full bg-orange-600" />
             <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
               {sortedPlaces.length} টি দর্শনীয় স্থান পাওয়া গেছে
             </h2>
@@ -673,7 +673,7 @@ export default function TouristPlacesPage() {
         {/* Empty State */}
         {sortedPlaces.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-zinc-300 bg-white p-12 text-center dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-600 dark:bg-teal-950 dark:text-teal-400">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 dark:bg-orange-950 dark:text-orange-400">
               <Compass className="h-7 w-7" />
             </div>
             <div className="max-w-md mx-auto">
@@ -690,7 +690,7 @@ export default function TouristPlacesPage() {
                 setSelectedCategory("all");
                 setSearch("");
               }}
-              className="inline-flex items-center gap-2 rounded-2xl bg-teal-600 px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-teal-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-2xl bg-orange-600 px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-orange-700 transition-colors cursor-pointer"
             >
               <span>সকল দর্শনীয় স্থান দেখুন</span>
             </button>
@@ -714,7 +714,7 @@ export default function TouristPlacesPage() {
                     {/* Top Bar: Category Pill & District Tag */}
                     <div className="flex items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
                       <div className="flex items-center gap-1.5 text-xs font-black text-zinc-700 dark:text-zinc-300">
-                        <MapPin className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+                        <MapPin className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400 shrink-0" />
                         <span>
                           {place.districtBn}, {place.divisionBn}
                         </span>
@@ -737,7 +737,7 @@ export default function TouristPlacesPage() {
                           ✨ {place.badgeBn}
                         </span>
                       )}
-                      <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-100 group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors leading-snug">
+                      <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-100 group-hover:text-orange-700 dark:group-hover:text-orange-400 transition-colors leading-snug">
                         {place.nameBn}
                       </h3>
                       <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium tracking-wide mt-0.5">
@@ -750,7 +750,7 @@ export default function TouristPlacesPage() {
                       <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
                         🌟 <strong>মূল আকর্ষণ:</strong> {place.famousForBn}
                       </p>
-                      <p className="text-[11px] text-teal-800 dark:text-teal-300 font-semibold leading-relaxed">
+                      <p className="text-[11px] text-orange-800 dark:text-orange-300 font-semibold leading-relaxed">
                         ✨ <strong>বিশেষত্ব:</strong> {place.specialtyBn}
                       </p>
                     </div>
@@ -781,10 +781,10 @@ export default function TouristPlacesPage() {
                     <div className="pt-1">
                       <button
                         onClick={() => setExpandedRouteId(isRouteExpanded ? null : place.id)}
-                        className="inline-flex items-center justify-between w-full rounded-xl bg-teal-50/70 hover:bg-teal-100/70 dark:bg-teal-950/40 dark:hover:bg-teal-900/50 border border-teal-200/70 dark:border-teal-800 px-3 py-2 text-xs font-bold text-teal-900 dark:text-teal-200 transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-between w-full rounded-xl bg-orange-50/70 hover:bg-orange-100/70 dark:bg-orange-950/40 dark:hover:bg-orange-900/50 border border-orange-200/70 dark:border-orange-800 px-3 py-2 text-xs font-bold text-orange-900 dark:text-orange-200 transition-colors cursor-pointer"
                       >
                         <span className="flex items-center gap-1.5">
-                          <Car className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                          <Car className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                           <span>যাতায়াত নির্দেশিকা ও রুট</span>
                         </span>
                         <ChevronDown
@@ -823,7 +823,7 @@ export default function TouristPlacesPage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 flex-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 py-2.5 px-3 text-xs font-black transition-all active:scale-95"
                       >
-                        <Navigation className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                        <Navigation className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                         <span>গুগল ম্যাপস</span>
                       </a>
 
@@ -861,7 +861,7 @@ export default function TouristPlacesPage() {
                 >
                   <div className="space-y-2 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 dark:text-teal-400">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-orange-700 dark:text-orange-400">
                         <MapPin className="h-3.5 w-3.5" />
                         <span>{place.districtBn}, {place.divisionBn}</span>
                       </span>
@@ -921,7 +921,7 @@ export default function TouristPlacesPage() {
                       href={place.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-black transition-colors flex items-center gap-1.5"
+                      className="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-black transition-colors flex items-center gap-1.5"
                     >
                       <Navigation className="h-3.5 w-3.5" />
                       <span>ম্যাপস</span>
@@ -944,20 +944,20 @@ export default function TouristPlacesPage() {
           5. TOURIST SAFETY & TRAVEL ADVISORY SECTION (World-Class Guidelines)
           ========================================================================= */}
       <section className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-6">
-        <div className="rounded-[1.75rem] border border-teal-500/30 hover:border-teal-500/60 bg-gradient-to-br from-teal-900 via-emerald-950 to-zinc-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden transition-all duration-500">
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-teal-400 via-emerald-300 to-transparent animate-beam-shimmer pointer-events-none" />
-          <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-teal-500/20 blur-3xl animate-aurora-glow" />
-          <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl animate-pulse-subtle" />
+        <div className="rounded-[1.75rem] border border-orange-500/30 hover:border-orange-500/60 bg-gradient-to-br from-orange-900 via-orange-950 to-zinc-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden transition-all duration-500">
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-orange-400 via-amber-300 to-transparent animate-beam-shimmer pointer-events-none" />
+          <div className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-orange-500/20 blur-3xl animate-aurora-glow" />
+          <div className="pointer-events-none absolute bottom-0 left-1/4 h-56 w-56 rounded-full bg-amber-500/15 blur-3xl animate-pulse-subtle" />
           <div className="relative z-10 space-y-6">
             <div className="flex items-center gap-2.5">
-              <div className="h-10 w-10 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300">
+              <div className="h-10 w-10 rounded-2xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-orange-300">
                 <ShieldAlert className="h-5 w-5" />
               </div>
               <div>
                 <h3 className="text-xl font-black text-white">
                   ভ্রমণ নিরাপত্তা ও ট্যুরিস্ট পুলিশ জরুরি সহায়িকা
                 </h3>
-                <p className="text-xs text-teal-200/80 mt-0.5">
+                <p className="text-xs text-orange-200/80 mt-0.5">
                   নিরাপদ ও আনন্দদায়ক ভ্রমণের জন্য সরকারি নির্দেশনা ও হেল্পলাইন
                 </p>
               </div>
@@ -965,7 +965,7 @@ export default function TouristPlacesPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2">
-                <h4 className="font-bold text-teal-300 flex items-center gap-1.5">
+                <h4 className="font-bold text-orange-300 flex items-center gap-1.5">
                   <PhoneCall className="h-4 w-4 text-rose-400" />
                   <span>ট্যুরিস্ট পুলিশ হটলাইন</span>
                 </h4>
@@ -1004,11 +1004,11 @@ export default function TouristPlacesPage() {
       <section id="tourist-faq" className="mx-auto max-w-7xl scroll-mt-24 px-3 sm:px-6 lg:px-8 py-8">
         <div className="rounded-[1.75rem] border border-zinc-200/80 bg-white p-6 shadow-[0_10px_40px_-16px_rgba(0,0,0,0.14)] ring-1 ring-zinc-950/[0.02] transition-shadow duration-300 hover:shadow-[0_16px_48px_-16px_rgba(0,0,0,0.16)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/[0.03] sm:p-8 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-600/[0.08] text-teal-600 ring-1 ring-inset ring-teal-600/15 dark:bg-teal-500/10 dark:text-teal-400 dark:ring-teal-500/20">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-600/[0.08] text-orange-600 ring-1 ring-inset ring-orange-600/15 dark:bg-orange-500/10 dark:text-orange-400 dark:ring-orange-500/20">
               <HelpCircle className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-teal-600/90 dark:text-teal-400">
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-orange-600/90 dark:text-orange-400">
                 সচরাচর জিজ্ঞাসা
               </p>
               <h3 className="mt-1 text-xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-2xl">
@@ -1034,7 +1034,7 @@ export default function TouristPlacesPage() {
                     </span>
                     <ChevronDown
                       className={`h-4 w-4 text-zinc-400 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-teal-600" : ""
+                        isOpen ? "rotate-180 text-orange-600" : ""
                       }`}
                     />
                   </button>

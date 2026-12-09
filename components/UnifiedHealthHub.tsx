@@ -116,7 +116,7 @@ export default function UnifiedHealthHub({
         {brandLockup && (
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-rose-400/[0.07] blur-3xl dark:bg-rose-500/[0.06]"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet-400/[0.07] blur-3xl dark:bg-violet-500/[0.06]"
           />
         )}
         <div className="relative space-y-1.5">
@@ -132,24 +132,24 @@ export default function UnifiedHealthHub({
               />
               <div>
                 <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
-                  স্বাস্থ্যবন্ধু <span className="text-rose-500">•</span>{" "}
-                  <span className="text-rose-600 dark:text-rose-400">ShasthoBondhu</span>
+                  স্বাস্থ্যবন্ধু <span className="text-violet-500">•</span>{" "}
+                  <span className="text-violet-600 dark:text-violet-400">ShasthoBondhu</span>
                 </p>
                 <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
                   <AnimatedBrandLink />-এর স্বাস্থ্য সাব-ব্র্যান্ড
                 </p>
               </div>
-              <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[11px] font-black text-rose-700 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300">
+              <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[11px] font-black text-violet-700 dark:border-violet-900 dark:bg-violet-950/60 dark:text-violet-300">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-500" />
                 </span>
                 হাসপাতাল ও জরুরি স্বাস্থ্য তথ্য
               </span>
             </div>
           )}
           <div className="flex items-center gap-2.5 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-600 dark:text-violet-400">
               <HeartPulse className="h-4 w-4" />
               <span>জাতীয় জরুরি স্বাস্থ্য ও DGHS হাব</span>
             </span>
