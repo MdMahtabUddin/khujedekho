@@ -836,7 +836,7 @@ export default function HomePage() {
     { id: "health", href: "/health_info", labelBn: "জরুরি স্বাস্থ্য", labelEn: "Health", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", badgeEn: "24/7", key: "tabHealth" as const },
     { id: "directory", href: "/search", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "৬৪ জেলার প্রতিষ্ঠান", badge: displayTotal > 0 ? `${toBnDigit(displayTotal)}+` : "", badgeEn: displayTotal > 0 ? `${displayTotal}+` : "", key: "tabDirectory" as const },
     { id: "bajaar", href: "/bajaar", labelBn: "কাঁচাবাজার", labelEn: "Bajaar", descBn: "কারওয়ান বাজার ও টিসিবি দৈনিক লাইভ দরদাম", badge: "লাইভ", badgeEn: "Live", key: "tabBajaar" as const },
-    { id: "jobs", href: "/gov_services", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬+", badgeEn: "16+", key: "tabGovJobs" as const },
+    { id: "jobs", href: "/gov_services", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১৭টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৭+", badgeEn: "17+", key: "tabGovJobs" as const },
   ];
 
   const availableHomeTabs = ALL_HOME_TABS.filter((t) => isSectionEnabled(t.key));
@@ -1037,6 +1037,39 @@ export default function HomePage() {
                 const isActive = isTabEnabled && activeHomeTab === tab.id;
                 const displayLabel = lang === "en" ? tab.labelEn : tab.labelBn;
                 const displayBadge = lang === "en" ? tab.badgeEn : tab.badge;
+                const tabClassName = `flex items-center justify-center gap-1.5 rounded-2xl px-2.5 py-2.5 text-xs font-bold transition-all cursor-pointer active:scale-95 w-full text-center border ${
+                  !isTabEnabled
+                    ? "bg-zinc-50 dark:bg-zinc-800/40 text-zinc-400 dark:text-zinc-500 border-dashed border-amber-300 dark:border-amber-800"
+                    : isActive
+                    ? "bg-emerald-600 dark:bg-emerald-500 text-white border-emerald-600 dark:border-emerald-500 shadow-sm font-extrabold"
+                    : "bg-zinc-50/80 hover:bg-zinc-100 dark:bg-zinc-800/50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200/70 dark:border-zinc-700/60"
+                }`;
+                const tabInner = (
+                  <>
+                    <span className="truncate">{displayLabel}</span>
+                    {(!isTabEnabled || displayBadge) && (
+                      <span
+                        className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
+                          !isTabEnabled
+                            ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                            : isActive
+                            ? "bg-white/20 text-white"
+                            : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
+                        }`}
+                      >
+                        {!isTabEnabled ? (lang === "en" ? "Off" : "বন্ধ") : displayBadge}
+                      </span>
+                    )}
+                  </>
+                );
+                // সরকারি সেবা (Kagojpotro) is not a tab toggle — it links straight to the sub-brand hub.
+                if (tab.id === "jobs" && isTabEnabled) {
+                  return (
+                    <Link key={tab.id} href={tab.href} className={tabClassName}>
+                      {tabInner}
+                    </Link>
+                  );
+                }
                 return (
                   <button
                     key={tab.id}
@@ -1053,28 +1086,9 @@ export default function HomePage() {
                       }
                       setActiveHomeTab((prev) => (prev === tab.id ? null : (tab.id as HomeMainTab)));
                     }}
-                    className={`flex items-center justify-center gap-1.5 rounded-2xl px-2.5 py-2.5 text-xs font-bold transition-all cursor-pointer active:scale-95 w-full text-center border ${
-                      !isTabEnabled
-                        ? "bg-zinc-50 dark:bg-zinc-800/40 text-zinc-400 dark:text-zinc-500 border-dashed border-amber-300 dark:border-amber-800"
-                        : isActive
-                        ? "bg-emerald-600 dark:bg-emerald-500 text-white border-emerald-600 dark:border-emerald-500 shadow-sm font-extrabold"
-                        : "bg-zinc-50/80 hover:bg-zinc-100 dark:bg-zinc-800/50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200/70 dark:border-zinc-700/60"
-                    }`}
+                    className={tabClassName}
                   >
-                    <span className="truncate">{displayLabel}</span>
-                    {(!isTabEnabled || displayBadge) && (
-                      <span
-                        className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
-                          !isTabEnabled
-                            ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                            : isActive
-                            ? "bg-white/20 text-white"
-                            : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
-                        }`}
-                      >
-                        {!isTabEnabled ? (lang === "en" ? "Off" : "বন্ধ") : displayBadge}
-                      </span>
-                    )}
+                    {tabInner}
                   </button>
                 );
               })}
