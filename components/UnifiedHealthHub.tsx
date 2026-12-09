@@ -109,12 +109,18 @@ export default function UnifiedHealthHub({
   ];
 
   return (
-    <section className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm ring-1 ring-zinc-950/5 dark:ring-white/5 overflow-hidden">
+    <section className={`overflow-hidden border border-zinc-200/90 bg-white ring-1 ring-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-900 dark:ring-white/5 ${brandLockup ? "rounded-[2rem] shadow-[0_18px_50px_-20px_rgba(0,0,0,0.18)] dark:shadow-black/40" : "rounded-3xl shadow-sm"}`}>
       {/* Clean Minimalist Header */}
-      <div className="px-6 py-7 sm:px-8 border-b border-zinc-100 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="space-y-1.5">
+      <div className="relative px-6 py-7 sm:px-8 border-b border-zinc-100 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        {brandLockup && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-rose-400/[0.07] blur-3xl dark:bg-rose-500/[0.06]"
+          />
+        )}
+        <div className="relative space-y-1.5">
           {brandLockup && (
-            <div className="flex flex-wrap items-center gap-3.5 pb-3 mb-1 border-b border-zinc-100 dark:border-zinc-800">
+            <div className="flex flex-wrap items-center gap-3 pb-3 mb-1 border-b border-zinc-100 dark:border-zinc-800">
               <Image
                 src="/shasthobondhu-icon.svg"
                 alt="স্বাস্থ্যবন্ধু • ShasthoBondhu লোগো"
@@ -132,6 +138,13 @@ export default function UnifiedHealthHub({
                   KhujeDekho-এর স্বাস্থ্য সাব-ব্র্যান্ড
                 </p>
               </div>
+              <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[11px] font-black text-rose-700 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500" />
+                </span>
+                হাসপাতাল ও জরুরি স্বাস্থ্য তথ্য
+              </span>
             </div>
           )}
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -151,7 +164,7 @@ export default function UnifiedHealthHub({
         </div>
 
         {/* Quiet, High-Contrast Action Pills */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="relative flex flex-wrap items-center gap-2 shrink-0">
           <a
             href="tel:16263"
             className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 text-xs font-bold transition-colors"

@@ -183,8 +183,17 @@ export default function GoldRatesPage() {
       {/* ===================================================================== */}
       {/* 1. CLEAN INTERNATIONAL HEADER                                         */}
       {/* ===================================================================== */}
-      <header className="border-b border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 sm:py-6 space-y-4">
+      <div className="px-3 pt-6 sm:px-6 sm:pt-10 lg:px-8">
+        <header className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white shadow-[0_18px_50px_-20px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-400/[0.08] blur-3xl dark:bg-amber-500/[0.07]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-yellow-400/[0.06] blur-3xl dark:bg-yellow-500/[0.05]"
+          />
+          <div className="relative px-6 py-8 space-y-4 sm:px-10">
           {/* Top Breadcrumb & Cross-link */}
           <div className="flex items-center justify-between gap-3 text-xs">
             <nav className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
@@ -217,10 +226,10 @@ export default function GoldRatesPage() {
               width={1024}
               height={1024}
               preload
-              className="h-12 w-12 shrink-0"
+              className="h-14 w-14 shrink-0"
             />
             <div>
-              <p className="text-lg font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-xl">
+              <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
                 মোহর <span className="text-amber-500">•</span>{" "}
                 <span className="text-amber-600 dark:text-amber-400">Mohor</span>
               </p>
@@ -228,6 +237,13 @@ export default function GoldRatesPage() {
                 KhujeDekho-এর সোনার দামের সাব-ব্র্যান্ড
               </p>
             </div>
+            <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-black text-amber-700 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
+              </span>
+              BAJUS নির্ধারিত আজকের দাম
+            </span>
           </div>
 
           {/* Title & Live Controls */}
@@ -300,8 +316,9 @@ export default function GoldRatesPage() {
               </span>
             </div>
           </div>
-        </div>
-      </header>
+          </div>
+        </header>
+      </div>
 
       {/* ===================================================================== */}
       {/* 2. MAIN WORKSPACE: LIVE RATES + CALCULATOR                            */}

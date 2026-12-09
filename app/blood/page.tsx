@@ -272,12 +272,13 @@ export default function BloodDonationPage() {
   return (
     <div className="min-h-screen bg-zinc-50 pb-20 font-sans dark:bg-zinc-950">
       {/* ================= HERO ================= */}
-      <div className="relative overflow-hidden border-b border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-40 right-[-6rem] h-[26rem] w-[26rem] rounded-full bg-red-500/[0.07] blur-3xl dark:bg-red-500/[0.09]" />
-          <div className="absolute -bottom-48 left-[-4rem] h-[22rem] w-[22rem] rounded-full bg-rose-400/[0.06] blur-3xl dark:bg-rose-500/[0.07]" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <div className="px-3 pt-6 sm:px-6 sm:pt-10 lg:px-8">
+        <section className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white shadow-[0_18px_50px_-20px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40">
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <div className="absolute -top-40 right-[-6rem] h-[26rem] w-[26rem] rounded-full bg-red-500/[0.07] blur-3xl dark:bg-red-500/[0.09]" />
+            <div className="absolute -bottom-48 left-[-4rem] h-[22rem] w-[22rem] rounded-full bg-rose-400/[0.06] blur-3xl dark:bg-rose-500/[0.07]" />
+          </div>
+          <div className="relative px-6 py-10 sm:px-10 sm:py-14">
           <Link href="/" className="group inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 transition-all duration-300 hover:text-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-500/25 dark:text-zinc-400 dark:hover:text-red-300">
             <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
             <span>{lang === "bn" ? "মূল পাতায় ফিরুন" : "Back to Home"}</span>
@@ -302,9 +303,12 @@ export default function BloodDonationPage() {
                     KhujeDekho-এর ব্লাড ডোনেশন সাব-ব্র্যান্ড
                   </p>
                 </div>
-                <span className="ml-auto inline-flex items-center gap-2 rounded-full bg-red-50 px-3.5 py-1.5 text-xs font-black text-red-700 ring-1 ring-inset ring-red-200/80 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
-                  এক ব্যাগ রক্ত, একটি জীবন
+                <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-[11px] font-black text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+                  </span>
+                  ডোনার খুঁজুন ও রক্তের অনুরোধ
                 </span>
               </div>
               <h1 className="mt-6 text-4xl font-black leading-[1.1] tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl lg:text-[3.4rem]">
@@ -347,7 +351,8 @@ export default function BloodDonationPage() {
               <strong> শুধু আপনার এই ডিভাইসেই</strong> সংরক্ষিত থাকে (কোনো সার্ভারে পাঠানো হয় না)।
             </p>
           </div>
-        </div>
+          </div>
+        </section>
       </div>
 
       <main className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
