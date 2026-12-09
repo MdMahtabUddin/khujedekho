@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="মোহর • Mohor লোগো">
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="#18181B"/>
+  <circle cx="512" cy="512" r="272" fill="#FBBF24"/>
+  <circle cx="512" cy="512" r="272" fill="none" stroke="#D97706" stroke-width="18"/>
+  <circle cx="512" cy="512" r="198" fill="none" stroke="#B45309" stroke-width="26"/>
+  <path d="M 512 402 L 545 479 L 622 512 L 545 545 L 512 622 L 479 545 L 402 512 L 479 479 Z" fill="#92400E"/>
+</svg>

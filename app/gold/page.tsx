@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   BAJUS_GOLD_SILVER_RATES,
@@ -206,6 +207,27 @@ export default function GoldRatesPage() {
               <span>বৈদেশিক মুদ্রা ও রেমিট্যান্স রেট</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
+          </div>
+
+          {/* Mohor sub-brand lockup */}
+          <div className="flex flex-wrap items-center gap-3">
+            <Image
+              src="/mohor-icon.svg"
+              alt="মোহর • Mohor লোগো"
+              width={1024}
+              height={1024}
+              preload
+              className="h-12 w-12 shrink-0"
+            />
+            <div>
+              <p className="text-lg font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-xl">
+                মোহর <span className="text-amber-500">•</span>{" "}
+                <span className="text-amber-600 dark:text-amber-400">Mohor</span>
+              </p>
+              <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                KhujeDekho-এর সোনার দামের সাব-ব্র্যান্ড
+              </p>
+            </div>
           </div>
 
           {/* Title & Live Controls */}
