@@ -61,7 +61,7 @@ const primaryBtnCls =
 const secondaryBtnCls =
   "inline-flex items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white/90 px-6 py-3 text-sm font-black text-zinc-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/25 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-emerald-900 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-300";
 
-function SectionHeader({
+export function SectionHeader({
   icon: Icon,
   eyebrow,
   title,
@@ -137,9 +137,11 @@ function splitDocs(docsBn: string): string[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Document service quick grid (module keys -> real portal routes)     */
+/* Document service quick grid (module keys -> real portal routes).    */
+/* Exported: the homepage সরকারি সেবা tab panel renders these same     */
+/* cards from this single source (app/page.tsx).                        */
 /* ------------------------------------------------------------------ */
-const DOC_SERVICES = [
+export const DOC_SERVICES = [
   {
     key: "passport",
     href: "/gov-services-passport",
