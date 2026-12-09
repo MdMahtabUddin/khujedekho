@@ -612,6 +612,41 @@ body {
 
 
 
+/* Animated parent-brand link on the standalone sub-brand pages:
+   the "KhujeDekho" word in each sub-brand sub-line links home and its
+   colour slowly cycles through a premium palette. */
+@keyframes khujedekho-brand-cycle {
+  0%,
+  100% {
+    color: #059669; /* emerald */
+  }
+  25% {
+    color: #2563eb; /* blue */
+  }
+  50% {
+    color: #e11d48; /* rose */
+  }
+  75% {
+    color: #d97706; /* amber */
+  }
+}
+
+.brand-cycle-link {
+  animation: khujedekho-brand-cycle 8s ease-in-out infinite;
+}
+
+.brand-cycle-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-cycle-link {
+    animation: none;
+    color: #059669;
+  }
+}
+
 /* User layout customization classes */
 html.layout-scale-large {
   font-size: 105%;

@@ -6,6 +6,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/LanguageContext";
+import { AnimatedBrandLink } from "@/components/AnimatedBrandLink";
 import { EMERGENCY_BLOOD_BANKS } from "@/lib/extraCivicData";
 import { DISTRICT_GEO_META } from "@/lib/districtCoords";
 import {
@@ -300,7 +301,7 @@ export default function BloodDonationPage() {
                     <span className="text-red-600 dark:text-red-400">JibonRekha</span>
                   </p>
                   <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                    KhujeDekho-এর ব্লাড ডোনেশন সাব-ব্র্যান্ড
+                    <AnimatedBrandLink />-এর ব্লাড ডোনেশন সাব-ব্র্যান্ড
                   </p>
                 </div>
                 <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-[11px] font-black text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300">

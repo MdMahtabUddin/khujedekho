@@ -45,6 +45,7 @@ import {
   BDRIS_FEE_LIST,
 } from "@/lib/govCitizenServicesData";
 import { BRTA_LICENSE_STEPS } from "@/lib/brtaGuideData";
+import { AnimatedBrandLink } from "@/components/AnimatedBrandLink";
 
 /* ------------------------------------------------------------------ */
 /* Shared premium section styling (emerald accent, mirrors /blood)     */
@@ -574,7 +575,7 @@ export default function KagojpotroHub() {
                   <span className="text-emerald-600 dark:text-emerald-400">Kagojpotro</span>
                 </p>
                 <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                  KhujeDekho নাগরিক ডকুমেন্ট হাব
+                  <AnimatedBrandLink /> নাগরিক ডকুমেন্ট হাব
                 </p>
               </div>
               <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300">

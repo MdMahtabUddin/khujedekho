@@ -9,6 +9,7 @@ import { AuthProvider } from "@/components/AuthContext";
 import { LocationProvider } from "@/components/LocationContext";
 import { SectionSettingsProvider } from "@/components/SectionSettingsContext";
 import { Navbar } from "@/components/Navbar";
+import { ChromeGate, MainShell } from "@/components/ChromeGate";
 import { MobileNav } from "@/components/MobileNav";
 import { Footer } from "@/components/Footer";
 import { BrandIntroPreloader } from "@/components/BrandIntroPreloader";
@@ -332,18 +333,24 @@ export default function RootLayout({
                   <SectionSettingsProvider>
                     <BrandIntroPreloader />
                     <PwaInstallPrompt />
-                    <Navbar />
+                    <ChromeGate>
+                      <Navbar />
+                    </ChromeGate>
                     <LayoutPreferencesModal />
-                    <main className="flex-1 pb-20 md:pb-12">{children}</main>
+                    <MainShell>{children}</MainShell>
                     <MaintenanceWarningModal />
                     <VisitorAndSectionGuard />
                     <FloatingSponsorCard />
-                    <MobileNav />
+                    <ChromeGate>
+                      <MobileNav />
+                    </ChromeGate>
                     <Analytics />
                   </SectionSettingsProvider>
                 </LocationProvider>
 
-                <Footer />
+                <ChromeGate>
+                  <Footer />
+                </ChromeGate>
               </AuthProvider>
             </CivicThemeProvider>
           </LanguageProvider>

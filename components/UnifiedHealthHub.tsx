@@ -11,6 +11,7 @@ import {
 } from "@/lib/healthHubData";
 import { nationalSpecializedHospitals } from "@/lib/nationalHospitalsData";
 import { AmbulanceDispatchSection } from "@/components/AmbulanceDispatchSection";
+import { AnimatedBrandLink } from "@/components/AnimatedBrandLink";
 import HospitalDirectory from "@/components/HospitalDirectory";
 import {
   Activity,
@@ -135,7 +136,7 @@ export default function UnifiedHealthHub({
                   <span className="text-rose-600 dark:text-rose-400">ShasthoBondhu</span>
                 </p>
                 <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                  KhujeDekho-এর স্বাস্থ্য সাব-ব্র্যান্ড
+                  <AnimatedBrandLink />-এর স্বাস্থ্য সাব-ব্র্যান্ড
                 </p>
               </div>
               <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[11px] font-black text-rose-700 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300">

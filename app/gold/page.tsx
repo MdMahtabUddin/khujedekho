@@ -10,6 +10,7 @@ import {
   BHORI_IN_GRAMS,
 } from "@/lib/forexRatesData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
+import { AnimatedBrandLink } from "@/components/AnimatedBrandLink";
 import {
   TrendingUp,
   TrendingDown,
@@ -221,7 +222,7 @@ export default function GoldRatesPage() {
                 <span className="text-amber-600 dark:text-amber-400">Mohor</span>
               </p>
               <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                KhujeDekho-এর সোনার দামের সাব-ব্র্যান্ড
+                <AnimatedBrandLink />-এর সোনার দামের সাব-ব্র্যান্ড
               </p>
             </div>
             <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-black text-amber-700 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
