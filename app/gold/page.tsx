@@ -194,21 +194,8 @@ export default function GoldRatesPage() {
             className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-yellow-400/[0.06] blur-3xl dark:bg-yellow-500/[0.05]"
           />
           <div className="relative px-6 py-8 space-y-4 sm:px-10">
-          {/* Top Breadcrumb & Cross-link */}
-          <div className="flex items-center justify-between gap-3 text-xs">
-            <nav className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
-              <Link
-                href="/"
-                className="hover:text-zinc-900 dark:hover:text-white transition-colors"
-              >
-                হোম
-              </Link>
-              <span>/</span>
-              <span className="text-zinc-900 dark:text-zinc-100 font-medium">
-                স্বর্ণের বাজারদর
-              </span>
-            </nav>
-
+          {/* Top Cross-link */}
+          <div className="flex items-center justify-end gap-3 text-xs">
             <Link
               href="/forex"
               className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white font-medium transition-colors"
