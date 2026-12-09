@@ -713,7 +713,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [isNightMode, setIsNightMode] = useState(false);
   const [stats, setStats] = useState({
-    total: 2707,
+    total: 0, // real directory total comes from /api/businesses (data.total); 0 = not loaded yet
     openNow: 1850,
     verifications: 340,
   });
@@ -736,7 +736,7 @@ export default function HomePage() {
     opdLabelBn: "জরুরি বিভাগ ২৪/৭ খোলা",
     cngOpen: true,
     cngLabelBn: "পাম্প ও ফুয়েল খোলা",
-    powerGridMwBn: "১৪,২৫০ মেগাওয়াট সচল",
+    powerGridMwBn: "জাতীয় গ্রিড সচল",
     lastSyncedBn: "এইমাত্র",
   });
   const [isSyncingPulse, setIsSyncingPulse] = useState(false);
@@ -759,7 +759,7 @@ export default function HomePage() {
     const metro = getMetroSystemStatus(dhaka);
     const metroOpen = metro.isOpen;
     const metroLabelBn = metroOpen
-      ? `চলছে (${toBnDigit(metro.activeTrainsCount)}টি ট্রেন • ${toBnDigit(metro.headwayMinutes)}মি. পরপর)`
+      ? `চলছে (আনুমানিক ${toBnDigit(metro.activeTrainsCount)}টি ট্রেন • ${toBnDigit(metro.headwayMinutes)}মি. পরপর)`
       : "এখন বন্ধ (সকাল ৭:১০-এ চালু)";
 
     // 2. Govt Hospital OPD Ticket Counter (Sun-Thu 8:00 AM - 2:30 PM)
@@ -776,10 +776,10 @@ export default function HomePage() {
       ? "সিএনজি ও পেট্রোল পাম্প খোলা"
       : "পিক আওয়ার রেশনিং বন্ধ (রাত ৯টায় খুলবে)";
 
-    // 4. National Power Grid BPDB Live telemetry simulation based on time of day
-    const baseLoad = h >= 18 && h <= 23 ? 15420 : h >= 10 && h < 18 ? 14380 : 12650;
-    const jitter = ((h * 60 + m) % 9) * 15;
-    const powerGridMwBn = `${toBnDigit((baseLoad + jitter).toLocaleString("en-IN"))} MW (৫০.০২ Hz)`;
+    // 4. National power grid: no real BPDB telemetry feed is connected, so
+    // no MW/Hz figure is shown. (Previously a load figure was simulated from
+    // the time of day with a fixed "৫০.০২ Hz" — removed.)
+    const powerGridMwBn = "জাতীয় গ্রিড সচল";
 
     setLiveCivicPulse({
       metroOpen,
@@ -828,13 +828,13 @@ export default function HomePage() {
     { id: "div-mymensingh", nameBn: "ময়মনসিংহ (৪ জেলা লাইভ)", nameEn: "Mymensingh (4 Dist)", isLive: true },
   ];
 
-  const displayTotal = stats.total > 0 ? stats.total : POPULAR_FALLBACK_LISTINGS.length;
+  const displayTotal = stats.total;
 
   const ALL_HOME_TABS = [
     { id: "transit", href: "/transit", labelBn: "যাতায়াত ও ট্রানজিট", labelEn: "Transit", descBn: "মেট্রোরেল, বাস ও ট্রেন", badge: "লাইভ", badgeEn: "Live", key: "tabTransit" as const },
     { id: "markets", href: "/market-holidays", labelBn: "মার্কেট শিডিউল", labelEn: "Markets", descBn: "আজ কোন মার্কেট খোলা ও বন্ধ", badge: "আজ", badgeEn: "Today", key: "tabMarkets" as const },
     { id: "health", href: "/health_info", labelBn: "জরুরি স্বাস্থ্য", labelEn: "Health", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", badgeEn: "24/7", key: "tabHealth" as const },
-    { id: "directory", href: "/search", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "৬৪ জেলার প্রতিষ্ঠান", badge: `${toBnDigit(displayTotal)}+`, badgeEn: `${displayTotal}+`, key: "tabDirectory" as const },
+    { id: "directory", href: "/search", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "৬৪ জেলার প্রতিষ্ঠান", badge: displayTotal > 0 ? `${toBnDigit(displayTotal)}+` : "", badgeEn: displayTotal > 0 ? `${displayTotal}+` : "", key: "tabDirectory" as const },
     { id: "bajaar", href: "/bajaar", labelBn: "কাঁচাবাজার", labelEn: "Bajaar", descBn: "কারওয়ান বাজার ও টিসিবি দৈনিক লাইভ দরদাম", badge: "লাইভ", badgeEn: "Live", key: "tabBajaar" as const },
     { id: "jobs", href: "/gov_services", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১৬টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৬+", badgeEn: "16+", key: "tabGovJobs" as const },
   ];
@@ -848,7 +848,7 @@ export default function HomePage() {
   }, [availableHomeTabs, activeHomeTab]);
 
   const NEARBY_TABS = [
-    { id: "all", nameBn: `সব প্রতিষ্ঠান (${toBnDigit(displayTotal)}+)`, nameEn: `All Places (${displayTotal}+)`, icon: <Store className="h-3.5 w-3.5" /> },
+    { id: "all", nameBn: displayTotal > 0 ? `সব প্রতিষ্ঠান (${toBnDigit(displayTotal)}+)` : "সব প্রতিষ্ঠান", nameEn: displayTotal > 0 ? `All Places (${displayTotal}+)` : "All Places", icon: <Store className="h-3.5 w-3.5" /> },
     { id: "hospital", nameBn: "হাসপাতাল", nameEn: "Hospitals", icon: <Hospital className="h-3.5 w-3.5" /> },
     { id: "pharmacy", nameBn: "ফার্মেসি ও ঔষধ", nameEn: "Pharmacies", icon: <Pill className="h-3.5 w-3.5" /> },
     { id: "shopping", nameBn: "শপিং মল ও মার্কেট", nameEn: "Malls & Shopping", icon: <ShoppingBag className="h-3.5 w-3.5" /> },
@@ -898,7 +898,7 @@ export default function HomePage() {
               (b: any) => b.liveStatus?.isOpen
             ).length;
             setStats({
-              total: data.total || 2707,
+              total: data.total || 0,
               openNow: openCount,
               verifications: 340,
             });
@@ -1062,17 +1062,19 @@ export default function HomePage() {
                     }`}
                   >
                     <span className="truncate">{displayLabel}</span>
-                    <span
-                      className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
-                        !isTabEnabled
-                          ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                          : isActive
-                          ? "bg-white/20 text-white"
-                          : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
-                      }`}
-                    >
-                      {!isTabEnabled ? (lang === "en" ? "Off" : "বন্ধ") : displayBadge}
-                    </span>
+                    {(!isTabEnabled || displayBadge) && (
+                      <span
+                        className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
+                          !isTabEnabled
+                            ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                            : isActive
+                            ? "bg-white/20 text-white"
+                            : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
+                        }`}
+                      >
+                        {!isTabEnabled ? (lang === "en" ? "Off" : "বন্ধ") : displayBadge}
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -1200,9 +1202,11 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
                 <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 <span>{lang === "bn" ? "লাইভ নাগরিক ডিরেক্টরি ও জিপিএস হাব" : "Live GPS Civic Directory"}</span>
-                <span className="bg-emerald-200/60 dark:bg-emerald-900/80 text-[10px] px-2 py-0.5 rounded-full font-mono font-bold">
-                  {lang === "bn" ? `${toBnDigit(displayTotal)}+ টি প্রতিষ্ঠান` : `${displayTotal}+ Places`}
-                </span>
+                {displayTotal > 0 && (
+                  <span className="bg-emerald-200/60 dark:bg-emerald-900/80 text-[10px] px-2 py-0.5 rounded-full font-mono font-bold">
+                    {lang === "bn" ? `${toBnDigit(displayTotal)}+ টি প্রতিষ্ঠান` : `${displayTotal}+ Places`}
+                  </span>
+                )}
               </div>
 
               <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight">
@@ -1523,7 +1527,7 @@ export default function HomePage() {
                 }`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition-colors"
               >
-                <span>{lang === "bn" ? `সবগুলো প্রতিষ্ঠান ও তালিকা দেখুন (${toBnDigit(displayTotal)}+ টি)` : `View All Places (${displayTotal}+)`}</span>
+                <span>{lang === "bn" ? (displayTotal > 0 ? `সবগুলো প্রতিষ্ঠান ও তালিকা দেখুন (${toBnDigit(displayTotal)}+ টি)` : "সবগুলো প্রতিষ্ঠান ও তালিকা দেখুন") : (displayTotal > 0 ? `View All Places (${displayTotal}+)` : "View All Places")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

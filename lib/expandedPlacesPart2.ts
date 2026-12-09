@@ -992,7 +992,7 @@ export const additionalDhakaPlacesPart2: Business[] = [
     banglaAddress: "টয়েনবি সার্কুলার রোড, আরামবাগ, মতিঝিল, ঢাকা-১০০০",
     latitude: 23.731,
     longitude: 90.419,
-    phone: "+880 2-7192345",
+    phone: "",
     website: "https://notredamecollege-dhaka.com",
     googleMapsUrl: "https://maps.google.com/?q=23.7310,90.4190",
     status: "ACTIVE",

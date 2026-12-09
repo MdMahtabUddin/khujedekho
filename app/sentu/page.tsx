@@ -1151,7 +1151,7 @@ export default function SentuAdminPage() {
                   <span>প্রতিষ্ঠান ডিরেক্টরি</span>
                 </div>
                 <span className="text-[10px] font-mono text-zinc-400">
-                  {toBnDigit(adminData?.businesses?.length || 2707)}+
+                  {toBnDigit(adminData?.businesses?.length || 0)}+
                 </span>
               </button>
 
@@ -1513,7 +1513,7 @@ export default function SentuAdminPage() {
                     </span>
                   </div>
                   <div className="text-2xl font-extrabold text-zinc-900 dark:text-white font-mono">
-                    {toBnDigit(adminData?.businesses?.length || 2950)}+
+                    {toBnDigit(adminData?.businesses?.length || 0)}+
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-zinc-400">
                     <span>৬৪ জেলা কাভারেজ</span>
@@ -1648,7 +1648,7 @@ export default function SentuAdminPage() {
                       ডাটাবেজ ও স্টোরেজ
                     </span>
                     <div className="text-sm font-black text-zinc-900 dark:text-white font-mono">
-                      {toBnDigit(telemetry?.systemResources?.database?.totalBusinesses ?? 3269)} রেকর্ড
+                      {toBnDigit(telemetry?.systemResources?.database?.totalBusinesses ?? 0)} রেকর্ড
                     </div>
                     <div className="text-[11px] text-zinc-500 font-mono">
                       স্টোরেজ: {toBnDigit(telemetry?.systemResources?.database?.storageKb ?? 4280)} KB • ৭ দিন লগ রিটেনশন
@@ -3036,7 +3036,7 @@ export default function SentuAdminPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-base sm:text-lg font-black text-zinc-950 dark:text-white">
-                      প্রতিষ্ঠান তালিকা ও অনুমোদন ({toBnDigit(filteredBusinesses.length)} / {toBnDigit(adminData?.businesses?.length || 2707)} টি)
+                      প্রতিষ্ঠান তালিকা ও অনুমোদন ({toBnDigit(filteredBusinesses.length)} / {toBnDigit(adminData?.businesses?.length || 0)} টি)
                     </h2>
                     <p className="text-xs text-zinc-500">
                       নতুন রেজিস্ট্রেশন যাচাই, অনুমোদন বা ভেরিফাইড টিক প্রদান করুন
@@ -3540,7 +3540,7 @@ export default function SentuAdminPage() {
                     <Database className="h-5 w-5 text-sky-600" />
                   </div>
                   <div className="text-3xl font-black text-zinc-900 dark:text-white font-mono">
-                    {toBnDigit(adminData?.businesses?.length || 2707)}+
+                    {toBnDigit(adminData?.businesses?.length || 0)}+
                   </div>
                   <p className="text-[11px] text-zinc-500">৫৫৪+ প্রতিষ্ঠান, ৪৩টি নৌযান ও ৮৮টি ট্রেন শিডিউল সিঙ্কড</p>
                 </div>

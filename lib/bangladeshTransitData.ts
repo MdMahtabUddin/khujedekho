@@ -944,7 +944,7 @@ export const EMERGENCY_AMBULANCES: AmbulanceService[] = [
     typeBn: "আইসিইউ ও ভেন্টিলেটর অ্যাম্বুলেন্স",
     coverageAreaBn: "সমগ্র ঢাকা ও দেশের যেকোনো জেলায় স্থানান্তর",
     phone: "",
-    hotline: "01713-205555",
+    hotline: "",
     hours: "২৪ ঘণ্টা / ৩৬৫ দিন",
     verified: true,
     notesBn: "পোর্টেবল ভেন্টিলেটর, ডিফিব্রিলেটর ও প্রশিক্ষিত প্যারামেডিক ডাক্তার উপস্থিত থাকে।",

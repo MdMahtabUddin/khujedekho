@@ -196,7 +196,7 @@ export const SYMPTOM_HOSPITAL_DATA: SymptomHospitalMatch[] = [
     symptomTagBn: "পোড়া ও বার্ন ইনজুরি",
     recommendedHospitalBn: "শেখ হাসিনা জাতীয় বার্ন ও প্লাস্টিক সার্জারি ইনস্টিটিউট",
     hospitalLocationBn: "চানখাঁরপুল, ঢাকা (ডিএমসিএইচ সংলগ্ন)",
-    helplinePhone: "02-223369999",
+    helplinePhone: "",
     emergencyDepartmentBn: "বিশ্বমানের ৫০০ বেডের বিশেষায়িত বার্ন আইসিইউ ও স্কিন ব্যাংক",
     goldenHourTipBn: "পোড়া অংশে সঙ্গে সঙ্গে একটানা ১৫-২০ মিনিট সাধারণ ট্যাপের পানি ঢালুন। কখনোই ডিমের কুসুম, টুথপেস্ট বা তুলা লাগাবেন না।",
     googleMapsQuery: "Sheikh Hasina National Institute of Burn and Plastic Surgery Dhaka",

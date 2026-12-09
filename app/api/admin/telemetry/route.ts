@@ -197,7 +197,7 @@ export async function GET() {
         uptimeHours,
       },
       database: {
-        totalBusinesses: stats.totalBusinesses || 3269,
+        totalBusinesses: stats.totalBusinesses || 0,
         totalCategories: 14,
         totalDistricts: 64,
         storageKb: dbStorageKb || 4280,
@@ -212,7 +212,7 @@ export async function GET() {
       responseTimeMs,
       systemHealth: "OPTIMAL",
       stats: {
-        totalBusinesses: stats.totalBusinesses || 3269,
+        totalBusinesses: stats.totalBusinesses || 0,
         verifiedCount: stats.verifiedBusinesses || stats.verificationsTotal || 340,
         pendingClaims: stats.pendingClaims || 0,
         openReports: stats.pendingReports || 0,

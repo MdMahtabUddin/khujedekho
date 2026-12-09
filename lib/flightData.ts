@@ -49,7 +49,7 @@ export const airportMetaMap: Record<AirportCode, AirportMeta> = {
     locationEn: "Patenga, Chattogram • Int'l & Domestic",
     terminalCount: "আন্তর্জাতিক ও অভ্যন্তরীণ টার্মিনাল",
     terminalCountEn: "International & Domestic Terminal",
-    helpline: "+880 31-2500999 / +880 1713-181818",
+    helpline: "+880 31-2500999",
     transitGuideBn:
       "বঙ্গবন্ধু কর্ণফুলী টানেল সংযোগ সড়ক এবং পতেঙ্গা এক্সপ্রেসওয়ে দিয়ে দ্রুত চট্টগ্রাম শহর ও দক্ষিণ চট্টগ্রামে যাতায়াত করা যায়। টার্মিনাল থেকে প্রিপেইড ট্যাক্সি ও সিএনজি উপলব্ধ।",
     transitGuideEn:
@@ -66,7 +66,7 @@ export const airportMetaMap: Record<AirportCode, AirportMeta> = {
     locationEn: "Airport Road, Sylhet • UK Direct Flights",
     terminalCount: "আন্তর্জাতিক প্যাসেঞ্জার টার্মিনাল",
     terminalCountEn: "International Passenger Terminal",
-    helpline: "+880 821-714243 / +880 1730-022222",
+    helpline: "+880 821-714243",
     transitGuideBn:
       "সিলেট শহর থেকে বিমানবন্দর সড়ক (এয়ারপোর্ট রোড) দিয়ে আম্বরখানা ও ওসমানী মেডিকেল মোড়ে মাত্র ১৫-২০ মিনিট। লন্ডন সরাসরি ফ্লাইট ও ড্রিমলাইনার সার্ভিসের হাব।",
     transitGuideEn:
@@ -2509,7 +2509,7 @@ export function getLiveFlights(
     let statusTextBn = "সময়মতো";
     let countdownNoticeBn = "";
     let countdownNoticeEn = "";
-    let estimatedMinutes = flightMinutes;
+    const estimatedMinutes = flightMinutes;
 
     if (diff < -15) {
       if (entry.direction === "departure") {
@@ -2545,14 +2545,10 @@ export function getLiveFlights(
       countdownNoticeBn = `কাউন্টার খোলা রয়েছে (${diff} মি. বাকি)`;
       countdownNoticeEn = `Check-in open (${diff}m left)`;
     } else {
-      // Occasional realistic flight delay simulation
-      if (idx % 7 === 0) {
-        status = "DELAYED";
-        statusTextBn = "বিলম্বিত (+২৫ মি.)";
-        estimatedMinutes = flightMinutes + 25;
-        countdownNoticeBn = "আনুমানিক ২৫ মিনিট দেরি";
-        countdownNoticeEn = "Delayed by ~25 mins";
-      } else {
+      // Future flight: report the schedule only. (Previously every 7th
+      // flight was marked "DELAYED +25 min" by index — a fabricated delay,
+      // removed. No real airline delay feed is connected.)
+      {
         status = "ON_TIME";
         statusTextBn = "নির্ধারিত সময়ে";
         const hoursLeft = Math.floor(diff / 60);
@@ -3040,7 +3036,7 @@ export const airlineMetaMap: Record<string, AirlineMeta> = {
     countryEn: "Sri Lanka",
     hubBn: "বন্দরনায়েক আন্তর্জাতিক বিমানবন্দর, কলম্বো (CMB)",
     hubEn: "Bandaranaike Int'l Airport, Colombo (CMB)",
-    helpline: "+880 2-9882345",
+    helpline: "",
     website: "https://www.srilankan.com",
     fleetBn: "এয়ারবাস এ৩৩০-৩০০ ও এ৩২০নিও",
     fleetEn: "Airbus A330-300 & A320neo",

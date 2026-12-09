@@ -188,7 +188,7 @@ export const POPULAR_CNG_PETROL_PUMPS: CngStationItem[] = [
     isOpen24Hours: true,
     status: "open",
     statusTextBn: "বাস ও প্রাইভেট কারের জন্য বড় রিফুয়েলিং স্পেস",
-    phone: "02-9884567",
+    phone: "",
     googleMapsUrl: "https://maps.google.com/?q=Clean+Fuel+CNG+Station+Mohakhali",
   },
   {

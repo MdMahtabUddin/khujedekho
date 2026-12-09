@@ -649,8 +649,12 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                   <span>
                     {lang === "en"
-                      ? `${stats.total || 2950}+ Verified Civic Places`
-                      : `${toBnDigit(stats.total || 2950)}+ যাচাইকৃত প্রতিষ্ঠান`}
+                      ? stats.total > 0
+                        ? `${stats.total}+ Verified Civic Places`
+                        : "Verified Civic Places"
+                      : stats.total > 0
+                        ? `${toBnDigit(stats.total)}+ যাচাইকৃত প্রতিষ্ঠান`
+                        : "যাচাইকৃত প্রতিষ্ঠান"}
                   </span>
                 </span>
                 <Link href="/post-codes" className="text-emerald-300 hover:text-white font-semibold transition-colors">

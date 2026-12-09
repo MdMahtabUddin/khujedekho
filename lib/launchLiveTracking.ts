@@ -1470,7 +1470,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     baseDepartureHour: 9.75, // 9:45 AM
     durationHours: 2.5,
     passengerCapacity: 850,
-    contactNumber: "01819-011222, 01811-414141",
+    contactNumber: "01819-011222",
     onlineBookingUrl: "https://shohoz.com/launch-tickets",
     serviceCategory: "tourist_cruise" as const,
     cabins: [
@@ -1774,7 +1774,6 @@ export function getLiveLaunchStatus(launchId: string, direction: "up" | "down" =
   // BST is UTC + 6 hours
   const bstTime = new Date(now.getTime() + 6 * 60 * 60 * 1000);
   const currentHourFloat = bstTime.getUTCHours() + bstTime.getUTCMinutes() / 60;
-  const currentSec = bstTime.getUTCSeconds();
 
   // For down-line, slight offset in departure hour (e.g. 8:00 PM - 9:30 PM from Barishal/Chandpur)
   const baseDepHour = direction === "down" ? (launch.baseDepartureHour + 0.5) % 24 : launch.baseDepartureHour;
@@ -1797,7 +1796,7 @@ export function getLiveLaunchStatus(launchId: string, direction: "up" | "down" =
   let nextStopEn = "";
   let etaNextStopBn = "";
   let etaNextStopEn = "";
-  let riverDepthWarning: "safe" | "caution" | "hazard" = "safe";
+  const riverDepthWarning: "safe" | "caution" | "hazard" = "safe";
 
   const departurePointBn = direction === "up" ? launch.departurePointBn : `${launch.destinationBn} ১ নং ঘাট`;
   const departurePointEn = direction === "up" ? launch.departurePointEn : `${launch.destinationEn} Ghat 1`;
@@ -1812,10 +1811,15 @@ export function getLiveLaunchStatus(launchId: string, direction: "up" | "down" =
   if (hoursSinceDeparture <= launch.durationHours) {
     progressPercent = Math.min(98, Math.max(2, Math.round((hoursSinceDeparture / launch.durationHours) * 100)));
     
-    // Fluctuating realistic nautical speed (11 to 15.5 knots)
+    // Speed shown is the scheduled average for the route (total distance /
+    // scheduled duration). (Previously the value fluctuated every second via
+    // a seconds-based jitter to look like live telemetry — removed.)
+    const totalKm = launch.routeStops[launch.routeStops.length - 1]?.km || 0;
     const baseKnot = launch.serviceCategory === "day_highspeed" ? 17.5 : 13.5;
-    const knotVar = ((currentSec % 10) - 5) * 0.2;
-    speedKnots = parseFloat((baseKnot + knotVar).toFixed(1));
+    speedKnots =
+      totalKm > 0 && launch.durationHours > 0
+        ? parseFloat((totalKm / launch.durationHours / 1.852).toFixed(1))
+        : baseKnot;
 
     if (direction === "up") {
       if (progressPercent < 15) {
@@ -1838,7 +1842,6 @@ export function getLiveLaunchStatus(launchId: string, direction: "up" | "down" =
         nextStopEn = "Chandpur Navigational Buoy";
         etaNextStopBn = "৩৫ মিনিটে";
         etaNextStopEn = "In 35 mins";
-        riverDepthWarning = "caution";
       } else if (progressPercent < 80) {
         statusBn = "নদীতে দ্রুতগতিতে চলমান";
         statusEn = "Cruising River Channel";
@@ -1883,7 +1886,6 @@ export function getLiveLaunchStatus(launchId: string, direction: "up" | "down" =
         nextStopEn = "Chandpur 3-River Estuary";
         etaNextStopBn = "৪৫ মিনিটে";
         etaNextStopEn = "In 45 mins";
-        riverDepthWarning = "caution";
       } else if (progressPercent < 80) {
         statusBn = "নদীতে দ্রুতগতিতে চলমান";
         statusEn = "Cruising River Channel";
