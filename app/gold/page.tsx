@@ -180,7 +180,7 @@ export default function GoldRatesPage() {
   const finalJewelryTotalTk = baseGoldPriceTk + vatTk + makingChargeTk;
 
   return (
-    <div className="min-h-screen bg-zinc-50/70 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+    <div className="min-h-screen bg-[#FAF9F7] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
       {/* ===================================================================== */}
       {/* 1. CLEAN INTERNATIONAL HEADER                                         */}
       {/* ===================================================================== */}
@@ -188,13 +188,9 @@ export default function GoldRatesPage() {
         <header className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white shadow-[0_18px_50px_-20px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40">
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-400/[0.08] blur-3xl dark:bg-amber-500/[0.07]"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-400/[0.07] blur-3xl dark:bg-amber-500/[0.06]"
           />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-yellow-400/[0.06] blur-3xl dark:bg-yellow-500/[0.05]"
-          />
-          <div className="relative px-6 py-8 space-y-4 sm:px-10">
+          <div className="relative px-6 py-9 space-y-5 sm:px-10 sm:py-11">
           {/* Top Cross-link */}
           <div className="flex items-center justify-end gap-3 text-xs">
             <Link
@@ -238,7 +234,7 @@ export default function GoldRatesPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                <h1 className="text-2xl sm:text-[2rem] sm:leading-tight font-bold tracking-tight text-zinc-950 dark:text-white">
                   আজকের স্বর্ণ ও রূপার বাজারদর
                 </h1>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
@@ -246,7 +242,7 @@ export default function GoldRatesPage() {
                   <span>{isLiveBajus ? "BAJUS অফিশিয়াল লাইভ" : "BAJUS নির্ধারিত রেট"}</span>
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
+              <p className="text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 max-w-2xl">
                 বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (BAJUS) অনুমোদিত ক্যারেটভিত্তিক প্রতি ভরি ও গ্রাম স্বর্ণের মূল্য এবং ভ্যাট-মজুরি ক্যালকুলেটর।
               </p>
             </div>
@@ -311,17 +307,21 @@ export default function GoldRatesPage() {
       {/* ===================================================================== */}
       {/* 2. MAIN WORKSPACE: LIVE RATES + CALCULATOR                            */}
       {/* ===================================================================== */}
-      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT 7 COLS: Clean Rate Cards */}
-          <div className="lg:col-span-7 space-y-4">
-            {/* Section Toolbar */}
-            <div className="flex items-center justify-between gap-3">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* LEFT 7 COLS: Premium Rate Table Card */}
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white shadow-[0_18px_50px_-24px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40">
+            {/* Card Header */}
+            <div className="flex flex-wrap items-end justify-between gap-3 px-6 pt-7 pb-6 sm:px-8">
               <div>
-                <h2 className="text-base font-bold text-zinc-900 dark:text-white">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+                  Bajus Official Rates
+                </p>
+                <h2 className="mt-1.5 text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
                   বাজুস নির্ধারিত মূল্য তালিকা
                 </h2>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                   যেকোনো ক্যারেটে ক্লিক করে ক্যালকুলেটরে হিসাব দেখুন
                 </p>
               </div>
@@ -353,8 +353,8 @@ export default function GoldRatesPage() {
               </div>
             </div>
 
-            {/* Clean List of Rates */}
-            <div className="space-y-2.5">
+            {/* Elegant Price Table Rows */}
+            <div className="divide-y divide-zinc-100 border-t border-zinc-100 dark:divide-zinc-800/80 dark:border-zinc-800">
               {activeItems.map((rate) => {
                 const isSelected = selectedGoldId === rate.id;
                 const isDown = rate.trend === "down";
@@ -369,16 +369,16 @@ export default function GoldRatesPage() {
                   <div
                     key={rate.id}
                     onClick={() => setSelectedGoldId(rate.id)}
-                    className={`group rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer ${
+                    className={`group px-6 py-6 transition-colors cursor-pointer sm:px-8 sm:py-7 ${
                       isSelected
-                        ? "border-amber-500/80 dark:border-amber-500/60 bg-white dark:bg-zinc-900 ring-2 ring-amber-500/15"
-                        : "border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700"
+                        ? "bg-amber-50/70 shadow-[inset_3px_0_0_0_#D97706] dark:bg-amber-950/25 dark:shadow-[inset_3px_0_0_0_#F59E0B]"
+                        : "hover:bg-zinc-50/80 dark:hover:bg-zinc-800/30"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-sm sm:text-base font-bold text-zinc-950 dark:text-white">
+                          <h3 className="text-base sm:text-lg font-bold tracking-tight text-zinc-950 dark:text-white">
                             {rate.caratBn}
                           </h3>
                           <span className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
@@ -423,13 +423,13 @@ export default function GoldRatesPage() {
                       </div>
                     </div>
 
-                    {/* Clean 3-Column Price Metrics (No Cluttered Inner Boxes) */}
-                    <div className="mt-4 pt-3.5 border-t border-zinc-100 dark:border-zinc-800/80 grid grid-cols-3 gap-3">
+                    {/* Price Metrics — bhori leads, gram & ana support */}
+                    <div className="mt-5 grid grid-cols-3 items-end gap-3">
                       <div>
-                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">
+                        <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 block">
                           প্রতি ভরি (১১.৬৬৪ গ্রাম)
                         </span>
-                        <span className="mt-0.5 block text-base sm:text-lg font-bold tabular-nums text-zinc-950 dark:text-white">
+                        <span className="mt-1 block text-2xl sm:text-[1.75rem] leading-none font-extrabold tracking-tight tabular-nums text-zinc-950 dark:text-white">
                           ৳{rate.pricePerBhoriTk.toLocaleString("bn-BD")}
                         </span>
                         {deltaBhori > 0 && (
@@ -439,11 +439,11 @@ export default function GoldRatesPage() {
                         )}
                       </div>
 
-                      <div className="border-l border-zinc-100 dark:border-zinc-800 pl-3">
-                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">
+                      <div>
+                        <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 block">
                           প্রতি গ্রাম
                         </span>
-                        <span className="mt-0.5 block text-sm sm:text-base font-semibold tabular-nums text-zinc-800 dark:text-zinc-200">
+                        <span className="mt-1 block text-sm sm:text-base font-semibold tabular-nums text-zinc-800 dark:text-zinc-200">
                           ৳{rate.pricePerGramTk.toLocaleString("bn-BD")}
                         </span>
                         {rate.changeTkPerGram > 0 && (
@@ -453,11 +453,11 @@ export default function GoldRatesPage() {
                         )}
                       </div>
 
-                      <div className="border-l border-zinc-100 dark:border-zinc-800 pl-3">
-                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">
+                      <div>
+                        <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 block">
                           প্রতি আনা
                         </span>
-                        <span className="mt-0.5 block text-sm sm:text-base font-semibold tabular-nums text-zinc-800 dark:text-zinc-200">
+                        <span className="mt-1 block text-sm sm:text-base font-semibold tabular-nums text-zinc-800 dark:text-zinc-200">
                           ৳{anaPrice.toLocaleString("bn-BD")}
                         </span>
                         <span className="text-[11px] text-zinc-400 dark:text-zinc-500 block">
@@ -469,19 +469,23 @@ export default function GoldRatesPage() {
                 );
               })}
             </div>
+            </div>
           </div>
 
           {/* RIGHT 5 COLS: Clean Modern Calculator */}
           <div id="gold-calculator-section" className="lg:col-span-5 scroll-mt-24">
-            <div className="sticky top-20 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-5">
+            <div className="sticky top-20 rounded-[2rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-6 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:shadow-black/40">
               {/* Calculator Header */}
-              <div className="flex items-center justify-between gap-2 pb-4 border-b border-zinc-100 dark:border-zinc-800">
-                <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200/70 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+              <div className="flex items-center justify-between gap-2 pb-5 border-b border-zinc-100 dark:border-zinc-800">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-xl bg-zinc-950 dark:bg-amber-400 text-amber-400 dark:text-zinc-950 flex items-center justify-center shrink-0">
                     <Calculator className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-zinc-950 dark:text-white">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+                      Calculator
+                    </p>
+                    <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-950 dark:text-white">
                       ভরি ও গহনা ক্যালকুলেটর
                     </h3>
                     <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">
@@ -636,50 +640,50 @@ export default function GoldRatesPage() {
                 />
               </label>
 
-              {/* Invoice-Style Clean Summary */}
-              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-4 space-y-2.5 text-xs">
-                <div className="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
+              {/* Invoice-Style Premium Dark Summary */}
+              <div className="rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-zinc-800 p-5 space-y-3 text-xs text-zinc-100 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.5)]">
+                <div className="flex items-center justify-between text-zinc-400">
                   <span>হিসাবকৃত নিট ওজন</span>
-                  <span className="font-medium tabular-nums text-zinc-800 dark:text-zinc-200">
+                  <span className="font-medium tabular-nums text-zinc-200">
                     {toBnDigit(totalGoldGrams.toFixed(3))} গ্রাম ({toBnDigit(totalVoriDisplay)} ভরি)
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
+                <div className="flex items-center justify-between text-zinc-400">
                   <span>স্বর্ণের মূল বাজারদর</span>
-                  <span className="font-semibold tabular-nums text-zinc-900 dark:text-white">
+                  <span className="font-semibold tabular-nums text-white">
                     ৳{baseGoldPriceTk.toLocaleString("bn-BD")}
                   </span>
                 </div>
 
                 {includeJewelryCharges && (
                   <>
-                    <div className="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
+                    <div className="flex items-center justify-between text-zinc-400">
                       <span>সরকারি ভ্যাট (৫%)</span>
-                      <span className="tabular-nums text-zinc-700 dark:text-zinc-300">
+                      <span className="tabular-nums text-zinc-300">
                         +৳{vatTk.toLocaleString("bn-BD")}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
+                    <div className="flex items-center justify-between text-zinc-400">
                       <span>আনুমানিক মজুরি (৬%)</span>
-                      <span className="tabular-nums text-zinc-700 dark:text-zinc-300">
+                      <span className="tabular-nums text-zinc-300">
                         +৳{makingChargeTk.toLocaleString("bn-BD")}
                       </span>
                     </div>
                   </>
                 )}
 
-                <div className="pt-3 mt-1 border-t border-zinc-200 dark:border-zinc-700/80 flex items-baseline justify-between gap-2">
+                <div className="pt-4 mt-1 border-t border-zinc-800 flex items-baseline justify-between gap-2">
                   <div>
-                    <span className="font-semibold text-zinc-900 dark:text-white block">
+                    <span className="font-semibold text-white block">
                       {includeJewelryCharges ? "আনুমানিক সর্বমোট মূল্য" : "মোট ভিত্তি মূল্য"}
                     </span>
                     {goldDeltaTk > 0 && (
                       <span
                         className={`text-[11px] tabular-nums ${
                           selectedGold.trend === "down"
-                            ? "text-rose-600 dark:text-rose-400"
-                            : "text-emerald-600 dark:text-emerald-400"
+                            ? "text-rose-400"
+                            : "text-emerald-400"
                         }`}
                       >
                         আগের দরের চেয়ে {selectedGold.trend === "down" ? "-" : "+"}৳
@@ -687,7 +691,7 @@ export default function GoldRatesPage() {
                       </span>
                     )}
                   </div>
-                  <span className="text-xl sm:text-2xl font-bold tabular-nums text-zinc-950 dark:text-white">
+                  <span className="text-2xl sm:text-[1.7rem] leading-none font-extrabold tracking-tight tabular-nums text-amber-400">
                     ৳{finalJewelryTotalTk.toLocaleString("bn-BD")}
                   </span>
                 </div>
@@ -701,14 +705,17 @@ export default function GoldRatesPage() {
         {/* ===================================================================== */}
         <section
           id="gold-history-section"
-          className="scroll-mt-24 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
+          className="scroll-mt-24 rounded-[2rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-[0_18px_50px_-24px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:shadow-black/40"
         >
-          <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="px-6 sm:px-8 py-6 sm:py-7 border-b border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-zinc-950 dark:text-white">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+                Weight Matrix
+              </p>
+              <h2 className="mt-1.5 text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
                 ওজন ভেদে আজকের স্বর্ণের একনজরে মূল্য তালিকা
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                 ভ্যাট ও মজুরি ছাড়া আজকের অফিশিয়াল খাঁটি স্বর্ণের ভিত্তি মূল্য ও নগদ বিক্রয়মূল্য (১০% কর্তন বাদে)
               </p>
             </div>
@@ -717,13 +724,13 @@ export default function GoldRatesPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
-                  <th className="py-3 px-5">ক্যারেট মান</th>
-                  <th className="py-3 px-4 text-right">১ গ্রাম</th>
-                  <th className="py-3 px-4 text-right">১ আনা</th>
-                  <th className="py-3 px-4 text-right">আধা ভরি (৮ আনা)</th>
-                  <th className="py-3 px-4 text-right">১ ভরি (১১.৬৬৪g)</th>
-                  <th className="py-3 px-5 text-right">ক্যাশ রিসেল (~৯০%)</th>
+                <tr className="border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-800/40 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                  <th className="py-3.5 px-6 sm:px-8">ক্যারেট মান</th>
+                  <th className="py-3.5 px-4 text-right">১ গ্রাম</th>
+                  <th className="py-3.5 px-4 text-right">১ আনা</th>
+                  <th className="py-3.5 px-4 text-right">আধা ভরি (৮ আনা)</th>
+                  <th className="py-3.5 px-4 text-right">১ ভরি (১১.৬৬৪g)</th>
+                  <th className="py-3.5 px-6 sm:px-8 text-right">ক্যাশ রিসেল (~৯০%)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80 tabular-nums">
@@ -736,22 +743,22 @@ export default function GoldRatesPage() {
                       key={item.id}
                       className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/30 transition-colors"
                     >
-                      <td className="py-3.5 px-5 font-semibold text-zinc-900 dark:text-white">
+                      <td className="py-4 px-6 sm:px-8 font-semibold text-zinc-900 dark:text-white">
                         {item.caratBn}
                       </td>
-                      <td className="py-3.5 px-4 text-right text-zinc-700 dark:text-zinc-300">
+                      <td className="py-4 px-4 text-right text-zinc-700 dark:text-zinc-300">
                         ৳{item.pricePerGramTk.toLocaleString("bn-BD")}
                       </td>
-                      <td className="py-3.5 px-4 text-right text-zinc-700 dark:text-zinc-300">
+                      <td className="py-4 px-4 text-right text-zinc-700 dark:text-zinc-300">
                         ৳{oneAna.toLocaleString("bn-BD")}
                       </td>
-                      <td className="py-3.5 px-4 text-right text-zinc-700 dark:text-zinc-300">
+                      <td className="py-4 px-4 text-right text-zinc-700 dark:text-zinc-300">
                         ৳{halfBhori.toLocaleString("bn-BD")}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-bold text-zinc-950 dark:text-white">
+                      <td className="py-4 px-4 text-right font-bold text-zinc-950 dark:text-white">
                         ৳{item.pricePerBhoriTk.toLocaleString("bn-BD")}
                       </td>
-                      <td className="py-3.5 px-5 text-right text-emerald-700 dark:text-emerald-400 font-medium">
+                      <td className="py-4 px-6 sm:px-8 text-right text-emerald-700 dark:text-emerald-400 font-medium">
                         ৳{resaleBhori.toLocaleString("bn-BD")}
                       </td>
                     </tr>
@@ -765,21 +772,24 @@ export default function GoldRatesPage() {
         {/* ===================================================================== */}
         {/* 4. COMPACT BUYING VERIFICATION CHECKLIST & FAQ                        */}
         {/* ===================================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Buying Checklist (5 cols) */}
-          <section className="lg:col-span-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
+          <section className="lg:col-span-5 rounded-[2rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-5 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:shadow-black/40">
             <div>
-              <h2 className="text-base font-bold text-zinc-950 dark:text-white">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+                Buying Guide
+              </p>
+              <h2 className="mt-1.5 text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
                 স্বর্ণ কেনার পূর্বে করণীয় (BAJUS নির্দেশিকা)
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                 সঠিক মান ও পুনঃবিক্রয় মূল্য নিশ্চিত করতে ৪টি ধাপ অনুসরণ করুন
               </p>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="space-y-4 text-xs">
               <div className="flex items-start gap-3">
-                <span className="h-6 w-6 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold flex items-center justify-center shrink-0">
+                <span className="h-7 w-7 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">
                   ১
                 </span>
                 <div>
@@ -793,7 +803,7 @@ export default function GoldRatesPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="h-6 w-6 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold flex items-center justify-center shrink-0">
+                <span className="h-7 w-7 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">
                   ২
                 </span>
                 <div>
@@ -807,7 +817,7 @@ export default function GoldRatesPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="h-6 w-6 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold flex items-center justify-center shrink-0">
+                <span className="h-7 w-7 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">
                   ৩
                 </span>
                 <div>
@@ -821,7 +831,7 @@ export default function GoldRatesPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="h-6 w-6 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold flex items-center justify-center shrink-0">
+                <span className="h-7 w-7 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">
                   ৪
                 </span>
                 <div>
@@ -837,12 +847,15 @@ export default function GoldRatesPage() {
           </section>
 
           {/* Clean Accordion FAQ (7 cols) */}
-          <section className="lg:col-span-7 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-3">
+          <section className="lg:col-span-7 rounded-[2rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-4 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:shadow-black/40">
             <div>
-              <h2 className="text-base font-bold text-zinc-950 dark:text-white">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+                FAQ
+              </p>
+              <h2 className="mt-1.5 text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
                 সাধারণ জিজ্ঞাসা (FAQ)
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                 স্বর্ণের ওজন, ক্যারেট ও বাজুস নীতিমালা সম্পর্কিত জরুরি প্রশ্নোত্তর
               </p>
             </div>
@@ -851,7 +864,7 @@ export default function GoldRatesPage() {
               {FAQS.map((faq, idx) => {
                 const isOpen = openFaqIdx === idx;
                 return (
-                  <div key={idx} className="py-3 first:pt-1 last:pb-0">
+                  <div key={idx} className="py-4 first:pt-1 last:pb-0">
                     <button
                       type="button"
                       onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
