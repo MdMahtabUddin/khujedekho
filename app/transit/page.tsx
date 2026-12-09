@@ -3,7 +3,9 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Train, Bus, Ship, Plane, Fuel, Receipt } from "lucide-react";
+import { AnimatedBrandLink } from "@/components/AnimatedBrandLink";
 import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
 import { LiveTransitAlerts } from "@/components/LiveTransitAlerts";
 import { useLanguage } from "@/components/LanguageContext";
@@ -48,16 +50,56 @@ export default function TransitPage() {
       </div>
 
       <header className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
-          {lang === "en"
-            ? "Bangladesh Live Transit & Commute Hub"
-            : "বাংলাদেশ লাইভ ট্রানজিট ও যাতায়াত হাব"}
-        </h1>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          {lang === "en"
-            ? "Dhaka Metro Rail (MRT-6), City & Intercity Bus Routes, Bangladesh Railway Trains, Sadarghat Launches, and Flight Schedules in one place."
-            : "ঢাকা মেট্রোরেল (MRT-6), সিটি ও আন্তঃজেলা বাস রুট, বাংলাদেশ রেলওয়ে ট্রেন, সদরঘাট লঞ্চ ও বিমান ফ্লাইট সময়সূচি এক জায়গায়।"}
-        </p>
+        <div className="relative overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white shadow-[0_18px_50px_-20px_rgba(0,0,0,0.18)] ring-1 ring-zinc-950/[0.02] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-400/[0.07] blur-3xl dark:bg-sky-500/[0.06]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-blue-400/[0.06] blur-3xl dark:bg-blue-500/[0.05]"
+          />
+          <div className="relative px-6 py-9 sm:px-10 sm:py-11">
+            {/* Safarnama sub-brand lockup */}
+            <div className="flex flex-wrap items-center gap-3">
+              <Image
+                src="/safarnama-icon.svg"
+                alt="সফরনামা • Safarnama লোগো"
+                width={1024}
+                height={1024}
+                preload
+                className="h-14 w-14 shrink-0"
+              />
+              <div>
+                <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
+                  সফরনামা <span className="text-sky-500">•</span>{" "}
+                  <span className="text-sky-600 dark:text-sky-400">Safarnama</span>
+                </p>
+                <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                  <AnimatedBrandLink />-এর যাতায়াত সাব-ব্র্যান্ড
+                </p>
+              </div>
+              <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-black text-sky-700 dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-500" />
+                </span>
+                মেট্রো • বাস • ট্রেন • লঞ্চ • ফ্লাইট — লাইভ তথ্য
+              </span>
+            </div>
+
+            <h1 className="mt-6 text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+              {lang === "en"
+                ? "Bangladesh Live Transit & Commute Hub"
+                : "বাংলাদেশ লাইভ ট্রানজিট ও যাতায়াত হাব"}
+            </h1>
+            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+              {lang === "en"
+                ? "Dhaka Metro Rail (MRT-6), City & Intercity Bus Routes, Bangladesh Railway Trains, Sadarghat Launches, and Flight Schedules in one place."
+                : "ঢাকা মেট্রোরেল (MRT-6), সিটি ও আন্তঃজেলা বাস রুট, বাংলাদেশ রেলওয়ে ট্রেন, সদরঘাট লঞ্চ ও বিমান ফ্লাইট সময়সূচি এক জায়গায়।"}
+            </p>
+          </div>
+        </div>
       </header>
 
       {/* Live alert cards merged from the former /live-tracking hub */}

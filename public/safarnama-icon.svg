@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="সফরনামা • Safarnama লোগো">
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="#0284C7"/>
+  <path d="M 232 392 L 402 318 L 622 392 L 792 318 V 662 L 622 736 L 402 662 L 232 736 Z" fill="#FFFFFF"/>
+  <path d="M 512 344 C 568 344 608 386 608 440 C 608 512 512 596 512 596 C 512 596 416 512 416 440 C 416 386 456 344 512 344 Z" fill="#0284C7"/>
+  <circle cx="512" cy="440" r="36" fill="#FFFFFF"/>
+</svg>

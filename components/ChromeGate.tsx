@@ -1,8 +1,9 @@
 "use client";
 
 // components/ChromeGate.tsx - Standalone sub-brand pages (কাগজপত্র, জীবনরেখা,
-// স্বাস্থ্যবন্ধু, মোহর) render WITHOUT the site navbar/footer so each feels like
-// its own brand page. Every other route keeps the full site chrome unchanged.
+// স্বাস্থ্যবন্ধু, মোহর, সফরনামা) render WITHOUT the site navbar/footer so each
+// feels like its own brand page. Every other route keeps the full site chrome
+// unchanged.
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -12,6 +13,7 @@ export const STANDALONE_PATHS = new Set([
   "/blood",
   "/health_info",
   "/gold",
+  "/transit",
 ]);
 
 export function isStandalonePath(pathname: string | null): boolean {
