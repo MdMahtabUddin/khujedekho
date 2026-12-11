@@ -22,6 +22,10 @@ import {
   getAdmissionLiveStatus,
   SSC_2027_ROUTINE,
   SSC_2027_ROUTINE_SOURCE_BN,
+  HSC_2027_ROUTINE,
+  HSC_2027_ROUTINE_SOURCE_BN,
+  HSC_2027_ROUTINE_STATUS_BN,
+  ExamRoutineDay,
   formatBnDate,
   calculateElectricityBill,
   convertLandArea,
@@ -162,6 +166,168 @@ const STANDALONE_HERO: Record<
     buttonClass: "bg-cyan-700 hover:bg-cyan-600 focus-visible:ring-cyan-600",
   },
 };
+
+// Expandable exam-routine block shown inside each SSC/HSC board card.
+// Collapsed by default; click the header to reveal the subject-wise table.
+// When the routine is not published yet (empty array), expanding shows an
+// honest status note instead of invented dates.
+function ExamRoutineExpandable({
+  titleBn,
+  summaryBn,
+  routine,
+  sourceBn,
+  emptyStatusBn,
+  noteBn,
+  todayISO,
+}: {
+  titleBn: string;
+  summaryBn: string;
+  routine: ExamRoutineDay[];
+  sourceBn: string;
+  emptyStatusBn?: string;
+  noteBn?: string;
+  todayISO: string | null;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const published = routine.length > 0;
+  const nextExamISO = todayISO
+    ? routine.find((d) => d.dateISO >= todayISO)?.dateISO
+    : undefined;
+  const panelId = useMemo(
+    () => `routine-panel-${titleBn.replace(/[^a-zA-Z0-9]/g, "")}-${routine.length}`,
+    [titleBn, routine.length]
+  );
+
+  return (
+    <div
+      className={`rounded-2xl border overflow-hidden transition-colors ${
+        expanded
+          ? "border-cyan-300 dark:border-cyan-800 bg-white dark:bg-zinc-900"
+          : "border-cyan-200/90 dark:border-cyan-900/70 bg-cyan-50/60 dark:bg-cyan-950/20"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        className="w-full flex items-center gap-3 p-3.5 sm:p-4 text-left cursor-pointer hover:bg-cyan-50 dark:hover:bg-cyan-950/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-inset"
+      >
+        <span className="h-10 w-10 rounded-xl bg-cyan-700 text-white flex items-center justify-center shrink-0 shadow-2xs">
+          <Calendar className="h-5 w-5" />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="block text-sm font-bold text-cyan-950 dark:text-cyan-100 leading-snug">
+            {titleBn}
+          </span>
+          <span className="block text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 font-medium">
+            {summaryBn}
+          </span>
+        </span>
+        {published ? (
+          <span className="hidden sm:inline-flex shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-950 dark:bg-cyan-950 dark:text-cyan-300">
+            {toBnDigit(routine.length)}টি পরীক্ষার দিন
+          </span>
+        ) : (
+          <span className="hidden sm:inline-flex shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+            প্রকাশের অপেক্ষায়
+          </span>
+        )}
+        <span
+          className={`shrink-0 h-8 w-8 rounded-full border border-cyan-200 dark:border-cyan-800 bg-white dark:bg-zinc-900 text-cyan-700 dark:text-cyan-400 flex items-center justify-center transition-transform duration-300 ${
+            expanded ? "rotate-180" : ""
+          }`}
+        >
+          <ChevronDown className="h-4 w-4" />
+        </span>
+      </button>
+
+      <div
+        id={panelId}
+        className={`grid transition-all duration-300 ease-in-out ${
+          expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden min-h-0">
+          {published ? (
+            <>
+              <div className="overflow-x-auto border-t border-cyan-100 dark:border-cyan-900/60">
+                <table className="w-full min-w-[480px] text-xs">
+                  <thead>
+                    <tr className="bg-zinc-50 dark:bg-zinc-800/50 text-left text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      <th className="px-4 py-2.5 font-bold whitespace-nowrap">তারিখ</th>
+                      <th className="px-3 py-2.5 font-bold whitespace-nowrap">বার</th>
+                      <th className="px-3 py-2.5 font-bold">বিষয়</th>
+                      <th className="px-3 py-2.5 font-bold whitespace-nowrap">কোড</th>
+                      <th className="px-4 py-2.5 font-bold whitespace-nowrap">সময়</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {routine.map((day) => {
+                      const isNext = day.dateISO === nextExamISO;
+                      const isPast = todayISO ? day.dateISO < todayISO : false;
+                      return (
+                        <tr
+                          key={day.dateISO}
+                          className={`border-t border-zinc-100 dark:border-zinc-800/80 align-top ${
+                            isNext
+                              ? "bg-cyan-50 dark:bg-cyan-950/40"
+                              : isPast
+                              ? "opacity-50"
+                              : ""
+                          }`}
+                        >
+                          <td className="px-4 py-3 font-bold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                            {formatBnDate(day.dateISO)}
+                            {isNext && (
+                              <span className="mt-1 flex w-fit items-center rounded-full bg-cyan-700 px-2 py-px text-[10px] font-bold text-white">
+                                {day.dateISO === todayISO ? "আজকের পরীক্ষা" : "পরবর্তী পরীক্ষা"}
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-3 py-3 text-zinc-600 dark:text-zinc-400 whitespace-nowrap">{day.dayBn}</td>
+                          <td className="px-3 py-3">
+                            <div className="space-y-1 leading-5 font-medium text-zinc-800 dark:text-zinc-200">
+                              {day.subjects.map((sub) => (
+                                <div key={sub.codeBn}>{sub.nameBn}</div>
+                              ))}
+                            </div>
+                          </td>
+                          <td className="px-3 py-3">
+                            <div className="space-y-1 leading-5 font-mono font-bold text-cyan-700 dark:text-cyan-400">
+                              {day.subjects.map((sub) => (
+                                <div key={sub.codeBn}>{sub.codeBn}</div>
+                              ))}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400 whitespace-nowrap">{day.timeBn}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <div className="px-4 py-3.5 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5">
+                {noteBn && (
+                  <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">{noteBn}</p>
+                )}
+                {sourceBn && (
+                  <p className="text-[10px] text-zinc-400 dark:text-zinc-500">সূত্র: {sourceBn}</p>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="px-4 py-4 border-t border-cyan-100 dark:border-cyan-900/60">
+              <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {emptyStatusBn}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function GovServicesContent({ initialTab, detail = false, standalone = false }: { initialTab?: string; detail?: boolean; standalone?: boolean }) {
   const { lang } = useLanguage();
@@ -458,9 +624,6 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
   const sscRoutineToday = eduNow
     ? eduNow.toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" })
     : null;
-  const sscNextExamISO = sscRoutineToday
-    ? SSC_2027_ROUTINE.find((d) => d.dateISO >= sscRoutineToday)?.dateISO
-    : undefined;
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const handleCopy = (id: string, text: string) => {
@@ -1848,6 +2011,27 @@ ${gdApplicantName || "[আপনার নাম]"}
                         )}
                       </div>
 
+                      {/* Exam routine (click to expand) — inside the SSC/HSC section */}
+                      {edu.examType === "SSC" ? (
+                        <ExamRoutineExpandable
+                          titleBn="SSC ২০২৭ পরীক্ষার রুটিন দেখুন"
+                          summaryBn="তত্ত্বীয় পরীক্ষা ১৪ মার্চ – ১৫ এপ্রিল ২০২৭ · সব পরীক্ষা সকাল ১০টা"
+                          routine={SSC_2027_ROUTINE}
+                          sourceBn={SSC_2027_ROUTINE_SOURCE_BN}
+                          noteBn="৯টি সাধারণ শিক্ষা বোর্ডের জন্য একই রুটিন। ব্যবহারিক পরীক্ষা ২২ এপ্রিল ২০২৭-এর মধ্যে শেষ হবে। পরীক্ষা শুরুর অন্তত ৩০ মিনিট আগে কেন্দ্রে প্রবেশ করতে হবে; প্রথমে MCQ, এরপর সৃজনশীল অংশ — মাঝে বিরতি নেই। একই দিনে একাধিক বিষয় থাকলে প্রত্যেকে শুধু নিজের নিবন্ধিত বিষয়ের পরীক্ষা দেবে। দাখিল ও এসএসসি (ভোকেশনাল) রুটিন আলাদা।"
+                          todayISO={sscRoutineToday}
+                        />
+                      ) : edu.examType === "HSC" ? (
+                        <ExamRoutineExpandable
+                          titleBn="HSC ২০২৭ পরীক্ষার রুটিন"
+                          summaryBn="চূড়ান্ত রুটিন এখনো প্রকাশিত হয়নি"
+                          routine={HSC_2027_ROUTINE}
+                          sourceBn={HSC_2027_ROUTINE_SOURCE_BN}
+                          emptyStatusBn={HSC_2027_ROUTINE_STATUS_BN}
+                          todayISO={sscRoutineToday}
+                        />
+                      ) : null}
+
                       {/* SMS Result Checking Rule */}
                       <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 space-y-2.5 shadow-2xs">
                         <div className="flex items-center justify-between">
@@ -1898,91 +2082,6 @@ ${gdApplicantName || "[আপনার নাম]"}
                     </div>
                   </div>
                 ))}
-              </div>
-
-              {/* SSC 2027 subject-wise exam routine (official, 24 Aug 2026) */}
-              <div className="rounded-[1.75rem] border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
-                <div className="p-5 sm:p-6 pb-4">
-                  <div className="flex items-start justify-between gap-3 flex-wrap">
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
-                        এসএসসি ২০২৭ পরীক্ষার রুটিন (বিষয়ভিত্তিক)
-                      </h3>
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-medium">
-                        ৯টি সাধারণ শিক্ষা বোর্ডের জন্য একই রুটিন · তত্ত্বীয় পরীক্ষা ১৪ মার্চ – ১৫ এপ্রিল ২০২৭ · ব্যবহারিক পরীক্ষা ২২ এপ্রিল ২০২৭-এর মধ্যে শেষ হবে
-                      </p>
-                    </div>
-                    <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-cyan-100 text-cyan-950 dark:bg-cyan-950 dark:text-cyan-300 shrink-0">
-                      ১৫টি পরীক্ষার দিন
-                    </span>
-                  </div>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] text-xs">
-                    <thead>
-                      <tr className="bg-zinc-50 dark:bg-zinc-800/50 text-left text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                        <th className="px-5 sm:px-6 py-2.5 font-bold whitespace-nowrap">তারিখ</th>
-                        <th className="px-3 py-2.5 font-bold whitespace-nowrap">বার</th>
-                        <th className="px-3 py-2.5 font-bold">বিষয়</th>
-                        <th className="px-3 py-2.5 font-bold whitespace-nowrap">বিষয় কোড</th>
-                        <th className="px-5 sm:px-6 py-2.5 font-bold whitespace-nowrap">সময়</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {SSC_2027_ROUTINE.map((day) => {
-                        const isNext = day.dateISO === sscNextExamISO;
-                        const isPast = sscRoutineToday ? day.dateISO < sscRoutineToday : false;
-                        return (
-                          <tr
-                            key={day.dateISO}
-                            className={`border-t border-zinc-100 dark:border-zinc-800/80 align-top ${
-                              isNext
-                                ? "bg-cyan-50 dark:bg-cyan-950/40"
-                                : isPast
-                                ? "opacity-50"
-                                : ""
-                            }`}
-                          >
-                            <td className="px-5 sm:px-6 py-3 font-bold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
-                              {formatBnDate(day.dateISO)}
-                              {isNext && (
-                                <span className="ml-2 inline-flex items-center rounded-full bg-cyan-700 px-2 py-px text-[10px] font-bold text-white align-middle">
-                                  {day.dateISO === sscRoutineToday ? "আজকের পরীক্ষা" : "পরবর্তী পরীক্ষা"}
-                                </span>
-                              )}
-                            </td>
-                            <td className="px-3 py-3 text-zinc-600 dark:text-zinc-400 whitespace-nowrap">{day.dayBn}</td>
-                            <td className="px-3 py-3">
-                              <div className="space-y-1 leading-5 font-medium text-zinc-800 dark:text-zinc-200">
-                                {day.subjects.map((sub) => (
-                                  <div key={sub.codeBn}>{sub.nameBn}</div>
-                                ))}
-                              </div>
-                            </td>
-                            <td className="px-3 py-3">
-                              <div className="space-y-1 leading-5 font-mono font-bold text-cyan-700 dark:text-cyan-400">
-                                {day.subjects.map((sub) => (
-                                  <div key={sub.codeBn}>{sub.codeBn}</div>
-                                ))}
-                              </div>
-                            </td>
-                            <td className="px-5 sm:px-6 py-3 text-zinc-600 dark:text-zinc-400 whitespace-nowrap">{day.timeBn}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-
-                <div className="px-5 sm:px-6 py-4 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5">
-                  <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    পরীক্ষা শুরুর অন্তত ৩০ মিনিট আগে কেন্দ্রে প্রবেশ করতে হবে। প্রথমে MCQ, এরপর সৃজনশীল অংশ — মাঝে বিরতি নেই। একই দিনে একাধিক বিষয় থাকলে প্রত্যেকে শুধু নিজের নিবন্ধিত বিষয়ের পরীক্ষা দেবে। দাখিল ও এসএসসি (ভোকেশনাল) রুটিন আলাদা।
-                  </p>
-                  <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
-                    সূত্র: {SSC_2027_ROUTINE_SOURCE_BN}
-                  </p>
-                </div>
               </div>
 
             </div>

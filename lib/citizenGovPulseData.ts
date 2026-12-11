@@ -2181,6 +2181,28 @@ export const SSC_2027_ROUTINE: SscRoutineDay[] = [
   ]},
 ];
 
+// Generic routine day shape (SSC today, HSC once published).
+export type ExamRoutineDay = SscRoutineDay;
+
+// =========================================================================
+// 8C. HSC 2027 EXAM ROUTINE — NOT YET PUBLISHED (checked 2026-12-11)
+// Only a PROPOSED schedule was reported in the press on 14 May 2026
+// (Somoy News / Prothom Alo / Daily Star: HSC from 6 June 2027). No final
+// routine notice from the Inter-Education Board Coordination Committee or
+// any board had been issued as of 6 December 2026 (ShikkhaWeb), and the SSC
+// half of that same proposal was later changed (24 Aug 2026 notice moved
+// SSC to 14 March 2027) — so the proposed HSC dates are NOT shown as fact.
+// When the final HSC routine is published, fill HSC_2027_ROUTINE below
+// (same shape as SSC_2027_ROUTINE) and set the source line; the education
+// page will render it automatically in the same expandable design.
+// =========================================================================
+export const HSC_2027_ROUTINE: ExamRoutineDay[] = [];
+
+export const HSC_2027_ROUTINE_SOURCE_BN = "";
+
+export const HSC_2027_ROUTINE_STATUS_BN =
+  "HSC ২০২৭-এর চূড়ান্ত রুটিন এখনো প্রকাশিত হয়নি। আন্তঃশিক্ষা বোর্ড সমন্বয় কমিটির বিজ্ঞপ্তি প্রকাশ হলেই বিষয়ভিত্তিক রুটিন এখানে যোগ করা হবে। প্রস্তাবিত সূচিতে ৬ জুন ২০২৭ থেকে পরীক্ষা শুরুর কথা সংবাদে এসেছিল, তবে তা এখনো বোর্ডের বিজ্ঞপ্তিতে নিশ্চিত হয়নি — তাই ওই তারিখকে চূড়ান্ত ধরে পরিকল্পনা করবেন না।";
+
 // =========================================================================
 // 9. SMART CIVIC UTILITY CALCULATORS (ELECTRICITY, LAND AREA, ZAKAT)
 // =========================================================================
