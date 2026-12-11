@@ -37,8 +37,16 @@ export interface EducationBoardUpdate {
     isCompleted: boolean;
     /** ISO start (Asia/Dhaka) — when set, completion/active state is computed live from the clock */
     startISO?: string;
-    /** ISO end (Asia/Dhaka) — for multi-day windows like re-scrutiny */
+    /** ISO end (Asia/Dhaka, exclusive) — for multi-day windows like re-scrutiny */
     endISO?: string;
+    /** Short badge text shown on the card while this step is the active one */
+    activeBadgeBn?: string;
+    /**
+     * Bengali keywords used to match this step against the live board-notice
+     * feed (/api/education-notices). When a matching official notice exists,
+     * the step surfaces it ("নোটিশ প্রকাশিত হয়েছে") with a link.
+     */
+    noticeKeywordsBn?: string[];
   }[];
   smsRuleBn: string;
   reScrutinyFeePerSubject: number;
@@ -112,6 +120,20 @@ export function getLiveEducationUpdates(now: Date | null = new Date()): LiveEduc
         }
       } else {
         liveStatusType = "upcoming";
+      }
+    } else {
+      // No result date yet (e.g. SSC 2027): derive the badge from the
+      // timeline itself so it flips as steps complete — previously the
+      // static badge never changed and steps without startISO never
+      // showed any progress at all.
+      const activeStep = liveTimeline.find((s) => s.isActive);
+      const nextStep = liveTimeline.find((s) => !s.isCompleted && !s.isActive);
+      if (activeStep) {
+        liveStatusType = "ongoing";
+        liveStatusBadgeBn = activeStep.activeBadgeBn ?? `${activeStep.eventBn} চলছে`;
+      } else if (nextStep && liveTimeline.some((s) => s.isCompleted)) {
+        liveStatusType = "upcoming";
+        liveStatusBadgeBn = `পরবর্তী ধাপ: ${nextStep.eventBn}`;
       }
     }
 
@@ -1086,14 +1108,38 @@ export const EDUCATION_BOARD_UPDATES: EducationBoardUpdate[] = [
       generalBoardPassRateBn: "৫১.৬২%",
     },
     timeline: [
-      { eventBn: "লিখিত ও তত্ত্বীয় পরীক্ষা সম্পন্ন", dateBn: "জুলাই - আগস্ট ২০২৬", isCompleted: true },
-      { eventBn: "ব্যবহারিক পরীক্ষা সম্পন্ন", dateBn: "সেপ্টেম্বর ২০২৬", isCompleted: true },
-      { eventBn: "উত্তরপত্র মূল্যায়ন ও ওএমআর প্রক্রিয়াকরণ", dateBn: "অক্টোবর ২০২৬", isCompleted: true },
+      {
+        eventBn: "লিখিত ও তত্ত্বীয় পরীক্ষা",
+        dateBn: "২ জুলাই – ৮ আগস্ট ২০২৬",
+        isCompleted: true,
+        startISO: "2026-07-02T00:00:00+06:00",
+        endISO: "2026-08-09T00:00:00+06:00",
+        activeBadgeBn: "লিখিত পরীক্ষা চলছে",
+        noticeKeywordsBn: ["রুটিন", "সময়সূচি"],
+      },
+      {
+        eventBn: "ব্যবহারিক পরীক্ষা",
+        dateBn: "সেপ্টেম্বর ২০২৬",
+        isCompleted: true,
+        startISO: "2026-09-01T00:00:00+06:00",
+        endISO: "2026-10-01T00:00:00+06:00",
+        activeBadgeBn: "ব্যবহারিক পরীক্ষা চলছে",
+        noticeKeywordsBn: ["ব্যবহারিক"],
+      },
+      {
+        eventBn: "উত্তরপত্র মূল্যায়ন ও ওএমআর প্রক্রিয়াকরণ",
+        dateBn: "অক্টোবর ২০২৬",
+        isCompleted: true,
+        startISO: "2026-10-01T00:00:00+06:00",
+        endISO: "2026-10-31T11:00:00+06:00",
+        activeBadgeBn: "উত্তরপত্র মূল্যায়ন চলছে",
+      },
       {
         eventBn: "সরকারি আনুষ্ঠানিক ফলাফল ঘোষণা ও অনলাইন মার্কশিট",
         dateBn: "৩১ অক্টোবর ২০২৬, সকাল ১১টা",
         isCompleted: true,
         startISO: "2026-10-31T11:00:00+06:00",
+        noticeKeywordsBn: ["ফলাফল", "ফল প্রকাশ"],
       },
       {
         eventBn: "অনলাইনে খাতা পুনর্নিরীক্ষণ আবেদন (প্রতি পত্র ৳১৫০)",
@@ -1101,6 +1147,8 @@ export const EDUCATION_BOARD_UPDATES: EducationBoardUpdate[] = [
         isCompleted: false,
         startISO: "2026-11-01T00:00:00+06:00",
         endISO: "2026-11-08T00:00:00+06:00",
+        activeBadgeBn: "খাতা পুনর্নিরীক্ষণ আবেদন চলছে",
+        noticeKeywordsBn: ["পুনর্নিরীক্ষণ", "খাতা চ্যালেঞ্জ"],
       },
     ],
     smsRuleBn: "HSC <space> বোর্ডের প্রথম ৩ অক্ষর <space> রোল <space> 2026 পাঠিয়ে দিন 16140 নম্বরে (যেমন: HSC Dha 123456 2026)",
@@ -1115,19 +1163,78 @@ export const EDUCATION_BOARD_UPDATES: EducationBoardUpdate[] = [
     examType: "SSC",
     titleBn: "এসএসসি ও দাখিল পরীক্ষা ২০২৭ ফরম পূরণ ও পরীক্ষার সময়সূচি",
     year: 2027,
-    statusBadgeBn: "ফরম পূরণ ও রুটিন বিজ্ঞপ্তি",
+    // Static fallback only — the live badge is derived from the timeline
+    // in getLiveEducationUpdates() once the client clock is available.
+    statusBadgeBn: "ফরম পূরণ সম্পন্ন",
     statusType: "upcoming",
-    announcementDateBn: "নভেম্বর ২০২৬",
+    announcementDateBn: "৫ ডিসেম্বর ২০২৬",
+    // Official schedule (verified 2026-12-11):
+    // - Routine: Inter-Education Board Coordination Committee, 24 Aug 2026
+    //   (written exams 14 Mar – 15 Apr 2027; practicals by 22 Apr 2027).
+    // - Test exam 28 Oct – 10 Nov 2026, results/probable list by 15 Nov;
+    //   form fill-up 16–23 Nov, extended by Dhaka Board notice of
+    //   23 Nov 2026 (no late fee to 28 Nov, late fee to 5 Dec, fee by 6 Dec).
+    // - Centre list published 5 Dec 2026, objections by 9 Dec 2026.
     timeline: [
-      { eventBn: "নির্বাচনী (টেস্ট) পরীক্ষা গ্রহণ", dateBn: "নভেম্বর ২০২৬", isCompleted: false },
-      { eventBn: "অনলাইন ফরম পূরণ (e-Form Fill-up)", dateBn: "ডিসেম্বর ২০২৬", isCompleted: false },
-      { eventBn: "চূড়ান্ত পরীক্ষার রুটিন প্রকাশ", dateBn: "ডিসেম্বর ২০২৬", isCompleted: false },
-      { eventBn: "তত্ত্বীয় পরীক্ষা শুরু", dateBn: "ফেব্রুয়ারি ২০২৭ ১ম সপ্তাহ", isCompleted: false },
+      {
+        eventBn: "চূড়ান্ত পরীক্ষার রুটিন প্রকাশ",
+        dateBn: "২৪ আগস্ট ২০২৬ প্রকাশিত",
+        isCompleted: true,
+        startISO: "2026-08-24T00:00:00+06:00",
+        endISO: "2026-08-25T00:00:00+06:00",
+        noticeKeywordsBn: ["রুটিন", "সময়সূচি"],
+      },
+      {
+        eventBn: "নির্বাচনী (টেস্ট) পরীক্ষা গ্রহণ",
+        dateBn: "২৮ অক্টোবর – ১০ নভেম্বর ২০২৬",
+        isCompleted: false,
+        startISO: "2026-10-28T00:00:00+06:00",
+        endISO: "2026-11-11T00:00:00+06:00",
+        activeBadgeBn: "নির্বাচনী পরীক্ষা চলছে",
+        noticeKeywordsBn: ["নির্বাচনী", "টেস্ট পরীক্ষা"],
+      },
+      {
+        eventBn: "অনলাইন ফরম পূরণ (e-Form Fill-up)",
+        dateBn: "১৬ নভেম্বর – ৫ ডিসেম্বর ২০২৬ (বিলম্ব ফিসহ)",
+        isCompleted: false,
+        startISO: "2026-11-16T00:00:00+06:00",
+        endISO: "2026-12-07T00:00:00+06:00",
+        activeBadgeBn: "ফরম পূরণ চলছে",
+        noticeKeywordsBn: ["ফরম পূরণ", "ফর্ম পূরণ"],
+      },
+      {
+        eventBn: "পরীক্ষা কেন্দ্রের তালিকা প্রকাশ",
+        dateBn: "৫ ডিসেম্বর ২০২৬ (আপত্তি ৯ ডিসেম্বর পর্যন্ত)",
+        isCompleted: false,
+        startISO: "2026-12-05T00:00:00+06:00",
+        endISO: "2026-12-10T00:00:00+06:00",
+        activeBadgeBn: "কেন্দ্র তালিকা প্রকাশিত — আপত্তির সময় চলছে",
+        noticeKeywordsBn: ["কেন্দ্র তালিকা", "কেন্দ্রের তালিকা"],
+      },
+      {
+        eventBn: "তত্ত্বীয় পরীক্ষা শুরু",
+        dateBn: "১৪ মার্চ – ১৫ এপ্রিল ২০২৭",
+        isCompleted: false,
+        startISO: "2027-03-14T10:00:00+06:00",
+        endISO: "2027-04-16T00:00:00+06:00",
+        activeBadgeBn: "তত্ত্বীয় পরীক্ষা চলছে",
+      },
+      {
+        eventBn: "ব্যবহারিক পরীক্ষা সম্পন্ন",
+        dateBn: "২২ এপ্রিল ২০২৭-এর মধ্যে",
+        isCompleted: false,
+        startISO: "2027-04-16T00:00:00+06:00",
+        endISO: "2027-04-23T00:00:00+06:00",
+        activeBadgeBn: "ব্যবহারিক পরীক্ষা চলছে",
+        noticeKeywordsBn: ["ব্যবহারিক"],
+      },
     ],
     smsRuleBn: "SSC <space> DHA <space> Roll <space> Year পাঠিয়ে দিন 16222 নম্বরে",
     reScrutinyFeePerSubject: 125,
     resultPortalUrl: "http://www.educationboardresults.gov.bd",
     helplinePhone: "16222",
+    sourceBn:
+      "ঢাকা শিক্ষা বোর্ড বিজ্ঞপ্তি (১৭ অক্টোবর ও ২৩ নভেম্বর ২০২৬) · আন্তঃশিক্ষা বোর্ড সমন্বয় কমিটির রুটিন (২৪ আগস্ট ২০২৬) · বাসস, যুগান্তর, দ্য ডেইলি স্টার",
   },
 ];
 

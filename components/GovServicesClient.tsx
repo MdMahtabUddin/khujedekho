@@ -1695,7 +1695,20 @@ ${gdApplicantName || "[আপনার নাম]"}
                           পরীক্ষা ও ফলাফলের ধাপসমূহ:
                         </h4>
                         <div className="space-y-2">
-                          {edu.liveTimeline.map((item, idx) => (
+                          {edu.liveTimeline.map((item, idx) => {
+                            // Surface a real official notice from the live feed
+                            // on the step it belongs to (only when one truly
+                            // matches — nothing is fabricated).
+                            const examKeywordsBn =
+                              edu.examType === "SSC" ? ["এসএসসি", "দাখিল"] : ["এইচএসসি", "আলিম"];
+                            const matchedNotice = item.noticeKeywordsBn?.length
+                              ? liveSscHscNotices.find(
+                                  (n) =>
+                                    examKeywordsBn.some((k) => n.titleBn?.includes(k)) &&
+                                    item.noticeKeywordsBn!.some((k) => n.titleBn?.includes(k))
+                                )
+                              : undefined;
+                            return (
                             <div
                               key={idx}
                               className={`flex items-start gap-3 p-3 rounded-2xl text-xs transition-all ${
@@ -1718,28 +1731,58 @@ ${gdApplicantName || "[আপনার নাম]"}
                                   <Clock className="h-4 w-4 text-zinc-400" />
                                 )}
                               </div>
-                              <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                                <span
-                                  className={`font-bold ${
-                                    item.isActive
-                                      ? "text-amber-950 dark:text-amber-200 font-bold"
-                                      : item.isCompleted
-                                      ? "text-cyan-950 dark:text-cyan-200"
-                                      : "text-zinc-700 dark:text-zinc-300"
-                                  }`}
-                                >
-                                  {item.eventBn}
-                                  {item.isActive && (
-                                    <span className="ml-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
-                                      (এখন চলছে)
+                              <div className="flex-1 min-w-0">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                  <span
+                                    className={`font-bold ${
+                                      item.isActive
+                                        ? "text-amber-950 dark:text-amber-200 font-bold"
+                                        : item.isCompleted
+                                        ? "text-cyan-950 dark:text-cyan-200"
+                                        : "text-zinc-700 dark:text-zinc-300"
+                                    }`}
+                                  >
+                                    {item.eventBn}
+                                    {item.isActive ? (
+                                      <span className="ml-1.5 inline-flex items-center rounded-full bg-amber-500/15 border border-amber-400/60 px-2 py-px text-[10px] font-bold text-amber-700 dark:text-amber-300 align-middle">
+                                        এখন চলছে
+                                      </span>
+                                    ) : item.isCompleted ? (
+                                      <span className="ml-1.5 inline-flex items-center rounded-full bg-cyan-700/10 border border-cyan-600/30 px-2 py-px text-[10px] font-bold text-cyan-800 dark:text-cyan-300 align-middle">
+                                        সম্পন্ন
+                                      </span>
+                                    ) : (
+                                      <span className="ml-1.5 inline-flex items-center rounded-full bg-zinc-500/10 border border-zinc-400/30 px-2 py-px text-[10px] font-bold text-zinc-500 dark:text-zinc-400 align-middle">
+                                        আসন্ন
+                                      </span>
+                                    )}
+                                  </span>
+                                  <span className="text-[11px] font-mono text-zinc-500 font-semibold shrink-0">{item.dateBn}</span>
+                                </div>
+                                {matchedNotice && (
+                                  <a
+                                    href={matchedNotice.fileUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="mt-1.5 flex items-start gap-1.5 text-[11px] font-semibold text-cyan-800 dark:text-cyan-300 hover:text-cyan-600 dark:hover:text-cyan-200 transition-colors"
+                                  >
+                                    <ExternalLink className="h-3 w-3 shrink-0 mt-0.5" />
+                                    <span>
+                                      নোটিশ প্রকাশিত হয়েছে: {matchedNotice.titleBn}
+                                      {matchedNotice.publishDateBn ? ` · ${matchedNotice.publishDateBn}` : ""}
                                     </span>
-                                  )}
-                                </span>
-                                <span className="text-[11px] font-mono text-zinc-500 font-semibold">{item.dateBn}</span>
+                                  </a>
+                                )}
                               </div>
                             </div>
-                          ))}
+                            );
+                          })}
                         </div>
+                        {edu.sourceBn && (
+                          <p className="text-[10px] leading-relaxed text-zinc-400 dark:text-zinc-500">
+                            সূত্র: {edu.sourceBn}
+                          </p>
+                        )}
                       </div>
 
                       {/* SMS Result Checking Rule */}
