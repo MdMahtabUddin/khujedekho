@@ -351,7 +351,7 @@ export function Navbar() {
                           <Bus className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
                           <div>
                             <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "বাস ও রুট হাব" : "Buses & Route Hub"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "সিটি, দূরপাল্লা ও লাইভ টোল" : "City & Highway Buses, Tolls"}</span>
+                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "ঢাকা সিটি বাস ও ভ্রমণ স্পট" : "Dhaka City Buses & Tourist Spots"}</span>
                           </div>
                         </Link>
                       </li>

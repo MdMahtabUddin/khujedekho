@@ -1,10 +1,10 @@
-﻿// app/transit-buses/layout.tsx - Clean Production SEO Layout for Bangladesh Buses & Tolls Hub
+// app/transit-buses/layout.tsx - SEO layout: Dhaka city buses & tourist-spot bus services
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ঢাকা সিটি ও আন্তঃজেলা বাস রুট, ভাড়া ও শিডিউল",
+  title: "ঢাকা সিটি বাস রুট, ভাড়া ও ভ্রমণ স্পটের বাস সার্ভিস",
   description:
-    "ঢাকা সিটির সব লোকাল বাসের রুট ও স্টপেজ, বিআরটিএ সরকারি ও হাফ পাস ভাড়া ক্যালকুলেটর। গ্রিন লাইন, হানিফ, সোহাগ, শ্যামলী, এনা সহ আন্তঃজেলা বাস ট্র্যাকিং, পদ্মা সেতু ও এক্সপ্রেসওয়ে টোল রাডার।",
+    "ঢাকা সিটির সব লোকাল বাসের রুট, স্টপেজ ও বিআরটিএ সরকারি ভাড়া, শিক্ষার্থী হাফ পাসের তথ্য এবং কক্সবাজার, সাজেক, শ্রীমঙ্গলসহ শীর্ষ ভ্রমণ স্পটে যাওয়ার বাস অপারেটর, আনুমানিক ভাড়া ও ঢাকার বোর্ডিং পয়েন্ট।",
   keywords: [
     "ঢাকা লোকাল বাসের রুট ও স্টপেজ",
     "ঢাকা বাসের লাইভ ভাড়া ফাইন্ডার",
@@ -16,8 +16,6 @@ export const metadata: Metadata = {
     "বিকল্প অটো সার্ভিস মিরপুর মতিঝিল",
     "মিরপুর লিঙ্ক পরিবহন",
     "বিআরটিএ ঢাকা বাস ভাড়া চার্ট",
-    "বাংলাদেশ বাস লাইভ ট্র্যাকিং",
-    "Bangladesh intercity bus live tracking",
     "দূরপাল্লার বাস টিকিট ও কাউন্টার",
     "গ্রিন লাইন পরিবহন শিডিউল",
     "Green Line Paribahan schedule",
@@ -43,8 +41,6 @@ export const metadata: Metadata = {
     "ঢাকা টু রাজশাহী বাস",
     "বিআরটিএ বাস ভাড়া চার্ট ২০২৬",
     "BRTA intercity bus fare",
-    "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে টোল",
-    "পদ্মা সেতু টোল প্লাজা লাইভ কিউ",
     "গাবতলী বাস টার্মিনাল",
     "মহাখালী বাস টার্মিনাল",
     "সায়েদাবাদ বাস টার্মিনাল",
@@ -53,9 +49,9 @@ export const metadata: Metadata = {
     canonical: "https://khujedekho.xyz/transit-buses",
   },
   openGraph: {
-    title: "বাংলাদেশ এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও ঢাকা লোকাল বাস রুট ফাইন্ডার | KhujeDekho",
+    title: "ঢাকা সিটি বাস রুট, ভাড়া ও ভ্রমণ স্পটের বাস সার্ভিস | KhujeDekho",
     description:
-      "ঢাকা সিটির সকল লোকাল বাস রুট, বিআরটিএ কিলোমিটার ভিত্তিক ভাড়া এবং গ্রিন লাইন, হানিফ, সোহাগ সহ দূরপাল্লার বাসের লাইভ শিডিউল ও টোল প্লাজা কিউ।",
+      "ঢাকা সিটির লোকাল বাস রুট ও বিআরটিএ ভাড়া, আর শীর্ষ ভ্রমণ স্পটে যাওয়ার বাস অপারেটর, আনুমানিক ভাড়া ও বোর্ডিং পয়েন্ট।",
     url: "https://khujedekho.xyz/transit-buses",
     type: "website",
     images: [
@@ -63,14 +59,14 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Bangladesh Buses & Tolls Hub - KhujeDekho",
+        alt: "Dhaka City Buses & Tourist Spot Bus Services - KhujeDekho",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "বাংলাদেশ এক্সপ্রেস বাস লাইভ ট্র্যাকিং ও ঢাকা লোকাল বাস রুট ফাইন্ডার | KhujeDekho",
-    description: "ঢাকা সিটি লোকাল বাস ও দূরপাল্লার শীর্ষ অপারেটরদের লাইভ ট্র্যাকিং, সময়সূচি ও ভাড়া চার্ট।",
+    title: "ঢাকা সিটি বাস রুট, ভাড়া ও ভ্রমণ স্পটের বাস সার্ভিস | KhujeDekho",
+    description: "ঢাকা সিটি লোকাল বাস রুট ও ভাড়া এবং ভ্রমণ স্পটের বাস সার্ভিসের তথ্য।",
     images: ["/opengraph-image"],
   },
 };
@@ -84,8 +80,8 @@ const busJsonLd = {
       "@type": "WebPage",
       "@id": "https://khujedekho.xyz/transit-buses#webpage",
       "url": "https://khujedekho.xyz/transit-buses",
-      "name": "ঢাকা লোকাল বাস রুট ও বাংলাদেশ এক্সপ্রেস বাস লাইভ শিডিউল",
-      "description": "ঢাকা সিটির সকল লোকাল বাসের রুট, স্টপেজ ও বিআরটিএ অনুমোদিত ভাড়ার পূর্ণাঙ্গ তালিকা এবং দূরপাল্লার বাসের লাইভ সময়সূচি।",
+      "name": "ঢাকা সিটি বাস রুট, ভাড়া ও ভ্রমণ স্পটের বাস সার্ভিস",
+      "description": "ঢাকা সিটির লোকাল বাসের রুট, স্টপেজ ও বিআরটিএ ভাড়ার তালিকা এবং শীর্ষ ভ্রমণ স্পটে যাওয়ার বাস সার্ভিসের তথ্য।",
       "inLanguage": "bn-BD",
       "isPartOf": {
         "@type": "WebSite",
@@ -107,7 +103,7 @@ const busJsonLd = {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "বাস ও টোল হাব",
+          "name": "ঢাকা সিটি বাস ও ভ্রমণ স্পট",
           "item": "https://khujedekho.xyz/transit-buses"
         }
       ]
