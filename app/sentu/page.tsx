@@ -711,7 +711,7 @@ export default function SentuAdminPage() {
       key: "menuLiveTracking",
       titleBn: "ঢাকা মেট্রোরেল ও ট্রেন ট্র্যাকার",
       descBn: "উত্তরা-মতিঝিল মেট্রোরেল সময়সূচি ও লোকাল-দূরপাল্লার ট্রেন ট্র্যাকিং লিংক",
-      path: "/metro",
+      path: "/transit-metro",
       icon: Train,
       badge: "লাইভ ট্রানজিট",
     },
@@ -2327,7 +2327,7 @@ export default function SentuAdminPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {[
                     { q: "আজকের ২২ ক্যারেট সোনার দাম কত?", ans: "BAJUS অনুমোদিত সর্বশেষ রেট (৳২,২৯,৬৬৪) ও /gold পেজের সরাসরি লিংক প্রদান করা হয়েছে।", count: "৪২০ বার" },
-                    { q: "সদরঘাট থেকে বরিশাল শেষ লঞ্চ কখন ছাড়ে?", ans: "রিয়েল-টাইম লঞ্চ শিডিউল ও /launches পেজের ৩টি আসন্ন লঞ্চ কাউন্টডাউন প্রদান করা হয়েছে।", count: "৩১০ বার" },
+                    { q: "সদরঘাট থেকে বরিশাল শেষ লঞ্চ কখন ছাড়ে?", ans: "রিয়েল-টাইম লঞ্চ শিডিউল ও /transit-launches পেজের ৩টি আসন্ন লঞ্চ কাউন্টডাউন প্রদান করা হয়েছে।", count: "৩১০ বার" },
                     { q: "বিআরটিএ ড্রাইভিং লাইসেন্স করতে কত টাকা ফি লাগবে?", ans: "পেশাদার ও অপেশাদার লাইসেন্স ফি চার্ট ও BSP পোর্টাল লিংক দেওয়া হয়েছে।", count: "২৫০ বার" },
                     { q: "অনলাইন জিডি কীভাবে করব?", ans: "বাংলাদেশ পুলিশ অনলাইন জিডি ড্রাফট জেনারেটর ও ৩ মিনিটের স্টেপ দেখানো হয়েছে।", count: "১৮০ বার" },
                     { q: "ই-পাসপোর্ট ফি কত?", ans: "৪৮ ও ৬৪ পৃষ্ঠার ৫ ও ১০ বছর মেয়াদে ১৫% ভ্যাটসহ সঠিক ক্যালকুলেটর হিসাব দেওয়া হয়েছে।", count: "১৪০ বার" },
@@ -2913,7 +2913,7 @@ export default function SentuAdminPage() {
               { key: "apiEducationNotices", ep: "GET /api/education-notices", name: "বিশ্ববিদ্যালয় ভর্তি ও SSC/HSC নোটিশ API", sources: "educationboardresults.gov.bd + dshe.gov.bd", pages: "/gov-services-education" },
               { key: "apiHealthTelemetry", ep: "GET /api/health-telemetry", name: "DGHS স্বাস্থ্য বুলেটিন ও হাসপাতাল API", sources: "dghs.gov.bd + MIS Health", pages: "/health_info, /blood, /ambulance" },
               { key: "apiShohozBuses", ep: "GET /api/shohoz-buses", name: "সহজ আন্তঃজেলা বাস ও টিকিট API", sources: "shohoz.com API", pages: "/buses, /metro" },
-              { key: "apiBdticketsBuses", ep: "GET /api/bdtickets-buses", name: "বিডিটিকিটস বাস রুট ও ভাড়া API", sources: "bdtickets.com API", pages: "/buses" },
+              { key: "apiBdticketsBuses", ep: "GET /api/bdtickets-buses", name: "বিডিটিকিটস বাস রুট ও ভাড়া API", sources: "bdtickets.com API", pages: "/transit-buses" },
               { key: "apiBdOpenData", ep: "GET /api/bd-open-data", name: "৬৪ জেলা ওপেন ডেটা ও জিও API", sources: "bdapi.vercel.app + OSM", pages: "/post-codes, /tourist-places" },
               { key: "apiNotices", ep: "GET /api/notices", name: "বিভাগীয় সরকারি নোটিশ বোর্ড API", sources: "Internal + Govt Circular Feed", pages: "/gov-services*" },
             ];

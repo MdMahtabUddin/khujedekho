@@ -244,7 +244,7 @@ const INITIAL_SARADIN_HEADLINES: SaradinHeadlineItem[] = [
     badgeColor: "bg-teal-600 text-white",
     sourceBn: "লাইভ আপডেট",
     timeAgoBn: "লাইভ টেলিমেট্রি",
-    href: "/metro",
+    href: "/transit-metro",
   },
   {
     id: "init-2",

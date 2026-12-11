@@ -55,11 +55,11 @@ export function Footer() {
                 যাতায়াত ও ভ্রমণ
               </h4>
               <ul className="space-y-1.5">
-                <li><Link href="/metro" className="hover:text-white transition-colors">মেট্রোরেল MRT-6</Link></li>
-                <li><Link href="/buses" className="hover:text-white transition-colors">বাস রুট ও ভাড়া</Link></li>
-                <li><Link href="/trains" className="hover:text-white transition-colors">আন্তঃনগর ট্রেন</Link></li>
-                <li><Link href="/launches" className="hover:text-white transition-colors">লঞ্চ ও নৌপরিবহন</Link></li>
-                <li><Link href="/flights" className="hover:text-white transition-colors">বিমান ফ্লাইট স্ট্যাটাস</Link></li>
+                <li><Link href="/transit-metro" className="hover:text-white transition-colors">মেট্রোরেল MRT-6</Link></li>
+                <li><Link href="/transit-buses" className="hover:text-white transition-colors">বাস রুট ও ভাড়া</Link></li>
+                <li><Link href="/transit-trains" className="hover:text-white transition-colors">আন্তঃনগর ট্রেন</Link></li>
+                <li><Link href="/transit-launches" className="hover:text-white transition-colors">লঞ্চ ও নৌপরিবহন</Link></li>
+                <li><Link href="/transit-flights" className="hover:text-white transition-colors">বিমান ফ্লাইট স্ট্যাটাস</Link></li>
                 <li><Link href="/tolls" className="hover:text-white transition-colors">সেতু ও এক্সপ্রেসওয়ে টোল</Link></li>
                 <li><Link href="/tourist-places" className="hover:text-white transition-colors">দর্শনীয় স্থান</Link></li>
               </ul>

@@ -142,7 +142,7 @@ export function TodayGlanceStrip() {
           : "Loading…",
     },
     {
-      href: "/metro",
+      href: "/transit-metro",
       icon: Train,
       accent:
         "text-violet-600 bg-violet-50 border-violet-100 dark:text-violet-300 dark:bg-violet-500/10 dark:border-violet-500/20",

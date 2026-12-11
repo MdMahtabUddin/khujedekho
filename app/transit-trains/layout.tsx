@@ -1,4 +1,4 @@
-﻿// app/trains/layout.tsx - SEO Layout for Bangladesh Railway Train Hub
+﻿// app/transit-trains/layout.tsx - SEO Layout for Bangladesh Railway Train Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     "বাংলাদেশ রেলওয়ে হেল্পলাইন ১৩১",
   ],
   alternates: {
-    canonical: "https://khujedekho.xyz/trains",
+    canonical: "https://khujedekho.xyz/transit-trains",
   },
   openGraph: {
     title: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও ভাড়া | KhujeDekho",
     description:
       "আন্তঃনগর ট্রেনের শিডিউলভিত্তিক সময়সূচি ও ভাড়ার চার্ট; টিকিট অফিসিয়াল ই-টিকিট পোর্টালে।",
-    url: "https://khujedekho.xyz/trains",
+    url: "https://khujedekho.xyz/transit-trains",
     type: "website",
     images: [
       {
@@ -67,7 +67,7 @@ const trainJsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "ট্রেন সার্ভিস ও টিকিট",
-          "item": "https://khujedekho.xyz/trains",
+          "item": "https://khujedekho.xyz/transit-trains",
         },
       ],
     },

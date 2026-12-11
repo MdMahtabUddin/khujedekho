@@ -28,19 +28,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.96,
     },
     {
-      url: `${baseUrl}/buses`,
+      url: `${baseUrl}/transit-buses`,
       lastModified: now,
       changeFrequency: "hourly",
       priority: 0.98,
     },
     {
-      url: `${baseUrl}/trains`,
+      url: `${baseUrl}/transit-trains`,
       lastModified: now,
       changeFrequency: "hourly",
       priority: 0.98,
     },
     {
-      url: `${baseUrl}/launches`,
+      url: `${baseUrl}/transit-launches`,
       lastModified: now,
       changeFrequency: "hourly",
       priority: 0.95,
@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/metro`,
+      url: `${baseUrl}/transit-metro`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.92,
@@ -76,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.96,
     },
     {
-      url: `${baseUrl}/flights`,
+      url: `${baseUrl}/transit-flights`,
       lastModified: now,
       changeFrequency: "hourly",
       priority: 0.9,

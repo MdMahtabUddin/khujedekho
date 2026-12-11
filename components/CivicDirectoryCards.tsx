@@ -50,7 +50,7 @@ export function CivicDirectoryCards() {
       tagEn: "Live 3 Airports",
       descBn: "ঢাকা (DAC), চট্টগ্রাম (CGP) ও সিলেট (ZYL) বিমানবন্দরের লাইভ FIDS স্ট্যাটাস ও বিমান টিকিট মূল্য।",
       descEn: "Live departure, arrival & air ticket prices for Dhaka, Chittagong & Sylhet airports.",
-      href: "/flights",
+      href: "/transit-flights",
       badgeColor: "bg-sky-500/10 text-sky-700 border-sky-300/60 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
       accentBg: "from-sky-500/10 to-indigo-500/5",
       borderHover: "hover:border-sky-400 dark:hover:border-sky-600",
@@ -68,7 +68,7 @@ export function CivicDirectoryCards() {
       tagEn: "Every 6 Mins",
       descBn: "উত্তরা উত্তর থেকে মতিঝিল ১৬টি স্টেশন, ট্রেনের সময়সূচি, র‍্যাপিড পাস ও ভাড়া তালিকা (৳২০ - ৳১০০)।",
       descEn: "Uttara to Motijheel 16 stations, live departure intervals & official MRT fare calculator.",
-      href: "/metro",
+      href: "/transit-metro",
       badgeColor: "bg-teal-500/10 text-teal-700 border-teal-300/60 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
       accentBg: "from-teal-500/10 to-emerald-500/5",
       borderHover: "hover:border-teal-400 dark:hover:border-teal-600",
@@ -86,7 +86,7 @@ export function CivicDirectoryCards() {
       tagEn: "Station Stepper",
       descBn: "সুবর্ণ, সোনার বাংলা, কক্সবাজার এক্সপ্রেসসহ আন্তঃনগর ট্রেনের লাইভ স্টেশন অবস্থান, গতি ও সময়সূচি।",
       descEn: "Live station progress, real-time delay & seat fares for Suborno, Cox's Bazar & intercity trains.",
-      href: "/trains",
+      href: "/transit-trains",
       badgeColor: "bg-amber-500/10 text-amber-700 border-amber-300/60 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
       accentBg: "from-amber-500/10 to-orange-500/5",
       borderHover: "hover:border-amber-400 dark:hover:border-amber-600",
@@ -104,7 +104,7 @@ export function CivicDirectoryCards() {
       tagEn: "Buses & Toll Plazas",
       descBn: "ঢাকার ২২টি বাস রুট, দূরপাল্লার এক্সপ্রেস কোচ এবং পদ্মা সেতু ও এলিভেটেড এক্সপ্রেসওয়ের লাইভ টোল কিউ ও চার্ট।",
       descEn: "Dhaka local routes, long-distance luxury coaches, and live bridge & expressway toll queues.",
-      href: "/buses",
+      href: "/transit-buses",
       badgeColor: "bg-blue-500/10 text-blue-700 border-blue-300/60 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800",
       accentBg: "from-blue-500/10 to-sky-500/5",
       borderHover: "hover:border-blue-400 dark:hover:border-blue-600",
@@ -122,7 +122,7 @@ export function CivicDirectoryCards() {
       tagEn: "Southern Waterways",
       descBn: "পাটুরিয়া-দৌলতদিয়া ফেরিঘাট লাইভ কিউ, নদীতে চলমান লঞ্চের অবস্থান এবং বরিশাল-চাঁদপুরের কেবিন ভাড়া।",
       descEn: "BIWTC ferry live queue, real-time launch positioning & Southern waterways cabin rates.",
-      href: "/launches",
+      href: "/transit-launches",
       badgeColor: "bg-cyan-500/10 text-cyan-700 border-cyan-300/60 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-800",
       accentBg: "from-cyan-500/10 to-blue-500/5",
       borderHover: "hover:border-cyan-400 dark:hover:border-cyan-600",
@@ -334,7 +334,7 @@ export function CivicDirectoryCards() {
         </div>
 
         <Link
-          href="/flights"
+          href="/transit-flights"
           className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 px-3.5 py-1.5 text-xs font-black text-sky-800 dark:text-sky-300 hover:bg-sky-100 transition-colors shadow-2xs"
         >
           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />

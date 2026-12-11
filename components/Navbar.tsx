@@ -331,7 +331,7 @@ export function Navbar() {
                     <ul className="space-y-1">
                       <li>
                         <Link
-                          href="/metro"
+                          href="/transit-metro"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
                         >
@@ -344,7 +344,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/buses"
+                          href="/transit-buses"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
                         >
@@ -357,7 +357,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/trains"
+                          href="/transit-trains"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
                         >
@@ -370,7 +370,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/flights"
+                          href="/transit-flights"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
                         >
@@ -383,7 +383,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/launches"
+                          href="/transit-launches"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
                         >
@@ -1115,7 +1115,7 @@ export function Navbar() {
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               <Link
-                href="/metro"
+                href="/transit-metro"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >
@@ -1123,7 +1123,7 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "মেট্রোরেল MRT-6" : "Metro Rail"}</span>
               </Link>
               <Link
-                href="/buses"
+                href="/transit-buses"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >
@@ -1131,7 +1131,7 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "বাস ও রুট হাব" : "Buses & Routes"}</span>
               </Link>
               <Link
-                href="/trains"
+                href="/transit-trains"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >
@@ -1139,7 +1139,7 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "ট্রেন ট্র্যাকার" : "Trains Tracker"}</span>
               </Link>
               <Link
-                href="/flights"
+                href="/transit-flights"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >
@@ -1147,7 +1147,7 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "ফ্লাইট শিডিউল" : "Flights FIDS"}</span>
               </Link>
               <Link
-                href="/launches"
+                href="/transit-launches"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >

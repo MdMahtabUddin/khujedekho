@@ -26,11 +26,11 @@ export default function TransitPage() {
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {[
-            { href: "/metro", labelBn: "মেট্রোরেল", labelEn: "Metro", icon: Train },
-            { href: "/buses", labelBn: "বাস ডিরেক্টরি", labelEn: "Buses", icon: Bus },
-            { href: "/trains", labelBn: "ট্রেন", labelEn: "Trains", icon: Train },
-            { href: "/launches", labelBn: "লঞ্চ", labelEn: "Launches", icon: Ship },
-            { href: "/flights", labelBn: "ফ্লাইট", labelEn: "Flights", icon: Plane },
+            { href: "/transit-metro", labelBn: "মেট্রোরেল", labelEn: "Metro", icon: Train },
+            { href: "/transit-buses", labelBn: "বাস ডিরেক্টরি", labelEn: "Buses", icon: Bus },
+            { href: "/transit-trains", labelBn: "ট্রেন", labelEn: "Trains", icon: Train },
+            { href: "/transit-launches", labelBn: "লঞ্চ", labelEn: "Launches", icon: Ship },
+            { href: "/transit-flights", labelBn: "ফ্লাইট", labelEn: "Flights", icon: Plane },
             { href: "/tolls", labelBn: "সেতু টোল", labelEn: "Tolls", icon: Receipt },
             { href: "/fuel-cng", labelBn: "জ্বালানি ও এলপিজি", labelEn: "Fuel & LPG", icon: Fuel },
           ].map((item) => {

@@ -244,7 +244,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
     {
       nameBn: "মেট্রোরেল ও বাস",
       nameEn: "Transit Hub",
-      href: "/metro",
+      href: "/transit-metro",
       icon: Train,
       badgeBn: "লাইভ রুট",
       color: "bg-sky-500/15 text-sky-300 border-sky-400/30 hover:border-sky-400 hover:bg-sky-500/25",
@@ -570,7 +570,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               <div className="grid grid-cols-2 gap-3">
                 {[
                   {
-                    href: "/metro",
+                    href: "/transit-metro",
                     icon: Train,
                     titleBn: "মেট্রো ও ট্রানজিট",
                     titleEn: "Metro & Transit",

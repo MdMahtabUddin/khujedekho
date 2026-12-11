@@ -1,4 +1,4 @@
-﻿// app/metro/layout.tsx - SEO Layout for Dhaka Metro Rail (MRT Line-6) Hub
+﻿// app/transit-metro/layout.tsx - SEO Layout for Dhaka Metro Rail (MRT Line-6) Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     "ঢাকা ম্যাস ট্রTransit কোম্পানি ডিএমটিসিএল",
   ],
   alternates: {
-    canonical: "https://khujedekho.xyz/metro",
+    canonical: "https://khujedekho.xyz/transit-metro",
   },
   openGraph: {
     title: "ঢাকা মেট্রোরেল (MRT Line-6) সময়সূচি ও ভাড়া | KhujeDekho",
     description: "উত্তরা-মতিঝিল মেট্রোরেলের সময়সূচি, ট্রেনের ব্যবধান ও স্টেশনভিত্তিক ভাড়া চার্ট।",
-    url: "https://khujedekho.xyz/metro",
+    url: "https://khujedekho.xyz/transit-metro",
     type: "website",
     images: [
       {
@@ -61,7 +61,7 @@ const metroJsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "ঢাকা মেট্রোরেল",
-          "item": "https://khujedekho.xyz/metro",
+          "item": "https://khujedekho.xyz/transit-metro",
         },
       ],
     },

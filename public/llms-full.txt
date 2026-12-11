@@ -17,11 +17,11 @@
 - [Gold price today — Mohor](https://khujedekho.xyz/gold): Today's BAJUS gold price in Bangladesh per bhori, gram and ana for 22, 21, 18 carat hallmark and traditional gold.
 - [Emergency helpline](https://khujedekho.xyz/emergency-helpline): Bangladesh emergency numbers — 999, 16263, 333, 109, 1098, 1090 and other national helplines.
 - [Transit hub — Safarnama](https://khujedekho.xyz/transit): All public transit options in Bangladesh in one hub, with live bus, train and launch tracking plus CNG rationing and river-port weather alerts.
-- [Bus routes](https://khujedekho.xyz/buses): Dhaka city and inter-district bus routes, fares and schedules.
-- [Metro rail](https://khujedekho.xyz/metro): Dhaka MRT Line-6 metro rail stations, timetable and ticket fares.
-- [Trains](https://khujedekho.xyz/trains): Bangladesh Railway train schedules, live location and ticket availability.
-- [Launches](https://khujedekho.xyz/launches): River launch schedules and routes in Bangladesh.
-- [Flights](https://khujedekho.xyz/flights): Domestic and international flight information for Bangladesh airports.
+- [Bus routes](https://khujedekho.xyz/transit-buses): Dhaka city and inter-district bus routes, fares and schedules.
+- [Metro rail](https://khujedekho.xyz/transit-metro): Dhaka MRT Line-6 metro rail stations, timetable and ticket fares.
+- [Trains](https://khujedekho.xyz/transit-trains): Bangladesh Railway train schedules, live location and ticket availability.
+- [Launches](https://khujedekho.xyz/transit-launches): River launch schedules and routes in Bangladesh.
+- [Flights](https://khujedekho.xyz/transit-flights): Domestic and international flight information for Bangladesh airports.
 - [Forex / dollar rate](https://khujedekho.xyz/forex): Dollar and remittance exchange rates in Bangladesh.
 - [Fuel and LPG](https://khujedekho.xyz/fuel-cng): Fuel, CNG and LPG prices in Bangladesh.
 - [Load shedding](https://khujedekho.xyz/electricity): Live load-shedding schedule and electricity outage tracker for Dhaka and Bangladesh.

@@ -1,4 +1,4 @@
-﻿// app/launches/layout.tsx - SEO Layout for Sadarghat Launch & Ferry Hub
+﻿// app/transit-launches/layout.tsx - SEO Layout for Sadarghat Launch & Ferry Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     "লঞ্চ কেবিন ভাড়া তালিকা ২০২৬",
   ],
   alternates: {
-    canonical: "https://khujedekho.xyz/launches",
+    canonical: "https://khujedekho.xyz/transit-launches",
   },
   openGraph: {
     title: "সদরঘাট লঞ্চ সময়সূচি ও ফেরিঘাট লাইভ ট্র্যাকার | KhujeDekho",
     description: "দক্ষিণাঞ্চলের সব লঞ্চের সময়সূচি, কেবিন ভাড়া ও ফেরিঘাটের গাড়ির লাইন রিয়েল-টাইম দেখুন।",
-    url: "https://khujedekho.xyz/launches",
+    url: "https://khujedekho.xyz/transit-launches",
     type: "website",
     images: [
       {
@@ -63,7 +63,7 @@ const launchJsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "লঞ্চ ও ফেরি ট্র্যাকার",
-          "item": "https://khujedekho.xyz/launches",
+          "item": "https://khujedekho.xyz/transit-launches",
         },
       ],
     },

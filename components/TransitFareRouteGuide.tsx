@@ -445,7 +445,7 @@ export function TransitFareRouteGuide({
             </div>
 
             <a
-              href="/metro"
+              href="/transit-metro"
               className="text-xs font-bold text-purple-700 dark:text-purple-300 hover:underline flex items-center gap-1 self-start sm:self-auto"
             >
               <span>মেট্রো সময়সূচী ও এক্সিট গেট ম্যাপ</span>

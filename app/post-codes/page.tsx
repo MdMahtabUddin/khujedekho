@@ -679,13 +679,13 @@ export default function PostCodesPage() {
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
                 <Link
-                  href="/buses"
+                  href="/transit-buses"
                   className="inline-flex items-center justify-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 px-3 py-2 text-xs font-bold text-zinc-800 dark:text-zinc-200"
                 >
                   <span>🚌 বাসের সময় ও ভাড়া</span>
                 </Link>
                 <Link
-                  href="/trains"
+                  href="/transit-trains"
                   className="inline-flex items-center justify-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 px-3 py-2 text-xs font-bold text-zinc-800 dark:text-zinc-200"
                 >
                   <span>🚆 ট্রেনের সময়সূচি</span>

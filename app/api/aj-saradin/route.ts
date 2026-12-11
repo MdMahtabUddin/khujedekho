@@ -259,7 +259,7 @@ export async function GET() {
       sourceBn: "মেট্রোরেল শিডিউল",
       timeAgoBn: "শিডিউল অনুযায়ী",
       readingTimeBn: "২ মিনিট পাঠ",
-      href: "/metro",
+      href: "/transit-metro",
       isBreaking: true,
     },
     {

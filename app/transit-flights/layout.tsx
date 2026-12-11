@@ -1,4 +1,4 @@
-﻿// app/flights/layout.tsx - SEO Layout for Bangladesh Flights & HSIA Airport Hub
+﻿// app/transit-flights/layout.tsx - SEO Layout for Bangladesh Flights & HSIA Airport Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     "সিলেট বিমানবন্দর ফ্লাইট",
   ],
   alternates: {
-    canonical: "https://khujedekho.xyz/flights",
+    canonical: "https://khujedekho.xyz/transit-flights",
   },
   openGraph: {
     title: "ঢাকা বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট স্ট্যাটাস | KhujeDekho",
     description: "শাহজালাল বিমানবন্দর ও অভ্যন্তরীণ ফ্লাইটের শিডিউলভিত্তিক অ্যারাইভাল ও ডিপার্চার গাইড।",
-    url: "https://khujedekho.xyz/flights",
+    url: "https://khujedekho.xyz/transit-flights",
     type: "website",
     images: [
       {
@@ -61,7 +61,7 @@ const flightJsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "ফ্লাইট ও বিমানবন্দর",
-          "item": "https://khujedekho.xyz/flights",
+          "item": "https://khujedekho.xyz/transit-flights",
         },
       ],
     },

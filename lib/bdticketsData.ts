@@ -3452,5 +3452,5 @@ export const BDTICKETS_TELEMETRY_STATS = {
   maxFare: Math.max(...BDTICKETS_ROUTES.map(r => r.sleeperPrice)),
   lastUpdatedBn: "রিয়েল-টাইম আন্তঃজেলা বাস ট্র্যাকিং ডেটা",
   helpline: "",
-  officialPortal: "/buses"
+  officialPortal: "/transit-buses"
 };

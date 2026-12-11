@@ -347,7 +347,7 @@ export function TransitFourTabsHub() {
                 </div>
 
                 <Link
-                  href="/metro"
+                  href="/transit-metro"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold shadow-xs transition-all active:scale-95 self-start md:self-auto"
                 >
                   <span>স্টেশন ও ভাড়া দেখুন</span>
@@ -452,7 +452,7 @@ export function TransitFourTabsHub() {
                   </h3>
                 </div>
                 <Link
-                  href="/buses"
+                  href="/transit-buses"
                   className="text-xs font-bold text-sky-600 hover:underline inline-flex items-center gap-1"
                 >
                   <span>সকল বাস ডিরেক্টরি</span>
@@ -501,7 +501,7 @@ export function TransitFourTabsHub() {
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                   <Link
-                    href="/trains"
+                    href="/transit-trains"
                     className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
                   >
                     <span>সম্পূর্ণ হাব</span>
@@ -680,7 +680,7 @@ export function TransitFourTabsHub() {
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                   <Link
-                    href="/launches"
+                    href="/transit-launches"
                     className="inline-flex items-center gap-1 text-xs font-bold text-sky-700 dark:text-sky-400 hover:underline"
                   >
                     <span>সম্পূর্ণ হাব</span>
@@ -866,7 +866,7 @@ export function TransitFourTabsHub() {
 
             <div className="text-center pt-2">
               <Link
-                href="/flights"
+                href="/transit-flights"
                 className="inline-flex items-center gap-1.5 rounded-full bg-sky-600 text-white px-5 py-2 text-xs font-bold hover:bg-sky-700 transition-colors shadow-xs"
               >
                 <span>ফ্লাইট তথ্য ও অফিসিয়াল FIDS লিংক দেখুন</span>

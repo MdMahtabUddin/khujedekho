@@ -36,7 +36,7 @@
       "name": "বাস ও মেট্রোরেল রুট",
       "short_name": "বাস রুট",
       "description": "ঢাকার বাসের রুট ও মেট্রোরেল শিডিউল",
-      "url": "/buses",
+      "url": "/transit-buses",
       "icons": [{ "src": "/logo-icon.svg", "sizes": "any" }]
     },
     {

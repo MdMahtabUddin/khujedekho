@@ -78,8 +78,8 @@ export const KNOWLEDGE_INTENTS: KnowledgeIntent[] = [
     getResponse: () => ({
       answer: "🚇 **ঢাকা মেট্রোরেল (MRT Line-6) লাইভ সময়সূচী ও ভাড়া আপডেট:**\n\n• **চলাচলের সময়:** সকাল ৭:১০ থেকে রাত ৯:৪০ পর্যন্ত (উত্তরা উত্তর ↔ মতিঝিল)\n• **শুক্রবার শিডিউল:** বিকাল ৩:৩০ থেকে রাত ৯:৪০ পর্যন্ত\n• **ট্রেনের বিরতি:** পিক আওয়ারে প্রতি ৮ মিনিট অন্তর\n• **ভাড়ার তালিকা:** সর্বনিম্ন ৳২০ (১-২ স্টেশন) থেকে সর্বোচ্চ ৳১০০ (উত্তরা থেকে মতিঝিল)\n• **র‍্যাপিড পাস / এমআরটি পাস:** প্রতিটি ট্রিপে ১০% ছাড় পাবেন এবং টিকিট লাইনে দাঁড়াতে হবে না।",
       links: [
-        { label: "মেট্রোরেল লাইভ সময়সূচী ও ভাড়া চার্ট", href: "/metro", icon: "🚇" },
-        { label: "ঢাকার সকল লোকাল বাস রুট", href: "/buses", icon: "🚌" },
+        { label: "মেট্রোরেল লাইভ সময়সূচী ও ভাড়া চার্ট", href: "/transit-metro", icon: "🚇" },
+        { label: "ঢাকার সকল লোকাল বাস রুট", href: "/transit-buses", icon: "🚌" },
       ],
       suggestions: ["উত্তরা থেকে মতিঝিল ভাড়া কত?", "প্রথম ও শেষ মেট্রো কখন?", "র‍্যাপিড পাস কার্ড নিয়ম"],
     }),
@@ -220,7 +220,7 @@ export const KNOWLEDGE_INTENTS: KnowledgeIntent[] = [
     getResponse: () => ({
       answer: "ঢাকার প্রতিটি এলাকার (মিরপুর, উত্তরা, ফার্মগেট, আজিমপুর, সাভার, গাজীপুর ইত্যাদি) সকল লোকাল ও সিটিং বাসের রুট, কোন বাস কোন পথ দিয়ে যায় এবং বিআরটিএ কিলোমিটারভিত্তিক ভাড়ার তালিকা দেখুন।",
       links: [
-        { label: "ঢাকার সকল বাস রুট ও স্টপেজ ডিরেক্টরি", href: "/buses", icon: "🚌" },
+        { label: "ঢাকার সকল বাস রুট ও স্টপেজ ডিরেক্টরি", href: "/transit-buses", icon: "🚌" },
         { label: "বাসের লাইভ ট্র্যাকিং", href: "/transit", icon: "📍" },
       ],
       suggestions: ["মিরপুর ১০ থেকে মতিঝিল কোন বাস যায়?", "উত্তরা থেকে ফার্মগেট বাস", "ছাত্রদের হাফ পাস নিয়ম"],
@@ -238,7 +238,7 @@ export const KNOWLEDGE_INTENTS: KnowledgeIntent[] = [
     getResponse: () => ({
       answer: "কমলাপুর ও দেশের সব স্টেশনের আন্তঃনগর ট্রেনের সময়সূচী, সাপ্তাহিক ছুটির দিন, শোভন/স্নিগ্ধা/এসি সিটের ভাড়ার তালিকা এবং রেলসেবা অনলাইন টিকিট কাটার লিংক পেয়ে যাবেন।",
       links: [
-        { label: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও টিকিট", href: "/trains", icon: "🚆" },
+        { label: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও টিকিট", href: "/transit-trains", icon: "🚆" },
         { label: "অনলাইন রেল টিকিট পোর্টাল", href: "https://eticket.railway.gov.bd", isExternal: true, icon: "🎫" },
       ],
       suggestions: ["ঢাকা থেকে চট্টগ্রাম ট্রেন শিডিউল", "অনলাইনে ট্রেনের টিকিট কাটার নিয়ম", "ট্রেনের ভাড়ার তালিকা"],
@@ -256,7 +256,7 @@ export const KNOWLEDGE_INTENTS: KnowledgeIntent[] = [
     getResponse: () => ({
       answer: "সদরঘাট থেকে বরিশাল, চাঁদপুর, ভোলা, পটুয়াখালী ও বরগুনাগামী সকল বিলাসবহুল লঞ্চের ছাড়ার সময়, ডেক ও ভিআইপি কেবিনের ভাড়া তালিকা এখানে সাজানো আছে।",
       links: [
-        { label: "সদরঘাট লঞ্চ সময়সূচী ও কেবিন ভাড়া", href: "/launches", icon: "🚢" },
+        { label: "সদরঘাট লঞ্চ সময়সূচী ও কেবিন ভাড়া", href: "/transit-launches", icon: "🚢" },
       ],
       suggestions: ["ঢাকা-বরিশাল লঞ্চ কখন ছাড়ে?", "চাঁদপুর স্পেশাল লঞ্চ", "লঞ্চের সিঙ্গেল কেবিন ভাড়া"],
     }),
@@ -536,7 +536,7 @@ export const KNOWLEDGE_INTENTS: KnowledgeIntent[] = [
         { label: "🛒 আজকের কাঁচাবাজার দরদাম", href: "/bajaar", icon: "🛒" },
         { label: "🥇 স্বর্ণ ও ডলারের রেট", href: "/gold", icon: "🥇" },
         { label: "💼 সরকারি চাকরির মেগা সার্কুলার", href: "/gov-services-jobs", icon: "💼" },
-        { label: "🚇 মেট্রোরেল সময়সূচী ও ভাড়া", href: "/metro", icon: "🚇" },
+        { label: "🚇 মেট্রোরেল সময়সূচী ও ভাড়া", href: "/transit-metro", icon: "🚇" },
         { label: "🛂 ই-পাসপোর্ট ফি ও ক্যালকুলেটর", href: "/gov-services-passport", icon: "🛂" },
         { label: "🏥 জরুরি রক্ত ও হাসপাতাল", href: "/health_info", icon: "🏥" },
       ],
@@ -595,7 +595,7 @@ export function queryBondhu(rawQuery: string): BondhuResponse {
     links: [
       { label: "সরকারি ও নাগরিক সেবা পোর্টাল", href: "/gov_services", icon: "🏛️" },
       { label: "লাইভ কাঁচাবাজার দর", href: "/bajaar", icon: "🛒" },
-      { label: "ঢাকা মেট্রোরেল ও বাস রুট", href: "/metro", icon: "🚇" },
+      { label: "ঢাকা মেট্রোরেল ও বাস রুট", href: "/transit-metro", icon: "🚇" },
       { label: "জরুরি হাসপাতাল ও হেল্পলাইন", href: "/health_info", icon: "🏥" },
     ],
     suggestions: [

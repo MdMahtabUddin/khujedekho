@@ -36,14 +36,14 @@ export default function TollsPage() {
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <Link
-              href="/buses"
+              href="/transit-buses"
               className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1 font-semibold text-zinc-700 dark:text-zinc-200 hover:border-emerald-500 transition-colors"
             >
               <Bus className="h-3.5 w-3.5 text-emerald-600" />
               <span>বাস রুট ও ভাড়া</span>
             </Link>
             <Link
-              href="/trains"
+              href="/transit-trains"
               className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1 font-semibold text-zinc-700 dark:text-zinc-200 hover:border-emerald-500 transition-colors"
             >
               <Train className="h-3.5 w-3.5 text-teal-600" />
