@@ -43,14 +43,14 @@ export default function ClusterUniversitiesDirectory() {
   ];
 
   return (
-    <section className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs space-y-5">
+    <section className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm space-y-5">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-600 dark:text-violet-400">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-400">
             <GraduationCap className="h-4 w-4" />
             <span>গুচ্ছভুক্ত ও মেডিকেল প্রতিষ্ঠানসমূহের পূর্ণাঙ্গ তালিকা</span>
           </span>
-          <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-0.5">
+          <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mt-0.5">
             জিএসটি ২৪ বিশ্ববিদ্যালয়, কৃষি গুচ্ছ ৯ বিশ্ববিদ্যালয় ও ৩৭ মেডিকেল/ডেন্টাল
           </h3>
         </div>
@@ -62,7 +62,7 @@ export default function ClusterUniversitiesDirectory() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="বিশ্ববিদ্যালয়, মেডিকেল বা জেলা খুঁজুন..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-[13px] focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-600/20"
           />
         </div>
       </div>
@@ -76,17 +76,17 @@ export default function ClusterUniversitiesDirectory() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all shrink-0 cursor-pointer ${
                 active
-                  ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-xs"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  ? "bg-cyan-700 text-white shadow-sm"
+                  : "bg-zinc-100/80 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/80 dark:hover:bg-zinc-700"
               }`}
             >
               <span>{t.label}</span>
               <span
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
                   active
-                    ? "bg-white/20 text-white dark:bg-zinc-900/15 dark:text-zinc-900"
+                    ? "bg-white/20 text-white"
                     : "bg-white dark:bg-zinc-900 text-zinc-500"
                 }`}
               >
@@ -105,30 +105,30 @@ export default function ClusterUniversitiesDirectory() {
             href={inst.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/40 hover:border-violet-400 dark:hover:border-violet-600 p-4 flex flex-col justify-between gap-2.5 transition-all"
+            className="group rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-cyan-300 dark:hover:border-cyan-700 hover:shadow-md p-4 flex flex-col justify-between gap-2.5 transition-all"
           >
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300">
                   {idx + 1}. {inst.shortCode}
                 </span>
                 {inst.seatsBn && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
                     {inst.seatsBn}
                   </span>
                 )}
               </div>
-              <h4 className="text-xs sm:text-sm font-black text-zinc-900 dark:text-white group-hover:text-violet-600 transition-colors leading-snug">
+              <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors leading-snug">
                 {inst.nameBn}
               </h4>
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-zinc-500 pt-1 border-t border-zinc-200/60 dark:border-zinc-800">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3 w-3 text-rose-500" />
+                <MapPin className="h-3 w-3 text-zinc-400" />
                 <span>{inst.locationBn}</span>
               </span>
-              <span className="inline-flex items-center gap-1 font-bold text-violet-600 dark:text-violet-400">
+              <span className="inline-flex items-center gap-1 font-semibold text-cyan-700 dark:text-cyan-400">
                 <span>ওয়েবসাইট</span>
                 <ExternalLink className="h-3 w-3" />
               </span>

@@ -107,7 +107,7 @@ export default function GovServicesHubPage() {
       <KagojpotroHub />
       <div id="gov-portal" className="scroll-mt-24">
         <Suspense fallback={<div className="min-h-screen p-8 text-center text-xs text-zinc-500">লোড হচ্ছে...</div>}>
-          <GovServicesContent initialTab="passport" hideNavigator />
+          <GovServicesContent initialTab="passport" />
         </Suspense>
       </div>
     </>

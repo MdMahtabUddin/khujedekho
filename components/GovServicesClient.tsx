@@ -6,8 +6,6 @@ import { toBnDigit, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
-import { useSectionSettings } from "@/components/SectionSettingsContext";
-import type { SectionSettings } from "@/lib/sectionSettingsTypes";
 import {
   GOVT_JOB_CIRCULARS,
   getJobDeadlineCountdown,
@@ -48,7 +46,6 @@ import {
 } from "@/lib/brtaGuideData";
 import GovOfficialMonitorHub from "@/components/GovOfficialMonitorHub";
 import ClusterUniversitiesDirectory from "@/components/ClusterUniversitiesDirectory";
-import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import {
   Briefcase,
   GraduationCap,
@@ -63,7 +60,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   ArrowRight,
-  Sparkles,
   FileText,
   CreditCard,
   Building,
@@ -113,14 +109,49 @@ export const KAGOJPOTRO_MODULE_KEYS: KagojpotroModuleKey[] = [
 type StandaloneServiceKey = "jobs" | "education" | "share_market";
 type TabKey = KagojpotroModuleKey | StandaloneServiceKey;
 
-export function GovServicesContent({ initialTab, detail = false, hideNavigator = false, standalone = false }: { initialTab?: string; detail?: boolean; hideNavigator?: boolean; standalone?: boolean }) {
+// Standalone quick-tool heroes (jobs / education): each page gets its own
+// clean hero with a single accent colour, distinct from the 6 sub-brand
+// identities (emerald/red/violet/gold/sky/orange) and from each other.
+const STANDALONE_HERO: Record<
+  "jobs" | "education",
+  {
+    eyebrowBn: string;
+    titleBn: string;
+    descBn: string;
+    icon: React.ReactNode;
+    tileClass: string;
+    pillClass: string;
+    buttonClass: string;
+  }
+> = {
+  jobs: {
+    eyebrowBn: "দ্রুত টুলস · সরকারি চাকরি",
+    titleBn: "সরকারি চাকরির সার্কুলার, বিসিএস ও ব্যাংক নিয়োগ ২০২৬",
+    descBn:
+      "সকল মন্ত্রণালয়, বিসিএস (BPSC), সরকারি ব্যাংক, প্রাথমিক শিক্ষক ও টেলিটক (alljobs.teletalk.com.bd) অনলাইন চাকরির সর্বশেষ নিয়োগ বিজ্ঞপ্তি।",
+    icon: <Briefcase className="h-7 w-7" />,
+    tileClass: "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400",
+    pillClass:
+      "bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70",
+    buttonClass: "bg-indigo-600 hover:bg-indigo-500 focus-visible:ring-indigo-500",
+  },
+  education: {
+    eyebrowBn: "দ্রুত টুলস · শিক্ষা",
+    titleBn: "শিক্ষা বোর্ড ফলাফল (SSC/HSC) ও বিশ্ববিদ্যালয় ভর্তি ২০২৬",
+    descBn:
+      "এসএসসি, এইচএসসি ও সমমান পরীক্ষার ফলাফল দেখার নিয়ম, একাদশ শ্রেণি ভর্তি, ঢাবি, বুয়েট, মেডিকেল (DGME) ও জিএসটি গুচ্ছ বিশ্ববিদ্যালয় ভর্তি সার্কুলার ও সময়সূচী।",
+    icon: <GraduationCap className="h-7 w-7" />,
+    tileClass: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400",
+    pillClass:
+      "bg-cyan-50 text-cyan-800 border-cyan-200/80 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800/70",
+    buttonClass: "bg-cyan-700 hover:bg-cyan-600 focus-visible:ring-cyan-600",
+  },
+};
+
+export function GovServicesContent({ initialTab, detail = false, standalone = false }: { initialTab?: string; detail?: boolean; standalone?: boolean }) {
   const { lang } = useLanguage();
-  const { isSectionEnabled } = useSectionSettings();
   const requestedTab = (initialTab as TabKey) || "passport";
   const [activeTab, setActiveTab] = useState<TabKey>(requestedTab);
-  const [showAllServicesGrid, setShowAllServicesGrid] = useState<boolean>(false);
-  const [menuFilter, setMenuFilter] = useState<"all" | "citizen" | "stream">("all");
-  const [menuSearch, setMenuSearch] = useState("");
 
   // Sync with query param on client if present
   useEffect(() => {
@@ -810,70 +841,6 @@ ${gdApplicantName || "[আপনার নাম]"}
     hotline: "৩৩৩",
   };
 
-  const handleSelectTab = (tabId: TabKey) => {
-    const settingKey = modKeyMap[tabId];
-    if (settingKey && !isSectionEnabled(settingKey)) {
-      const mod = SERVICE_MODULES.find((m) => m.id === tabId);
-      showMaintenanceWarning(
-        mod ? mod.titleBn : "এই সরকারি সেবাটি",
-        "কারিগরি উন্নয়ন ও ডাটাবেজ সুরক্ষার কাজ চলছে। সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখ প্রকাশ করছি।"
-      );
-      return;
-    }
-    setActiveTab(tabId);
-    if ([
-      "nid",
-      "brta",
-      "passport",
-      "gd_police",
-      "land_mutation",
-      "bdris",
-      "public_demanded",
-      "dncrp",
-      "bmet",
-    ].includes(tabId)) {
-      setFeeSubTab(tabId as CitizenSubTabKey);
-    }
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.pathname = `/gov-services-${tabId}`;
-      url.searchParams.delete("tab");
-      window.history.replaceState(null, "", url.pathname + url.search);
-    }
-  };
-
-    const modKeyMap: Record<string, keyof SectionSettings> = {
-    prizebond: "govModPrizebond",
-    smart_tools: "govModSmartTools",
-    tax_bills: "govModTaxBills",
-    nid: "govModNid",
-    brta: "govModBrta",
-    passport: "govModPassport",
-    gd_police: "govModGdPolice",
-    land_mutation: "govModLandMutation",
-    bdris: "govModBdris",
-    public_demanded: "govModPublicDemanded",
-    dncrp: "govModDncrp",
-    bmet: "govModBmet",
-  };
-
-  const displayedModules = useMemo(() => {
-    let mods = SERVICE_MODULES;
-    if (menuFilter === "citizen") mods = SERVICE_MODULES.filter((m) => m.category === "citizen");
-    else if (menuFilter === "stream") mods = SERVICE_MODULES.filter((m) => m.category === "stream");
-    if (menuSearch.trim()) {
-      const q = menuSearch.trim().toLowerCase();
-      mods = mods.filter(
-        (m) =>
-          m.titleBn.toLowerCase().includes(q) ||
-          m.subtitleBn.toLowerCase().includes(q) ||
-          m.heroTitleBn.toLowerCase().includes(q) ||
-          m.badgeBn.toLowerCase().includes(q)
-      );
-    }
-    return mods;
-  }, [menuFilter, menuSearch]);
-
   const dhakaDateStr = useMemo(() => {
     try {
       const dInfo = getDhakaDayInfo();
@@ -930,313 +897,13 @@ ${gdApplicantName || "[আপনার নাম]"}
     }
   };
 
+  const standaloneHero =
+    activeTab === "jobs" || activeTab === "education" ? STANDALONE_HERO[activeTab] : null;
+
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
-      {/* ========================================================================= */}
-      {/* 1. TOP 6-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
-      {/* Hidden on the /gov_services hub (hideNavigator): the Kagojpotro hero grid above already navigates the modules there. */}
-      {/* ========================================================================= */}
-      {!detail && !hideNavigator && !standalone && (<>
-      <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-md shadow-zinc-200/40 dark:shadow-none overflow-hidden backdrop-blur-md">
-        
-        {/* Top Header Bar: Breadcrumb + Portal Identity + Live Telemetry + View All Services Toggle */}
-        <div className="p-3.5 sm:px-6 sm:py-3.5 bg-gradient-to-r from-emerald-50/80 via-teal-50/40 to-indigo-50/60 dark:from-zinc-900 dark:via-zinc-850 dark:to-zinc-900 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 text-[11px] font-black text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-zinc-700 transition-all shadow-2xs"
-            >
-              <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-              <span>{lang === "bn" ? "মূল পাতা" : "Home"}</span>
-            </Link>
-            <span className="text-zinc-300 dark:text-zinc-700">•</span>
-            <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white text-xs shadow-xs">
-                🏛️
-              </span>
-              <span className="text-xs sm:text-sm font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
-                {lang === "bn" ? "বাংলাদেশ জাতীয় সরকারি ও নাগরিক সেবা পোর্টাল" : "Bangladesh National Citizen & Govt Service Portal"}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-emerald-100/70 dark:bg-emerald-950/80 px-3 py-1 text-[11px] font-black text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              <span>১৮টি অফিশিয়াল সোর্স লাইভ</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowAllServicesGrid((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer shadow-2xs active:scale-95 ${
-                showAllServicesGrid
-                  ? "bg-emerald-600 text-white border border-emerald-500"
-                  : "bg-white dark:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-emerald-50 dark:hover:bg-zinc-700"
-              }`}
-            >
-              {showAllServicesGrid ? (
-                <>
-                  <ChevronUp className="h-3.5 w-3.5" />
-                  <span>৬টি সেবার গ্রিড লুকান</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>সকল ৬টি সেবার গ্রিড দেখুন</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* 6-SERVICE SWITCHER — UNIFORM TILE GRID (CLEAN, ALIGNED, 1-CLICK) */}
-        <div className="px-3.5 py-4 sm:px-6 sm:py-5 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60">
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
-            বিভাগ পরিবর্তন
-          </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 xl:grid-cols-4">
-            {SERVICE_MODULES.map((mod) => {
-              const Icon = mod.icon;
-              const isActive = activeTab === mod.id;
-              const isUnderMaintenance = Boolean(modKeyMap[mod.id] && !isSectionEnabled(modKeyMap[mod.id]));
-              return (
-                <button
-                  key={mod.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => {
-                    handleSelectTab(mod.id);
-                  }}
-                  className={`group flex h-full min-h-[64px] w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-900 active:scale-[0.98] sm:px-3.5 ${
-                    isUnderMaintenance
-                      ? "bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 dark:border-amber-800 shadow-sm hover:border-amber-400 hover:shadow-md hover:-translate-y-0.5"
-                      : isActive
-                      ? "bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-500/70 dark:border-emerald-500/60 shadow-md shadow-emerald-600/10 ring-1 ring-emerald-500/40"
-                      : "bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm hover:-translate-y-0.5 hover:border-emerald-400/70 dark:hover:border-emerald-600/60 hover:shadow-md"
-                  }`}
-                >
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-2xs transition-transform duration-300 group-hover:scale-105 ${
-                      isUnderMaintenance
-                        ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
-                        : isActive
-                        ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
-                        : mod.iconColor
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span
-                    className={`flex-1 text-xs leading-snug font-black sm:text-[13px] ${
-                      isUnderMaintenance
-                        ? "text-amber-900 dark:text-amber-200"
-                        : isActive
-                        ? "text-emerald-950 dark:text-emerald-50"
-                        : "text-zinc-800 dark:text-zinc-100"
-                    }`}
-                  >
-                    {mod.titleBn}
-                  </span>
-                  {isUnderMaintenance ? (
-                    <span className="shrink-0 self-start rounded-md bg-amber-500 px-1.5 py-0.5 text-[9px] font-black text-zinc-950">আপগ্রেড</span>
-                  ) : isActive ? (
-                    <span className="h-2 w-2 shrink-0 self-start mt-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* OPTIONAL EXPANDABLE FULL 6-SERVICE GRID (ONLY WHEN EXPLICITLY TOGGLED) */}
-        {showAllServicesGrid && (
-          <div className="p-3.5 sm:p-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
-            {/* Controls Bar: Category Segmented Switcher + Instant Search */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800/90 p-1.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-700/80 self-start md:self-auto overflow-x-auto max-w-full">
-                <button
-                  type="button"
-                  onClick={() => setMenuFilter("all")}
-                  className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
-                    menuFilter === "all"
-                      ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
-                  }`}
-                >
-                  <span>সব সেবা</span>
-                  <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                    {toBnDigit(6)}
-                  </span>
-                </button>
-                
-                <button
-                  type="button"
-                  onClick={() => setMenuFilter("citizen")}
-                  className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
-                    menuFilter === "citizen"
-                      ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs font-black ring-1 ring-zinc-300 dark:ring-zinc-600"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 font-bold"
-                  }`}
-                >
-                  <span className="h-2 w-2 rounded-full bg-indigo-500" />
-                  <span>৬টি নাগরিক ই-সেবা</span>
-                  <span className="px-1.5 py-0.2 rounded-md bg-zinc-200/80 dark:bg-zinc-600 text-[10px] font-black">
-                    {toBnDigit(6)}
-                  </span>
-                </button>
-              </div>
-
-              {/* Instant Filter Search Bar */}
-              <div className="relative w-full md:w-72 lg:w-80">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-                <input
-                  type="text"
-                  value={menuSearch}
-                  onChange={(e) => setMenuSearch(e.target.value)}
-                  placeholder="সেবা খুঁজুন (পাসপোর্ট, এনআইডি, চাকরি...)"
-                  className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400"
-                />
-                {menuSearch && (
-                  <button
-                    type="button"
-                    onClick={() => setMenuSearch("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 text-xs font-bold"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* 6-Service Grid */}
-            {displayedModules.length === 0 ? (
-              <div className="text-center py-8 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700">
-                <p className="text-sm font-bold text-zinc-600 dark:text-zinc-400">
-                  "{menuSearch}" দিয়ে কোনো সরকারি সেবা খুঁজে পাওয়া যায়নি।
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setMenuSearch("")}
-                  className="mt-2 text-xs font-black text-emerald-600 dark:text-emerald-400 hover:underline"
-                >
-                  সব সেবা পুনরায় দেখুন
-                </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
-                {displayedModules.map((mod) => {
-                  const Icon = mod.icon;
-                  const isActive = activeTab === mod.id;
-                  const isUnderMaintenance = Boolean(modKeyMap[mod.id] && !isSectionEnabled(modKeyMap[mod.id]));
-                  return (
-                    <button
-                      key={mod.id}
-                      type="button"
-                      onClick={() => {
-                        handleSelectTab(mod.id);
-                        if (!isUnderMaintenance) setShowAllServicesGrid(false);
-                      }}
-                      className={`group relative flex flex-col justify-between text-left rounded-2xl p-4 transition-all duration-200 cursor-pointer active:scale-98 overflow-hidden ${
-                        isUnderMaintenance
-                          ? "bg-amber-50/50 dark:bg-amber-950/20 border border-amber-300/80 dark:border-amber-800/60 hover:border-amber-400"
-                          : isActive
-                          ? "bg-gradient-to-br from-emerald-50 via-teal-50/40 to-white dark:from-emerald-950/60 dark:via-zinc-850 dark:to-zinc-900 border-2 border-emerald-600 dark:border-emerald-400 shadow-lg shadow-emerald-600/10 ring-2 ring-emerald-500/20 scale-[1.01]"
-                          : "bg-white dark:bg-zinc-850/90 hover:bg-zinc-50/90 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/50 hover:shadow-md hover:-translate-y-0.5"
-                      }`}
-                    >
-                      {isActive && (
-                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600" />
-                      )}
-
-                      <div className="flex items-start justify-between gap-2 w-full mb-3">
-                        <div
-                          className={`flex h-11 w-11 items-center justify-center rounded-2xl shrink-0 transition-transform duration-200 group-hover:scale-105 ${
-                            isUnderMaintenance
-                              ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
-                              : isActive
-                              ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
-                              : `${mod.iconColor} shadow-2xs`
-                          }`}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </div>
-
-                        <div className="flex flex-col items-end gap-1">
-                          {isUnderMaintenance ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-400/60 text-[10px] font-black shadow-xs">
-                              <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
-                              <span>আপগ্রেড চলছে</span>
-                            </span>
-                          ) : isActive ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow-xs">
-                              <CheckCircle2 className="h-3 w-3" />
-                              <span>সক্রিয় সেবা</span>
-                            </span>
-                          ) : (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/70 dark:border-zinc-700">
-                              {mod.badgeBn}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="space-y-1 mb-3">
-                        <h3
-                          className={`font-black text-sm sm:text-[15px] leading-snug tracking-tight transition-colors line-clamp-1 ${
-                            isUnderMaintenance
-                              ? "text-zinc-900 dark:text-zinc-100"
-                              : isActive
-                              ? "text-emerald-950 dark:text-emerald-300 font-black"
-                              : "text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
-                          }`}
-                        >
-                          {mod.titleBn}
-                        </h3>
-                        <p
-                          className={`text-xs leading-relaxed line-clamp-2 ${
-                            isActive
-                              ? "text-zinc-700 dark:text-zinc-300 font-medium"
-                              : "text-zinc-500 dark:text-zinc-400"
-                          }`}
-                        >
-                          {mod.subtitleBn}
-                        </p>
-                      </div>
-
-                      <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] w-full">
-                        <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">
-                          {isUnderMaintenance
-                            ? "🛠️ রক্ষণাবেক্ষণ নোটিশ"
-                            : mod.category === "stream"
-                            ? "🔴 লাইভ স্ট্রিম"
-                            : "🏛️ নাগরিক ই-সেবা"}
-                        </span>
-
-                        <span
-                          className={`inline-flex items-center gap-1 font-black transition-all ${
-                            isUnderMaintenance
-                              ? "text-amber-600 dark:text-amber-400"
-                              : isActive
-                              ? "text-emerald-600 dark:text-emerald-400 font-black"
-                              : "text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-1"
-                          }`}
-                        >
-                          <span>{isUnderMaintenance ? "নোটিশ দেখুন" : isActive ? "চলমান" : "প্রবেশ করুন"}</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-      </>)}
+      {/* Navigator card (portal header + category switcher) removed per owner request —
+          no page renders it; detail/standalone pages use the slim back bar below. */}
 
       {/* DETAIL MODE: slim back bar — Kagojpotro modules return to the hub;
           standalone pages (jobs/education/share market) return home and carry
@@ -1253,6 +920,80 @@ ${gdApplicantName || "[আপনার নাম]"}
         </div>
       )}
 
+      {/* Standalone quick-tool hero (jobs / education): clean white card,
+          single accent, stat row from the existing section metrics. */}
+      {standaloneHero && (
+        <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
+          <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04]">
+            <div className="flex flex-col sm:flex-row gap-5">
+              <div
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${standaloneHero.tileClass}`}
+              >
+                {standaloneHero.icon}
+              </div>
+              <div className="min-w-0 flex-1 space-y-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold ${standaloneHero.pillClass}`}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                    <span>{standaloneHero.eyebrowBn}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                    <Clock className="h-3.5 w-3.5 text-zinc-400" />
+                    <span>ঢাকা • {dhakaDateStr}</span>
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-[28px] font-bold text-zinc-900 dark:text-white tracking-tight leading-snug">
+                  {standaloneHero.titleBn}
+                </h1>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
+                  {standaloneHero.descBn}
+                </p>
+                <div className="pt-1 flex items-center gap-2.5 flex-wrap">
+                  {portalInfo.portalUrl && (
+                    <a
+                      href={portalInfo.portalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[13px] font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900 ${standaloneHero.buttonClass}`}
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      <span>{portalInfo.portalName}</span>
+                    </a>
+                  )}
+                  {portalInfo.hotline && (
+                    <a
+                      href={`tel:${portalInfo.hotline.replace(/[^0-9]/g, "")}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-[13px] font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-zinc-400" />
+                      <span>হেল্পলাইন {portalInfo.hotline}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+            <div className="mt-7 pt-6 border-t border-zinc-100 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {getSectionMetrics(activeTab).map((m, idx) => (
+                <div key={idx}>
+                  <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 block">
+                    {m.label}
+                  </span>
+                  <p className="text-base sm:text-lg font-bold mt-1 text-zinc-900 dark:text-white">
+                    {m.value}
+                  </p>
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 block mt-0.5">
+                    {m.sub}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {!standaloneHero && (<>
       {/* ========================================================================= */}
       {/* 2. CLEAN INTERNATIONAL EDITORIAL SERVICE HERO HEADER                      */}
       {/* ========================================================================= */}
@@ -1335,6 +1076,7 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
         </div>
       </section>
+      </>)}
 
       {/* TAB CONTENT 1: MODERN INTERNATIONAL STANDARD UNIFIED LIVE STREAM (JOB CIRCULARS, EXAM DATES, ADMIT CARDS, RESULTS & NOTICES) */}
       {activeTab === "jobs" && (
@@ -1347,19 +1089,19 @@ ${gdApplicantName || "[আপনার নাম]"}
       {activeTab === "education" && (
         <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
           {/* Sub-tab Navigation (Ordered: 1. Public Varsity Admission, 2. SSC & HSC, 3. Notice Board) */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-[1.75rem] border border-zinc-200/90 dark:border-zinc-800 shadow-sm">
             <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 lg:pb-0">
               {/* 1. Public University Admission First */}
               <button
                 type="button"
                 onClick={() => setEduSubTab("university")}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer  shrink-0 ${
                   eduSubTab === "university"
-                    ? "bg-violet-600 text-white shadow-md shadow-violet-600/25 scale-[1.02]"
+                    ? "bg-cyan-700 text-white shadow-md shadow-sm "
                     : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
-                <span>🏛️</span>
+                
                 <span>পাবলিক বিশ্ববিদ্যালয় ভর্তি ২০২৬-২৭</span>
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
@@ -1376,13 +1118,13 @@ ${gdApplicantName || "[আপনার নাম]"}
               <button
                 type="button"
                 onClick={() => setEduSubTab("board")}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer  shrink-0 ${
                   eduSubTab === "board"
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-600/25 scale-[1.02]"
+                    ? "bg-cyan-700 text-white shadow-md shadow-sm "
                     : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
-                <span>🎓</span>
+                
                 <span>এসএসসি ও এইচএসসি ফলাফল ও মার্কশিট</span>
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
@@ -1399,20 +1141,20 @@ ${gdApplicantName || "[আপনার নাম]"}
               <button
                 type="button"
                 onClick={() => setEduSubTab("live_notices")}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 shrink-0 ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer  shrink-0 ${
                   eduSubTab === "live_notices"
-                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25 scale-[1.02]"
+                    ? "bg-cyan-700 text-white shadow-md shadow-sm "
                     : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-750 border border-zinc-200/60 dark:border-zinc-700/60"
                 }`}
               >
-                <Radio className="h-3.5 w-3.5 animate-pulse text-amber-300" />
+                <Radio className="h-3.5 w-3.5  text-amber-300" />
                 <span>বোর্ড ও মন্ত্রণালয় নোটিশ বোর্ড</span>
                 {liveEduNotices.length > 0 && (
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
                       eduSubTab === "live_notices"
                         ? "bg-white/20 text-white"
-                        : "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
+                        : "bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300"
                     }`}
                   >
                     {toBnDigit(liveEduNotices.length)}
@@ -1430,7 +1172,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     value={univSearchQuery}
                     onChange={(e) => setUnivSearchQuery(e.target.value)}
                     placeholder="বিশ্ববিদ্যালয় বা গুচ্ছ খুঁজুন..."
-                    className="w-full pl-9 pr-3 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full pl-9 pr-4 py-2.5 rounded-full text-[13px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-cyan-600/30 focus:border-cyan-600"
                   />
                 </div>
                 <button
@@ -1440,7 +1182,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   title="ভর্তি নোটিশ রিফ্রেশ করুন"
                   className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 transition-colors cursor-pointer shrink-0"
                 >
-                  <RefreshCw className={`h-3.5 w-3.5 ${isFetchingEduNotices ? "animate-spin text-violet-600" : ""}`} />
+                  <RefreshCw className={`h-3.5 w-3.5 ${isFetchingEduNotices ? "animate-spin text-cyan-700" : ""}`} />
                 </button>
               </div>
             )}
@@ -1454,7 +1196,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     value={eduNoticeSearchQuery}
                     onChange={(e) => setEduNoticeSearchQuery(e.target.value)}
                     placeholder="নোটিশ খুঁজুন..."
-                    className="w-full pl-9 pr-3 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full pl-9 pr-4 py-2.5 rounded-full text-[13px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-cyan-600/30 focus:border-cyan-600"
                   />
                 </div>
                 <button
@@ -1464,7 +1206,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   title="রিফ্রেশ করুন"
                   className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 transition-colors cursor-pointer shrink-0"
                 >
-                  <RefreshCw className={`h-3.5 w-3.5 ${isFetchingEduNotices ? "animate-spin text-emerald-600" : ""}`} />
+                  <RefreshCw className={`h-3.5 w-3.5 ${isFetchingEduNotices ? "animate-spin text-cyan-700" : ""}`} />
                 </button>
               </div>
             )}
@@ -1476,15 +1218,15 @@ ${gdApplicantName || "[আপনার নাম]"}
           {eduSubTab === "university" && (
             <div className="space-y-6">
               {/* Trust & Verified Schedule Notice */}
-              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-violet-50/90 via-indigo-50/50 to-blue-50/90 dark:from-violet-950/40 dark:via-zinc-900 dark:to-blue-950/40 border border-violet-200/90 dark:border-violet-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
+              <div className="p-4 sm:p-5 rounded-[1.75rem] bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-violet-600/30">
+                  <div className="h-11 w-11 rounded-2xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400 flex items-center justify-center shrink-0">
                     <GraduationCap className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="font-black text-sm text-violet-950 dark:text-violet-100 flex items-center gap-2">
+                    <span className="font-bold text-sm text-cyan-950 dark:text-cyan-100 flex items-center gap-2">
                       <span>পাবলিক বিশ্ববিদ্যালয় ও মেডিক্যাল স্নাতক ভর্তি ২০২৬-২০২৭:</span>
-                      <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+                      <span className="flex h-2 w-2 rounded-full bg-cyan-500 " />
                     </span>
                     <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
                       সকল বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট, কেন্দ্রীয় ভর্তি সেল ও অ্যাকাডেমিক কাউন্সিলের অনুমোদিত সময়সূচি অনুসারে লাইভ ভেরিফাইড।
@@ -1492,7 +1234,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-3 py-1.5 rounded-xl bg-violet-600 text-white font-black text-[11px] shadow-xs">
+                  <span className="px-3 py-1.5 rounded-xl bg-cyan-700 text-white font-bold text-[11px] shadow-xs">
                     সেশন: ২০২৬-২৭ (আসন্ন ভর্তি)
                   </span>
                 </div>
@@ -1500,14 +1242,14 @@ ${gdApplicantName || "[আপনার নাম]"}
 
               {/* Real-Time Live Admission Notices & Circular Feed */}
               {liveAdmissionNotices.length > 0 && (
-                <div className="rounded-3xl border border-violet-200/80 dark:border-violet-900/60 bg-gradient-to-r from-violet-50/80 via-white to-blue-50/80 dark:from-zinc-900 dark:via-violet-950/20 dark:to-zinc-900 p-4 sm:p-5 shadow-xs space-y-3">
+                <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-xs space-y-3">
                   <div className="flex items-center justify-between gap-3 flex-wrap">
                     <div className="flex items-center gap-2">
                       <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-500 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-violet-600" />
+                        <span className=" absolute inline-flex h-full w-full rounded-full bg-cyan-500 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-700" />
                       </span>
-                      <span className="text-xs font-black text-violet-950 dark:text-violet-100">
+                      <span className="text-xs font-bold text-cyan-950 dark:text-cyan-100">
                         লাইভ বিশ্ববিদ্যালয় ভর্তি সার্কুলার ও অফিসিয়াল প্রেস নোটিশ
                       </span>
                       {eduNoticesLastSync && (
@@ -1520,7 +1262,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                       type="button"
                       onClick={fetchEduNotices}
                       disabled={isFetchingEduNotices}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-[11px] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-700 hover:bg-cyan-600 text-white font-semibold text-[11px] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                     >
                       <RefreshCw className={`h-3 w-3 ${isFetchingEduNotices ? "animate-spin" : ""}`} />
                       <span>{isFetchingEduNotices ? "সিঙ্ক হচ্ছে..." : "নোটিশ রিফ্রেশ"}</span>
@@ -1534,22 +1276,22 @@ ${gdApplicantName || "[আপনার নাম]"}
                         href={notice.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-start justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-zinc-850 hover:bg-violet-50/60 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800 hover:border-violet-400 transition-all group"
+                        className="flex items-start justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-zinc-850 hover:bg-cyan-50/60 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800 hover:border-cyan-500 transition-all group"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300">
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300">
                               {notice.sourceNameBn}
                             </span>
                             <span className="text-[10px] text-zinc-400 font-mono">
-                              📅 {notice.publishDateBn}
+                              {notice.publishDateBn}
                             </span>
                           </div>
-                          <p className="text-xs font-black text-zinc-900 dark:text-zinc-100 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors line-clamp-1">
+                          <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-700 dark:group-hover:text-cyan-500 transition-colors line-clamp-1">
                             {notice.titleBn}
                           </p>
                         </div>
-                        <ExternalLink className="h-4 w-4 text-zinc-400 group-hover:text-violet-600 shrink-0 mt-1" />
+                        <ExternalLink className="h-4 w-4 text-zinc-400 group-hover:text-cyan-700 shrink-0 mt-1" />
                       </a>
                     ))}
                   </div>
@@ -1561,28 +1303,26 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {filteredUniversities.map((uni) => (
                   <div
                     key={uni.id}
-                    className="group rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm hover:border-violet-500 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
+                    className="group rounded-[1.75rem] border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm hover:border-cyan-500 hover:shadow-md transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
                   >
-                    {/* Top Accent Ribbon */}
-                    <div className="h-1.5 w-full bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 absolute top-0 left-0 right-0" />
 
                     <div className="space-y-3 pt-1">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] font-black uppercase tracking-wider text-violet-700 bg-violet-50 dark:bg-violet-950/80 px-2.5 py-1 rounded-full border border-violet-200 dark:border-violet-800">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-cyan-800 bg-cyan-50 dark:bg-cyan-950/80 px-2.5 py-1 rounded-full border border-cyan-200 dark:border-cyan-800">
                             {uni.clusterTypeBn}
                           </span>
-                          <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
+                          <span className="text-[11px] font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 px-2 py-0.5 rounded-full border border-cyan-200 dark:border-cyan-800">
                             {uni.sessionBn || "২০২৬-২৭ সেশন"}
                           </span>
                         </div>
-                        <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-md border border-emerald-200/60 shrink-0">
+                        <span className="text-[11px] font-semibold text-cyan-800 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 px-2.5 py-0.5 rounded-md border border-cyan-200/60 shrink-0">
                           {uni.statusBadgeBn}
                         </span>
                       </div>
 
                       <div>
-                        <h4 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white leading-tight group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                        <h4 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white leading-tight group-hover:text-cyan-700 dark:group-hover:text-cyan-500 transition-colors">
                           {uni.universityNameBn}
                         </h4>
                         <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-bold">
@@ -1592,30 +1332,30 @@ ${gdApplicantName || "[আপনার নাম]"}
 
                       <div className="space-y-2 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl border border-zinc-200/60 dark:border-zinc-800">
                         <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">📅 আবেদনের শেষ তারিখ:</span>
-                          <span className="font-black text-rose-600 dark:text-rose-400">{uni.applicationDeadlineBn}</span>
+                          <span className="text-zinc-500">আবেদনের শেষ তারিখ:</span>
+                          <span className="font-bold text-rose-600 dark:text-rose-400">{uni.applicationDeadlineBn}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">⏰ পরীক্ষার সময়সূচি:</span>
+                          <span className="text-zinc-500">পরীক্ষার সময়সূচি:</span>
                           <span className="font-bold text-zinc-800 dark:text-zinc-200">{uni.examDateBn}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">🎯 ন্যূনতম জিপিএ:</span>
+                          <span className="text-zinc-500">ন্যূনতম জিপিএ:</span>
                           <span className="font-bold text-zinc-800 dark:text-zinc-200">{uni.minGpaBn}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">👥 মোট আসন সংখ্যা:</span>
-                          <span className="font-mono font-black text-emerald-600 dark:text-emerald-400">{uni.seatCountBn}</span>
+                          <span className="text-zinc-500">মোট আসন সংখ্যা:</span>
+                          <span className="font-mono font-bold text-cyan-700 dark:text-cyan-400">{uni.seatCountBn}</span>
                         </div>
                       </div>
 
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed bg-violet-50/50 dark:bg-zinc-850 p-2.5 rounded-xl border border-violet-100 dark:border-zinc-800">
-                        💡 {uni.notesBn}
+                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed bg-cyan-50/50 dark:bg-zinc-850 p-2.5 rounded-xl border border-cyan-100 dark:border-zinc-800">
+                        {uni.notesBn}
                       </p>
 
                       {uni.sourceVerificationBn && (
                         <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 pt-1">
-                          <CheckCircle2 className="h-3 w-3 text-violet-500 shrink-0" />
+                          <CheckCircle2 className="h-3 w-3 text-cyan-500 shrink-0" />
                           <span className="truncate">{uni.sourceVerificationBn}</span>
                         </div>
                       )}
@@ -1625,7 +1365,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                       href={uni.applyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-black py-2.5 px-4 text-xs transition-all shadow-md shadow-violet-600/25 active:scale-95"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-cyan-700 hover:bg-cyan-500 text-white font-bold py-2.5 px-4 text-xs transition-all shadow-md shadow-sm "
                     >
                       <span>অনলাইন ভর্তি পোর্টালে যান</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -1645,13 +1385,13 @@ ${gdApplicantName || "[আপনার নাম]"}
           {eduSubTab === "board" && (
             <div className="space-y-6">
               {/* Trust & Verified Board Results Header */}
-              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-blue-50/90 dark:from-blue-950/40 dark:via-zinc-900 dark:to-blue-950/40 border border-blue-200/90 dark:border-blue-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
+              <div className="p-4 sm:p-5 rounded-[1.75rem] bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/30">
+                  <div className="h-11 w-11 rounded-2xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400 flex items-center justify-center shrink-0">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="font-black text-sm text-blue-950 dark:text-blue-100 flex items-center gap-1.5">
+                    <span className="font-bold text-sm text-cyan-950 dark:text-cyan-100 flex items-center gap-1.5">
                       <span>৯টি সাধারণ, মাদ্রাসা ও কারিগরি শিক্ষা বোর্ড ভেরিফাইড পোর্টাল:</span>
                     </span>
                     <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
@@ -1660,22 +1400,22 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black text-[11px] shadow-xs">
-                    ✓ শিক্ষা বোর্ডের অফিশিয়াল পোর্টাল
+                  <span className="px-3 py-1.5 rounded-xl bg-cyan-700 text-white font-bold text-[11px] shadow-xs">
+                    শিক্ষা বোর্ডের অফিশিয়াল পোর্টাল
                   </span>
                 </div>
               </div>
 
               {/* Real-Time Live SSC & HSC Exam Routine & Board Notice Board (Same style as Public Varsity) */}
               {liveSscHscNotices.length > 0 && (
-                <div className="rounded-3xl border border-blue-200/80 dark:border-blue-900/60 bg-gradient-to-r from-blue-50/80 via-white to-indigo-50/80 dark:from-zinc-900 dark:via-blue-950/20 dark:to-zinc-900 p-4 sm:p-5 shadow-xs space-y-3">
+                <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-xs space-y-3">
                   <div className="flex items-center justify-between gap-3 flex-wrap">
                     <div className="flex items-center gap-2">
                       <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-600" />
+                        <span className=" absolute inline-flex h-full w-full rounded-full bg-cyan-500 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-700" />
                       </span>
-                      <span className="text-xs font-black text-blue-950 dark:text-blue-100">
+                      <span className="text-xs font-bold text-cyan-950 dark:text-cyan-100">
                         লাইভ এসএসসি ও এইচএসসি পরীক্ষার রুটিন, ফলাফল ও বোর্ড নোটিশ
                       </span>
                       {eduNoticesLastSync && (
@@ -1688,7 +1428,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                       type="button"
                       onClick={fetchEduNotices}
                       disabled={isFetchingEduNotices}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-700 hover:bg-cyan-600 text-white font-semibold text-[11px] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                     >
                       <RefreshCw className={`h-3 w-3 ${isFetchingEduNotices ? "animate-spin" : ""}`} />
                       <span>{isFetchingEduNotices ? "সিঙ্ক হচ্ছে..." : "নোটিশ রিফ্রেশ"}</span>
@@ -1702,22 +1442,22 @@ ${gdApplicantName || "[আপনার নাম]"}
                         href={notice.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-start justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-zinc-850 hover:bg-blue-50/60 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800 hover:border-blue-400 transition-all group"
+                        className="flex items-start justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-zinc-850 hover:bg-cyan-50/60 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800 hover:border-cyan-500 transition-all group"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300">
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300">
                               {notice.sourceNameBn}
                             </span>
                             <span className="text-[10px] text-zinc-400 font-mono">
-                              📅 {notice.publishDateBn}
+                              {notice.publishDateBn}
                             </span>
                           </div>
-                          <p className="text-xs font-black text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                          <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-700 dark:group-hover:text-cyan-500 transition-colors line-clamp-1">
                             {notice.titleBn}
                           </p>
                         </div>
-                        <ExternalLink className="h-4 w-4 text-zinc-400 group-hover:text-blue-600 shrink-0 mt-1" />
+                        <ExternalLink className="h-4 w-4 text-zinc-400 group-hover:text-cyan-700 shrink-0 mt-1" />
                       </a>
                     ))}
                   </div>
@@ -1728,22 +1468,13 @@ ${gdApplicantName || "[আপনার নাম]"}
                 {liveEduUpdates.map((edu) => (
                   <div
                     key={edu.id}
-                    className={`group rounded-3xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl hover:-translate-y-1 ${
+                    className={`group rounded-[1.75rem] border transition-all duration-300 relative overflow-hidden flex flex-col justify-between bg-white dark:bg-zinc-900 shadow-sm hover:shadow-md ${
                       edu.isResultToday
-                        ? "border-emerald-500/80 ring-2 ring-emerald-500/20 dark:border-emerald-500"
-                        : "border-zinc-200/90 dark:border-zinc-800 hover:border-blue-400 dark:hover:border-blue-600"
+                        ? "border-cyan-500/80 ring-2 ring-cyan-500/20 dark:border-cyan-500"
+                        : "border-zinc-200/90 dark:border-zinc-800 hover:border-cyan-500 dark:hover:border-cyan-700"
                     }`}
                   >
                     {/* Accent Top Ribbon */}
-                    <div
-                      className={`h-1.5 w-full bg-gradient-to-r ${
-                        edu.liveStatusType === "result_out"
-                          ? "from-emerald-500 via-teal-500 to-emerald-600"
-                          : edu.liveStatusType === "re_scrutiny"
-                          ? "from-amber-500 via-orange-500 to-amber-600"
-                          : "from-blue-600 via-indigo-600 to-blue-700"
-                      }`}
-                    />
 
                     <div className="p-5 sm:p-6 space-y-5">
                       {/* Header */}
@@ -1751,19 +1482,19 @@ ${gdApplicantName || "[আপনার নাম]"}
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span
-                              className={`rounded-full px-3 py-1 text-xs font-black shadow-2xs flex items-center gap-1.5 ${
+                              className={`rounded-full px-3 py-1 text-xs font-bold shadow-2xs flex items-center gap-1.5 ${
                                 edu.liveStatusType === "result_out"
-                                  ? "bg-emerald-600 text-white"
+                                  ? "bg-cyan-700 text-white"
                                   : edu.liveStatusType === "re_scrutiny"
-                                  ? "bg-amber-500 text-zinc-950 font-black"
-                                  : "bg-blue-100 text-blue-950 dark:bg-blue-950 dark:text-blue-300"
+                                  ? "bg-amber-500 text-zinc-950 font-bold"
+                                  : "bg-cyan-100 text-cyan-950 dark:bg-cyan-950 dark:text-cyan-300"
                               }`}
                             >
-                              <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-white " />
                               <span>{edu.liveStatusBadgeBn}</span>
                             </span>
                             {eduNow && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 px-2.5 py-0.5 text-[10px] font-black text-rose-700 dark:text-rose-300 animate-pulse">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300 ">
                                 <span className="h-1.5 w-1.5 rounded-full bg-rose-600" />
                                 <span>লাইভ</span>
                               </span>
@@ -1775,11 +1506,11 @@ ${gdApplicantName || "[আপনার নাম]"}
                           </span>
                         </div>
 
-                        <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 leading-snug mt-3">
+                        <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-50 leading-snug mt-3">
                           {edu.titleBn}
                         </h3>
                         <span className="text-xs text-zinc-500 dark:text-zinc-400 block mt-1 font-medium">
-                          🏛️ ঢাকা শিক্ষা বোর্ড ও জাতীয় শিক্ষা নিয়ন্ত্রণ কেন্দ্র
+                          ঢাকা শিক্ষা বোর্ড ও জাতীয় শিক্ষা নিয়ন্ত্রণ কেন্দ্র
                         </span>
                       </div>
 
@@ -1789,36 +1520,36 @@ ${gdApplicantName || "[আপনার নাম]"}
                           <div className="space-y-2.5">
                             <div className="grid grid-cols-3 gap-2 sm:gap-3">
                               {/* Stat 1: Pass Rate */}
-                              <div className="rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50/40 to-white dark:from-emerald-950/40 dark:via-zinc-850 dark:to-zinc-900 border border-emerald-200/90 dark:border-emerald-800/60 p-3 sm:p-3.5 text-center shadow-xs flex flex-col justify-between">
-                                <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                              <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3 sm:p-3.5 text-center shadow-xs flex flex-col justify-between">
+                                <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-cyan-800 dark:text-cyan-300">
                                   <TrendingUp className="h-3 w-3" />
                                   <span>পাসের হার</span>
                                 </div>
-                                <p className="text-lg sm:text-2xl font-black text-emerald-950 dark:text-emerald-100 font-mono tracking-tight my-0.5">
+                                <p className="text-lg sm:text-2xl font-bold text-cyan-950 dark:text-cyan-100 font-mono tracking-tight my-0.5">
                                   {edu.resultStats.passRateBn}
                                 </p>
                                 <span className="text-[10px] text-zinc-500 font-medium">১১টি শিক্ষা বোর্ড</span>
                               </div>
 
                               {/* Stat 2: GPA-5 */}
-                              <div className="rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/40 to-white dark:from-amber-950/40 dark:via-zinc-850 dark:to-zinc-900 border border-amber-200/90 dark:border-amber-800/60 p-3 sm:p-3.5 text-center shadow-xs flex flex-col justify-between">
+                              <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3 sm:p-3.5 text-center shadow-xs flex flex-col justify-between">
                                 <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">
                                   <Award className="h-3 w-3" />
                                   <span>জিপিএ-৫ অর্জন</span>
                                 </div>
-                                <p className="text-lg sm:text-2xl font-black text-amber-950 dark:text-amber-100 font-mono tracking-tight my-0.5">
+                                <p className="text-lg sm:text-2xl font-bold text-amber-950 dark:text-amber-100 font-mono tracking-tight my-0.5">
                                   {edu.resultStats.gpa5Bn}
                                 </p>
                                 <span className="text-[10px] text-zinc-500 font-medium">মেধাবী শিক্ষার্থী</span>
                               </div>
 
                               {/* Stat 3: Total Passed */}
-                              <div className="rounded-2xl bg-gradient-to-br from-blue-50 via-indigo-50/40 to-white dark:from-blue-950/40 dark:via-zinc-850 dark:to-zinc-900 border border-blue-200/90 dark:border-blue-800/60 p-3 sm:p-3.5 text-center shadow-xs flex flex-col justify-between">
-                                <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-blue-700 dark:text-blue-300">
+                              <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-3 sm:p-3.5 text-center shadow-xs flex flex-col justify-between">
+                                <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-cyan-800 dark:text-cyan-300">
                                   <Users className="h-3 w-3" />
                                   <span>মোট উত্তীর্ণ</span>
                                 </div>
-                                <p className="text-lg sm:text-2xl font-black text-blue-950 dark:text-blue-100 font-mono tracking-tight my-0.5">
+                                <p className="text-lg sm:text-2xl font-bold text-cyan-950 dark:text-cyan-100 font-mono tracking-tight my-0.5">
                                   {edu.resultStats.totalPassedBn}
                                 </p>
                                 <span className="text-[10px] text-zinc-500 font-medium">সারা দেশে পাস</span>
@@ -1828,7 +1559,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                             {edu.resultStats.generalBoardPassRateBn && (
                               <div className="px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-between text-[11px] text-zinc-600 dark:text-zinc-300">
                                 <span>৯টি সাধারণ শিক্ষা বোর্ডে পাসের হার:</span>
-                                <strong className="text-emerald-700 dark:text-emerald-400 font-mono font-black">
+                                <strong className="text-cyan-800 dark:text-cyan-400 font-mono font-bold">
                                   {edu.resultStats.generalBoardPassRateBn}
                                 </strong>
                               </div>
@@ -1838,7 +1569,7 @@ ${gdApplicantName || "[আপনার নাম]"}
 
                       {/* Timeline progression */}
                       <div className="space-y-3">
-                        <h4 className="text-[11px] font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+                        <h4 className="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
                           পরীক্ষা ও ফলাফলের ধাপসমূহ:
                         </h4>
                         <div className="space-y-2">
@@ -1849,18 +1580,18 @@ ${gdApplicantName || "[আপনার নাম]"}
                                 item.isActive
                                   ? "bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 shadow-2xs"
                                   : item.isCompleted
-                                  ? "bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60"
+                                  ? "bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200/80 dark:border-cyan-800/60"
                                   : "bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-800"
                               }`}
                             >
                               <div className="mt-0.5">
                                 {item.isActive ? (
                                   <span className="relative flex h-4 w-4 items-center justify-center">
-                                    <span className="absolute inline-flex h-3 w-3 rounded-full bg-amber-400 opacity-60 animate-ping" />
+                                    <span className="absolute inline-flex h-3 w-3 rounded-full bg-amber-400 opacity-60 " />
                                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" />
                                   </span>
                                 ) : item.isCompleted ? (
-                                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                                  <CheckCircle2 className="h-4 w-4 text-cyan-700 dark:text-cyan-400" />
                                 ) : (
                                   <Clock className="h-4 w-4 text-zinc-400" />
                                 )}
@@ -1869,15 +1600,15 @@ ${gdApplicantName || "[আপনার নাম]"}
                                 <span
                                   className={`font-bold ${
                                     item.isActive
-                                      ? "text-amber-950 dark:text-amber-200 font-black"
+                                      ? "text-amber-950 dark:text-amber-200 font-bold"
                                       : item.isCompleted
-                                      ? "text-emerald-950 dark:text-emerald-200"
+                                      ? "text-cyan-950 dark:text-cyan-200"
                                       : "text-zinc-700 dark:text-zinc-300"
                                   }`}
                                 >
                                   {item.eventBn}
                                   {item.isActive && (
-                                    <span className="ml-1.5 text-[10px] font-black text-amber-700 dark:text-amber-300">
+                                    <span className="ml-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                                       (এখন চলছে)
                                     </span>
                                   )}
@@ -1890,21 +1621,21 @@ ${gdApplicantName || "[আপনার নাম]"}
                       </div>
 
                       {/* SMS Result Checking Rule */}
-                      <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50/40 to-amber-50 dark:from-amber-950/30 dark:via-zinc-850 dark:to-amber-950/30 border border-amber-200/90 dark:border-amber-800/70 space-y-2.5 shadow-2xs">
+                      <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 space-y-2.5 shadow-2xs">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-black text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
                             <Phone className="h-3.5 w-3.5 text-amber-600" />
                             <span>এসএমএসে ফল ও খাতা পুনর্নিরীক্ষণ ফরম্যাট:</span>
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopy(edu.id, edu.smsRuleBn)}
-                            className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-zinc-950 font-black text-[11px] transition-colors cursor-pointer shadow-2xs"
+                            className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-[11px] transition-colors cursor-pointer shadow-2xs"
                           >
-                            {copiedId === edu.id ? "✓ কপি হয়েছে!" : "কপি করুন"}
+                            {copiedId === edu.id ? "কপি হয়েছে!" : "কপি করুন"}
                           </button>
                         </div>
-                        <p className="font-mono text-xs font-black text-zinc-900 dark:text-zinc-100 bg-white/90 dark:bg-zinc-900/90 p-2.5 rounded-xl border border-amber-200/60 dark:border-amber-900/60">
+                        <p className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 bg-white/90 dark:bg-zinc-900/90 p-2.5 rounded-xl border border-amber-200/60 dark:border-amber-900/60">
                           {edu.smsRuleBn}
                         </p>
                         <p className="text-[11px] text-zinc-600 dark:text-zinc-400 font-medium">
@@ -1919,7 +1650,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                         href={edu.resultPortalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black py-3 px-4 text-xs transition-all shadow-md shadow-blue-600/25 active:scale-95"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-cyan-700 hover:bg-cyan-500 text-white font-bold py-3 px-4 text-xs transition-all shadow-md shadow-sm "
                       >
                         <span>অফিশিয়াল রেজাল্ট পোর্টালে যান</span>
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -1930,7 +1661,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                             href={edu.reScrutinyPortalUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-zinc-950 font-black py-3 px-4 text-xs transition-all shadow-md shadow-amber-500/25 active:scale-95"
+                            className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold py-3 px-4 text-[13px] transition-all shadow-md shadow-amber-500/25 "
                           >
                             <span>পুনর্নিরীক্ষণ আবেদন (প্রতি পত্র ৳{edu.reScrutinyFeePerSubject})</span>
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -1948,17 +1679,17 @@ ${gdApplicantName || "[আপনার নাম]"}
           {eduSubTab === "live_notices" && (
             <div className="space-y-5 animate-in fade-in duration-200">
               {/* Telemetry Header */}
-              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-50/90 via-teal-50/50 to-emerald-50/90 dark:from-emerald-950/40 dark:via-zinc-900 dark:to-emerald-950/40 border border-emerald-200/90 dark:border-emerald-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
+              <div className="p-4 sm:p-5 rounded-[1.75rem] bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-600/30">
-                    <Radio className="h-5 w-5 animate-pulse" />
+                  <div className="h-11 w-11 rounded-2xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                    <Radio className="h-5 w-5 " />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-black text-emerald-950 dark:text-emerald-100 text-sm">
+                      <span className="font-bold text-cyan-950 dark:text-cyan-100 text-sm">
                         শিক্ষা বোর্ড ও শিক্ষা মন্ত্রণালয় সরাসরি লাইভ নোটিশ ফিড
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-black text-[10px] animate-pulse">
+                      <span className="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-bold text-[10px] ">
                         LIVE SYNC
                       </span>
                     </div>
@@ -1968,13 +1699,13 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0 text-[11px] text-emerald-800 dark:text-emerald-300 font-bold">
+                <div className="flex items-center gap-2 shrink-0 text-[11px] text-cyan-800 dark:text-cyan-300 font-bold">
                   {eduNoticesLastSync && <span>সর্বশেষ সিঙ্ক: {eduNoticesLastSync}</span>}
                   <button
                     type="button"
                     onClick={fetchEduNotices}
                     disabled={isFetchingEduNotices}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black transition-all shadow-md shadow-emerald-700/25 cursor-pointer active:scale-95 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cyan-700 hover:bg-cyan-600 text-white font-semibold transition-all shadow-md shadow-cyan-800/25 cursor-pointer  disabled:opacity-50"
                   >
                     <RefreshCw className={`h-3 w-3 ${isFetchingEduNotices ? "animate-spin" : ""}`} />
                     <span>{isFetchingEduNotices ? "সিঙ্ক হচ্ছে..." : "এখনই রিফ্রেশ"}</span>
@@ -1986,17 +1717,17 @@ ${gdApplicantName || "[আপনার নাম]"}
               <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
                 {[
                   { id: "all", label: "সকল নোটিশ" },
-                  { id: "hsc", label: "🎓 এইচএসসি ও সমমান" },
-                  { id: "ssc", label: "📚 এসএসসি" },
-                  { id: "admission", label: "🏛️ ভর্তি ও নীতিমালা" },
-                  { id: "admin", label: "📋 নিয়োগ ও পদায়ন" },
-                  { id: "general", label: "📌 সাধারণ নির্দেশিকা" },
+                  { id: "hsc", label: "এইচএসসি ও সমমান" },
+                  { id: "ssc", label: "এসএসসি" },
+                  { id: "admission", label: "ভর্তি ও নীতিমালা" },
+                  { id: "admin", label: "নিয়োগ ও পদায়ন" },
+                  { id: "general", label: "সাধারণ নির্দেশিকা" },
                 ].map((c) => (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => setEduNoticeCategory(c.id)}
-                    className={`px-3.5 py-2 rounded-xl font-black whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-4 py-2 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer ${
                       eduNoticeCategory === c.id
                         ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs"
                         : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800"
@@ -2009,14 +1740,14 @@ ${gdApplicantName || "[আপনার নাম]"}
 
               {/* Notices List */}
               {isFetchingEduNotices && liveEduNotices.length === 0 ? (
-                <div className="p-12 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                  <RefreshCw className="h-8 w-8 text-emerald-600 animate-spin mx-auto" />
+                <div className="p-12 text-center rounded-[1.75rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3">
+                  <RefreshCw className="h-8 w-8 text-cyan-700 animate-spin mx-auto" />
                   <p className="text-sm font-bold text-zinc-700 dark:text-zinc-300">
                     শিক্ষা বোর্ডের অফিসিয়াল নোটিশ বোর্ড থেকে লাইভ তথ্য লোড হচ্ছে...
                   </p>
                 </div>
               ) : filteredEduNotices.length === 0 ? (
-                <div className="p-10 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-700">
+                <div className="p-10 text-center rounded-[1.75rem] bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-700">
                   <p className="text-sm font-bold text-zinc-500">কোনো নোটিশ পাওয়া যায়নি।</p>
                 </div>
               ) : (
@@ -2024,38 +1755,37 @@ ${gdApplicantName || "[আপনার নাম]"}
                   {filteredEduNotices.map((notice) => (
                     <div
                       key={notice.id}
-                      className={`group rounded-3xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 ${
+                      className={`group rounded-[1.75rem] border transition-all duration-300 relative overflow-hidden flex flex-col justify-between bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm hover:shadow-md ${
                         notice.isUrgent
-                          ? "border-emerald-500/70 dark:border-emerald-500/60 ring-1 ring-emerald-500/20"
-                          : "border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400 dark:hover:border-emerald-600"
+                          ? "border-cyan-500/70 dark:border-cyan-500/60 ring-1 ring-cyan-500/20"
+                          : "border-zinc-200/90 dark:border-zinc-800 hover:border-cyan-400 dark:hover:border-cyan-700"
                       }`}
                     >
                       {/* Top Accent Stripe */}
-                      <div className="h-1 w-full bg-gradient-to-r from-emerald-500 to-teal-600 absolute top-0 left-0 right-0" />
 
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-xl truncate max-w-[220px] border border-zinc-200/60 dark:border-zinc-700/60 flex items-center gap-1.5">
-                            <span>🏛️</span>
+                            
                             <span>{notice.sourceNameBn}</span>
                           </span>
                           <span className="text-[11px] font-mono text-zinc-500 font-bold shrink-0 bg-zinc-50 dark:bg-zinc-800/60 px-2.5 py-1 rounded-lg">
-                            📅 {notice.publishDateBn}
+                            {notice.publishDateBn}
                           </span>
                         </div>
 
-                        <h4 className="font-black text-base sm:text-lg text-zinc-900 dark:text-zinc-50 leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                        <h4 className="font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-50 leading-snug group-hover:text-cyan-800 dark:group-hover:text-cyan-400 transition-colors">
                           {notice.titleBn}
                         </h4>
                       </div>
 
                       <div className="pt-4 mt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 flex-wrap">
                         <span
-                          className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-lg ${
+                          className={`text-[11px] font-semibold uppercase px-2.5 py-1 rounded-lg ${
                             notice.category === "hsc"
                               ? "bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-900"
                               : notice.category === "ssc"
-                              ? "bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200 dark:border-blue-900"
+                              ? "bg-cyan-100 text-cyan-800 dark:bg-cyan-950/80 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-900"
                               : notice.category === "admission"
                               ? "bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200 dark:border-purple-900"
                               : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
@@ -2068,7 +1798,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                           href={notice.fileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs transition-all shadow-md shadow-emerald-700/25 active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cyan-700 hover:bg-cyan-500 text-white font-bold text-xs transition-all shadow-md shadow-cyan-800/25 "
                         >
                           <span>{notice.fileUrl.endsWith(".pdf") ? "অফিসিয়াল PDF" : "বিস্তারিত নোটিশ"}</span>
                           <ExternalLink className="h-3 w-3" />

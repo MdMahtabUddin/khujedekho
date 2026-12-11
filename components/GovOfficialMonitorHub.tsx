@@ -371,28 +371,13 @@ export default function GovOfficialMonitorHub() {
   };
 
   const getBadgeStyle = (streamType: UnifiedStreamType, isUrgent: boolean, badgeText?: string) => {
-    if (badgeText?.includes("আজকের") || badgeText?.includes("আবেদন শুরু")) {
-      return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
+    if (streamType === "deadline" || isUrgent) {
+      return "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800";
     }
-    if (badgeText?.includes("গতকালকের") || badgeText?.includes("দিন আগে")) {
-      return "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800";
+    if (badgeText?.includes("আজকের") || badgeText?.includes("আবেদন শুরু") || streamType === "job_circular") {
+      return "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800";
     }
-    switch (streamType) {
-      case "job_circular":
-        return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
-      case "exam_date":
-        return "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800";
-      case "admit_card":
-        return "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800";
-      case "result_viva":
-        return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800";
-      case "deadline":
-        return "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800";
-      default:
-        return isUrgent
-          ? "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800"
-          : "bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700";
-    }
+    return "bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700";
   };
 
   // Memoized Live Scrolling Ticker Items (Covering: new circular, deadline, exam date, result, and admit card)
@@ -414,7 +399,7 @@ export default function GovOfficialMonitorHub() {
           id: `ticker-job-${job.id || idx}`,
           categoryType: "job_circular",
           tagBn: "🔥 নতুন নিয়োগ",
-          tagColor: "bg-emerald-500/25 text-emerald-300 border border-emerald-500/50",
+          tagColor: "bg-indigo-500/25 text-indigo-300 border border-indigo-500/50",
           titleBn: job.organizationBn ? `${job.organizationBn}` : job.titleBn.slice(0, 36),
           highlightBn: job.vacanciesBn ? `${job.vacanciesBn} • আবেদন সচল` : "অনলাইন আবেদন শুরু",
         });
@@ -425,7 +410,7 @@ export default function GovOfficialMonitorHub() {
           id: "t-job-1",
           categoryType: "job_circular",
           tagBn: "🔥 নতুন নিয়োগ",
-          tagColor: "bg-emerald-500/25 text-emerald-300 border border-emerald-500/50",
+          tagColor: "bg-indigo-500/25 text-indigo-300 border border-indigo-500/50",
           titleBn: "বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB)",
           highlightBn: "১১২ পদে সরাসরি আবেদন শুরু",
         },
@@ -433,7 +418,7 @@ export default function GovOfficialMonitorHub() {
           id: "t-job-2",
           categoryType: "job_circular",
           tagBn: "🔥 নতুন নিয়োগ",
-          tagColor: "bg-emerald-500/25 text-emerald-300 border border-emerald-500/50",
+          tagColor: "bg-indigo-500/25 text-indigo-300 border border-indigo-500/50",
           titleBn: "দুর্নীতি দমন কমিশন (দুদক)",
           highlightBn: "৫৪ পদে সহকারী পরিচালক ও পরিদর্শক",
         }
@@ -471,7 +456,7 @@ export default function GovOfficialMonitorHub() {
         list.push({
           id: `ticker-exam-${ex.id || idx}`,
           categoryType: "exam_date",
-          tagBn: "📅 পরীক্ষার তারিখ",
+          tagBn: "পরীক্ষার তারিখ",
           tagColor: "bg-amber-500/25 text-amber-300 border border-amber-500/50",
           titleBn: ex.titleBn.slice(0, 40),
           highlightBn: ex.deadlineOrEventDateBn ? `তারিখ: ${ex.deadlineOrEventDateBn}` : "সময়সূচি ও কেন্দ্র তালিকা প্রস্তুত",
@@ -482,7 +467,7 @@ export default function GovOfficialMonitorHub() {
         {
           id: "t-ex-1",
           categoryType: "exam_date",
-          tagBn: "📅 পরীক্ষার তারিখ",
+          tagBn: "পরীক্ষার তারিখ",
           tagColor: "bg-amber-500/25 text-amber-300 border border-amber-500/50",
           titleBn: "৪৭তম বিসিএস প্রিলিমিনারি পরীক্ষা",
           highlightBn: "৮টি বিভাগীয় কেন্দ্রে অনুষ্ঠিত হবে",
@@ -490,7 +475,7 @@ export default function GovOfficialMonitorHub() {
         {
           id: "t-ex-2",
           categoryType: "exam_date",
-          tagBn: "📅 পরীক্ষার তারিখ",
+          tagBn: "পরীক্ষার তারিখ",
           tagColor: "bg-amber-500/25 text-amber-300 border border-amber-500/50",
           titleBn: "সমন্বিত ১০ ব্যাংক সিনিয়র অফিসার",
           highlightBn: "লিখিত পরীক্ষার সময়সূচি ঘোষণা",
@@ -539,7 +524,7 @@ export default function GovOfficialMonitorHub() {
         list.push({
           id: `ticker-adm-${adm.id || idx}`,
           categoryType: "admit_card",
-          tagBn: "🎟️ প্রবেশপত্র",
+          tagBn: "প্রবেশপত্র",
           tagColor: "bg-purple-500/25 text-purple-300 border border-purple-500/50",
           titleBn: adm.titleBn.slice(0, 40),
           highlightBn: "ডাউনলোড পোর্টাল সচল",
@@ -550,7 +535,7 @@ export default function GovOfficialMonitorHub() {
         {
           id: "t-adm-1",
           categoryType: "admit_card",
-          tagBn: "🎟️ প্রবেশপত্র",
+          tagBn: "প্রবেশপত্র",
           tagColor: "bg-purple-500/25 text-purple-300 border border-purple-500/50",
           titleBn: "বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD)",
           highlightBn: "errecruitment পোর্টালে অ্যাডমিট কার্ড লাইভ",
@@ -558,7 +543,7 @@ export default function GovOfficialMonitorHub() {
         {
           id: "t-adm-2",
           categoryType: "admit_card",
-          tagBn: "🎟️ প্রবেশপত্র",
+          tagBn: "প্রবেশপত্র",
           tagColor: "bg-purple-500/25 text-purple-300 border border-purple-500/50",
           titleBn: "বিপিএসসি নন-ক্যাডার ১০ম ও ৯ম গ্রেড",
           highlightBn: "টেলিটক পোর্টালে প্রবেশপত্র উন্মুক্ত",
@@ -570,19 +555,19 @@ export default function GovOfficialMonitorHub() {
   }, [streamItems]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* ===================================================================== */}
       {/* 1. OFFICIAL GOVT SOURCE PORTALS & LIVE SYNC BAR                       */}
       {/* ===================================================================== */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs overflow-hidden">
+      <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
         {/* Source Action Strip */}
         <div className={`px-4 py-2.5 sm:px-5 bg-zinc-50/70 dark:bg-zinc-850/70 flex flex-wrap items-center justify-between gap-3 ${showSourcesDrawer ? "border-b border-zinc-100 dark:border-zinc-800" : ""}`}>
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              <span className=" absolute inline-flex h-full w-full rounded-full bg-indigo-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500" />
             </span>
-            <span className="text-xs font-black text-zinc-800 dark:text-zinc-200">
+            <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
               ১৮টি অফিশিয়াল সরকারি সোর্স ডিরেক্টরি
             </span>
             <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">
@@ -594,9 +579,9 @@ export default function GovOfficialMonitorHub() {
             <button
               type="button"
               onClick={() => setShowSourcesDrawer(!showSourcesDrawer)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold px-3 py-1.5 text-xs transition-all cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-semibold px-4 py-2 text-xs transition-all cursor-pointer shadow-2xs"
             >
-              <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Globe className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>{showSourcesDrawer ? "ডিরেক্টরি লুকান" : "সকল ১৮টি পোর্টাল ডিরেক্টরি"}</span>
               {showSourcesDrawer ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
             </button>
@@ -604,7 +589,7 @@ export default function GovOfficialMonitorHub() {
               type="button"
               onClick={fetchLiveStream}
               disabled={isSyncing}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3.5 py-1.5 text-xs transition-all cursor-pointer active:scale-95 shadow-xs disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2 text-xs transition-all cursor-pointer  shadow-xs disabled:opacity-50"
             >
               <RefreshCw className={`h-3 w-3 ${isSyncing ? "animate-spin" : ""}`} />
               <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "লাইভ রিফ্রেশ"}</span>
@@ -617,7 +602,7 @@ export default function GovOfficialMonitorHub() {
           <div className="p-4 sm:p-6 bg-zinc-50 dark:bg-zinc-950/80 border-t border-zinc-200 dark:border-zinc-800 space-y-4 animate-in fade-in duration-200">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
                   মনিটরকৃত ১৮টি অফিসিয়াল সরকারি ওয়েবসাইট (Official Data Sources)
                 </h3>
                 <p className="text-xs text-zinc-500">
@@ -637,14 +622,14 @@ export default function GovOfficialMonitorHub() {
               {liveSources.map((src: any) => (
                 <div
                   key={src.id}
-                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 flex flex-col justify-between gap-2.5 shadow-2xs"
+                  className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col justify-between gap-2.5 shadow-2xs"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-black text-emerald-700 dark:text-emerald-400 truncate">
+                      <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-400 truncate">
                         #{src.serial} {src.domain}
                       </span>
-                      <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-full font-bold shrink-0">
+                      <span className="text-[10px] font-mono text-indigo-600 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-full font-bold shrink-0">
                         ● {src.livePingBn || `${src.avgPingMs} ms`}
                       </span>
                     </div>
@@ -663,7 +648,7 @@ export default function GovOfficialMonitorHub() {
                         setSelectedSourceDomain(src.domain.split("/")[0].trim());
                         setShowSourcesDrawer(false);
                       }}
-                      className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400 hover:underline cursor-pointer"
                     >
                       নোটিশ ফিল্টার করুন
                     </button>
@@ -672,7 +657,7 @@ export default function GovOfficialMonitorHub() {
                         href={src.portalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300"
+                        className="px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300"
                       >
                         ওয়েবসাইট
                       </a>
@@ -680,7 +665,7 @@ export default function GovOfficialMonitorHub() {
                         href={src.noticeBoardUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold"
                       >
                         <span>নোটিশ বোর্ড</span>
                         <ExternalLink className="h-2.5 w-2.5" />
@@ -697,7 +682,7 @@ export default function GovOfficialMonitorHub() {
       {/* ===================================================================== */}
       {/* 2. USER REQUESTED PILL CAPSULE STREAM FILTER & CONTROLS TOOLBAR       */}
       {/* ===================================================================== */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 sm:p-4 shadow-xs space-y-3.5">
+      <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-sm space-y-4">
         {/* Row 1: Pill Capsule Filter Tabs Bar (Exact Design from User Screenshot) */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="bg-zinc-100/90 dark:bg-zinc-800/90 p-1 sm:p-1.5 rounded-full border border-zinc-200/90 dark:border-zinc-700/80 inline-flex items-center gap-1 shadow-2xs overflow-x-auto scrollbar-none max-w-full">
@@ -709,17 +694,17 @@ export default function GovOfficialMonitorHub() {
                 setSortBy("newest");
               }}
               title="সকল সরকারি নিয়োগ, পরীক্ষা ও নোটিশ"
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                 activeStreamFilter === "all" && sortBy !== "vacancies_desc"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  ? "bg-indigo-600 text-white font-semibold shadow-sm"
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
               }`}
             >
-              <span>🌐 সব নিয়োগ</span>
+              <span>সব নিয়োগ</span>
               <span
                 className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                   activeStreamFilter === "all" && sortBy !== "vacancies_desc"
-                    ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
+                    ? "bg-white/20 text-white"
                     : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
@@ -735,17 +720,17 @@ export default function GovOfficialMonitorHub() {
                 setSortBy("newest");
               }}
               title="আজ ও সাম্প্রতিককালে প্রকাশিত নতুন সার্কুলার"
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                 activeStreamFilter === "new_this_month"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  ? "bg-indigo-600 text-white font-semibold shadow-sm"
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
               }`}
             >
-              <span>📅 সদ্য প্রকাশিত</span>
+              <span>সদ্য প্রকাশিত</span>
               <span
                 className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                   activeStreamFilter === "new_this_month"
-                    ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
+                    ? "bg-white/20 text-white"
                     : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
@@ -761,17 +746,17 @@ export default function GovOfficialMonitorHub() {
                 setSortBy("deadline_asc");
               }}
               title="যেসকল নিয়োগের ডেডলাইন ৫ দিন বা তার কম বাকি"
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                 activeStreamFilter === "deadline"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  ? "bg-indigo-600 text-white font-semibold shadow-sm"
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
               }`}
             >
-              <span>⏳ দ্রুত শেষ</span>
+              <span>দ্রুত শেষ</span>
               <span
                 className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                   activeStreamFilter === "deadline"
-                    ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                    ? "bg-white/20 text-white"
                     : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
@@ -787,17 +772,17 @@ export default function GovOfficialMonitorHub() {
                 setSortBy("newest");
               }}
               title="সকল মন্ত্রণালয় ও অধিদপ্তরের লিখিত/এমসিকিউ পরীক্ষার সময়সূচি"
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                 activeStreamFilter === "exam_date"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  ? "bg-indigo-600 text-white font-semibold shadow-sm"
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
               }`}
             >
-              <span>📝 পরীক্ষার তারিখ</span>
+              <span>পরীক্ষার তারিখ</span>
               <span
                 className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                   activeStreamFilter === "exam_date"
-                    ? "bg-blue-500/15 text-blue-700 dark:text-blue-300"
+                    ? "bg-white/20 text-white"
                     : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
@@ -813,17 +798,17 @@ export default function GovOfficialMonitorHub() {
                 setSortBy("newest");
               }}
               title="প্রবেশপত্র ডাউনলোড নোটিশ ও লিংক"
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                 activeStreamFilter === "admit_card"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  ? "bg-indigo-600 text-white font-semibold shadow-sm"
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
               }`}
             >
-              <span>🎟️ অ্যাডমিট প্রকাশ</span>
+              <span>অ্যাডমিট প্রকাশ</span>
               <span
                 className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                   activeStreamFilter === "admit_card"
-                    ? "bg-purple-500/15 text-purple-700 dark:text-purple-300"
+                    ? "bg-white/20 text-white"
                     : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
@@ -839,17 +824,17 @@ export default function GovOfficialMonitorHub() {
                 setSortBy("newest");
               }}
               title="সকল সরকারি প্রজ্ঞাপন, গেজেট ও নোটিশ"
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                 activeStreamFilter === "official_notice"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  ? "bg-indigo-600 text-white font-semibold shadow-sm"
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
               }`}
             >
-              <span>📢 নোটিশ বোর্ড</span>
+              <span>নোটিশ বোর্ড</span>
               <span
                 className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                   activeStreamFilter === "official_notice"
-                    ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                    ? "bg-white/20 text-white"
                     : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
@@ -865,17 +850,17 @@ export default function GovOfficialMonitorHub() {
                 setSortBy("vacancies_desc");
               }}
               title="সর্বোচ্চ শূন্যপদের সার্কুলারগুলো আগে দেখুন"
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                 sortBy === "vacancies_desc"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 font-extrabold shadow-xs border border-zinc-200/90 dark:border-zinc-700"
+                  ? "bg-indigo-600 text-white font-semibold shadow-sm"
                   : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-700/50"
               }`}
             >
-              <span>👥 পদসংখ্যা</span>
+              <span>পদসংখ্যা</span>
               <span
                 className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                   sortBy === "vacancies_desc"
-                    ? "bg-teal-500/15 text-teal-700 dark:text-teal-300"
+                    ? "bg-white/20 text-white"
                     : "bg-zinc-200/80 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                 }`}
               >
@@ -892,7 +877,7 @@ export default function GovOfficialMonitorHub() {
               title="কার্ড ভিউ (Card View)"
               className={`p-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 layoutMode === "grid"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 shadow-2xs"
+                  ? "bg-white dark:bg-zinc-900 text-indigo-700 dark:text-indigo-400 shadow-sm"
                   : "text-zinc-500 hover:text-zinc-800"
               }`}
             >
@@ -904,7 +889,7 @@ export default function GovOfficialMonitorHub() {
               title="কম্প্যাক্ট টেবিল ভিউ (Table View)"
               className={`p-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 layoutMode === "table"
-                  ? "bg-white dark:bg-zinc-900 text-teal-700 dark:text-teal-400 shadow-2xs"
+                  ? "bg-white dark:bg-zinc-900 text-indigo-700 dark:text-indigo-400 shadow-sm"
                   : "text-zinc-500 hover:text-zinc-800"
               }`}
             >
@@ -915,13 +900,13 @@ export default function GovOfficialMonitorHub() {
 
         {/* Row 2: Search Input Bar */}
         <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="প্রতিষ্ঠান, পদবী, পরীক্ষা বা bdgovtnotice খুঁজুন..."
-            className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-teal-500 transition-colors"
+            className="w-full pl-10 pr-9 py-3 rounded-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-600/20 transition-colors"
           />
           {searchQuery && (
             <button
@@ -938,7 +923,7 @@ export default function GovOfficialMonitorHub() {
         <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2.5 flex-wrap">
             <span className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 font-medium">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
               প্রদর্শিত হচ্ছে:{" "}
               <strong className="text-zinc-900 dark:text-white">
                 {toBnDigit(filteredStream.length)}টি যাচাইকৃত বিজ্ঞপ্তি
@@ -970,7 +955,7 @@ export default function GovOfficialMonitorHub() {
           <button
             type="button"
             onClick={() => setShowSmsGuide(!showSmsGuide)}
-            className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400 font-bold hover:underline cursor-pointer"
           >
             <Phone className="h-3.5 w-3.5" />
             <span>টেলিটক ১৬২২২ এসএমএস ফি ও ফটো সাইজ গাইড</span>
@@ -979,29 +964,29 @@ export default function GovOfficialMonitorHub() {
         </div>
 
         {showSmsGuide && (
-          <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs animate-in fade-in duration-200">
-            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/50 space-y-1">
-              <span className="font-black text-emerald-700 dark:text-emerald-400">ধাপ ১: অনলাইন আবেদন</span>
+          <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/50 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs animate-in fade-in duration-200">
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-indigo-100 dark:border-indigo-900/40 space-y-1">
+              <span className="font-bold text-indigo-700 dark:text-indigo-400">ধাপ ১: অনলাইন আবেদন</span>
               <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
                 সংশ্লিষ্ট টেলিটক পোর্টালে ফরম পূরণ করে Applicant&apos;s Copy ডাউনলোড করুন ও <strong>User ID</strong> সংরক্ষণ করুন।
               </p>
             </div>
-            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/50 space-y-1">
-              <span className="font-black text-emerald-700 dark:text-emerald-400">ধাপ ২: ১ম SMS (১৬২২২)</span>
-              <p className="font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-emerald-800 dark:text-emerald-300 font-bold">
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-indigo-100 dark:border-indigo-900/40 space-y-1">
+              <span className="font-bold text-indigo-700 dark:text-indigo-400">ধাপ ২: ১ম SMS (১৬২২২)</span>
+              <p className="font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-indigo-800 dark:text-indigo-300 font-bold">
                 KEYWORD &lt;space&gt; User_ID
               </p>
               <p className="text-[10px] text-zinc-500">ফিরতি মেসেজে ৮ ডিজিটের PIN নম্বর পাবেন।</p>
             </div>
-            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/50 space-y-1">
-              <span className="font-black text-emerald-700 dark:text-emerald-400">ধাপ ৩: ২য় SMS (১৬২২২)</span>
-              <p className="font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-emerald-800 dark:text-emerald-300 font-bold">
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-indigo-100 dark:border-indigo-900/40 space-y-1">
+              <span className="font-bold text-indigo-700 dark:text-indigo-400">ধাপ ৩: ২য় SMS (১৬২২২)</span>
+              <p className="font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded text-indigo-800 dark:text-indigo-300 font-bold">
                 KEYWORD &lt;space&gt; YES &lt;space&gt; PIN
               </p>
               <p className="text-[10px] text-zinc-500">ফি কেটে নিয়ে User ID ও Password পাঠিয়ে দেওয়া হবে।</p>
             </div>
-            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-emerald-100 dark:border-emerald-900/50 space-y-1">
-              <span className="font-black text-emerald-700 dark:text-emerald-400">ছবি ও স্বাক্ষর মাপ</span>
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-indigo-100 dark:border-indigo-900/40 space-y-1">
+              <span className="font-bold text-indigo-700 dark:text-indigo-400">ছবি ও স্বাক্ষর মাপ</span>
               <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
                 রঙিন ছবি: <strong>৩০০×৩০০ px</strong> (সর্বোচ্চ ১০০ KB)<br />
                 স্বাক্ষর: <strong>৩০০×৮০ px</strong> (সর্বোচ্চ ৬০ KB)
@@ -1015,8 +1000,8 @@ export default function GovOfficialMonitorHub() {
       {/* 3. UNIFIED REAL-TIME STREAM (CARDS OR INTERNATIONAL TABLE VIEW)       */}
       {/* ===================================================================== */}
       {filteredStream.length === 0 ? (
-        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-12 text-center space-y-3">
-          <p className="text-base font-black text-zinc-800 dark:text-zinc-200">
+        <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-12 text-center space-y-3">
+          <p className="text-base font-bold text-zinc-800 dark:text-zinc-200">
             আপনার অনুসন্ধানের সাথে মিলে এমন কোনো বিজ্ঞপ্তি পাওয়া যায়নি
           </p>
           <p className="text-xs text-zinc-500 max-w-md mx-auto">
@@ -1029,14 +1014,14 @@ export default function GovOfficialMonitorHub() {
               setSelectedSourceDomain("all");
               setSearchQuery("");
             }}
-            className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+            className="px-5 py-2.5 rounded-full bg-indigo-600 text-white text-[13px] font-semibold hover:bg-indigo-500 cursor-pointer"
           >
             সকল লাইভ বিজ্ঞপ্তি দেখুন
           </button>
         </div>
       ) : layoutMode === "table" ? (
         /* INTERNATIONAL COMPACT TABLE VIEW */
-        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-xs">
+        <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -1070,7 +1055,7 @@ export default function GovOfficialMonitorHub() {
                     </td>
                     <td className="py-3.5 px-4 align-top whitespace-nowrap">
                       {item.vacanciesBn ? (
-                        <span className="font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/80">
+                        <span className="font-semibold text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 rounded-lg border border-indigo-200/80 dark:border-indigo-800/80">
                           {item.vacanciesBn}
                         </span>
                       ) : (
@@ -1097,7 +1082,7 @@ export default function GovOfficialMonitorHub() {
                         href={item.actionUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-500 dark:hover:text-white font-semibold text-xs transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors"
                       >
                         <span>আবেদন</span>
                         <ExternalLink className="h-3 w-3" />
@@ -1115,10 +1100,10 @@ export default function GovOfficialMonitorHub() {
           {filteredStream.map((item, idx) => (
             <article
               key={item.id}
-              className={`group rounded-2xl border transition-all duration-200 flex flex-col justify-between bg-white dark:bg-zinc-900 ${
+              className={`group rounded-[1.75rem] border transition-all duration-200 flex flex-col justify-between bg-white dark:bg-zinc-900 ${
                 item.isUrgent
                   ? "border-rose-200 dark:border-rose-900/70 hover:border-rose-300"
-                  : "border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400/70 dark:hover:border-emerald-700"
+                  : "border-zinc-200/90 dark:border-zinc-800 hover:border-indigo-300 dark:hover:border-indigo-700"
               } hover:shadow-md`}
             >
               <div className="p-5 sm:p-6 space-y-4">
@@ -1146,14 +1131,14 @@ export default function GovOfficialMonitorHub() {
                   </div>
 
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                     <span>{item.sourceDomain}</span>
                   </span>
                 </div>
 
                 {/* 2. Primary Title & Clean Official Organization */}
                 <div className="space-y-1.5">
-                  <h3 className="text-base sm:text-[17px] font-bold text-zinc-900 dark:text-zinc-50 leading-snug tracking-tight group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
+                  <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50 leading-snug tracking-tight group-hover:text-indigo-700 dark:group-hover:text-indigo-400 transition-colors line-clamp-2">
                     {item.titleBn}
                   </h3>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
@@ -1201,7 +1186,7 @@ export default function GovOfficialMonitorHub() {
                       className={`mt-0.5 block font-bold ${
                         item.isUrgent
                           ? "text-rose-600 dark:text-rose-400"
-                          : "text-emerald-700 dark:text-emerald-400"
+                          : "text-indigo-700 dark:text-indigo-400"
                       }`}
                     >
                       {item.deadlineOrEventDateBn && item.deadlineOrEventDateBn !== "বিজ্ঞপ্তি অনুযায়ী"
@@ -1225,14 +1210,14 @@ export default function GovOfficialMonitorHub() {
 
                 {/* Optional Compact SMS Copy Bar */}
                 {item.smsInstructionBn && (
-                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 text-xs">
-                    <span className="font-mono text-[11px] font-semibold text-emerald-900 dark:text-emerald-200 truncate">
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/50 text-xs">
+                    <span className="font-mono text-[11px] font-semibold text-indigo-900 dark:text-indigo-200 truncate">
                       SMS (১৬২২২): {item.smsInstructionBn}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopyItem(item.id + "-sms", item.smsInstructionBn || "")}
-                      className="px-2 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold shrink-0 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold shrink-0 transition-colors cursor-pointer"
                     >
                       {copiedId === item.id + "-sms" ? "কপি হয়েছে" : "কপি"}
                     </button>
@@ -1241,7 +1226,7 @@ export default function GovOfficialMonitorHub() {
               </div>
 
               {/* 5. Clean Footer Action Bar */}
-              <div className="px-5 py-3.5 sm:px-6 bg-zinc-50/70 dark:bg-zinc-900/80 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2.5 rounded-b-2xl">
+              <div className="px-5 py-3.5 sm:px-6 bg-zinc-50/70 dark:bg-zinc-900/80 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2.5 rounded-b-[1.75rem]">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -1251,12 +1236,12 @@ export default function GovOfficialMonitorHub() {
                         `${item.titleBn}\n${item.organizationBn}\nশেষ সময়: ${item.deadlineOrEventDateBn || item.daysRemainingBn}\nলিংক: ${item.actionUrl}`
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {copiedId === item.id ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                        <span className="text-emerald-600 dark:text-emerald-400">কপি হয়েছে</span>
+                        <Check className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                        <span className="text-indigo-600 dark:text-indigo-400">কপি হয়েছে</span>
                       </>
                     ) : (
                       <>
@@ -1271,9 +1256,9 @@ export default function GovOfficialMonitorHub() {
                       href={item.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-emerald-500 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-indigo-300 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-colors"
                     >
-                      <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <Download className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
                       <span>PDF</span>
                     </a>
                   )}
@@ -1283,7 +1268,7 @@ export default function GovOfficialMonitorHub() {
                   href={item.actionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-emerald-600 text-white dark:bg-emerald-600 dark:hover:bg-emerald-500 text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-[13px] font-semibold transition-colors"
                 >
                   <span>
                     {item.streamType === "admit_card"
