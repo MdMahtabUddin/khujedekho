@@ -5,7 +5,6 @@ import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
-import { useCivicTheme } from "./CivicThemeContext";
 import { useUserLocation } from "./LocationContext";
 import { useSectionSettings } from "./SectionSettingsContext";
 import { Logo } from "./Logo";
@@ -45,7 +44,6 @@ interface AnimatedHeroProps {
 
 export function AnimatedHero({ stats }: AnimatedHeroProps) {
   const { lang, t } = useLanguage();
-  const { theme } = useCivicTheme();
   const { userLocation, locationName, detectLocation } = useUserLocation();
   const { settings } = useSectionSettings();
   const router = useRouter();
@@ -381,31 +379,26 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       role="region"
       itemScope
       itemType="https://schema.org/WebSite"
-      className="relative overflow-hidden bg-gradient-to-b from-[#021b14] via-[#04281e] to-[#02130e] text-white px-4 py-6 sm:py-8 lg:px-8 rounded-b-2xl sm:rounded-b-[2rem] shadow-2xl border-b border-emerald-500/20"
+      className="relative overflow-hidden bg-[#f7faf8] dark:bg-zinc-950 text-zinc-900 dark:text-white px-4 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:px-8 border-b border-zinc-200/70 dark:border-zinc-800/70"
     >
-      {/* 100% SEO Structured Data JSON-LD Script */}
+      {/* Structured Data JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroSchema) }}
       />
 
-      {/* Ambient Aurora Glow Spheres (Layered Hardware-Accelerated Animation) */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px]" />
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl transition-colors duration-1000 opacity-25" style={{ backgroundColor: theme.accent }} />
-        <div className="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-teal-400/20 blur-3xl animate-aurora-glow [animation-delay:4s]" />
-        <div className="absolute -bottom-20 left-1/3 w-80 h-80 rounded-full bg-cyan-500/20 blur-3xl animate-aurora-glow [animation-delay:8s]" />
+      {/* Soft brand wash — single calm tint, no glow effects */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-40 right-[-10%] h-96 w-96 rounded-full bg-emerald-100/60 dark:bg-emerald-500/10 blur-3xl" />
+        <div className="absolute -bottom-48 left-[-6%] h-80 w-80 rounded-full bg-teal-50 dark:bg-teal-500/5 blur-3xl" />
       </div>
 
-      {/* Main Container */}
-      <div className="relative mx-auto max-w-7xl z-10 py-2 sm:py-4">
-        {/* 2-COLUMN MODERN HERO GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center text-left">
-          {/* Left Column: Clean Typography, Search Modes, Search Bar, Trending (7 Cols) */}
-          <div className="lg:col-span-7 min-w-0 space-y-4 sm:space-y-5">
-            {/* Clean Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-emerald-200 text-xs font-semibold backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+      <div className="relative mx-auto max-w-7xl z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center text-left">
+          {/* Left: headline, search modes, search bar, trending */}
+          <div className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span>
                 {lang === "bn"
                   ? "বাংলাদেশের ৬৪ জেলার লাইভ নাগরিক সুপার-অ্যাপ"
@@ -413,41 +406,36 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               </span>
             </div>
 
-            {/* Crisp Authority H1 Headline (No Duplicate Logo) */}
-            <div className="space-y-2.5">
+            <div className="space-y-3.5">
               <h1
                 id="hero-main-heading"
-                className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.18]"
+                className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.15]"
               >
                 <span className="sr-only">KhujeDekho (খুঁজে দেখো) — </span>
                 {lang === "bn" ? (
                   <>
                     <span>সব নাগরিক তথ্য ও সেবা</span>
                     <br />
-                    <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent">
-                      এক ঠিকানায়, লাইভ
-                    </span>
+                    <span className="text-emerald-600 dark:text-emerald-400">এক ঠিকানায়, লাইভ</span>
                   </>
                 ) : (
                   <>
                     <span>Every Civic Service</span>
                     <br />
-                    <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent">
-                      In One Live Hub
-                    </span>
+                    <span className="text-emerald-600 dark:text-emerald-400">In One Live Hub</span>
                   </>
                 )}
               </h1>
 
-              <p className="text-xs sm:text-sm text-emerald-100/75 max-w-xl font-normal leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl font-normal leading-relaxed">
                 {lang === "bn"
                   ? "KhujeDekho (খুঁজে দেখো): মেট্রোরেল ও বাস রুট, জরুরি হাসপাতাল ও হেল্পলাইন, মার্কেট ছুটির তালিকা, কাঁচাবাজার, স্বর্ণ-ফরেক্স এবং সরকারি চাকরির রিয়েল-টাইম তথ্য।"
                   : "KhujeDekho: Live Metro & bus routes, 24/7 hospitals & civic helplines, market schedules, daily bajaar, gold/forex & government services."}
               </p>
             </div>
 
-            {/* Clean Search Mode Switcher (No Emoji Clutter) */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
+            {/* Search mode switcher */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-none">
               {[
                 { id: "all", labelBn: "সব সেবা", labelEn: "All" },
                 { id: "hospital", labelBn: "হাসপাতাল", labelEn: "Hospitals" },
@@ -463,10 +451,10 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     setCharIndex(0);
                     setIsDeleting(false);
                   }}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     searchMode === tab.id
-                      ? "bg-emerald-500 text-zinc-950 shadow-sm"
-                      : "bg-white/[0.08] text-emerald-100/80 hover:bg-white/15 border border-white/10"
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-300 hover:text-emerald-700 dark:hover:text-emerald-300"
                   }`}
                 >
                   {lang === "bn" ? tab.labelBn : tab.labelEn}
@@ -474,20 +462,20 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               ))}
             </div>
 
-            {/* Clean International Search Console */}
+            {/* Search */}
             <form role="search" onSubmit={handleSearchSubmit} className="relative">
               <div
-                className={`relative flex items-center rounded-2xl bg-white dark:bg-zinc-900 p-1.5 border transition-all duration-200 shadow-xl ${
+                className={`relative flex items-center rounded-2xl sm:rounded-full bg-white dark:bg-zinc-900 p-1.5 border transition-all duration-200 shadow-[0_8px_30px_rgba(2,44,34,0.07)] ${
                   isSearchFocused
-                    ? "border-emerald-400 ring-4 ring-emerald-400/25"
-                    : "border-white/20 hover:border-emerald-400/50"
+                    ? "border-emerald-500 ring-4 ring-emerald-500/15"
+                    : "border-zinc-200 dark:border-zinc-800 hover:border-emerald-300"
                 }`}
               >
                 <label htmlFor="hero-search-input" className="sr-only">
                   {t.heroSearchPlaceholder || "প্রতিষ্ঠান বা সেবা খুঁজুন"}
                 </label>
 
-                <div className="pl-3 text-emerald-600 dark:text-emerald-400 shrink-0">
+                <div className="pl-3.5 text-emerald-600 dark:text-emerald-400 shrink-0">
                   <Search className="h-5 w-5" />
                 </div>
 
@@ -500,7 +488,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={searchQuery ? "" : `${placeholderText}|`}
                   autoComplete="off"
-                  className="w-full min-w-0 bg-transparent px-3 py-2.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden font-medium"
+                  className="w-full min-w-0 bg-transparent px-3 py-3 text-sm sm:text-[15px] text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden font-medium"
                 />
 
                 {searchQuery && (
@@ -519,9 +507,9 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   onClick={handleVoiceSearch}
                   title="বাংলায় মুখে বলে সার্চ করুন (Voice Search)"
                   aria-label="ভয়েস সার্চ চালু করুন"
-                  className={`p-2.5 rounded-xl transition-all cursor-pointer mr-1.5 shrink-0 ${
+                  className={`p-2.5 rounded-full transition-colors cursor-pointer mr-1.5 shrink-0 ${
                     isListening
-                      ? "bg-rose-600 text-white animate-soundwave"
+                      ? "bg-rose-600 text-white"
                       : "bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300"
                   }`}
                 >
@@ -530,24 +518,24 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
                 <button
                   type="submit"
-                  className="shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 transition-colors px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm active:scale-95 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 rounded-xl sm:rounded-full bg-emerald-600 hover:bg-emerald-700 transition-colors px-5 sm:px-7 py-3 text-sm font-bold text-white shadow-sm active:scale-95 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <span>{t.search}</span>
-                  <ArrowRight className="h-3.5 w-3.5 hidden sm:inline-block" />
+                  <ArrowRight className="h-4 w-4 hidden sm:inline-block" />
                 </button>
               </div>
 
               {isListening && (
-                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-rose-600/90 text-white px-4 py-1 text-xs font-bold animate-pulse">
+                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-rose-600 text-white px-4 py-1.5 text-xs font-bold animate-pulse">
                   <span className="h-2 w-2 rounded-full bg-white animate-ping" />
                   <span>বাংলায় কথা বলুন... (যেমন: &ldquo;বসুন্ধরা সিটি আজ খোলা কি&rdquo;)</span>
                 </div>
               )}
 
-              {/* Clean Trending Chips */}
-              <div className="mt-3 flex items-center gap-1.5 flex-wrap">
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300/80 mr-1">
-                  <TrendingUp className="h-3 w-3" />
+              {/* Trending chips */}
+              <div className="mt-4 flex items-center gap-1.5 flex-wrap">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 mr-1">
+                  <TrendingUp className="h-3.5 w-3.5" />
                   <span>{lang === "en" ? "Trending:" : "জনপ্রিয়:"}</span>
                 </span>
                 {TRENDING_SEARCHES.slice(0, 5).map((item) => (
@@ -555,7 +543,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     key={item.label}
                     type="button"
                     onClick={() => handleTrendingClick(item.query)}
-                    className="inline-flex items-center rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-100 hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center rounded-full bg-white dark:bg-zinc-900 hover:border-emerald-300 border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors cursor-pointer"
                   >
                     <span>{item.label}</span>
                   </button>
@@ -564,22 +552,22 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
             </form>
           </div>
 
-          {/* Right Column: Clean Modern Live Civic Bento Card (5 Cols) */}
+          {/* Right: live civic quick hub */}
           <div className="lg:col-span-5 w-full min-w-0">
-            <div className="rounded-3xl bg-white/[0.06] border border-white/15 backdrop-blur-xl p-4 sm:p-5 shadow-2xl space-y-3.5">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="rounded-[1.75rem] bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 p-5 sm:p-6 shadow-[0_12px_40px_rgba(2,44,34,0.08)] space-y-4">
+              <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3.5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  <span className="text-xs font-bold text-white tracking-wide">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <span className="text-sm font-bold text-zinc-900 dark:text-white tracking-wide">
                     {lang === "en" ? "Live Civic Quick Hub" : "লাইভ নাগরিক কুইক হাব"}
                   </span>
                 </div>
-                <span className="text-[11px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 px-2.5 py-1 rounded-full">
                   {lang === "en" ? "64 Districts Live" : "৬৪ জেলা সচল"}
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-3">
                 {[
                   {
                     href: "/metro",
@@ -588,7 +576,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     titleEn: "Metro & Transit",
                     subBn: "MRT-6, বাস, ট্রেন ও লঞ্চ",
                     subEn: "MRT-6, Bus, Train & Launch",
-                    accent: "text-sky-300 bg-sky-500/15 border-sky-400/25",
+                    accent: "text-sky-600 bg-sky-50 border-sky-100 dark:text-sky-300 dark:bg-sky-500/10 dark:border-sky-500/20",
                   },
                   {
                     href: "/emergency-helpline",
@@ -597,7 +585,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     titleEn: "999 & Helplines",
                     subBn: "২৬+ টোল-ফ্রি ও হাসপাতাল",
                     subEn: "26+ Toll-Free & Hospitals",
-                    accent: "text-rose-300 bg-rose-500/15 border-rose-400/25",
+                    accent: "text-rose-600 bg-rose-50 border-rose-100 dark:text-rose-300 dark:bg-rose-500/10 dark:border-rose-500/20",
                   },
                   {
                     href: "/gold",
@@ -606,7 +594,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     titleEn: "Gold & Bajaar",
                     subBn: "BAJUS, ফরেক্স ও টিসিবি",
                     subEn: "BAJUS, Forex & TCB",
-                    accent: "text-amber-300 bg-amber-500/15 border-amber-400/25",
+                    accent: "text-amber-600 bg-amber-50 border-amber-100 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-500/20",
                   },
                   {
                     href: "/gov-services-jobs",
@@ -615,7 +603,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     titleEn: "Gov Services",
                     subBn: "১২টি কাগজপত্র মডিউল ও সার্কুলার",
                     subEn: "12 Kagojpotro Modules & Circulars",
-                    accent: "text-emerald-300 bg-emerald-500/15 border-emerald-400/25",
+                    accent: "text-emerald-600 bg-emerald-50 border-emerald-100 dark:text-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-500/20",
                   },
                 ].map((card) => {
                   const Icon = card.icon;
@@ -623,19 +611,19 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     <Link
                       key={card.href}
                       href={card.href}
-                      className="group rounded-2xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-emerald-400/40 p-3.5 transition-all flex flex-col justify-between gap-2.5"
+                      className="group rounded-2xl bg-zinc-50/80 dark:bg-zinc-800/50 hover:bg-white dark:hover:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-800 hover:border-emerald-300 dark:hover:border-emerald-500/40 p-4 transition-colors flex flex-col justify-between gap-3"
                     >
                       <div className="flex items-center justify-between">
-                        <span className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border ${card.accent}`}>
-                          <Icon className="h-4 w-4" />
+                        <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border ${card.accent}`}>
+                          <Icon className="h-4.5 w-4.5" />
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 text-white/40 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
+                        <ArrowRight className="h-4 w-4 text-zinc-300 dark:text-zinc-600 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
                       </div>
                       <div>
-                        <div className="text-xs sm:text-sm font-bold text-white leading-snug">
+                        <div className="text-sm font-bold text-zinc-900 dark:text-white leading-snug">
                           {lang === "en" ? card.titleEn : card.titleBn}
                         </div>
-                        <div className="text-[10.5px] text-emerald-100/70 mt-0.5 truncate">
+                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 truncate">
                           {lang === "en" ? card.subEn : card.subBn}
                         </div>
                       </div>
@@ -644,9 +632,9 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                 })}
               </div>
 
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-emerald-100/75">
+              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   <span>
                     {lang === "en"
                       ? stats.total > 0
@@ -657,7 +645,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                         : "যাচাইকৃত প্রতিষ্ঠান"}
                   </span>
                 </span>
-                <Link href="/post-codes" className="text-emerald-300 hover:text-white font-semibold transition-colors">
+                <Link href="/post-codes" className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 font-semibold transition-colors">
                   {lang === "en" ? "Post Codes & Map →" : "পোস্ট কোড ও ম্যাপ →"}
                 </Link>
               </div>
@@ -665,27 +653,27 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
           </div>
         </div>
 
-        {/* Admin-Controlled Hero Sponsor / Advertisement Slot */}
+        {/* Admin-controlled hero sponsor slot */}
         {settings.heroAdActive && (
-          <div className="mt-6 rounded-2xl border border-amber-400/30 bg-gradient-to-r from-amber-500/15 via-emerald-950/60 to-zinc-900/90 backdrop-blur-xl p-4 sm:p-5 shadow-xl">
+          <div className="mt-8 rounded-[1.75rem] border border-amber-200/80 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/30 p-4 sm:p-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start sm:items-center gap-3.5 min-w-0">
                 {settings.heroAdImageUrl ? (
                   <img
                     src={settings.heroAdImageUrl}
                     alt={settings.heroAdTitle || "Sponsored"}
-                    className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl object-cover border border-white/15 shrink-0"
+                    className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl object-cover border border-amber-200/70 dark:border-amber-900/50 shrink-0"
                   />
                 ) : null}
                 <div className="min-w-0 space-y-1">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/35 text-amber-200 text-[10px] font-black uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/25 text-amber-800 dark:text-amber-200 text-[10px] font-bold uppercase tracking-wider">
                     {settings.heroAdBadge || "বিজ্ঞাপন • Sponsored"}
                   </span>
-                  <h2 className="text-sm sm:text-base font-black text-white truncate">
+                  <h2 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-white truncate">
                     {settings.heroAdTitle || "স্পনসরড বিজ্ঞাপন"}
                   </h2>
                   {settings.heroAdDescription && (
-                    <p className="text-xs text-emerald-100/80 line-clamp-2">
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
                       {settings.heroAdDescription}
                     </p>
                   )}
@@ -697,7 +685,7 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   href={settings.heroAdLink}
                   target={settings.heroAdLink.startsWith("http") ? "_blank" : undefined}
                   rel={settings.heroAdLink.startsWith("http") ? "noopener noreferrer sponsored" : undefined}
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2.5 transition-all shadow-md"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs px-4 py-2.5 transition-colors shadow-sm"
                 >
                   <span>{settings.heroAdCtaText || "বিস্তারিত দেখুন"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />

@@ -8,7 +8,6 @@ import { useLanguage } from "./LanguageContext";
 import { useAuth } from "./AuthContext";
 import { useSectionSettings } from "./SectionSettingsContext";
 import { SectionSettings } from "@/lib/sectionSettingsTypes";
-import { useCivicTheme } from "./CivicThemeContext";
 import { useThemeAndLayout } from "./ThemeAndLayoutContext";
 import { Logo } from "./Logo";
 import { cachedFetchJson, ONE_HOUR_MS } from "@/lib/cachedFetch";
@@ -64,7 +63,6 @@ import {
 } from "lucide-react";
 
 export function Navbar() {
-  const { theme } = useCivicTheme();
   const { lang, toggleLang, t } = useLanguage();
   const { resolvedTheme, toggleTheme } = useThemeAndLayout();
   const { user, logout } = useAuth();
@@ -176,9 +174,9 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl shadow-xs dark:border-zinc-800/80 dark:bg-zinc-950/95 overflow-visible transition-all">
+    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/90 backdrop-blur-xl dark:border-zinc-800/80 dark:bg-zinc-950/90 overflow-visible">
       {settings?.announcementActive && (
-        <div className="bg-gradient-to-r from-rose-700 via-amber-600 to-rose-700 text-white px-4 py-2 text-xs font-bold shadow-inner">
+        <div className="bg-rose-700 text-white px-4 py-2 text-xs font-semibold">
           <div className="mx-auto max-w-7xl flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 truncate">
               <span className="relative flex h-2 w-2 shrink-0">
@@ -188,17 +186,17 @@ export function Navbar() {
               <span className="truncate">{settings.announcementText || "জরুরি নোটিশ"}</span>
             </div>
             {settings.announcementLink && (
-              <Link href={settings.announcementLink} className="underline font-black shrink-0 hover:text-amber-200">
+              <Link href={settings.announcementLink} className="underline font-bold shrink-0 hover:text-rose-100">
                 {lang === "bn" ? "বিস্তারিত দেখুন →" : "Learn More →"}
               </Link>
             )}
           </div>
         </div>
       )}
-      {/* Top micro neon beam accent */}
-      <div className={`h-[2px] w-full bg-gradient-to-r ${theme.beamGradient} transition-all duration-1000`} />
+      {/* Slim brand line */}
+      <div className="h-[3px] w-full bg-emerald-600" />
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-3">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
         {/* Left: Brand Logo + Inline Weather & Prayer Telemetry Pill */}
         <div className="flex items-center gap-3 min-w-0 shrink-0">
           <Logo size="md" />
@@ -207,7 +205,7 @@ export function Navbar() {
           {isSectionEnabled("weatherPrayerTicker") && (
           <Link
             href="/weather-aqi"
-            className="hidden xl:inline-flex group relative items-center gap-1.5 rounded-full bg-zinc-100/80 hover:bg-emerald-50/80 dark:bg-zinc-800/70 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/70 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 transition-all cursor-pointer select-none overflow-hidden max-w-[230px]"
+            className="hidden xl:inline-flex group relative items-center gap-1.5 rounded-full bg-white hover:border-emerald-300 dark:bg-zinc-900 dark:hover:border-emerald-500/40 border border-zinc-200 dark:border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 shadow-sm transition-colors cursor-pointer select-none overflow-hidden max-w-[240px]"
             title={lang === "bn" ? "লাইভ আবহাওয়া ও নামাজের সময়সূচি দেখুন" : "View Live Weather & Prayer Schedule"}
           >
             {/* Live Indicator Soft Peaceful Pulse */}
@@ -263,7 +261,6 @@ export function Navbar() {
                   <span>{lang === "bn" ? telemetryData.prayer.locationBn : telemetryData.prayer.locationEn}</span>
                 </span>
                 <span className="text-zinc-300 dark:text-zinc-700 text-[8px]">•</span>
-                <span className="shrink-0 text-[10px]">🕌</span>
                 <span className="font-bold text-amber-600 dark:text-amber-400 shrink-0">
                   {lang === "bn"
                     ? `${telemetryData.prayer.nextPrayerNameBn}`
@@ -284,14 +281,14 @@ export function Navbar() {
           <div className="relative shrink-0" ref={dropdownRef}>
             <button
               onClick={() => setCivicMenuOpen(!civicMenuOpen)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 h-8 text-xs font-semibold transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 min-[480px]:px-3.5 h-9 text-[13px] font-semibold border transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                 civicMenuOpen
-                  ? "bg-zinc-100 dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400"
-                  : "text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/70"
+                  ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+                  : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:border-emerald-300 dark:hover:border-emerald-500/40"
               }`}
             >
               <Compass className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>{lang === "bn" ? "নাগরিক সেবা" : "Services"}</span>
+              <span className="hidden min-[480px]:inline">{lang === "bn" ? "নাগরিক সেবা" : "Services"}</span>
               <ChevronDown className={`h-3 w-3 text-zinc-400 transition-transform duration-200 ${civicMenuOpen ? "rotate-180" : ""}`} />
             </button>
 
@@ -305,7 +302,7 @@ export function Navbar() {
                 />
 
                 {/* Compact, Sleek International Mega Menu Dropdown */}
-                <div className="fixed left-1/2 -translate-x-1/2 top-14 sm:top-16 w-[min(860px,calc(100vw-24px))] max-h-[calc(100vh-80px)] overflow-y-auto rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-2xl z-50 space-y-3 animate-in fade-in zoom-in-95 duration-150 [&_li_a>div>span:nth-child(2)]:hidden [&_li_a]:items-center [&_li_a]:py-1 [&_li_a]:px-2 [&_li_a]:rounded-lg [&_li_a]:border-0">
+                <div className="fixed left-1/2 -translate-x-1/2 top-14 sm:top-16 w-[min(860px,calc(100vw-24px))] max-h-[calc(100vh-80px)] overflow-y-auto rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-[0_24px_60px_rgba(2,44,34,0.14)] z-50 space-y-3 animate-in fade-in zoom-in-95 duration-150 [&_li_a>div>span:nth-child(2)]:hidden [&_li_a]:items-center [&_li_a]:py-1 [&_li_a]:px-2 [&_li_a]:rounded-lg [&_li_a]:border-0">
                   <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
                     <div className="flex items-center gap-2">
                       <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -327,7 +324,7 @@ export function Navbar() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
                   {/* Column 1: যাতায়াত ও ট্রানজিট */}
                   <div className="space-y-2">
-                    <div className="text-[11px] font-black uppercase text-sky-700 dark:text-sky-400 tracking-wider flex items-center gap-1">
+                    <div className="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400 tracking-wider flex items-center gap-1">
                       <Bus className="h-3.5 w-3.5 text-sky-600" />
                       <span>{lang === "bn" ? "যাতায়াত ও ট্রানজিট" : "Transit & Travel"}</span>
                     </div>
@@ -444,7 +441,7 @@ export function Navbar() {
                         >
                           <Compass className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-black block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
+                            <span className="font-bold block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
                             <span className="text-[10px] text-teal-700 dark:text-teal-400">{lang === "bn" ? "৮ বিভাগ ও জেলাভিত্তিক ঘোরার জায়গা" : "All 8 Divisions & Local Hangouts"}</span>
                           </div>
                         </Link>
@@ -454,7 +451,7 @@ export function Navbar() {
 
                   {/* Column 2: জরুরি ও স্বাস্থ্য */}
                   <div className="space-y-2">
-                    <div className="text-[11px] font-black uppercase text-rose-700 dark:text-rose-400 tracking-wider flex items-center gap-1">
+                    <div className="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400 tracking-wider flex items-center gap-1">
                       <Hospital className="h-3.5 w-3.5 text-rose-600" />
                       <span>{lang === "bn" ? "জরুরি ও স্বাস্থ্যসেবা" : "Emergency & Health"}</span>
                     </div>
@@ -573,7 +570,7 @@ export function Navbar() {
                         >
                           <Compass className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-black block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
+                            <span className="font-bold block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
                             <span className="text-[10px] text-teal-700 dark:text-teal-400">{lang === "bn" ? "৮ বিভাগ ও জেলাভিত্তিক ঘোরার জায়গা" : "All 8 Divisions & Local Hangouts"}</span>
                           </div>
                         </Link>
@@ -583,7 +580,7 @@ export function Navbar() {
 
                   {/* Column 3: নাগরিক ইউটিলিটি ও বাজার */}
                   <div className="space-y-2">
-                    <div className="text-[11px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider flex items-center gap-1">
+                    <div className="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 tracking-wider flex items-center gap-1">
                       <Zap className="h-3.5 w-3.5 text-amber-600" />
                       <span>{lang === "bn" ? "ইউটিলিটি ও বাজার দর" : "Utilities & Market"}</span>
                     </div>
@@ -711,7 +708,7 @@ export function Navbar() {
                         >
                           <Compass className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-black block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
+                            <span className="font-bold block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
                             <span className="text-[10px] text-teal-700 dark:text-teal-400">{lang === "bn" ? "৮ বিভাগ ও জেলাভিত্তিক ঘোরার জায়গা" : "All 8 Divisions & Local Hangouts"}</span>
                           </div>
                         </Link>
@@ -721,7 +718,7 @@ export function Navbar() {
 
                   {/* Column 4: স্বর্ণের দর, রেমিট্যান্স, জমির হিসাব ও ক্যারিয়ার (NEW) */}
                   <div className="space-y-2 bg-emerald-50/40 dark:bg-emerald-950/20 p-2.5 rounded-2xl border border-emerald-200/70 dark:border-emerald-900/40">
-                    <div className="text-[11px] font-black uppercase text-emerald-700 dark:text-emerald-400 tracking-wider flex items-center gap-1">
+                    <div className="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400 tracking-wider flex items-center gap-1">
                       <Calculator className="h-3.5 w-3.5 text-emerald-600" />
                       <span>{lang === "bn" ? "স্বর্ণ, রেমিট্যান্স, জমি ও ক্যারিয়ার" : "Gold, Forex, Land & Career"}</span>
                     </div>
@@ -741,7 +738,7 @@ export function Navbar() {
                           <Coins className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="font-black block text-amber-900 dark:text-amber-200">{lang === "bn" ? "🥇 আজকের স্বর্ণের দাম (BAJUS)" : "🥇 BAJUS Gold Rate Today"}</span>
+                              <span className="font-bold block text-amber-900 dark:text-amber-200">{lang === "bn" ? "আজকের স্বর্ণের দাম (BAJUS)" : "BAJUS Gold Rate Today"}</span>
                               {!isSectionEnabled("menuGold") && (
                                 <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 rounded border border-amber-400">আপগ্রেড</span>
                               )}
@@ -765,7 +762,7 @@ export function Navbar() {
                           <Coins className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="font-black block text-emerald-900 dark:text-emerald-200">{lang === "bn" ? "💵 প্রবাসী রেমিট্যান্স ও মুদ্রা দর" : "💵 Forex & Remittance Rates"}</span>
+                              <span className="font-bold block text-emerald-900 dark:text-emerald-200">{lang === "bn" ? "প্রবাসী রেমিট্যান্স ও মুদ্রা দর" : "Forex & Remittance Rates"}</span>
                               {!isSectionEnabled("menuForex") && (
                                 <span className="text-[9px] font-black px-1.5 py-0.2 bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 rounded border border-amber-400">আপগ্রেড</span>
                               )}
@@ -782,7 +779,7 @@ export function Navbar() {
                         >
                           <Calculator className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-black block text-emerald-900 dark:text-emerald-200">{lang === "bn" ? "📐 জমির হিসাব ও মাপ কনভার্টার" : "📐 Land Area Calculator"}</span>
+                            <span className="font-bold block text-emerald-900 dark:text-emerald-200">{lang === "bn" ? "জমির হিসাব ও মাপ কনভার্টার" : "Land Area Calculator"}</span>
                             <span className="text-[10px] text-emerald-700 dark:text-emerald-400">{lang === "bn" ? "শতক, কাঠা, বিঘা, কানি ও বর্গফুট" : "Decimal, Katha, Bigha & Sqft"}</span>
                           </div>
                         </Link>
@@ -860,7 +857,7 @@ export function Navbar() {
                         >
                           <Compass className="h-4 w-4 text-teal-600 mt-0.5 shrink-0" />
                           <div>
-                            <span className="font-black block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
+                            <span className="font-bold block text-teal-900 dark:text-teal-200">{lang === "bn" ? "ভ্রমণ, দর্শনীয় স্থান ও অবসর" : "Tourist & Leisure Places"}</span>
                             <span className="text-[10px] text-teal-700 dark:text-teal-400">{lang === "bn" ? "৮ বিভাগ ও জেলাভিত্তিক ঘোরার জায়গা" : "All 8 Divisions & Local Hangouts"}</span>
                           </div>
                         </Link>
@@ -871,7 +868,7 @@ export function Navbar() {
 
                   {/* Dropdown Footer Strip */}
                   <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-                    <span>💡 {lang === "bn" ? "সঠিক সময়ে সঠিক ঠিকানায় — যাওয়ার আগে দেখে নিন।" : "Know before you go — right time, right place."}</span>
+                    <span>{lang === "bn" ? "সঠিক সময়ে সঠিক ঠিকানায় — যাওয়ার আগে দেখে নিন।" : "Know before you go — right time, right place."}</span>
                     <Link
                       href="/search"
                       onClick={() => setCivicMenuOpen(false)}
@@ -891,7 +888,7 @@ export function Navbar() {
           {/* 3. Language Switcher */}
           <button
             onClick={toggleLang}
-            className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg bg-zinc-100/80 hover:bg-zinc-200/70 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/70 transition-colors cursor-pointer shrink-0"
+            className="hidden sm:inline-flex items-center gap-1 px-3 h-9 rounded-full bg-white hover:border-emerald-300 dark:bg-zinc-900 dark:hover:border-emerald-500/40 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer shrink-0"
             title={lang === "bn" ? "Switch to English" : "বাংলায় দেখুন"}
             aria-label="Switch Language"
           >
@@ -910,8 +907,8 @@ export function Navbar() {
           {/* Quick Theme Switcher (Light / Dark) */}
           <button
             onClick={toggleTheme}
-            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-zinc-100/80 hover:bg-zinc-200/70 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/70 transition-colors cursor-pointer shrink-0"
-            title={resolvedTheme === "dark" ? (lang === "bn" ? "☀️ লাইট মোড চালু করুন" : "Switch to Light Mode") : (lang === "bn" ? "🌙 ডার্ক মোড চালু করুন" : "Switch to Dark Mode")}
+            className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-white hover:border-emerald-300 dark:bg-zinc-900 dark:hover:border-emerald-500/40 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer shrink-0"
+            title={resolvedTheme === "dark" ? (lang === "bn" ? "লাইট মোড চালু করুন" : "Switch to Light Mode") : (lang === "bn" ? "ডার্ক মোড চালু করুন" : "Switch to Dark Mode")}
             aria-label="Toggle Light and Dark Theme"
           >
             {resolvedTheme === "dark" ? (
@@ -924,8 +921,8 @@ export function Navbar() {
           {/* 4. User / Login Button (Same horizontal line) */}
           {user ? (
             <div className="relative group shrink-0">
-              <button className="flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-50/90 pl-1.5 pr-2.5 h-8 text-xs font-bold text-zinc-800 hover:border-emerald-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 shadow-2xs">
-                <div className="h-5 w-5 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center text-[10px] font-black shadow-2xs">
+              <button className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white pl-1.5 pr-3 h-9 text-xs font-semibold text-zinc-800 hover:border-emerald-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 transition-colors">
+                <div className="h-6 w-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[11px] font-bold">
                   {user.name.charAt(0).toUpperCase()}
                 </div>
                 <span className="max-w-[75px] sm:max-w-[100px] truncate">{user.name}</span>
@@ -984,17 +981,17 @@ export function Navbar() {
             <Link
               href="/login"
               aria-label={lang === "bn" ? "লগইন" : "Login"}
-              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 px-3.5 h-8 text-xs font-black transition-all shadow-xs hover:shadow-sm active:scale-95 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 min-[480px]:px-4 h-9 text-[13px] font-bold transition-colors shadow-sm active:scale-95 whitespace-nowrap shrink-0"
             >
-              <User className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
-              <span>{lang === "bn" ? "লগইন" : "Login"}</span>
+              <User className="h-3.5 w-3.5 text-white" />
+              <span className="hidden min-[480px]:inline">{lang === "bn" ? "লগইন" : "Login"}</span>
             </Link>
           )}
 
           {/* Mobile hamburger menu button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex items-center justify-center rounded-xl p-2 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-zinc-850 transition-colors border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800"
+            className="md:hidden flex items-center justify-center h-9 w-9 rounded-full text-zinc-700 hover:text-zinc-900 bg-white dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors border border-zinc-200 dark:border-zinc-800"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -1006,18 +1003,17 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-zinc-100 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-950 space-y-4 max-h-[85vh] overflow-y-auto">
           {/* Cartoon story banner inside drawer */}
-          <div className="p-3 rounded-2xl bg-gradient-to-r from-emerald-950 via-teal-950 to-zinc-900 border border-emerald-500/40 text-emerald-200 text-xs flex items-center justify-between">
+          <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 text-zinc-700 dark:text-zinc-200 text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-base">🇧🇩</span>
               <div>
-                <p className="font-extrabold text-white text-[11px]">নাগরিক তথ্য সুপার-অ্যাপ</p>
-                <p className="text-[10px] text-emerald-300/80">১০ জায়গায় না খুঁজে, সব এক অ্যাপে!</p>
+                <p className="font-bold text-zinc-900 dark:text-white text-xs">নাগরিক তথ্য সুপার-অ্যাপ</p>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">১০ জায়গায় না খুঁজে, সব এক অ্যাপে!</p>
               </div>
             </div>
             <Link
               href="/weather-aqi"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[10px] shrink-0 flex items-center gap-1"
+              className="px-2.5 py-1.5 rounded-full bg-emerald-600 text-white font-bold text-[11px] shrink-0 flex items-center gap-1"
             >
               <span>{telemetryData.weather.icon}</span>
               <span>{lang === "bn" ? telemetryData.weather.tempBn : telemetryData.weather.tempEn}</span>
@@ -1028,14 +1024,14 @@ export function Navbar() {
           <Link
             href="/weather-aqi"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center justify-between rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-teal-400/10 to-emerald-500/10 p-3 text-zinc-900 dark:text-zinc-100 shadow-xs"
+            className="flex items-center justify-between rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 text-zinc-900 dark:text-zinc-100"
           >
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-bold text-base shadow-xs shrink-0">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 text-base shrink-0">
                 {telemetryData.weather.icon}
               </span>
               <div>
-                <span className="font-black block text-xs">
+                <span className="font-bold block text-xs">
                   {lang === "bn" ? "ঢাকা আবহাওয়া ও নামাজের সময়সূচি" : "Dhaka Weather & Prayer Times"}
                 </span>
                 <span className="text-[11px] text-zinc-600 dark:text-zinc-300">
@@ -1045,7 +1041,7 @@ export function Navbar() {
                 </span>
               </div>
             </div>
-            <span className="text-[9px] font-black uppercase bg-emerald-600 text-white px-2 py-0.5 rounded-full shadow-2xs shrink-0">
+            <span className="text-[9px] font-bold uppercase bg-emerald-600 text-white px-2 py-0.5 rounded-full shrink-0">
               LIVE
             </span>
           </Link>
@@ -1068,12 +1064,12 @@ export function Navbar() {
               {resolvedTheme === "dark" ? (
                 <>
                   <Sun className="h-4 w-4 text-amber-400" />
-                  <span>{lang === "bn" ? "☀️ লাইট মোড" : "Light Mode"}</span>
+                  <span>{lang === "bn" ? "লাইট মোড" : "Light Mode"}</span>
                 </>
               ) : (
                 <>
                   <Moon className="h-4 w-4 text-indigo-500" />
-                  <span>{lang === "bn" ? "🌙 ডার্ক মোড" : "Dark Mode"}</span>
+                  <span>{lang === "bn" ? "ডার্ক মোড" : "Dark Mode"}</span>
                 </>
               )}
             </button>
@@ -1099,7 +1095,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 py-2.5 text-indigo-900 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300 font-bold"
             >
               <Moon className="h-4 w-4 text-indigo-600" />
-              <span>{lang === "bn" ? "🌙 রাত জাগা ঢাকা" : "🌙 Night Owl"}</span>
+              <span>{lang === "bn" ? "রাত জাগা ঢাকা" : "Night Owl"}</span>
             </Link>
 
             <Link
@@ -1114,8 +1110,8 @@ export function Navbar() {
 
           {/* Category Group 1: 🚗 যাতায়াত ও ট্রানজিট */}
           <div className="space-y-1.5 pt-1">
-            <p className="text-[11px] font-black uppercase text-sky-700 dark:text-sky-400 tracking-wider">
-              {lang === "bn" ? "🚗 যাতায়াত ও ট্রানজিট" : "🚗 Transit & Travel"}
+            <p className="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400 tracking-wider">
+              {lang === "bn" ? "যাতায়াত ও ট্রানজিট" : "Transit & Travel"}
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               <Link
@@ -1187,8 +1183,8 @@ export function Navbar() {
 
           {/* Category Group 2: 🏥 জরুরি ও স্বাস্থ্যসেবা */}
           <div className="space-y-1.5 pt-1">
-            <p className="text-[11px] font-black uppercase text-rose-700 dark:text-rose-400 tracking-wider">
-              {lang === "bn" ? "🏥 জরুরি ও স্বাস্থ্যসেবা" : "🏥 Emergency & Healthcare"}
+            <p className="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400 tracking-wider">
+              {lang === "bn" ? "জরুরি ও স্বাস্থ্যসেবা" : "Emergency & Healthcare"}
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               <Link
@@ -1236,8 +1232,8 @@ export function Navbar() {
 
           {/* Category Group 3: ⚡ নাগরিক ইউটিলিটি ও বাজার */}
           <div className="space-y-1.5 pt-1">
-            <p className="text-[11px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
-              {lang === "bn" ? "⚡ ইউটিলিটি ও বাজার দর" : "⚡ Utilities & Living"}
+            <p className="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 tracking-wider">
+              {lang === "bn" ? "ইউটিলিটি ও বাজার দর" : "Utilities & Living"}
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               <Link
@@ -1330,10 +1326,10 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Category Group 4: 🥇 স্বর্ণের দর, রেমিট্যান্স, জমির হিসাব ও ক্যারিয়ার */}
+          {/* Category Group 4: স্বর্ণের দর, রেমিট্যান্স, জমির হিসাব ও ক্যারিয়ার */}
           <div className="space-y-1.5 pt-1">
-            <p className="text-[11px] font-black uppercase text-emerald-700 dark:text-emerald-400 tracking-wider">
-              {lang === "bn" ? "🥇 স্বর্ণ, রেমিট্যান্স, জমির হিসাব ও ক্যারিয়ার" : "🥇 Gold, Forex, Land & Career"}
+            <p className="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400 tracking-wider">
+              {lang === "bn" ? "স্বর্ণ, রেমিট্যান্স, জমির হিসাব ও ক্যারিয়ার" : "Gold, Forex, Land & Career"}
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               <Link
