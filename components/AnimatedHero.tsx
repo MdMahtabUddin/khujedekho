@@ -613,8 +613,8 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     icon: Briefcase,
                     titleBn: "সরকারি সেবা ও চাকরি",
                     titleEn: "Gov Services",
-                    subBn: "১৭টি সেবা ও সার্কুলার",
-                    subEn: "17 Modules & Circulars",
+                    subBn: "১২টি কাগজপত্র মডিউল ও সার্কুলার",
+                    subEn: "12 Kagojpotro Modules & Circulars",
                     accent: "text-emerald-300 bg-emerald-500/15 border-emerald-400/25",
                   },
                 ].map((card) => {

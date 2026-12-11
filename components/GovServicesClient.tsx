@@ -1,6 +1,6 @@
 ﻿"use client";
 
-// app/gov-services/page.tsx - Comprehensive Bangladesh National Civic Portal: Govt Jobs, Education, Vaccines, Tax/Bills, Share Market & Fees
+// Kagojpotro module portal (12 modules) + standalone Govt Jobs / Education / Share Market pages
 import { toBnDigit, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
@@ -13,7 +13,6 @@ import {
   getJobDeadlineCountdown,
   EDUCATION_BOARD_UPDATES,
   getLiveEducationUpdates,
-  VACCINATION_SCHEDULE,
   INCOME_TAX_SLABS,
   UTILITY_BILL_GUIDELINES,
   SHARE_MARKET_DATA,
@@ -48,13 +47,11 @@ import {
   TRAFFIC_SIGNS_GUIDE,
 } from "@/lib/brtaGuideData";
 import GovOfficialMonitorHub from "@/components/GovOfficialMonitorHub";
-import DghsSystemsPanel from "@/components/DghsSystemsPanel";
 import ClusterUniversitiesDirectory from "@/components/ClusterUniversitiesDirectory";
 import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import {
   Briefcase,
   GraduationCap,
-  HeartPulse,
   TrendingUp,
   TrendingDown,
   ShieldCheck,
@@ -90,37 +87,35 @@ import {
   Plane,
   Landmark,
   FileBadge,
-  Hospital,
-  Stethoscope,
-  Pill,
-  Syringe,
   Users,
 } from "lucide-react";
 
-import { MedicalTestItem, MEDICAL_TEST_FEES, GOVT_HOSPITAL_BED_CHARGES, GOVT_FREE_HEALTH_BENEFITS } from "@/lib/healthHubData";
-export function GovServicesContent({ initialTab, detail = false, hideNavigator = false }: { initialTab?: string; detail?: boolean; hideNavigator?: boolean }) {
+// Kagojpotro (কাগজপত্র) module registry — exactly these 12 modules belong to
+// the /gov_services hub. Govt jobs, education and share market are standalone
+// (স্বতন্ত্র) pages linked from দ্রুত টুলস / Quick Access, NOT Kagojpotro modules.
+export type KagojpotroModuleKey =
+  | "prizebond"
+  | "smart_tools"
+  | "tax_bills"
+  | "nid"
+  | "brta"
+  | "passport"
+  | "gd_police"
+  | "land_mutation"
+  | "bdris"
+  | "public_demanded"
+  | "dncrp"
+  | "bmet";
+export const KAGOJPOTRO_MODULE_KEYS: KagojpotroModuleKey[] = [
+  "prizebond", "smart_tools", "tax_bills", "nid", "brta", "passport",
+  "gd_police", "land_mutation", "bdris", "public_demanded", "dncrp", "bmet",
+];
+type StandaloneServiceKey = "jobs" | "education" | "share_market";
+type TabKey = KagojpotroModuleKey | StandaloneServiceKey;
+
+export function GovServicesContent({ initialTab, detail = false, hideNavigator = false, standalone = false }: { initialTab?: string; detail?: boolean; hideNavigator?: boolean; standalone?: boolean }) {
   const { lang } = useLanguage();
   const { isSectionEnabled } = useSectionSettings();
-
-  // Tab state (6 Dedicated Citizen Services in the switcher)
-  type TabKey =
-    | "jobs"
-    | "education"
-    | "prizebond"
-    | "smart_tools"
-    | "share_market"
-    | "tax_bills"
-    | "health_vaccine"
-    | "nid"
-    | "brta"
-    | "passport"
-    | "gd_police"
-    | "land_mutation"
-    | "bdris"
-    | "public_demanded"
-    | "dncrp"
-    | "bmet"
-    | "citizen_fees";
   const requestedTab = (initialTab as TabKey) || "passport";
   const [activeTab, setActiveTab] = useState<TabKey>(requestedTab);
   const [showAllServicesGrid, setShowAllServicesGrid] = useState<boolean>(false);
@@ -146,8 +141,6 @@ export function GovServicesContent({ initialTab, detail = false, hideNavigator =
         "bmet",
       ].includes(t)) {
         setFeeSubTab(t as CitizenSubTabKey);
-      } else if (t === "citizen_fees") {
-        setFeeSubTab("all");
       }
     }
     const srv = params.get("service") as CitizenSubTabKey | null;
@@ -467,39 +460,6 @@ export function GovServicesContent({ initialTab, detail = false, hideNavigator =
     return { years, months, days, totalDays, within32 };
   }, [ageBirthDate, ageTargetDate]);
 
-  // 5. HEALTHCARE & MEDICAL GUIDE STATE
-  const [healthSubTab, setHealthSubTab] = useState<"medical_costs" | "hospital_beds" | "vaccines" | "free_medicines">("medical_costs");
-  const [medicalSearchQuery, setMedicalSearchQuery] = useState<string>("");
-  const [medicalCategoryFilter, setMedicalCategoryFilter] = useState<string>("all");
-
-  const filteredMedicalTests = useMemo(() => {
-    let list = MEDICAL_TEST_FEES;
-    if (medicalCategoryFilter !== "all") {
-      list = list.filter((item) => item.category === medicalCategoryFilter);
-    }
-    if (medicalSearchQuery.trim()) {
-      const q = medicalSearchQuery.trim().toLowerCase();
-      list = list.filter(
-        (item) =>
-          item.nameBn.toLowerCase().includes(q) ||
-          item.nameEn.toLowerCase().includes(q) ||
-          item.categoryBn.toLowerCase().includes(q) ||
-          item.importanceBn.toLowerCase().includes(q) ||
-          item.govtFeeBn.toLowerCase().includes(q)
-      );
-    }
-    return list;
-  }, [medicalCategoryFilter, medicalSearchQuery]);
-
-  // VACCINE FILTER
-  const [vaccineAgeFilter, setVaccineAgeFilter] = useState<string>("all");
-  const filteredVaccines = useMemo(() => {
-    if (vaccineAgeFilter === "all") return VACCINATION_SCHEDULE;
-    return VACCINATION_SCHEDULE.filter((v) =>
-      vaccineAgeFilter === "child" ? !v.id.includes("hpv") : v.id.includes("hpv")
-    );
-  }, [vaccineAgeFilter]);
-
   // 6. TAX CALCULATOR
   const [annualIncome, setAnnualIncome] = useState<number>(600000);
   const [isFemaleOrSenior, setIsFemaleOrSenior] = useState(false);
@@ -595,7 +555,7 @@ export function GovServicesContent({ initialTab, detail = false, hideNavigator =
   const [feeSubTab, setFeeSubTab] = useState<CitizenSubTabKey>(initialFeeSubTab);
   const [citizenSearchQuery, setCitizenSearchQuery] = useState<string>("");
 
-  // Interactive GD Draft Generator State inside citizen_fees
+  // Interactive GD Draft Generator State (gd_police module)
   const [gdApplicantName, setGdApplicantName] = useState<string>("");
   const [gdThanaName, setGdThanaName] = useState<string>("রমনা");
   const [gdDistrictName, setGdDistrictName] = useState<string>("ঢাকা");
@@ -795,11 +755,6 @@ ${gdApplicantName || "[আপনার নাম]"}
       portalName: "জাতীয় রাজস্ব বোর্ড (NBR) ই-রিটার্ন",
       hotline: "০৯৬১২-৭১৭১৭১",
     },
-    health_vaccine: {
-      portalUrl: "https://dghs.gov.bd",
-      portalName: "স্বাস্থ্য অধিদপ্তর ও ইপিআই টিকাদান পোর্টাল",
-      hotline: "১৬২৬৩",
-    },
     nid: {
       portalUrl: "https://services.nidw.gov.bd",
       portalName: "নির্বাচন কমিশন NID উইং পোর্টাল",
@@ -878,8 +833,6 @@ ${gdApplicantName || "[আপনার নাম]"}
       "bmet",
     ].includes(tabId)) {
       setFeeSubTab(tabId as CitizenSubTabKey);
-    } else if (tabId === "citizen_fees") {
-      setFeeSubTab("all");
     }
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
@@ -890,13 +843,9 @@ ${gdApplicantName || "[আপনার নাম]"}
   };
 
     const modKeyMap: Record<string, keyof SectionSettings> = {
-    jobs: "govModJobs",
-    education: "govModEducation",
     prizebond: "govModPrizebond",
     smart_tools: "govModSmartTools",
-    share_market: "govModShareMarket",
     tax_bills: "govModTaxBills",
-    health_vaccine: "govModHealthVaccine",
     nid: "govModNid",
     brta: "govModBrta",
     passport: "govModPassport",
@@ -906,7 +855,6 @@ ${gdApplicantName || "[আপনার নাম]"}
     public_demanded: "govModPublicDemanded",
     dncrp: "govModDncrp",
     bmet: "govModBmet",
-    citizen_fees: "govModCitizenFees",
   };
 
   const displayedModules = useMemo(() => {
@@ -967,12 +915,6 @@ ${gdApplicantName || "[আপনার নাম]"}
           { label: "হিসাব নির্ভুলতা", value: "১০০% স্ট্যান্ডার্ড", sub: "সরকারি গেজেট ও বিধিমালা", color: "text-teal-300" },
           { label: "ডাটা নিরাপত্তা", value: "ইন-ব্রাউজার হিসাব", sub: "কোনো তথ্য সংরক্ষিত হয় না", color: "text-sky-300" },
         ];
-      case "health_vaccine":
-        return [
-          { label: "সরকারি ওপিডি টিকিট", value: "মাত্র ৳ ১০", sub: "মেডিকেল কলেজ ও জেলা সদর", color: "text-emerald-400" },
-          { label: "ল্যাব টেস্ট সেভিংস", value: "৭০-৮০% সাশ্রয়ী", sub: "সরকারি গেজেট নির্ধারিত ফি", color: "text-amber-300" },
-          { label: "২৪/৭ ডাক্তার পরামর্শ", value: "হটলাইন ১৬২৬৩", sub: "স্বাস্থ্য বাতায়ন ফ্রি সেবা", color: "text-rose-400" },
-        ];
       case "tax_bills":
         return [
           { label: "করমুক্ত বার্ষিক আয়সীমা", value: "৳ ৩,৫০,০০০+", sub: "নারী ও প্রবীণদের ৳ ৪ লাখ", color: "text-amber-400" },
@@ -994,7 +936,7 @@ ${gdApplicantName || "[আপনার নাম]"}
       {/* 1. TOP 6-SERVICE EXECUTIVE NAVIGATOR (COMPACT HORIZONTAL BAR & OPTIONAL EXPAND) */}
       {/* Hidden on the /gov_services hub (hideNavigator): the Kagojpotro hero grid above already navigates the modules there. */}
       {/* ========================================================================= */}
-      {!detail && !hideNavigator && (<>
+      {!detail && !hideNavigator && !standalone && (<>
       <div className="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-md shadow-zinc-200/40 dark:shadow-none overflow-hidden backdrop-blur-md">
         
         {/* Top Header Bar: Breadcrumb + Portal Identity + Live Telemetry + View All Services Toggle */}
@@ -1296,15 +1238,17 @@ ${gdApplicantName || "[আপনার নাম]"}
       </div>
       </>)}
 
-      {/* DETAIL MODE: slim back bar to the Kagojpotro hub (standalone module routes) */}
-      {detail && (
+      {/* DETAIL MODE: slim back bar — Kagojpotro modules return to the hub;
+          standalone pages (jobs/education/share market) return home and carry
+          no Kagojpotro branding or navigation. */}
+      {(detail || standalone) && (
         <div className="mx-auto max-w-7xl">
           <Link
-            href="/gov_services"
+            href={standalone ? "/" : "/gov_services"}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 text-xs font-black text-emerald-700 dark:text-emerald-400 shadow-sm transition-all hover:bg-emerald-50 dark:hover:bg-zinc-800 hover:border-emerald-300 dark:hover:border-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
           >
             <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-            <span>{lang === "bn" ? "কাগজপত্র হাব" : "Kagojpotro Hub"}</span>
+            <span>{standalone ? (lang === "bn" ? "মূল পাতা" : "Home") : lang === "bn" ? "কাগজপত্র হাব" : "Kagojpotro Hub"}</span>
           </Link>
         </div>
       )}
@@ -2796,590 +2740,6 @@ ${gdApplicantName || "[আপনার নাম]"}
         </div>
       )}
 
-      {/* TAB CONTENT 5: COMPREHENSIVE NATIONAL HEALTHCARE & MEDICAL COST GUIDE */}
-      {activeTab === "health_vaccine" && (
-        <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8 animate-in fade-in duration-200">
-          {/* Sub-tab Navigation Switcher */}
-          <div className="bg-white dark:bg-zinc-900 p-2 sm:p-2.5 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 shadow-xs flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <button
-              onClick={() => setHealthSubTab("medical_costs")}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all shrink-0 cursor-pointer ${
-                healthSubTab === "medical_costs"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-700/25"
-                  : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-              }`}
-            >
-              <Stethoscope className="h-4 w-4" />
-              <span>মেডিকেল টেস্ট ও ফি গাইড</span>
-              <span
-                className={`ml-1 text-[11px] px-1.5 py-0.5 rounded-full font-mono ${
-                  healthSubTab === "medical_costs"
-                    ? "bg-emerald-500 text-white"
-                    : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
-                }`}
-              >
-                {MEDICAL_TEST_FEES.length}
-              </span>
-            </button>
-
-            <button
-              onClick={() => setHealthSubTab("hospital_beds")}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all shrink-0 cursor-pointer ${
-                healthSubTab === "hospital_beds"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-700/25"
-                  : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-              }`}
-            >
-              <Hospital className="h-4 w-4" />
-              <span>সরকারি হাসপাতাল ও আইসিইউ</span>
-              <span
-                className={`ml-1 text-[11px] px-1.5 py-0.5 rounded-full font-mono ${
-                  healthSubTab === "hospital_beds"
-                    ? "bg-emerald-500 text-white"
-                    : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
-                }`}
-              >
-                {GOVT_HOSPITAL_BED_CHARGES.length}
-              </span>
-            </button>
-
-            <button
-              onClick={() => setHealthSubTab("vaccines")}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all shrink-0 cursor-pointer ${
-                healthSubTab === "vaccines"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-700/25"
-                  : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-              }`}
-            >
-              <Syringe className="h-4 w-4" />
-              <span>শিশু ও কিশোরী ইপিআই টিকা</span>
-              <span
-                className={`ml-1 text-[11px] px-1.5 py-0.5 rounded-full font-mono ${
-                  healthSubTab === "vaccines"
-                    ? "bg-emerald-500 text-white"
-                    : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
-                }`}
-              >
-                {VACCINATION_SCHEDULE.length}
-              </span>
-            </button>
-
-            <button
-              onClick={() => setHealthSubTab("free_medicines")}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all shrink-0 cursor-pointer ${
-                healthSubTab === "free_medicines"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-700/25"
-                  : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-              }`}
-            >
-              <Pill className="h-4 w-4" />
-              <span>ফ্রি সরকারি ঔষধ ও অনুদান</span>
-              <span
-                className={`ml-1 text-[11px] px-1.5 py-0.5 rounded-full font-mono ${
-                  healthSubTab === "free_medicines"
-                    ? "bg-emerald-500 text-white"
-                    : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
-                }`}
-              >
-                {GOVT_FREE_HEALTH_BENEFITS.length}
-              </span>
-            </button>
-          </div>
-
-          {/* Quick 24/7 Health Hotlines Bar */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <a
-              href="tel:16263"
-              className="group p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-white dark:from-rose-950/30 dark:to-zinc-900 border border-rose-200/80 dark:border-rose-900/60 flex items-center gap-3 hover:shadow-md transition-all"
-            >
-              <div className="h-10 w-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-rose-600/30 group-hover:scale-105 transition-transform">
-                <HeartPulse className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-[10px] font-bold text-rose-700 dark:text-rose-300 block truncate">
-                  স্বাস্থ্য বাতায়ন (ডাক্তার পরামর্শ)
-                </span>
-                <p className="text-base sm:text-lg font-black font-mono text-zinc-900 dark:text-white leading-tight">
-                  ১৬২৬৩
-                </p>
-                <span className="text-[10px] text-zinc-500">২৪ ঘণ্টা ফ্রি কল</span>
-              </div>
-            </a>
-
-            <a
-              href="tel:10655"
-              className="group p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-zinc-900 border border-emerald-200/80 dark:border-emerald-900/60 flex items-center gap-3 hover:shadow-md transition-all"
-            >
-              <div className="h-10 w-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-emerald-600/30 group-hover:scale-105 transition-transform">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 block truncate">
-                  আইইডিসিআর (সংক্রামক রোগ)
-                </span>
-                <p className="text-base sm:text-lg font-black font-mono text-zinc-900 dark:text-white leading-tight">
-                  ১০৬৫৫
-                </p>
-                <span className="text-[10px] text-zinc-500">জরুরি রোগ নিয়ন্ত্রণ</span>
-              </div>
-            </a>
-
-            <a
-              href="tel:999"
-              className="group p-3.5 rounded-2xl bg-gradient-to-br from-blue-50 to-white dark:from-blue-950/30 dark:to-zinc-900 border border-blue-200/80 dark:border-blue-900/60 flex items-center gap-3 hover:shadow-md transition-all"
-            >
-              <div className="h-10 w-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-blue-600/30 group-hover:scale-105 transition-transform">
-                <Phone className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 block truncate">
-                  জাতীয় জরুরি সেবা (অ্যাম্বুলেন্স)
-                </span>
-                <p className="text-base sm:text-lg font-black font-mono text-zinc-900 dark:text-white leading-tight">
-                  ৯৯৯
-                </p>
-                <span className="text-[10px] text-zinc-500">তাৎক্ষণিক রেসপন্স</span>
-              </div>
-            </a>
-
-            <a
-              href="tel:106"
-              className="group p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-white dark:from-amber-950/30 dark:to-zinc-900 border border-amber-200/80 dark:border-amber-900/60 flex items-center gap-3 hover:shadow-md transition-all"
-            >
-              <div className="h-10 w-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-amber-600/30 group-hover:scale-105 transition-transform">
-                <AlertTriangle className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 block truncate">
-                  দুদক অভিযোগ (চিকিৎসায় অনিয়ম)
-                </span>
-                <p className="text-base sm:text-lg font-black font-mono text-zinc-900 dark:text-white leading-tight">
-                  ১০৬
-                </p>
-                <span className="text-[10px] text-zinc-500">টোল-ফ্রি অভিযোগ</span>
-              </div>
-            </a>
-          </div>
-
-          {/* DGHS (স্বাস্থ্য অধিদপ্তর) Hospital Bed, OPD, Emergency, Dengue & Facilities Hub */}
-          <DghsSystemsPanel />
-
-          {/* ========================================================================= */}
-          {/* SUB-VIEW 1: MEDICAL TESTS & DIAGNOSTIC FEES COMPARISON                   */}
-          {/* ========================================================================= */}
-          {healthSubTab === "medical_costs" && (
-            <div className="space-y-6">
-              {/* Search & Category Filter Toolbar */}
-              <div className="bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-white flex items-center gap-2">
-                      <Stethoscope className="h-5 w-5 text-emerald-600" />
-                      <span>মেডিকেল ও ডায়াগনস্টিক টেস্ট ফি তুলনামূলক নির্দেশিকা</span>
-                    </h3>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                      স্বাস্থ্য অধিদপ্তর (DGHS) নির্ধারিত সরকারি ফি ও বেসরকারি ডায়াগনস্টিক সেন্টারের তুলনামূলক তালিকা।
-                    </p>
-                  </div>
-
-                  {/* Search Bar */}
-                  <div className="relative w-full md:w-80">
-                    <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-400" />
-                    <input
-                      type="text"
-                      placeholder="টেস্ট খুঁজুন (যেমন: CBC, আল্ট্রাসাউন্ড, ইসিজি)..."
-                      value={medicalSearchQuery}
-                      onChange={(e) => setMedicalSearchQuery(e.target.value)}
-                      className="w-full pl-9 pr-4 py-2 rounded-2xl bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-emerald-500"
-                    />
-                  </div>
-                </div>
-
-                {/* Category Pills */}
-                <div className="flex items-center gap-2 flex-wrap pt-1 border-t border-zinc-100 dark:border-zinc-800">
-                  <span className="text-[11px] font-bold text-zinc-400">ক্যাটাগরি:</span>
-                  {[
-                    { id: "all", labelBn: "সব টেস্ট", count: MEDICAL_TEST_FEES.length },
-                    { id: "blood", labelBn: "রক্ত পরীক্ষা", count: MEDICAL_TEST_FEES.filter((m) => m.category === "blood").length },
-                    { id: "imaging", labelBn: "ইমেজিং ও এক্স-রে", count: MEDICAL_TEST_FEES.filter((m) => m.category === "imaging").length },
-                    { id: "cardiac", labelBn: "হার্ট ও ইসিজি", count: MEDICAL_TEST_FEES.filter((m) => m.category === "cardiac").length },
-                    { id: "special", labelBn: "স্পেশাল ও এমআরআই", count: MEDICAL_TEST_FEES.filter((m) => m.category === "special").length },
-                  ].map((cat) => (
-                    <button
-                      key={cat.id}
-                      onClick={() => setMedicalCategoryFilter(cat.id)}
-                      className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                        medicalCategoryFilter === cat.id
-                          ? "bg-emerald-600 text-white shadow-xs"
-                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
-                      }`}
-                    >
-                      {cat.labelBn} ({cat.count})
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Notice Banner */}
-              <div className="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 flex items-start sm:items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
-                  <p className="text-emerald-950 dark:text-emerald-200 font-medium">
-                    সরকারি মেডিকেল কলেজ হাসপাতাল ও জেলা সদর হাসপাতালে এসব টেস্ট <strong>৭০% থেকে ৮০% পর্যন্ত কম খরচে</strong> করানো যায়।
-                  </p>
-                </div>
-                <span className="shrink-0 font-mono font-bold text-emerald-700 dark:text-emerald-300">
-                  দেখাচ্ছে: {filteredMedicalTests.length}টি
-                </span>
-              </div>
-
-              {/* Medical Test Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredMedicalTests.map((test) => (
-                  <div
-                    key={test.id}
-                    className="group rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-                  >
-                    <div className="space-y-4">
-                      {/* Top Header */}
-                      <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
-                        <div>
-                          <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-black bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 mb-1 border border-zinc-200/60 dark:border-zinc-700">
-                            {test.categoryBn}
-                          </span>
-                          <h4 className="font-black text-base text-zinc-900 dark:text-white leading-snug group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                            {test.nameBn}
-                          </h4>
-                          <span className="text-[11px] font-mono text-zinc-400 block">
-                            {test.nameEn}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Fee Comparison Grid */}
-                      <div className="grid grid-cols-2 gap-2 bg-zinc-50 dark:bg-zinc-850/80 p-3 rounded-2xl border border-zinc-100 dark:border-zinc-800">
-                        {/* Govt Fee */}
-                        <div className="space-y-0.5">
-                          <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider block">
-                            🏛️ সরকারি হাসপাতালে
-                          </span>
-                          <p className="text-base sm:text-lg font-black font-mono text-emerald-600 dark:text-emerald-400 leading-tight">
-                            {test.govtFeeBn}
-                          </p>
-                          <span className="text-[10px] text-zinc-500 font-medium">নির্ধারিত ফি</span>
-                        </div>
-
-                        {/* Private Fee */}
-                        <div className="space-y-0.5 border-l border-zinc-200 dark:border-zinc-750 pl-2.5">
-                          <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block">
-                            🏥 প্রাইভেট ল্যাবে
-                          </span>
-                          <p className="text-xs sm:text-sm font-bold font-mono text-zinc-700 dark:text-zinc-300 leading-tight mt-0.5">
-                            {test.privateFeeBn}
-                          </p>
-                          <span className="text-[10px] text-rose-500 dark:text-rose-400 font-bold">বেসরকারি গড়</span>
-                        </div>
-                      </div>
-
-                      {/* Preparation & Delivery */}
-                      <div className="space-y-2 text-xs">
-                        <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/50 flex items-start gap-2">
-                          <span className="text-amber-600 text-sm mt-0.5">⚠️</span>
-                          <div>
-                            <span className="font-bold text-amber-900 dark:text-amber-200 block text-[11px]">
-                              রোগীর প্রস্তুতি:
-                            </span>
-                            <span className="text-zinc-700 dark:text-zinc-300 text-[11px] leading-relaxed">
-                              {test.preparationBn}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 px-1">
-                          <span className="flex items-center gap-1">
-                            <Clock className="h-3 w-3 text-zinc-400" />
-                            <span>ডেলিভারি সময়:</span>
-                          </span>
-                          <strong className="text-zinc-800 dark:text-zinc-200 font-mono font-bold">
-                            {test.deliveryTimeBn}
-                          </strong>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Bottom Importance Footnote */}
-                    <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 mt-3 text-[11px] text-zinc-500 leading-relaxed">
-                      💡 <strong>কেন করা হয়:</strong> {test.importanceBn}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          )}
-
-          {/* ========================================================================= */}
-          {/* SUB-VIEW 2: GOVT HOSPITAL BED, CABIN & ICU CHARGES                       */}
-          {/* ========================================================================= */}
-          {healthSubTab === "hospital_beds" && (
-            <div className="space-y-6">
-              <div className="bg-white dark:bg-zinc-900 p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs font-black uppercase text-emerald-600 bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-900">
-                    স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয় নির্দেশিকা
-                  </span>
-                  <h3 className="text-lg font-black text-zinc-900 dark:text-white mt-1">
-                    সরকারি হাসপাতালের ভর্তি, বেড, কেবিন ও আইসিইউ সরকারি চার্জ তালিকা
-                  </h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                    ঢাকা মেডিকেল, পিজি (BSMMU), সোহরাওয়ার্দী, হৃদরোগ ইনস্টিটিউট ও দেশের সকল মেডিকেল কলেজ হাসপাতালের অফিসিয়াল রেট।
-                  </p>
-                </div>
-
-                <div className="shrink-0 flex items-center gap-2">
-                  <span className="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black shadow-xs">
-                    ✓ কোনো বাড়তি চার্জ নেই
-                  </span>
-                </div>
-              </div>
-
-              {/* Grid of Hospital Bed Charges */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                {GOVT_HOSPITAL_BED_CHARGES.map((bed) => (
-                  <div
-                    key={bed.typeBn}
-                    className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] hover:shadow-lg transition-all flex flex-col justify-between"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
-                        <span className="text-[10px] font-bold text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
-                          {bed.subBn}
-                        </span>
-                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-md border ${bed.color}`}>
-                          {bed.badgeBn}
-                        </span>
-                      </div>
-
-                      <h4 className="font-black text-base text-zinc-900 dark:text-white leading-snug">
-                        {bed.typeBn}
-                      </h4>
-
-                      <div className="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50">
-                        <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 block uppercase">
-                          সরকারি চার্জ:
-                        </span>
-                        <p className="text-base sm:text-lg font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
-                          {bed.rateBn}
-                        </p>
-                      </div>
-
-                      <div className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                        📝 <strong>বিস্তারিত:</strong> {bed.notesBn}
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center justify-between">
-                      <span>ভর্তি কাউন্টার: নিচতলা</span>
-                      <span>২৪ ঘণ্টা সচল</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          )}
-
-          {/* ========================================================================= */}
-          {/* SUB-VIEW 3: EXPANDED PROGRAMME ON IMMUNIZATION (EPI) VACCINES             */}
-          {/* ========================================================================= */}
-          {healthSubTab === "vaccines" && (
-            <div className="space-y-6">
-              {/* Header & Filter */}
-              <div className="bg-white dark:bg-zinc-900 p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs font-black uppercase text-rose-600 bg-rose-50 dark:bg-rose-950/80 px-2.5 py-0.5 rounded-full border border-rose-200 dark:border-rose-900">
-                    জাতীয় সম্প্রসারিত টিকাদান কর্মসূচি (EPI)
-                  </span>
-                  <h3 className="text-lg font-black text-zinc-900 dark:text-white mt-1">
-                    শিশু ও কিশোরীদের সরকারি টিকাদান শিডিউল ও স্বাস্থ্য সতর্কতা
-                  </h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                    ১০টি মারাত্মক রোগ থেকে শিশুকে সুরক্ষিত রাখতে বিনামূল্যে সম্পূর্ণ সরকারি ব্যবস্থাপনায় টিকা দেওয়া হয়।
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setVaccineAgeFilter("all")}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      vaccineAgeFilter === "all"
-                        ? "bg-rose-600 text-white shadow-xs"
-                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
-                    }`}
-                  >
-                    সকল টিকা ({VACCINATION_SCHEDULE.length})
-                  </button>
-                  <button
-                    onClick={() => setVaccineAgeFilter("child")}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      vaccineAgeFilter === "child"
-                        ? "bg-rose-600 text-white shadow-xs"
-                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
-                    }`}
-                  >
-                    শিশু ইপিআই (০-১৫ মাস)
-                  </button>
-                  <button
-                    onClick={() => setVaccineAgeFilter("hpv")}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      vaccineAgeFilter === "hpv"
-                        ? "bg-rose-600 text-white shadow-xs"
-                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
-                    }`}
-                  >
-                    এইচপিভি (কিশোরী)
-                  </button>
-                </div>
-              </div>
-
-              {/* Vaccines Schedule Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredVaccines.map((vax) => (
-                  <div
-                    key={vax.id}
-                    className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] hover:shadow-lg transition-all space-y-3.5 flex flex-col justify-between"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
-                        <div>
-                          <h4 className="font-black text-base text-zinc-900 dark:text-white">
-                            {vax.vaccineNameBn}
-                          </h4>
-                          <span className="text-[11px] text-zinc-400 font-mono block">
-                            {vax.vaccineNameEn}
-                          </span>
-                        </div>
-                        <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-0.5 text-[11px] font-black shrink-0 border border-emerald-300/40">
-                          {vax.costBn}
-                        </span>
-                      </div>
-
-                      <div className="bg-rose-50/70 dark:bg-rose-950/30 p-2.5 rounded-2xl border border-rose-100 dark:border-rose-900/60">
-                        <span className="text-[10px] font-bold text-rose-700 dark:text-rose-300 block">টিকা দেওয়ার উপযুক্ত সময়:</span>
-                        <p className="text-xs font-black text-zinc-900 dark:text-white mt-0.5">{vax.targetAgeBn}</p>
-                      </div>
-
-                      <div className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300">
-                        <p>
-                          🛡️ <strong>প্রতিরোধক রোগ:</strong> {vax.preventsDiseaseBn}
-                        </p>
-                        <p>
-                          💉 <strong>ডোজ ও প্রয়োগ:</strong> {vax.doseNumberBn}
-                        </p>
-                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                          💡 <strong>পরামর্শ:</strong> {vax.importantNotesBn}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800 text-[11px] text-zinc-500 flex items-center justify-between">
-                      <span>টিকাদান কেন্দ্র: ইপিআই ক্লিনিক</span>
-                      {vax.id.includes("hpv") && (
-                        <a
-                          href="https://vaxepi.gov.bd"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-bold hover:underline"
-                        >
-                          <span>vaxepi.gov.bd</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          )}
-
-          {/* ========================================================================= */}
-          {/* SUB-VIEW 4: FREE GOVERNMENT MEDICINES & SOCIAL WELFARE GRANTS             */}
-          {/* ========================================================================= */}
-          {healthSubTab === "free_medicines" && (
-            <div className="space-y-6">
-              <div className="bg-white dark:bg-zinc-900 p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs font-black uppercase text-emerald-600 bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-900">
-                    নাগরিক সামাজিক নিরাপত্তা ও স্বাস্থ্য সুরক্ষা
-                  </span>
-                  <h3 className="text-lg font-black text-zinc-900 dark:text-white mt-1">
-                    বিনামূল্যে সরকারি ঔষধ, চিকিৎসা অনুদান ও প্রসূতি সেবা নির্দেশিকা
-                  </h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                    প্রতিটি সরকারি হাসপাতাল ও কমিউনিটি ক্লিনিক থেকে বিনামূল্যে ঔষধ ও জটিল রোগে এককালীন আর্থিক সহায়তা পাওয়ার নিয়ম।
-                  </p>
-                </div>
-              </div>
-
-              {/* 4 Citizen Benefit Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {GOVT_FREE_HEALTH_BENEFITS.map((benefit) => (
-                  <div
-                    key={benefit.titleBn}
-                    className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm ring-1 ring-zinc-950/[0.03] dark:ring-white/[0.04] hover:shadow-lg transition-all space-y-4 flex flex-col justify-between"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
-                        <span className="text-[11px] font-black text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-200/80 dark:border-emerald-800/60">
-                          {benefit.badgeBn}
-                        </span>
-                        <span className="text-xs font-mono font-bold text-zinc-500">
-                          সরকারি স্বাস্থ্য নিশ্চয়তা
-                        </span>
-                      </div>
-
-                      <h4 className="font-black text-lg text-zinc-900 dark:text-white leading-snug">
-                        {benefit.titleBn}
-                      </h4>
-
-                      <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal">
-                        {benefit.descBn}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs">
-                      {benefit.hotline ? (
-                        <a
-                          href={`tel:${benefit.hotline.replace(/[^0-9]/g, "")}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs transition-colors shadow-xs"
-                        >
-                          <Phone className="h-3.5 w-3.5" />
-                          <span>{benefit.actionText}</span>
-                        </a>
-                      ) : benefit.portalUrl ? (
-                        <a
-                          href={benefit.portalUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs transition-colors shadow-xs"
-                        >
-                          <span>{benefit.actionText}</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      ) : (
-                        <span className="text-zinc-500 font-bold">{benefit.actionText}</span>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          )}
-        </div>
-      )}
-
       {/* TAB CONTENT 4: INCOME TAX & UTILITY BILLS */}
       {activeTab === "tax_bills" && (
         <div className="mx-auto max-w-7xl space-y-8 animate-in fade-in duration-200">
@@ -3908,7 +3268,6 @@ ${gdApplicantName || "[আপনার নাম]"}
 
       {/* TAB CONTENT: COMPREHENSIVE CITIZEN SERVICES (NID, BRTA, PASSPORT, GD, LAND, BDRIS, TIN/TRADE, DNCRP, BMET & ALL FEES) */}
       {[
-        "citizen_fees",
         "nid",
         "brta",
         "passport",

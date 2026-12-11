@@ -1,4 +1,4 @@
-// lib/govServicesSeo.ts - Comprehensive SEO Metadata & Structured Data for 17 Bangladesh Govt & Civic Service Hubs
+// lib/govServicesSeo.ts - Comprehensive SEO Metadata & Structured Data for 12 Kagojpotro Modules + 3 Standalone Govt Service Hubs (jobs/education/share market)
 import type { Metadata } from "next";
 
 export interface GovServiceSeoItem {
@@ -104,21 +104,6 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
       "nbr etax service",
     ],
     serviceNameBn: "আয়কর, ই-রিটার্ন ও ইউটিলিটি বিল গাইড",
-  },
-  health_vaccine: {
-    tab: "health_vaccine",
-    slug: "gov-services-health_vaccine",
-    title: "সরকারি ইপিআই (EPI) টিকাদান সময়সূচী ও HPV ভ্যাকসিন",
-    description:
-      "নবজাতক ও শিশুদের সরকারি বিনামূল্যে ইপিআই (EPI) টিকার পূর্ণাঙ্গ চার্ট, ভ্যাকসিন রেজিস্ট্রেশন (vaxepi.gov.bd), এইচপিভি টিকা ও সরকারি স্বাস্থ্যসেবা নির্দেশিকা।",
-    keywords: [
-      "শিশুদের টিকার তালিকা",
-      "epi vaccination schedule bangladesh",
-      "vaxepi নিবন্ধন",
-      "hpv vaccine bangladesh",
-      "সরকারি টিকা কার্ড ডাউনলোড",
-    ],
-    serviceNameBn: "সরকারি টিকাদান ও স্বাস্থ্যসেবা",
   },
   nid: {
     tab: "nid",
@@ -254,21 +239,6 @@ export const GOV_SERVICES_SEO: Record<string, GovServiceSeoItem> = {
       "বিদেশ যাওয়ার সরকারি নিয়ম",
     ],
     serviceNameBn: "বিএমইটি ও প্রবাসী কর্মসংস্থান সেবা",
-  },
-  citizen_fees: {
-    tab: "citizen_fees",
-    slug: "gov-services-citizen_fees",
-    title: "সকল সরকারি সেবার নির্ধারিত ফি তালিকা ২০২৬",
-    description:
-      "ই-পাসপোর্ট, জাতীয় পরিচয়পত্র (NID), ড্রাইভিং লাইসেন্স, ভূমি ই-নামজারি, জন্ম নিবন্ধন ও পুলিশ ক্লিয়ারেন্সের প্রকৃত সরকারি ফি চার্ট।",
-    keywords: [
-      "সরকারি সেবার ফি তালিকা",
-      "ই পাসপোর্ট সরকারি ফি",
-      "এনআইডি সংশোধন ফি কত",
-      "ই নামজারি সরকারি ফি ১১৭০ টাকা",
-      "government service fee chart bangladesh",
-    ],
-    serviceNameBn: "সকল সরকারি ফি ও নাগরিক সেবা চার্ট",
   },
 };
 

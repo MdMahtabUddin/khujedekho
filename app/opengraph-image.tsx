@@ -132,7 +132,7 @@ export default function OpenGraphImage() {
               "Transit & Routes",
               "BAJUS Gold & Forex",
               "Emergency 999 & ICU",
-              "17+ Govt Services",
+              "12+ Govt Services",
               "64 Districts",
             ].map((item) => (
               <div

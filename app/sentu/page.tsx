@@ -693,11 +693,11 @@ export default function SentuAdminPage() {
     },
     {
       key: "menuGovServices",
-      titleBn: "১৭টি সরকারি সেবা ও সার্কুলার পোর্টাল",
+      titleBn: "১২টি কাগজপত্র মডিউল ও সরকারি সেবা পোর্টাল",
       descBn: "সরকারি চাকরি, শিক্ষা বোর্ড, প্রাইজবন্ড, বিআরটিএ, পাসপোর্ট ও এনআইডি সেবা",
       path: "/gov-services-jobs",
       icon: Landmark,
-      badge: "১৭-ইন-১ সুপার হাব",
+      badge: "১২-ইন-১ সুপার হাব",
     },
     {
       key: "menuEmergency",
@@ -866,7 +866,6 @@ export default function SentuAdminPage() {
     { key: "govModPublicDemanded", titleBn: "ই-টিন, ট্রেড লাইসেন্স ও PSR", subtitleBn: "জিরো রিটার্ন PSR ও ব্যবসা লাইসেন্স", icon: Store, badgeBn: "জনপ্রিয় সেবা" },
     { key: "govModDncrp", titleBn: "ভোক্তা অধিকার (২৫%) ও লিগ্যাল এইড", subtitleBn: "১৬১২১ অভিযোগ ও ১৬৪৩০ ফ্রি আইনি সেবা", icon: Scale, badgeBn: "নাগরিক অধিকার" },
     { key: "govModBmet", titleBn: "প্রবাসী কল্যাণ ও BMET কার্ড", subtitleBn: "আমি প্রবাসী, স্মার্ট কার্ড ও প্রবাসী বাতায়ন", icon: Globe, badgeBn: "প্রবাসী বন্ধু" },
-    { key: "govModCitizenFees", titleBn: "সকল নাগরিক সেবা ও ফি ডিরেক্টরি", subtitleBn: "১০টি সরকারি ই-সেবা সমন্বিত হাব", icon: Layers, badgeBn: "১০টি সেবা LIVE" },
   ];
 
   return (
@@ -1031,10 +1030,10 @@ export default function SentuAdminPage() {
               >
                 <div className="flex items-center gap-2.5">
                   <Landmark className="h-4 w-4 text-amber-500" />
-                  <span>সরকারি ১৭ সেবা মডিউল</span>
+                  <span>কাগজপত্র ১২ সেবা মডিউল</span>
                 </div>
                 <span className="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
-                  ১৭টি
+                  ১২টি
                 </span>
               </button>
 
@@ -1802,7 +1801,7 @@ export default function SentuAdminPage() {
                     <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:translate-x-1 transition-transform" />
                   </div>
                   <h3 className="font-black text-sm text-zinc-900 dark:text-white">
-                    সরকারি ১৭টি সেবা মডিউল
+                    কাগজপত্র ১২টি সেবা মডিউল
                   </h3>
                   <p className="text-xs text-zinc-500 leading-relaxed">
                     চাকরি, বিআরটিএ, পাসপোর্ট, এনআইডি ও ক্যালকুলেটর মডিউলগুলো আলাদা আলাদা অন/অফ করুন।
@@ -2551,10 +2550,10 @@ export default function SentuAdminPage() {
                   <div>
                     <h2 className="text-base sm:text-lg font-black text-zinc-950 dark:text-white flex items-center gap-2">
                       <Landmark className="h-5 w-5 text-amber-600" />
-                      <span>সরকারি ১৭টি সেবা মডিউল একক নিয়ন্ত্রণ (Individual Module Toggles)</span>
+                      <span>কাগজপত্র ১২টি মডিউল ও স্বতন্ত্র পেজ একক নিয়ন্ত্রণ (Individual Module Toggles)</span>
                     </h2>
                     <p className="text-xs text-zinc-500 mt-1">
-                      `/gov-services` পেজে থাকা ১৭টি কার্ডের যেকোনোটি প্রয়োজন অনুযায়ী লুকিয়ে রাখতে পারেন অথবা পুনরায় চালু করতে পারেন।
+                      `/gov_services` হাবের ১২টি মডিউল ও স্বতন্ত্র পেজগুলোর (চাকরি, শিক্ষা, শেয়ার বাজার, স্বাস্থ্য) যেকোনোটি প্রয়োজন অনুযায়ী লুকিয়ে রাখতে পারেন অথবা পুনরায় চালু করতে পারেন।
                     </p>
                   </div>
                 </div>

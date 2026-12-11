@@ -4,7 +4,7 @@
 
 ## Sub-brands (all part of KhujeDekho, on khujedekho.xyz)
 
-- [কাগজপত্র • Kagojpotro — Government services](https://khujedekho.xyz/gov_services): KhujeDekho's government-services sub-brand. E-passport, Smart NID, birth registration (BDRIS), driving licence (BRTA), land e-mutation, e-TIN/trade licence: required documents, official government fees and step-by-step guidance for 17 service modules.
+- [কাগজপত্র • Kagojpotro — Government services](https://khujedekho.xyz/gov_services): KhujeDekho's government-services sub-brand. E-passport, Smart NID, birth registration (BDRIS), driving licence (BRTA), land e-mutation, e-TIN/trade licence: required documents, official government fees and step-by-step guidance for 12 service modules.
 - [জীবনরেখা • JibonRekha — Blood donation](https://khujedekho.xyz/blood): KhujeDekho's blood-donation sub-brand. Blood donor search by blood group and district, donor registration, emergency blood requests, blood-group compatibility chart and verified blood bank hotlines.
 - [স্বাস্থ্যবন্ধু • ShasthoBondhu — Health hub](https://khujedekho.xyz/health_info): KhujeDekho's health sub-brand. Government hospital directory for all 64 districts, OPD schedules, 24/7 ambulance, blood banks and diagnostic test fees.
 - [মোহর • Mohor — Gold price](https://khujedekho.xyz/gold): KhujeDekho's gold sub-brand. Today's BAJUS gold and silver price in Bangladesh per bhori, gram and ana for 22, 21 and 18 carat, plus a jewellery cost calculator with VAT and making charges.

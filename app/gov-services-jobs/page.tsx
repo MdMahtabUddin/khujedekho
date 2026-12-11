@@ -15,7 +15,7 @@ export default function GovServicesJobsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Suspense fallback={<div className="min-h-screen p-8 text-center text-xs text-zinc-500">লোড হচ্ছে...</div>}>
-        <GovServicesContent initialTab="jobs" />
+        <GovServicesContent initialTab="jobs" standalone />
       </Suspense>
     </>
   );

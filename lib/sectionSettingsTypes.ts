@@ -39,7 +39,7 @@ export interface SectionSettings {
   prizeBondChecker: boolean;       // ১০০ টাকার প্রাইজবন্ড ড্র রেজাল্ট চেকার
   faqSection: boolean;             // High-Ranking SEO FAQ section
 
-  // 5. Government Services 17 Individual Modules Control
+  // 5. Kagojpotro 12 Modules + Standalone Pages Control (jobs/education/share/health)
   govModJobs: boolean;             // সরকারি চাকরি, পরীক্ষা ও নোটিশ
   govModEducation: boolean;        // শিক্ষা বোর্ড ও বিশ্ববিদ্যালয় ভর্তি
   govModPrizebond: boolean;        // প্রাইজবন্ড ড্র ও চেকার
@@ -56,7 +56,6 @@ export interface SectionSettings {
   govModPublicDemanded: boolean;   // ই-টিন, ট্রেড লাইসেন্স ও PSR
   govModDncrp: boolean;            // ভোক্তা অধিকার ও লিগ্যাল এইড
   govModBmet: boolean;             // প্রবাসী কল্যাণ ও BMET কার্ড
-  govModCitizenFees: boolean;      // সকল নাগরিক সেবা ও ফি ডিরেক্টরি
 
   // 6. Data-Collecting APIs Control (15 Live APIs)
   apiBajaar: boolean;
@@ -179,7 +178,6 @@ export const DEFAULT_SECTION_SETTINGS: SectionSettings = {
   govModPublicDemanded: true,
   govModDncrp: true,
   govModBmet: true,
-  govModCitizenFees: true,
 
   // Data-Collecting APIs Control
   apiBajaar: true,

@@ -822,7 +822,7 @@ export default function HomePage() {
     { id: "health", href: "/health_info", labelBn: "জরুরি স্বাস্থ্য", labelEn: "Health", descBn: "হাসপাতাল, ল্যাব ও ৯৯৯", badge: "২৪/৭", badgeEn: "24/7", key: "tabHealth" as const },
     { id: "directory", href: "/search", labelBn: "ডিরেক্টরি", labelEn: "Directory", descBn: "৬৪ জেলার প্রতিষ্ঠান", badge: displayTotal > 0 ? `${toBnDigit(displayTotal)}+` : "", badgeEn: displayTotal > 0 ? `${displayTotal}+` : "", key: "tabDirectory" as const },
     { id: "bajaar", href: "/bajaar", labelBn: "কাঁচাবাজার", labelEn: "Bajaar", descBn: "কারওয়ান বাজার ও টিসিবি দৈনিক লাইভ দরদাম", badge: "লাইভ", badgeEn: "Live", key: "tabBajaar" as const },
-    { id: "jobs", href: "/gov_services", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১৭টি নাগরিক সেবা, সার্কুলার ও পোর্টাল", badge: "১৭+", badgeEn: "17+", key: "tabGovJobs" as const },
+    { id: "jobs", href: "/gov_services", labelBn: "সরকারি সেবা", labelEn: "Gov Services", descBn: "১২টি নাগরিক সেবা ও পোর্টাল", badge: "১২+", badgeEn: "12+", key: "tabGovJobs" as const },
   ];
 
   const availableHomeTabs = ALL_HOME_TABS.filter((t) => isSectionEnabled(t.key));

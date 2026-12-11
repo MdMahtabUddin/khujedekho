@@ -515,19 +515,6 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/gov-services-citizen_fees"
-                          onClick={() => setCivicMenuOpen(false)}
-                          className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 transition-colors"
-                        >
-                          <FileText className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
-                          <div>
-                            <span className="font-bold block text-zinc-900 dark:text-zinc-100">{lang === "bn" ? "পাসপোর্ট, এনআইডি ও ফি" : "Passport, NID & Fees"}</span>
-                            <span className="text-[10px] text-zinc-500">{lang === "bn" ? "ই-পাসপোর্ট, এনআইডি ও জন্ম নিবন্ধন" : "Passport, NID & Birth Reg"}</span>
-                          </div>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
                           href="/health_info"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-rose-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-rose-700 transition-colors"

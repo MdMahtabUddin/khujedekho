@@ -22,7 +22,6 @@ const nextConfig: NextConfig = {
       "public_demanded",
       "dncrp",
       "bmet",
-      "citizen_fees",
     ];
 
     return [

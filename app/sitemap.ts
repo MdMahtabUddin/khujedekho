@@ -173,7 +173,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "public_demanded",
       "dncrp",
       "bmet",
-      "citizen_fees",
     ].map((tab) => ({
       url: `${baseUrl}/gov-services-${tab}`,
       lastModified: now,

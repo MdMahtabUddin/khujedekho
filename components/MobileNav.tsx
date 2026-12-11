@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useAuth } from "./AuthContext";
-import { Home, Search, MapPin, Bookmark, User, ShieldCheck, Store } from "lucide-react";
+import { Home, Search, Bookmark, User, ShieldCheck, Store } from "lucide-react";
 
 export function MobileNav() {
   const pathname = usePathname();
@@ -27,12 +27,6 @@ export function MobileNav() {
       isActive: pathname.startsWith("/search"),
     },
     {
-      label: t.navNearby,
-      href: "/search?openStatus=open",
-      icon: MapPin,
-      isActive: pathname.includes("openStatus=open"),
-    },
-    {
       label: t.navFavorites,
       href: "/favorites",
       icon: Bookmark,
@@ -48,7 +42,7 @@ export function MobileNav() {
 
   return (
     <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-zinc-200 bg-white/95 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/95 safe-area-pb">
-      <div className="grid grid-cols-5 h-16 items-center">
+      <div className="grid grid-cols-4 h-16 items-center">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
