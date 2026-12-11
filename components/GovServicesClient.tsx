@@ -109,11 +109,11 @@ export const KAGOJPOTRO_MODULE_KEYS: KagojpotroModuleKey[] = [
 type StandaloneServiceKey = "jobs" | "education" | "share_market";
 type TabKey = KagojpotroModuleKey | StandaloneServiceKey;
 
-// Standalone quick-tool heroes (jobs / education): each page gets its own
+// Standalone quick-tool heroes (jobs / education / share market): each page gets its own
 // clean hero with a single accent colour, distinct from the 6 sub-brand
 // identities (emerald/red/violet/gold/sky/orange) and from each other.
 const STANDALONE_HERO: Record<
-  "jobs" | "education",
+  "jobs" | "education" | "share_market",
   {
     eyebrowBn: string;
     titleBn: string;
@@ -134,6 +134,17 @@ const STANDALONE_HERO: Record<
     pillClass:
       "bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70",
     buttonClass: "bg-indigo-600 hover:bg-indigo-500 focus-visible:ring-indigo-500",
+  },
+  share_market: {
+    eyebrowBn: "দ্রুত টুলস · শেয়ার বাজার",
+    titleBn: "ঢাকা স্টক এক্সচেঞ্জ (DSE) শেয়ার বাজার সূচক ও গাইড",
+    descBn:
+      "ঢাকা স্টক এক্সচেঞ্জ (DSE) ও চট্টগ্রাম স্টক এক্সচেঞ্জ (CSE) লাইভ সূচক (DSEX), আজকের শীর্ষ লেনদেনকৃত শেয়ার, আইপিও (IPO) আবেদন ও বিও (BO) অ্যাকাউন্ট খোলার নিয়ম।",
+    icon: <TrendingUp className="h-7 w-7" />,
+    tileClass: "bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400",
+    pillClass:
+      "bg-blue-50 text-blue-800 border-blue-200/80 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/70",
+    buttonClass: "bg-blue-700 hover:bg-blue-600 focus-visible:ring-blue-600",
   },
   education: {
     eyebrowBn: "দ্রুত টুলস · শিক্ষা",
@@ -898,7 +909,9 @@ ${gdApplicantName || "[আপনার নাম]"}
   };
 
   const standaloneHero =
-    activeTab === "jobs" || activeTab === "education" ? STANDALONE_HERO[activeTab] : null;
+    activeTab === "jobs" || activeTab === "education" || activeTab === "share_market"
+      ? STANDALONE_HERO[activeTab]
+      : null;
 
   return (
     <div className="min-h-screen bg-zinc-50/60 dark:bg-zinc-950 py-3 sm:py-5 px-3 sm:px-6 lg:px-8 space-y-4">
@@ -920,7 +933,7 @@ ${gdApplicantName || "[আপনার নাম]"}
         </div>
       )}
 
-      {/* Standalone quick-tool hero (jobs / education): clean white card,
+      {/* Standalone quick-tool hero (jobs / education / share market): clean white card,
           single accent, stat row from the existing section metrics. */}
       {standaloneHero && (
         <section className="mx-auto max-w-7xl animate-in fade-in duration-300">
@@ -2636,32 +2649,32 @@ ${gdApplicantName || "[আপনার নাম]"}
 
       {/* TAB CONTENT 5: SHARE MARKET (DSE & CSE) - MODERN INTERNATIONAL FINANCIAL TERMINAL */}
       {activeTab === "share_market" && (
-        <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-200">
+        <div className="mx-auto max-w-7xl space-y-5 animate-in fade-in duration-200">
           {/* Market Status Toolbar with quick stats & refresh button */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 shadow-2xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.75rem] border border-zinc-200/80 bg-white p-4 shadow-sm ring-1 ring-zinc-950/[0.03] dark:border-zinc-800 dark:bg-zinc-900 dark:ring-white/[0.04] sm:p-5">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className={`px-3 py-1 rounded-full text-xs font-black border flex items-center gap-1.5 ${liveMarketStatus?.colorClass || "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700"}`}>
-                <span className={`h-2 w-2 rounded-full ${liveMarketStatus?.isOpen ? "bg-emerald-500 animate-ping" : "bg-rose-500"}`} />
-                <span>{liveMarketStatus?.statusTextBn || "মার্কেট বন্ধ (Post-Market Session)"}</span>
+              <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${liveMarketStatus?.colorClass || "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700"}`}>
+                <span className={`h-2 w-2 rounded-full ${liveMarketStatus?.isOpen ? "bg-emerald-500 animate-pulse" : "bg-rose-500"}`} />
+                <span>{liveMarketStatus?.statusTextBn?.replace(/^[^\p{L}\p{N}]+/u, "") || "মার্কেট বন্ধ (Post-Market Session)"}</span>
               </span>
-              <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-0.5 rounded-lg border border-zinc-200/80 dark:border-zinc-700/60">
+              <span className="rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-700/60 dark:bg-zinc-800/80 dark:text-zinc-300">
                 BST ট্রেডিং সময়: {shareMarketData.tradingHoursBn}
               </span>
             </div>
 
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <span className="text-[10px] text-zinc-400 font-bold block uppercase tracking-wider">
+                <span className="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                   দৈনিক মোট টার্নওভার
                 </span>
-                <span className="text-sm font-black font-mono text-emerald-600 dark:text-emerald-400">
+                <span className="text-sm font-bold font-mono text-blue-700 dark:text-blue-400">
                   ৳ {toBnDigit(shareMarketData.dailyTurnoverCrore)} কোটি
                 </span>
               </div>
               <button
                 type="button"
                 onClick={fetchLiveShareMarket}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-800 transition-colors hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-blue-800/70 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-950 cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>লাইভ রিফ্রেশ</span>
@@ -2709,11 +2722,11 @@ ${gdApplicantName || "[আপনার নাম]"}
               return (
                 <div
                   key={i}
-                  className="p-5 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs flex flex-col justify-between space-y-3 hover:border-emerald-300 dark:hover:border-emerald-800 transition-all"
+                  className="flex flex-col justify-between space-y-3 rounded-[1.75rem] border border-zinc-200/80 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03] transition-colors hover:border-blue-200 dark:border-zinc-800 dark:bg-zinc-900 dark:ring-white/[0.04] dark:hover:border-blue-800"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-zinc-900 dark:text-white truncate">
+                      <span className="text-xs font-bold text-zinc-900 dark:text-white truncate">
                         {idx.name}
                       </span>
                       <span className="text-[10px] text-zinc-400 font-mono">
@@ -2722,12 +2735,12 @@ ${gdApplicantName || "[আপনার নাম]"}
                     </div>
 
                     <div className="mt-2 flex items-baseline justify-between">
-                      <p className="text-2xl font-black font-mono tracking-tight text-zinc-950 dark:text-white">
+                      <p className="text-2xl font-bold font-mono tracking-tight text-zinc-950 dark:text-white">
                         {idx.val.toFixed(2)}
                       </p>
 
                       <div
-                        className={`inline-flex items-center gap-0.5 text-xs font-black font-mono px-2 py-0.5 rounded-lg ${
+                        className={`inline-flex items-center gap-0.5 text-xs font-bold font-mono px-2 py-0.5 rounded-lg ${
                           isPos
                             ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                             : "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
@@ -2752,10 +2765,10 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
 
           {/* 3. Market Breadth & Sentiment Visual Bar */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+          <div className="space-y-4 rounded-[1.75rem] border border-zinc-200/80 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03] dark:border-zinc-800 dark:bg-zinc-900 dark:ring-white/[0.04] sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white flex items-center gap-2">
+                <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-white flex items-center gap-2">
                   <span>বাজারের সেন্টিমেন্ট ও গতিশীলতা (Market Breadth)</span>
                 </h3>
                 <span className="text-xs text-zinc-500">
@@ -2763,7 +2776,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 </span>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-black border border-emerald-300 dark:border-emerald-800 self-start sm:self-auto">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-300 dark:border-emerald-800 self-start sm:self-auto">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>বুলিশ সেন্টিমেন্ট (Adv/Dec Ratio: ২.০x)</span>
               </span>
@@ -2771,30 +2784,30 @@ ${gdApplicantName || "[আপনার নাম]"}
 
             {/* 3-Color Stacked Sentiment Bar */}
             <div className="space-y-2">
-              <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden flex shadow-inner">
-                <div style={{ width: "56.5%" }} className="bg-emerald-500 hover:opacity-90 transition-all" title="২২৪টি বৃদ্ধি (৫৬.৫%)" />
-                <div style={{ width: "28.3%" }} className="bg-rose-500 hover:opacity-90 transition-all" title="১১২টি হ্রাস (২৮.৩%)" />
-                <div style={{ width: "15.2%" }} className="bg-zinc-400 dark:bg-zinc-600 hover:opacity-90 transition-all" title="৬০টি অপরিবর্তিত (১৫.২%)" />
+              <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden flex ">
+                <div style={{ width: "56.5%" }} className="bg-emerald-500 " title="২২৪টি বৃদ্ধি (৫৬.৫%)" />
+                <div style={{ width: "28.3%" }} className="bg-rose-500 " title="১১২টি হ্রাস (২৮.৩%)" />
+                <div style={{ width: "15.2%" }} className="bg-zinc-400 dark:bg-zinc-600 " title="৬০টি অপরিবর্তিত (১৫.২%)" />
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center text-xs pt-1">
                 <div className="p-2.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/60">
                   <span className="text-[11px] text-emerald-800 dark:text-emerald-300 font-bold block">▲ দর বৃদ্ধি (Gainers)</span>
-                  <span className="font-mono text-base font-black text-emerald-700 dark:text-emerald-300">
+                  <span className="font-mono text-base font-bold text-emerald-700 dark:text-emerald-300">
                     {toBnDigit(shareMarketData.advancedCount)} টি (৫৬.৫%)
                   </span>
                 </div>
 
                 <div className="p-2.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60">
                   <span className="text-[11px] text-rose-800 dark:text-rose-300 font-bold block">▼ দর পতন (Losers)</span>
-                  <span className="font-mono text-base font-black text-rose-700 dark:text-rose-300">
+                  <span className="font-mono text-base font-bold text-rose-700 dark:text-rose-300">
                     {toBnDigit(shareMarketData.declinedCount)} টি (২৮.৩%)
                   </span>
                 </div>
 
                 <div className="p-2.5 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700">
                   <span className="text-[11px] text-zinc-500 block">■ অপরিবর্তিত (Unchanged)</span>
-                  <span className="font-mono text-base font-black text-zinc-700 dark:text-zinc-200">
+                  <span className="font-mono text-base font-bold text-zinc-700 dark:text-zinc-200">
                     {toBnDigit(shareMarketData.unchangedCount)} টি (১৫.২%)
                   </span>
                 </div>
@@ -2803,10 +2816,10 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
 
           {/* 4. Sector-Wise Performance Heatmap Grid */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
+          <div className="space-y-4 rounded-[1.75rem] border border-zinc-200/80 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03] dark:border-zinc-800 dark:bg-zinc-900 dark:ring-white/[0.04] sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white">
+                <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-white">
                   খাতভিত্তিক পারফরম্যান্স হিটম্যাপ (Sector Wise Return)
                 </h3>
                 <span className="text-xs text-zinc-500">
@@ -2818,26 +2831,26 @@ ${gdApplicantName || "[আপনার নাম]"}
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               {[
-                { sector: "🏦 ব্যাংকিং খাত", pct: "+১.২%", up: true, desc: "ব্র্যাক ও সিটি ব্যাংক ইতিবাচক" },
-                { sector: "💊 ওষুধ ও রসায়ন", pct: "+০.৮%", up: true, desc: "স্কয়ার ফার্মার নেতৃত্বে স্থিতিশীল" },
-                { sector: "📱 টেলিকমিউনিকেশন", pct: "+২.৮%", up: true, desc: "গ্রামীণফোনে ব্যাপক লেনদেন" },
-                { sector: "⚡ বিদ্যুৎ ও জ্বালানি", pct: "-০.৪%", up: false, desc: "সামান্য মূল্য সংশোধন" },
-                { sector: "🏗️ প্রকৌশল ও সিমেন্ট", pct: "+০.৫%", up: true, desc: "লাফার্জহোলসিম সক্রিয়" },
-                { sector: "🍲 খাদ্য ও আনুসঙ্গিক", pct: "-১.১%", up: false, desc: "ব্যাটবিসি ও ওরিয়ন দরপতন" },
-                { sector: "🧵 টেক্সটাইল ও বস্ত্র", pct: "+০.২%", up: true, desc: "রপ্তানিমুখী খাতের প্রবৃদ্ধি" },
-                { sector: "💻 আইটি ও সফটওয়্যার", pct: "+১.৯%", up: true, desc: "নতুন বিনিয়োগের আগ্রহ" },
+                { sector: "ব্যাংকিং খাত", pct: "+১.২%", up: true, desc: "ব্র্যাক ও সিটি ব্যাংক ইতিবাচক" },
+                { sector: "ওষুধ ও রসায়ন", pct: "+০.৮%", up: true, desc: "স্কয়ার ফার্মার নেতৃত্বে স্থিতিশীল" },
+                { sector: "টেলিকমিউনিকেশন", pct: "+২.৮%", up: true, desc: "গ্রামীণফোনে ব্যাপক লেনদেন" },
+                { sector: "বিদ্যুৎ ও জ্বালানি", pct: "-০.৪%", up: false, desc: "সামান্য মূল্য সংশোধন" },
+                { sector: "প্রকৌশল ও সিমেন্ট", pct: "+০.৫%", up: true, desc: "লাফার্জহোলসিম সক্রিয়" },
+                { sector: "খাদ্য ও আনুসঙ্গিক", pct: "-১.১%", up: false, desc: "ব্যাটবিসি ও ওরিয়ন দরপতন" },
+                { sector: "টেক্সটাইল ও বস্ত্র", pct: "+০.২%", up: true, desc: "রপ্তানিমুখী খাতের প্রবৃদ্ধি" },
+                { sector: "আইটি ও সফটওয়্যার", pct: "+১.৯%", up: true, desc: "নতুন বিনিয়োগের আগ্রহ" },
               ].map((s, idx) => (
                 <div
                   key={idx}
-                  className={`p-3.5 rounded-2xl border transition-all ${
+                  className={`rounded-2xl border p-4 transition-colors ${
                     s.up
                       ? "border-emerald-200/80 bg-emerald-50/40 dark:border-emerald-950 dark:bg-emerald-950/20"
                       : "border-rose-200/80 bg-rose-50/40 dark:border-rose-950 dark:bg-rose-950/20"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-zinc-900 dark:text-white">{s.sector}</span>
-                    <span className={`font-mono font-black text-xs ${s.up ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"}`}>
+                    <span className="font-bold text-zinc-900 dark:text-white">{s.sector}</span>
+                    <span className={`shrink-0 font-mono font-bold text-xs ${s.up ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"}`}>
                       {s.pct}
                     </span>
                   </div>
@@ -2848,22 +2861,22 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
 
           {/* 5. Trading Tables with 4 Sub-Tabs */}
-          <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 shadow-sm space-y-4">
+          <div className="space-y-4 rounded-[1.75rem] border border-zinc-200/80 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03] dark:border-zinc-800 dark:bg-zinc-900 dark:ring-white/[0.04] sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 dark:border-zinc-800 pb-3">
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <div className="flex items-center gap-1 overflow-x-auto rounded-full bg-zinc-100 p-1 no-scrollbar dark:bg-zinc-800">
                 {[
-                  { id: "gainers", label: "📈 শীর্ষ দর বৃদ্ধি (Gainers)" },
-                  { id: "losers", label: "📉 শীর্ষ দর পতন (Losers)" },
-                  { id: "most_active", label: "⚡ সর্বাধিক লেনদেন (Turnover)" },
-                  { id: "bluechips", label: "💎 ব্লু চিপ ও ক্যাটাগরি 'A'" },
+                  { id: "gainers", label: "শীর্ষ দর বৃদ্ধি (Gainers)" },
+                  { id: "losers", label: "শীর্ষ দর পতন (Losers)" },
+                  { id: "most_active", label: "সর্বাধিক লেনদেন (Turnover)" },
+                  { id: "bluechips", label: "ব্লু চিপ ও ক্যাটাগরি 'A'" },
                 ].map((st) => (
                   <button
                     key={st.id}
                     onClick={() => setShareTab(st.id as any)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                       shareTab === st.id
-                        ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200"
+                        ? "bg-blue-700 text-white shadow-sm"
+                        : "text-zinc-600 hover:bg-white hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-white"
                     }`}
                   >
                     {st.label}
@@ -2876,8 +2889,8 @@ ${gdApplicantName || "[আপনার নাম]"}
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
-              <table className="w-full text-left text-xs">
+            <div className="overflow-x-auto rounded-[1.25rem] border border-zinc-200/80 dark:border-zinc-800">
+              <table className="w-full min-w-[760px] text-left text-xs">
                 <thead>
                   <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 text-zinc-500 font-bold">
                     <th className="py-3 px-4">কোম্পানির নাম ও সিম্বল</th>
@@ -2903,7 +2916,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   ).map((stock: any, idx: number) => {
                     const isPositive = stock.changePrice >= 0;
                     return (
-                      <tr key={idx} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
+                      <tr key={idx} className="odd:bg-zinc-50/70 dark:odd:bg-zinc-800/30 hover:bg-blue-50/50 dark:hover:bg-zinc-800/50 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-zinc-900 dark:text-white">
                           <div className="flex items-center gap-2">
                             <span>{stock.nameBn}</span>
@@ -2913,11 +2926,11 @@ ${gdApplicantName || "[আপনার নাম]"}
                           </div>
                         </td>
                         <td className="py-3.5 px-4 text-center">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                          <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-800 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300">
                             'A'
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-black text-right text-zinc-900 dark:text-white text-sm">
+                        <td className="py-3.5 px-4 font-mono font-bold text-right text-zinc-900 dark:text-white text-sm">
                           ৳ {Number(stock.closePrice ?? stock.ltp ?? 0).toFixed(2)}
                         </td>
                         <td className={`py-3.5 px-4 font-mono font-bold text-right ${isPositive ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
@@ -2925,7 +2938,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           <span
-                            className={`inline-flex items-center gap-0.5 font-mono font-black text-xs px-2 py-0.5 rounded-md ${
+                            className={`inline-flex items-center gap-0.5 font-mono font-bold text-xs px-2 py-0.5 rounded-md ${
                               isPositive
                                 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                                 : "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
@@ -2949,13 +2962,13 @@ ${gdApplicantName || "[আপনার নাম]"}
           </div>
 
           {/* 6. BSEC Investor Safety & BO Account Advisory Guide */}
-          <div className="p-6 sm:p-7 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm space-y-4">
+          <div className="space-y-4 rounded-[1.75rem] border border-zinc-200/80 bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.03] dark:border-zinc-800 dark:bg-zinc-900 dark:ring-white/[0.04] sm:p-6">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
+              <div className="rounded-2xl bg-blue-50 p-2.5 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400">
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-base font-black text-zinc-900 dark:text-white">
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white">
                   পুঁজিবাজারে বিনিয়োগকারীর নিরাপত্তা ও বিএসইসি (BSEC) নির্দেশিকা
                 </h3>
                 <p className="text-xs text-zinc-500">
@@ -2966,7 +2979,7 @@ ${gdApplicantName || "[আপনার নাম]"}
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1 text-xs">
               <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-700/70 space-y-2">
-                <span className="font-black text-zinc-900 dark:text-white block">
+                <span className="font-bold text-zinc-900 dark:text-white block">
                   ১. ফান্ডামেন্টাল অ্যানালাইসিস যাচাই
                 </span>
                 <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -2975,7 +2988,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-700/70 space-y-2">
-                <span className="font-black text-zinc-900 dark:text-white block">
+                <span className="font-bold text-zinc-900 dark:text-white block">
                   ২. সিডিবিএল (CDBL) এসএমএস অ্যালার্ট
                 </span>
                 <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -2984,7 +2997,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-700/70 space-y-2">
-                <span className="font-black text-zinc-900 dark:text-white block">
+                <span className="font-bold text-zinc-900 dark:text-white block">
                   ৩. মার্জিন ঋণ ও গুজব সতর্কতা
                 </span>
                 <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
