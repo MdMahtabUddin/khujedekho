@@ -1,4 +1,4 @@
-// lib/busLiveScheduleData.ts - Real-Time Intercity Express Bus Timetable & Highway Radar Engine
+// lib/busLiveScheduleData.ts - Intercity express bus timetable; positions are schedule-based estimates (no live GPS/speed feed)
 // Supporting both UP (Dhaka ➔ Districts) and DOWN (Districts ➔ Dhaka) bidirectional schedules
 
 export type BusTripDirection = "UP" | "DOWN";
@@ -379,7 +379,6 @@ export interface CalculatedBusLiveState {
   statusBadgeBn: string;
   statusBadgeEn: string;
   statusColor: string;
-  currentSpeedKmH: number;
   progressPercent: number; // 0 - 100
   currentLocationBn: string;
   currentLocationEn: string;
@@ -391,7 +390,6 @@ export interface CalculatedBusLiveState {
   totalCheckpointsCount: number;
   departureTimeFormatted: string;
   estimatedArrivalTimeFormatted: string;
-  trafficStatus: "clear" | "moderate" | "congested";
   isRestBreak: boolean;
   restVillageNameBn?: string;
 }
@@ -4268,7 +4266,6 @@ export function calculateLiveBusState(
   let statusBadgeBn = "আসন্ন শিডিউল";
   let statusBadgeEn = "Scheduled";
   let statusColor = "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700";
-  let currentSpeedKmH = 0;
   let progressPercent = 0;
   let isRestBreak = false;
   let restVillageNameBn: string | undefined = undefined;
@@ -4282,15 +4279,13 @@ export function calculateLiveBusState(
     statusBadgeBn = "আসন্ন শিডিউল";
     statusBadgeEn = "Scheduled";
     statusColor = "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700";
-    currentSpeedKmH = 0;
     progressPercent = 0;
   } else if (diffMins >= -25 && diffMins <= 5) {
     // Boarding passengers at counter / departing now
     status = "BOARDING";
-    statusBadgeBn = "বোর্ডিং চলছে (কাউন্টার)";
-    statusBadgeEn = "Boarding";
+    statusBadgeBn = "শিডিউল অনুযায়ী বোর্ডিং সময়";
+    statusBadgeEn = "Boarding time (schedule)";
     statusColor = "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-300 dark:border-amber-800";
-    currentSpeedKmH = diffMins > 0 ? 15 : 0;
     progressPercent = Math.max(2, Math.round(((diffMins + 25) / 30) * 8));
   } else if (diffMins > 5 && diffMins < tripDurationMins) {
     // Bus is en-route on the highway!
@@ -4300,29 +4295,25 @@ export function calculateLiveBusState(
     // Midway rest break check (usually at 40% - 55% progress)
     if (progressPercent >= 40 && progressPercent <= 55) {
       status = "REST_STOP";
-      statusBadgeBn = "খাবারের বিরতি (রেস্ট স্টপ)";
-      statusBadgeEn = "Food Rest Stop";
+      statusBadgeBn = "শিডিউল অনুযায়ী বিরতির সময়";
+      statusBadgeEn = "Rest-stop window (schedule)";
       statusColor = "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300 border-orange-300 dark:border-orange-800";
-      currentSpeedKmH = 0;
       isRestBreak = true;
       const restStopPoint = checkpoints.find((c) => c.haltMin);
       restVillageNameBn = restStopPoint?.nameBn || "হাইওয়ে ইন / ফুড ভিলেজ";
     } else {
       status = "DEPARTED";
-      statusBadgeBn = "মহাসড়কে চলমান (অন-টাইম)";
-      statusBadgeEn = "Cruising On-Time";
+      statusBadgeBn = "শিডিউল অনুযায়ী চলমান (আনুমানিক)";
+      statusBadgeEn = "En route per schedule (estimate)";
       statusColor = "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800";
-      // Natural highway speed variations (68 - 85 km/h)
-      const speedSeed = (trip.coachNumber.charCodeAt(0) + diffMins) % 17;
-      currentSpeedKmH = 70 + speedSeed;
+      // No live GPS/speed feed exists: position below is a schedule-based estimate only.
     }
   } else {
     // Has safely arrived at destination terminal
     status = "ARRIVED";
-    statusBadgeBn = "গন্তব্যে পৌঁছেছে";
-    statusBadgeEn = "Arrived";
+    statusBadgeBn = "শিডিউল অনুযায়ী পৌঁছানোর কথা";
+    statusBadgeEn = "Scheduled arrival passed";
     statusColor = "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border-purple-300 dark:border-purple-800";
-    currentSpeedKmH = 0;
     progressPercent = 100;
   }
 
@@ -4361,7 +4352,6 @@ export function calculateLiveBusState(
     statusBadgeBn,
     statusBadgeEn,
     statusColor,
-    currentSpeedKmH,
     progressPercent,
     currentLocationBn:
       status === "SCHEDULED"
@@ -4386,7 +4376,6 @@ export function calculateLiveBusState(
     totalCheckpointsCount: totalCheckpoints,
     departureTimeFormatted: trip.scheduledDepartureTime,
     estimatedArrivalTimeFormatted: formatHoursMins(arrivalMins),
-    trafficStatus: currentSpeedKmH > 65 ? "clear" : currentSpeedKmH > 25 ? "moderate" : "congested",
     isRestBreak,
     restVillageNameBn,
   };

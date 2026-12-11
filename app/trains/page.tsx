@@ -1,4 +1,4 @@
-// app/trains/page.tsx - Clean Modern International Standard Bangladesh Railway Live Hub
+// app/trains/page.tsx - Bangladesh Railway intercity schedules (schedule-based status estimate)
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -29,7 +29,7 @@ export default function TrainsSchedulePage() {
   const [selectedDest, setSelectedDest] = useState("all");
   const [timeFilter, setTimeFilter] = useState<"all" | "morning" | "afternoon" | "night">("all");
   const [zoneFilter, setZoneFilter] = useState<"all" | "eastern" | "western">("all");
-  const [sortBy, setSortBy] = useState<"dep_time" | "duration" | "seats">("dep_time");
+  const [sortBy, setSortBy] = useState<"dep_time" | "duration">("dep_time");
   const [currentTime, setCurrentTime] = useState<string>("");
   const [autoRefreshSecs, setAutoRefreshSecs] = useState<number>(15);
   const [selectedTrain, setSelectedTrain] = useState<LiveTrain | null>(null);
@@ -162,12 +162,6 @@ export default function TrainsSchedulePage() {
 
     if (sortBy === "duration") {
       return [...list].sort((a, b) => a.totalDurationMin - b.totalDurationMin);
-    } else if (sortBy === "seats") {
-      return [...list].sort(
-        (a, b) =>
-          b.ticketAvailability.shovonSeats + b.ticketAvailability.snigdhaSeats -
-          (a.ticketAvailability.shovonSeats + a.ticketAvailability.snigdhaSeats)
-      );
     }
     return [...list].sort((a, b) => a.departureTime.localeCompare(b.departureTime));
   }, [selectedDest, zoneFilter, timeFilter, search, sortBy]);
@@ -211,13 +205,13 @@ export default function TrainsSchedulePage() {
                 </h1>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span>{lang === "bn" ? `লাইভ ${currentTime || "BST"}` : `Live ${currentTime || "BST"}`}</span>
+                  <span>{lang === "bn" ? `বাংলাদেশ সময় ${currentTime || "BST"}` : `Bangladesh time ${currentTime || "BST"}`}</span>
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
                 {lang === "bn"
-                  ? `${toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)}টি আন্তঃনগর ট্রেনের লাইভ অবস্থান, স্টপেজ সময়সূচি, ভাড়া ও আসন প্রাপ্যতা।`
-                  : `Live status, route stoppages, ticket fares, and seat availability for ${BANGLADESH_INTERCITY_TRAINS.length} intercity trains.`}
+                  ? `${toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)}টি আন্তঃনগর ট্রেনের শিডিউলভিত্তিক আনুমানিক অবস্থান, স্টপেজ সময়সূচি ও ভাড়া। আসন প্রাপ্যতা অফিশিয়াল ই-টিকিট পোর্টালে যাচাই করুন।`
+                  : `Schedule-based status estimate, route stoppages and fares for ${BANGLADESH_INTERCITY_TRAINS.length} intercity trains. Check seat availability on the official e-ticket portal.`}
               </p>
             </div>
 
@@ -251,7 +245,7 @@ export default function TrainsSchedulePage() {
               {lang === "bn" ? "পরবর্তী ৩টি আসন্ন ট্রেন" : "Next 3 Departures"}
             </h2>
             <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              {lang === "bn" ? "রিয়েল-টাইম কাউন্টডাউন" : "Live countdown"}
+              {lang === "bn" ? "শিডিউল অনুযায়ী কাউন্টডাউন" : "Schedule countdown"}
             </span>
           </div>
 
@@ -312,12 +306,12 @@ export default function TrainsSchedulePage() {
                       {lang === "bn" ? "স্টপেজ" : "Stops"}
                     </button>
                     <a
-                      href={train.ticketAvailability.bookingUrl}
+                      href="https://eticket.railway.gov.bd"
                       target="_blank"
                       rel="noreferrer"
                       className="text-emerald-700 dark:text-emerald-400 hover:underline font-semibold"
                     >
-                      {lang === "bn" ? "টিকিট →" : "Book →"}
+                      {lang === "bn" ? "আসন যাচাই করুন →" : "Check seats →"}
                     </a>
                   </div>
                 </div>
@@ -407,8 +401,7 @@ export default function TrainsSchedulePage() {
               >
                 <option value="dep_time">{lang === "bn" ? "ছাড়ার সময় অনুযায়ী" : "Departure Time"}</option>
                 <option value="duration">{lang === "bn" ? "কম সময়সাপেক্ষ" : "Fastest"}</option>
-                <option value="seats">{lang === "bn" ? "বেশি খালি সিট" : "Most Seats"}</option>
-              </select>
+                              </select>
             </div>
           </div>
 
@@ -524,39 +517,17 @@ export default function TrainsSchedulePage() {
                           {lang === "bn" ? live.currentSegmentBn : live.currentSegmentEn}
                         </span>
                       </span>
-                      <span className="font-mono tabular-nums shrink-0 ml-2">
-                        {live.currentSpeedKmH} km/h
+                      <span className="font-mono tabular-nums shrink-0 ml-2" title={lang === "bn" ? "শিডিউল অনুযায়ী গড় গতি" : "Timetable average speed"}>
+                        {lang === "bn" ? "গড় " : "avg "}{live.currentSpeedKmH} km/h
                       </span>
                     </div>
                   </div>
 
-                  {/* Clean Seat Availability Row (Typographic Dividers) */}
-                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 grid grid-cols-3 gap-2 text-center">
-                    <div>
-                      <span className="text-[10.5px] text-zinc-500 dark:text-zinc-400 block">
-                        {lang === "bn" ? "শোভন" : "Shovon"}
-                      </span>
-                      <span className="text-xs font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
-                        {toBnDigit(train.ticketAvailability.shovonSeats)}
-                      </span>
-                    </div>
-                    <div className="border-l border-zinc-100 dark:border-zinc-800">
-                      <span className="text-[10.5px] text-zinc-500 dark:text-zinc-400 block">
-                        {lang === "bn" ? "স্নিগ্ধা" : "Snigdha"}
-                      </span>
-                      <span className="text-xs font-bold font-mono tabular-nums text-sky-700 dark:text-sky-400">
-                        {toBnDigit(train.ticketAvailability.snigdhaSeats)}
-                      </span>
-                    </div>
-                    <div className="border-l border-zinc-100 dark:border-zinc-800">
-                      <span className="text-[10.5px] text-zinc-500 dark:text-zinc-400 block">
-                        {lang === "bn" ? "এসি সিট" : "AC Seat"}
-                      </span>
-                      <span className="text-xs font-bold font-mono tabular-nums text-purple-700 dark:text-purple-400">
-                        {toBnDigit(train.ticketAvailability.acSeats)}
-                      </span>
-                    </div>
-                  </div>
+                  <p className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-[11px] text-zinc-500 dark:text-zinc-400">
+                    {lang === "bn"
+                      ? "আসন প্রাপ্যতা এখানে দেখানো হয় না — অফিশিয়াল ই-টিকিট পোর্টালে যাচাই করুন।"
+                      : "Seat availability is not shown here — check the official e-ticket portal."}
+                  </p>
 
                   {/* Clean Action Bar */}
                   <div className="grid grid-cols-2 gap-2">
@@ -569,12 +540,12 @@ export default function TrainsSchedulePage() {
                     </button>
 
                     <a
-                      href={train.ticketAvailability.bookingUrl}
+                      href="https://eticket.railway.gov.bd"
                       target="_blank"
                       rel="noreferrer"
                       className="h-9 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors"
                     >
-                      <span>{lang === "bn" ? "ই-টিকিট" : "Book"}</span>
+                      <span>{lang === "bn" ? "আসন যাচাই করুন" : "Check seats"}</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
@@ -633,7 +604,7 @@ export default function TrainsSchedulePage() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                 <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800">
                   <span className="text-[10.5px] text-zinc-500 block">
-                    {lang === "bn" ? "বর্তমান অবস্থান" : "Current"}
+                    {lang === "bn" ? "আনুমানিক অবস্থান (শিডিউলভিত্তিক)" : "Estimated position (schedule)"}
                   </span>
                   <span className="font-bold text-zinc-900 dark:text-white block mt-0.5">
                     {lang === "bn" ? selectedTrainLive.currentStationNameBn : selectedTrainLive.currentStationNameEn}
@@ -649,7 +620,7 @@ export default function TrainsSchedulePage() {
                 </div>
                 <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800">
                   <span className="text-[10.5px] text-zinc-500 block">
-                    {lang === "bn" ? "গতি" : "Speed"}
+                    {lang === "bn" ? "গড় গতি (শিডিউল)" : "Avg speed (schedule)"}
                   </span>
                   <span className="font-bold font-mono tabular-nums text-zinc-900 dark:text-white block mt-0.5">
                     {selectedTrainLive.currentSpeedKmH} km/h
@@ -657,7 +628,7 @@ export default function TrainsSchedulePage() {
                 </div>
                 <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800">
                   <span className="text-[10.5px] text-zinc-500 block">
-                    {lang === "bn" ? "সময়ানুবর্তিতা" : "Status"}
+                    {lang === "bn" ? "অবস্থা" : "Status"}
                   </span>
                   <span className="font-bold text-zinc-900 dark:text-white block mt-0.5">
                     {lang === "bn" ? selectedTrainLive.delayTextBn : selectedTrainLive.delayTextEn}
@@ -756,13 +727,13 @@ export default function TrainsSchedulePage() {
                 {lang === "bn" ? "বন্ধ করুন" : "Close"}
               </button>
               <a
-                href={selectedTrain.ticketAvailability.bookingUrl}
+                href="https://eticket.railway.gov.bd"
                 target="_blank"
                 rel="noreferrer"
                 className="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
               >
                 <Ticket className="h-3.5 w-3.5" />
-                <span>{lang === "bn" ? "ই-টিকিট কাটুন" : "Book E-Ticket"}</span>
+                <span>{lang === "bn" ? "আসন যাচাই করুন (ই-টিকিট)" : "Check seats (e-ticket)"}</span>
                 <ChevronRight className="h-3.5 w-3.5" />
               </a>
             </div>

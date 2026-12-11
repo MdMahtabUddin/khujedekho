@@ -1,4 +1,4 @@
-﻿// app/sitemap.ts - Complete Production SEO Sitemap for KhujeDekho
+// app/sitemap.ts - Complete Production SEO Sitemap for KhujeDekho
 import { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 
@@ -181,12 +181,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: `${baseUrl}/bppa-tenders`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/search`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,

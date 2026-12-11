@@ -1,4 +1,6 @@
-// lib/tcbTruckData.ts - Daily TCB Subsidized Truck Sale Spots & Real-Time Open Market Sale (OMS) Fleet Tracker with Brand Comparison
+// lib/tcbTruckData.ts - TCB subsidized truck sale spots & items (schedule-based estimate model)
+// No live GPS, stock, queue, dealer/driver or plate data exists here, so none is stored or shown;
+// spot status is inferred from the usual sale hours only.
 
 export interface TcbCommodityPrice {
   nameBn: string;
@@ -13,22 +15,8 @@ export interface TcbCommodityPrice {
   badgeEmoji: string;
 }
 
-export interface TcbRemainingStock {
-  oilLiters: number;
-  oilTotal: number;
-  sugarKg: number;
-  sugarTotal: number;
-  lentilKg: number;
-  lentilTotal: number;
-  riceKg: number;
-  riceTotal: number;
-  onionKg?: number;
-  onionTotal?: number;
-}
-
 export interface TcbTruckSpot {
   spotId: string;
-  truckPlateNumber: string; // e.g. "ঢাকা মেট্রো-ট ১৮-৪৫১২"
   truckModel: string; // e.g. "Tata 407 Subsidized Delivery Van"
   locationNameBn: string;
   locationNameEn: string;
@@ -46,16 +34,7 @@ export interface TcbTruckSpot {
   statusBadgeColor: string;
   arrivedTimeBn: string;
   arrivedTimeEn: string;
-  queueLengthPeople: number;
-  estimatedWaitMinutes: number;
-  dealerNameBn: string;
-  dealerNameEn: string;
-  dealerPhone: string;
-  driverNameBn: string;
-  driverPhone: string;
   assignedItems: string[];
-  stock: TcbRemainingStock;
-  currentTransitSpeedKmH: number;
   etaToSpotBn: string;
   etaToSpotEn: string;
   lastUpdatedMinutesAgo: number;
@@ -687,8 +666,6 @@ export function getBstDate(inputDate?: Date): Date {
 // -----------------------------------------------------------------------------
 interface TcbSpotConfig {
   spotId: string;
-  plateSeries: string;
-  plateNum: number;
   truckModel: string;
   locationNameBn: string;
   locationNameEn: string;
@@ -700,11 +677,6 @@ interface TcbSpotConfig {
   landmarkEn: string;
   depotOriginBn: string;
   depotOriginEn: string;
-  dealerNameBn: string;
-  dealerNameEn: string;
-  dealerPhone: string;
-  driverNameBn: string;
-  driverPhone: string;
   assignedItems: string[];
 }
 
@@ -715,8 +687,6 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
   // 1. National Press Club
   {
     spotId: "tcb-press-club",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 184512,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "জাতীয় প্রেসক্লাব ও তোপখানা রোড",
     locationNameEn: "National Press Club & Topkhana Road",
@@ -728,18 +698,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Footpath adjacent to Press Club Main Gate",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স আল-আমিন ট্রেডার্স (ডিলার নং ১২)",
-    dealerNameEn: "M/S Al-Amin Traders (Dealer 12)",
-    dealerPhone: "",
-    driverNameBn: "মো: রফিকুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 2. Motijheel Shapla Chattar
   {
     spotId: "tcb-motijheel-shapla",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 156340,
     truckModel: "Tata LPT-709 Delivery Truck",
     locationNameBn: "মতিঝিল শাপলা চত্বর ও সোনালী ব্যাংক চত্বর",
     locationNameEn: "Motijheel Shapla Chattar",
@@ -751,18 +714,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "In front of Sonali Bank Head Office",
     depotOriginBn: "নারায়ণগঞ্জ সাইলো ও খাদ্য ডিপো",
     depotOriginEn: "Narayanganj Silo & Depot",
-    dealerNameBn: "মেসার্স জনতা স্টোর (ডিলার নং ২১)",
-    dealerNameEn: "M/S Janata Store (Dealer 21)",
-    dealerPhone: "",
-    driverNameBn: "মো: সেলিম মিয়া",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 3. Dilkusha Commercial Area
   {
     spotId: "tcb-dilkusha-ca",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 168920,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "দিলকুশা বাণিজ্যিক এলাকা ও বিসিআইসি ভবন মোড়",
     locationNameEn: "Dilkusha Commercial Area & BCIC",
@@ -774,18 +730,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "North open space of BCIC Bhaban",
     depotOriginBn: "নারায়ণগঞ্জ সিএসডি খাদ্য ডিপো",
     depotOriginEn: "Narayanganj CSD Depot",
-    dealerNameBn: "মেসার্স সোনালী ট্রেডার্স (ডিলার নং ২৫)",
-    dealerNameEn: "M/S Sonali Traders (Dealer 25)",
-    dealerPhone: "",
-    driverNameBn: "মো: কামরুল হাসান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 4. Bangladesh Bank Colony Gate
   {
     spotId: "tcb-bb-colony",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 172350,
     truckModel: "Ashok Leyland Dost Van",
     locationNameBn: "মতিঝিল বাংলাদেশ ব্যাংক কলোনি প্রধান গেট",
     locationNameEn: "Bangladesh Bank Colony Gate",
@@ -797,18 +746,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Colony High School grounds",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স সততা এন্টারপ্রাইজ (ডিলার নং ৩৩)",
-    dealerNameEn: "M/S Satata Enterprise (Dealer 33)",
-    dealerPhone: "",
-    driverNameBn: "মো: শাহজাহান আলী",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 5. Jatrabari Chowrasta
   {
     spotId: "tcb-jatrabari",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 159930,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "যাত্রাবাড়ী চৌরাস্তা ও শহীদ ফারুক রোড মোড়",
     locationNameEn: "Jatrabari Chowrasta & Shaheed Faruk Rd",
@@ -820,18 +762,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Open yard below Flyover pillar",
     depotOriginBn: "নারায়ণগঞ্জ সিএসডি খাদ্য ডিপো",
     depotOriginEn: "Narayanganj CSD Depot",
-    dealerNameBn: "মেসার্স সুরমা ট্রেডিং (ডিলার নং ০৫)",
-    dealerNameEn: "M/S Surma Trading (Dealer 05)",
-    dealerPhone: "",
-    driverNameBn: "মো: জহিরুল হক",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 6. Jatrabari Golapbagh Math
   {
     spotId: "tcb-golapbagh",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 141280,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "গোলাপবাগ বিশ্বরোড মোড় ও খেলার মাঠ সংলগ্ন",
     locationNameEn: "Golapbagh Biswa Road & Playground",
@@ -843,18 +778,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "North service lane of Golapbagh ground",
     depotOriginBn: "নারায়ণগঞ্জ সিএসডি খাদ্য ডিপো",
     depotOriginEn: "Narayanganj CSD Depot",
-    dealerNameBn: "মেসার্স ডেল্টা সাপ্লাই (ডিলার নং ৩৭)",
-    dealerNameEn: "M/S Delta Supply (Dealer 37)",
-    dealerPhone: "",
-    driverNameBn: "মো: তোফায়েল আহমেদ",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 7. Sayedabad Janapath Mor
   {
     spotId: "tcb-sayedabad-janapath",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 135890,
     truckModel: "Hino Dutro Subsidized Truck",
     locationNameBn: "সায়েদাবাদ জনপথ মোড় ও টার্মিনাল লিংক রোড",
     locationNameEn: "Sayedabad Janapath Mor & Terminal Link",
@@ -866,18 +794,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Opposite Wonderland Park, Janapath flyover ramp",
     depotOriginBn: "নারায়ণগঞ্জ সাইলো ডিপো",
     depotOriginEn: "Narayanganj Silo Depot",
-    dealerNameBn: "মেসার্স মেঘনা ডিস্ট্রিবিউশন (ডিলার নং ১৪)",
-    dealerNameEn: "M/S Meghna Distribution (Dealer 14)",
-    dealerPhone: "",
-    driverNameBn: "মো: আনোয়ার সাদাত",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 8. Azimpur Orphanage & Chapra Masjid
   {
     spotId: "tcb-azimpur",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 124401,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "আজিমপুর এতিমখানা মোড় ও ছাপড়া মসজিদ",
     locationNameEn: "Azimpur Orphanage & Chapra Masjid",
@@ -889,18 +810,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Footpath next to Azimpur Girls School",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স নিউ ঢাকা স্টোর (ডিলার নং ১৬)",
-    dealerNameEn: "M/S New Dhaka Store (Dealer 16)",
-    dealerPhone: "",
-    driverNameBn: "মো: মোখলেসুর রহমান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 9. New Market Nilkhet Mor & City College
   {
     spotId: "tcb-newmarket-nilkhet",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 153890,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "নিউমার্কেট নীলক্ষেত মোড় ও সিটি কলেজ ওভারব্রিজ",
     locationNameEn: "New Market Nilkhet & City College",
@@ -912,18 +826,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Below overbridge opposite City College",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স পলাশী এন্টারপ্রাইজ (ডিলার নং ২৯)",
-    dealerNameEn: "M/S Palashi Enterprise (Dealer 29)",
-    dealerPhone: "",
-    driverNameBn: "মো: আবুল কাসেম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 10. Dhanmondi 32 / Russell Square
   {
     spotId: "tcb-dhanmondi-32",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 183390,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "ধানমন্ডি ৩২ নম্বর লেকপাড় ও রাসেল স্কয়ার",
     locationNameEn: "Dhanmondi 32 & Russell Square",
@@ -935,18 +842,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Near Russell Square Police Box",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স ধানমন্ডি সাপ্লাইয়ার্স (ডিলার নং ১৯)",
-    dealerNameEn: "M/S Dhanmondi Suppliers (Dealer 19)",
-    dealerPhone: "",
-    driverNameBn: "মো: আনোয়ার হোসেন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 11. Dhanmondi 27 / Shankar Bus Stand
   {
     spotId: "tcb-dhanmondi-27",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 174620,
     truckModel: "Ashok Leyland Dost Van",
     locationNameBn: "ধানমন্ডি ২৭ নম্বর শংকর বাসস্ট্যান্ড ও সপ্তক প্লাজা",
     locationNameEn: "Dhanmondi 27 Shankar Bus Stand",
@@ -958,18 +858,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Service road in front of Shankar Plaza",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স প্রিয়ম ফুডস (ডিলার নং ৪২)",
-    dealerNameEn: "M/S Priyom Foods (Dealer 42)",
-    dealerPhone: "",
-    driverNameBn: "মো: জালাল উদ্দিন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 12. Zigatola Post Office Mor
   {
     spotId: "tcb-zigatola",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 163210,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "জিগাতলা পোস্ট অফিস মোড় ও ট্যানারি মোড়",
     locationNameEn: "Zigatola Post Office & Tannery Mor",
@@ -981,18 +874,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "In front of Zigatola Post Office",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স হাজারীবাগ স্টোর (ডিলার নং ৪৮)",
-    dealerNameEn: "M/S Hazaribagh Store (Dealer 48)",
-    dealerPhone: "",
-    driverNameBn: "মো: নাসির আহমেদ",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 13. Rampura Bridge (South Bank)
   {
     spotId: "tcb-rampura-bazar",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 167722,
     truckModel: "Hino Dutro Subsidized Truck",
     locationNameBn: "রামপুরা বাজার ও ব্রিজ সংলগ্ন ফুটপাথ",
     locationNameEn: "Rampura Bazar & Bridge",
@@ -1004,18 +890,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "South corner of Rampura Bridge",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স ফ্রেন্ডস ট্রেডার্স (ডিলার নং ০৪)",
-    dealerNameEn: "M/S Friends Traders (Dealer 04)",
-    dealerPhone: "",
-    driverNameBn: "মো: আক্তারুজ্জামান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 14. Banasree Block-B Farazy Hospital Mor
   {
     spotId: "tcb-banasree-farazy",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 154180,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "বনশ্রী ব্লক-বি ফরাজী হাসপাতাল মোড় ও মেইন রোড",
     locationNameEn: "Banasree Block-B Farazy Hospital Corner",
@@ -1027,18 +906,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "West footpath of Farazy Hospital",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স ইস্টার্ন ট্রেডিং (ডিলার নং ৫১)",
-    dealerNameEn: "M/S Eastern Trading (Dealer 51)",
-    dealerPhone: "",
-    driverNameBn: "মো: শফিকুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 15. Malibagh Railgate & Anzuman Mofidul
   {
     spotId: "tcb-malibagh-railgate",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 161890,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "মালিবাগ রেলগেট ও আনজুমান মুফিদুল মোড়",
     locationNameEn: "Malibagh Railgate & Anzuman Mofidul",
@@ -1050,18 +922,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "West side of rail crossing under flyover ramp",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স মালিবাগ স্টোর (ডিলার নং ২৩)",
-    dealerNameEn: "M/S Malibagh Store (Dealer 23)",
-    dealerPhone: "",
-    driverNameBn: "মো: রফিকুল বারী",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 16. Shantinagar Twin Tower Concord Mor
   {
     spotId: "tcb-shantinagar",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 149320,
     truckModel: "Hino Dutro Subsidized Truck",
     locationNameBn: "শান্তিনগর টুইন টাওয়ার কনকর্ড মোড় ও বাজার",
     locationNameEn: "Shantinagar Twin Tower Concord",
@@ -1073,18 +938,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Opposite Twin Tower footway",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স শান্তি ট্রেডার্স (ডিলার নং ৩৫)",
-    dealerNameEn: "M/S Shanti Traders (Dealer 35)",
-    dealerPhone: "",
-    driverNameBn: "মো: শাহাদাত হোসেন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 17. Kakrail Mor & Public Health Institute
   {
     spotId: "tcb-kakrail-mor",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 157480,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "কাকরাইল মোড় ও স্কাউট ভবন সংলগ্ন",
     locationNameEn: "Kakrail Mor & Scout Bhaban",
@@ -1096,18 +954,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Service lane in front of Scout Bhaban",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স রমনা ট্রেডার্স (ডিলার নং ৪১)",
-    dealerNameEn: "M/S Ramna Traders (Dealer 41)",
-    dealerPhone: "",
-    driverNameBn: "মো: রুহুল আমিন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 18. Segunbagicha Directorate of Food Gate
   {
     spotId: "tcb-segunbagicha",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 178210,
     truckModel: "Tata LPT-709 Delivery Truck",
     locationNameBn: "সেগুনবাগিচা খাদ্য অধিদপ্তর প্রধান গেট ও দুদক মোড়",
     locationNameEn: "Segunbagicha Food Directorate & ACC",
@@ -1119,18 +970,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Footpath near Khaddya Bhaban East Gate",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স খাদ্যবান্ধব ট্রেডার্স (ডিলার নং ০৩)",
-    dealerNameEn: "M/S Khaddya Bandhab Traders (Dealer 03)",
-    dealerPhone: "",
-    driverNameBn: "মো: মিজানুর রহমান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 19. Sadarghat Bahadur Shah Park (Victoria Park)
   {
     spotId: "tcb-sadarghat-park",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 146930,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "সদরঘাট বাহাদুর শাহ পার্ক ও জগন্নাথ বিশ্ববিদ্যালয়",
     locationNameEn: "Sadarghat Bahadur Shah Park & JnU",
@@ -1142,18 +986,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "North gate of Bahadur Shah Park",
     depotOriginBn: "নারায়ণগঞ্জ সিএসডি খাদ্য ডিপো",
     depotOriginEn: "Narayanganj CSD Depot",
-    dealerNameBn: "মেসার্স বুড়িগঙ্গা স্টোর (ডিলার নং ১৮)",
-    dealerNameEn: "M/S Buriganga Store (Dealer 18)",
-    dealerPhone: "",
-    driverNameBn: "মো: বিল্লাল হোসেন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 20. Lalbagh Fort Gate & Azimpur Mor
   {
     spotId: "tcb-lalbagh-fort",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 152840,
     truckModel: "Ashok Leyland Dost Van",
     locationNameBn: "লালবাগ কেল্লা প্রধান ফটক ও কেল্লার মোড়",
     locationNameEn: "Lalbagh Fort Gate & Mor",
@@ -1165,18 +1002,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Opposite Lalbagh Fort ticket counter",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স দুর্গ ট্রেডার্স (ডিলার নং ৪৭)",
-    dealerNameEn: "M/S Durgo Traders (Dealer 47)",
-    dealerPhone: "",
-    driverNameBn: "মো: মনিরুজ্জামান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 21. Jurain Railgate & Postogola Mor
   {
     spotId: "tcb-jurain-railgate",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 169420,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "জুরাইন রেলগেট ও পোস্তগোলা ব্রিজ সংলগ্ন বাজার",
     locationNameEn: "Jurain Railgate & Postogola Bridge",
@@ -1188,18 +1018,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Open area beside Jurain rail crossing",
     depotOriginBn: "নারায়ণগঞ্জ সিএসডি খাদ্য ডিপো",
     depotOriginEn: "Narayanganj CSD Depot",
-    dealerNameBn: "মেসার্স কদমতলী এন্টারপ্রাইজ (ডিলার নং ৫৩)",
-    dealerNameEn: "M/S Kadamtali Enterprise (Dealer 53)",
-    dealerPhone: "",
-    driverNameBn: "মো: লোকমান হাকিম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 22. Kamrangirchar Rony Market Mor
   {
     spotId: "tcb-kamrangirchar",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 148190,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "কামরাঙ্গীরচর রনি মার্কেট মোড় ও বড়গ্রাম সড়ক",
     locationNameEn: "Kamrangirchar Rony Market Mor",
@@ -1211,11 +1034,6 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Adjacent to Rony Market roundabout",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স চর ট্রেডার্স (ডিলার নং ৫৭)",
-    dealerNameEn: "M/S Char Traders (Dealer 57)",
-    dealerPhone: "",
-    driverNameBn: "মো: সামসুল আলম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
 
@@ -1225,8 +1043,6 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
   // 23. Farmgate Ananda Cinema
   {
     spotId: "tcb-farmgate",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 147810,
     truckModel: "Ashok Leyland Dost Covered Van",
     locationNameBn: "ফার্মগেট আনন্দ সিনেমা হল মোড়",
     locationNameEn: "Farmgate Ananda Cinema Intersection",
@@ -1238,18 +1054,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Opposite Farmview Supermarket bus stand",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স কাসেম এন্টারপ্রাইজ (ডিলার নং ০৭)",
-    dealerNameEn: "M/S Kashem Enterprise (Dealer 07)",
-    dealerPhone: "",
-    driverNameBn: "মো: বাবুল হোসেন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 24. Karwan Bazar TCB Bhaban
   {
     spotId: "tcb-karwan-bazar",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 162940,
     truckModel: "Isuzu NPR Subsidized Van",
     locationNameBn: "কারওয়ান বাজার টিসিবি ভবন মোড়",
     locationNameEn: "Karwan Bazar TCB Bhaban Corner",
@@ -1261,18 +1070,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Adjacent to TCB Head Bhaban & Pan Pacific",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স রাজধানী এন্টারপ্রাইজ (ডিলার নং ০১)",
-    dealerNameEn: "M/S Rajdhani Enterprise (Dealer 01)",
-    dealerPhone: "",
-    driverNameBn: "মো: সোলায়মান আলী",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 25. Mirpur 10 Circle & Fire Service
   {
     spotId: "tcb-mirpur-10",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 119203,
     truckModel: "Hino 300 Series Subsidized Truck",
     locationNameBn: "মিরপুর ১০ নম্বর গোলচত্বর ও ফায়ার সার্ভিস মোড়",
     locationNameEn: "Mirpur 10 Circle & Fire Service",
@@ -1284,18 +1086,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "East side of Mirpur Fire Station",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স রূপালী ফুডস (ডিলার নং ১৫)",
-    dealerNameEn: "M/S Rupali Foods (Dealer 15)",
-    dealerPhone: "",
-    driverNameBn: "মো: কামরুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 26. Mirpur 1 Muktobangla
   {
     spotId: "tcb-mirpur-1-roundabout",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 138214,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "মিরপুর ১ নম্বর গোলচত্বর ও মুক্তবাংলা মার্কেট",
     locationNameEn: "Mirpur 1 Circle & Muktobangla",
@@ -1307,18 +1102,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "West lane of Muktobangla Complex",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স বিসমিল্লাহ ট্রেডার্স (ডিলার নং ০৩)",
-    dealerNameEn: "M/S Bismillah Traders (Dealer 03)",
-    dealerPhone: "",
-    driverNameBn: "মো: হারুন অর রশিদ",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 27. Mirpur 2 Stadium Gate 2
   {
     spotId: "tcb-mirpur-2",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 145920,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "মিরপুর ২ নম্বর শের-ই-বাংলা স্টেডিয়াম গেট ২",
     locationNameEn: "Mirpur 2 Stadium Gate 2",
@@ -1330,18 +1118,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Opposite Stadium Gate 2 Swimming Complex",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স স্টেডিয়াম সাপ্লাই (ডিলার নং ২৫)",
-    dealerNameEn: "M/S Stadium Supply (Dealer 25)",
-    dealerPhone: "",
-    driverNameBn: "মো: আকবর হোসেন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 28. Mirpur 11 Bus Stand & Avenue 5
   {
     spotId: "tcb-mirpur-11",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 153120,
     truckModel: "Ashok Leyland Dost Van",
     locationNameBn: "মিরপুর ১১ নম্বর বাসস্ট্যান্ড ও এভিনিউ ৫ মোড়",
     locationNameEn: "Mirpur 11 Bus Stand & Avenue 5",
@@ -1353,18 +1134,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Service road under Mirpur 11 Metro Station",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স উত্তরাঞ্চল ফুডস (ডিলার নং ৩১)",
-    dealerNameEn: "M/S Uttaranchal Foods (Dealer 31)",
-    dealerPhone: "",
-    driverNameBn: "মো: শাহিন মিয়া",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 29. Mirpur 12 Metro Station & Bus Terminal
   {
     spotId: "tcb-mirpur-12",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 167340,
     truckModel: "Hino Dutro Subsidized Truck",
     locationNameBn: "মিরপুর ১২ নম্বর ডি-ব্লক মোড় ও মেট্রো টার্মিনাল",
     locationNameEn: "Mirpur 12 Metro Terminal & D-Block",
@@ -1376,18 +1150,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "East open space of 12 No Bus Terminal",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স পল্লবী ট্রেডার্স (ডিলার নং ৩৫)",
-    dealerNameEn: "M/S Pallabi Traders (Dealer 35)",
-    dealerPhone: "",
-    driverNameBn: "মো: আলমগীর হোসেন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 30. Mirpur 14 Kachukhet Mor & BRTA
   {
     spotId: "tcb-mirpur-14",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 148900,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "মিরপুর ১৪ নম্বর কচুক্ষেত মোড় ও বিআরটিএ রোড",
     locationNameEn: "Mirpur 14 Kachukhet & BRTA Road",
@@ -1399,18 +1166,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Open yard opposite 14 No Police Outpost",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স ঢাকা নর্থ ট্রেডিং (ডিলার নং ৩৯)",
-    dealerNameEn: "M/S Dhaka North Trading (Dealer 39)",
-    dealerPhone: "",
-    driverNameBn: "মো: রফিকুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 31. Mohammadpur Town Hall
   {
     spotId: "tcb-mohammadpur-townhall",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 145520,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "মোহাম্মদপুর টাউন হল বাজার ও শহীদ পার্ক মাঠ",
     locationNameEn: "Mohammadpur Town Hall Market",
@@ -1422,18 +1182,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "In front of Shaheed Park Ground Gate",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স সততা ট্রেডার্স (ডিলার নং ০৯)",
-    dealerNameEn: "M/S Satata Traders (Dealer 09)",
-    dealerPhone: "",
-    driverNameBn: "মো: সিরাজুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 32. Mohammadpur Ring Road Japan Garden City
   {
     spotId: "tcb-mohammadpur-ringroad",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 158730,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "মোহাম্মদপুর রিং রোড ও জাপান গার্ডেন সিটি গেট",
     locationNameEn: "Mohammadpur Ring Road & Japan Garden",
@@ -1445,18 +1198,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Opposite Japan Garden City main gate",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স গার্ডেন স্টোর (ডিলার নং ৪৩)",
-    dealerNameEn: "M/S Garden Store (Dealer 43)",
-    dealerPhone: "",
-    driverNameBn: "মো: ইউনুস আলী",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 33. Mohammadpur Shia Masjid Mor
   {
     spotId: "tcb-shia-masjid",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 139810,
     truckModel: "Ashok Leyland Dost Van",
     locationNameBn: "মোহাম্মদপুর শিয়া মসজিদ মোড় ও জাকির হোসেন রোড",
     locationNameEn: "Mohammadpur Shia Masjid Mor",
@@ -1468,18 +1214,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Roundabout footpath near Shia Masjid",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স হাউজিং সাপ্লাই (ডিলার নং ৪৬)",
-    dealerNameEn: "M/S Housing Supply (Dealer 46)",
-    dealerPhone: "",
-    driverNameBn: "মো: দেলোয়ার হোসেন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 34. Shyamoli Shishu Mela Mor
   {
     spotId: "tcb-shyamoli",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 164280,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "শ্যামলী শিশু মেলা মোড় ও ডিএনসিসি পার্ক",
     locationNameEn: "Shyamoli Shishu Mela Corner",
@@ -1491,18 +1230,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Service road beside Shishu Mela gate",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স শ্যামলী ফুডস (ডিলার নং ১৯)",
-    dealerNameEn: "M/S Shyamoli Foods (Dealer 19)",
-    dealerPhone: "",
-    driverNameBn: "মো: তারেক রহমান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 35. Kalyanpur Bus Stand & Notun Rasta
   {
     spotId: "tcb-kalyanpur",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 151240,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "কল্যাণপুর বাসস্ট্যান্ড ও নতুন রাস্তা মোড়",
     locationNameEn: "Kalyanpur Bus Stand & Notun Rasta",
@@ -1514,18 +1246,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Opposite lane of Kalyanpur petrol pump",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স কল্যাণ ট্রেডার্স (ডিলার নং ৫২)",
-    dealerNameEn: "M/S Kalyan Traders (Dealer 52)",
-    dealerPhone: "",
-    driverNameBn: "মো: শাহাদাত আলী",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 36. Gabtoli Bus Terminal & Bagbari
   {
     spotId: "tcb-gabtoli",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 172940,
     truckModel: "Hino 300 Series Subsidized Truck",
     locationNameBn: "গাবতলী বাস টার্মিনাল ও বাগবাড়ী মোড়",
     locationNameEn: "Gabtoli Terminal & Bagbari",
@@ -1537,18 +1262,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Open yard in front of Terminal Building 1",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স গাবতলী এন্টারপ্রাইজ (ডিলার নং ৫৭)",
-    dealerNameEn: "M/S Gabtoli Enterprise (Dealer 57)",
-    dealerPhone: "",
-    driverNameBn: "মো: শফিকুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 37. Agargaon Taltola Colony Mor
   {
     spotId: "tcb-agargaon-taltola",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 165410,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "আগারগাঁও তালতলা কলোনি বাজার ও পাসপোর্ট অফিস",
     locationNameEn: "Agargaon Taltola Colony Market",
@@ -1560,18 +1278,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "In front of Taltola Govt Colony gate",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স শেওড়াপাড়া ট্রেডিং (ডিলার নং ৬০)",
-    dealerNameEn: "M/S Shewrapara Trading (Dealer 60)",
-    dealerPhone: "",
-    driverNameBn: "মো: কামরুজ্জামান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 38. Uttara Sector 4 / Rajlakshmi
   {
     spotId: "tcb-uttara-sector-4",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 173820,
     truckModel: "Ashok Leyland Partner Van",
     locationNameBn: "উত্তরা ৪ নম্বর সেক্টর ও রাজলক্ষ্মী মোড়",
     locationNameEn: "Uttara Sector 4 & Rajlakshmi",
@@ -1583,18 +1294,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Near Kalyan Samiti Office and Park corner",
     depotOriginBn: "টঙ্গী বাফার গোডাউন",
     depotOriginEn: "Tongi Buffer Depot",
-    dealerNameBn: "মেসার্স উত্তরা সাপ্লাই (ডিলার নং ১৮)",
-    dealerNameEn: "M/S Uttara Supply (Dealer 18)",
-    dealerPhone: "",
-    driverNameBn: "মো: শাহজাহান মিয়া",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 39. Uttara Sector 3 Jashimuddin Road
   {
     spotId: "tcb-uttara-jashimuddin",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 142830,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "উত্তরা ৩ নম্বর সেক্টর জসীমউদ্দীন মোড়",
     locationNameEn: "Uttara Sector 3 Jashimuddin Mor",
@@ -1606,18 +1310,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "East side of Jashimuddin flyover ramp",
     depotOriginBn: "টঙ্গী বাফার গোডাউন",
     depotOriginEn: "Tongi Buffer Depot",
-    dealerNameBn: "মেসার্স নর্থ বেঙ্গল ফুডস (ডিলার নং ৬৪)",
-    dealerNameEn: "M/S North Bengal Foods (Dealer 64)",
-    dealerPhone: "",
-    driverNameBn: "মো: রফিকুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 40. Uttara Sector 11 Kacha Bazar Mor
   {
     spotId: "tcb-uttara-sector-11",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 156940,
     truckModel: "Hino Dutro Subsidized Truck",
     locationNameBn: "উত্তরা ১১ নম্বর সেক্টর কাঁচাবাজার ও মাঠ মোড়",
     locationNameEn: "Uttara Sector 11 Kacha Bazar",
@@ -1629,18 +1326,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "West gate of Sector 11 playground",
     depotOriginBn: "টঙ্গী বাফার গোডাউন",
     depotOriginEn: "Tongi Buffer Depot",
-    dealerNameBn: "মেসার্স উত্তরা মেগা সাপ্লাই (ডিলার নং ৬৭)",
-    dealerNameEn: "M/S Uttara Mega Supply (Dealer 67)",
-    dealerPhone: "",
-    driverNameBn: "মো: শফিকুল হাসান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 41. Mohakhali Bus Terminal & Railgate
   {
     spotId: "tcb-mohakhali-terminal",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 168320,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "মহাখালী বাস টার্মিনাল ও আমতলী মোড়",
     locationNameEn: "Mohakhali Terminal & Amtoli",
@@ -1652,18 +1342,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Footpath next to Amtoli Police Box",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স গুলশান ফুডস (ডিলার নং ৭০)",
-    dealerNameEn: "M/S Gulshan Foods (Dealer 70)",
-    dealerPhone: "",
-    driverNameBn: "মো: আলমগীর মিয়া",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 42. Tejgaon Industrial Area Nabisco Mor
   {
     spotId: "tcb-tejgaon-nabisco",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 149810,
     truckModel: "Ashok Leyland Dost Van",
     locationNameBn: "তেজগাঁও শিল্প এলাকা নাবিস্কো মোড় ও তিব্বত মোড়",
     locationNameEn: "Tejgaon Industrial Nabisco & Tibet",
@@ -1675,18 +1358,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Adjacent to Nabisco Factory main gate",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স শিল্পাঞ্চল স্টোর (ডিলার নং ৭২)",
-    dealerNameEn: "M/S Shilpanchal Store (Dealer 72)",
-    dealerPhone: "",
-    driverNameBn: "মো: শাহাব উদ্দিন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 43. Banani Railgate & Chairman Bari
   {
     spotId: "tcb-banani-chairmanbari",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 171420,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "বনানী চেয়ারম্যান বাড়ি ও কাকলী মোড় ফুটপাথ",
     locationNameEn: "Banani Chairman Bari & Kakoli",
@@ -1698,18 +1374,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "In front of Chairman Bari Police Outpost",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স বনানী ডিস্ট্রিবিউটরস (ডিলার নং ৭৫)",
-    dealerNameEn: "M/S Banani Distributors (Dealer 75)",
-    dealerPhone: "",
-    driverNameBn: "মো: মোশাররফ হোসেন",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 44. Badda Link Road & Suvastu Nazar Valley
   {
     spotId: "tcb-badda-linkroad",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 162150,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "বাড্ডা লিঙ্ক রোড ও সুবাস্তু নজর ভ্যালি মোড়",
     locationNameEn: "Badda Link Road & Suvastu Valley",
@@ -1721,18 +1390,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Footpath opposite Suvastu Nazar Valley",
     depotOriginBn: "তেজগাঁও সিএসডি কেন্দ্রীয় গোডাউন",
     depotOriginEn: "Tejgaon CSD Central Depot",
-    dealerNameBn: "মেসার্স প্রগতি সরণি ট্রেডার্স (ডিলার নং ৭৭)",
-    dealerNameEn: "M/S Pragati Sarani Traders (Dealer 77)",
-    dealerPhone: "",
-    driverNameBn: "মো: মিজানুর রহমান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 45. Kuril Bishwa Road Flyover Point
   {
     spotId: "tcb-kuril-biswaroad",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 157640,
     truckModel: "Hino Dutro Subsidized Truck",
     locationNameBn: "কুড়িল বিশ্বরোড মোড় ও ফ্লাইওভার লুপ",
     locationNameEn: "Kuril Biswa Road & Flyover Loop",
@@ -1744,18 +1406,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "East service corner of Kuril flyover",
     depotOriginBn: "টঙ্গী বাফার গোডাউন",
     depotOriginEn: "Tongi Buffer Depot",
-    dealerNameBn: "মেসার্স নিকুঞ্জ ফুডস (ডিলার নং ৮০)",
-    dealerNameEn: "M/S Nikunja Foods (Dealer 80)",
-    dealerPhone: "",
-    driverNameBn: "মো: সিরাজুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 46. Khilkhet Bus Stand
   {
     spotId: "tcb-khilkhet",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 143520,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "খিলক্ষেত বাসস্ট্যান্ড ও তানজিন প্লাজা মোড়",
     locationNameEn: "Khilkhet Bus Stand & Tanjin Plaza",
@@ -1767,11 +1422,6 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "East footpath of Khilkhet railgate",
     depotOriginBn: "টঙ্গী বাফার গোডাউন",
     depotOriginEn: "Tongi Buffer Depot",
-    dealerNameBn: "মেসার্স বিমানবন্দর ট্রেডার্স (ডিলার নং ৮২)",
-    dealerNameEn: "M/S Airport Traders (Dealer 82)",
-    dealerPhone: "",
-    driverNameBn: "মো: কামরুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
 
@@ -1781,8 +1431,6 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
   // 47. Chattogram Anderkilla
   {
     spotId: "tcb-ctg-anderkilla",
-    plateSeries: "চট্ট মেট্রো-ট",
-    plateNum: 124780,
     truckModel: "Tata 407 Subsidized Delivery Truck",
     locationNameBn: "চট্টগ্রাম আন্দরকিল্লা মোড় ও জামে মসজিদ সংলগ্ন",
     locationNameEn: "Chattogram Anderkilla & Shahi Jame Masjid",
@@ -1794,18 +1442,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "South gate of Anderkilla Shahi Jame Masjid",
     depotOriginBn: "পাহাড়তলী টিসিবি আঞ্চলিক সিএসডি ডিপো",
     depotOriginEn: "Pahartali TCB Regional Depot",
-    dealerNameBn: "মেসার্স কর্ণফুলী এন্টারপ্রাইজ (ডিলার নং ০২)",
-    dealerNameEn: "M/S Karnaphuli Enterprise (Dealer 02)",
-    dealerPhone: "",
-    driverNameBn: "মো: দিদারুল আলম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 48. Chattogram Agrabad Badamtoli
   {
     spotId: "tcb-ctg-agrabad",
-    plateSeries: "চট্ট মেট্রো-ট",
-    plateNum: 139940,
     truckModel: "Isuzu NPR Subsidized Van",
     locationNameBn: "চট্টগ্রাম আগ্রাবাদ বাদামতলী মোড়",
     locationNameEn: "Chattogram Agrabad Badamtoli",
@@ -1817,18 +1458,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Near Agrabad Access Road corner",
     depotOriginBn: "পাহাড়তলী টিসিবি আঞ্চলিক ডিপো",
     depotOriginEn: "Pahartali Regional Depot",
-    dealerNameBn: "মেসার্স বন্দর ট্রেডার্স (ডিলার নং ০৬)",
-    dealerNameEn: "M/S Bandar Traders (Dealer 06)",
-    dealerPhone: "",
-    driverNameBn: "মো: নুরুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 49. Chattogram Muradpur Mor
   {
     spotId: "tcb-ctg-muradpur",
-    plateSeries: "চট্ট মেট্রো-ট",
-    plateNum: 147820,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "চট্টগ্রাম মুরাদপুর মোড় ও অক্সিজেন রোড সংযোগ",
     locationNameEn: "Chattogram Muradpur & Oxygen Link",
@@ -1840,18 +1474,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Roundabout under Muradpur flyover ramp",
     depotOriginBn: "পাহাড়তলী টিসিবি আঞ্চলিক ডিপো",
     depotOriginEn: "Pahartali Regional Depot",
-    dealerNameBn: "মেসার্স চট্টলা ফুডস (ডিলার নং ১০)",
-    dealerNameEn: "M/S Chattala Foods (Dealer 10)",
-    dealerPhone: "",
-    driverNameBn: "মো: কামরুল হাসান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 50. Rajshahi Shaheb Bazar Zero Point
   {
     spotId: "tcb-rajshahi-shaheb-bazar",
-    plateSeries: "রাজ মেট্রো-ট",
-    plateNum: 113350,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "রাজশাহী সাহেব বাজার জিরো পয়েন্ট",
     locationNameEn: "Rajshahi Shaheb Bazar Zero Point",
@@ -1863,18 +1490,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Open yard east of Boro Masjid",
     depotOriginBn: "সোপুরা টিসিবি আঞ্চলিক খাদ্য গুদাম",
     depotOriginEn: "Shopura TCB Regional Depot",
-    dealerNameBn: "মেসার্স পদ্মা ডিস্ট্রিবিউটরস (ডিলার নং ০৮)",
-    dealerNameEn: "M/S Padma Distributors (Dealer 08)",
-    dealerPhone: "",
-    driverNameBn: "মো: শামসুল হক",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 51. Khulna Shibbari Mor
   {
     spotId: "tcb-khulna-shibbari",
-    plateSeries: "খুলনা মেট্রো-ট",
-    plateNum: 115540,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "খুলনা শিববাড়ি মোড় ও পাবলিক হল চত্বর",
     locationNameEn: "Khulna Shibbari Intersection",
@@ -1886,18 +1506,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Near Shibbari Police Box",
     depotOriginBn: "বয়রা টিসিবি আঞ্চলিক ডিপো",
     depotOriginEn: "Boyra TCB Regional Depot",
-    dealerNameBn: "মেসার্স রূপসা ফুডস (ডিলার নং ১১)",
-    dealerNameEn: "M/S Rupsha Foods (Dealer 11)",
-    dealerPhone: "",
-    driverNameBn: "মো: মোস্তফা কামাল",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 52. Sylhet Court Point
   {
     spotId: "tcb-sylhet-court-point",
-    plateSeries: "সিলেট মেট্রো-ট",
-    plateNum: 112290,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "সিলেট কোর্ট পয়েন্ট ও জিন্দাবাজার লিঙ্ক",
     locationNameEn: "Sylhet Court Point & Zindabazar",
@@ -1909,18 +1522,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "In front of District Collectorate",
     depotOriginBn: "মেন্দিবাগ টিসিবি গুদাম",
     depotOriginEn: "Mendibagh TCB Depot",
-    dealerNameBn: "মেসার্স সুরমা ফুডস (ডিলার নং ১৪)",
-    dealerNameEn: "M/S Surma Foods (Dealer 14)",
-    dealerPhone: "",
-    driverNameBn: "মো: আব্দুল মালিক",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
   // 53. Barishal Nathullabad
   {
     spotId: "tcb-barishal-nathullabad",
-    plateSeries: "বরিশাল মেট্রো-ট",
-    plateNum: 114420,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "বরিশাল নথুল্লাবাদ কেন্দ্রীয় বাস টার্মিনাল মোড়",
     locationNameEn: "Barishal Nathullabad Terminal",
@@ -1932,18 +1538,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "East field of Nathullabad Terminal",
     depotOriginBn: "কাউনিয়া টিসিবি খাদ্য ডিপো",
     depotOriginEn: "Kaunia TCB Depot",
-    dealerNameBn: "মেসার্স কীর্তনখোলা এন্টারপ্রাইজ (ডিলার নং ২০)",
-    dealerNameEn: "M/S Kirtankhola Enterprise (Dealer 20)",
-    dealerPhone: "",
-    driverNameBn: "মো: মতিউর রহমান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 54. Rangpur Payra Chattar
   {
     spotId: "tcb-rangpur-payra",
-    plateSeries: "রংপুর মেট্রো-ট",
-    plateNum: 118830,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "রংপুর পায়রা চত্বর ও সুপার মার্কেট মোড়",
     locationNameEn: "Rangpur Payra Chattar",
@@ -1955,18 +1554,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "Opposite Poura Supermarket",
     depotOriginBn: "মাহিগঞ্জ টিসিবি আঞ্চলিক ডিপো",
     depotOriginEn: "Mahiganj Regional Depot",
-    dealerNameBn: "মেসার্স তিস্তা ট্রেডার্স (ডিলার নং ২২)",
-    dealerNameEn: "M/S Teesta Traders (Dealer 22)",
-    dealerPhone: "",
-    driverNameBn: "মো: রফিকুল ইসলাম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 55. Mymensingh Ganginar Par
   {
     spotId: "tcb-mymensingh-ganginar",
-    plateSeries: "ময়মনসিংহ মেট্রো-ট",
-    plateNum: 117760,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "ময়মনসিংহ গাঙ্গিনার পাড় ও স্টেশন রোড",
     locationNameEn: "Mymensingh Ganginar Par",
@@ -1978,18 +1570,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "West lane of Pouroshova intersection",
     depotOriginBn: "শম্ভুগঞ্জ টিসিবি খাদ্য গোডাউন",
     depotOriginEn: "Shambhuganj Depot",
-    dealerNameBn: "মেসার্স ব্রহ্মপুত্র সাপ্লাই (ডিলার নং ১৩)",
-    dealerNameEn: "M/S Brahmaputra Supply (Dealer 13)",
-    dealerPhone: "",
-    driverNameBn: "মো: হাবিবুর রহমান",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 56. Gazipur Chowrasta Mor
   {
     spotId: "tcb-gazipur-chowrasta",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 182310,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "গাজীপুর চান্দনা চৌরাস্তা ও ঢাকা-ময়মনসিংহ হাইওয়ে",
     locationNameEn: "Gazipur Chandana Chowrasta",
@@ -2001,18 +1586,11 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "West service lane of Chandana Chowrasta overbridge",
     depotOriginBn: "জয়দেবপুর টিসিবি আঞ্চলিক ডিপো",
     depotOriginEn: "Joydebpur TCB Depot",
-    dealerNameBn: "মেসার্স ভাওয়াল ফুডস (ডিলার নং ০৭)",
-    dealerNameEn: "M/S Bhawal Foods (Dealer 07)",
-    dealerPhone: "",
-    driverNameBn: "মো: আব্দুল কাইয়ুম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল"],
   },
   // 57. Narayanganj Chasara Shaheed Minar
   {
     spotId: "tcb-narayanganj-chasara",
-    plateSeries: "ঢাকা মেট্রো-ট",
-    plateNum: 179530,
     truckModel: "Tata 407 Subsidized Truck",
     locationNameBn: "নারায়ণগঞ্জ চাষাড়া চত্বর ও শহীদ মিনার সংলগ্ন",
     locationNameEn: "Narayanganj Chasara Shaheed Minar",
@@ -2024,20 +1602,16 @@ const MASTER_TCB_SPOTS: TcbSpotConfig[] = [
     landmarkEn: "North open road beside Chasara Shaheed Minar",
     depotOriginBn: "নারায়ণগঞ্জ সিএসডি খাদ্য ডিপো",
     depotOriginEn: "Narayanganj CSD Depot",
-    dealerNameBn: "মেসার্স শীতলক্ষা ট্রেডার্স (ডিলার নং ১২)",
-    dealerNameEn: "M/S Shitalakshya Traders (Dealer 12)",
-    dealerPhone: "",
-    driverNameBn: "মো: রফিকুল আলম",
-    driverPhone: "",
     assignedItems: ["তেল", "ডাল", "চিনি", "চাল", "পেঁয়াজ"],
   },
 ];
 
 // -----------------------------------------------------------------------------
-// REAL-TIME DYNAMIC TCB TRUCK FLEET TRACKER ENGINE
-// Computes live truck location, selling status, queue, and remaining stock
+// SCHEDULE-BASED STATUS MODEL
+// Infers a likely sale status from the usual sale hours only (no live feed).
 // -----------------------------------------------------------------------------
 export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forceActiveShift: boolean = false): TcbTruckSpot[] {
+  void refreshKey; // kept for call-site compatibility; status no longer varies by refresh
   const bst = getBstDate(customDate);
   const hour = bst.getHours();
   const minute = bst.getMinutes();
@@ -2051,21 +1625,12 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
 
   const isFriday = dayOfWeek === 5 && !forceActiveShift;
 
-  return MASTER_TCB_SPOTS.map((cfg, idx) => {
-    const regDigits = `${cfg.plateNum}`.slice(-4);
-    const truckPlateNumber = `${cfg.plateSeries} ${cfg.plateNum.toString().slice(0, 2)}-${regDigits}`;
+  return MASTER_TCB_SPOTS.map((cfg) => {
 
-    // Base allocated quotas per truck per day
-    const oilMax = 400; // 400 liters
-    const sugarMax = 250; // 250 kg
-    const lentilMax = 300; // 300 kg
-    const riceMax = 1000; // 1000 kg
-    const onionMax = 200; // 200 kg
 
     if (isFriday) {
       return {
         spotId: cfg.spotId,
-        truckPlateNumber,
         truckModel: cfg.truckModel,
         locationNameBn: cfg.locationNameBn,
         locationNameEn: cfg.locationNameEn,
@@ -2083,27 +1648,7 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
         statusBadgeColor: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-400 border-zinc-300 dark:border-zinc-800",
         arrivedTimeBn: "শুক্রবার সাপ্তাহিক ছুটি • শনিবার সকাল ০৯:৩০ এ শুরু",
         arrivedTimeEn: "Friday Weekly Off • Resumes Saturday 09:30 AM",
-        queueLengthPeople: 0,
-        estimatedWaitMinutes: 0,
-        dealerNameBn: cfg.dealerNameBn,
-        dealerNameEn: cfg.dealerNameEn,
-        dealerPhone: cfg.dealerPhone,
-        driverNameBn: cfg.driverNameBn,
-        driverPhone: cfg.driverPhone,
         assignedItems: cfg.assignedItems,
-        stock: {
-          oilLiters: oilMax,
-          oilTotal: oilMax,
-          sugarKg: sugarMax,
-          sugarTotal: sugarMax,
-          lentilKg: lentilMax,
-          lentilTotal: lentilMax,
-          riceKg: riceMax,
-          riceTotal: riceMax,
-          onionKg: onionMax,
-          onionTotal: onionMax,
-        },
-        currentTransitSpeedKmH: 0,
         etaToSpotBn: "আগামীকাল শনিবার সকাল ০৯:৩০ এ পরবর্তী বিক্রয় শুরু হবে",
         etaToSpotEn: "Next sale Saturday at 9:30 AM",
         lastUpdatedMinutesAgo: 1,
@@ -2123,12 +1668,8 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
     let statusBadgeColor = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800 animate-pulse";
     let arrivedTimeBn = "সকাল ০৯:৩০ AM";
     let arrivedTimeEn = "09:30 AM";
-    let queueLength = 45;
-    let waitMins = 20;
-    let speedKmH = 0;
-    let etaBn = "স্পটে পার্ক করা আছে • বিক্রয় চলছে";
-    let etaEn = "Parked at spot • Selling active";
-    let remainingFraction = 0.65;
+    let etaBn = "আনুমানিক মডেল: বিক্রয়ের সময় চলছে";
+    let etaEn = "Estimate model: within usual selling hours";
 
     if (effectiveHour < 8) {
       saleStatusBn = "প্রস্তুতি চলছে";
@@ -2136,12 +1677,8 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
       statusBadgeColor = "bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-300 dark:border-blue-800";
       arrivedTimeBn = "সকাল ০৯:৩০ এ স্পটে পৌঁছাবে";
       arrivedTimeEn = "Arrival at 09:30 AM";
-      queueLength = 0;
-      waitMins = 0;
-      speedKmH = 0;
-      etaBn = "ডিপোতে ট্রাকে পণ্য লোডিং ও প্রস্তুতি চলছে";
-      etaEn = "Loading inventory at Depot";
-      remainingFraction = 1.0;
+      etaBn = "আনুমানিক মডেল: বিক্রয় শুরুর আগে";
+      etaEn = "Estimate model: before selling hours";
     } else if (effectiveHour === 8 || (effectiveHour === 9 && minute < 30)) {
       saleStatusBn = "ট্রানজিটে রয়েছে";
       saleStatusEn = "En Route to Spot";
@@ -2149,12 +1686,8 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
       const minsToSpot = Math.max(5, (9 * 60 + 30) - (effectiveHour * 60 + minute));
       arrivedTimeBn = `সকাল ০৯:৩০ AM (আনুমানিক ${minsToSpot} মিনিট পর)`;
       arrivedTimeEn = `09:30 AM (in ~${minsToSpot} mins)`;
-      queueLength = 15 + ((idx * 3 + refreshKey) % 15);
-      waitMins = 10;
-      speedKmH = 24 + ((idx * 7 + minute) % 15);
-      etaBn = `${cfg.depotOriginBn} থেকে আসছে • ${minsToSpot} মিনিটে পৌঁছাবে`;
-      etaEn = `En route from ${cfg.depotOriginEn} • ETA ${minsToSpot}m`;
-      remainingFraction = 1.0;
+      etaBn = `আনুমানিক মডেল: সকাল ০৯:৩০ থেকে বিক্রয় শুরুর কথা (${minsToSpot} মিনিট বাকি)`;
+      etaEn = `Estimate model: selling usually starts 09:30 (${minsToSpot}m to go)`;
     } else if (effectiveHour >= 9 && effectiveHour < 14) {
       // Peak Selling
       saleStatusBn = "বিক্রয় চলছে";
@@ -2163,14 +1696,9 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
       arrivedTimeBn = "সকাল ০৯:৩০ AM";
       arrivedTimeEn = "09:30 AM";
 
-      const elapsedHours = Math.max(0.2, (effectiveHour * 60 + minute - (9 * 60 + 30)) / 60);
-      remainingFraction = Math.max(0.32, 1.0 - (elapsedHours / 5.5) - ((idx % 5) * 0.04));
 
-      queueLength = Math.max(18, Math.round(52 + ((idx * 11 + minute + refreshKey) % 25) - elapsedHours * 5));
-      waitMins = Math.round(queueLength * 0.4);
-      speedKmH = 0;
-      etaBn = "বর্তমানে স্পটে খোলা ট্রাকে সক্রিয়ভাবে পণ্য বিতরণ চলছে";
-      etaEn = "Currently actively selling subsidized items at spot";
+      etaBn = "আনুমানিক মডেল: সাধারণ বিক্রয়ের সময়ের মধ্যে রয়েছে (লাইভ স্টক জানা নেই)";
+      etaEn = "Estimate model: within usual selling hours (live stock unknown)";
     } else if (effectiveHour >= 14 && effectiveHour < 16) {
       // Late Afternoon - Limited Stock
       saleStatusBn = "স্টক সীমিত";
@@ -2178,12 +1706,8 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
       statusBadgeColor = "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-300 dark:border-amber-800 animate-pulse";
       arrivedTimeBn = "সকাল ০৯:৩০ AM";
       arrivedTimeEn = "09:30 AM";
-      remainingFraction = Math.max(0.08, 0.28 - ((effectiveHour - 14) * 60 + minute) / 150);
-      queueLength = Math.max(8, Math.round(25 - (effectiveHour - 14) * 8));
-      waitMins = 12;
-      speedKmH = 0;
-      etaBn = "টোকেন বিতরণ শেষ পর্যায়ে (স্টক শেষের পথে)";
-      etaEn = "Final tokens being issued (Low stock)";
+      etaBn = "আনুমানিক মডেল: বিক্রয়ের সময় শেষের দিকে (প্রকৃত স্টক জানা নেই)";
+      etaEn = "Estimate model: late in selling hours (actual stock unknown)";
     } else {
       // 16:00 - 23:59 (Today's Sale Concluded)
       saleStatusBn = "আজকের স্টক শেষ";
@@ -2191,23 +1715,13 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
       statusBadgeColor = "bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-300 dark:border-rose-800";
       arrivedTimeBn = "আজকের বিক্রয় সমাপ্ত";
       arrivedTimeEn = "Sale closed for today";
-      remainingFraction = 0.0;
-      queueLength = 0;
-      waitMins = 0;
-      speedKmH = 0;
-      etaBn = "আজকের সকল কোটার পণ্য বিক্রি সম্পন্ন। আগামীকাল সকাল ৯:৩০ এ পরবর্তী বিক্রয় শুরু হবে।";
-      etaEn = "Today's quota sold out. Operations resume tomorrow at 9:30 AM.";
+      etaBn = "আনুমানিক মডেল: আজকের সাধারণ বিক্রয়ের সময় শেষ। পরের কার্যদিবস সকাল ৯:৩০ এ আবার শুরু হওয়ার কথা।";
+      etaEn = "Estimate model: usual selling hours are over for today; next working day from 9:30 AM.";
     }
 
-    const currentOil = Math.round(oilMax * remainingFraction);
-    const currentSugar = Math.round(sugarMax * remainingFraction);
-    const currentLentil = Math.round(lentilMax * remainingFraction);
-    const currentRice = Math.round(riceMax * remainingFraction);
-    const currentOnion = Math.round(onionMax * remainingFraction);
 
     return {
       spotId: cfg.spotId,
-      truckPlateNumber,
       truckModel: cfg.truckModel,
       locationNameBn: cfg.locationNameBn,
       locationNameEn: cfg.locationNameEn,
@@ -2225,27 +1739,7 @@ export function getLiveTcbTrucks(customDate?: Date, refreshKey: number = 0, forc
       statusBadgeColor,
       arrivedTimeBn,
       arrivedTimeEn,
-      queueLengthPeople: queueLength,
-      estimatedWaitMinutes: waitMins,
-      dealerNameBn: cfg.dealerNameBn,
-      dealerNameEn: cfg.dealerNameEn,
-      dealerPhone: cfg.dealerPhone,
-      driverNameBn: cfg.driverNameBn,
-      driverPhone: cfg.driverPhone,
       assignedItems: cfg.assignedItems,
-      stock: {
-        oilLiters: currentOil,
-        oilTotal: oilMax,
-        sugarKg: currentSugar,
-        sugarTotal: sugarMax,
-        lentilKg: currentLentil,
-        lentilTotal: lentilMax,
-        riceKg: currentRice,
-        riceTotal: riceMax,
-        onionKg: currentOnion,
-        onionTotal: onionMax,
-      },
-      currentTransitSpeedKmH: speedKmH,
       etaToSpotBn: etaBn,
       etaToSpotEn: etaEn,
       lastUpdatedMinutesAgo: 1,

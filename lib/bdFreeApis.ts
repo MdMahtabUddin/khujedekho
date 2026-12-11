@@ -6,6 +6,9 @@
 // 4. Nager.Date API (Free Bangladesh Public Holidays)
 // 5. National Emergency & Civic Services Directory
 
+import { OFFICIAL_FUEL_PRICES, FUEL_PRICE_LABEL_BN } from "./fuelCngData";
+import { BANGLADESH_GOVT_HOLIDAYS, BANGLA_DAYS } from "./bangladeshDateHelper";
+
 export interface PrayerTimesData {
   fajr: string;
   sunrise: string;
@@ -28,6 +31,9 @@ export interface PrayerTimesData {
   nextWakht: string;
   nextWakhtBn: string;
   timeRemainingToNextWakht: string;
+  /** false = hardcoded fallback (API unreachable), true = live API response */
+  isLive?: boolean;
+  source?: string;
 }
 
 export interface CityWeatherData {
@@ -46,6 +52,11 @@ export interface CityWeatherData {
   pm10: number;
   airQualityStatusBn: string;
   airQualityStatusColor: string;
+  isLive?: boolean;
+  source?: string;
+  /** Which AQI scale `aqi` uses, e.g. European AQI (Open-Meteo) vs PM2.5 estimate */
+  aqiScale?: string;
+  aqiScaleBn?: string;
 }
 
 export interface CurrencyRate {
@@ -55,6 +66,8 @@ export interface CurrencyRate {
   flag: string;
   rateInBdt: number;
   change24h?: string;
+  isLive?: boolean;
+  source?: string;
 }
 
 export interface PublicHoliday {
@@ -98,6 +111,8 @@ export interface BdLiveInfoPayload {
   holidays: PublicHoliday[];
   helplines: EmergencyHelpline[];
   fuelPrices: FuelAndCommodityPrice[];
+  /** Per-section provenance so UI can label fallbacks honestly */
+  dataSources?: { prayer: string; weather: string; forex: string; holidays: string; fuel: string };
 }
 
 // In-memory cache with 10-minute TTL to ensure fast responses and resilient fallbacks
@@ -228,410 +243,29 @@ export const BANGLADESH_HELPLINES: EmergencyHelpline[] = [
   },
 ];
 
-export const BANGLADESH_FUEL_PRICES: FuelAndCommodityPrice[] = [
-  {
-    itemBn: "অকটেন (Octane)",
-    itemEn: "Octane 95",
-    price: "১২৫.০০ ৳",
-    unitBn: "প্রতি লিটার",
-    effectiveFrom: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বাংলাদেশ পেট্রোলিয়াম কর্পোরেশন (বিপিসি)",
-  },
-  {
-    itemBn: "পেট্রোল (Petrol)",
-    itemEn: "Petrol Regular",
-    price: "১২১.০০ ৳",
-    unitBn: "প্রতি লিটার",
-    effectiveFrom: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বাংলাদেশ পেট্রোলিয়াম কর্পোরেশন (বিপিসি)",
-  },
-  {
-    itemBn: "ডিজেল (Diesel)",
-    itemEn: "Diesel",
-    price: "১০৫.৫০ ৳",
-    unitBn: "প্রতি লিটার",
-    effectiveFrom: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বাংলাদেশ পেট্রোলিয়াম কর্পোরেশন (বিপিসি)",
-  },
-  {
-    itemBn: "কেরোসিন (Kerosene)",
-    itemEn: "Kerosene",
-    price: "১০৫.৫০ ৳",
-    unitBn: "প্রতি লিটার",
-    effectiveFrom: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বাংলাদেশ পেট্রোলিয়াম কর্পোরেশন (বিপিসি)",
-  },
-  {
-    itemBn: "সিএনজি (CNG Auto Gas)",
-    itemEn: "Compressed Natural Gas",
-    price: "৪৩.০০ ৳",
-    unitBn: "প্রতি ঘনমিটার",
-    effectiveFrom: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "পেট্রোবাংলা / বিইআরসি",
-  },
-  {
-    itemBn: "এলপিজি সিলিন্ডার (১২ কেজি)",
-    itemEn: "LPG Cylinder 12 KG",
-    price: "১,৪৫৫.০০ ৳",
-    unitBn: "প্রতি সিলিন্ডার",
-    effectiveFrom: "চলতি মাসের বিইআরসি নির্ধারিত দর",
-    authorityBn: "বাংলাদেশ এনার্জি রেগুলেটরি কমিশন",
-  },
-];
+// Derived from lib/fuelCngData.ts (single source; government-set Dec 2026 rates).
+export const BANGLADESH_FUEL_PRICES: FuelAndCommodityPrice[] = OFFICIAL_FUEL_PRICES.map((f) => ({
+  itemBn: f.nameBn,
+  itemEn: f.nameEn,
+  price: `${f.priceBn.replace("৳", "")} ৳`,
+  unitBn: f.unitBn,
+  effectiveFrom: FUEL_PRICE_LABEL_BN,
+  authorityBn: f.officialSourceBn,
+}));
 
-export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = [
-  {
-    date: "2026-02-21",
-    nameBn: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
-    nameEn: "Shaheed Day & International Mother Language Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শনিবার",
-    isUpcoming: false,
-    affectedServices: "সকল সরকারি অফিস, ব্যাংক ও শিক্ষা প্রতিষ্ঠান সাধারণ ছুটি",
-  },
-  {
-    date: "2026-03-17",
-    nameBn: "জাতির পিতার জন্মবার্ষিকী ও জাতীয় শিশু দিবস",
-    nameEn: "Bangabandhu's Birthday & Children's Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "মঙ্গলবার",
-    isUpcoming: false,
-    affectedServices: "সকল সরকারি-বেসরকারি অফিস ও ব্যাংক বন্ধ থাকবে",
-  },
-  {
-    date: "2026-03-19",
-    nameBn: "পবিত্র শবে কদর (চাঁদ দেখা সাপেক্ষে)",
-    nameEn: "Shab-e-Qadr",
-    typeBn: "সরকারি ছুটি",
-    dayOfWeekBn: "বৃহস্পতিবার",
-    isUpcoming: false,
-    affectedServices: "ব্যাংক ও সরকারি অফিস ছুটি",
-  },
-  {
-    date: "2026-03-20",
-    nameBn: "পবিত্র ঈদুল ফিতর (চাঁদ দেখা সাপেক্ষে - ১ম দিন)",
-    nameEn: "Eid-ul-Fitr (Day 1)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শুক্রবার",
-    isUpcoming: false,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি, অধিকাংশ বাজার সীমিত",
-  },
-  {
-    date: "2026-03-21",
-    nameBn: "পবিত্র ঈদুল ফিতর (২য় দিন)",
-    nameEn: "Eid-ul-Fitr (Day 2)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শনিবার",
-    isUpcoming: false,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2026-03-22",
-    nameBn: "পবিত্র ঈদুল ফিতর (৩য় দিন)",
-    nameEn: "Eid-ul-Fitr (Day 3)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "রবিবার",
-    isUpcoming: false,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2026-03-26",
-    nameBn: "স্বাধীনতা ও জাতীয় দিবস",
-    nameEn: "Independence and National Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বৃহস্পতিবার",
-    isUpcoming: false,
-    affectedServices: "জাতীয় সাধারণ ছুটি, ব্যাংক ও সরকারি সেবা বন্ধ",
-  },
-  {
-    date: "2026-04-14",
-    nameBn: "পহেলা বৈশাখ (বাংলা নববর্ষ ১৪৩৩)",
-    nameEn: "Bengali New Year",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "মঙ্গলবার",
-    isUpcoming: false,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও বাণিজ্যিক প্রতিষ্ঠান বন্ধ",
-  },
-  {
-    date: "2026-05-01",
-    nameBn: "আন্তর্জাতিক মে দিবস",
-    nameEn: "Labour Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শুক্রবার",
-    isUpcoming: false,
-    affectedServices: "শ্রমিক ও সাধারণ ছুটি, ব্যাংক ও অফিস বন্ধ",
-  },
-  {
-    date: "2026-05-03",
-    nameBn: "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)",
-    nameEn: "Buddha Purnima",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "রবিবার",
-    isUpcoming: false,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শেয়ারবাজার বন্ধ",
-  },
-  {
-    date: "2026-05-27",
-    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ ১ম দিন)",
-    nameEn: "Eid-ul-Adha (Day 1)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বুধবার",
-    isUpcoming: false,
-    affectedServices: "টানা ৪ দিন সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2026-05-28",
-    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ ২য় দিন)",
-    nameEn: "Eid-ul-Adha (Day 2)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বৃহস্পতিবার",
-    isUpcoming: false,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2026-05-29",
-    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ ৩য় দিন)",
-    nameEn: "Eid-ul-Adha (Day 3)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শুক্রবার",
-    isUpcoming: false,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2026-07-27",
-    nameBn: "পবিত্র আশুরা (১০ মহররম)",
-    nameEn: "Ashura",
-    typeBn: "নির্বাহী আদেশে ছুটি",
-    dayOfWeekBn: "সোমবার",
-    isUpcoming: false,
-    affectedServices: "সরকারি নির্বাহী আদেশে ছুটি",
-  },
-  {
-    date: "2026-08-25",
-    nameBn: "শুভ জন্মাষ্টমী",
-    nameEn: "Janmashtami",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "মঙ্গলবার",
-    isUpcoming: false,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শেয়ারবাজার বন্ধ",
-  },
-  {
-    date: "2026-09-05",
-    nameBn: "পবিত্র ঈদে মিলাদুন্নবী (সা.)",
-    nameEn: "Eid-e-Miladunnabi",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শনিবার",
-    isUpcoming: false,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও আর্থিক প্রতিষ্ঠান বন্ধ",
-  },
-  {
-    date: "2026-10-20",
-    nameBn: "দুর্গাপূজা (বিজয়া দশমী)",
-    nameEn: "Durga Puja (Bijoya Dashami)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "মঙ্গলবার",
-    isUpcoming: false,
-    affectedServices: "সাধারণ ছুটি, সকল সরকারি-বেসরকারি অফিস, ব্যাংক ও আর্থিক প্রতিষ্ঠান বন্ধ",
-  },
-  {
-    date: "2026-12-16",
-    nameBn: "মহান বিজয় দিবস",
-    nameEn: "Victory Day",
-    typeBn: "জাতীয় দিবস ও সাধারণ ছুটি",
-    dayOfWeekBn: "বুধবার",
-    isUpcoming: true,
-    affectedServices: "জাতীয় সাধারণ ছুটি, সরকারি ও বেসরকারি সব প্রতিষ্ঠান বন্ধ",
-  },
-  {
-    date: "2026-12-25",
-    nameBn: "শুভ বড়দিন (যিশু খ্রিস্টের জন্মদিন)",
-    nameEn: "Christmas Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শুক্রবার",
-    isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শিক্ষাপ্রতিষ্ঠান বন্ধ",
-  },
-  // ==========================================
-  // ২০২৭ সালের সরকারি ছুটি (সম্পূর্ণ গ্যাজেট)
-  // ==========================================
-  {
-    date: "2027-02-21",
-    nameBn: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
-    nameEn: "Shaheed Day & International Mother Language Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "রবিবার",
-    isLongWeekend: true,
-    isUpcoming: true,
-    affectedServices: "সকল সরকারি অফিস, ব্যাংক ও শিক্ষা প্রতিষ্ঠান সাধারণ ছুটি (টানা ৩ দিনের ছুটি: শুক্র-শনি-রবি)",
-  },
-  {
-    date: "2027-03-08",
-    nameBn: "পবিত্র শবে কদর (চাঁদ দেখা সাপেক্ষে)",
-    nameEn: "Shab-e-Qadr",
-    typeBn: "নির্বাহী আদেশে ছুটি",
-    dayOfWeekBn: "সোমবার",
-    isUpcoming: true,
-    affectedServices: "ব্যাংক ও সরকারি অফিস সাধারণ ছুটি",
-  },
-  {
-    date: "2027-03-10",
-    nameBn: "পবিত্র ঈদুল ফিতর (চাঁদ সাপেক্ষে - ১ম দিন)",
-    nameEn: "Eid-ul-Fitr (Day 1)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বুধবার",
-    isUpcoming: true,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি, সারাদেশে আনন্দ উদযাপন",
-  },
-  {
-    date: "2027-03-11",
-    nameBn: "পবিত্র ঈদুল ফিতর (২য় দিন)",
-    nameEn: "Eid-ul-Fitr (Day 2)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বৃহস্পতিবার",
-    isUpcoming: true,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2027-03-12",
-    nameBn: "পবিত্র ঈদুল ফিতর (৩য় দিন)",
-    nameEn: "Eid-ul-Fitr (Day 3)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শুক্রবার",
-    isLongWeekend: true,
-    isUpcoming: true,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2027-03-17",
-    nameBn: "জাতির পিতার জন্মবার্ষিকী ও জাতীয় শিশু দিবস",
-    nameEn: "Bangabandhu's Birthday & Children's Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বুধবার",
-    isUpcoming: true,
-    affectedServices: "সকল সরকারি-বেসরকারি অফিস ও ব্যাংক বন্ধ থাকবে",
-  },
-  {
-    date: "2027-03-26",
-    nameBn: "স্বাধীনতা ও জাতীয় দিবস",
-    nameEn: "Independence and National Day",
-    typeBn: "জাতীয় দিবস ও সাধারণ ছুটি",
-    dayOfWeekBn: "শুক্রবার",
-    isUpcoming: true,
-    affectedServices: "জাতীয় সাধারণ ছুটি, ব্যাংক ও সরকারি সেবা বন্ধ",
-  },
-  {
-    date: "2027-04-14",
-    nameBn: "পহেলা বৈশাখ (বাংলা নববর্ষ ১৪৩৪)",
-    nameEn: "Bengali New Year",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বুধবার",
-    isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও বাণিজ্যিক প্রতিষ্ঠান বন্ধ",
-  },
-  {
-    date: "2027-05-01",
-    nameBn: "আন্তর্জাতিক মে দিবস",
-    nameEn: "Labour Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শনিবার",
-    isUpcoming: true,
-    affectedServices: "শ্রমিক ও সাধারণ ছুটি, ব্যাংক ও অফিস বন্ধ",
-  },
-  {
-    date: "2027-05-16",
-    nameBn: "পবিত্র ঈদুল আজহা (কোরবানি ঈদ - ১ম দিন)",
-    nameEn: "Eid-ul-Adha (Day 1)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "রবিবার",
-    isLongWeekend: true,
-    isUpcoming: true,
-    affectedServices: "টানা ৪ দিন সরকারি ও ব্যাংক ছুটি (টানা ছুটি)",
-  },
-  {
-    date: "2027-05-17",
-    nameBn: "পবিত্র ঈদুল আজহা (২য় দিন)",
-    nameEn: "Eid-ul-Adha (Day 2)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "সোমবার",
-    isUpcoming: true,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2027-05-18",
-    nameBn: "পবিত্র ঈদুল আজহা (৩য় দিন)",
-    nameEn: "Eid-ul-Adha (Day 3)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "মঙ্গলবার",
-    isUpcoming: true,
-    affectedServices: "টানা সরকারি ও ব্যাংক ছুটি",
-  },
-  {
-    date: "2027-05-20",
-    nameBn: "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)",
-    nameEn: "Buddha Purnima",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বৃহস্পতিবার",
-    isLongWeekend: true,
-    isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি (টানা ৩ দিনের ছুটি: বৃহস্পতি-শুক্র-শনি)",
-  },
-  {
-    date: "2027-07-16",
-    nameBn: "পবিত্র আশুরা (১০ মহররম)",
-    nameEn: "Ashura",
-    typeBn: "নির্বাহী আদেশে ছুটি",
-    dayOfWeekBn: "শুক্রবার",
-    isUpcoming: true,
-    affectedServices: "সরকারি নির্বাহী আদেশে ছুটি",
-  },
-  {
-    date: "2027-08-14",
-    nameBn: "শুভ জন্মাষ্টমী",
-    nameEn: "Janmashtami",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শনিবার",
-    isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শেয়ারবাজার বন্ধ",
-  },
-  {
-    date: "2027-08-25",
-    nameBn: "পবিত্র ঈদে মিলাদুন্নবী (সা.)",
-    nameEn: "Eid-e-Miladunnabi",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "বুধবার",
-    isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও আর্থিক প্রতিষ্ঠান বন্ধ",
-  },
-  {
-    date: "2027-10-10",
-    nameBn: "দুর্গাপূজা (বিজয়া দশমী)",
-    nameEn: "Durga Puja (Bijoya Dashami)",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "রবিবার",
-    isLongWeekend: true,
-    isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি (টানা ৩ দিনের ছুটি: শুক্র-শনি-রবি)",
-  },
-  {
-    date: "2027-12-16",
-    nameBn: "মহান বিজয় দিবস",
-    nameEn: "Victory Day",
-    typeBn: "জাতীয় দিবস ও সাধারণ ছুটি",
-    dayOfWeekBn: "বৃহস্পতিবার",
-    isLongWeekend: true,
-    isUpcoming: true,
-    affectedServices: "জাতীয় সাধারণ ছুটি (টানা ৩ দিনের ছুটি: বৃহস্পতি-শুক্র-শনি)",
-  },
-  {
-    date: "2027-12-25",
-    nameBn: "শুভ বড়দিন (যিশু খ্রিস্টের জন্মদিন)",
-    nameEn: "Christmas Day",
-    typeBn: "সাধারণ ছুটি",
-    dayOfWeekBn: "শনিবার",
-    isUpcoming: true,
-    affectedServices: "সাধারণ ছুটি, ব্যাংক ও শিক্ষাপ্রতিষ্ঠান বন্ধ",
-  },
-];
+// Derived from lib/bangladeshDateHelper.ts BANGLADESH_GOVT_HOLIDAYS
+// (2026 gazette 9 Nov 2025) - single source, no duplicate list here.
+export const BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK: PublicHoliday[] = BANGLADESH_GOVT_HOLIDAYS.map((h) => {
+  const d = new Date(h.date + "T00:00:00");
+  const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return {
+    ...h,
+    dayOfWeekBn: BANGLA_DAYS[d.getDay()],
+    isUpcoming: d.getTime() >= todayStart.getTime(),
+    year: d.getFullYear(),
+  };
+});
 
 // Helper to determine Wakht and remaining time
 function calculateWakhtInfo(timings: {
@@ -736,6 +370,8 @@ async function fetchPrayerTimes(): Promise<PrayerTimesData> {
     nextWakht: "Asr",
     nextWakhtBn: "আসর",
     timeRemainingToNextWakht: "৩ ঘণ্টা ১০ মিনিট বাকি",
+    isLive: false,
+    source: "fallback (hardcoded estimate, Aladhan API unreachable)",
   };
 
   try {
@@ -782,6 +418,8 @@ async function fetchPrayerTimes(): Promise<PrayerTimesData> {
         year: hijri?.year || "১৪৪৮",
       },
       gregorianDate: json?.data?.date?.readable || new Date().toDateString(),
+      isLive: true,
+      source: "Aladhan API",
       ...wakhtInfo,
     };
   } catch (err) {
@@ -808,6 +446,10 @@ async function fetchCityWeather(city: (typeof BANGLADESH_CITIES_GEO)[0]): Promis
     pm10: 89.2,
     airQualityStatusBn: "সংবেদনশীলদের জন্য অস্বাস্থ্যকর",
     airQualityStatusColor: "text-amber-600 bg-amber-50 border-amber-200",
+    isLive: false,
+    source: "fallback (hardcoded estimate, Open-Meteo unreachable)",
+    aqiScale: "European AQI scale (fallback estimate, not measured)",
+    aqiScaleBn: "ইউরোপীয় AQI স্কেল (ফলব্যাক প্রাক্কলন, পরিমাপ নয়)",
   };
 
   try {
@@ -857,7 +499,16 @@ async function fetchCityWeather(city: (typeof BANGLADESH_CITIES_GEO)[0]): Promis
 
     const pm25 = current.pm2_5 || 52;
     const pm10 = current.pm10 || 78;
-    const aqi = current.european_aqi || Math.round(pm25 * 2.2);
+    const hasEuropeanAqi = typeof current.european_aqi === "number";
+    const aqi = hasEuropeanAqi ? current.european_aqi : Math.round(pm25 * 2.2);
+    // Label the scale explicitly: european_aqi is the EU scale (not US AQI);
+    // the PM2.5 multiplier is only an estimate and is neither US nor EU AQI.
+    const aqiScale = hasEuropeanAqi
+      ? "European AQI (Open-Meteo)"
+      : "PM2.5-based estimate (not US/EU AQI)";
+    const aqiScaleBn = hasEuropeanAqi
+      ? "ইউরোপীয় AQI স্কেল (Open-Meteo, US AQI নয়)"
+      : "PM2.5-ভিত্তিক প্রাক্কলিত মান (US/EU AQI স্কেল নয়)";
 
     let airQualityStatusBn = "ভালো (পরিমিত)";
     let airQualityStatusColor = "text-emerald-700 bg-emerald-50 border-emerald-200";
@@ -889,6 +540,10 @@ async function fetchCityWeather(city: (typeof BANGLADESH_CITIES_GEO)[0]): Promis
       pm10: Math.round(pm10 * 10) / 10,
       airQualityStatusBn,
       airQualityStatusColor,
+      isLive: true,
+      source: "Open-Meteo API",
+      aqiScale,
+      aqiScaleBn,
     };
   } catch (err) {
     console.warn(`Open-Meteo weather fetch failed for ${city.nameEn}:`, err);
@@ -921,11 +576,12 @@ async function fetchForexRates(): Promise<CurrencyRate[]> {
     });
     clearTimeout(timeout);
 
-    if (!res.ok) return fallbackRates;
+    const flaggedFallback = fallbackRates.map((r) => ({ ...r, isLive: false, source: "fallback (hardcoded estimate, exchange-rate API unreachable)" }));
+    if (!res.ok) return flaggedFallback;
 
     const json = await res.json();
     const rates = json?.rates;
-    if (!rates || !rates.BDT) return fallbackRates;
+    if (!rates || !rates.BDT) return flaggedFallback;
 
     const usdToBdt = rates.BDT;
 
@@ -947,10 +603,10 @@ async function fetchForexRates(): Promise<CurrencyRate[]> {
       { currencyCode: "KWD", nameBn: "কুয়েতি দিনার", nameEn: "Kuwaiti Dinar", flag: "🇰🇼", rateInBdt: calcBdt("KWD", 398.5) },
       { currencyCode: "QAR", nameBn: "কাতারি রিয়াল", nameEn: "Qatari Riyal", flag: "🇶🇦", rateInBdt: calcBdt("QAR", 33.6) },
       { currencyCode: "INR", nameBn: "ভারতীয় রুপি", nameEn: "Indian Rupee", flag: "🇮🇳", rateInBdt: calcBdt("INR", 1.44) },
-    ];
+    ].map((r) => ({ ...r, isLive: true, source: "open.er-api.com" }));
   } catch (err) {
     console.warn("Forex API fetch failed, using fallback exchange rates:", err);
-    return fallbackRates;
+    return fallbackRates.map((r) => ({ ...r, isLive: false, source: "fallback (hardcoded estimate, exchange-rate API unreachable)" }));
   }
 }
 
@@ -1055,6 +711,13 @@ export async function getBangladeshLiveInfo(): Promise<BdLiveInfoPayload> {
     holidays,
     helplines: BANGLADESH_HELPLINES,
     fuelPrices: BANGLADESH_FUEL_PRICES,
+    dataSources: {
+      prayer: prayer.source || (prayer.isLive ? "Aladhan API" : "fallback"),
+      weather: dhakaWeather.source || (dhakaWeather.isLive ? "Open-Meteo API" : "fallback"),
+      forex: forex[0]?.source || (forex[0]?.isLive ? "open.er-api.com" : "fallback"),
+      holidays: "bangladeshDateHelper gazette list (2026) / estimated (2027)",
+      fuel: FUEL_PRICE_LABEL_BN,
+    },
   };
   lastCacheTime = now;
 

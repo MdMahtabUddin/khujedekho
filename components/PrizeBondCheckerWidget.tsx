@@ -88,7 +88,7 @@ export function PrizeBondCheckerWidget() {
 
   const loadWinningSample = () => {
     // Load a sample test list containing a real winning number from Draw 117
-    setInputVal("0825316, 0279841, 0135892, 0999999");
+    setInputVal("0923283, 0999999");
     setHasSearched(true);
     setSampleLoaded(true);
   };
@@ -154,7 +154,7 @@ export function PrizeBondCheckerWidget() {
         <div className="flex flex-col gap-2">
           <label className="text-xs sm:text-sm font-bold text-zinc-200 flex items-center justify-between">
             <span>আপনার প্রাইজবন্ড নম্বর দিন (সিঙ্গেল বা কমা দিয়ে একাধিক):</span>
-            <span className="text-[11px] text-zinc-400">৭ ডিজিট (যেমন: ০৮২৫৩১৬ বা 0825316)</span>
+            <span className="text-[11px] text-zinc-400">৭ ডিজিট (যেমন: ০৯২৩২৮৩ বা 0923283)</span>
           </label>
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
@@ -165,7 +165,7 @@ export function PrizeBondCheckerWidget() {
                   setInputVal(e.target.value);
                   if (hasSearched) setHasSearched(false);
                 }}
-                placeholder="উদাহরণ: 0825316, 0279841, 0135892 (একাধিক নম্বর কমা দিয়ে লিখুন)"
+                placeholder="উদাহরণ: 0923283 (একাধিক নম্বর কমা দিয়ে লিখুন)"
                 className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-400 focus:outline-hidden focus:border-amber-400 font-mono tracking-wider transition-colors shadow-inner"
               />
             </div>

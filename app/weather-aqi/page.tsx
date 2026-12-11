@@ -1,4 +1,4 @@
-// app/weather-aqi/page.tsx - Bangladesh Real-Time Air Quality (AQI), Weather & Waterlogging Live Portal
+// app/weather-aqi/page.tsx - Bangladesh air quality (AQI) & weather; static fallback is labelled as last-known data
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -54,14 +54,17 @@ interface LiveCityWeatherPayload {
   maskRecommended: boolean;
   outdoorSafe: boolean;
   waterloggingRiskBn: string;
+  isLive?: boolean;
 }
 
 export default function WeatherAqiPage() {
   const { lang } = useLanguage();
   const [selectedCityId, setSelectedCityId] = useState<string>("dhaka");
   const [liveCities, setLiveCities] = useState<LiveCityWeatherPayload[]>([]);
-  const [displayTime, setDisplayTime] = useState<string>("লাইভ সিঙ্ক হচ্ছে...");
+  const [displayTime, setDisplayTime] = useState<string>("তথ্য লোড হচ্ছে...");
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  // null = API has not told us yet / flag absent (backward compatible)
+  const [apiIsLive, setApiIsLive] = useState<boolean | null>(null);
 
   const fetchLiveWeatherAqi = useCallback(async () => {
     setIsRefreshing(true);
@@ -71,7 +74,12 @@ export default function WeatherAqiPage() {
         const json = await res.json();
         if (json.success && json.cities && json.cities.length > 0) {
           setLiveCities(json.cities);
-          setDisplayTime(json.displayTimeBn || "লাইভ সেন্সর ডাটা");
+          setDisplayTime(json.displayTimeBn || "সর্বশেষ পাওয়া তথ্য");
+          if (typeof json.isLive === "boolean") {
+            setApiIsLive(json.isLive);
+          } else if (typeof json.cities[0]?.isLive === "boolean") {
+            setApiIsLive(json.cities[0].isLive);
+          }
         }
       }
     } catch (err) {
@@ -89,6 +97,8 @@ export default function WeatherAqiPage() {
 
   // Find active city from live list, or fallback to static item
   const activeLiveCity = liveCities.find((c) => c.cityId === selectedCityId);
+  // Static fallback (or API reporting not-live) must not be presented as live.
+  const showingLastKnownData = !activeLiveCity || apiIsLive === false || activeLiveCity.isLive === false;
   const fallbackStaticCity =
     BANGLADESH_CITIES_AQI.find((c) => c.cityId === selectedCityId) || BANGLADESH_CITIES_AQI[0];
 
@@ -101,14 +111,14 @@ export default function WeatherAqiPage() {
     aqiRaw: activeLiveCity ? activeLiveCity.aqi : 85,
     aqiStatusBn: activeLiveCity?.aqiStatusBn || fallbackStaticCity.aqiStatusBn,
     aqiColorClass: activeLiveCity?.aqiColorClass || fallbackStaticCity.aqiColorClass,
-    pm25Concentration: activeLiveCity ? `${toBnDigit(activeLiveCity.pm25)} µg/m³` : fallbackStaticCity.pm25Concentration,
-    pm10Concentration: activeLiveCity ? `${toBnDigit(activeLiveCity.pm10)} µg/m³` : "২২.০ µg/m³",
+    pm25Concentration: activeLiveCity?.pm25 != null ? `${toBnDigit(activeLiveCity.pm25)} µg/m³` : "—",
+    pm10Concentration: activeLiveCity?.pm10 != null ? `${toBnDigit(activeLiveCity.pm10)} µg/m³` : "—",
     temperatureCelsius: activeLiveCity ? activeLiveCity.tempBn : `${fallbackStaticCity.temperatureCelsius}°C`,
     feelsLikeCelsius: activeLiveCity ? activeLiveCity.feelsLikeBn : `${fallbackStaticCity.feelsLikeCelsius}°C`,
     weatherConditionBn: activeLiveCity?.conditionBn || fallbackStaticCity.weatherConditionBn,
     conditionIcon: activeLiveCity?.conditionIcon || "🌤️",
-    humidityPercent: activeLiveCity ? toBnDigit(activeLiveCity.humidity) : fallbackStaticCity.humidityPercent,
-    windSpeedKmph: activeLiveCity ? toBnDigit(activeLiveCity.windSpeedKm) : fallbackStaticCity.windSpeedKmph,
+    humidityPercent: activeLiveCity?.humidity != null ? toBnDigit(activeLiveCity.humidity) : "—",
+    windSpeedKmph: activeLiveCity?.windSpeedKm != null ? toBnDigit(activeLiveCity.windSpeedKm) : "—",
     maskRecommended: activeLiveCity !== undefined ? activeLiveCity.maskRecommended : fallbackStaticCity.maskRecommended,
     healthAdvisoryBn: activeLiveCity?.healthAdvisoryBn || fallbackStaticCity.healthAdvisoryBn,
     waterloggingRiskBn: activeLiveCity?.waterloggingRiskBn || "স্বাভাবিক (কোনো জলাবদ্ধতা নেই)",
@@ -142,7 +152,7 @@ export default function WeatherAqiPage() {
               <button
                 type="button"
                 onClick={fetchLiveWeatherAqi}
-                title="লাইভ সেন্সর ডাটা রিফ্রেশ করুন"
+                title="আবহাওয়ার তথ্য রিফ্রেশ করুন"
                 className={`ml-0.5 p-0.5 rounded-full hover:bg-sky-200/50 dark:hover:bg-sky-900 transition-transform cursor-pointer ${
                   isRefreshing ? "animate-spin" : ""
                 }`}
@@ -158,10 +168,10 @@ export default function WeatherAqiPage() {
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
-                বাংলাদেশ লাইভ বায়ুমান (AQI) ও আবহাওয়া
+                বাংলাদেশ বায়ুমান (AQI) ও আবহাওয়া
               </h1>
               <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-                ৮টি বিভাগীয় শহরের রিয়েল-টাইম এয়ার কোয়ালিটি ইনডেক্স, তাপমাত্রা এবং ড্রেনেজ সতর্কতা।
+                ৮টি বিভাগীয় শহরের এয়ার কোয়ালিটি ইনডেক্স, তাপমাত্রা এবং ড্রেনেজ সতর্কতা।
               </p>
             </div>
           </div>
@@ -186,12 +196,17 @@ export default function WeatherAqiPage() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        {showingLastKnownData && (
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+            সর্বশেষ পাওয়া তথ্য দেখানো হচ্ছে — এটি এই মুহূর্তের লাইভ সেন্সর ডাটা নাও হতে পারে।
+          </div>
+        )}
         {/* HERO AQI GAUGE & METRICS CARD */}
         <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 sm:p-8 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 border-b border-zinc-100 dark:border-zinc-800 pb-6">
             <div className="space-y-2 flex-1">
               <span className="text-[11px] font-bold uppercase text-sky-600 dark:text-sky-400 tracking-wider">
-                {activeCity.cityNameBn} • রিয়েল-টাইম বায়ুমান
+                {activeCity.cityNameBn} • {showingLastKnownData ? "সর্বশেষ পাওয়া তথ্য" : "বায়ুমান"}
               </span>
               <div className="flex flex-wrap items-baseline gap-3">
                 <h2 className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-zinc-100 font-mono">

@@ -31,90 +31,22 @@ export interface CngStationItem {
   googleMapsUrl?: string;
 }
 
-// BPC (Bangladesh Petroleum Corporation) & Energy Division Official Rates
+// Single source of truth for government-set fuel/LPG prices.
+// Verified 2026-12-11: EMRD notification 30 Nov 2026 (effective 1 Dec 2026) for
+// octane/petrol/diesel/kerosene; BERC LPG price from 3 Dec 2026 (12kg 2135,
+// autogas 95.41/litre); CNG 43/m3 unchanged. Other files must import these
+// values (or mirror them with the same dated label) - do not hardcode copies.
+export const FUEL_PRICE_LABEL_BN = "সরকার নির্ধারিত দর (ডিসেম্বর ২০২৬)";
+export const FUEL_PRICE_SOURCE_BN = "ডিসেম্বর ২০২৬ (EMRD/BERC নির্ধারিত)";
+
 export const OFFICIAL_FUEL_PRICES: FuelPriceItem[] = [
-  {
-    id: "fuel-octane",
-    nameBn: "অকটেন (প্রিমিয়াম)",
-    nameEn: "Octane (RON 95)",
-    unitBn: "প্রতি লিটার",
-    priceTk: 125.00,
-    priceBn: "৳১২৫.০০",
-    prevPriceTk: 125.00,
-    changeStatus: "stable",
-    effectiveDateBn: "চলতি মাস (স্বয়ংক্রিয় ফর্মুলা অনুযায়ী)",
-    officialSourceBn: "বাংলাদেশ পেট্রোলিয়াম কর্পোরেশন (BPC)",
-  },
-  {
-    id: "fuel-petrol",
-    nameBn: "পেট্রোল (রেগুলার)",
-    nameEn: "Petrol",
-    unitBn: "প্রতি লিটার",
-    priceTk: 121.00,
-    priceBn: "৳১২১.০০",
-    prevPriceTk: 121.00,
-    changeStatus: "stable",
-    effectiveDateBn: "চলতি মাস",
-    officialSourceBn: "জ্বালানি ও খনিজ সম্পদ বিভাগ",
-  },
-  {
-    id: "fuel-diesel",
-    nameBn: "ডিজেল (পরিবহন ও কৃষি)",
-    nameEn: "Diesel",
-    unitBn: "প্রতি লিটার",
-    priceTk: 105.50,
-    priceBn: "৳১০৫.৫০",
-    prevPriceTk: 106.75,
-    changeStatus: "decreased",
-    effectiveDateBn: "চলতি মাস",
-    officialSourceBn: "বিপিসি আন্তর্জাতিক সমন্বয়",
-  },
-  {
-    id: "fuel-kerosene",
-    nameBn: "কেরোসিন",
-    nameEn: "Kerosene",
-    unitBn: "প্রতি লিটার",
-    priceTk: 105.50,
-    priceBn: "৳১০৫.৫০",
-    prevPriceTk: 106.75,
-    changeStatus: "decreased",
-    effectiveDateBn: "চলতি মাস",
-    officialSourceBn: "জ্বালানি বিভাগ গেজেট",
-  },
-  {
-    id: "fuel-cng",
-    nameBn: "সিএনজি (যানবাহন গ্যাস)",
-    nameEn: "CNG",
-    unitBn: "প্রতি ঘনমিটার (m³)",
-    priceTk: 43.00,
-    priceBn: "৳৪৩.০০",
-    changeStatus: "stable",
-    effectiveDateBn: "জাতীয় রেগুলেশন",
-    officialSourceBn: "বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (BERC)",
-  },
-  {
-    id: "fuel-lpg",
-    nameBn: "এলপিজি সিলিন্ডার (১২ কেজি রেসিডেন্সিয়াল)",
-    nameEn: "LPG (12 Kg Bottle)",
-    unitBn: "প্রতি ১২ কেজি সিলিন্ডার",
-    priceTk: 1456.00,
-    priceBn: "৳১,৪৫৬.০০",
-    prevPriceTk: 1421.00,
-    changeStatus: "increased",
-    effectiveDateBn: "চলতি মাসের বিইআরসি নির্ধারিত দর",
-    officialSourceBn: "বিইআরসি (BERC) ভোক্তা মূল্যতালিকা",
-  },
-  {
-    id: "fuel-autogas",
-    nameBn: "অটোগ্যাস (এলপিজি রিফুয়েলিং)",
-    nameEn: "Auto Gas (LPG)",
-    unitBn: "প্রতি লিটার",
-    priceTk: 66.84,
-    priceBn: "৳৬৬.৮৪",
-    changeStatus: "stable",
-    effectiveDateBn: "বিইআরসি অটোগ্যাস রেট",
-    officialSourceBn: "BERC অটো এলপিজি ফ্রেমওয়ার্ক",
-  },
+  { id: "fuel-octane", nameBn: "অকটেন (প্রিমিয়াম)", nameEn: "Octane (RON 95)", unitBn: "প্রতি লিটার", priceTk: 165.00, priceBn: "৳১৬৫.০০", changeStatus: "stable", effectiveDateBn: FUEL_PRICE_LABEL_BN, officialSourceBn: "জ্বালানি ও খনিজ সম্পদ বিভাগ (EMRD), ১ ডিসেম্বর ২০২৬ থেকে কার্যকর" },
+  { id: "fuel-petrol", nameBn: "পেট্রোল (রেগুলার)", nameEn: "Petrol", unitBn: "প্রতি লিটার", priceTk: 160.00, priceBn: "৳১৬০.০০", changeStatus: "stable", effectiveDateBn: FUEL_PRICE_LABEL_BN, officialSourceBn: "জ্বালানি ও খনিজ সম্পদ বিভাগ (EMRD), ১ ডিসেম্বর ২০২৬ থেকে কার্যকর" },
+  { id: "fuel-diesel", nameBn: "ডিজেল (পরিবহন ও কৃষি)", nameEn: "Diesel", unitBn: "প্রতি লিটার", priceTk: 135.00, priceBn: "৳১৩৫.০০", changeStatus: "stable", effectiveDateBn: FUEL_PRICE_LABEL_BN, officialSourceBn: "জ্বালানি ও খনিজ সম্পদ বিভাগ (EMRD), ১ ডিসেম্বর ২০২৬ থেকে কার্যকর" },
+  { id: "fuel-kerosene", nameBn: "কেরোসিন", nameEn: "Kerosene", unitBn: "প্রতি লিটার", priceTk: 155.00, priceBn: "৳১৫৫.০০", changeStatus: "stable", effectiveDateBn: FUEL_PRICE_LABEL_BN, officialSourceBn: "জ্বালানি ও খনিজ সম্পদ বিভাগ (EMRD), ১ ডিসেম্বর ২০২৬ থেকে কার্যকর" },
+  { id: "fuel-cng", nameBn: "সিএনজি (যানবাহন গ্যাস)", nameEn: "CNG", unitBn: "প্রতি ঘনমিটার (m³)", priceTk: 43.00, priceBn: "৳৪৩.০০", changeStatus: "stable", effectiveDateBn: FUEL_PRICE_LABEL_BN, officialSourceBn: "বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (BERC)" },
+  { id: "fuel-lpg", nameBn: "এলপিজি সিলিন্ডার (১২ কেজি রেসিডেন্সিয়াল)", nameEn: "LPG (12 Kg Bottle)", unitBn: "প্রতি ১২ কেজি সিলিন্ডার", priceTk: 2135.00, priceBn: "৳২,১৩৫.০০", changeStatus: "stable", effectiveDateBn: FUEL_PRICE_LABEL_BN, officialSourceBn: "বিইআরসি (BERC), ৩ ডিসেম্বর ২০২৬ থেকে কার্যকর" },
+  { id: "fuel-autogas", nameBn: "অটোগ্যাস (এলপিজি রিফুয়েলিং)", nameEn: "Auto Gas (LPG)", unitBn: "প্রতি লিটার", priceTk: 95.41, priceBn: "৳৯৫.৪১", changeStatus: "stable", effectiveDateBn: FUEL_PRICE_LABEL_BN, officialSourceBn: "বিইআরসি (BERC), ৩ ডিসেম্বর ২০২৬ থেকে কার্যকর" },
 ];
 
 // CNG Rationing Schedule in Bangladesh

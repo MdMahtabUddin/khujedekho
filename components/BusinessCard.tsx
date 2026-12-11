@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Business, Category, Area, BusinessStatusResult } from "@/lib/types";
 import { StatusBadge } from "./StatusBadge";
@@ -9,8 +9,6 @@ import { calculateDistanceKm, formatDistance } from "@/lib/geo";
 import {
   MapPin,
   Clock,
-  CheckCircle,
-  ShieldCheck,
   Bookmark,
   Navigation,
   ArrowRight,
@@ -38,7 +36,7 @@ interface BusinessCardProps {
 }
 
 export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const { user } = useAuth();
   const { userLocation } = useUserLocation();
   const [isSaved, setIsSaved] = useState(false);
@@ -149,7 +147,7 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
       }`}
     >
       <div className="space-y-3">
-        {/* Clean 1-line Header: Category + Verified Icon + Bookmark */}
+        {/* Clean 1-line Header: Category + Bookmark */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             {displayCategory && (
@@ -166,19 +164,6 @@ export function BusinessCard({ business, onFavoriteToggle }: BusinessCardProps) 
                 {business.categoryId === "cat-university" && <GraduationCap className="h-3 w-3 text-blue-500 shrink-0" />}
                 {business.categoryId === "cat-school" && <BookOpen className="h-3 w-3 text-indigo-500 shrink-0" />}
                 <span className="truncate">{displayCategory}</span>
-              </span>
-            )}
-
-            {(business.ownerVerified || business.verified) && (
-              <span
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 shrink-0"
-                title={business.ownerVerified ? t.ownerVerified : t.verified}
-              >
-                {business.ownerVerified ? (
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                ) : (
-                  <CheckCircle className="h-3.5 w-3.5 text-blue-500" />
-                )}
               </span>
             )}
           </div>

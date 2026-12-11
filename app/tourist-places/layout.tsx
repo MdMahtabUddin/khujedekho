@@ -1,4 +1,4 @@
-﻿// app/tourist-places/layout.tsx - SEO Metadata for Bangladesh Tourist Places Directory
+// app/tourist-places/layout.tsx - SEO Metadata for Bangladesh Tourist Places Directory
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "KhujeDekho",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "KhujeDekho Bangladesh Tourist Places",

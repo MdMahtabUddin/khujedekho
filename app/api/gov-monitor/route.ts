@@ -849,7 +849,7 @@ export async function GET(request: Request) {
       : "রাত";
 
   const mPad = minute < 10 ? `0${minute}` : `${minute}`;
-  const hourlySessionBn = `প্রতি ঘণ্টায় লাইভ সিঙ্ক • আজ ${periodBn} ${toBnDigit(hour12)}:০০ সেশন`;
+  const hourlySessionBn = `সর্বশেষ যাচাই: আজ ${periodBn} ${toBnDigit(hour12)}:${toBnDigit(mPad)} • লাইভ ফিড ও সংগৃহীত তালিকা`;
   const displayTimeBn = `${dayInfo.formattedDateBn} • ${periodBn} ${toBnDigit(hour12)}:${toBnDigit(mPad)}`;
 
   let allUnifiedItems: UnifiedGovStreamItem[] = [];
@@ -1070,8 +1070,18 @@ export async function GET(request: Request) {
     official_notice: allUnifiedItems.filter((i) => i.streamType === "official_notice").length,
   };
 
-  // Total live vacancies across all active job circulars
-  const totalLiveVacancies = allUnifiedItems.reduce((sum, item) => sum + (item.vacancies || 0), 0);
+  // Vacancy counts, honestly separated: only live-scraped items count as
+  // "live"; the static curated circular list is reported separately.
+  // (Previously curated items were summed into "totalLiveVacancies".)
+  const liveVacancies = allUnifiedItems
+    .filter((item) => item.isLiveScraped)
+    .reduce((sum, item) => sum + (item.vacancies || 0), 0);
+  const curatedVacancies = allUnifiedItems
+    .filter((item) => !item.isLiveScraped)
+    .reduce((sum, item) => sum + (item.vacancies || 0), 0);
+  const totalVacancies = liveVacancies + curatedVacancies;
+  const liveItemCount = allUnifiedItems.filter((item) => item.isLiveScraped).length;
+  const curatedItemCount = allUnifiedItems.length - liveItemCount;
 
   // Filter items
   const filteredItems = allUnifiedItems.filter((item) => {
@@ -1123,8 +1133,17 @@ export async function GET(request: Request) {
       displayTimeBn,
       hourlySessionBn,
       totalOfficialSources: OFFICIAL_DATA_SOURCES.length,
-      totalLiveVacancies,
-      totalLiveVacanciesBn: toBnDigit(totalLiveVacancies.toLocaleString("en-IN")),
+      // Corrected meaning: totalLiveVacancies now counts ONLY live-scraped
+      // items. Use totalVacancies for live+curated combined.
+      totalLiveVacancies: liveVacancies,
+      totalLiveVacanciesBn: toBnDigit(liveVacancies.toLocaleString("en-IN")),
+      liveVacancies,
+      curatedVacancies,
+      totalVacancies,
+      totalVacanciesBn: toBnDigit(totalVacancies.toLocaleString("en-IN")),
+      liveItemCount,
+      curatedItemCount,
+      countsNoteBn: "লাইভ সংখ্যায় শুধু সরাসরি সংগৃহীত (স্ক্র্যাপ করা) বিজ্ঞপ্তি; বাকিগুলো সংগৃহীত তালিকা থেকে",
       streamCounts,
       officialSources: liveSources,
       items: filteredItems,

@@ -1,4 +1,4 @@
-﻿// app/aj-saradin/page.tsx - International-Standard Digital News Portal ("আজ সারাদিন" — Aj Saradin Live Newsroom)
+// app/aj-saradin/page.tsx - International-Standard Digital News Portal ("আজ সারাদিন" — Aj Saradin Live Newsroom)
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
@@ -51,110 +51,10 @@ interface HeadlineItem {
   isLeadStory?: boolean;
 }
 
-const INSTANT_FALLBACK_NEWS: HeadlineItem[] = [
-  {
-    id: "fallback-gold",
-    titleBn: "বাজুস স্বর্ণের বাজারদর: ২২ ক্যারেট প্রতি ভরি ৳১,৩৯,৭৯৩, রেমিট্যান্সে ডলার ৳১২৩.৫১",
-    summaryBn:
-      "দেশের বাজারে হলমার্ককৃত ২২ ক্যারেট স্বর্ণ প্রতি ভরি (১১.৬৬৪ গ্রাম) ১ লাখ ৩৯ হাজার ৭৯৩ টাকা এবং ২১ ক্যারেট ১ লাখ ৩৩ হাজার ৪৩৬ টাকায় বিক্রি হচ্ছে। পাশাপাশি বৈধ ব্যাংকিং চ্যানেলে ২.৫% সরকারি প্রণোদনাসহ প্রবাসী রেমিট্যান্সের নতুন হার কার্যকর রয়েছে।",
-    keyPointsBn: [
-      "২২ ক্যারেট হলমার্ক স্বর্ণ: প্রতি ভরি ৳১,৩৯,৭৯৩ (প্রতি গ্রাম ৳১১,৯৮৫)",
-      "২১ ক্যারেট হলমার্ক স্বর্ণ: প্রতি ভরি ৳১,৩৩,৪৩৬ (প্রতি গ্রাম ৳১১,৪৪০)",
-      "রেমিট্যান্স প্রণোদনা রেট (+২.৫%): মার্কিন ডলার ৳১২৩.৫১, সৌদি রিয়াল ৳৩২.৯২",
-    ],
-    category: "economy",
-    categoryLabelBn: "অর্থনীতি ও বাজার",
-    badgeColor: "bg-amber-600 text-white",
-    visualGradient: "from-amber-900 via-yellow-950 to-zinc-950",
-    sourceBn: "বাজুস ও বাংলাদেশ ব্যাংক ডেস্ক",
-    timeAgoBn: "লাইভ বাজারদর",
-    readingTimeBn: "২ মিনিট পাঠ",
-    href: "/forex",
-    isBreaking: true,
-    isLeadStory: true,
-  },
-  {
-    id: "fallback-metro",
-    titleBn: "উত্তরা-মতিঝিল রুটে মেট্রোরেল MRT-6 চলাচল স্বাভাবিক: এমআরটি ও র‍্যাপিড পাসে ১০% ভাড়া ছাড়",
-    summaryBn:
-      "ঢাকা ম্যাস ট্রানজিট কোম্পানি লিমিটেড (DMTCL) সূচি অনুযায়ী উত্তরা উত্তর থেকে মতিঝিল পর্যন্ত ১৬টি স্টেশনে মেট্রোরেল নিয়মিত চলাচল করছে। পিক আওয়ারে প্রতি ৬ থেকে ৮ মিনিট পরপর ট্রেন পাওয়া যাচ্ছে।",
-    keyPointsBn: [
-      "উত্তরা উত্তর থেকে মতিঝিল পর্যন্ত মাত্র ৩৮ মিনিটে শীতাতপ নিয়ন্ত্রিত যাতায়াত",
-      "এমআরটি পাস ও র‍্যাপিড পাস ব্যবহারকারীদের জন্য ১০% ভাড়া ছাড়",
-      "স্টেশনগুলোর লিফট, এস্কেলেটর ও টিকিট ভেন্ডিং মেশিন সচল",
-    ],
-    category: "transit",
-    categoryLabelBn: "ট্রানজিট ও নগরজীবন",
-    badgeColor: "bg-teal-600 text-white",
-    visualGradient: "from-teal-900 via-emerald-950 to-zinc-950",
-    sourceBn: "ডিএমটিসিএল ট্রানজিট ডেস্ক",
-    timeAgoBn: "লাইভ টেলিমেট্রি",
-    readingTimeBn: "২ মিনিট পাঠ",
-    href: "/metro",
-    isBreaking: true,
-  },
-  {
-    id: "fallback-bajaar",
-    titleBn: "রাজধানীর কাঁচাবাজার ও টিসিবি আপডেট: ভর্তুকি মূল্যে তেল, ডাল ও চাল বিক্রি চলমান",
-    summaryBn:
-      "কারওয়ান বাজার ও শ্যামবাজারের পাইকারি দরের সাথে খুচরা বাজারের নিত্যপণ্যের তালিকা এবং টিসিবির ট্রাক সেলের লোকেশন প্রকাশ করা হয়েছে।",
-    keyPointsBn: [
-      "টিসিবি ট্রাকে সয়াবিন তেল প্রতি লিটার ১০০ টাকা, মসুর ডাল ৬০ টাকা ও চাল ৩০ টাকা কেজি",
-      "কাঁচাবাজারে শাকসবজি, ডিম, ব্রয়লার মুরগি ও মাছের আজকের পাইকারি ও খুচরা দর",
-      "অতিরিক্ত মূল্যে পণ্য বিক্রির বিরুদ্ধে ভোক্তা অধিকার হটলাইন ১৫৩৩৭ সচল",
-    ],
-    category: "economy",
-    categoryLabelBn: "দ্রব্যমূল্য ও বাজার",
-    badgeColor: "bg-emerald-600 text-white",
-    visualGradient: "from-emerald-900 via-green-950 to-zinc-950",
-    sourceBn: "টিসিবি ও বাজার মনিটরিং সেল",
-    timeAgoBn: "৩০ মিনিট আগে",
-    readingTimeBn: "৩ মিনিট পাঠ",
-    href: "/bajaar",
-  },
-  {
-    id: "fallback-jobs",
-    titleBn: "সরকারি নিয়োগ বুলেটিন: বিসিএস, ব্যাংক ও মন্ত্রণালয়ে চলমান সার্কুলারে অনলাইন আবেদন",
-    summaryBn:
-      "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC), বাংলাদেশ ব্যাংক ও বিভিন্ন মন্ত্রণালয়ের চলমান নিয়োগ বিজ্ঞপ্তিসমূহে টেলিটক পোর্টালের মাধ্যমে অনলাইন আবেদন গ্রহণ চলছে।",
-    keyPointsBn: [
-      "বিসিএস, সরকারি ব্যাংক, পেট্রোবাংলা ও প্রাথমিক শিক্ষা অধিদপ্তরের চলমান সার্কুলার",
-      "প্রতিটি বিজ্ঞপ্তির আবেদনের শেষ সময় (ডেডলাইন কাউন্টডাউন) ও সরাসরি আবেদন লিংক",
-      "টেলিটক প্রিপেইড সিমের মাধ্যমে পরীক্ষার ফি জমাদানের পূর্ণাঙ্গ নিয়মাবলি",
-    ],
-    category: "tech",
-    categoryLabelBn: "চাকরি ও ক্যারিয়ার",
-    badgeColor: "bg-purple-600 text-white",
-    visualGradient: "from-purple-900 via-indigo-950 to-zinc-950",
-    sourceBn: "ক্যারিয়ার ও নিয়োগ ডেস্ক",
-    timeAgoBn: "আজ সারাদিন",
-    readingTimeBn: "৩ মিনিট পাঠ",
-    href: "/gov-services-jobs",
-  },
-  {
-    id: "fallback-weather",
-    titleBn: "আবহাওয়া অধিদপ্তরের পূর্বাভাস: ৮ বিভাগ ও ৬৪ জেলার লাইভ তাপমাত্রা, বায়ুমান (AQI) ও সতর্কবার্তা",
-    summaryBn:
-      "বাংলাদেশ আবহাওয়া অধিদপ্তর (BMD)-এর সিনপটিক ও রাডার পর্যবেক্ষণ অনুযায়ী দেশের প্রধান শহরগুলোর তাপমাত্রা, আর্দ্রতা ও বায়ুদূষণ সূচক লাইভ হালনাগাদ করা হয়েছে।",
-    keyPointsBn: [
-      "ঢাকা, চট্টগ্রাম, সিলেটসহ ৬৪ জেলার তাৎক্ষণিক তাপমাত্রা ও বৃষ্টির সম্ভাবনা",
-      "বায়ুমান সূচক (US AQI) ও সংবেদনশীল নাগরিকদের স্বাস্থ্য সতর্কতা",
-      "দুর্যোগের আগাম বার্তা জানতে টোল-ফ্রি হেল্পলাইন ১০৯০ সার্বক্ষণিক সচল",
-    ],
-    category: "weather",
-    categoryLabelBn: "আবহাওয়া ও জলবায়ু",
-    badgeColor: "bg-sky-600 text-white",
-    visualGradient: "from-sky-900 via-blue-950 to-zinc-950",
-    sourceBn: "আবহাওয়া অধিদপ্তর (BMD)",
-    timeAgoBn: "লাইভ রাডার",
-    readingTimeBn: "২ মিনিট পাঠ",
-    href: "/weather-aqi",
-  },
-];
-
 export default function AjSaradinPage() {
-  const [headlines, setHeadlines] = useState<HeadlineItem[]>(INSTANT_FALLBACK_NEWS);
-  const [updatedAtBn, setUpdatedAtBn] = useState<string>("লাইভ সংস্করণ");
+  const [headlines, setHeadlines] = useState<HeadlineItem[]>([]);
+  const [isLoadingHeadlines, setIsLoadingHeadlines] = useState<boolean>(true);
+  const [updatedAtBn, setUpdatedAtBn] = useState<string>("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
@@ -205,6 +105,7 @@ export default function AjSaradinPage() {
       console.warn("Failed to load /api/aj-saradin:", err);
     } finally {
       setIsRefreshing(false);
+      setIsLoadingHeadlines(false);
     }
   }, []);
 
@@ -525,25 +426,42 @@ export default function AjSaradinPage() {
       {/* ===================================================================== */}
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
         {filteredHeadlines.length === 0 ? (
+          isLoadingHeadlines ? (
+            <div className="space-y-4" aria-busy="true" aria-label="শিরোনাম লোড হচ্ছে">
+              <div className="h-64 rounded-3xl bg-zinc-200/80 dark:bg-zinc-800 animate-pulse" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="h-40 rounded-3xl bg-zinc-200/80 dark:bg-zinc-800 animate-pulse" />
+                ))}
+              </div>
+              <p className="text-center text-xs text-zinc-500">আজকের শিরোনাম লোড হচ্ছে…</p>
+            </div>
+          ) : (
           <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-12 text-center space-y-3">
             <Newspaper className="h-10 w-10 text-zinc-400 mx-auto" />
             <h2 className="text-lg font-black text-zinc-900 dark:text-white">
-              আপনার অনুসন্ধানের সাথে মিলে এমন কোনো সংবাদ পাওয়া যায়নি
+              {headlines.length === 0
+                ? "এই মুহূর্তে কোনো শিরোনাম পাওয়া যাচ্ছে না"
+                : "আপনার অনুসন্ধানের সাথে মিলে এমন কোনো সংবাদ পাওয়া যায়নি"}
             </h2>
             <p className="text-xs text-zinc-500">
-              অন্য বিভাগ নির্বাচন করুন অথবা সার্চ বক্স রিসেট করুন।
+              {headlines.length === 0
+                ? "কিছুক্ষণ পর আবার চেষ্টা করুন।"
+                : "অন্য বিভাগ নির্বাচন করুন অথবা সার্চ বক্স রিসেট করুন।"}
             </p>
             <button
               type="button"
               onClick={() => {
                 setActiveCategory("all");
                 setSearchQuery("");
+                if (headlines.length === 0) fetchHeadlines();
               }}
               className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 px-4 py-2 text-xs font-black cursor-pointer"
             >
-              <span>সব শিরোনাম দেখুন</span>
+              <span>{headlines.length === 0 ? "আবার চেষ্টা করুন" : "সব শিরোনাম দেখুন"}</span>
             </button>
           </div>
+          )
         ) : (
           <>
             {/* =============================================================== */}

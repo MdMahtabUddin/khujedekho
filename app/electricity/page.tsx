@@ -359,14 +359,14 @@ function ElectricityPageContent() {
                       ? "বাংলাদেশ নাগরিক ইউটিলিটি তথ্য ট্র্যাকার"
                       : "Bangladesh Civic Utilities Info Radar"}
                   </span>
-                  <span className="text-xs bg-rose-500 text-white px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider animate-pulse">
-                    LIVE
+                  <span className="text-xs bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 px-2.5 py-0.5 rounded-full font-bold">
+                    {lang === "bn" ? "আনুমানিক মডেল" : "Estimate model"}
                   </span>
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                   {lang === "bn"
                     ? "একই পাতায় বিদ্যুৎ গ্রিড ও লোডশেডিং, তিতাস গ্যাস ও বিইআরসি এলপিজি, এবং ঢাকা ওয়াসা পানির তথ্য। দ্রষ্টব্য: এখানকার গ্রিড/প্রেশার চিত্র সময়ভিত্তিক আনুমানিক মডেল — BPDB, PGCB বা তিতাসের রিয়েল-টাইম টেলিমেট্রি নয়।"
-                    : "Unified real-time tracking for Electricity Loadshedding, Titas Gas Pressure & LPG, and Dhaka WASA Water Telemetry."}
+                    : "Electricity load-shedding, Titas gas & LPG, and Dhaka WASA water information in one page. Note: grid/pressure figures are a time-based estimate model — not real-time BPDB, PGCB or Titas telemetry."}
                 </p>
               </div>
             </div>
@@ -379,7 +379,7 @@ function ElectricityPageContent() {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 px-3.5 py-2 text-xs font-bold hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all shadow-2xs active:scale-95 disabled:opacity-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin text-amber-500" : ""}`} />
-                <span>{lang === "bn" ? "তথ্য রিফ্রেশ" : "Refresh Telemetry"}</span>
+                <span>{lang === "bn" ? "তথ্য রিফ্রেশ" : "Refresh"}</span>
               </button>
 
               <button
@@ -404,7 +404,7 @@ function ElectricityPageContent() {
         )}
 
         {/* ========================================================= */}
-        {/* 1. TOP 3-IN-1 QUICK TELEMETRY RADAR (LIVE PULSE CARDS)   */}
+        {/* 1. TOP 3-IN-1 QUICK INFO CARDS */}
         {/* ========================================================= */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card 1: ⚡ বিদ্যুৎ (Electricity) */}
@@ -421,11 +421,11 @@ function ElectricityPageContent() {
                   <h3 className="font-black text-sm text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
                     <span>{lang === "bn" ? "বিদ্যুৎ গ্রিড" : "Power Grid"}</span>
                     <span className="text-[10px] bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-bold px-1.5 py-0.2 rounded-md">
-                      NLDC
+                      {lang === "bn" ? "আনুমানিক মডেল" : "Estimate"}
                     </span>
                   </h3>
                   <span className="text-[10px] text-zinc-500">
-                    {lang === "bn" ? "জাতীয় গ্রিড ব্যালান্স" : "National Grid Balance"}
+                    {lang === "bn" ? "লোডশেডিং ও বিতরণ তথ্য" : "Load-shedding & distributors"}
                   </span>
                 </div>
               </div>
@@ -434,21 +434,21 @@ function ElectricityPageContent() {
 
             <div className="grid grid-cols-2 gap-2 text-center my-2">
               <div className="rounded-xl bg-white/80 dark:bg-zinc-800/60 p-2 border border-amber-100 dark:border-amber-900/30">
-                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "চাহিদা" : "Demand"}</span>
+                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "বিতরণ কোম্পানি" : "Distributors"}</span>
                 <strong className="text-base font-black font-mono text-zinc-900 dark:text-zinc-100">
-                  {gridStatus.totalPeakDemandMW} <span className="text-[10px] text-zinc-400">MW</span>
+                  {POWER_DISTRIBUTORS.length} <span className="text-[10px] text-zinc-400">{lang === "bn" ? "টি" : ""}</span>
                 </strong>
               </div>
               <div className="rounded-xl bg-white/80 dark:bg-zinc-800/60 p-2 border border-amber-100 dark:border-amber-900/30">
-                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "উৎপাদন" : "Gen."}</span>
+                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "শিডিউল তালিকায় এলাকা" : "Areas in schedule list"}</span>
                 <strong className="text-base font-black font-mono text-emerald-600 dark:text-emerald-400">
-                  {gridStatus.totalGenerationMW} <span className="text-[10px] text-zinc-400">MW</span>
+                  {outageList.length} <span className="text-[10px] text-zinc-400">{lang === "bn" ? "টি" : ""}</span>
                 </strong>
               </div>
             </div>
 
             <div className="flex items-center justify-between text-xs pt-2 border-t border-amber-100 dark:border-amber-900/30 text-amber-800 dark:text-amber-300 font-bold">
-              <span>{lang === "bn" ? `ফ্রিকোয়েন্সি: ${gridStatus.gridFrequencyHz} Hz` : `Freq: ${gridStatus.gridFrequencyHz} Hz`}</span>
+              <span>{lang === "bn" ? "গ্রিড চিত্র: আনুমানিক মডেল" : "Grid picture: estimate model"}</span>
               <span className="text-[11px] group-hover:translate-x-0.5 transition-transform flex items-center">
                 {lang === "bn" ? "বিস্তারিত দেখুন →" : "View Details →"}
               </span>
@@ -473,7 +473,7 @@ function ElectricityPageContent() {
                     </span>
                   </h3>
                   <span className="text-[10px] text-zinc-500">
-                    {lang === "bn" ? "পাইপলাইন চাপ ও সিলিন্ডার" : "Pipeline & Cylinders"}
+                    {lang === "bn" ? "গ্যাস সেবা ও এলপিজি সিলিন্ডার" : "Gas service & LPG cylinders"}
                   </span>
                 </div>
               </div>
@@ -483,20 +483,20 @@ function ElectricityPageContent() {
             <div className="grid grid-cols-2 gap-2 text-center my-2">
               <div className="rounded-xl bg-white/80 dark:bg-zinc-800/60 p-2 border border-orange-100 dark:border-orange-900/30">
                 <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "পাইপলাইন প্রেশার" : "Line Pressure"}</span>
-                <strong className="text-base font-black font-mono text-zinc-900 dark:text-zinc-100">
-                  ৩.৬ <span className="text-[10px] text-zinc-400">PSI গড়</span>
+                <strong className="text-sm font-black text-zinc-900 dark:text-zinc-100">
+                  {lang === "bn" ? "এলাকাভেদে ভিন্ন" : "Varies by area"}
                 </strong>
               </div>
               <div className="rounded-xl bg-white/80 dark:bg-zinc-800/60 p-2 border border-orange-100 dark:border-orange-900/30">
-                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "১২ কেজি দর" : "12kg LPG"}</span>
+                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "১২ কেজি এলপিজি দর" : "12kg LPG price"}</span>
                 <strong className="text-base font-black font-mono text-orange-600 dark:text-orange-400">
-                  ৳১,৪৫৫ <span className="text-[10px] text-zinc-400">বিইআরসি</span>
+                  ৳২,১৩৫ <span className="text-[10px] text-zinc-400">{lang === "bn" ? "ডিসেম্বর ২০২৬, BERC" : "Dec 2026, BERC"}</span>
                 </strong>
               </div>
             </div>
 
             <div className="flex items-center justify-between text-xs pt-2 border-t border-orange-100 dark:border-orange-900/30 text-orange-800 dark:text-orange-300 font-bold">
-              <span>{lang === "bn" ? "৮২% জোনে প্রেশার স্বাভাবিক" : "82% Zones Normal"}</span>
+              <span>{lang === "bn" ? "প্রেশারের লাইভ তথ্য এখানে নেই" : "No live pressure data here"}</span>
               <span className="text-[11px] group-hover:translate-x-0.5 transition-transform flex items-center">
                 {lang === "bn" ? "ক্যালকুলেটর দেখুন →" : "View Calc →"}
               </span>
@@ -521,7 +521,7 @@ function ElectricityPageContent() {
                     </span>
                   </h3>
                   <span className="text-[10px] text-zinc-500">
-                    {lang === "bn" ? "পাম্প সচলতা ও বাউজার" : "Pumps & Bowzer"}
+                    {lang === "bn" ? "ওয়াসা জোন ও বাউজার সেবা" : "WASA zones & bowser service"}
                   </span>
                 </div>
               </div>
@@ -530,21 +530,21 @@ function ElectricityPageContent() {
 
             <div className="grid grid-cols-2 gap-2 text-center my-2">
               <div className="rounded-xl bg-white/80 dark:bg-zinc-800/60 p-2 border border-cyan-100 dark:border-cyan-900/30">
-                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "পাম্প সচলতা" : "Active Pumps"}</span>
+                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "ওয়াসা MODS জোন" : "WASA MODS zones"}</span>
                 <strong className="text-base font-black font-mono text-zinc-900 dark:text-zinc-100">
-                  ৫৫৪/৫৭৪ <span className="text-[10px] text-emerald-600">৯৬.৫%</span>
+                  {DHAKA_WASA_MODS_ZONES.length} <span className="text-[10px] text-zinc-400">{lang === "bn" ? "টি জোন" : "zones"}</span>
                 </strong>
               </div>
               <div className="rounded-xl bg-white/80 dark:bg-zinc-800/60 p-2 border border-cyan-100 dark:border-cyan-900/30">
-                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "ওয়াটার এটিএম" : "Water ATMs"}</span>
-                <strong className="text-base font-black font-mono text-cyan-600 dark:text-cyan-400">
-                  ২৫০+ <span className="text-[10px] text-zinc-400">বুথ সক্রিয়</span>
+                <span className="text-[10px] text-zinc-400 font-bold block">{lang === "bn" ? "জরুরি পানি" : "Emergency water"}</span>
+                <strong className="text-sm font-black text-cyan-600 dark:text-cyan-400">
+                  {lang === "bn" ? "বাউজার সেবা" : "Bowser service"}
                 </strong>
               </div>
             </div>
 
             <div className="flex items-center justify-between text-xs pt-2 border-t border-cyan-100 dark:border-cyan-900/30 text-cyan-800 dark:text-cyan-300 font-bold">
-              <span>{lang === "bn" ? "বাউজার রেডি: ~৩০-৪৫ মিনিট" : "Bowzer: ~30-45m"}</span>
+              <span>{lang === "bn" ? "বাউজারের জন্য ওয়াসায় যোগাযোগ করুন" : "Contact WASA for a bowser"}</span>
               <span className="text-[11px] group-hover:translate-x-0.5 transition-transform flex items-center">
                 {lang === "bn" ? "বুকিং সহায়িকা →" : "Bowzer Guide →"}
               </span>
@@ -817,7 +817,7 @@ function ElectricityPageContent() {
 
                         <div className="text-[11px] text-zinc-600 dark:text-zinc-300 flex items-center justify-between">
                           <span>
-                            সচল পাম্প: <strong>{matchedWasa?.activePumps || 50}/{matchedWasa?.totalPumps || 52}</strong> • বাউজার: {matchedWasa?.bowzerWaitTimeBn || "~৩০-৪৫ মিনিট"}
+                            পাম্প/বাউজারের লাইভ তথ্য এখানে নেই — ওয়াসা হটলাইনে যোগাযোগ করুন
                           </span>
                           <a
                             href="tel:16162"
@@ -1513,15 +1513,15 @@ function ElectricityPageContent() {
                     <div className="space-y-2 text-xs">
                       <div className="grid grid-cols-2 gap-2 text-center">
                         <div className="rounded-xl bg-cyan-50/60 dark:bg-cyan-950/20 p-2 border border-cyan-100 dark:border-cyan-900/30">
-                          <span className="text-[10px] text-zinc-400 font-bold block">সচল পাম্প</span>
-                          <strong className="text-sm font-black font-mono text-zinc-900 dark:text-zinc-100">
-                            {zone.activePumps}/{zone.totalPumps}
+                          <span className="text-[10px] text-zinc-400 font-bold block">পাম্প অবস্থা</span>
+                          <strong className="text-sm font-black text-zinc-900 dark:text-zinc-100">
+                            লাইভ তথ্য নেই
                           </strong>
                         </div>
                         <div className="rounded-xl bg-cyan-50/60 dark:bg-cyan-950/20 p-2 border border-cyan-100 dark:border-cyan-900/30">
-                          <span className="text-[10px] text-zinc-400 font-bold block">ওয়াটার এটিএম</span>
-                          <strong className="text-sm font-black font-mono text-cyan-600 dark:text-cyan-400">
-                            {zone.waterAtmCount}টি বুথ
+                          <span className="text-[10px] text-zinc-400 font-bold block">জরুরি পানি</span>
+                          <strong className="text-sm font-black text-cyan-600 dark:text-cyan-400">
+                            বাউজার সেবা
                           </strong>
                         </div>
                       </div>
@@ -1532,8 +1532,8 @@ function ElectricityPageContent() {
 
                       <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/40 p-2.5 border border-zinc-150 dark:border-zinc-800 space-y-1 text-[11px]">
                         <div className="flex justify-between">
-                          <span className="text-zinc-500">বাউজার ডেলিভারি সময়:</span>
-                          <strong className="text-cyan-700 dark:text-cyan-400">{zone.bowzerWaitTimeBn}</strong>
+                          <span className="text-zinc-500">বাউজার:</span>
+                          <strong className="text-cyan-700 dark:text-cyan-400">নিয়ন্ত্রণ কক্ষে যোগাযোগ করুন</strong>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-zinc-500">নিয়ন্ত্রণ কক্ষ:</span>

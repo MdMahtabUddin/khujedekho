@@ -1,6 +1,6 @@
-// lib/flightData.ts - 24-Hour Real-Time Master Flight Schedule for Bangladesh Airports
-// Covers Hazrat Shahjalal International Airport (DAC), Shah Amanat (CGP), and Osmani (ZYL)
-// Dynamically recalculates status based on actual Bangladesh Standard Time (BST)
+// lib/flightData.ts - 24-hour flight timetable for Bangladesh airports (schedule-based information)
+// Covers Hazrat Shahjalal International Airport (DAC), Shah Amanat (CGP), and Osmani (ZYL).
+// Status is inferred from the timetable vs Bangladesh Standard Time (BST) only — there is no
 
 export type AirportCode = "DAC" | "CGP" | "ZYL";
 
@@ -92,13 +92,9 @@ export interface FlightInfo {
   scheduledTime: string; // "HH:mm" (24h)
   estimatedTime: string; // "HH:mm" (24h)
   scheduledTimeFormatted: string; // e.g. "বিকাল ৪:৩০"
-  ticketPriceFormatted: string; // e.g. "৳ ৪,৫০০"
-  ticketPriceNumeric: number;
   bookingUrl: string;
   terminal: string; // "T1" | "T2" | "Domestic"
   terminalBn: string;
-  gate?: string;
-  belt?: string;
   status: "ON_TIME" | "BOARDING" | "DEPARTED" | "LANDED" | "DELAYED" | "CHECK_IN_OPEN";
   statusTextBn: string;
   aircraft?: string;
@@ -122,11 +118,7 @@ export interface MasterFlightEntry {
   scheduledTime: string; // "HH:mm"
   terminal: string;
   terminalBn: string;
-  gate?: string;
-  belt?: string;
   aircraft: string;
-  ticketPriceFormatted: string;
-  ticketPriceNumeric: number;
   bookingUrl: string;
   delayMins?: number;
 }
@@ -155,10 +147,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "00:30",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "08",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৪২,৫০০",
-      ticketPriceNumeric: 42500,
       bookingUrl: "https://www.qatarairways.com",
     },
     {
@@ -176,10 +165,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "01:25",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "05",
       aircraft: "Boeing 787-9 Dreamliner",
-      ticketPriceFormatted: "৳ ৩৮,৭০০",
-      ticketPriceNumeric: 38700,
       bookingUrl: "https://www.saudia.com",
     },
     {
@@ -197,10 +183,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "02:40",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "06",
       aircraft: "Airbus A330-800neo",
-      ticketPriceFormatted: "৳ ৩৬,৫০০",
-      ticketPriceNumeric: 36500,
       bookingUrl: "https://www.kuwaitairways.com",
     },
     {
@@ -218,10 +201,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "03:50",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "09",
       aircraft: "Airbus A350-900",
-      ticketPriceFormatted: "৳ ৪৯,৮০০",
-      ticketPriceNumeric: 49800,
       bookingUrl: "https://www.turkishairlines.com",
     },
     {
@@ -239,10 +219,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "04:30",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "03",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৪৫,০০০",
-      ticketPriceNumeric: 45000,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -260,10 +237,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "05:45",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "07",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৩৭,৮০০",
-      ticketPriceNumeric: 37800,
       bookingUrl: "https://www.emirates.com",
     },
     {
@@ -281,10 +255,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "06:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "D1",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -302,10 +273,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "07:15",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "04",
       aircraft: "Boeing 787-8 Dreamliner",
-      ticketPriceFormatted: "৳ ৩২,৫০০",
-      ticketPriceNumeric: 32500,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -323,10 +291,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "07:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "D3",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৪,৯০০",
-      ticketPriceNumeric: 4900,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -344,10 +309,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "08:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "D2",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://airastra.com",
     },
     {
@@ -365,10 +327,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "09:20",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "06",
       aircraft: "Boeing 787-10 Dreamliner",
-      ticketPriceFormatted: "৳ ৪৬,২০০",
-      ticketPriceNumeric: 46200,
       bookingUrl: "https://www.singaporeair.com",
     },
     {
@@ -386,10 +345,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "10:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "D1",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৪,৮০০",
-      ticketPriceNumeric: 4800,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -407,10 +363,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "11:00",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "05",
       aircraft: "Airbus A330-300",
-      ticketPriceFormatted: "৳ ৩৫,০০০",
-      ticketPriceNumeric: 35000,
       bookingUrl: "https://www.malaysiaairlines.com",
     },
     {
@@ -428,10 +381,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "11:45",
       terminal: "T2",
       terminalBn: "টার্মিনাল ২",
-      gate: "02",
       aircraft: "Airbus A321neo",
-      ticketPriceFormatted: "৳ ১৪,৮০০",
-      ticketPriceNumeric: 14800,
       bookingUrl: "https://www.goindigo.in",
     },
 
@@ -451,10 +401,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "12:30",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "04",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৩৩,৯০০",
-      ticketPriceNumeric: 33900,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -472,10 +419,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "13:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "D2",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৪,৩০০",
-      ticketPriceNumeric: 4300,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -493,10 +437,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "13:55",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "03",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ২৫,৬০০",
-      ticketPriceNumeric: 25600,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -514,10 +455,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "14:40",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "08",
       aircraft: "Boeing 777-200ER",
-      ticketPriceFormatted: "৳ ২৯,৫০০",
-      ticketPriceNumeric: 29500,
       bookingUrl: "https://www.thaiairways.com",
     },
     {
@@ -535,10 +473,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "15:20",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "06",
       aircraft: "Boeing 787-8 Dreamliner",
-      ticketPriceFormatted: "৳ ৩৬,০০০",
-      ticketPriceNumeric: 36000,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -556,10 +491,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "16:05",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "D1",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৪,৮০০",
-      ticketPriceNumeric: 4800,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -577,10 +509,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "16:50",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "07",
       aircraft: "Boeing 787-9 Dreamliner",
-      ticketPriceFormatted: "৳ ৩৭,২০০",
-      ticketPriceNumeric: 37200,
       bookingUrl: "https://www.gulfair.com",
     },
     {
@@ -598,10 +527,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "17:35",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "D2",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৯০০",
-      ticketPriceNumeric: 3900,
       bookingUrl: "https://airastra.com",
     },
 
@@ -621,10 +547,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "18:20",
       terminal: "T2",
       terminalBn: "টার্মিনাল ২",
-      gate: "01",
       aircraft: "Boeing 737 MAX 8",
-      ticketPriceFormatted: "৳ ৩৪,৫০০",
-      ticketPriceNumeric: 34500,
       bookingUrl: "https://www.flydubai.com",
     },
     {
@@ -642,10 +565,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "19:10",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "05",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৪১,২০০",
-      ticketPriceNumeric: 41200,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -663,10 +583,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "20:00",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "03",
       aircraft: "Airbus A321neo LR",
-      ticketPriceFormatted: "৳ ৩৫,১০০",
-      ticketPriceNumeric: 35100,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -684,10 +601,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "20:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "D1",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -705,10 +619,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "21:30",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "08",
       aircraft: "Airbus A330-300",
-      ticketPriceFormatted: "৳ ৫৪,৮০০",
-      ticketPriceNumeric: 54800,
       bookingUrl: "https://www.cathaypacific.com",
     },
     {
@@ -726,10 +637,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "22:15",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "04",
       aircraft: "Boeing 787-9 Dreamliner",
-      ticketPriceFormatted: "৳ ৭৬,৫০০",
-      ticketPriceNumeric: 76500,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -747,10 +655,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "23:05",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      gate: "07",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৩৮,২০০",
-      ticketPriceNumeric: 38200,
       bookingUrl: "https://www.emirates.com",
     },
     {
@@ -768,10 +673,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "23:50",
       terminal: "T2",
       terminalBn: "টার্মিনাল ২",
-      gate: "02",
       aircraft: "Airbus A320neo",
-      ticketPriceFormatted: "৳ ৩৩,৯০০",
-      ticketPriceNumeric: 33900,
       bookingUrl: "https://www.jazeeraairways.com",
     },
 
@@ -793,10 +695,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "01:10",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "04",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৩৮,২০০",
-      ticketPriceNumeric: 38200,
       bookingUrl: "https://www.emirates.com",
     },
     {
@@ -814,10 +713,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "02:25",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "03",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৪২,৫০০",
-      ticketPriceNumeric: 42500,
       bookingUrl: "https://www.qatarairways.com",
     },
     {
@@ -835,10 +731,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "03:40",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "05",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৪৫,০০০",
-      ticketPriceNumeric: 45000,
       bookingUrl: "https://www.saudia.com",
     },
     {
@@ -856,10 +749,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "05:05",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "02",
       aircraft: "Airbus A350-900",
-      ticketPriceFormatted: "৳ ৪৯,৮০০",
-      ticketPriceNumeric: 49800,
       bookingUrl: "https://www.turkishairlines.com",
     },
     {
@@ -877,10 +767,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "06:15",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "01",
       aircraft: "Boeing 787-8",
-      ticketPriceFormatted: "৳ ৩২,৫০০",
-      ticketPriceNumeric: 32500,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -898,10 +785,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "07:35",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "D1",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -919,10 +803,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "08:45",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "06",
       aircraft: "Airbus A330-800neo",
-      ticketPriceFormatted: "৳ ৩৬,৫০০",
-      ticketPriceNumeric: 36500,
       bookingUrl: "https://www.kuwaitairways.com",
     },
     {
@@ -940,10 +821,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "09:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "D2",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৪,৯০০",
-      ticketPriceNumeric: 4900,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -961,10 +839,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "10:45",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "04",
       aircraft: "Boeing 787-10",
-      ticketPriceFormatted: "৳ ৪৬,২০০",
-      ticketPriceNumeric: 46200,
       bookingUrl: "https://www.singaporeair.com",
     },
     {
@@ -982,10 +857,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "11:35",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "03",
       aircraft: "Airbus A330-300",
-      ticketPriceFormatted: "৳ ৩৫,০০০",
-      ticketPriceNumeric: 35000,
       bookingUrl: "https://www.malaysiaairlines.com",
     },
     {
@@ -1003,10 +875,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "12:20",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "D1",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৪,৮০০",
-      ticketPriceNumeric: 4800,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1024,10 +893,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "13:05",
       terminal: "T2",
       terminalBn: "টার্মিনাল ২",
-      belt: "02",
       aircraft: "Airbus A321neo",
-      ticketPriceFormatted: "৳ ১৪,৮০০",
-      ticketPriceNumeric: 14800,
       bookingUrl: "https://www.goindigo.in",
     },
     {
@@ -1045,10 +911,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "13:50",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "D2",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://airastra.com",
     },
     {
@@ -1066,10 +929,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "14:35",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "05",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৩৫,৫০০",
-      ticketPriceNumeric: 35500,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1087,10 +947,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "15:20",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "04",
       aircraft: "Boeing 777-200ER",
-      ticketPriceFormatted: "৳ ২৯,৫০০",
-      ticketPriceNumeric: 29500,
       bookingUrl: "https://www.thaiairways.com",
     },
     {
@@ -1108,10 +965,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "16:05",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "D1",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৪,৩০০",
-      ticketPriceNumeric: 4300,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -1129,10 +983,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "16:55",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "03",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ২৫,৬০০",
-      ticketPriceNumeric: 25600,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1150,10 +1001,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "17:40",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "02",
       aircraft: "Boeing 787-8",
-      ticketPriceFormatted: "৳ ৩৬,০০০",
-      ticketPriceNumeric: 36000,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1171,10 +1019,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "18:25",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "06",
       aircraft: "Boeing 787-9",
-      ticketPriceFormatted: "৳ ৩৭,২০০",
-      ticketPriceNumeric: 37200,
       bookingUrl: "https://www.gulfair.com",
     },
     {
@@ -1192,10 +1037,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "19:10",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "D2",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৪,৮০০",
-      ticketPriceNumeric: 4800,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1213,10 +1055,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "19:55",
       terminal: "T2",
       terminalBn: "টার্মিনাল ২",
-      belt: "01",
       aircraft: "Boeing 737 MAX 8",
-      ticketPriceFormatted: "৳ ৩৪,৫০০",
-      ticketPriceNumeric: 34500,
       bookingUrl: "https://www.flydubai.com",
     },
     {
@@ -1234,10 +1073,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "20:40",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "05",
       aircraft: "Airbus A321neo",
-      ticketPriceFormatted: "৳ ৩৫,১০০",
-      ticketPriceNumeric: 35100,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -1255,10 +1091,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "21:25",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "03",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৪১,২০০",
-      ticketPriceNumeric: 41200,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1276,10 +1109,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "22:10",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "D1",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1297,10 +1127,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "22:55",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "04",
       aircraft: "Airbus A330-300",
-      ticketPriceFormatted: "৳ ৫৪,৮০০",
-      ticketPriceNumeric: 54800,
       bookingUrl: "https://www.cathaypacific.com",
     },
     {
@@ -1318,10 +1145,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "23:40",
       terminal: "T1",
       terminalBn: "টার্মিনাল ১",
-      belt: "02",
       aircraft: "Boeing 777-300ER",
-      ticketPriceFormatted: "৳ ৩৮,২০০",
-      ticketPriceNumeric: 38200,
       bookingUrl: "https://www.emirates.com",
     },
   ],
@@ -1345,10 +1169,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "06:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1366,10 +1187,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "07:30",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "03",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৩৪,৫০০",
-      ticketPriceNumeric: 34500,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1387,10 +1205,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "08:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "02",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৪,৩০০",
-      ticketPriceNumeric: 4300,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -1408,10 +1223,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "09:30",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "04",
       aircraft: "Airbus A320",
-      ticketPriceFormatted: "৳ ৩৫,১০০",
-      ticketPriceNumeric: 35100,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -1429,10 +1241,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "10:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৯০০",
-      ticketPriceNumeric: 3900,
       bookingUrl: "https://airastra.com",
     },
     {
@@ -1450,10 +1259,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "11:30",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "03",
       aircraft: "Airbus A320neo",
-      ticketPriceFormatted: "৳ ৩৬,৮০০",
-      ticketPriceNumeric: 36800,
       bookingUrl: "https://www.salamair.com",
     },
     {
@@ -1471,10 +1277,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "12:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "02",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1492,10 +1295,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "13:30",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "04",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৩৭,৫০০",
-      ticketPriceNumeric: 37500,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1513,10 +1313,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "14:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৪,৩০০",
-      ticketPriceNumeric: 4300,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -1534,10 +1331,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "15:30",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "03",
       aircraft: "Boeing 737 MAX 8",
-      ticketPriceFormatted: "৳ ৩৫,৭০০",
-      ticketPriceNumeric: 35700,
       bookingUrl: "https://www.flydubai.com",
     },
     {
@@ -1555,10 +1349,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "16:15",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "02",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৭,৯০০",
-      ticketPriceNumeric: 7900,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1576,10 +1367,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "17:30",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "04",
       aircraft: "Boeing 787-8",
-      ticketPriceFormatted: "৳ ৪৩,০০০",
-      ticketPriceNumeric: 43000,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1597,10 +1385,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "18:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1618,10 +1403,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "20:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "03",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৩৭,৮০০",
-      ticketPriceNumeric: 37800,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1639,10 +1421,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "21:15",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "04",
       aircraft: "Airbus A320",
-      ticketPriceFormatted: "৳ ৩৫,১০০",
-      ticketPriceNumeric: 35100,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -1660,10 +1439,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "22:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
 
@@ -1683,10 +1459,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "07:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1704,10 +1477,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "08:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "02",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৪,৩০০",
-      ticketPriceNumeric: 4300,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -1725,10 +1495,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "09:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "03",
       aircraft: "Airbus A320",
-      ticketPriceFormatted: "৳ ৩৫,১০০",
-      ticketPriceNumeric: 35100,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -1746,10 +1513,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "10:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৯০০",
-      ticketPriceNumeric: 3900,
       bookingUrl: "https://airastra.com",
     },
     {
@@ -1767,10 +1531,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "11:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "04",
       aircraft: "Airbus A320neo",
-      ticketPriceFormatted: "৳ ৩৬,৮০০",
-      ticketPriceNumeric: 36800,
       bookingUrl: "https://www.salamair.com",
     },
     {
@@ -1788,10 +1549,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "12:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "02",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1809,10 +1567,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "13:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "03",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৩৭,৫০০",
-      ticketPriceNumeric: 37500,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1830,10 +1585,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "14:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৪,৩০০",
-      ticketPriceNumeric: 4300,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -1851,10 +1603,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "15:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "04",
       aircraft: "Boeing 737 MAX 8",
-      ticketPriceFormatted: "৳ ৩৫,৭০০",
-      ticketPriceNumeric: 35700,
       bookingUrl: "https://www.flydubai.com",
     },
     {
@@ -1872,10 +1621,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "15:45",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "02",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৭,৯০০",
-      ticketPriceNumeric: 7900,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1893,10 +1639,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "17:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "03",
       aircraft: "Boeing 787-8",
-      ticketPriceFormatted: "৳ ৪৩,০০০",
-      ticketPriceNumeric: 43000,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -1914,10 +1657,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "18:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -1935,10 +1675,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "20:45",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "04",
       aircraft: "Airbus A320",
-      ticketPriceFormatted: "৳ ৩৫,১০০",
-      ticketPriceNumeric: 35100,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -1956,10 +1693,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "22:00",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "02",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৪,২০০",
-      ticketPriceNumeric: 4200,
       bookingUrl: "https://usbair.com",
     },
   ],
@@ -1983,10 +1717,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "06:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -2004,10 +1735,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "08:30",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "03",
       aircraft: "Boeing 787-8 Dreamliner",
-      ticketPriceFormatted: "৳ ৭২,০০০",
-      ticketPriceNumeric: 72000,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -2025,10 +1753,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "09:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "02",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://airastra.com",
     },
     {
@@ -2046,10 +1771,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "11:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "04",
       aircraft: "Airbus A320",
-      ticketPriceFormatted: "৳ ৩৪,২০০",
-      ticketPriceNumeric: 34200,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -2067,10 +1789,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "12:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৩,৮০০",
-      ticketPriceNumeric: 3800,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -2088,10 +1807,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "14:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "03",
       aircraft: "Boeing 737 MAX 8",
-      ticketPriceFormatted: "৳ ৩৫,৫০০",
-      ticketPriceNumeric: 35500,
       bookingUrl: "https://www.flydubai.com",
     },
     {
@@ -2109,10 +1825,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "15:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "02",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -2130,10 +1843,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "17:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "04",
       aircraft: "Boeing 787-9 Dreamliner",
-      ticketPriceFormatted: "৳ ৭৪,৫০০",
-      ticketPriceNumeric: 74500,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -2151,10 +1861,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "18:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://airastra.com",
     },
     {
@@ -2172,10 +1879,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "19:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "02",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -2193,10 +1897,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "21:00",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      gate: "03",
       aircraft: "Airbus A320",
-      ticketPriceFormatted: "৳ ৩৬,০০০",
-      ticketPriceNumeric: 36000,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -2214,10 +1915,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "22:15",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      gate: "01",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://www.biman-airlines.com",
     },
 
@@ -2237,10 +1935,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "07:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -2258,10 +1953,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "08:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "02",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://airastra.com",
     },
     {
@@ -2279,10 +1971,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "10:15",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "03",
       aircraft: "Airbus A320",
-      ticketPriceFormatted: "৳ ৩৪,২০০",
-      ticketPriceNumeric: 34200,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -2300,10 +1989,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "11:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "ATR 72-500",
-      ticketPriceFormatted: "৳ ৩,৮০০",
-      ticketPriceNumeric: 3800,
       bookingUrl: "https://www.flynovoair.com",
     },
     {
@@ -2321,10 +2007,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "13:15",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "04",
       aircraft: "Boeing 737 MAX 8",
-      ticketPriceFormatted: "৳ ৩৫,৫০০",
-      ticketPriceNumeric: 35500,
       bookingUrl: "https://www.flydubai.com",
     },
     {
@@ -2342,10 +2025,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "14:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -2363,10 +2043,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "16:15",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "03",
       aircraft: "Boeing 787-8 Dreamliner",
-      ticketPriceFormatted: "৳ ৭২,০০০",
-      ticketPriceNumeric: 72000,
       bookingUrl: "https://www.biman-airlines.com",
     },
     {
@@ -2384,10 +2061,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "17:45",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "02",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://airastra.com",
     },
     {
@@ -2405,10 +2079,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "19:00",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "ATR 72-600",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://usbair.com",
     },
     {
@@ -2426,10 +2097,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "20:15",
       terminal: "T1",
       terminalBn: "আন্তর্জাতিক",
-      belt: "04",
       aircraft: "Airbus A320",
-      ticketPriceFormatted: "৳ ৩৪,২০০",
-      ticketPriceNumeric: 34200,
       bookingUrl: "https://www.airarabia.com",
     },
     {
@@ -2447,10 +2115,7 @@ export const MASTER_FLIGHTS_24H: Record<AirportCode, MasterFlightEntry[]> = {
       scheduledTime: "21:30",
       terminal: "Domestic",
       terminalBn: "অভ্যন্তরীণ",
-      belt: "01",
       aircraft: "Boeing 737-800",
-      ticketPriceFormatted: "৳ ৩,৭০০",
-      ticketPriceNumeric: 3700,
       bookingUrl: "https://www.biman-airlines.com",
     },
   ],
@@ -2472,9 +2137,9 @@ function formatMinutesToTimeString(totalMins: number): string {
 }
 
 /**
- * Generates true 24-hour real-time flight updates for DAC, CGP & ZYL.
+ * Builds the 24-hour timetable view for DAC, CGP & ZYL (schedule-based status estimate).
  * Supports:
- * - mode = 'window' (default): active real-time window around current time (-2 hours past to +6 hours future)
+ * - mode = 'window' (default): window around current time (-2 hours past to +6 hours future)
  * - mode = '24h': the entire day's schedule sorted chronologically
  */
 export function getLiveFlights(
@@ -2514,36 +2179,36 @@ export function getLiveFlights(
     if (diff < -15) {
       if (entry.direction === "departure") {
         status = "DEPARTED";
-        statusTextBn = "উড্ডয়ন করেছে";
+        statusTextBn = "শিডিউল অনুযায়ী ছেড়েছে";
         const hoursAgo = Math.floor(Math.abs(diff) / 60);
         const minsAgo = Math.abs(diff) % 60;
-        countdownNoticeBn = hoursAgo > 0 ? `${hoursAgo} ঘণ্টা ${minsAgo} মি. পূর্বে ছেড়েছে` : `${Math.abs(diff)} মিনিট পূর্বে ছেড়েছে`;
-        countdownNoticeEn = hoursAgo > 0 ? `Departed ${hoursAgo}h ${minsAgo}m ago` : `Departed ${Math.abs(diff)}m ago`;
+        countdownNoticeBn = hoursAgo > 0 ? `শিডিউল অনুযায়ী ${hoursAgo} ঘণ্টা ${minsAgo} মি. পূর্বে ছাড়ার কথা` : `শিডিউল অনুযায়ী ${Math.abs(diff)} মিনিট পূর্বে ছাড়ার কথা`;
+        countdownNoticeEn = hoursAgo > 0 ? `Scheduled departure was ${hoursAgo}h ${minsAgo}m ago` : `Scheduled departure was ${Math.abs(diff)}m ago`;
       } else {
         status = "LANDED";
-        statusTextBn = "অবতরণ করেছে";
+        statusTextBn = "শিডিউল অনুযায়ী অবতরণের কথা";
         const hoursAgo = Math.floor(Math.abs(diff) / 60);
         const minsAgo = Math.abs(diff) % 60;
-        countdownNoticeBn = hoursAgo > 0 ? `${hoursAgo} ঘণ্টা ${minsAgo} মি. পূর্বে নেমেছে` : `${Math.abs(diff)} মিনিট পূর্বে নেমেছে`;
-        countdownNoticeEn = hoursAgo > 0 ? `Landed ${hoursAgo}h ${minsAgo}m ago` : `Landed ${Math.abs(diff)}m ago`;
+        countdownNoticeBn = hoursAgo > 0 ? `শিডিউল অনুযায়ী ${hoursAgo} ঘণ্টা ${minsAgo} মি. পূর্বে নামার কথা` : `শিডিউল অনুযায়ী ${Math.abs(diff)} মিনিট পূর্বে নামার কথা`;
+        countdownNoticeEn = hoursAgo > 0 ? `Scheduled arrival was ${hoursAgo}h ${minsAgo}m ago` : `Scheduled arrival was ${Math.abs(diff)}m ago`;
       }
     } else if (diff >= -15 && diff <= 15) {
       if (entry.direction === "departure") {
         status = "BOARDING";
-        statusTextBn = "বোর্ডিং চলছে";
-        countdownNoticeBn = "গেটে বোর্ডিং চলছে (দ্রুত উপস্থিত হন)";
-        countdownNoticeEn = "Boarding now at gate";
+        statusTextBn = "শিডিউল অনুযায়ী বোর্ডিং সময়";
+        countdownNoticeBn = "শিডিউলভিত্তিক আনুমানিক: বোর্ডিংয়ের সময় (বিমানবন্দরের ডিসপ্লে দেখুন)";
+        countdownNoticeEn = "Schedule-based estimate: boarding window (check airport displays)";
       } else {
         status = "ON_TIME";
-        statusTextBn = "ল্যান্ডিং প্রক্রিয়াধীন";
-        countdownNoticeBn = "রানওয়েতে নামছে";
-        countdownNoticeEn = "Approaching runway";
+        statusTextBn = "শিডিউল অনুযায়ী অবতরণের সময়";
+        countdownNoticeBn = "শিডিউলভিত্তিক আনুমানিক অবতরণের সময়";
+        countdownNoticeEn = "Schedule-based estimated arrival time";
       }
     } else if (diff > 15 && diff <= 60) {
       status = "CHECK_IN_OPEN";
-      statusTextBn = "চেক-ইন চলছে";
-      countdownNoticeBn = `কাউন্টার খোলা রয়েছে (${diff} মি. বাকি)`;
-      countdownNoticeEn = `Check-in open (${diff}m left)`;
+      statusTextBn = "শিডিউল অনুযায়ী চেক-ইন সময়";
+      countdownNoticeBn = `শিডিউলভিত্তিক আনুমানিক: চেক-ইনের সময় (${diff} মি. বাকি)`;
+      countdownNoticeEn = `Schedule-based estimate: check-in window (${diff}m left)`;
     } else {
       // Future flight: report the schedule only. (Previously every 7th
       // flight was marked "DELAYED +25 min" by index — a fabricated delay,
@@ -2575,13 +2240,9 @@ export function getLiveFlights(
       scheduledTime: entry.scheduledTime,
       estimatedTime: formatMinutesToTimeString(estimatedMinutes),
       scheduledTimeFormatted: entry.scheduledTime,
-      ticketPriceFormatted: entry.ticketPriceFormatted,
-      ticketPriceNumeric: entry.ticketPriceNumeric,
       bookingUrl: entry.bookingUrl,
       terminal: entry.terminal,
       terminalBn: entry.terminalBn,
-      gate: entry.gate,
-      belt: entry.belt,
       aircraft: entry.aircraft,
       status,
       statusTextBn,
@@ -2644,26 +2305,26 @@ export function getFlightStatusBadge(status: FlightInfo["status"]): {
     case "DEPARTED":
       return {
         color: "bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-800",
-        labelBn: "উড্ডয়ন করেছে (DEPARTED)",
-        labelEn: "DEPARTED",
+        labelBn: "শিডিউল অনুযায়ী ছেড়েছে",
+        labelEn: "Departed (schedule)",
       };
     case "LANDED":
       return {
         color: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800",
-        labelBn: "অবতরণ করেছে (LANDED)",
-        labelEn: "LANDED",
+        labelBn: "শিডিউল অনুযায়ী অবতরণ",
+        labelEn: "Landed (schedule)",
       };
     case "BOARDING":
       return {
         color: "bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-400 dark:border-amber-700 animate-pulse",
-        labelBn: "বোর্ডিং চলছে (BOARDING)",
-        labelEn: "BOARDING",
+        labelBn: "বোর্ডিং সময় (শিডিউল)",
+        labelEn: "Boarding (schedule)",
       };
     case "CHECK_IN_OPEN":
       return {
         color: "bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-300 dark:border-cyan-800",
-        labelBn: "চেক-ইন চলছে (OPEN)",
-        labelEn: "CHECK-IN",
+        labelBn: "চেক-ইন সময় (শিডিউল)",
+        labelEn: "Check-in (schedule)",
       };
     case "DELAYED":
       return {
@@ -2675,8 +2336,8 @@ export function getFlightStatusBadge(status: FlightInfo["status"]): {
     default:
       return {
         color: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800",
-        labelBn: "নির্ধারিত সময়ে (ON TIME)",
-        labelEn: "ON TIME",
+        labelBn: "নির্ধারিত সময়ে (শিডিউল)",
+        labelEn: "Scheduled",
       };
   }
 }
@@ -3209,10 +2870,10 @@ export function getFlightLiveLocation(flight: FlightInfo): FlightLiveLocation {
 
   if (flight.status === "LANDED") {
     return {
-      locationBn: `${flight.destinationCityBn} রানওয়েতে নিরাপদ অবতরণ সম্পন্ন • ট্যাক্সিং ও বেল্ট ডিসচার্জিং`,
-      locationEn: `Safely landed at ${flight.destinationCity} Runway • Taxiing to gate & baggage discharge`,
-      stageBn: "অবতরণ সম্পন্ন (Landed & Taxiing)",
-      stageEn: "Landed & Taxiing to Apron",
+      locationBn: `শিডিউলভিত্তিক আনুমানিক: ${flight.destinationCityBn} বিমানবন্দরে অবতরণের নির্ধারিত সময় পার হয়েছে`,
+      locationEn: `Schedule-based estimate: scheduled arrival at ${flight.destinationCity} has passed`,
+      stageBn: "শিডিউল অনুযায়ী অবতরণ",
+      stageEn: "Landed (schedule estimate)",
       stageType: "landed",
       progressPercent: 100,
       altitude: "০ ফুট (ভূমি)",
@@ -3231,10 +2892,10 @@ export function getFlightLiveLocation(flight: FlightInfo): FlightLiveLocation {
 
   if (flight.status === "BOARDING") {
     return {
-      locationBn: `${flight.originCityBn} বিমানবন্দর • ${flight.terminalBn} গেট ${flight.gate || "ঘোষিত"} এ বোর্ডিং চলমান`,
-      locationEn: `${flight.originCity} Airport • Gate ${flight.gate || "TBA"} Boarding in progress`,
-      stageBn: "যাত্রী বোর্ডিং চলছে (Final Boarding Call)",
-      stageEn: "Passenger Boarding (Final Call)",
+      locationBn: `শিডিউলভিত্তিক আনুমানিক: ${flight.originCityBn} বিমানবন্দর • ${flight.terminalBn} (বোর্ডিং গেট বিমানবন্দরের ডিসপ্লেতে দেখুন)`,
+      locationEn: `Schedule-based estimate: ${flight.originCity} Airport • ${flight.terminal} (check airport displays for the boarding gate)`,
+      stageBn: "বোর্ডিং সময় (শিডিউলভিত্তিক আনুমানিক)",
+      stageEn: "Boarding window (schedule estimate)",
       stageType: "ground",
       progressPercent: 12,
       altitude: "০ ফুট (ভূমি)",
@@ -3253,10 +2914,10 @@ export function getFlightLiveLocation(flight: FlightInfo): FlightLiveLocation {
 
   if (flight.status === "CHECK_IN_OPEN") {
     return {
-      locationBn: `${flight.originCityBn} বিমানবন্দর • প্যাসেঞ্জার চেক-ইন ও ব্যাগেজ ড্রপ কাউন্টারে প্রস্তুতি`,
-      locationEn: `${flight.originCity} Airport • Passenger check-in & baggage drop open`,
-      stageBn: "চেক-ইন উন্মুক্ত (Check-in Open)",
-      stageEn: "Check-in & Baggage Drop Open",
+      locationBn: `শিডিউলভিত্তিক আনুমানিক: ${flight.originCityBn} বিমানবন্দরে চেক-ইনের সময়`,
+      locationEn: `Schedule-based estimate: check-in window at ${flight.originCity} Airport`,
+      stageBn: "চেক-ইন সময় (শিডিউলভিত্তিক আনুমানিক)",
+      stageEn: "Check-in window (schedule estimate)",
       stageType: "ground",
       progressPercent: 5,
       altitude: "০ ফুট (ভূমি)",
@@ -3361,10 +3022,10 @@ export function getFlightLiveLocation(flight: FlightInfo): FlightLiveLocation {
 
   // ON_TIME / Default
   return {
-    locationBn: `${flight.originCityBn} বিমানবন্দর • টার্মিনাল এপ্রোনে নির্ধারিত ফ্লাইটের জন্য প্রস্তুত হচ্ছে`,
-    locationEn: `${flight.originCity} Airport • Preparing at apron for scheduled departure`,
-    stageBn: "নির্ধারিত সময়ে প্রস্তুতি চলছে (Scheduled On-Time)",
-    stageEn: "Scheduled On-Time (Pre-flight Inspection)",
+    locationBn: `শিডিউলভিত্তিক তথ্য: ${flight.originCityBn} বিমানবন্দর থেকে নির্ধারিত ফ্লাইট`,
+    locationEn: `Schedule information: flight from ${flight.originCity} Airport`,
+    stageBn: "নির্ধারিত শিডিউল",
+    stageEn: "Scheduled",
     stageType: "ground",
     progressPercent: 10,
     altitude: "০ ফুট",

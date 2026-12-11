@@ -19,17 +19,19 @@
 - [Transit hub — Safarnama](https://khujedekho.xyz/transit): All public transit in Bangladesh in one hub — metro rail, bus, train, launch and flight schedules and fares.
 - [Bus routes](https://khujedekho.xyz/buses): Dhaka city and inter-district bus routes, fares and schedules.
 - [Metro rail](https://khujedekho.xyz/metro): Dhaka MRT Line-6 metro rail stations, timetable and ticket fares.
-- [Trains](https://khujedekho.xyz/trains): Bangladesh Railway train schedules, live location and ticket availability.
+- [Trains](https://khujedekho.xyz/trains): Bangladesh Railway intercity train schedules, stoppages and fares; status shown is a schedule-based estimate, and seat availability is checked on the official e-ticket portal.
 - [Launches](https://khujedekho.xyz/launches): River launch schedules and routes in Bangladesh.
-- [Flights](https://khujedekho.xyz/flights): Domestic and international flight information for Bangladesh airports.
+- [Flights](https://khujedekho.xyz/flights): Domestic and international flight schedule information for Bangladesh airports (schedule-based, not live radar).
 - [Forex / dollar rate](https://khujedekho.xyz/forex): Dollar and remittance exchange rates in Bangladesh.
 - [Fuel and LPG](https://khujedekho.xyz/fuel-cng): Fuel, CNG and LPG prices in Bangladesh.
-- [Load shedding](https://khujedekho.xyz/electricity): Live load-shedding schedule and electricity outage tracker for Dhaka and Bangladesh.
-- [Gas and water](https://khujedekho.xyz/gas-water): Dhaka WASA water supply and Titas gas live portal.
+- [Load shedding](https://khujedekho.xyz/electricity): Load-shedding schedule information and electricity, gas and water utility guidance for Dhaka and Bangladesh (grid/pressure figures are schedule-based estimates, not real-time telemetry).
+- [Gas and water](https://khujedekho.xyz/gas-water): Dhaka WASA water supply and Titas gas service information and helplines.
 - [Health hub — ShasthoBondhu](https://khujedekho.xyz/health_info): Hospital directory, ambulance services and emergency health services in Bangladesh.
 - [Blood — JibonRekha](https://khujedekho.xyz/blood): Blood donor search by blood group and district, donor registration, emergency blood requests, blood group compatibility chart and verified blood bank hotlines.
 - [Government services — Kagojpotro](https://khujedekho.xyz/gov_services): Citizen services and document hub — passport, NID, birth registration, driving licence, land, tax: required documents, government fees and step-by-step guidance.
 - [Government jobs](https://khujedekho.xyz/gov-services-jobs): Government job circulars, BCS and bank recruitment.
+- [Education](https://khujedekho.xyz/gov-services-education): SSC/HSC routines, university admission information and education services in Bangladesh (standalone page, outside Kagojpotro).
+- [Share market](https://khujedekho.xyz/gov-services-share_market): Dhaka Stock Exchange (DSE) share market information (standalone page, outside Kagojpotro).
 - [Tourist places — GhureDekho](https://khujedekho.xyz/tourist-places): 100 tourist places across all 64 districts of Bangladesh — visiting hours, ticket fees and travel guides.
 - [Bazaar prices](https://khujedekho.xyz/bajaar): Daily kitchen market (bazaar) prices in Bangladesh.
 - [Weather and AQI](https://khujedekho.xyz/weather-aqi): Weather forecast and air quality index for Bangladesh cities.
@@ -37,7 +39,7 @@
 - [Public holidays](https://khujedekho.xyz/holidays): Bangladesh government holiday calendar.
 - [Post codes](https://khujedekho.xyz/post-codes): Bangladesh post code directory.
 - [TCB truck sale](https://khujedekho.xyz/tcb-trucks): TCB truck sale locations and subsidised goods.
-- [Aj Saradin](https://khujedekho.xyz/aj-saradin): Today's live breaking news headlines in Bangladesh.
+- [Aj Saradin](https://khujedekho.xyz/aj-saradin): Today's headlines and daily updates in Bangladesh.
 - [About](https://khujedekho.xyz/about): About KhujeDekho.
 - [Contact](https://khujedekho.xyz/contact): Contact KhujeDekho.
 

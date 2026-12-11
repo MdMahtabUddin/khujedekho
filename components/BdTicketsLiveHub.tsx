@@ -1,18 +1,16 @@
-// components/BdTicketsLiveHub.tsx - Real-time Bangladesh Intercity Express Bus & Schedule Directory (Merged with Shohoz Live Network)
+// components/BdTicketsLiveHub.tsx - Bangladesh intercity bus route & schedule directory (collected data; generated timetables are labelled approximate)
 "use client";
 
 import React, { useState, useMemo, useEffect, useCallback } from "react";
 import {
   BDTICKETS_ROUTES,
   BDTICKETS_OPERATORS,
-  BDTICKETS_TELEMETRY_STATS,
   BdTicketsRoute,
   BdTicketsOperator,
 } from "@/lib/bdticketsData";
 import {
   SHOHOZ_ROUTES,
   SHOHOZ_OPERATORS,
-  SHOHOZ_STATS,
   ShohozRoute,
   ShohozScheduleItem,
 } from "@/lib/shohozData";
@@ -46,7 +44,6 @@ interface ScheduleTripItem {
   droppingPointBn?: string;
   fareBdt: number;
   classTag: string;
-  seatsAvailable?: number;
   isRealTimeShohoz?: boolean;
 }
 
@@ -79,13 +76,13 @@ function formatShohozTime(timeStr: string): { timeBn: string; period: "morning" 
   };
 }
 
-// Generate or retrieve actual daily trip schedule tailored to route and operator
+// Retrieve collected schedule if available; otherwise a general approximate timetable (labelled as such in UI)
 function getRouteOperatorSchedule(
   route: BdTicketsRoute,
   operator: BdTicketsOperator,
   shohozRoute?: ShohozRoute
 ): ScheduleTripItem[] {
-  // 1. Check if Shohoz has real scraped live trips for this route & operator
+  // 1. Check if collected Shohoz trips exist for this route & operator
   if (shohozRoute && shohozRoute.schedules && shohozRoute.schedules.length > 0) {
     const opQuery = operator.nameEn.toLowerCase().replace(/paribahan|travels|enterprise|express|transport|coach|service/gi, "").trim();
     const matchedSchedules = shohozRoute.schedules.filter((s) => {
@@ -109,14 +106,13 @@ function getRouteOperatorSchedule(
           droppingPointBn: s.droppingPoints.length > 0 ? s.droppingPoints.slice(0, 2).join(", ") : undefined,
           fareBdt: s.fare > 0 ? s.fare : route.startingPrice,
           classTag: s.busType === "AC" ? "এসি বিজনেস" : "নন-এসি",
-          seatsAvailable: s.seatsAvailable || 36,
           isRealTimeShohoz: true,
         };
       });
     }
   }
 
-  // 2. If not matched, generate calibrated timetable tailored to route and operator
+  // 2. If not matched, fall back to a general approximate timetable (not a real departure list)
   const isLongRoute = route.distanceKm >= 280;
   const fromCity = route.fromBn;
   const isDhakaOrigin = fromCity.includes("ঢাকা") || route.fromEn.toLowerCase() === "dhaka";
@@ -152,7 +148,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(0),
       fareBdt: route.acPrice,
       classTag: "এসি বিজনেস",
-      seatsAvailable: 34,
       isRealTimeShohoz: false,
     },
     {
@@ -164,7 +159,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(1),
       fareBdt: route.startingPrice,
       classTag: "নন-এসি",
-      seatsAvailable: 36,
       isRealTimeShohoz: false,
     },
     {
@@ -176,7 +170,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(2),
       fareBdt: route.acPrice,
       classTag: "এসি এক্সিকিউটিভ",
-      seatsAvailable: 28,
       isRealTimeShohoz: false,
     },
 
@@ -190,7 +183,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(3),
       fareBdt: route.startingPrice,
       classTag: "নন-এসি",
-      seatsAvailable: 40,
       isRealTimeShohoz: false,
     },
     {
@@ -202,7 +194,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(0),
       fareBdt: route.acPrice,
       classTag: "এসি বিজনেস",
-      seatsAvailable: 30,
       isRealTimeShohoz: false,
     },
     {
@@ -214,7 +205,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(1),
       fareBdt: route.startingPrice,
       classTag: "নন-এসি",
-      seatsAvailable: 38,
       isRealTimeShohoz: false,
     },
 
@@ -228,7 +218,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(2),
       fareBdt: isLongRoute ? route.sleeperPrice : route.acPrice,
       classTag: isLongRoute ? "স্লিপার ক্লাস" : "এসি",
-      seatsAvailable: 26,
       isRealTimeShohoz: false,
     },
     {
@@ -240,7 +229,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(4),
       fareBdt: route.startingPrice,
       classTag: "নন-এসি",
-      seatsAvailable: 40,
       isRealTimeShohoz: false,
     },
     {
@@ -252,7 +240,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(0),
       fareBdt: route.acPrice,
       classTag: "এসি বিজনেস",
-      seatsAvailable: 32,
       isRealTimeShohoz: false,
     },
   ];
@@ -267,7 +254,6 @@ function getRouteOperatorSchedule(
       boardingPointBn: getBoarding(1),
       fareBdt: route.sleeperPrice,
       classTag: "স্লিপার ক্লাস",
-      seatsAvailable: 24,
       isRealTimeShohoz: false,
     });
   }
@@ -283,7 +269,7 @@ export function BdTicketsLiveHub() {
   const [selectedClass, setSelectedClass] = useState<"all" | "non_ac" | "ac" | "sleeper">("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
-  const [lastSyncTime, setLastSyncTime] = useState<string>("আজকের রিয়েল-টাইম ডাটাবেজ");
+  const [lastSyncTime, setLastSyncTime] = useState<string>("সংগৃহীত তথ্য");
 
   // Selected schedule modal state
   const [scheduleModal, setScheduleModal] = useState<{
@@ -467,14 +453,14 @@ export function BdTicketsLiveHub() {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 px-3 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span>আন্তঃজেলা বাস শিডিউল ডিরেক্টরি • ৩,৭৮০+ ট্রিপ ও ১২৮+ রুট</span>
+              <span>আন্তঃজেলা বাস শিডিউল ডিরেক্টরি • {toBnDigit(SHOHOZ_ROUTES.reduce((sum, r) => sum + (r.schedules?.length || 0), 0))}টি সংগৃহীত ট্রিপ ও {toBnDigit(routes.length)}টি রুট</span>
             </span>
             <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white mt-2 flex items-center gap-2">
               <Bus className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
               <span>আন্তঃজেলা এক্সপ্রেস বাস রুট, সময়সূচি ও ভাড়া</span>
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 max-w-2xl leading-relaxed">
-              বাংলাদেশের শীর্ষ ৮৩+ আন্তঃজেলা বাস কোম্পানির বাস ট্রিপের শিডিউল, সর্বনিম্ন ভাড়া, এসি/স্লিপার রেট ও ছাড়ার সময়সূচি (সংগৃহীত তথ্য)।
+              {toBnDigit(mergedOperators.length)}টি আন্তঃজেলা বাস কোম্পানির ট্রিপের শিডিউল, ভাড়া, এসি/স্লিপার রেট ও ছাড়ার সময়সূচি (সংগৃহীত তথ্য; যেখানে সংগৃহীত শিডিউল নেই সেখানে সাধারণ শিডিউল আনুমানিক হিসেবে চিহ্নিত)।
             </p>
           </div>
 
@@ -485,17 +471,17 @@ export function BdTicketsLiveHub() {
             className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 border border-zinc-200/80 dark:border-zinc-700 px-3.5 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           >
             <RefreshCw className={`h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 ${isSyncing ? "animate-spin" : ""}`} />
-            <span>{isSyncing ? "সিঙ্ক হচ্ছে..." : "রিয়েল-টাইম সিঙ্ক"}</span>
+            <span>{isSyncing ? "হালনাগাদ হচ্ছে..." : "তথ্য হালনাগাদ"}</span>
           </button>
         </div>
 
         {/* 4 Clean Summary Metrics */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800">
           <div className="rounded-xl bg-zinc-50/80 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800 p-3.5">
-            <span className="text-[11px] font-bold text-zinc-500">মোট ট্রিপ (শিডিউল)</span>
+            <span className="text-[11px] font-bold text-zinc-500">সংগৃহীত ট্রিপ (শিডিউল)</span>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-xl font-black text-zinc-900 dark:text-white font-mono">
-                {toBnDigit(SHOHOZ_STATS.totalTrips || 3787)}
+                {toBnDigit(SHOHOZ_ROUTES.reduce((sum, r) => sum + (r.schedules?.length || 0), 0))}
               </span>
               <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold">টি ট্রিপ</span>
             </div>
@@ -1006,7 +992,7 @@ export function BdTicketsLiveHub() {
               <div className="flex items-center justify-between text-xs font-bold text-zinc-400 px-1">
                 <span>ট্রিপ ও ছাড়ার সময়</span>
                 <span>কোচ ও বোর্ডিং কাউন্টার</span>
-                <span>ভাড়া ও সিট</span>
+                <span>ভাড়া</span>
               </div>
 
               <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
@@ -1025,10 +1011,10 @@ export function BdTicketsLiveHub() {
                         </span>
                         {trip.isRealTimeShohoz ? (
                           <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
-                            শিডিউল
+                            সংগৃহীত শিডিউল
                           </span>
                         ) : (
-                          <span className="text-[10px] text-zinc-400">প্রতিদিন নিয়মিত</span>
+                          <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold">সাধারণ শিডিউল (আনুমানিক)</span>
                         )}
                       </div>
                     </div>
@@ -1050,11 +1036,6 @@ export function BdTicketsLiveHub() {
                         <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300">
                           {trip.classTag}
                         </span>
-                        {trip.seatsAvailable && (
-                          <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                            ({toBnDigit(trip.seatsAvailable)} সিট)
-                          </span>
-                        )}
                       </div>
                     </div>
                   </div>

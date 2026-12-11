@@ -15,6 +15,7 @@ import { MapLeaflet } from "@/components/MapLeaflet";
 import { BusinessCard } from "@/components/BusinessCard";
 import { TransitFareRouteGuide } from "@/components/TransitFareRouteGuide";
 import { minutesTo12Hr, toBanglaDigits } from "@/lib/openingHours";
+import { recordRecentlyViewed } from "@/lib/recentlyViewed";
 import {
   MapPin,
   Phone,
@@ -80,6 +81,20 @@ export function BusinessDetailClient({
   useEffect(() => {
     fetchBusiness();
   }, [slug]);
+
+  // Remember this visit on the visitor's own device ("সম্প্রতি দেখা" strip).
+  useEffect(() => {
+    const b = data?.business;
+    if (b?.slug && b?.name) {
+      recordRecentlyViewed({
+        slug: b.slug,
+        name: b.name,
+        banglaName: b.banglaName || undefined,
+        categoryBn: b.category?.banglaName || undefined,
+        addressBn: b.banglaAddress || b.address || undefined,
+      });
+    }
+  }, [data?.business?.slug]);
 
   if (loading) {
     return (
@@ -230,18 +245,6 @@ export function BusinessDetailClient({
                     </span>
                   </span>
                 )}
-                {business.ownerVerified ? (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 border border-emerald-300 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>{t.ownerVerified}</span>
-                  </span>
-                ) : business.verified ? (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-bold text-blue-800 dark:bg-blue-950/50 dark:text-blue-300">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
-                    <span>{t.verified}</span>
-                  </span>
-                ) : null}
-
                 {/* Data Confidence Indicator */}
                 <span className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                   <Sparkles className="h-3 w-3 text-amber-500" />

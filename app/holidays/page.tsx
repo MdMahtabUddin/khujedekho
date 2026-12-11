@@ -48,7 +48,11 @@ interface HolidayWithMeta {
 
 export default function HolidaysPage() {
   const { lang } = useLanguage();
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
+  const availableYears = Array.from(new Set(BANGLADESH_GOVT_HOLIDAYS.map((h) => parseInt(h.date.slice(0, 4), 10)))).sort();
+  const currentYear = new Date().getFullYear();
+  const [selectedYear, setSelectedYear] = useState<number>(() =>
+    availableYears.includes(currentYear) ? currentYear : availableYears[availableYears.length - 1]
+  );
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedMonth, setSelectedMonth] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -179,7 +183,7 @@ export default function HolidaysPage() {
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-zinc-50 tracking-tight">
-                {lang === "bn" ? "🎉 সরকারি ছুটির তালিকা ও লং উইকেন্ড ২০২৬-২০২৭" : "🎉 Bangladesh Govt Holidays 2026-2027"}
+                {lang === "bn" ? "🎉 সরকারি ছুটির তালিকা ও লং উইকেন্ড" : "🎉 Bangladesh Govt Holidays"}
               </h1>
               <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                 {lang === "bn"
@@ -198,7 +202,7 @@ export default function HolidaysPage() {
                     : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 }`}
               >
-                {lang === "bn" ? "২০২৬ সাল (চলতি)" : "2026 (Current)"}
+                {lang === "bn" ? `${toBnDigit(2026)} সাল${currentYear === 2026 ? " (চলতি)" : ""}` : `2026${currentYear === 2026 ? " (Current)" : ""}`}
               </button>
               <button
                 onClick={() => setSelectedYear(2027)}
@@ -208,7 +212,7 @@ export default function HolidaysPage() {
                     : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 }`}
               >
-                {lang === "bn" ? "২০২৭ সাল (আগামী)" : "2027 (Upcoming)"}
+                {lang === "bn" ? `${toBnDigit(2027)} সাল${currentYear === 2027 ? " (চলতি)" : " (আগামী)"}` : `2027${currentYear === 2027 ? " (Current)" : " (Upcoming)"}`}
               </button>
             </div>
           </div>
@@ -447,7 +451,7 @@ export default function HolidaysPage() {
                 : `Showing ${filteredHolidays.length} holidays`}
             </span>
             <span>
-              {selectedYear === 2026 ? "২০২৬ সরকারি গেজেট" : "২০২৭ প্রাক্কলিত তালিকা"}
+              {selectedYear === 2026 ? "২০২৬ সরকারি গেজেট (৯ নভেম্বর ২০২৫)" : "২০২৭ প্রাক্কলিত তালিকা (চাঁদ-নির্ভর তারিখ সম্ভাব্য)"}
             </span>
           </div>
 

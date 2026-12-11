@@ -107,7 +107,7 @@ export function TodayMarketScheduleSection() {
             href="/market-holidays"
             className="inline-flex items-center gap-2 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 text-xs font-bold shadow-sm transition-all self-start md:self-auto shrink-0"
           >
-            <span>ঢাকার ৪২+ মার্কেটের পূর্ণাঙ্গ শিডিউল</span>
+            <span>ঢাকার {toBnDigit(marketData.closedMarkets.length + marketData.halfDayMarkets.length + marketData.openMarkets.length)}টি মার্কেটের পূর্ণাঙ্গ শিডিউল</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -253,13 +253,13 @@ export function TodayMarketScheduleSection() {
           ))}
         </div>
 
-        {/* Bottom CTA for all 42+ markets */}
+        {/* Bottom CTA for all markets */}
         <div className="text-center pt-2">
           <Link
             href="/market-holidays"
             className="inline-flex items-center gap-2 rounded-full border border-purple-300 dark:border-purple-800 bg-white dark:bg-zinc-800 px-5 py-2 text-xs font-bold text-purple-900 dark:text-purple-200 hover:bg-purple-50 dark:hover:bg-purple-900/40 transition-colors shadow-2xs"
           >
-            <span>ঢাকার সকল ৪২+ মার্কেটের সাপ্তাহিক ছুটির দিন ও সময়সূচি দেখুন</span>
+            <span>ঢাকার সকল {toBnDigit(marketData.closedMarkets.length + marketData.halfDayMarkets.length + marketData.openMarkets.length)}টি মার্কেটের সাপ্তাহিক ছুটির দিন ও সময়সূচি দেখুন</span>
             <ExternalLink className="h-3.5 w-3.5 text-purple-600" />
           </Link>
         </div>

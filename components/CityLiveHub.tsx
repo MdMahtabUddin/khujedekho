@@ -53,6 +53,7 @@ import {
   PublicHoliday,
   BANGLADESH_PUBLIC_HOLIDAYS_FALLBACK,
 } from "@/lib/bdFreeApis";
+import { OFFICIAL_FUEL_PRICES, FUEL_PRICE_LABEL_BN } from "@/lib/fuelCngData";
 
 interface RouteTraffic {
   id: string;
@@ -952,10 +953,10 @@ export function CityLiveHub() {
               <span className="font-black">জ্বালানি ও এলপিজি</span>
             </span>
             <p className="font-mono font-black text-sm text-zinc-900 dark:text-white mt-1.5 truncate">
-              অকটেন ১২৫ ৳ • গ্যাস ১,৪৫৫ ৳
+              অকটেন ১৬৫ ৳ • গ্যাস ২,১৩৫ ৳
             </p>
             <span className="text-[10px] text-teal-600 dark:text-teal-400 font-bold block mt-0.5 truncate">
-              ১২ কেজি সিলিন্ডার ও বিপিসি
+              সরকার নির্ধারিত দর (ডিসেম্বর ২০২৬)
             </span>
           </button>
 
@@ -1564,14 +1565,13 @@ export function CityLiveHub() {
         {activeTab === "fuel" && (
           <div className="pt-6 space-y-4 animate-fade-in">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {(bdData?.fuelPrices || [
-                { itemBn: "ডিজেল (Diesel)", price: "১০৫.৫০ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিপিসি", effectiveFrom: "১ জানুয়ারি ২০২৬" },
-                { itemBn: "অকটেন (Octane)", price: "১২৫.০০ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিপিসি", effectiveFrom: "১ জানুয়ারি ২০২৬" },
-                { itemBn: "পেট্রোল (Petrol)", price: "১২১.০০ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিপিসি", effectiveFrom: "১ জানুয়ারি ২০২৬" },
-                { itemBn: "কেরোসিন (Kerosene)", price: "১০৫.৫০ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিপিসি", effectiveFrom: "১ জানুয়ারি ২০২৬" },
-                { itemBn: "এলপিজি সিলিন্ডার (১২ কেজি)", price: "১,৪৫৫.০০ ৳ / বোতল", unitBn: "১২ কেজি বোতল", authorityBn: "বিইআরসি", effectiveFrom: "চলতি মাস" },
-                { itemBn: "অটোগ্যাস (সিএনজি বিকল্প)", price: "৬৬.৬৫ ৳ / লিটার", unitBn: "লিটার", authorityBn: "বিইআরসি", effectiveFrom: "চলতি মাস" },
-              ]).map((fp: any, i: number) => (
+              {(bdData?.fuelPrices || OFFICIAL_FUEL_PRICES.map((f) => ({
+                itemBn: f.nameBn,
+                price: `${f.priceBn.replace("৳", "")} ৳ / ${f.unitBn.replace("প্রতি ", "")}`,
+                unitBn: f.unitBn.replace("প্রতি ", ""),
+                authorityBn: f.officialSourceBn,
+                effectiveFrom: FUEL_PRICE_LABEL_BN,
+              }))).map((fp: any, i: number) => (
                 <div
                   key={i}
                   className="rounded-2xl border border-teal-200/80 bg-teal-50/40 p-4 dark:border-teal-900/50 dark:bg-teal-950/20 flex flex-col justify-between shadow-2xs"

@@ -297,56 +297,29 @@ export const TITAS_GAS_SECTORS: TitasGasSector[] = [
   },
 ];
 
-// 3. BERC OFFICIAL LPG CYLINDER RATES
+// 3. BERC LPG CYLINDER RATES
+// 12kg official price: ৳2,135 (BERC, December 2026). Other sizes are
+// proportional estimates from the 12kg rate and are labelled as such —
+// BERC publishes the 12kg price as the headline rate.
+const LPG_12KG_BDT = 2135;
+const lpgEstimate = (kg: number) => Math.round((LPG_12KG_BDT / 12) * kg);
 export const BERC_LPG_RATES: LpgCylinderRate[] = [
   {
     sizeKg: 12,
     typeBn: "১২ কেজি স্ট্যান্ডার্ড গৃহস্থালি সিলিন্ডার",
-    officialPriceBdt: 1455,
-    marketPriceAvgBdt: 1550,
-    effectiveMonthBn: "চলতি মাসের বিইআরসি সরকারি গ্যাজেট দর",
+    officialPriceBdt: LPG_12KG_BDT,
+    marketPriceAvgBdt: LPG_12KG_BDT,
+    effectiveMonthBn: "ডিসেম্বর ২০২৬, বিইআরসি নির্ধারিত দর",
     authorityBn: "বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (বিইআরসি)",
   },
-  {
-    sizeKg: 5.5,
-    typeBn: "৫.৫ কেজি ছোট মিনি সিলিন্ডার",
-    officialPriceBdt: 667,
-    marketPriceAvgBdt: 720,
-    effectiveMonthBn: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বিইআরসি",
-  },
-  {
-    sizeKg: 12.5,
-    typeBn: "১২.৫ কেজি সিলিন্ডার",
-    officialPriceBdt: 1515,
-    marketPriceAvgBdt: 1620,
-    effectiveMonthBn: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বিইআরসি",
-  },
-  {
-    sizeKg: 15,
-    typeBn: "১৫ কেজি মাঝারি সিলিন্ডার",
-    officialPriceBdt: 1819,
-    marketPriceAvgBdt: 1950,
-    effectiveMonthBn: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বিইআরসি",
-  },
-  {
-    sizeKg: 35,
-    typeBn: "৩৫ কেজি বাণিজ্যিক রেস্তোরাঁ সিলিন্ডার",
-    officialPriceBdt: 4243,
-    marketPriceAvgBdt: 4450,
-    effectiveMonthBn: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বিইআরসি",
-  },
-  {
-    sizeKg: 45,
-    typeBn: "৪৫ কেজি বড় বাণিজ্যিক সিলিন্ডার",
-    officialPriceBdt: 5455,
-    marketPriceAvgBdt: 5700,
-    effectiveMonthBn: "সরকারি নির্ধারিত চলতি দর",
-    authorityBn: "বিইআরসি",
-  },
+  ...[5.5, 12.5, 15, 35, 45].map((kg) => ({
+    sizeKg: kg,
+    typeBn: `${kg} কেজি সিলিন্ডার (আনুমানিক)`,
+    officialPriceBdt: lpgEstimate(kg),
+    marketPriceAvgBdt: lpgEstimate(kg),
+    effectiveMonthBn: "আনুমানিক — ১২ কেজির বিইআরসি দর অনুপাতে হিসাব করা",
+    authorityBn: "বিইআরসি ১২ কেজি দর থেকে আনুমানিক",
+  })),
 ];
 
 // 4. WATER BOWZER (পানির গাড়ি) TARIFF

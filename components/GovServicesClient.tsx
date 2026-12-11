@@ -28,6 +28,8 @@ import {
   ExamRoutineDay,
   formatBnDate,
   calculateElectricityBill,
+  ELECTRICITY_TARIFF_LABEL_BN,
+  PRIZE_BOND_OFFICIAL_URL,
   convertLandArea,
   calculateZakat,
   CITIZEN_RIGHTS_SERVICES,
@@ -634,7 +636,7 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
 
   // 3. PRIZE BOND CHECKER STATE
   const [bondInput, setBondInput] = useState("");
-  const [selectedDrawNumber, setSelectedDrawNumber] = useState<number>(117);
+  const [selectedDrawNumber, setSelectedDrawNumber] = useState<number>(PRIZE_BOND_DRAWS[0]?.drawNumber ?? 125);
   const [bondCheckResult, setBondCheckResult] = useState<{
     hasChecked: boolean;
     inputNumber: string;
@@ -738,37 +740,25 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
   const [isFemaleOrSenior, setIsFemaleOrSenior] = useState(false);
 
   const calculatedTax = useMemo(() => {
-    const taxFreeLimit = isFemaleOrSenior ? 400000 : 350000;
+    // FY2026-27: tax-free 375,000 (425,000 women/senior), then
+    // 3 lakh @10%, 4 lakh @15%, 5 lakh @20%, 20 lakh @25%, rest @30%.
+    const taxFreeLimit = isFemaleOrSenior ? 425000 : 375000;
     let taxable = Math.max(0, annualIncome - taxFreeLimit);
     if (taxable === 0) return 0;
-
+    const slabs: Array<[number, number]> = [
+      [300000, 0.10],
+      [400000, 0.15],
+      [500000, 0.20],
+      [2000000, 0.25],
+      [Infinity, 0.30],
+    ];
     let totalTax = 0;
-    const slab1 = Math.min(taxable, 100000);
-    totalTax += slab1 * 0.05;
-    taxable -= slab1;
-
-    if (taxable > 0) {
-      const slab2 = Math.min(taxable, 400000);
-      totalTax += slab2 * 0.1;
-      taxable -= slab2;
+    for (const [width, rate] of slabs) {
+      if (taxable <= 0) break;
+      const portion = Math.min(taxable, width);
+      totalTax += portion * rate;
+      taxable -= portion;
     }
-
-    if (taxable > 0) {
-      const slab3 = Math.min(taxable, 500000);
-      totalTax += slab3 * 0.15;
-      taxable -= slab3;
-    }
-
-    if (taxable > 0) {
-      const slab4 = Math.min(taxable, 500000);
-      totalTax += slab4 * 0.2;
-      taxable -= slab4;
-    }
-
-    if (taxable > 0) {
-      totalTax += taxable * 0.25;
-    }
-
     return Math.round(totalTax);
   }, [annualIncome, isFemaleOrSenior]);
 
@@ -1096,26 +1086,26 @@ ${gdApplicantName || "[আপনার নাম]"}
     switch (tab) {
       case "jobs":
         return [
-          { label: "চলমান সরকারি চাকরি", value: "৮৩টি সক্রিয় সার্কুলার", sub: "৩৭,৪৫৩+ মোট শূন্যপদ", color: "text-sky-400" },
-          { label: "লাইভ নোটিশ ও সার্কুলার", value: "৯টি নোটিশ আপডেট", sub: "মন্ত্রণালয়, পরীক্ষা ও ভাইভা", color: "text-amber-300" },
-          { label: "সরকারি সার্ভার মনিটরিং", value: "১৮টি পোর্টাল অনলাইন", sub: "২৪/৭ রিয়েল-টাইম সিঙ্ক", color: "text-emerald-300" },
+          { label: "চলমান সরকারি চাকরি", value: `${toBnDigit(activeJobsCount)}টি সক্রিয় সার্কুলার`, sub: `${toBnDigit(activeVacanciesCount.toLocaleString("en-US"))}টি মোট শূন্যপদ`, color: "text-sky-400" },
+          { label: "জরুরি ডেডলাইন", value: `${toBnDigit(urgentJobsCount)}টি সার্কুলার`, sub: "শীঘ্রই আবেদনের শেষ তারিখ", color: "text-amber-300" },
+          { label: "সার্কুলার ডাটাবেজ", value: `${toBnDigit(GOVT_JOB_CIRCULARS.length)}টি সার্কুলার`, sub: "ডেডলাইন অনুযায়ী হালনাগাদ তালিকা", color: "text-emerald-300" },
         ];
       case "education":
         return [
           { label: "শিক্ষা বোর্ডসমূহ", value: "১১টি সাধারণ ও কারিগরি", sub: "এসএসসি ও এইচএসসি পোর্টাল", color: "text-sky-400" },
-          { label: "লাইভ নোটিশ ও সার্কুলার", value: `${toBnDigit(liveEduNotices.length > 0 ? liveEduNotices.length : 14)}টি আপডেট`, sub: "মন্ত্রণালয় ও বোর্ড সাইট", color: "text-amber-300" },
+          { label: "লাইভ নোটিশ ও সার্কুলার", value: liveEduNotices.length > 0 ? `${toBnDigit(liveEduNotices.length)}টি আপডেট` : "নোটিশ দেখুন", sub: "মন্ত্রণালয় ও বোর্ড সাইট", color: "text-amber-300" },
           { label: "বিশ্ববিদ্যালয় ভর্তি", value: "জিএসটি ও পাবলিক", sub: "২০২৬ সার্কুলার ট্র্যাকার", color: "text-emerald-300" },
         ];
       case "prizebond":
         return [
-          { label: "ড্র রেজাল্ট ডাটাবেজ", value: "১১৪তম ড্র পর্যন্ত", sub: "বাংলাদেশ ব্যাংক অফিশিয়াল", color: "text-amber-400" },
+          { label: "ড্র রেজাল্ট ডাটাবেজ", value: `${toBnDigit(Math.min(...PRIZE_BOND_DRAWS.map((d) => d.drawNumber)))}–${toBnDigit(Math.max(...PRIZE_BOND_DRAWS.map((d) => d.drawNumber)))}তম ড্র`, sub: "যাচাইকৃত ফলাফল; অফিশিয়াল যাচাই বাংলাদেশ ব্যাংকে", color: "text-amber-400" },
           { label: "সর্বোচ্চ পুরস্কার", value: "৳ ৬,০০,০০০", sub: "প্রতি সিরিজে একক ড্র", color: "text-emerald-400" },
           { label: "ইনস্ট্যান্ট চেকার", value: "১০০% নিরাপদ", sub: "অফলাইন অ্যালগরিদম ম্যাচ", color: "text-teal-300" },
         ];
       case "share_market":
         return [
           { label: "বাজার সেশন স্ট্যাটাস", value: liveMarketStatus?.isOpen ? "মার্কেট ওপেন" : "মার্কেট ক্লোজড", sub: shareMarketData.tradingHoursBn, color: liveMarketStatus?.isOpen ? "text-emerald-400" : "text-rose-400" },
-          { label: "দৈনিক মোট টার্নওভার", value: `৳ ${toBnDigit(shareMarketData.dailyTurnoverCrore)} কোটি`, sub: "DSE + CSE কম্বাইন্ড", color: "text-amber-300" },
+          { label: "দৈনিক মোট টার্নওভার", value: `৳ ${toBnDigit(shareMarketData.dailyTurnoverCrore)} কোটি`, sub: "DSE (ঢাকা স্টক এক্সচেঞ্জ)", color: "text-amber-300" },
           { label: "DSEX প্রধান সূচক", value: `${toBnDigit(shareMarketData.dsex?.index || "৫,৩৫০")}`, sub: `${toBnDigit(shareMarketData.dsex?.change || "+০.০")} (${toBnDigit(shareMarketData.dsex?.changePercent || "০.০")}%)`, color: "text-emerald-400" },
         ];
       case "smart_tools":
@@ -1126,7 +1116,7 @@ ${gdApplicantName || "[আপনার নাম]"}
         ];
       case "tax_bills":
         return [
-          { label: "করমুক্ত বার্ষিক আয়সীমা", value: "৳ ৩,৫০,০০০+", sub: "নারী ও প্রবীণদের ৳ ৪ লাখ", color: "text-amber-400" },
+          { label: "করমুক্ত বার্ষিক আয়সীমা", value: "৳ ৩,৭৫,০০০", sub: "নারী ও প্রবীণদের ৳ ৪,২৫,০০০ (২০২৬-২৭)", color: "text-amber-400" },
           { label: "ই-রিটার্ন দাখিল পোর্টাল", value: "etaxnbr.gov.bd", sub: "অনলাইনে আয়কর সার্টিফিকেট", color: "text-emerald-400" },
           { label: "ইউটিলিটি বিল সেবা", value: "ডেসকো, ডিপিডিসি ও তিতাস", sub: "লাইভ পেমেন্ট গাইড", color: "text-teal-300" },
         ];
@@ -2241,7 +2231,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   ১০০ টাকা প্রাইজবন্ড ড্র ফলাফল ও ইনস্ট্যান্ট চেকার
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-                  আপনার প্রাইজবন্ডের ৭ ডিজিটের নম্বরটি লিখে সাথে সাথে মিলিয়ে নিন কোনো ড্র-তে পুরস্কার জিতেছেন কি না।
+                  আপনার প্রাইজবন্ডের ৭ ডিজিটের নম্বরটি লিখে মিলিয়ে নিন — এই চেকারে ১১৮–১২৫তম ড্র পর্যন্ত যাচাই করা যায়। পুরস্কার দাবির আগে বাংলাদেশ ব্যাংকের অফিশিয়াল ফলাফলের সঙ্গে অবশ্যই মিলিয়ে নিন।
                 </p>
               </div>
 
@@ -2264,7 +2254,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     maxLength={7}
                     value={bondInput}
                     onChange={(e) => setBondInput(e.target.value.replace(/\D/g, ""))}
-                    placeholder="যেমন: 0825316 বা 0279841"
+                    placeholder="যেমন: 0923283 বা 0842511"
                     className="w-full pl-10 pr-4 py-3 rounded-xl font-mono text-base font-bold border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 tracking-wider"
                   />
                 </div>
@@ -2281,10 +2271,10 @@ ${gdApplicantName || "[আপনার নাম]"}
               <div className="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
                 <span className="text-zinc-400 font-bold">ডেমো টেস্ট নম্বর:</span>
                 {[
-                  { num: "0825316", label: "১ম পুরস্কার (৬ লাখ)" },
-                  { num: "0279841", label: "২য় পুরস্কার (৩.২৫ লাখ)" },
-                  { num: "0135892", label: "৩য় পুরস্কার (১ লাখ)" },
-                  { num: "0384712", label: "৪র্থ পুরস্কার (৫০ হাজার)" },
+                  { num: "0923283", label: "১২৫তম ড্র ১ম পুরস্কার (৬ লাখ)" },
+                  { num: "0842511", label: "১২৫তম ড্র ২য় পুরস্কার (৩.২৫ লাখ)" },
+                  { num: "0873611", label: "১২৫তম ড্র ৩য় পুরস্কার (১ লাখ)" },
+                  { num: "0458658", label: "১২৫তম ড্র ৪র্থ পুরস্কার (৫০ হাজার)" },
                 ].map((demo, i) => (
                   <button
                     key={i}
@@ -2333,7 +2323,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                             <span className="font-black text-sm text-zinc-900 dark:text-white">৳ {m.amountTk.toLocaleString("bn-BD")}</span>
                           </div>
                           <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500 border-t border-zinc-100 dark:border-zinc-800 pt-1">
-                            <span>২০% উৎসে কর কর্তন পর প্রদেয়:</span>
+                            <span>উৎসে কর কর্তন পর প্রদেয়:</span>
                             <span className="font-bold text-emerald-600">৳ {m.afterTaxTk.toLocaleString("bn-BD")}</span>
                           </div>
                         </div>
@@ -2345,7 +2335,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     <Info className="h-5 w-5 text-zinc-500 shrink-0 mt-0.5" />
                     <div className="text-xs space-y-1">
                       <p className="font-bold">
-                        দুঃখিত, আপনার প্রাইজবন্ড নম্বর {bondCheckResult.inputNumber} সর্বশেষ ড্র-সমূহে বিজয়ী হয়নি।
+                        দুঃখিত, আপনার প্রাইজবন্ড নম্বর {bondCheckResult.inputNumber} ১১৮–১২৫তম ড্রের তালিকায় বিজয়ী হয়নি। অন্য ড্রের জন্য বাংলাদেশ ব্যাংকের অফিশিয়াল ফলাফল দেখুন।
                       </p>
                       <p className="text-zinc-500 text-[11px]">
                         প্রাইজবন্ডের ড্র প্রতি বছর ৪ বার (৩১ জানুয়ারি, ৩০ এপ্রিল, ৩১ জুলাই ও ৩১ অক্টোবর) অনুষ্ঠিত হয়। আপনার বন্ডটি ড্র হওয়ার দিন থেকে ২ বছর পর্যন্ত পরবর্তী যেকোনো ড্রতে অংশ নিতে পারবে, তাই বন্ডটি যত্ন করে সংরক্ষণ করুন।
@@ -2364,12 +2354,15 @@ ${gdApplicantName || "[আপনার নাম]"}
                 <h4 className="font-black text-base text-zinc-900 dark:text-white">
                   বাংলাদেশ ব্যাংক অফিশিয়াল প্রাইজবন্ড ড্র ফলাফল
                 </h4>
-                <span className="text-xs text-zinc-500">
-                  নিচের ড্র সিলেক্ট করে সম্পূর্ণ বিজয়ী নম্বর তালিকা দেখুন
+                <span className="text-xs text-zinc-500 block">
+                  নিচের ড্র সিলেক্ট করে সম্পূর্ণ বিজয়ী নম্বর তালিকা দেখুন (১১৮–১২৫তম ড্র)
                 </span>
+                <a href={PRIZE_BOND_OFFICIAL_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-amber-700 dark:text-amber-400 underline">
+                  বাংলাদেশ ব্যাংক অফিশিয়াল ফলাফল যাচাই করুন →
+                </a>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 {PRIZE_BOND_DRAWS.map((draw) => (
                   <button
                     key={draw.drawNumber}
@@ -2427,7 +2420,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                   </div>
 
                   <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
-                    💡 <strong>পুরস্কার দাবি করার নিয়ম:</strong> ড্র অনুষ্ঠানের তারিখ থেকে ২ (দুই) বছরের মধ্যে বাংলাদেশ ব্যাংকের যেকোনো অফিস বা যেকোনো বাণিজ্যিক ব্যাংকের শাখায় মূল প্রাইজবন্ড, জাতীয় পরিচয়পত্র (NID) এবং নির্দিষ্ট আবেদন ফরম পূরণ করে জমা দিতে হবে। আয়কর আইনানুযায়ী প্রাইজবন্ড পুরস্কারের ওপর ২০% উৎসে কর কর্তন করা হয়।
+                    💡 <strong>পুরস্কার দাবি করার নিয়ম:</strong> ড্র অনুষ্ঠানের তারিখ থেকে ২ (দুই) বছরের মধ্যে বাংলাদেশ ব্যাংকের যেকোনো অফিস বা যেকোনো বাণিজ্যিক ব্যাংকের শাখায় মূল প্রাইজবন্ড, জাতীয় পরিচয়পত্র (NID) এবং নির্দিষ্ট আবেদন ফরম পূরণ করে জমা দিতে হবে। আয়কর আইনানুযায়ী প্রাইজবন্ড পুরস্কারের ওপর উৎসে কর কর্তন করা হয় (১২৪তম ড্র থেকে ২৫%, তার আগে ২০%)।
                   </div>
                 </div>
               );
@@ -2468,7 +2461,7 @@ ${gdApplicantName || "[আপনার নাম]"}
               <div className="lg:col-span-1 bg-white dark:bg-zinc-900 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-5">
                 <div>
                   <span className="text-xs font-black uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950 px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-800">
-                    বিইআরসি (BERC) অফিশিয়াল ট্যারিফ
+                    {ELECTRICITY_TARIFF_LABEL_BN} (আবাসিক LT-A)
                   </span>
                   <h3 className="text-base font-black text-zinc-900 dark:text-white mt-2">
                     মাসিক বিদ্যুৎ খরচ (ইউনিট)
@@ -2890,7 +2883,7 @@ ${gdApplicantName || "[আপনার নাম]"}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 pb-5">
               <div>
                 <span className="rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 px-3 py-1 text-xs font-black">
-                  জাতীয় রাজস্ব বোর্ড (NBR) কর নির্ধারণ ও স্ল্যাব ২০২৬
+                  জাতীয় রাজস্ব বোর্ড (NBR) কর স্ল্যাব — অর্থবছর ২০২৬-২৭
                 </span>
                 <h3 className="text-xl font-black text-zinc-900 dark:text-white mt-2">
                   অনলাইন আয়কর হিসাব ও করমুক্ত আয়সীমা
@@ -2933,7 +2926,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                     className="h-4 w-4 rounded-md border-zinc-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
                   />
                   <label htmlFor="femaleOrSenior" className="text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer">
-                    আমি মহিলা করদাতা অথবা ৬৫ বছর বা তার বেশি বয়সী জ্যেষ্ঠ নাগরিক (করমুক্ত সীমা ৪,০০,০০০ টাকা)
+                    আমি মহিলা করদাতা অথবা ৬৫ বছর বা তার বেশি বয়সী জ্যেষ্ঠ নাগরিক (করমুক্ত সীমা ৪,২৫,০০০ টাকা)
                   </label>
                 </div>
               </div>

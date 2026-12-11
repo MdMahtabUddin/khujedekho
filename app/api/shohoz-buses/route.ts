@@ -1,4 +1,6 @@
-// app/api/shohoz-buses/route.ts
+// app/api/shohoz-buses/route.ts - Collected (static) Shohoz route list.
+// This is NOT a live feed: data was collected on 2026-11-17 (see
+// SHOHOZ_STATS.lastUpdated from lib/shohozScrapedData.json).
 import { NextResponse } from "next/server";
 import {
   SHOHOZ_ROUTES,
@@ -20,7 +22,9 @@ export async function GET(request: Request) {
       const schedules = getShohozSchedulesByOperator(operator);
       return NextResponse.json({
         success: true,
-        source: "shohoz.com/bus-tickets",
+        source: "সংগৃহীত তালিকা (সর্বশেষ যাচাই: ১৭ নভেম্বর ২০২৬)",
+        isLive: false,
+        dataAsOf: SHOHOZ_STATS.lastUpdated,
         operator,
         totalFound: schedules.length,
         schedules,
@@ -31,7 +35,9 @@ export async function GET(request: Request) {
       const filteredRoutes = searchShohozRoutes(from || undefined, to || undefined);
       return NextResponse.json({
         success: true,
-        source: "shohoz.com/bus-tickets",
+        source: "সংগৃহীত তালিকা (সর্বশেষ যাচাই: ১৭ নভেম্বর ২০২৬)",
+        isLive: false,
+        dataAsOf: SHOHOZ_STATS.lastUpdated,
         from: from || null,
         to: to || null,
         totalRoutes: filteredRoutes.length,
@@ -42,7 +48,9 @@ export async function GET(request: Request) {
     // Default: return stats, operators, and route overview
     return NextResponse.json({
       success: true,
-      source: "shohoz.com/bus-tickets",
+      source: "সংগৃহীত তালিকা (সর্বশেষ যাচাই: ১৭ নভেম্বর ২০২৬)",
+        isLive: false,
+        dataAsOf: SHOHOZ_STATS.lastUpdated,
       stats: SHOHOZ_STATS,
       operatorsCount: SHOHOZ_OPERATORS.length,
       operators: SHOHOZ_OPERATORS,
@@ -61,7 +69,7 @@ export async function GET(request: Request) {
     });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error.message || "Failed to retrieve Shohoz bus telemetry" },
+      { success: false, error: error.message || "Failed to retrieve collected Shohoz bus list" },
       { status: 500 }
     );
   }

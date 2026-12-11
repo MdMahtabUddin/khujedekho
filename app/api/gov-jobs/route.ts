@@ -24,6 +24,9 @@ export interface LiveNoticeBoardItem {
 }
 
 export interface EnrichedJobCircular extends GovtJobCircular {
+  // These circulars come from the static curated list, not a live scrape.
+  isLiveScraped: false;
+  sourceLabelBn: string;
   daysRemaining: number;
   daysRemainingBn: string;
   isExpired: boolean;
@@ -308,6 +311,8 @@ export async function GET(request: Request) {
 
     return {
       ...job,
+      isLiveScraped: false as const,
+      sourceLabelBn: "সংগৃহীত তালিকা",
       daysRemaining,
       daysRemainingBn,
       isExpired,
@@ -360,9 +365,18 @@ export async function GET(request: Request) {
     success: true,
     lastUpdated: now.toISOString(),
     displayTimeBn: `আজ ${dhakaTimeStr}`,
-    liveFeedSource: "Notice Board (board.akibh.dev) • Teletalk AllJobs & Bangladesh Bank Live Feed",
+    liveFeedSource: "bdgovtnotice.com RSS ও board.akibh.dev থেকে সরাসরি সংগৃহীত",
+    // Live = scraped feed only; curated = static circular list. Keep separate.
     liveFeedCount: liveBoardFeed.length,
     activeLiveFeedCount: liveBoardFeed.filter((n) => !n.isExpired).length,
+    liveVacancies: liveBoardFeed
+      .filter((n) => !n.isExpired)
+      .reduce((sum, n) => sum + (n.vacancies || 0), 0),
+    curatedCount: enriched.filter((j) => !j.isExpired).length,
+    curatedVacancies: enriched
+      .filter((j) => !j.isExpired)
+      .reduce((sum, j) => sum + (j.totalVacancies || 0), 0),
+    countsNoteBn: "লাইভ সংখ্যায় শুধু সরাসরি সংগৃহীত ফিড; সার্কুলার তালিকাটি সংগৃহীত (curated)",
     totalJobsCount: filtered.length,
     activeCount: enriched.filter((j) => !j.isExpired).length,
     urgentCount: enriched.filter((j) => j.isUrgent).length,

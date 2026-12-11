@@ -386,7 +386,7 @@ export default function AddBusinessPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-zinc-600 dark:text-zinc-400">
             <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3.5 space-y-1">
               <div className="font-bold text-zinc-900 dark:text-zinc-100">
-                {lang === "bn" ? "১০০% ফ্রি ও ভেরিফাইড লিস্টিং" : "100% Free & Verified Listing"}
+                {lang === "bn" ? "১০০% ফ্রি লিস্টিং" : "100% Free Listing"}
               </div>
               <p>
                 {lang === "bn"

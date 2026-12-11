@@ -1,4 +1,5 @@
-// app/api/bdtickets-buses/route.ts - Official bdtickets Real-time Bus Telemetry & Routes API
+// app/api/bdtickets-buses/route.ts - Collected (static) intercity bus route list.
+// NOT a live feed and not an official bdtickets API; no fetch timestamp is claimed.
 import { NextResponse } from "next/server";
 import {
   BDTICKETS_ROUTES,
@@ -56,12 +57,15 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         success: true,
-        source: "Bangladesh Intercity Express Highway Registry",
-        telemetry: BDTICKETS_TELEMETRY_STATS,
+        source: "সংগৃহীত তালিকা",
+        isLive: false,
+        // Summary counts only (renamed from "telemetry": nothing is measured live).
+        // lastUpdatedBn is overridden because the lib value claims real-time tracking.
+        summary: { ...BDTICKETS_TELEMETRY_STATS, lastUpdatedBn: "সংগৃহীত তালিকা (লাইভ নয়)" },
+        telemetry: { ...BDTICKETS_TELEMETRY_STATS, lastUpdatedBn: "সংগৃহীত তালিকা (লাইভ নয়)" },
         totalFound: filteredRoutes.length,
         operators: BDTICKETS_OPERATORS,
         routes: filteredRoutes,
-        fetchedAt: new Date().toISOString(),
       },
       {
         headers: {
@@ -74,7 +78,7 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         success: false,
-        error: "Failed to fetch bdtickets bus data",
+        error: "Failed to load collected bus list",
         fallbackRoutes: BDTICKETS_ROUTES.slice(0, 20),
       },
       { status: 500 }

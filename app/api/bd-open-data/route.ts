@@ -103,7 +103,8 @@ async function fetchLiveDghsUpdates(): Promise<{
     }
     return { online: true, eAppointmentOnline: eAppOnline, systems };
   } catch {
-    return { online: true, eAppointmentOnline: eAppOnline, systems: [] };
+    // DGHS page fetch/parse failed — do not claim the portal is online.
+    return { online: false, eAppointmentOnline: eAppOnline, systems: [] };
   }
 }
 

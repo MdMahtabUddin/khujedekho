@@ -1,5 +1,7 @@
-// app/api/bajaar/route.ts - Real-Time Live Kitchen Market & Commodity Exchange API
-// Powered by live scraping & real-time sync with LivePrice.live and DAM/TCB Dhaka Wholesale Marts
+// app/api/bajaar/route.ts - Kitchen market prices collected from liveprice.live.
+// NOTE: upstream per-item prices are often days/weeks old, so `isLive` is only
+// true when the MEDIAN item age is <= 48h; otherwise the data is served as a
+// dated collection with `dataAsOf`/`medianAgeDays` for honest labelling.
 
 import { NextResponse } from "next/server";
 import { getDhakaDayInfo, toBnDigit } from "@/lib/bangladeshDateHelper";
@@ -158,10 +160,10 @@ async function fetchLivePriceData(): Promise<KitchenMarketItem[]> {
         tcbPrice,
         trend,
         trendAmountBn,
-        trendNoteBn: `${it.productNameBn || it.productName}-এর রিয়েল-টাইম বাজারদর (LivePrice.live সংগৃহীত)`,
+        trendNoteBn: `${it.productNameBn || it.productName}-এর দর liveprice.live থেকে সংগৃহীত`,
         imageUrl: it.imageUrl || "",
-        marketSourceBn: "লাইভপ্রাইস (LivePrice.live) ও কারওয়ান বাজার",
-        lastUpdated: it.priceUpdatedAt || new Date().toISOString(),
+        marketSourceBn: "liveprice.live",
+        lastUpdated: it.priceUpdatedAt || "",
       };
     });
 
@@ -203,16 +205,14 @@ export async function GET(request: Request) {
       ? "সন্ধ্যা"
       : "রাত";
 
-  const hourlySessionBn = `লাইভ লাইভপ্রাইস ডাটা • আজ ${periodBn} ${toBnDigit(hour12)}:০০ সেশন`;
-
   let liveItems: KitchenMarketItem[] = [];
-  let isLive = false;
+  let servedFromStaleCache = false;
+  let servedFromStaticFallback = false;
 
   // Check cache first
   const isCacheFresh = cachedPayload && Date.now() - cachedPayload.timestamp < CACHE_TTL_MS;
   if (isCacheFresh && cachedPayload) {
     liveItems = cachedPayload.items;
-    isLive = true;
   } else {
     try {
       liveItems = await fetchLivePriceData();
@@ -221,18 +221,53 @@ export async function GET(request: Request) {
         items: liveItems,
         source: "liveprice.live",
       };
-      isLive = true;
     } catch {
       if (cachedPayload && cachedPayload.items.length > 0) {
+        // Stale cache: explicitly NOT live.
         liveItems = cachedPayload.items;
-        isLive = true;
+        servedFromStaleCache = true;
       } else {
-        // Fallback to extraCivicData
+        // Static fallback list (extraCivicData): not live, no known date.
         liveItems = DAILY_KITCHEN_MARKET;
-        isLive = false;
+        servedFromStaticFallback = true;
       }
     }
   }
+
+  // Honest freshness from per-item upstream update dates. Items without a
+  // parseable date do not count toward freshness.
+  const itemTimes = liveItems
+    .map((i) => Date.parse(i.lastUpdated))
+    .filter((t) => !isNaN(t))
+    .sort((a, b) => a - b);
+  const medianTime = itemTimes.length
+    ? itemTimes[Math.floor(itemTimes.length / 2)]
+    : null;
+  const newestTime = itemTimes.length ? itemTimes[itemTimes.length - 1] : null;
+  const medianAgeDays =
+    medianTime !== null
+      ? Math.round(((now.getTime() - medianTime) / 86400000) * 10) / 10
+      : null;
+  const dataAsOf = newestTime !== null ? new Date(newestTime).toISOString() : null;
+  const isLive =
+    !servedFromStaleCache &&
+    !servedFromStaticFallback &&
+    medianAgeDays !== null &&
+    medianAgeDays <= 2; // median item age <= 48h
+
+  const dataAsOfBn = dataAsOf
+    ? new Date(dataAsOf).toLocaleDateString("bn-BD", {
+        timeZone: "Asia/Dhaka",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : null;
+  const hourlySessionBn = isLive
+    ? `liveprice.live থেকে সংগৃহীত • আজ ${periodBn} ${toBnDigit(hour12)}:০০ সেশন`
+    : dataAsOfBn
+    ? `সর্বশেষ হালনাগাদ: ${dataAsOfBn} (liveprice.live) • কিছু পণ্যের দাম পুরনো হতে পারে`
+    : "সংগৃহীত তালিকা • কিছু পণ্যের দাম পুরনো হতে পারে";
 
   let items = liveItems.filter((i) => {
     const cat = (i.categoryBn || "").toLowerCase();
@@ -294,12 +329,24 @@ export async function GET(request: Request) {
   return NextResponse.json({
     success: true,
     isLive,
-    source: "https://www.liveprice.live (লাইভপ্রাইস রিয়েল-টাইম কমোডিটি মার্কেট)",
-    lastUpdated: now.toISOString(),
-    displayDateBn: todayInfo.formattedDateBn,
-    displayTimeBn: `আজ ${dhakaTimeStr}`,
+    source: "liveprice.live",
+    sourceLabelBn: "liveprice.live থেকে সংগৃহীত",
+    // `lastUpdated`/`dataAsOf` = newest per-item upstream date, NOT fetch time.
+    lastUpdated: dataAsOf,
+    dataAsOf,
+    dataAsOfBn,
+    medianAgeDays,
+    servedFromStaleCache,
+    servedFromStaticFallback,
+    fetchedAt: now.toISOString(),
+    displayDateBn: dataAsOfBn || todayInfo.formattedDateBn,
+    displayTimeBn: dataAsOfBn ? `সর্বশেষ হালনাগাদ: ${dataAsOfBn}` : `আজ ${dhakaTimeStr}`,
     hourlySessionBn,
-    updateNoticeBn: `${hourlySessionBn} — লাইভপ্রাইস (LivePrice.live), কারওয়ান বাজার ও শ্যামবাজারের দৈনিক লাইভ দর`,
+    updateNoticeBn: isLive
+      ? "liveprice.live থেকে সংগৃহীত সাম্প্রতিক দর • কিছু পণ্যের দাম পুরনো হতে পারে"
+      : dataAsOfBn
+      ? `সর্বশেষ হালনাগাদ: ${dataAsOfBn} (liveprice.live) • কিছু পণ্যের দাম পুরনো হতে পারে`
+      : "সংগৃহীত তালিকা • কিছু পণ্যের দাম পুরনো হতে পারে",
     totalCount: items.length,
     downCount: liveItems.filter((i) => i.trend === "down").length,
     upCount: liveItems.filter((i) => i.trend === "up").length,

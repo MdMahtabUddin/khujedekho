@@ -1,4 +1,4 @@
-﻿// components/AnimatedHero.tsx - Redesigned Modern Animated Hero with Cartoon Storytelling, Category Preset Modes & 100% SEO
+// components/AnimatedHero.tsx - Redesigned Modern Animated Hero with Cartoon Storytelling, Category Preset Modes & 100% SEO
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -583,8 +583,8 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                     icon: ShieldAlert,
                     titleBn: "জরুরি হেল্পলাইন",
                     titleEn: "999 & Helplines",
-                    subBn: "২৬+ টোল-ফ্রি ও হাসপাতাল",
-                    subEn: "26+ Toll-Free & Hospitals",
+                    subBn: "২৬টি জরুরি নম্বর ও হাসপাতাল",
+                    subEn: "26 Emergency Numbers & Hospitals",
                     accent: "text-rose-600 bg-rose-50 border-rose-100 dark:text-rose-300 dark:bg-rose-500/10 dark:border-rose-500/20",
                   },
                   {
@@ -638,11 +638,11 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   <span>
                     {lang === "en"
                       ? stats.total > 0
-                        ? `${stats.total}+ Verified Civic Places`
-                        : "Verified Civic Places"
+                        ? `${stats.total}+ Listed Civic Places`
+                        : "Listed Civic Places"
                       : stats.total > 0
-                        ? `${toBnDigit(stats.total)}+ যাচাইকৃত প্রতিষ্ঠান`
-                        : "যাচাইকৃত প্রতিষ্ঠান"}
+                        ? `${toBnDigit(stats.total)}+ তালিকাভুক্ত প্রতিষ্ঠান`
+                        : "তালিকাভুক্ত প্রতিষ্ঠান"}
                   </span>
                 </span>
                 <Link href="/post-codes" className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 font-semibold transition-colors">

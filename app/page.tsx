@@ -7,6 +7,8 @@ import { useLanguage } from "@/components/LanguageContext";
 import { useUserLocation } from "@/components/LocationContext";
 import { BusinessCard } from "@/components/BusinessCard";
 import { AnimatedHero } from "@/components/AnimatedHero";
+import { TodayGlanceStrip } from "@/components/TodayGlanceStrip";
+import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
 import { MidSponsorBanner } from "@/components/SponsorAdSlots";
 import { DhakaLiveAlertTicker } from "@/components/DhakaLiveAlertTicker";
 import { TodayMarketScheduleSection } from "@/components/TodayMarketScheduleSection";
@@ -1011,6 +1013,11 @@ export default function HomePage() {
 
       {/* Main Page Content Sections with Proper Spacing */}
       <div className="flex flex-col gap-6 mt-4 sm:mt-6">
+        {/* আজ এক নজরে — today at a glance (real data, honest labels) */}
+        <TodayGlanceStrip />
+
+        {/* সম্প্রতি দেখা — only renders if this device viewed businesses */}
+        <RecentlyViewedStrip />
         {/* ========================================================================= */}
         {/* 3. CIVIC SUPER-APP UNIFIED HUB (CLEAN SEGMENTED NAVIGATOR)               */}
         {/* ========================================================================= */}
@@ -1365,7 +1372,7 @@ export default function HomePage() {
                   <span>{lang === "bn" ? "জাতীয় পর্যটন ও দর্শনীয় স্থান ডিরেক্টরি" : "National Tourist Places Directory"}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-[10px] font-black">
-                  <span>✨ ৪৩+ দর্শনীয় স্থান</span>
+                  <span>১০০টি দর্শনীয় স্থান</span>
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[10px] font-bold">
                   <span>🚨 ২৪/৭ ট্যুরিস্ট পুলিশ সাপোর্ট</span>
@@ -1468,8 +1475,8 @@ export default function HomePage() {
                 </p>
                 <p className="text-[11px] text-teal-700 dark:text-teal-300 mt-0.5">
                   {lang === "bn"
-                    ? "সাজেক, কক্সবাজার, সেন্ট মার্টিন, রাতারগুল ও লালবাগসহ ৪৩+ দর্শনীয় স্থানের টিকিট ফি, খোলার সময়সূচি ও রুট নির্দেশিকা।"
-                    : "Check out 43+ tourist spots with ticket fees, visiting hours, best seasons, and GPS navigation."}
+                    ? "সাজেক, কক্সবাজার, সেন্ট মার্টিন, রাতারগুল ও লালবাগসহ ১০০টি দর্শনীয় স্থানের টিকিট ফি, খোলার সময়সূচি ও রুট নির্দেশিকা।"
+                    : "Check out 100 tourist spots with ticket fees, visiting hours, best seasons, and GPS navigation."}
                 </p>
               </div>
             </div>

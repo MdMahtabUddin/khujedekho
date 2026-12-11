@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Sparkles, Compass, Bus, ShoppingCart, Hospital, ShieldCheck, ArrowLeft, Users, HeartHandshake } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -63,7 +63,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
-            <strong className="text-white">KhujeDekho (খুঁজে দেখো)</strong> বাংলাদেশের প্রথম ও সর্ববৃহৎ অল-ইন-ওয়ান লাইভ নাগরিক ট্রানজিট ও ইউটিলিটি প্ল্যাটফর্ম। ঢাকা শহরের যানজট, লোকাল বাসের সঠিক ভাড়া, মেট্রোরেলের শিডিউল, ট্রেনের টিকিট, কারওয়ান বাজারের কাঁচাবাজারের আসল দরদাম এবং জরুরি হাসপাতালের তথ্য নাগরিকের হাতের মুঠোয় সহজে পৌঁছে দেওয়াই আমাদের লক্ষ্য।
+            <strong className="text-white">KhujeDekho (খুঁজে দেখো)</strong> বাংলাদেশের নাগরিক ট্রানজিট ও ইউটিলিটি তথ্যের একটি অল-ইন-ওয়ান প্ল্যাটফর্ম। ঢাকা শহরের যানজট, লোকাল বাসের সঠিক ভাড়া, মেট্রোরেলের শিডিউল, ট্রেনের টিকিট, কারওয়ান বাজারের কাঁচাবাজারের আসল দরদাম এবং জরুরি হাসপাতালের তথ্য নাগরিকের হাতের মুঠোয় সহজে পৌঁছে দেওয়াই আমাদের লক্ষ্য।
           </p>
         </div>
 

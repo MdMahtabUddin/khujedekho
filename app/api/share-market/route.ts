@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { SHARE_MARKET_DATA, getDseMarketStatus } from "@/lib/citizenGovPulseData";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export async function GET() {
   const fallbackStatus = getDseMarketStatus();
@@ -22,7 +22,7 @@ export async function GET() {
 
   try {
     const res = await fetch("https://www.dsebd.org/api/live/snapshot", {
-      next: { revalidate: 3600 },
+      next: { revalidate: 300 },
       signal: AbortSignal.timeout(5000),
       headers: {
         "User-Agent":
@@ -146,7 +146,7 @@ export async function GET() {
     },
     {
       headers: {
-        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=1800",
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=180",
       },
     }
   );

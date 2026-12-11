@@ -1,4 +1,4 @@
-﻿// app/forex/page.tsx - Modern International Standard Live Forex & Remittance Exchange Hub
+// app/forex/page.tsx - Modern International Standard Live Forex & Remittance Exchange Hub
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
@@ -106,7 +106,7 @@ export default function ForexRatesPage() {
   }, [currencies]);
 
   const handleCopyRate = (currency: CurrencyRate) => {
-    const text = `${currency.flagEmoji} ${currency.code} (${currency.nameBn}):\nরেমিট্যান্স (+২.৫% প্রণোদনা): ৳${currency.remittanceIncentiveRateTk}\nখোলাবাজার ক্যাশ: ৳${currency.kerbMarketCashTk}\nব্যাংক ক্রয়: ৳${currency.bankBuyingTk} | ব্যাংক বিক্রয়: ৳${currency.bankSellingTk}\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.xyz/forex`;
+    const text = `${currency.flagEmoji} ${currency.code} (${currency.nameBn}):\nরেমিট্যান্স (+২.৫% প্রণোদনা): ৳${currency.remittanceIncentiveRateTk}\nখোলাবাজার ক্যাশ (আনুমানিক স্প্রেডভিত্তিক হিসাব): ৳${currency.kerbMarketCashTk}\nব্যাংক ক্রয় (আনুমানিক): ৳${currency.bankBuyingTk} | ব্যাংক বিক্রয় (আনুমানিক): ৳${currency.bankSellingTk}\nখুঁজে দেখুন বাংলাদেশ: https://khujedekho.xyz/forex`;
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedCode(currency.code);
@@ -133,7 +133,7 @@ export default function ForexRatesPage() {
               <span className="text-zinc-300 dark:text-zinc-700">|</span>
               <div className="flex items-center gap-1.5 text-xs font-black text-emerald-800 dark:text-emerald-300">
                 <Globe className="h-4 w-4 text-emerald-600 animate-spin-slow" />
-                <span>আন্তর্জাতিক বৈদেশিক মুদ্রা ও রেমিট্যান্স লাইভ হাব</span>
+                <span>আন্তর্জাতিক বৈদেশিক মুদ্রা ও রেমিট্যান্স রেট</span>
               </div>
             </div>
 
@@ -156,7 +156,7 @@ export default function ForexRatesPage() {
                 className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-black transition-all shadow-xs active:scale-95 cursor-pointer disabled:opacity-60"
               >
                 <RefreshCw className={`h-3 w-3 ${isRefreshing ? "animate-spin" : ""}`} />
-                <span>{isRefreshing ? "সিঙ্ক হচ্ছে..." : "লাইভ রিফ্রেশ"}</span>
+                <span>{isRefreshing ? "হালনাগাদ হচ্ছে..." : "রেট হালনাগাদ"}</span>
               </button>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function ForexRatesPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-[11px] font-black text-emerald-200">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span>BANGLADESH BANK LIVE EXCHANGE</span>
+                  <span>EXCHANGE RATES</span>
                 </span>
                 <span className="rounded-full bg-amber-400/20 border border-amber-300/40 px-3 py-1 text-[11px] font-bold text-amber-200">
                   {hourlySessionBn}
@@ -185,17 +185,17 @@ export default function ForexRatesPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-snug">
-                বাংলাদেশ ব্যাংক ও খোলাবাজার বৈদেশিক মুদ্রা ও প্রবাসী রেমিট্যান্স লাইভ রেট
+                বৈদেশিক মুদ্রা ও প্রবাসী রেমিট্যান্স রেট
               </h1>
 
               <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                প্রবাসী আয়ে সরকার কর্তৃক ঘোষিত <strong>+২.৫% নগদ প্রণোদনাযুক্ত</strong> অফিসিয়াল রেমিট্যান্স রেট, বিভিন্ন বাণিজ্যিক ব্যাংকের ক্রয়-বিক্রয় রেট এবং ঢাকার মানি এক্সচেঞ্জ কার্ব মার্কেট (খোলাবাজার)-এর রিয়েল-টাইম ক্যাশ রেট।
+                প্রবাসী আয়ে সরকার কর্তৃক ঘোষিত <strong>+২.৫% নগদ প্রণোদনাযুক্ত</strong> রেমিট্যান্স রেটের হিসাব। ব্যাংক ক্রয়-বিক্রয় ও খোলাবাজার (কার্ব) রেট এখানে <strong>আনুমানিক স্প্রেডভিত্তিক হিসাব</strong> — কোনো ব্যাংক বা মানি এক্সচেঞ্জের প্রকৃত রিয়েল-টাইম রেট নয়; লেনদেনের আগে সংশ্লিষ্ট প্রতিষ্ঠানে যাচাই করুন।
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
                 <div className="flex items-center gap-1.5 text-emerald-200">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  <span>প্রতি ঘণ্টায় লাইভ আপডেট</span>
+                  <span>মিড-রেট থেকে আনুমানিক স্প্রেডভিত্তিক হিসাব</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-emerald-200">
                   <Gift className="h-4 w-4 text-amber-300" />
@@ -255,7 +255,7 @@ export default function ForexRatesPage() {
               </div>
               <div>
                 <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white">
-                  স্মার্ট প্রবাসী রেমিট্যান্স ক্যালকুলেটর (Incentive + Bank vs Kerb)
+                  প্রবাসী রেমিট্যান্স ক্যালকুলেটর (প্রণোদনা + আনুমানিক ব্যাংক/কার্ব হিসাব)
                 </h2>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                   বৈদেশিক মুদ্রার পরিমাণ লিখুন এবং ২.৫% সরকারি প্রণোদনা যুক্ত হলে কত টাকা পাবেন তা নিমেষেই হিসাব করুন।
@@ -365,7 +365,7 @@ export default function ForexRatesPage() {
               {/* Comparison Breakdown Grid */}
               <div className="grid grid-cols-2 gap-3 pt-3 border-t border-emerald-200/60 dark:border-zinc-700 text-xs">
                 <div className="p-3 rounded-2xl bg-white dark:bg-zinc-800 border border-emerald-100 dark:border-zinc-700 space-y-1">
-                  <span className="text-zinc-500 font-bold block text-[11px]">খোলাবাজার ক্যাশ রেট (কার্ব):</span>
+                  <span className="text-zinc-500 font-bold block text-[11px]">খোলাবাজার (কার্ব) — আনুমানিক স্প্রেডভিত্তিক হিসাব:</span>
                   <div className="font-mono font-black text-sm text-zinc-900 dark:text-white">
                     ৳{toBnDigit(convertedCashTk.toLocaleString("en-IN"))}
                   </div>
@@ -375,7 +375,7 @@ export default function ForexRatesPage() {
                 </div>
 
                 <div className="p-3 rounded-2xl bg-white dark:bg-zinc-800 border border-emerald-100 dark:border-zinc-700 space-y-1">
-                  <span className="text-zinc-500 font-bold block text-[11px]">সাধারণ ব্যাংক ক্রয় রেট:</span>
+                  <span className="text-zinc-500 font-bold block text-[11px]">ব্যাংক ক্রয় — আনুমানিক স্প্রেডভিত্তিক হিসাব:</span>
                   <div className="font-mono font-black text-sm text-zinc-900 dark:text-white">
                     ৳{toBnDigit(convertedBankBuyTk.toLocaleString("en-IN"))}
                   </div>
@@ -400,10 +400,10 @@ export default function ForexRatesPage() {
             <div>
               <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white flex items-center gap-2">
                 <Coins className="h-5 w-5 text-emerald-600" />
-                <span>সকল প্রধান বৈদেশিক মুদ্রার লাইভ বিনিময় হার</span>
+                <span>সকল প্রধান বৈদেশিক মুদ্রার বিনিময় হার</span>
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                বাংলাদেশ ব্যাংক ও মানি এক্সচেঞ্জ অ্যাসোসিয়েশন কর্তৃক অনুমোদিত দৈনিক ও ঘণ্টাভিত্তিক হালনাগাদ দর।
+                ব্যাংক ক্রয়-বিক্রয় ও খোলাবাজারের সংখ্যাগুলো মিড-রেট থেকে আনুমানিক স্প্রেডভিত্তিক হিসাব; প্রকৃত রেট ব্যাংক/মানি এক্সচেঞ্জভেদে ভিন্ন হয়।
               </p>
             </div>
 
@@ -496,21 +496,21 @@ export default function ForexRatesPage() {
                   {/* Bank Buying, Selling & Kerb Cash Grid */}
                   <div className="grid grid-cols-3 gap-2 text-center text-xs">
                     <div className="p-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700/70">
-                      <span className="text-[10px] text-zinc-400 block font-bold">খোলাবাজার</span>
+                      <span className="text-[10px] text-zinc-400 block font-bold">খোলাবাজার (আনুমানিক)</span>
                       <span className="font-mono font-black text-zinc-800 dark:text-zinc-200 text-xs">
                         ৳{toBnDigit(currency.kerbMarketCashTk)}
                       </span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700/70">
-                      <span className="text-[10px] text-zinc-400 block font-bold">ব্যাংক ক্রয়</span>
+                      <span className="text-[10px] text-zinc-400 block font-bold">ব্যাংক ক্রয় (আনুমানিক)</span>
                       <span className="font-mono font-bold text-zinc-700 dark:text-zinc-300 text-xs">
                         ৳{toBnDigit(currency.bankBuyingTk)}
                       </span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700/70">
-                      <span className="text-[10px] text-zinc-400 block font-bold">ব্যাংক বিক্রয়</span>
+                      <span className="text-[10px] text-zinc-400 block font-bold">ব্যাংক বিক্রয় (আনুমানিক)</span>
                       <span className="font-mono font-bold text-zinc-700 dark:text-zinc-300 text-xs">
                         ৳{toBnDigit(currency.bankSellingTk)}
                       </span>

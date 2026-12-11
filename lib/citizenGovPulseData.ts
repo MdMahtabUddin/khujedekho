@@ -1319,38 +1319,16 @@ export const VACCINATION_SCHEDULE: VaccinationScheduleItem[] = [
   },
 ];
 
-// 4. INCOME TAX (আয়কর রিটার্ন ২০২৬) & UTILITY BILLS GUIDELINES
+// 4. INCOME TAX (আয়কর, অর্থবছর ২০২৬-২৭) & UTILITY BILLS GUIDELINES
+// FY2026-27 individual slabs: tax-free 375,000 (425,000 women/senior 65+),
+// then 3 lakh @10%, 4 lakh @15%, 5 lakh @20%, 20 lakh @25%, rest @30%.
 export const INCOME_TAX_SLABS: IncomeTaxSlab[] = [
-  {
-    tierBn: "প্রথম ৩,৫০,০০০ টাকা পর্যন্ত (নারী ও ৬৫+ বয়স্কদের ক্ষেত্রে ৪,০০,০০০ টাকা)",
-    taxRatePercent: 0,
-    descriptionBn: "সম্পূর্ণ করমুক্ত আয়সীমা। কোনো কর দেওয়া লাগবে না।",
-  },
-  {
-    tierBn: "পরবর্তী ১,০০,০০০ টাকা পর্যন্ত",
-    taxRatePercent: 5,
-    descriptionBn: "ন্যূনতম করের হার প্রযোজ্য।",
-  },
-  {
-    tierBn: "পরবর্তী ৪,০০,০০০ টাকা পর্যন্ত",
-    taxRatePercent: 10,
-    descriptionBn: "মাঝারি আয়ের সাধারণ কর হার।",
-  },
-  {
-    tierBn: "পরবর্তী ৫,০০,০০০ টাকা পর্যন্ত",
-    taxRatePercent: 15,
-    descriptionBn: "উচ্চ মধ্যবিত্ত করদাতাদের জন্য।",
-  },
-  {
-    tierBn: "পরবর্তী ৫,০০,০০০ টাকা পর্যন্ত",
-    taxRatePercent: 20,
-    descriptionBn: "উচ্চ আয়সীমা কর স্তর।",
-  },
-  {
-    tierBn: "অবশিষ্ট মোট আয়ের ওপর",
-    taxRatePercent: 25,
-    descriptionBn: "সর্বোচ্চ স্ল্যাব কর প্রযোজ্য।",
-  },
+  { tierBn: "প্রথম ৩,৭৫,০০০ টাকা পর্যন্ত (নারী ও ৬৫+ বয়স্কদের ক্ষেত্রে ৪,২৫,০০০ টাকা)", taxRatePercent: 0, descriptionBn: "সম্পূর্ণ করমুক্ত আয়সীমা (অর্থবছর ২০২৬-২৭)। কোনো কর দেওয়া লাগবে না।" },
+  { tierBn: "পরবর্তী ৩,০০,০০০ টাকা পর্যন্ত", taxRatePercent: 10, descriptionBn: "প্রথম করযোগ্য স্তর।" },
+  { tierBn: "পরবর্তী ৪,০০,০০০ টাকা পর্যন্ত", taxRatePercent: 15, descriptionBn: "মাঝারি আয়ের সাধারণ কর হার।" },
+  { tierBn: "পরবর্তী ৫,০০,০০০ টাকা পর্যন্ত", taxRatePercent: 20, descriptionBn: "উচ্চ মধ্যবিত্ত করদাতাদের জন্য।" },
+  { tierBn: "পরবর্তী ২০,০০,০০০ টাকা পর্যন্ত", taxRatePercent: 25, descriptionBn: "উচ্চ আয়সীমা কর স্তর।" },
+  { tierBn: "অবশিষ্ট মোট আয়ের ওপর", taxRatePercent: 30, descriptionBn: "সর্বোচ্চ স্ল্যাব কর প্রযোজ্য।" },
 ];
 
 export const UTILITY_BILL_GUIDELINES: UtilityBillGuideline[] = [
@@ -1608,142 +1586,137 @@ export interface PrizeBondDraw {
   taxDeductionPercent: number; // 20%
 }
 
+// Verified 2026-12-11 against the sources noted per draw (Bangladesh Bank /
+// gazette / reputable press). Coverage: draws 118-125 only. Confirm any win
+// against Bangladesh Bank official results before claiming.
+export const PRIZE_BOND_OFFICIAL_URL = "https://www.bb.org.bd/en/index.php/investfacility/prizebond";
 export const PRIZE_BOND_DRAWS: PrizeBondDraw[] = [
+  // Draw 125 source: Ekhon TV 2 Nov 2026 + JomaKhoros draw/125 + Orthoneeti (citing Bangladesh Bank notice)
   {
-    drawNumber: 117,
-    drawDateBn: "৩১ অক্টোবর ২০২৫",
-    drawDateIso: "2025-10-31",
+    drawNumber: 125,
+    drawDateBn: "১ নভেম্বর ২০২৬",
+    drawDateIso: "2026-11-01",
     heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
-    seriesIncludedBn: "কক থেকে ঞঝ পর্যন্ত ৮২টি সিরিজ",
-    taxDeductionPercent: 20,
+    seriesIncludedBn: "সকল প্রচলিত সিরিজে একই নম্বর প্রযোজ্য",
+    taxDeductionPercent: 25,
     prizes: [
-      {
-        tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)",
-        amountTk: 600000,
-        countPerSeries: 1,
-        numbers: ["0825316"],
-      },
-      {
-        tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)",
-        amountTk: 325000,
-        countPerSeries: 1,
-        numbers: ["0279841"],
-      },
-      {
-        tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)",
-        amountTk: 100000,
-        countPerSeries: 2,
-        numbers: ["0135892", "0946123"],
-      },
-      {
-        tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)",
-        amountTk: 50000,
-        countPerSeries: 2,
-        numbers: ["0384712", "0761945"],
-      },
-      {
-        tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)",
-        amountTk: 10000,
-        countPerSeries: 40,
-        numbers: [
-          "0019284", "0054812", "0083921", "0123984", "0167234",
-          "0209841", "0245192", "0287413", "0321948", "0365129",
-          "0409823", "0448129", "0482914", "0526719", "0569812",
-          "0604128", "0648291", "0681942", "0725419", "0769824",
-          "0803129", "0847192", "0881924", "0925418", "0969821",
-          "0198421", "0239845", "0371948", "0412849", "0559812",
-          "0612948", "0704918", "0751942", "0839124", "0894128",
-          "0934812", "0978124", "0512984", "0349812", "0784192"
-        ],
-      },
+      { tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)", amountTk: 600000, countPerSeries: 1, numbers: ["0923283"] },
+      { tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)", amountTk: 325000, countPerSeries: 1, numbers: ["0842511"] },
+      { tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)", amountTk: 100000, countPerSeries: 2, numbers: ["0873611", "0891956"] },
+      { tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)", amountTk: 50000, countPerSeries: 2, numbers: ["0458658", "0924695"] },
+      { tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)", amountTk: 10000, countPerSeries: 40, numbers: ["0021355", "0034451", "0045313", "0048503", "0091928", "0096121", "0146893", "0160086", "0164159", "0170484", "0232252", "0238570", "0245311", "0271697", "0284421", "0303008", "0348187", "0359787", "0458505", "0540871", "0578088", "0582956", "0597378", "0613602", "0624017", "0635650", "0641192", "0658502", "0660723", "0697177", "0700361", "0720339", "0729400", "0731666", "0768795", "0784435", "0864078", "0866491", "0884623", "0904795"] },
     ],
   },
+  // Draw 124 source: Ekhon TV + The Mirror Bangla + JomaKhoros draw/124 (majority list; minor transcription variants in some copies)
   {
-    drawNumber: 116,
+    drawNumber: 124,
+    drawDateBn: "২ আগস্ট ২০২৬",
+    drawDateIso: "2026-08-02",
+    heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "সকল প্রচলিত সিরিজে একই নম্বর প্রযোজ্য",
+    taxDeductionPercent: 25,
+    prizes: [
+      { tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)", amountTk: 600000, countPerSeries: 1, numbers: ["0786345"] },
+      { tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)", amountTk: 325000, countPerSeries: 1, numbers: ["0911829"] },
+      { tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)", amountTk: 100000, countPerSeries: 2, numbers: ["0486181", "0700725"] },
+      { tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)", amountTk: 50000, countPerSeries: 2, numbers: ["0101571", "0677548"] },
+      { tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)", amountTk: 10000, countPerSeries: 40, numbers: ["0050418", "0115181", "0139380", "0146127", "0152480", "0185648", "0293525", "0307909", "0311203", "0393187", "0454894", "0483646", "0505976", "0534811", "0542962", "0544707", "0559958", "0588156", "0605926", "0654415", "0669021", "0706178", "0740194", "0758869", "0760359", "0775152", "0808651", "0825345", "0842904", "0870417", "0878442", "0891209", "0900788", "0912209", "0924656", "0946563", "0952827", "0967420", "0970749", "0979041"] },
+    ],
+  },
+  // Draw 123 source: UNB '123rd Prize Bond draw held' (full 46 numbers)
+  {
+    drawNumber: 123,
+    drawDateBn: "৩০ এপ্রিল ২০২৬",
+    drawDateIso: "2026-04-30",
+    heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "সকল প্রচলিত সিরিজে একই নম্বর প্রযোজ্য",
+    taxDeductionPercent: 20,
+    prizes: [
+      { tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)", amountTk: 600000, countPerSeries: 1, numbers: ["0001035"] },
+      { tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)", amountTk: 325000, countPerSeries: 1, numbers: ["0047748"] },
+      { tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)", amountTk: 100000, countPerSeries: 2, numbers: ["0538289", "0675382"] },
+      { tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)", amountTk: 50000, countPerSeries: 2, numbers: ["0400451", "0567644"] },
+      { tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)", amountTk: 10000, countPerSeries: 40, numbers: ["0021749", "0217419", "0461472", "0588966", "0749740", "0022181", "0246045", "0462056", "0596346", "0759908", "0056378", "0296402", "0478015", "0600440", "0772773", "0092356", "0311130", "0480567", "0607349", "0813659", "0144567", "0356942", "0512024", "0639367", "0848046", "0155398", "0393277", "0551221", "0642002", "0849614", "0155934", "0413501", "0564760", "0650119", "0922597", "0175792", "0452441", "0573865", "0688773", "0947665"] },
+    ],
+  },
+  // Draw 122 source: JomaKhoros draw/122 full list; top prizes + sampled 5th corroborated by Economix Today
+  {
+    drawNumber: 122,
+    drawDateBn: "১ ফেব্রুয়ারি ২০২৬",
+    drawDateIso: "2026-02-01",
+    heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "সকল প্রচলিত সিরিজে একই নম্বর প্রযোজ্য",
+    taxDeductionPercent: 20,
+    prizes: [
+      { tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)", amountTk: 600000, countPerSeries: 1, numbers: ["0017777"] },
+      { tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)", amountTk: 325000, countPerSeries: 1, numbers: ["0480133"] },
+      { tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)", amountTk: 100000, countPerSeries: 2, numbers: ["0766338", "0939930"] },
+      { tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)", amountTk: 50000, countPerSeries: 2, numbers: ["0100001", "0395408"] },
+      { tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)", amountTk: 10000, countPerSeries: 40, numbers: ["0015937", "0023139", "0041870", "0074687", "0099184", "0111070", "0145204", "0165392", "0175949", "0212030", "0212955", "0268293", "0292641", "0299484", "0312376", "0323782", "0323814", "0373068", "0378449", "0388140", "0401765", "0406277", "0484697", "0559285", "0576214", "0597109", "0678614", "0702242", "0703299", "0720381", "0721308", "0812490", "0839691", "0868078", "0891580", "0931144", "0932472", "0955861", "0990155", "0995273"] },
+    ],
+  },
+  // Draw 121 source: StockMarketBD 2 Nov 2025 full list (cross-checked prizebond-result.com)
+  {
+    drawNumber: 121,
+    drawDateBn: "২ নভেম্বর ২০২৫",
+    drawDateIso: "2025-11-02",
+    heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "সকল প্রচলিত সিরিজে একই নম্বর প্রযোজ্য",
+    taxDeductionPercent: 20,
+    prizes: [
+      { tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)", amountTk: 600000, countPerSeries: 1, numbers: ["0108331"] },
+      { tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)", amountTk: 325000, countPerSeries: 1, numbers: ["0156897"] },
+      { tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)", amountTk: 100000, countPerSeries: 2, numbers: ["0056362", "0453668"] },
+      { tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)", amountTk: 50000, countPerSeries: 2, numbers: ["0912444", "0983572"] },
+      { tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)", amountTk: 10000, countPerSeries: 40, numbers: ["0013386", "0014992", "0028183", "0053226", "0119069", "0168873", "0244074", "0257594", "0265938", "0292941", "0296429", "0327910", "0340407", "0349315", "0355206", "0367529", "0369117", "0417728", "0425683", "0501043", "0515542", "0549521", "0565936", "0602265", "0620259", "0624718", "0674344", "0712740", "0759059", "0769392", "0782728", "0791428", "0799732", "0821677", "0865122", "0903392", "0904352", "0922180", "0936617", "0985952"] },
+    ],
+  },
+  // Draw 120 source: Bangladesh Gazette (dpp.gov.bd gazette PDF 58460_67903, 10 Aug 2025) - official
+  {
+    drawNumber: 120,
     drawDateBn: "৩১ জুলাই ২০২৫",
     drawDateIso: "2025-07-31",
-    heldAtBn: "চট্টগ্রাম বিভাগীয় কমিশনার সম্মেলন কক্ষ",
-    seriesIncludedBn: "কক থেকে ঞঝ পর্যন্ত ৮২টি সিরিজ",
+    heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "সকল প্রচলিত সিরিজে একই নম্বর প্রযোজ্য",
     taxDeductionPercent: 20,
     prizes: [
-      {
-        tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)",
-        amountTk: 600000,
-        countPerSeries: 1,
-        numbers: ["0549218"],
-      },
-      {
-        tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)",
-        amountTk: 325000,
-        countPerSeries: 1,
-        numbers: ["0812945"],
-      },
-      {
-        tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)",
-        amountTk: 100000,
-        countPerSeries: 2,
-        numbers: ["0294812", "0648192"],
-      },
-      {
-        tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)",
-        amountTk: 50000,
-        countPerSeries: 2,
-        numbers: ["0184921", "0953812"],
-      },
-      {
-        tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)",
-        amountTk: 10000,
-        countPerSeries: 40,
-        numbers: [
-          "0023419", "0067812", "0112948", "0154921", "0219842",
-          "0267418", "0312948", "0359812", "0421948", "0467192",
-          "0519824", "0574192", "0621948", "0679812", "0734819",
-          "0781942", "0829418", "0874192", "0912948", "0968124"
-        ],
-      },
+      { tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)", amountTk: 600000, countPerSeries: 1, numbers: ["0544222"] },
+      { tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)", amountTk: 325000, countPerSeries: 1, numbers: ["0241768"] },
+      { tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)", amountTk: 100000, countPerSeries: 2, numbers: ["0553845", "0964052"] },
+      { tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)", amountTk: 50000, countPerSeries: 2, numbers: ["0054382", "0197142"] },
+      { tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)", amountTk: 10000, countPerSeries: 40, numbers: ["0006754", "0193354", "0376423", "0657734", "0751165", "0031296", "0222095", "0403635", "0657994", "0755724", "0053811", "0222465", "0419614", "0665757", "0772580", "0067566", "0254940", "0524935", "0674524", "0824988", "0104334", "0298266", "0541734", "0689419", "0826754", "0111371", "0311885", "0582986", "0702696", "0841503", "0149992", "0323362", "0613704", "0708033", "0848137", "0164606", "0328122", "0629638", "0735102", "0870222"] },
     ],
   },
+  // Draw 119 source: Jugantor (top prizes) + AmarCampus24 full 46-number table
   {
-    drawNumber: 115,
+    drawNumber: 119,
     drawDateBn: "৩০ এপ্রিল ২০২৫",
     drawDateIso: "2025-04-30",
-    heldAtBn: "রাজশাহী বিভাগীয় কমিশনার কার্যালয়",
-    seriesIncludedBn: "কক থেকে ঞঝ পর্যন্ত ৮২টি সিরিজ",
+    heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "সকল প্রচলিত সিরিজে একই নম্বর প্রযোজ্য",
     taxDeductionPercent: 20,
     prizes: [
-      {
-        tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)",
-        amountTk: 600000,
-        countPerSeries: 1,
-        numbers: ["0721948"],
-      },
-      {
-        tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)",
-        amountTk: 325000,
-        countPerSeries: 1,
-        numbers: ["0458192"],
-      },
-      {
-        tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)",
-        amountTk: 100000,
-        countPerSeries: 2,
-        numbers: ["0194821", "0839124"],
-      },
-      {
-        tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)",
-        amountTk: 50000,
-        countPerSeries: 2,
-        numbers: ["0312948", "0694812"],
-      },
-      {
-        tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)",
-        amountTk: 10000,
-        countPerSeries: 40,
-        numbers: [
-          "0034812", "0078192", "0129481", "0184912", "0234819",
-          "0294812", "0348192", "0394812", "0458192", "0512948"
-        ],
-      },
+      { tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)", amountTk: 600000, countPerSeries: 1, numbers: ["0264255"] },
+      { tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)", amountTk: 325000, countPerSeries: 1, numbers: ["0398068"] },
+      { tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)", amountTk: 100000, countPerSeries: 2, numbers: ["0239164", "0442958"] },
+      { tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)", amountTk: 50000, countPerSeries: 2, numbers: ["0158649", "0230224"] },
+      { tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)", amountTk: 10000, countPerSeries: 40, numbers: ["0012206", "0021222", "0048519", "0054216", "0064993", "0069796", "0087559", "0145490", "0239310", "0243330", "0244004", "0281612", "0311139", "0343075", "0357484", "0375730", "0390325", "0404149", "0419883", "0449867", "0473840", "0489933", "0494583", "0497141", "0570285", "0591177", "0595220", "0616879", "0665147", "0726820", "0770782", "0783934", "0793960", "0823850", "0829024", "0865432", "0879266", "0951538", "0963626", "0968653"] },
+    ],
+  },
+  // Draw 118 source: Ittefaq (top prizes) + AmarCampus24 full 46-number table
+  {
+    drawNumber: 118,
+    drawDateBn: "২ ফেব্রুয়ারি ২০২৫",
+    drawDateIso: "2025-02-02",
+    heldAtBn: "ঢাকা বিভাগীয় কমিশনার কার্যালয়",
+    seriesIncludedBn: "সকল প্রচলিত সিরিজে একই নম্বর প্রযোজ্য",
+    taxDeductionPercent: 20,
+    prizes: [
+      { tierNameBn: "১ম পুরস্কার (৬,০০,০০০ ৳)", amountTk: 600000, countPerSeries: 1, numbers: ["0603908"] },
+      { tierNameBn: "২য় পুরস্কার (৩,২৫,০০০ ৳)", amountTk: 325000, countPerSeries: 1, numbers: ["0829320"] },
+      { tierNameBn: "৩য় পুরস্কার (১,০০,০০০ ৳ - ২টি)", amountTk: 100000, countPerSeries: 2, numbers: ["0167719", "0334670"] },
+      { tierNameBn: "৪র্থ পুরস্কার (৫০,০০০ ৳ - ২টি)", amountTk: 50000, countPerSeries: 2, numbers: ["0203607", "0219185"] },
+      { tierNameBn: "৫ম পুরস্কার (১০,০০০ ৳ - ৪০টি)", amountTk: 10000, countPerSeries: 40, numbers: ["0012470", "0017060", "0023212", "0053374", "0067929", "0095286", "0104409", "0205060", "0208639", "0238522", "0243504", "0253201", "0275638", "0336917", "0347003", "0364202", "0384465", "0433293", "0466126", "0516003", "0522279", "0537604", "0576262", "0583547", "0606118", "0606877", "0651552", "0655990", "0663075", "0680041", "0680621", "0693251", "0722348", "0744802", "0747863", "0787489", "0815623", "0860801", "0932887", "0939925"] },
     ],
   },
 ];
@@ -2207,7 +2180,10 @@ export const HSC_2027_ROUTINE_STATUS_BN =
 // 9. SMART CIVIC UTILITY CALCULATORS (ELECTRICITY, LAND AREA, ZAKAT)
 // =========================================================================
 
-// A. Electricity Bill Calculator (BERC Residential LT-A Tariff)
+// A. Electricity Bill Calculator (BERC Residential LT-A Tariff, June 2026)
+// Slabs Tk/unit: lifeline <=50: 4.63; 1-75: 5.26; 76-200: 8.50; 201-300: 9.10;
+// 301-400: 9.62; 401-600: 15.01; 600+: 17.35. Demand 42/kW, VAT 5%.
+export const ELECTRICITY_TARIFF_LABEL_BN = "BERC জুন ২০২৬ ট্যারিফ";
 export interface ElectricityBillBreakdown {
   units: number;
   slabCharges: {
@@ -2235,22 +2211,22 @@ export function calculateElectricityBill(units: number): ElectricityBillBreakdow
   let energyCost = 0;
 
   if (units <= 50) {
-    const cost = units * 4.35;
+    const cost = units * 4.63;
     slabCharges.push({
       slabNameBn: "লাইফলাইন স্ল্যাব (১ - ৫০ ইউনিট)",
       slabUnits: units,
-      ratePerUnit: 4.35,
+      ratePerUnit: 4.63,
       totalSlabTk: Math.round(cost * 100) / 100,
     });
     energyCost = cost;
   } else {
     const slabs = [
-      { max: 75, rate: 4.85, name: "১ম ধাপ (১ - ৭৫ ইউনিট)" },
-      { max: 125, rate: 6.63, name: "২য় ধাপ (৭৬ - ২০০ ইউনিট)" },
-      { max: 100, rate: 6.95, name: "৩য় ধাপ (২০১ - ৩০০ ইউনিট)" },
-      { max: 100, rate: 7.34, name: "৪র্থ ধাপ (৩০১ - ৪০০ ইউনিট)" },
-      { max: 200, rate: 11.51, name: "৫ম ধাপ (৪০১ - ৬০০ ইউনিট)" },
-      { max: Infinity, rate: 13.26, name: "৬ষ্ঠ ধাপ (৬০০+ ইউনিট)" },
+      { max: 75, rate: 5.26, name: "১ম ধাপ (১ - ৭৫ ইউনিট)" },
+      { max: 125, rate: 8.50, name: "২য় ধাপ (৭৬ - ২০০ ইউনিট)" },
+      { max: 100, rate: 9.10, name: "৩য় ধাপ (২০১ - ৩০০ ইউনিট)" },
+      { max: 100, rate: 9.62, name: "৪র্থ ধাপ (৩০১ - ৪০০ ইউনিট)" },
+      { max: 200, rate: 15.01, name: "৫ম ধাপ (৪০১ - ৬০০ ইউনিট)" },
+      { max: Infinity, rate: 17.35, name: "৬ষ্ঠ ধাপ (৬০০+ ইউনিট)" },
     ];
 
     for (const slab of slabs) {

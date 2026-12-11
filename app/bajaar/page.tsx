@@ -47,6 +47,19 @@ interface CartItem {
   quantity: number;
 }
 
+// Per-item update date in Bengali. Static/initial items have no real date
+// (their lastUpdated is a label, not a timestamp) — say so honestly.
+function formatItemDateBn(lastUpdated?: string): string {
+  const t = lastUpdated ? Date.parse(lastUpdated) : NaN;
+  if (isNaN(t)) return "হালনাগাদের তারিখ জানা নেই";
+  return `হালনাগাদ: ${new Date(t).toLocaleDateString("bn-BD", {
+    timeZone: "Asia/Dhaka",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  })}`;
+}
+
 export default function KitchenMarketPage() {
   const { lang } = useLanguage();
   const todayInfo = useMemo(() => getDhakaDayInfo(), []);
@@ -65,13 +78,18 @@ export default function KitchenMarketPage() {
     items: KitchenMarketItem[];
     displayDateBn: string;
     updateNoticeBn: string;
+    isLive: boolean;
+    dataAsOfBn: string | null;
     downCount: number;
     upCount: number;
     tcbCount: number;
   }>({
+    // Initial hardcoded list: a collected reference list, NOT today's live rate.
     items: DAILY_KITCHEN_MARKET,
     displayDateBn: todayInfo.formattedDateBn,
-    updateNoticeBn: "আজকের লাইভ দর — কারওয়ান বাজার ও শ্যামবাজার পাইকারি আড়ত",
+    updateNoticeBn: "সংগৃহীত তালিকা লোড হচ্ছে • কিছু পণ্যের দাম পুরনো হতে পারে",
+    isLive: false,
+    dataAsOfBn: null,
     downCount: DAILY_KITCHEN_MARKET.filter((i) => i.trend === "down").length,
     upCount: DAILY_KITCHEN_MARKET.filter((i) => i.trend === "up").length,
     tcbCount: DAILY_KITCHEN_MARKET.filter((i) => Boolean(i.tcbPrice)).length,
@@ -87,7 +105,11 @@ export default function KitchenMarketPage() {
           setMarketData({
             items: json.items,
             displayDateBn: json.displayDateBn || todayInfo.formattedDateBn,
-            updateNoticeBn: json.updateNoticeBn || "আজকের লাইভ দর — কারওয়ান বাজার ও শ্যামবাজার",
+            updateNoticeBn:
+              json.updateNoticeBn ||
+              "সংগৃহীত তালিকা • কিছু পণ্যের দাম পুরনো হতে পারে",
+            isLive: Boolean(json.isLive),
+            dataAsOfBn: json.dataAsOfBn || null,
             downCount: json.downCount ?? DAILY_KITCHEN_MARKET.filter((i) => i.trend === "down").length,
             upCount: json.upCount ?? DAILY_KITCHEN_MARKET.filter((i) => i.trend === "up").length,
             tcbCount: json.tcbCount ?? DAILY_KITCHEN_MARKET.filter((i) => Boolean(i.tcbPrice)).length,
@@ -294,11 +316,13 @@ export default function KitchenMarketPage() {
           <div className="flex items-center gap-2 shrink-0">
             <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
             <span className="font-black text-white uppercase tracking-wider text-[10px]">
-              লাইভ কমোডিটি ফিড
+              {marketData.isLive ? "সাম্প্রতিক বাজারদর" : "সংগৃহীত বাজারদর"}
             </span>
             <span className="text-emerald-500 hidden sm:inline">•</span>
             <span className="text-emerald-300 font-bold hidden sm:inline">
-              কারওয়ান বাজার ও শ্যামবাজার আড়ত
+              {marketData.dataAsOfBn
+                ? `সর্বশেষ হালনাগাদ: ${marketData.dataAsOfBn} (liveprice.live)`
+                : "উৎস: liveprice.live • কিছু পণ্যের দাম পুরনো হতে পারে"}
             </span>
           </div>
 
@@ -341,7 +365,7 @@ export default function KitchenMarketPage() {
             <div className="flex items-center gap-2">
               <span className="text-xs text-zinc-500 flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5 text-emerald-600" />
-                <span>হালনাগাদ: {marketData.displayDateBn}</span>
+                <span>{marketData.dataAsOfBn ? `সর্বশেষ হালনাগাদ: ${marketData.dataAsOfBn}` : "সংগৃহীত তালিকা"}</span>
               </span>
               <button
                 type="button"
@@ -362,15 +386,18 @@ export default function KitchenMarketPage() {
                   🛒
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-white">
-                  ঢাকার কাঁচাবাজার ও নিত্যপ্রয়োজনীয় পণ্যের লাইভ বাজারদর
+                  ঢাকার কাঁচাবাজার ও নিত্যপ্রয়োজনীয় পণ্যের বাজারদর
                 </h1>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950 border border-emerald-300/80 dark:border-emerald-800 px-3 py-1 text-xs font-black text-emerald-800 dark:text-emerald-300">
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>লাইভ আড়ত ট্রেডিং</span>
+                  <span>{marketData.isLive ? "সাম্প্রতিক দর (liveprice.live)" : "সংগৃহীত দর • তারিখ দেখুন"}</span>
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
-                টিসিবি খোলা ট্রাক সেল এবং কারওয়ান বাজার ও শ্যামবাজারের পাইকারি বনাম খুচরা বাজারদরের শতভাগ যাচাইকৃত লাইভ তথ্য এবং ডিজিটাল বাজারের ফর্দ ও বাজেট ক্যালকুলেটর।
+                liveprice.live থেকে সংগৃহীত পাইকারি ও খুচরা বাজারদর (প্রতিটি পণ্যের হালনাগাদের তারিখসহ — কিছু পণ্যের দাম পুরনো হতে পারে), টিসিবির ভর্তুকি মূল্যের তালিকা এবং ডিজিটাল বাজারের ফর্দ ও বাজেট ক্যালকুলেটর।
+              </p>
+              <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+                {marketData.updateNoticeBn}
               </p>
             </div>
 
@@ -650,7 +677,7 @@ export default function KitchenMarketPage() {
                         <div className="flex items-center gap-1.5 mt-1">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           <span className="text-[9px] font-mono text-emerald-700 dark:text-emerald-400 font-bold">
-                            বাজারদর ভেরিফাইড
+                            {formatItemDateBn(item.lastUpdated)}
                           </span>
                         </div>
                       </div>
@@ -769,6 +796,7 @@ export default function KitchenMarketPage() {
                             <div className="min-w-0">
                               <span className="block truncate">{item.nameBn}</span>
                               <span className="text-[10px] text-zinc-400 block font-normal truncate">{item.nameEn}</span>
+                              <span className="text-[10px] text-emerald-700 dark:text-emerald-400 block font-normal truncate">{formatItemDateBn(item.lastUpdated)}</span>
                             </div>
                           </div>
                         </td>
@@ -839,7 +867,7 @@ export default function KitchenMarketPage() {
                 টিসিবি খোলা ট্রাক সেল স্পট ও সাশ্রয়ী পণ্য প্রাপ্তির তথ্য
               </h3>
               <p className="text-xs text-zinc-500">
-                ঢাকায় ট্রেডিং কর্পোরেশন অব বাংলাদেশ (TCB)-এর নির্ধারিত ৫০টি স্পটে সাশ্রয়ী মূল্যে পণ্য বিক্রি কার্যক্রম
+                ট্রেডিং কর্পোরেশন অব বাংলাদেশ (TCB)-এর ট্রাক সেলের সাধারণ তথ্য — স্পট ও সময় টিসিবির ঘোষণা অনুযায়ী পরিবর্তন হতে পারে, যাওয়ার আগে যাচাই করুন
               </p>
             </div>
           </div>

@@ -55,28 +55,43 @@ function getWeatherDescription(code: number): { textBn: string; textEn: string; 
 }
 
 export async function GET() {
-  let weatherData = {
+  // Fallback carries NO invented reading: null temp, honest source/isLive.
+  // (Previously a hardcoded 28°C "পরিষ্কার আকাশ" was labelled "Open-Meteo Live".)
+  let weatherData: {
+    locationBn: string;
+    locationEn: string;
+    tempC: number | null;
+    tempBn: string;
+    tempEn: string;
+    conditionBn: string;
+    conditionEn: string;
+    icon: string;
+    source: string;
+    isLive: boolean;
+  } = {
     locationBn: "ঢাকা",
     locationEn: "Dhaka",
-    tempC: 28,
-    tempBn: "২৮°C",
-    tempEn: "28°C",
-    conditionBn: "পরিষ্কার আকাশ",
-    conditionEn: "Clear Sky",
+    tempC: null,
+    tempBn: "—",
+    tempEn: "—",
+    conditionBn: "তথ্য পাওয়া যায়নি",
+    conditionEn: "Unavailable",
     icon: "🌤️",
-    source: "Open-Meteo Live",
+    source: "fallback",
+    isLive: false,
   };
 
   let prayerData = {
     locationBn: "ঢাকা",
     locationEn: "Dhaka",
-    nextPrayerNameBn: "মাগরিব",
-    nextPrayerNameEn: "Maghrib",
-    nextPrayerTimeBn: "৫:৩০ PM",
-    nextPrayerTimeEn: "5:30 PM",
-    displaySummaryBn: "পরবর্তী নামাজ: মাগরিব ৫:৩০ PM",
-    displaySummaryEn: "Next Prayer: Maghrib 5:30 PM",
-    source: "Aladhan API (Karachi Method)",
+    nextPrayerNameBn: "—",
+    nextPrayerNameEn: "—",
+    nextPrayerTimeBn: "—",
+    nextPrayerTimeEn: "—",
+    displaySummaryBn: "নামাজের সময়ের তথ্য পাওয়া যায়নি",
+    displaySummaryEn: "Prayer time unavailable",
+    source: "fallback",
+    isLive: false,
   };
 
   // 1. Fetch live Open-Meteo Weather for Dhaka
@@ -103,7 +118,8 @@ export async function GET() {
           conditionBn: condition.textBn,
           conditionEn: condition.textEn,
           icon: condition.icon,
-          source: "Open-Meteo Live",
+          source: "Open-Meteo",
+          isLive: true,
         };
       }
     }
@@ -122,13 +138,13 @@ export async function GET() {
     );
     if (prayerRes.ok) {
       const pJson = await prayerRes.json();
-      const timings = pJson?.data?.timings;
-      if (timings) {
-        const fajr = formatPrayerTime(timings.Fajr || "04:50");
-        const dhuhr = formatPrayerTime(timings.Dhuhr || "11:55");
-        const asr = formatPrayerTime(timings.Asr || "15:45");
-        const maghrib = formatPrayerTime(timings.Maghrib || "17:30");
-        const isha = formatPrayerTime(timings.Isha || "18:45");
+        const timings = pJson?.data?.timings;
+        if (timings?.Fajr && timings?.Dhuhr && timings?.Asr && timings?.Maghrib && timings?.Isha) {
+        const fajr = formatPrayerTime(timings.Fajr);
+        const dhuhr = formatPrayerTime(timings.Dhuhr);
+        const asr = formatPrayerTime(timings.Asr);
+        const maghrib = formatPrayerTime(timings.Maghrib);
+        const isha = formatPrayerTime(timings.Isha);
 
         // Calculate next prayer based on current Dhaka time (UTC+6)
         const now = new Date();
@@ -139,11 +155,11 @@ export async function GET() {
           return h * 60 + m;
         };
 
-        const fM = parseToMins(timings.Fajr || "04:50");
-        const dM = parseToMins(timings.Dhuhr || "11:55");
-        const aM = parseToMins(timings.Asr || "15:45");
-        const mM = parseToMins(timings.Maghrib || "17:30");
-        const iM = parseToMins(timings.Isha || "18:45");
+        const fM = parseToMins(timings.Fajr);
+        const dM = parseToMins(timings.Dhuhr);
+        const aM = parseToMins(timings.Asr);
+        const mM = parseToMins(timings.Maghrib);
+        const iM = parseToMins(timings.Isha);
 
         let nextNameBn = "ফজর";
         let nextNameEn = "Fajr";
@@ -192,6 +208,7 @@ export async function GET() {
           displaySummaryBn: `পরবর্তী নামাজ: ${nextNameBn} ${nextTimeBn}`,
           displaySummaryEn: `Next Prayer: ${nextNameEn} ${nextTimeEn}`,
           source: "Aladhan API (Karachi Method)",
+          isLive: true,
         };
       }
     }

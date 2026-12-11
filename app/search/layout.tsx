@@ -1,4 +1,4 @@
-﻿// app/search/layout.tsx - SEO Layout for Civic Directory Search
+// app/search/layout.tsx - SEO Layout for Civic Directory Search
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -15,6 +15,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://khujedekho.xyz/search",
+  },
+  robots: {
+    index: false,
+    follow: true,
   },
   openGraph: {
     title: "দোকান, হাসপাতাল ও সেবা সার্চ | KhujeDekho",

@@ -1,4 +1,6 @@
-// app/api/weather-aqi/route.ts - Real-Time Bangladesh 8 Divisions Weather & AQI API (Open-Meteo Sensor Live Feed)
+// app/api/weather-aqi/route.ts - Bangladesh 8 divisions weather & AQI (Open-Meteo).
+// On upstream failure values are null with isLive=false — no default
+// temperature/AQI is ever presented as a real reading.
 import { NextResponse } from "next/server";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 
@@ -11,25 +13,27 @@ export interface LiveCityAqiWeather {
   divisionBn: string;
   lat: number;
   lon: number;
-  tempC: number;
+  tempC: number | null;
   tempBn: string;
-  feelsLikeC: number;
+  feelsLikeC: number | null;
   feelsLikeBn: string;
-  humidity: number;
-  windSpeedKm: number;
-  weatherCode: number;
+  humidity: number | null;
+  windSpeedKm: number | null;
+  weatherCode: number | null;
   conditionBn: string;
   conditionIcon: string;
-  aqi: number;
+  aqi: number | null;
   aqiBn: string;
-  pm25: number;
-  pm10: number;
+  pm25: number | null;
+  pm10: number | null;
   aqiStatusBn: string;
   aqiColorClass: string;
   healthAdvisoryBn: string;
   maskRecommended: boolean;
   outdoorSafe: boolean;
   waterloggingRiskBn: string;
+  isLive: boolean;
+  source: string;
 }
 
 const CITIES = [
@@ -136,57 +140,89 @@ function getAqiMeta(aqi: number): {
 }
 
 async function fetchCityData(city: (typeof CITIES)[0]): Promise<LiveCityAqiWeather> {
-  let tempC = 29;
-  let humidity = 62;
-  let windSpeedKm = 11;
-  let weatherCode = 1;
-  let aqi = 85;
-  let pm25 = 18.5;
-  let pm10 = 22.0;
+  // Null until a real upstream value arrives — never seed with defaults.
+  let tempC: number | null = null;
+  let feelsLikeC: number | null = null;
+  let humidity: number | null = null;
+  let windSpeedKm: number | null = null;
+  let weatherCode: number | null = null;
+  let aqi: number | null = null;
+  let pm25: number | null = null;
+  let pm10: number | null = null;
+  let weatherLive = false;
+  let aqiLive = false;
 
-  try {
-    const [wRes, aRes] = await Promise.all([
-      fetch(
-        `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`,
-        { next: { revalidate: 3600 }, signal: AbortSignal.timeout(3500) }
-      ),
-      fetch(
-        `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${city.lat}&longitude=${city.lon}&current=us_aqi,pm2_5,pm10`,
-        { next: { revalidate: 3600 }, signal: AbortSignal.timeout(3500) }
-      ),
-    ]);
+  const [wRes, aRes] = await Promise.allSettled([
+    fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`,
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(3500) }
+    ),
+    fetch(
+      `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${city.lat}&longitude=${city.lon}&current=us_aqi,pm2_5,pm10`,
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(3500) }
+    ),
+  ]);
 
-    if (wRes.ok) {
-      const wJson = await wRes.json();
-      if (wJson?.current?.temperature_2m !== undefined) {
-        tempC = Math.round(wJson.current.temperature_2m);
-        humidity = Math.round(wJson.current.relative_humidity_2m ?? humidity);
-        windSpeedKm = Math.round(wJson.current.wind_speed_10m ?? windSpeedKm);
-        weatherCode = wJson.current.weather_code ?? 1;
+  if (wRes.status === "fulfilled" && wRes.value.ok) {
+    try {
+      const cur = (await wRes.value.json())?.current;
+      if (cur?.temperature_2m !== undefined && cur?.temperature_2m !== null) {
+        tempC = Math.round(cur.temperature_2m);
+        // Real apparent temperature from upstream (was invented as temp+2).
+        feelsLikeC =
+          cur.apparent_temperature !== undefined && cur.apparent_temperature !== null
+            ? Math.round(cur.apparent_temperature)
+            : null;
+        humidity =
+          cur.relative_humidity_2m != null ? Math.round(cur.relative_humidity_2m) : null;
+        windSpeedKm = cur.wind_speed_10m != null ? Math.round(cur.wind_speed_10m) : null;
+        weatherCode = cur.weather_code ?? null;
+        weatherLive = true;
       }
+    } catch (err) {
+      console.warn(`Weather parse warning for ${city.nameEn}:`, err);
     }
-
-    if (aRes.ok) {
-      const aJson = await aRes.json();
-      if (aJson?.current?.us_aqi !== undefined) {
-        aqi = Math.round(aJson.current.us_aqi);
-        pm25 = Number((aJson.current.pm2_5 ?? pm25).toFixed(1));
-        pm10 = Number((aJson.current.pm10 ?? pm10).toFixed(1));
-      }
-    }
-  } catch (err) {
-    console.warn(`Weather/AQI fetch warning for ${city.nameEn}:`, err);
   }
 
-  const cond = getWmoCondition(weatherCode);
-  const aqiMeta = getAqiMeta(aqi);
+  if (aRes.status === "fulfilled" && aRes.value.ok) {
+    try {
+      const cur = (await aRes.value.json())?.current;
+      if (cur?.us_aqi !== undefined && cur?.us_aqi !== null) {
+        aqi = Math.round(cur.us_aqi);
+        pm25 = cur.pm2_5 != null ? Number(Number(cur.pm2_5).toFixed(1)) : null;
+        pm10 = cur.pm10 != null ? Number(Number(cur.pm10).toFixed(1)) : null;
+        aqiLive = true;
+      }
+    } catch (err) {
+      console.warn(`AQI parse warning for ${city.nameEn}:`, err);
+    }
+  }
 
-  // Waterlogging risk based on live rain condition
-  let waterloggingRiskBn = "স্বাভাবিক (কোনো জলাবদ্ধতা নেই)";
-  if (weatherCode >= 80 || weatherCode >= 95) {
-    waterloggingRiskBn = "উচ্চ সতর্কতা (ভারি বৃষ্টিতে নিম্নাঞ্চল প্লাবিত হওয়ার ঝুঁকি)";
-  } else if (weatherCode >= 61) {
-    waterloggingRiskBn = "মাঝারি ঝুঁকি (কতিপয় প্রধান সড়কে ধীরগতি)";
+  const isLive = weatherLive && aqiLive;
+  const cond =
+    weatherCode !== null
+      ? getWmoCondition(weatherCode)
+      : { textBn: "তথ্য পাওয়া যায়নি", icon: "🌤️" };
+  const aqiMeta =
+    aqi !== null
+      ? getAqiMeta(aqi)
+      : {
+          statusBn: "তথ্য পাওয়া যায়নি",
+          colorClass: "bg-zinc-500 text-white border-zinc-600",
+          healthAdvisoryBn: "এই মুহূর্তে বায়ুমানের তথ্য পাওয়া যাচ্ছে না। কিছুক্ষণ পরে আবার দেখুন।",
+          maskRecommended: false,
+          outdoorSafe: false,
+        };
+
+  // Waterlogging risk only from a real rain condition code.
+  let waterloggingRiskBn =
+    weatherCode === null
+      ? "তথ্য পাওয়া যায়নি"
+      : "স্বাভাবিক (কোনো জলাবদ্ধতা নেই)";
+  if (weatherCode !== null && weatherCode >= 80) {
+    waterloggingRiskBn = "উচ্চ সতর্কতা (ভারি বৃষ্টিতে নিম্নাঞ্চল প্লাবিত হওয়ার ঝুঁকি)";
+  } else if (weatherCode !== null && weatherCode >= 61) {
+    waterloggingRiskBn = "মাঝারি ঝুঁকি (কতিপয় প্রধান সড়কে ধীরগতি)";
   }
 
   return {
@@ -197,16 +233,16 @@ async function fetchCityData(city: (typeof CITIES)[0]): Promise<LiveCityAqiWeath
     lat: city.lat,
     lon: city.lon,
     tempC,
-    tempBn: `${toBnDigit(tempC)}°C`,
-    feelsLikeC: tempC + 2,
-    feelsLikeBn: `${toBnDigit(tempC + 2)}°C`,
+    tempBn: tempC !== null ? `${toBnDigit(tempC)}°C` : "—",
+    feelsLikeC,
+    feelsLikeBn: feelsLikeC !== null ? `${toBnDigit(feelsLikeC)}°C` : "—",
     humidity,
     windSpeedKm,
     weatherCode,
     conditionBn: cond.textBn,
     conditionIcon: cond.icon,
     aqi,
-    aqiBn: toBnDigit(aqi),
+    aqiBn: aqi !== null ? toBnDigit(aqi) : "—",
     pm25,
     pm10,
     aqiStatusBn: aqiMeta.statusBn,
@@ -215,6 +251,8 @@ async function fetchCityData(city: (typeof CITIES)[0]): Promise<LiveCityAqiWeath
     maskRecommended: aqiMeta.maskRecommended,
     outdoorSafe: aqiMeta.outdoorSafe,
     waterloggingRiskBn,
+    isLive,
+    source: isLive ? "Open-Meteo" : "fallback",
   };
 }
 
@@ -229,9 +267,11 @@ export async function GET() {
     second: "2-digit",
   });
 
+  const allLive = citiesData.every((c) => c.isLive);
   return NextResponse.json({
     success: true,
-    source: "Open-Meteo Satellites & Environmental AQI Real-time Sensors",
+    isLive: allLive,
+    source: allLive ? "Open-Meteo" : "fallback",
     syncedAt: now.toISOString(),
     displayTimeBn: `আজ ${dhakaTimeStr}`,
     cities: citiesData,

@@ -97,19 +97,19 @@ export function Navbar() {
     weather: {
       locationBn: "ঢাকা",
       locationEn: "Dhaka",
-      tempBn: "২৮°C",
-      tempEn: "28°C",
-      conditionBn: "পরিষ্কার আকাশ",
-      conditionEn: "Clear Sky",
+      tempBn: "—",
+      tempEn: "—",
+      conditionBn: "লোড হচ্ছে…",
+      conditionEn: "Loading…",
       icon: "🌤️",
     },
     prayer: {
       locationBn: "ঢাকা",
       locationEn: "Dhaka",
-      nextPrayerNameBn: "মাগরিব",
-      nextPrayerNameEn: "Maghrib",
-      nextPrayerTimeBn: "৫:৩০ PM",
-      nextPrayerTimeEn: "5:30 PM",
+      nextPrayerNameBn: "নামাজ",
+      nextPrayerNameEn: "Prayer",
+      nextPrayerTimeBn: "লোড হচ্ছে…",
+      nextPrayerTimeEn: "Loading…",
     },
   });
 

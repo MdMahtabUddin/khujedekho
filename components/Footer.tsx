@@ -99,7 +99,7 @@ export function Footer() {
 
         {/* Single Clean Bottom Bar */}
         <div className="py-3.5 border-t border-zinc-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-500">
-          <span>© 2026 KhujeDekho (খুঁজে দেখো) • উন্মুক্ত নাগরিক তথ্য নির্দেশিকা</span>
+          <span>© {new Date().getFullYear()} KhujeDekho (খুঁজে দেখো) • উন্মুক্ত নাগরিক তথ্য নির্দেশিকা</span>
           <div className="flex items-center gap-4 flex-wrap justify-center">
             <Link href="/about" className="hover:text-zinc-200 transition-colors">আমাদের সম্পর্কে</Link>
             <Link href="/contact" className="hover:text-zinc-200 transition-colors">যোগাযোগ</Link>

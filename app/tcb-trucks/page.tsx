@@ -1,4 +1,4 @@
-// app/tcb-trucks/page.tsx - TCB Subsidized Trucks Live GPS Fleet Radar & Brand Price Comparison
+// app/tcb-trucks/page.tsx - TCB truck sale spots & items (schedule-based estimate model) & brand price comparison
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -29,7 +29,6 @@ import {
   Gauge,
   Package,
   Activity,
-  Phone,
   Calculator,
   Scale,
   TrendingDown,
@@ -89,8 +88,8 @@ export default function TcbTrucksPage() {
     setTrucksList(fresh);
     setSyncToastNotice(
       lang === "bn"
-        ? "টিসিবি কেন্দ্রীয় গোডাউন ও ডিলার জিপিএস থেকে সর্বশেষ ট্রাক অবস্থান ও স্টক সিঙ্ক সম্পন্ন!"
-        : "Latest TCB truck fleet GPS positions & live stock levels successfully synced!"
+        ? "স্পটের অবস্থা সময়ভিত্তিক আনুমানিক মডেল অনুযায়ী হালনাগাদ হয়েছে (লাইভ জিপিএস/স্টক নয়)।"
+        : "Spot status refreshed using the time-based estimate model (not live GPS/stock)."
     );
     setTimeout(() => {
       setIsRefreshing(false);
@@ -122,9 +121,7 @@ export default function TcbTrucksPage() {
       spot.locationNameEn.toLowerCase().includes(q) ||
       spot.areaBn.toLowerCase().includes(q) ||
       spot.areaEn.toLowerCase().includes(q) ||
-      spot.landmarkBn.toLowerCase().includes(q) ||
-      spot.truckPlateNumber.toLowerCase().includes(q) ||
-      spot.dealerNameBn.toLowerCase().includes(q);
+      spot.landmarkBn.toLowerCase().includes(q);
 
     return matchesCorp && matchesStatus && matchesQuery;
   });
@@ -214,7 +211,7 @@ export default function TcbTrucksPage() {
               >
                 {isFridayToday
                   ? (lang === "bn" ? "🗓️ আজ শুক্রবার সাপ্তাহিক ছুটি (আগামীকাল সকাল ০৯:৩০ এ শুরু)" : "🗓️ Friday Weekly Off • Resumes Sat 09:30 AM")
-                  : (lang === "bn" ? "টিসিবি ট্রাকসেল লাইভ জিপিএস সক্রিয়" : "TCB Truck Fleet Live GPS Active")}
+                   : (lang === "bn" ? "অবস্থা: সময়ভিত্তিক আনুমানিক মডেল" : "Status: time-based estimate model")}
               </span>
 
               {/* Mode Toggle Pill */}
@@ -225,11 +222,11 @@ export default function TcbTrucksPage() {
                     ? "bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-700"
                     : "bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700"
                 }`}
-                title="সরাসরি লাইভ সময় এবং পিক-আওয়ার ডেমো সিমুলেশন পরিবর্তন করুন"
+                title="বর্তমান সময় ও পিক-আওয়ার আনুমানিক মডেলের মধ্যে পরিবর্তন করুন"
               >
                 {forceActiveShift
-                  ? (lang === "bn" ? "🧪 ডেমো সিমুলেশন সক্রিয় (১১:৩০ AM)" : "🧪 Demo Simulation Active (11:30 AM)")
-                  : (lang === "bn" ? "🟢 লাইভ রিয়েল-টাইম (BST)" : "🟢 Live Real-Time (BST)")}
+                  ? (lang === "bn" ? "আনুমানিক মডেল: পিক-আওয়ার (১১:৩০ AM)" : "Estimate model: peak hour (11:30 AM)")
+                  : (lang === "bn" ? "বর্তমান সময় অনুযায়ী আনুমানিক (BST)" : "Estimate by current time (BST)")}
               </button>
             </div>
           </div>
@@ -241,15 +238,15 @@ export default function TcbTrucksPage() {
               </div>
               <div>
                 <h1 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                  <span>{lang === "bn" ? "টিসিবি ট্রাকসেল স্পট, লাইভ স্টক ও ব্র্যান্ড দরদাম তুলনা" : "TCB Subsidized Trucks Live GPS & Brand Comparison"}</span>
-                  <span className="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">
-                    LIVE
+                  <span>{lang === "bn" ? "টিসিবি ট্রাকসেল স্পট, পণ্য ও ব্র্যান্ড দরদাম তুলনা" : "TCB Truck Sale Spots, Items & Brand Comparison"}</span>
+                  <span className="text-xs bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 px-2 py-0.5 rounded-full font-bold">
+                    {lang === "bn" ? "আনুমানিক মডেল" : "Estimate model"}
                   </span>
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
                   {lang === "bn"
-                    ? "বাণিজ্য মন্ত্রণালয়ের খোলা ট্রাকের রিয়েল-টাইম অবস্থান, লাইভ স্টক এবং তীর, রূপচাঁদা, ফ্রেশ ব্র্যান্ডের সাথে দরদাম তুলনা।"
-                    : "Real-time tracking of subsidized TCB trucks with live inventory and comprehensive market brand price comparison."}
+                    ? "টিসিবি ট্রাকসেলের পরিচিত স্পট ও পণ্যের তালিকা এবং ব্র্যান্ডের সাথে দরদাম তুলনা। স্পটের অবস্থা সময়ভিত্তিক আনুমানিক মডেল — লাইভ জিপিএস, স্টক বা লাইনের তথ্য নয়।"
+                    : "Known TCB truck-sale spots and items with brand price comparison. Spot status is a time-based estimate model — not live GPS, stock or queue data."}
                 </p>
               </div>
             </div>
@@ -265,7 +262,7 @@ export default function TcbTrucksPage() {
                 }`}
               >
                 <Truck className="h-3.5 w-3.5" />
-                <span>{lang === "bn" ? `🚚 লাইভ ট্রাক স্পট (${totalTrucks})` : `🚚 Live Trucks (${totalTrucks})`}</span>
+                <span>{lang === "bn" ? `ট্রাকসেল স্পট (${totalTrucks})` : `Truck-sale spots (${totalTrucks})`}</span>
               </button>
 
               <button
@@ -306,7 +303,7 @@ export default function TcbTrucksPage() {
         )}
 
         {/* ========================================================= */}
-        {/* TAB 1: LIVE TRUCK POINTS & INVENTORY RADAR */}
+        {/* TAB 1: TRUCK SALE SPOTS (ESTIMATE MODEL) */}
         {/* ========================================================= */}
         {activeMainTab === "trucks" && (
           <div className="space-y-6">
@@ -325,8 +322,8 @@ export default function TcbTrucksPage() {
                 </div>
                 <p className="text-xs sm:text-sm text-blue-900/90 dark:text-blue-200 leading-relaxed font-medium">
                   {lang === "bn"
-                    ? "আজ শুক্রবার সাপ্তাহিক সরকারি ছুটি থাকায় বাণিজ্য মন্ত্রণালয়ের টিসিবি ও ওএমএস খোলা ট্রাকের নিয়মিত বিক্রয় কার্যক্রম বন্ধ রয়েছে। আগামীকাল শনিবার সকাল ০৯:৩০ টা থেকে ঢাকা উত্তর, ঢাকা দক্ষিণসহ দেশের সকল ৫০+ টি নির্ধারিত পয়েন্টে ট্রাকসেল ও ফ্যামিলি কার্ডে পণ্য বিতরণ কার্যক্রম যথারীতি শুরু হবে। নিচে আগামীকাল শনিবারের নির্ধারিত স্পট, রুট ও দায়িত্বপ্রাপ্ত ডিলারদের তালিকা প্রদর্শিত হচ্ছে।"
-                    : "Today is Friday (weekly government holiday), so regular TCB subsidized truck sales are closed. Fleet distribution will resume tomorrow Saturday at 09:30 AM across all 50+ designated points in Dhaka and Divisional cities. Designated spots, quotas, and dealer contacts for tomorrow are listed below."}
+                    ? "আজ শুক্রবার সাপ্তাহিক সরকারি ছুটি থাকায় বাণিজ্য মন্ত্রণালয়ের টিসিবি ও ওএমএস খোলা ট্রাকের নিয়মিত বিক্রয় কার্যক্রম বন্ধ রয়েছে। আগামীকাল শনিবার সকাল ০৯:৩০ টা থেকে ঢাকা উত্তর, ঢাকা দক্ষিণসহ নির্ধারিত পয়েন্টগুলোতে ট্রাকসেল ও ফ্যামিলি কার্ডে পণ্য বিতরণ কার্যক্রম যথারীতি শুরু হবে। নিচে পরিচিত স্পট ও পণ্যের তালিকা প্রদর্শিত হচ্ছে।"
+                    : "Today is Friday (weekly government holiday), so regular TCB subsidized truck sales are closed. Fleet distribution will resume tomorrow Saturday at 09:30 AM at designated points in Dhaka and divisional cities. Known spots and items are listed below."}
                 </p>
               </div>
             )}
@@ -338,15 +335,15 @@ export default function TcbTrucksPage() {
                   <Sparkles className="h-4 w-4 text-amber-600 shrink-0" />
                   <span>
                     {lang === "bn"
-                      ? "⚠️ আপনি বর্তমানে পিক-আওয়ার ডেমো সিমুলেশন মোড (সকাল ১১:৩০ টার বিক্রয় দৃশ্য) দেখছেন।"
-                      : "⚠️ You are viewing peak-hour simulated demo mode (11:30 AM active sale scenario)."}
+                      ? "আপনি পিক-আওয়ার আনুমানিক মডেল (সকাল ১১:৩০ টার দৃশ্য) দেখছেন — এটি লাইভ তথ্য নয়।"
+                      : "You are viewing the peak-hour estimate model (11:30 AM scenario) — not live data."}
                   </span>
                 </div>
                 <button
                   onClick={() => setForceActiveShift(false)}
                   className="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 transition-colors shrink-0 cursor-pointer self-start sm:self-auto"
                 >
-                  {lang === "bn" ? "আসল লাইভ সময়ে ফিরুন" : "Switch to Live Real-Time"}
+                  {lang === "bn" ? "বর্তমান সময়ের মডেলে ফিরুন" : "Back to current-time model"}
                 </button>
               </div>
             )}
@@ -357,7 +354,7 @@ export default function TcbTrucksPage() {
                 <div className="flex items-center gap-2">
                   <Activity className="h-5 w-5 text-emerald-600 animate-pulse" />
                   <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
-                    {lang === "bn" ? "আজকের টিসিবি ট্রাকসেল লাইভ বহর সামারি" : "Today's TCB Truck Fleet Live Summary"}
+                    {lang === "bn" ? "আজকের টিসিবি ট্রাকসেল স্পট সামারি (আনুমানিক মডেল)" : "Today's TCB Spot Summary (Estimate Model)"}
                   </h2>
                 </div>
                 <div className="flex items-center gap-2">
@@ -367,10 +364,10 @@ export default function TcbTrucksPage() {
                     className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 px-3 py-1.5 text-xs font-bold hover:bg-emerald-100 transition-all cursor-pointer shadow-2xs"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin text-emerald-600" : ""}`} />
-                    <span>{lang === "bn" ? "জিপিএস রিফ্রেশ" : "Refresh GPS"}</span>
+                    <span>{lang === "bn" ? "হালনাগাদ" : "Refresh"}</span>
                   </button>
                   <span className="text-xs text-zinc-500 font-bold hidden sm:inline">
-                    {lang === "bn" ? "স্বয়ংক্রিয় লাইভ সিঙ্ক সক্রিয়" : "Live telemetry sync active"}
+                    {lang === "bn" ? "সময়ভিত্তিক আনুমানিক মডেল" : "Time-based estimate model"}
                   </span>
                 </div>
               </div>
@@ -419,7 +416,7 @@ export default function TcbTrucksPage() {
                       📦 {lang === "bn" ? "কোটা প্রস্তুতি" : "Quota Status"}
                     </span>
                     <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                      {lang === "bn" ? "১০০% প্রস্তুত" : "100% Ready"}
+                      {lang === "bn" ? "তালিকাভুক্ত" : "Listed"}
                     </strong>
                   </div>
                 </div>
@@ -437,7 +434,7 @@ export default function TcbTrucksPage() {
 
                   <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
                     <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 block mb-1">
-                      🟢 {lang === "bn" ? "বিক্রয় চলছে" : "Selling Now"}
+                      {lang === "bn" ? "বিক্রয়ের সময় (আনুমানিক)" : "Selling hours (est.)"}
                     </span>
                     <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
                       {sellingNowCount} {lang === "bn" ? "টি" : "active"}
@@ -446,28 +443,28 @@ export default function TcbTrucksPage() {
 
                   <div className="rounded-2xl border border-cyan-200/80 bg-cyan-50/60 p-3.5 dark:border-cyan-900/40 dark:bg-cyan-950/20">
                     <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 block mb-1">
-                      🚚 {lang === "bn" ? "ট্রানজিটে আসছে" : "En Route"}
+                      {lang === "bn" ? "শুরুর আগে (আনুমানিক)" : "Before start (est.)"}
                     </span>
                     <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                      {inTransitCount} {lang === "bn" ? "টি" : "trucks"}
+                      {inTransitCount} {lang === "bn" ? "টি" : "spots"}
                     </strong>
                   </div>
 
                   <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-3.5 dark:border-amber-900/40 dark:bg-amber-950/20">
                     <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 block mb-1">
-                      🟡 {lang === "bn" ? "স্টক সীমিত" : "Limited Stock"}
+                      {lang === "bn" ? "শেষের দিকে (আনুমানিক)" : "Late hours (est.)"}
                     </span>
                     <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                      {limitedStockCount} {lang === "bn" ? "টি" : "low stock"}
+                      {limitedStockCount} {lang === "bn" ? "টি" : "spots"}
                     </strong>
                   </div>
 
                   <div className="rounded-2xl border border-rose-200/80 bg-rose-50/60 p-3.5 dark:border-rose-900/40 dark:bg-rose-950/20 col-span-2 sm:col-span-1">
                     <span className="text-[11px] font-bold text-rose-700 dark:text-rose-400 block mb-1">
-                      🔴 {lang === "bn" ? "স্টক শেষ / বন্ধ" : "Stock Depleted"}
+                      {lang === "bn" ? "সময় শেষ (আনুমানিক)" : "Hours over (est.)"}
                     </span>
                     <strong className="text-xl sm:text-2xl font-black font-mono text-zinc-900 dark:text-white">
-                      {stockOutCount} {lang === "bn" ? "টি" : "sold out"}
+                      {stockOutCount} {lang === "bn" ? "টি" : "spots"}
                     </strong>
                   </div>
                 </div>
@@ -479,10 +476,10 @@ export default function TcbTrucksPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full">
-                    {lang === "bn" ? "সরকারি ভর্তুকি প্যাকেজ দর" : "Government Subsidized Rates"}
+                    {lang === "bn" ? "ভর্তুকি প্যাকেজ দর (সর্বশেষ সংগৃহীত)" : "Subsidized rates (latest collected)"}
                   </span>
                   <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100 mt-1">
-                    {lang === "bn" ? "আজকের টিসিবি নির্ধারিত দরদাম ও কোটা" : "Today's TCB Official Price & Quota"}
+                    {lang === "bn" ? "টিসিবি দরদাম ও কোটা (সর্বশেষ সংগৃহীত দর — যাচাই করে নিন)" : "TCB Prices & Quota (latest collected rates — please verify)"}
                   </h2>
                 </div>
 
@@ -531,7 +528,7 @@ export default function TcbTrucksPage() {
                       {lang === "bn" ? "আমার এলাকার নিকটস্থ টিসিবি ট্রাক খুঁজুন" : "Find Nearest TCB Truck in My Area"}
                     </h3>
                     <p className="text-[11px] text-zinc-500">
-                      {lang === "bn" ? "আপনার এলাকা নির্বাচন করুন এবং লাইভ ট্রাক অবস্থান, স্টক ও ডিলার নম্বর দেখুন।" : "Select your area to see nearest truck live GPS spot, remaining inventory and dealer contact."}
+                      {lang === "bn" ? "আপনার এলাকা নির্বাচন করুন এবং পরিচিত স্পট ও পণ্যের তালিকা দেখুন (অবস্থা আনুমানিক মডেল)।" : "Select your area to see the known spot and its items (status is an estimate model)."}
                     </p>
                   </div>
                 </div>
@@ -579,11 +576,10 @@ export default function TcbTrucksPage() {
                       </span>
                       <div>
                         <span className="text-[10px] font-mono text-zinc-400 uppercase block font-bold">
-                          {lang === "bn" ? "নিকটস্থ সক্রিয় ট্রাক" : "Nearest Active Subsidized Truck"}
+                          {lang === "bn" ? "নিকটস্থ পরিচিত স্পট" : "Nearest Known Spot"}
                         </span>
-                        <h4 className="text-base font-black text-zinc-900 dark:text-white font-mono flex items-center gap-2">
-                          <span>🚚 {nearestTruckSpotlight.truckPlateNumber}</span>
-                          <span className="text-xs font-normal text-zinc-400">({nearestTruckSpotlight.truckModel})</span>
+                        <h4 className="text-base font-black text-zinc-900 dark:text-white">
+                          {nearestTruckSpotlight.locationNameBn}
                         </h4>
                       </div>
                     </div>
@@ -607,72 +603,23 @@ export default function TcbTrucksPage() {
                     </div>
 
                     <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3 space-y-0.5">
-                      <span className="text-zinc-400 text-[10px] block font-bold">{lang === "bn" ? "লাইভ অবস্থান ও লাইন" : "Live Spot Status"}</span>
+                      <span className="text-zinc-400 text-[10px] block font-bold">{lang === "bn" ? "অবস্থা (আনুমানিক মডেল)" : "Status (estimate model)"}</span>
                       <strong className="text-zinc-900 dark:text-white block">
-                        {nearestTruckSpotlight.saleStatusBn === "ট্রানজিটে রয়েছে"
-                          ? `🚚 গতি: ${nearestTruckSpotlight.currentTransitSpeedKmH} km/h • ${nearestTruckSpotlight.etaToSpotBn}`
-                          : nearestTruckSpotlight.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
-                          ? (lang === "bn" ? "🗓️ আজ শুক্রবার সাপ্তাহিক ছুটি • আগামীকাল সকাল ০৯:৩০ এ শুরু" : "🗓️ Friday Weekly Off • Resumes Saturday 09:30 AM")
-                          : `👥 লাইনে প্রায় ${nearestTruckSpotlight.queueLengthPeople} জন (অপেক্ষা: ${nearestTruckSpotlight.estimatedWaitMinutes} মি.)`}
+                        {nearestTruckSpotlight.etaToSpotBn}
                       </strong>
                       <span className="text-[11px] text-zinc-500 block">
-                        {nearestTruckSpotlight.depotOriginBn} থেকে পরিচালিত
+                        {lang === "bn" ? "লাইভ স্টক/লাইনের তথ্য এখানে নেই" : "No live stock/queue data here"}
                       </span>
                     </div>
 
-                    <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3 flex flex-col justify-between">
-                      <div>
-                        <span className="text-zinc-400 text-[10px] block font-bold">{lang === "bn" ? "দায়িত্বরত ডিলার" : "Dealer in Charge"}</span>
-                        <strong className="text-zinc-900 dark:text-white text-xs block truncate">
-                          {nearestTruckSpotlight.dealerNameBn}
-                        </strong>
-                      </div>
-                      {nearestTruckSpotlight.dealerPhone && (
-                      <a
-                        href={`tel:${nearestTruckSpotlight.dealerPhone}`}
-                        className="mt-1 inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition-colors shadow-2xs"
-                      >
-                        <Phone className="h-3.5 w-3.5" />
-                        <span>{nearestTruckSpotlight.dealerPhone}</span>
-                      </a>
-                      )}
+                    <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-3 space-y-0.5">
+                      <span className="text-zinc-400 text-[10px] block font-bold">{lang === "bn" ? "সাধারণত যেসব পণ্য থাকে" : "Usual items"}</span>
+                      <strong className="text-zinc-900 dark:text-white text-xs block">
+                        {nearestTruckSpotlight.assignedItems.join(", ")}
+                      </strong>
                     </div>
                   </div>
 
-                  {/* Remaining stock bar */}
-                  <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 text-xs">
-                    <span className="text-[11px] font-bold text-zinc-500 mb-1.5 block">
-                      📦 {nearestTruckSpotlight.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
-                        ? (lang === "bn" ? "আগামীকাল শনিবারের বরাদ্দকৃত কোটা প্রস্তুত:" : "Tomorrow's Allocated Quota Prepared:")
-                        : (lang === "bn" ? "ট্রাকে অবশিষ্ট লাইভ স্টক:" : "Remaining Inventory in Truck:")}
-                    </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
-                      <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-2 border border-emerald-200 dark:border-emerald-900">
-                        <span className="text-zinc-500 text-[10px] block font-bold">🛢️ তেল</span>
-                        <strong className="text-emerald-800 dark:text-emerald-300 font-mono">
-                          {nearestTruckSpotlight.stock.oilLiters} / {nearestTruckSpotlight.stock.oilTotal} লিটার
-                        </strong>
-                      </div>
-                      <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-2 border border-emerald-200 dark:border-emerald-900">
-                        <span className="text-zinc-500 text-[10px] block font-bold">🧂 চিনি</span>
-                        <strong className="text-emerald-800 dark:text-emerald-300 font-mono">
-                          {nearestTruckSpotlight.stock.sugarKg} / {nearestTruckSpotlight.stock.sugarTotal} কেজি
-                        </strong>
-                      </div>
-                      <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-2 border border-emerald-200 dark:border-emerald-900">
-                        <span className="text-zinc-500 text-[10px] block font-bold">🥣 ডাল</span>
-                        <strong className="text-emerald-800 dark:text-emerald-300 font-mono">
-                          {nearestTruckSpotlight.stock.lentilKg} / {nearestTruckSpotlight.stock.lentilTotal} কেজি
-                        </strong>
-                      </div>
-                      <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-2 border border-emerald-200 dark:border-emerald-900">
-                        <span className="text-zinc-500 text-[10px] block font-bold">🌾 চাল</span>
-                        <strong className="text-emerald-800 dark:text-emerald-300 font-mono">
-                          {nearestTruckSpotlight.stock.riceKg} / {nearestTruckSpotlight.stock.riceTotal} কেজি
-                        </strong>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               )}
             </div>
@@ -688,7 +635,7 @@ export default function TcbTrucksPage() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={
                       lang === "bn"
-                        ? "স্থান, এলাকা, ল্যান্ডমার্ক বা ডিলারের নাম দিয়ে খুঁজুন..."
+                        ? "স্থান, এলাকা বা ল্যান্ডমার্ক দিয়ে খুঁজুন..."
                         : "Search location, area, landmark or dealer name..."
                     }
                     className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-2.5 pl-9 pr-4 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500 shadow-xs"
@@ -728,7 +675,7 @@ export default function TcbTrucksPage() {
                     }`}
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-current animate-ping" />
-                    <span>{lang === "bn" ? `🟢 বিক্রয় চলছে (${sellingNowCount})` : `🟢 Selling (${sellingNowCount})`}</span>
+                    <span>{lang === "bn" ? `বিক্রয়ের সময়, আনুমানিক (${sellingNowCount})` : `Selling hours, est. (${sellingNowCount})`}</span>
                   </button>
                   <button
                     onClick={() => setStatusFilter("TRANSIT")}
@@ -738,7 +685,7 @@ export default function TcbTrucksPage() {
                         : "bg-cyan-50 text-cyan-800 dark:bg-cyan-950/40 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-800"
                     }`}
                   >
-                    <span>{lang === "bn" ? `🚚 ট্রানজিটে (${inTransitCount})` : `🚚 En Route (${inTransitCount})`}</span>
+                    <span>{lang === "bn" ? `শুরুর আগে, আনুমানিক (${inTransitCount})` : `Before start, est. (${inTransitCount})`}</span>
                   </button>
                   <button
                     onClick={() => setStatusFilter("LIMITED")}
@@ -748,7 +695,7 @@ export default function TcbTrucksPage() {
                         : "bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-300 dark:border-amber-800"
                     }`}
                   >
-                    <span>{lang === "bn" ? `🟡 স্টক সীমিত (${limitedStockCount})` : `🟡 Low Stock (${limitedStockCount})`}</span>
+                    <span>{lang === "bn" ? `শেষের দিকে, আনুমানিক (${limitedStockCount})` : `Late hours, est. (${limitedStockCount})`}</span>
                   </button>
                   <button
                     onClick={() => setStatusFilter("OUT")}
@@ -758,7 +705,7 @@ export default function TcbTrucksPage() {
                         : "bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-300 dark:border-rose-800"
                     }`}
                   >
-                    <span>{lang === "bn" ? `🔴 স্টক শেষ (${stockOutCount})` : `🔴 Sold Out (${stockOutCount})`}</span>
+                    <span>{lang === "bn" ? `সময় শেষ, আনুমানিক (${stockOutCount})` : `Hours over, est. (${stockOutCount})`}</span>
                   </button>
                 </div>
               </div>
@@ -789,7 +736,7 @@ export default function TcbTrucksPage() {
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                   <Truck className="h-5 w-5 text-emerald-600" />
-                  <span>{lang === "bn" ? "আজকের সক্রিয় ট্রাকের বিক্রয় স্থান ও লাইভ স্টক" : "Active Truck Points & Live Stock Meters"}</span>
+                  <span>{lang === "bn" ? "ট্রাকসেলের পরিচিত বিক্রয় স্পট ও পণ্য (অবস্থা আনুমানিক মডেল)" : "Known Truck-Sale Spots & Items (Status: Estimate Model)"}</span>
                 </h2>
                 <span className="text-xs text-zinc-500 font-bold">
                   {lang === "bn" ? `মোট ${filteredSpots.length}টি বিক্রয় স্পট প্রদর্শিত` : `Showing ${filteredSpots.length} spots`}
@@ -803,15 +750,12 @@ export default function TcbTrucksPage() {
                     className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs hover:border-emerald-400 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 transition-all flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-3">
-                      {/* Top Bar: Plate, Location, Status */}
+                      {/* Top Bar: Location, Status */}
                       <div className="flex items-start justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-3">
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="font-mono text-xs font-black text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-zinc-700">
-                              🚚 {spot.truckPlateNumber}
-                            </span>
                             <span className="text-[10px] font-bold text-zinc-400">
-                              {spot.cityCorporationBn}
+                              {spot.cityCorporationBn} • {spot.areaBn}
                             </span>
                           </div>
                           <h3 className="font-black text-base text-zinc-900 dark:text-zinc-100">
@@ -827,122 +771,41 @@ export default function TcbTrucksPage() {
                         </span>
                       </div>
 
-                      {/* Landmark & Queue / Speed */}
+                      {/* Landmark & estimate-model status */}
                       <div className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300">
                         <div className="flex items-start gap-1.5 text-zinc-500">
                           <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
                           <span>{spot.landmarkBn}</span>
                         </div>
 
-                        {/* Transit or Queue Banner */}
                         <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 p-3 border border-zinc-150 dark:border-zinc-800 space-y-1.5">
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span>
-                              {spot.saleStatusBn === "ট্রানজিটে রয়েছে"
-                                ? (lang === "bn" ? "🚚 রুট ট্রানজিট:" : "🚚 Route Transit:")
-                                : spot.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
-                                ? (lang === "bn" ? "🗓️ কার্যক্রম:" : "🗓️ Operations:")
-                                : (lang === "bn" ? "👥 সারিবদ্ধ লাইন:" : "👥 Queue Length:")}
-                            </span>
-                            <strong className="font-mono text-zinc-900 dark:text-white">
-                              {spot.saleStatusBn === "ট্রানজিটে রয়েছে"
-                                ? `${spot.currentTransitSpeedKmH} km/h (${spot.etaToSpotBn})`
-                                : spot.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
-                                ? (lang === "bn" ? "আজ সাপ্তাহিক ছুটি (ডিপো বন্ধ)" : "Weekly Off (Depot Closed)")
-                                : `${spot.queueLengthPeople} জন (অপেক্ষা: ${spot.estimatedWaitMinutes} মি.)`}
-                            </strong>
-                          </div>
-
+                          <p className="text-[11px] text-zinc-600 dark:text-zinc-300">{spot.etaToSpotBn}</p>
                           <div className="flex items-center justify-between text-[10px] text-zinc-400">
                             <span>{lang === "bn" ? "উৎস ডিপো:" : "Depot:"} {spot.depotOriginBn}</span>
                             <span>{lang === "bn" ? "সময়সূচি:" : "Time:"} {spot.arrivedTimeBn}</span>
                           </div>
                         </div>
 
-                        {/* Remaining Stock Meters */}
+                        {/* Usual items */}
                         <div className="space-y-1.5 pt-1">
                           <span className="text-[10px] font-black uppercase text-zinc-400 tracking-wider block">
-                            📦 {spot.saleStatusBn === "সাপ্তাহিক ছুটি (শুক্রবার)"
-                              ? (lang === "bn" ? "আগামীকাল শনিবারের বরাদ্দকৃত কোটা প্রস্তুত:" : "Tomorrow's Allocated Quota Prepared:")
-                              : (lang === "bn" ? "অবশিষ্ট লাইভ স্টক:" : "Remaining Stock:")}
+                            {lang === "bn" ? "সাধারণত যেসব পণ্য থাকে:" : "Usual items:"}
                           </span>
-                          <div className="grid grid-cols-2 gap-2 text-[11px]">
-                            <div className="rounded-xl border border-zinc-150 bg-zinc-50/50 p-2 dark:border-zinc-800 dark:bg-zinc-850">
-                              <div className="flex items-center justify-between text-[10px] text-zinc-400 font-bold mb-1">
-                                <span>🛢️ তেল</span>
-                                <span>{spot.stock.oilLiters}L</span>
-                              </div>
-                              <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
-                                <div
-                                  className="h-full rounded-full bg-emerald-500"
-                                  style={{ width: `${Math.min(100, (spot.stock.oilLiters / spot.stock.oilTotal) * 100)}%` }}
-                                />
-                              </div>
-                            </div>
-
-                            <div className="rounded-xl border border-zinc-150 bg-zinc-50/50 p-2 dark:border-zinc-800 dark:bg-zinc-850">
-                              <div className="flex items-center justify-between text-[10px] text-zinc-400 font-bold mb-1">
-                                <span>🧂 চিনি</span>
-                                <span>{spot.stock.sugarKg}kg</span>
-                              </div>
-                              <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
-                                <div
-                                  className="h-full rounded-full bg-amber-500"
-                                  style={{ width: `${Math.min(100, (spot.stock.sugarKg / spot.stock.sugarTotal) * 100)}%` }}
-                                />
-                              </div>
-                            </div>
-
-                            <div className="rounded-xl border border-zinc-150 bg-zinc-50/50 p-2 dark:border-zinc-800 dark:bg-zinc-850">
-                              <div className="flex items-center justify-between text-[10px] text-zinc-400 font-bold mb-1">
-                                <span>🥣 ডাল</span>
-                                <span>{spot.stock.lentilKg}kg</span>
-                              </div>
-                              <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
-                                <div
-                                  className="h-full rounded-full bg-emerald-500"
-                                  style={{ width: `${Math.min(100, (spot.stock.lentilKg / spot.stock.lentilTotal) * 100)}%` }}
-                                />
-                              </div>
-                            </div>
-
-                            <div className="rounded-xl border border-zinc-150 bg-zinc-50/50 p-2 dark:border-zinc-800 dark:bg-zinc-850">
-                              <div className="flex items-center justify-between text-[10px] text-zinc-400 font-bold mb-1">
-                                <span>🌾 চাল</span>
-                                <span>{spot.stock.riceKg}kg</span>
-                              </div>
-                              <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
-                                <div
-                                  className="h-full rounded-full bg-emerald-500"
-                                  style={{ width: `${Math.min(100, (spot.stock.riceKg / spot.stock.riceTotal) * 100)}%` }}
-                                />
-                              </div>
-                            </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {spot.assignedItems.map((item) => (
+                              <span key={item} className="rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-900 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
+                                {item}
+                              </span>
+                            ))}
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Card Bottom: Dealer Name & Direct Call */}
-                    <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                      <div>
-                        <span className="text-[10px] text-zinc-400 block font-bold">
-                          {lang === "bn" ? "দায়িত্বরত ডিলার:" : "Dealer:"}
-                        </span>
-                        <span className="font-bold text-zinc-800 dark:text-zinc-200 text-xs truncate block max-w-[180px]">
-                          {spot.dealerNameBn}
-                        </span>
-                      </div>
-
-                      {spot.dealerPhone && (
-                      <a
-                        href={`tel:${spot.dealerPhone}`}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-white px-3.5 py-1.5 text-xs font-bold hover:bg-emerald-700 transition-colors shadow-2xs self-start sm:self-auto"
-                      >
-                        <Phone className="h-3.5 w-3.5" />
-                        <span>{spot.dealerPhone}</span>
-                      </a>
-                      )}
+                    <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 text-[11px] text-zinc-500">
+                      {lang === "bn"
+                        ? "অবস্থা সময়ভিত্তিক আনুমানিক মডেল; যাওয়ার আগে স্থানীয়ভাবে যাচাই করুন।"
+                        : "Status is a time-based estimate; verify locally before going."}
                     </div>
                   </div>
                 ))}
@@ -1356,7 +1219,7 @@ export default function TcbTrucksPage() {
                     <span>{lang === "bn" ? "নিকটস্থ ট্রাকের লোকেশন দেখুন" : "Locate Nearest Truck Now"}</span>
                   </button>
                   <p className="text-[11px] text-zinc-400">
-                    * টিসিবি অনুমোদিত ডিলারের ট্রাকে প্রতি কার্যদিবসে সকাল ৯:৩০ থেকে পণ্য দেওয়া হয়।
+                    * সাধারণত প্রতি কার্যদিবসে সকাল ৯:৩০ থেকে ট্রাকসেলে পণ্য দেওয়া হয়। দর সর্বশেষ সংগৃহীত — যাচাই করে নিন।
                   </p>
                 </div>
               </div>
