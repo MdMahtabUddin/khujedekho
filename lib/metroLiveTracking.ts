@@ -54,12 +54,13 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
 
   const bstTimeStr = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 
-  // Operating Rules:
-  // Friday: 15:00 (3 PM = 900 mins) to 21:40 (9:40 PM = 1300 mins)
-  // Saturday - Thursday: 07:10 (430 mins) to 21:40 (1300 mins)
+  // Operating rules (DMTCL timetable, updated 19 Nov 2026; night extension
+  // from 7 Jun 2026): Sun-Thu & Sat first train 06:30 ex-Uttara North /
+  // 07:15 ex-Motijheel, last 21:50 ex-Uttara North / 22:30 ex-Motijheel.
+  // Friday first 15:00 ex-Uttara North / 15:20 ex-Motijheel, same last trains.
   const isFriday = day === 5;
-  const startMins = isFriday ? 15 * 60 : 7 * 60 + 10;
-  const endMins = 21 * 60 + 40;
+  const startMins = isFriday ? 15 * 60 : 6 * 60 + 30;
+  const endMins = 22 * 60 + 30;
 
   const isOpen = totalMins >= startMins && totalMins <= endMins;
 
@@ -67,8 +68,8 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
     return {
       isOpen: false,
       statusMessageBn: isFriday && totalMins < startMins
-        ? "শুক্রবার সকালে মেট্রোরেল চলাচল বন্ধ থাকে। বিকাল ৩:০০ টা থেকে রাত ৯:৪০ পর্যন্ত চলবে।"
-        : "মেট্রোরেল সেবা এই মুহূর্তে বন্ধ রয়েছে। আগামীকাল সকাল ৭:১০ টায় পুনরায় চালু হবে।",
+        ? "শুক্রবার সকালে মেট্রোরেল চলাচল বন্ধ থাকে। বিকাল ৩:০০ টা (উত্তরা উত্তর) / ৩:২০ (মতিঝিল) থেকে চলবে।"
+        : "মেট্রোরেল সেবা এই মুহূর্তে বন্ধ রয়েছে। প্রথম ট্রেন সকাল ৬:৩০ (উত্তরা উত্তর) / ৭:১৫ (মতিঝিল); শুক্রবার বিকাল ৩:০০ থেকে।",
       statusMessageEn: "Metro Rail service is currently closed for the night.",
       currentMode: "CLOSED",
       headwayMinutes: 0,
@@ -76,24 +77,25 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
       activeTrainsCount: 0,
       activeTrains: [],
       operatingHoursNoticeBn: isFriday
-        ? "শুক্রবার বিশেষ সময়সূচি: বিকাল ৩:০০ টা – রাত ৯:৪০ টা"
-        : "নিয়মিত সময়সূচি (শনি-বৃহস্পতি): সকাল ৭:১০ টা – রাত ৯:৪০ টা",
+        ? "শুক্রবার: প্রথম ট্রেন বিকাল ৩:০০ (উত্তরা উত্তর) / ৩:২০ (মতিঝিল), শেষ ট্রেন রাত ৯:৫০ / ১০:৩০"
+        : "শনি–বৃহস্পতি: প্রথম ট্রেন সকাল ৬:৩০ (উত্তরা উত্তর) / ৭:১৫ (মতিঝিল), শেষ ট্রেন রাত ৯:৫০ / ১০:৩০",
     };
   }
 
-  // Determine Peak vs Off-peak
-  // Peak: 08:00 - 11:00 (480-660), 16:00 - 20:00 (960-1200) -> 8 mins headway
-  // Off-peak: 11:00 - 16:00 -> 10 mins headway
-  // Early morning / late night: 12 mins headway
+  // Headway estimate from the DMTCL timetable (19 Nov 2026): ~5 min in
+  // weekday peaks, 6-8 min midday/evening, up to 20 min early/late and on
+  // Fri/Sat shoulders. Direction-specific in reality; this is an estimate.
   let currentMode: "PEAK" | "OFF_PEAK" | "NIGHT" = "OFF_PEAK";
-  let headwayMinutes = 10;
-
-  if ((totalMins >= 480 && totalMins <= 660) || (totalMins >= 960 && totalMins <= 1200)) {
+  let headwayMinutes = 8;
+  const isWeekday = day !== 5 && day !== 6;
+  if (isWeekday && ((totalMins >= 491 && totalMins <= 600) || (totalMins >= 991 && totalMins <= 1145))) {
     currentMode = "PEAK";
-    headwayMinutes = 8;
-  } else if (totalMins < 480 || totalMins > 1200) {
+    headwayMinutes = 5;
+  } else if (totalMins < 450 || totalMins > 1260) {
     currentMode = "NIGHT";
-    headwayMinutes = 12;
+    headwayMinutes = 15;
+  } else if (!isWeekday) {
+    headwayMinutes = 10;
   }
 
   // Schedule-based ESTIMATE of train positions along the 16 stations (there
@@ -105,7 +107,8 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
   const activeInterval = headwayMinutes * 2; // mins cycle
 
   // Southbound (উত্তরা উত্তর -> মতিঝিল, DOWN)
-  for (let i = 0; i < 4; i++) {
+  const perDirection = Math.max(2, Math.round(38 / headwayMinutes));
+  for (let i = 0; i < perDirection; i++) {
     const offset = (totalMins + i * headwayMinutes * 2) % 32;
     const stationIndex = Math.min(15, Math.floor((offset / 32) * 16));
     const nextIndex = Math.min(15, stationIndex + 1);
@@ -126,7 +129,7 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
   }
 
   // Northbound (মতিঝিল -> উত্তরা উত্তর, UP)
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < perDirection; i++) {
     const offset = (totalMins + 7 + i * headwayMinutes * 2) % 32;
     const stationIndex = Math.max(0, 15 - Math.floor((offset / 32) * 16));
     const nextIndex = Math.max(0, stationIndex - 1);
@@ -150,8 +153,8 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
     isOpen: true,
     statusMessageBn:
       currentMode === "PEAK"
-        ? "🟢 পিক আওয়ার চলছে — প্রতি ৮ মিনিট পর পর ট্রেন চলাচল করছে।"
-        : "🟢 নিয়মিত সেবা চালু আছে — প্রতি ১০-১২ মিনিট পর পর ট্রেন চলাচল করছে।",
+        ? "পিক আওয়ার চলছে — শিডিউল অনুযায়ী প্রায় প্রতি ৫ মিনিট পর পর ট্রেন।"
+        : "নিয়মিত সেবা চালু আছে — শিডিউল অনুযায়ী আনুমানিক হেডওয়ে নিচে দেওয়া আছে।",
     statusMessageEn: `Metro is operating smoothly in ${currentMode} mode with ${headwayMinutes} min headway.`,
     currentMode,
     headwayMinutes,
@@ -159,8 +162,8 @@ export function getMetroSystemStatus(bstDate: Date = getBstDate()): MetroSystemL
     activeTrainsCount: activeTrains.length,
     activeTrains,
     operatingHoursNoticeBn: isFriday
-      ? "শুক্রবার বিশেষ সময়সূচি: বিকাল ৩:০০ টা – রাত ৯:৪০ টা"
-      : "নিয়মিত সময়সূচি (শনি-বৃহস্পতি): সকাল ৭:১০ টা – রাত ৯:৪০ টা",
+      ? "শুক্রবার: প্রথম ট্রেন বিকাল ৩:০০ (উত্তরা উত্তর) / ৩:২০ (মতিঝিল), শেষ ট্রেন রাত ৯:৫০ / ১০:৩০"
+      : "শনি–বৃহস্পতি: প্রথম ট্রেন সকাল ৬:৩০ (উত্তরা উত্তর) / ৭:১৫ (মতিঝিল), শেষ ট্রেন রাত ৯:৫০ / ১০:৩০",
   };
 }
 

@@ -1,4 +1,4 @@
-// lib/launchLiveTracking.ts - Real-Time Dynamic Riverine Launch Tracking Engine for Bangladesh Waterways
+// lib/launchLiveTracking.ts - Schedule-based estimates only; launches run on rotation, no live feed exists. Last verified: 2026-12-11. - Real-Time Dynamic Riverine Launch Tracking Engine for Bangladesh Waterways
 export interface LaunchLiveStop {
   stopNameBn: string;
   stopNameEn: string;
@@ -292,7 +292,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     departurePointEn: "Sadarghat Chandpur Pontoon",
     destinationBn: "চাঁদপুর মাদ্রাসা ঘাট",
     destinationEn: "Chandpur Madrasa Ghat",
-    baseDepartureHour: 10.5, // 10:30 AM
+    baseDepartureHour: 7.33, // 10:30 AM
     durationHours: 3.25,
     passengerCapacity: 750,
     contactNumber: "",
@@ -323,7 +323,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     departurePointEn: "Sadarghat Chandpur Pontoon",
     destinationBn: "চাঁদপুর মাদ্রাসা ঘাট",
     destinationEn: "Chandpur Madrasa Ghat",
-    baseDepartureHour: 14.0, // 2:00 PM
+    baseDepartureHour: 13.5, // 2:00 PM
     durationHours: 3.25,
     passengerCapacity: 700,
     contactNumber: "",
@@ -373,36 +373,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
   },
 
   // 11. BIWTC MV Madhumati - National Luxury River Cruiser
-  {
-    id: "biwtc-madhumati",
-    vesselNameBn: "বিআইডব্লিউটিসি এমভি মধুমতী",
-    vesselNameEn: "BIWTC MV Madhumati",
-    routeBn: "ঢাকা ⇋ চাঁদপুর ⇋ বরিশাল ⇋ মোড়েলগঞ্জ",
-    routeEn: "Dhaka ⇋ Chandpur ⇋ Barishal ⇋ Morelganj",
-    departurePointBn: "সদরঘাট বিআইডব্লিউটিসি ঘাট",
-    departurePointEn: "Sadarghat BIWTC Terminal",
-    destinationBn: "মোড়েলগঞ্জ / বরিশাল ঘাট",
-    destinationEn: "Barishal / Morelganj Port",
-    baseDepartureHour: 19.0, // 7:00 PM
-    durationHours: 14.0,
-    passengerCapacity: 850,
-    contactNumber: "02-9559779, 16111",
-    onlineBookingUrl: "https://biwtc.gov.bd",
-    serviceCategory: "biwtc_steamer" as const,
-    cabins: [
-      { typeBn: "প্রথম শ্রেণি ভিআইপি কেবিন", typeEn: "1st Class VIP Cabin", fareBn: "৪,৫০০ ৳", fareEn: "৳ 4,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "দ্বিতীয় শ্রেণি কেবিন", typeEn: "2nd Class Cabin", fareBn: "২,০০০ ৳", fareEn: "৳ 2,000", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "ডেক সাধারণ টিকিট", typeEn: "General Deck Ticket", fareBn: "৩২০ ৳", fareEn: "৳ 320", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
-    ],
-    routeStops: [
-      { nameBn: "সদরঘাট (ঢাকা)", nameEn: "Sadarghat (Dhaka)", km: 0 },
-      { nameBn: "চাঁদপুর ঘাট", nameEn: "Chandpur Ghat", km: 68 },
-      { nameBn: "বরিশাল নদীবন্দর", nameEn: "Barishal River Port", km: 175 },
-      { nameBn: "ঝালকাঠি", nameEn: "Jhalakathi", km: 210 },
-      { nameBn: "পিরোজপুর হুলারহাট", nameEn: "Hularhat (Pirojpur)", km: 255 },
-      { nameBn: "মোড়েলগঞ্জ ঘাট", nameEn: "Morelganj Ghat", km: 310 },
-    ]
-  },
+
 
   // 12. MV Parabat 9 - Barishal
   {
@@ -1163,7 +1134,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     departurePointEn: "Sadarghat Chandpur Pontoon",
     destinationBn: "চাঁদপুর মাদ্রাসা ঘাট",
     destinationEn: "Chandpur Madrasa Ghat",
-    baseDepartureHour: 14.5, // 2:30 PM
+    baseDepartureHour: 8.5, // 2:30 PM
     durationHours: 3.25,
     passengerCapacity: 750,
     contactNumber: "",
@@ -1192,7 +1163,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
     departurePointEn: "Sadarghat Chandpur Pontoon",
     destinationBn: "চাঁদপুর মাদ্রাসা ঘাট",
     destinationEn: "Chandpur Madrasa Ghat",
-    baseDepartureHour: 9.5, // 9:30 AM
+    baseDepartureHour: 15.5, // 9:30 AM
     durationHours: 3.25,
     passengerCapacity: 720,
     contactNumber: "",
@@ -1364,36 +1335,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
   },
 
   // 43. PS Mahsud - BIWTC Heritage Rocket Steamer
-  {
-    id: "ps-mahsud-steamer",
-    vesselNameBn: "পিএস মাহসুদ (বিআইডব্লিউটিসি ঐতিহ্যবাহী রকেট স্টিমার)",
-    vesselNameEn: "PS Mahsud (BIWTC Heritage Rocket Steamer)",
-    routeBn: "ঢাকা ⇋ চাঁদপুর ⇋ বরিশাল ⇋ হুলারহাট ⇋ মোরেলগঞ্জ",
-    routeEn: "Dhaka ⇋ Chandpur ⇋ Barishal ⇋ Hularhat ⇋ Morelganj",
-    departurePointBn: "সদরঘাট বিআইডব্লিউটিসি টার্মিনাল",
-    departurePointEn: "Sadarghat BIWTC Terminal",
-    destinationBn: "মোরেলগঞ্জ ঘাট (বাগেরহাট)",
-    destinationEn: "Morelganj Ghat (Bagerhat)",
-    baseDepartureHour: 18.0, // 6:00 PM
-    durationHours: 15.0,
-    passengerCapacity: 750,
-    contactNumber: "02-9559779, 16111",
-    onlineBookingUrl: "https://biwtc.gov.bd",
-    serviceCategory: "biwtc_steamer" as const,
-    cabins: [
-      { typeBn: "প্রথম শ্রেণি এসি কেবিন", typeEn: "1st Class AC Cabin", fareBn: "৪,৫০০ ৳", fareEn: "৳ 4,500", availabilityBn: "সীমিত আসন" as const, availabilityEn: "Limited Seats" as const, colorClass: "text-amber-600" },
-      { typeBn: "দ্বিতীয় শ্রেণি কেবিন", typeEn: "2nd Class Cabin", fareBn: "২,২০০ ৳", fareEn: "৳ 2,200", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "ডেক সাধারণ টিকিট", typeEn: "General Deck Ticket", fareBn: "৩৫০ ৳", fareEn: "৳ 350", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
-    ],
-    routeStops: [
-      { nameBn: "সদরঘাট (ঢাকা)", nameEn: "Sadarghat (Dhaka)", km: 0 },
-      { nameBn: "চাঁদপুর", nameEn: "Chandpur", km: 68 },
-      { nameBn: "বরিশাল নদীবন্দর", nameEn: "Barishal River Port", km: 175 },
-      { nameBn: "ঝালকাঠি", nameEn: "Jhalakathi", km: 210 },
-      { nameBn: "পিরোজপুর হুলারহাট", nameEn: "Hularhat", km: 255 },
-      { nameBn: "মোরেলগঞ্জ ঘাট", nameEn: "Morelganj Ghat", km: 310 },
-    ]
-  },
+
 
   // 44. Karnafuly Express - Saint Martin Island Sea Cruise
   {
@@ -1428,119 +1370,16 @@ export const BANGLADESH_LAUNCH_DATABASE = [
   },
 
   // 45. MV Bay Cruise 1 - Teknaf to Saint Martin
-  {
-    id: "mv-bay-cruise",
-    vesselNameBn: "এমভি বে ক্রুজ-১ (টেকনাফ-সেন্টমার্টিন হাই-স্পিড)",
-    vesselNameEn: "MV Bay Cruise 1 (Teknaf-Saint Martin High-Speed)",
-    routeBn: "টেকনাফ (দমদমিয়া ঘাট) ⇋ সেন্টমার্টিন দ্বীপ",
-    routeEn: "Teknaf (Damdamia Ghat) ⇋ Saint Martin Island",
-    departurePointBn: "টেকনাফ দমদমিয়া জেটিঘাট",
-    departurePointEn: "Teknaf Damdamia Jetty",
-    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
-    destinationEn: "Saint Martin Island Jetty",
-    baseDepartureHour: 9.5, // 9:30 AM
-    durationHours: 2.25,
-    passengerCapacity: 350,
-    contactNumber: "01817-211720, 01819-011222",
-    onlineBookingUrl: "https://shohoz.com/launch-tickets",
-    serviceCategory: "tourist_cruise" as const,
-    cabins: [
-      { typeBn: "প্রিমিয়াম আপার ডেক এসি", typeEn: "Premium Upper Deck AC", fareBn: "২,২০০ ৳", fareEn: "৳ 2,200", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "মেইন ডেক এসি চেয়ার", typeEn: "Main Deck AC Chair", fareBn: "১,৮০০ ৳", fareEn: "৳ 1,800", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-    ],
-    routeStops: [
-      { nameBn: "টেকনাফ দমদমিয়া জেটিঘাট", nameEn: "Teknaf Damdamia Jetty", km: 0 },
-      { nameBn: "নাফ নদী মোহনা", nameEn: "Naf River Estuary", km: 12 },
-      { nameBn: "বঙ্গোপসাগর কোস্টাল চ্যানেল", nameEn: "Bay of Bengal Channel", km: 22 },
-      { nameBn: "সেন্টমার্টিন দ্বীপ জেটি", nameEn: "Saint Martin Island Jetty", km: 34 },
-    ]
-  },
+
 
   // 46. MV Baro Aulia - Saint Martin Cruise Liner
-  {
-    id: "mv-baro-aulia",
-    vesselNameBn: "এমভি বারো আউলিয়া (সেন্টমার্টিন মেগা ক্রুজ)",
-    vesselNameEn: "MV Baro Aulia (Saint Martin Mega Cruise)",
-    routeBn: "টেকনাফ (দমদমিয়া) ⇋ সেন্টমার্টিন দ্বীপ",
-    routeEn: "Teknaf (Damdamia) ⇋ Saint Martin Island",
-    departurePointBn: "টেকনাফ দমদমিয়া জেটি",
-    departurePointEn: "Teknaf Damdamia Jetty",
-    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
-    destinationEn: "Saint Martin Island Jetty",
-    baseDepartureHour: 9.75, // 9:45 AM
-    durationHours: 2.5,
-    passengerCapacity: 850,
-    contactNumber: "01819-011222",
-    onlineBookingUrl: "https://shohoz.com/launch-tickets",
-    serviceCategory: "tourist_cruise" as const,
-    cabins: [
-      { typeBn: "ভিআইপি লাউঞ্জ সিট", typeEn: "VIP Lounge Seat", fareBn: "২,৫০০ ৳", fareEn: "৳ 2,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "বিজনেস্ ক্লাস এসি চেয়ার", typeEn: "Business Class AC Chair", fareBn: "১,৯৫০ ৳", fareEn: "৳ 1,950", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "ইকোনমি ক্লাস চেয়ার", typeEn: "Economy Class Chair", fareBn: "১,৬৫০ ৳", fareEn: "৳ 1,650", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
-    ],
-    routeStops: [
-      { nameBn: "টেকনাফ দমদমিয়া জেটি", nameEn: "Teknaf Damdamia Jetty", km: 0 },
-      { nameBn: "নাফ নদী সীমান্ত চ্যানেল", nameEn: "Naf Border Channel", km: 14 },
-      { nameBn: "সেন্টমার্টিন দ্বীপ উত্তর জেটি", nameEn: "Saint Martin North Jetty", km: 34 },
-    ]
-  },
+
 
   // 47. Keari Sindbad - Saint Martin Luxury Sea Liner
-  {
-    id: "keari-sindbad",
-    vesselNameBn: "কেয়ারী সিন্দাবাদ ও ক্রুজ ডাইন (সেন্টমার্টিন লাক্সারি)",
-    vesselNameEn: "Keari Sindbad & Cruise Dine (Saint Martin Luxury)",
-    routeBn: "টেকনাফ কেয়ারী ঘাট ⇋ সেন্টমার্টিন দ্বীপ",
-    routeEn: "Teknaf Keari Ghat ⇋ Saint Martin Island",
-    departurePointBn: "টেকনাফ কেয়ারী ঘাট",
-    departurePointEn: "Teknaf Keari Ghat",
-    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
-    destinationEn: "Saint Martin Island Jetty",
-    baseDepartureHour: 9.25, // 9:15 AM
-    durationHours: 2.5,
-    passengerCapacity: 450,
-    contactNumber: "01817-142491, 01817-210424",
-    onlineBookingUrl: "https://kearitours.com",
-    serviceCategory: "tourist_cruise" as const,
-    cabins: [
-      { typeBn: "লাক্সারি লাউঞ্জ সিট", typeEn: "Luxury Lounge Seat", fareBn: "২,২০০ ৳", fareEn: "৳ 2,200", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "এসি চেয়ার", typeEn: "AC Chair", fareBn: "১,৮০০ ৳", fareEn: "৳ 1,800", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "নন-এসি ডেক চেয়ার", typeEn: "Non-AC Deck Chair", fareBn: "১,৫০০ ৳", fareEn: "৳ 1,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
-    ],
-    routeStops: [
-      { nameBn: "টেকনাফ কেয়ারী ঘাট", nameEn: "Teknaf Keari Ghat", km: 0 },
-      { nameBn: "নাফ মোহনা", nameEn: "Naf Estuary", km: 12 },
-      { nameBn: "সেন্টমার্টিন জেটিঘাট", nameEn: "Saint Martin Jetty", km: 34 },
-    ]
-  },
+
 
   // 48. Green Line Water Bus - Saint Martin High-Speed Catamaran
-  {
-    id: "green-line-saint-martin",
-    vesselNameBn: "গ্রিন লাইন ওয়াটার বাস (সেন্টমার্টিন হাই-স্পিড ক্যাটামারান)",
-    vesselNameEn: "Green Line Water Bus (Saint Martin High-Speed Catamaran)",
-    routeBn: "টেকনাফ জেটিঘাট ⇋ সেন্টমার্টিন দ্বীপ",
-    routeEn: "Teknaf Jetty ⇋ Saint Martin Island",
-    departurePointBn: "টেকনাফ গ্রিন লাইন জেটিঘাট",
-    departurePointEn: "Teknaf Green Line Jetty",
-    destinationBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট",
-    destinationEn: "Saint Martin Island Jetty",
-    baseDepartureHour: 9.5, // 9:30 AM
-    durationHours: 2.0,
-    passengerCapacity: 280,
-    contactNumber: "",
-    onlineBookingUrl: "https://greenlinebd.com",
-    serviceCategory: "tourist_cruise" as const,
-    cabins: [
-      { typeBn: "রয়েল বিজনেস ক্লাস এসি", typeEn: "Royal Business Class AC", fareBn: "২,৪০০ ৳", fareEn: "৳ 2,400", availabilityBn: "সীমিত আসন" as const, availabilityEn: "Limited Seats" as const, colorClass: "text-amber-600" },
-      { typeBn: "এক্সিকিউটিভ এসি চেয়ার", typeEn: "Executive AC Chair", fareBn: "১,৯৫০ ৳", fareEn: "৳ 1,950", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-    ],
-    routeStops: [
-      { nameBn: "টেকনাফ জেটিঘাট", nameEn: "Teknaf Jetty", km: 0 },
-      { nameBn: "নাফ চ্যানেল ও বঙ্গোপসাগর সংযোগ", nameEn: "Naf & Sea Junction", km: 15 },
-      { nameBn: "সেন্টমার্টিন দ্বীপ জেটিঘাট", nameEn: "Saint Martin Jetty", km: 34 },
-    ]
-  },
+
 
   // 49. ML Bawali - Sundarban Eco Safari Cruise
   {
@@ -1732,37 +1571,7 @@ export const BANGLADESH_LAUNCH_DATABASE = [
   },
 
   // 55. MV Modhumoti - BIWTC Heritage Cruise Steamer
-  {
-    id: "mv-modhumoti-biwtc",
-    vesselNameBn: "এমভি মধুমতী (বিআইডব্লিউটিসি ক্রুজ স্টিমার)",
-    vesselNameEn: "MV Modhumoti (BIWTC Cruise Steamer)",
-    routeBn: "ঢাকা (সদরঘাট) ⇋ চাঁদপুর ⇋ বরিশাল ⇋ মোরেলগঞ্জ ⇋ মোংলা (সুন্দরবন গেটওয়ে)",
-    routeEn: "Dhaka (Sadarghat) ⇋ Chandpur ⇋ Barishal ⇋ Morelganj ⇋ Mongla (Sundarban)",
-    departurePointBn: "সদরঘাট বিআইডব্লিউটিসি ঘাট",
-    departurePointEn: "Sadarghat BIWTC Terminal",
-    destinationBn: "মোংলা বন্দর ঘাট (সুন্দরবন গেটওয়ে)",
-    destinationEn: "Mongla Port Ghat (Sundarban Gateway)",
-    baseDepartureHour: 18.5, // 6:30 PM
-    durationHours: 16.0,
-    passengerCapacity: 800,
-    contactNumber: "02-9559779, 16111",
-    onlineBookingUrl: "https://biwtc.gov.bd",
-    serviceCategory: "biwtc_steamer" as const,
-    cabins: [
-      { typeBn: "ভিআইপি সুইট (প্রেসিডেন্সিয়াল)", typeEn: "VIP Presidential Suite", fareBn: "৮,০০০ ৳", fareEn: "৳ 8,000", availabilityBn: "সীমিত আসন" as const, availabilityEn: "Limited Seats" as const, colorClass: "text-amber-600" },
-      { typeBn: "প্রথম শ্রেণি এসি ডাবল", typeEn: "1st Class AC Double", fareBn: "৪,৫০০ ৳", fareEn: "৳ 4,500", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "দ্বিতীয় শ্রেণি কেবিন", typeEn: "2nd Class Cabin", fareBn: "২,২০০ ৳", fareEn: "৳ 2,200", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-emerald-600" },
-      { typeBn: "ডেক সাধারণ টিকিট", typeEn: "Deck Ticket", fareBn: "৩৮০ ৳", fareEn: "৳ 380", availabilityBn: "উপলব্ধ" as const, availabilityEn: "Available" as const, colorClass: "text-blue-600" },
-    ],
-    routeStops: [
-      { nameBn: "সদরঘাট (ঢাকা)", nameEn: "Sadarghat (Dhaka)", km: 0 },
-      { nameBn: "চাঁদপুর", nameEn: "Chandpur", km: 68 },
-      { nameBn: "বরিশাল নদীবন্দর", nameEn: "Barishal River Port", km: 175 },
-      { nameBn: "পিরোজপুর হুলারহাট", nameEn: "Pirojpur Hularhat", km: 255 },
-      { nameBn: "মোরেলগঞ্জ ঘাট", nameEn: "Morelganj Ghat", km: 310 },
-      { nameBn: "মোংলা বন্দর ঘাট (সুন্দরবন)", nameEn: "Mongla Port Ghat", km: 350 },
-    ]
-  },
+
 ];
 
 // Calculate dynamic real-time tracking for any launch based on BST & Direction

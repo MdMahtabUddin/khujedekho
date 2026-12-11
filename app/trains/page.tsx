@@ -210,7 +210,7 @@ export default function TrainsSchedulePage() {
               </div>
               <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
                 {lang === "bn"
-                  ? `${toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)}টি আন্তঃনগর ট্রেনের শিডিউলভিত্তিক আনুমানিক অবস্থান, স্টপেজ সময়সূচি ও ভাড়া। আসন প্রাপ্যতা অফিশিয়াল ই-টিকিট পোর্টালে যাচাই করুন।`
+                  ? `${toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)}টি আন্তঃনগর ট্রেনের শিডিউলভিত্তিক আনুমানিক অবস্থান, স্টপেজ সময়সূচি ও ভাড়া। আসন প্রাপ্যতা অফিশিয়াল ই-টিকিট পোর্টালে যাচাই করুন। লাইভ অবস্থানের জন্য SMS করুন: TR <ট্রেন নম্বর> পাঠান 16318 নম্বরে (চার্জ প্রযোজ্য); হেল্পলাইন 131। সর্বশেষ যাচাই: ১১ ডিসেম্বর ২০২৬ (TT-54)।`
                   : `Schedule-based status estimate, route stoppages and fares for ${BANGLADESH_INTERCITY_TRAINS.length} intercity trains. Check seat availability on the official e-ticket portal.`}
               </p>
             </div>
@@ -672,7 +672,7 @@ export default function TrainsSchedulePage() {
                               </span>
                             </div>
                             <span className="text-[11px] text-zinc-500">
-                              {lang === "bn" ? "প্ল্যাটফর্ম" : "Platform"} {station.platform} • {station.distanceKm} km
+                              {station.distanceKm} km • {lang === "bn" ? "প্ল্যাটফর্ম স্টেশনে যাচাই করুন" : "Check platform at station"}
                             </span>
                           </div>
                         </div>
@@ -693,7 +693,7 @@ export default function TrainsSchedulePage() {
                     {lang === "bn" ? "আসন ভেদে ভাড়া" : "Ticket Fares"}
                   </span>
                   <span className="text-[11px] text-zinc-500">
-                    {lang === "bn" ? "ভ্যাট ও চার্জ সহ" : "Incl. VAT"}
+                    {lang === "bn" ? "শিডিউলভিত্তিক; চূড়ান্ত ভাড়া e-ticket-এ যাচাই করুন" : "Schedule-based; verify fare on e-ticket"}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">

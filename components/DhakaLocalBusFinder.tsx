@@ -46,7 +46,7 @@ interface DhakaLocalBusFinderProps {
 }
 
 const CATEGORY_CAPSULES = [
-  { id: "all", label: "🌟 সকল বাস (১২৫+)" },
+  { id: "all", label: "সকল বাস" },
   { id: "ac", label: "❄️ এসি বাস (AC)" },
   { id: "half_pass", label: "🎓 হাফ পাস বহাল" },
   { id: "seating", label: "⚡ সিটিং ও গেটলক" },
@@ -258,7 +258,7 @@ export function DhakaLocalBusFinder({
       `💰 ভাড়া: ${bus.fareMinMaxBn}\n` +
       `🎓 হাফ পাস: ${bus.studentHalfPassBn || "হ্যাঁ (৫০%)"}\n` +
       `🛑 স্টপেজসমূহ: ${bus.stopsBn.slice(0, 10).join(" ➔ ")}...\n` +
-      `বিস্তারিত রুট ও লাইভ ভাড়া দেখুন: https://khujedekho.xyz/buses`
+      `বিস্তারিত রুট ও আনুমানিক ভাড়া দেখুন: https://khujedekho.xyz/buses`
     );
     window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
   };
@@ -462,7 +462,7 @@ export function DhakaLocalBusFinder({
               </span>
               <span className="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
                 <ShieldCheck className="h-3 w-3" />
-                <span>বিআরটিএ অনুমোদিত</span>
+                <span>সংগৃহীত রুট তালিকা</span>
               </span>
             </div>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -510,13 +510,13 @@ export function DhakaLocalBusFinder({
             </div>
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-1">
               <span className="text-zinc-500 font-bold block">প্রতি কিমি ভাড়া</span>
-              <strong className="text-emerald-700 dark:text-emerald-400 text-base font-black">২.৪৫ টাকা / কিমি</strong>
-              <p className="text-[11px] text-zinc-500">ঢাকা নগর পরিবহনে কার্যকর</p>
+              <strong className="text-emerald-700 dark:text-emerald-400 text-base font-black">২.৭০ টাকা / কিমি</strong>
+              <p className="text-[11px] text-zinc-500">ঢাকা/চট্টগ্রাম মহানগরে ২২ সেপ্টেম্বর ২০২৬ থেকে কার্যকর (মিনিবাস ২.৬০)</p>
             </div>
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-1">
               <span className="text-zinc-500 font-bold block">শিক্ষার্থী হাফ পাস</span>
               <strong className="text-amber-700 dark:text-amber-400 text-base font-black">৫০% ছাড় বহাল</strong>
-              <p className="text-[11px] text-zinc-500">আইডি কার্ড প্রদর্শন সাপেক্ষে</p>
+              <p className="text-[11px] text-zinc-500">সকাল ৭টা–রাত ৮টা, কর্মদিবসে, ছবিসহ আইডি কার্ড সাপেক্ষে (সিটি সার্ভিস)</p>
             </div>
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-1">
               <span className="text-zinc-500 font-bold block">অভিযোগ হেল্পলাইন</span>
@@ -910,7 +910,7 @@ export function DhakaLocalBusFinder({
         <div className="flex items-center justify-between">
           <h4 className="text-xs font-black text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
             <Compass className="h-4 w-4 text-sky-400" />
-            <span>বাস নির্দেশিকা, স্টপেজ টাইমলাইন ও লাইভ ভাড়া ক্যালকুলেটর</span>
+            <span>বাস নির্দেশিকা, স্টপেজ ও আনুমানিক ভাড়া ক্যালকুলেটর</span>
           </h4>
           {activeBus && (
             <button
@@ -1059,7 +1059,7 @@ export function DhakaLocalBusFinder({
               <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/50 via-sky-950/50 to-indigo-950/50 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap text-xs">
-                    <span className="font-black text-white">লাইভ স্টপেজ ভাড়া:</span>
+                    <span className="font-black text-white">আনুমানিক স্টপেজ ভাড়া:</span>
                     <strong className="text-emerald-300 font-black">{calcBoardingStop || activeBus.stopsBn[0]}</strong>
                     <span className="text-zinc-500">➔</span>
                     <strong className="text-rose-300 font-black">{calcDroppingStop || activeBus.stopsBn[activeBus.stopsBn.length - 1]}</strong>

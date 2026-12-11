@@ -2,15 +2,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল, লাইভ লোকেশন ও টিকিট প্রাপ্যতা",
+  title: "বাংলাদেশ রেলওয়ে আন্তঃনগর ট্রেন শিডিউল ও ভাড়া",
   description:
-    "বাংলাদেশ রেলওয়ের সকল আন্তঃনগর ও মেইল ট্রেনের রিয়েল-টাইম সময়সূচি, ভাড়ার তালিকা, ট্রেনের লাইভ রানিং স্ট্যাটাস এবং অনলাইন ট্রেনের টিকিট প্রাপ্যতা ও অগ্রিম বুকিং নির্দেশিকা।",
+    "বাংলাদেশ রেলওয়ের আন্তঃনগর ট্রেনের শিডিউলভিত্তিক সময়সূচি ও ভাড়ার তালিকা; লাইভ অবস্থানের জন্য SMS TR <ট্রেন নম্বর> → 16318, টিকিটের জন্য অফিসিয়াল ই-টিকিট পোর্টাল।",
   keywords: [
     "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল",
     "Bangladesh railway train schedule",
     "অনলাইন ট্রেন টিকিট",
     "train ticket online bd",
-    "ট্রেন লাইভ ট্র্যাকিং",
+    "ট্রেন শিডিউল",
     "train live tracking bd",
     "ঢাকা টু কক্সবাজার ট্রেন",
     "cox's bazar express schedule",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     canonical: "https://khujedekho.xyz/trains",
   },
   openGraph: {
-    title: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও লাইভ ট্র্যাকিং | KhujeDekho",
+    title: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও ভাড়া | KhujeDekho",
     description:
-      "সকল আন্তঃনগর ট্রেনের সময়সূচি, টিকিট প্রাপ্যতা, ভাড়ার চার্ট ও লাইভ ট্রেন রানিং স্ট্যাটাস।",
+      "আন্তঃনগর ট্রেনের শিডিউলভিত্তিক সময়সূচি ও ভাড়ার চার্ট; টিকিট অফিসিয়াল ই-টিকিট পোর্টালে।",
     url: "https://khujedekho.xyz/trains",
     type: "website",
     images: [
@@ -39,14 +39,14 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও লাইভ ট্র্যাকিং - KhujeDekho",
+        alt: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও ভাড়া - KhujeDekho",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও টিকিট | KhujeDekho",
-    description: "ট্রেনের সময়সূচি, লাইভ লোকেশন ও টিকিট প্রাপ্যতা জেনে নিন।",
+    description: "ট্রেনের শিডিউলভিত্তিক সময়সূচি ও ভাড়া জেনে নিন।",
     images: ["/opengraph-image"],
   },
 };
@@ -81,7 +81,7 @@ const trainJsonLd = {
         "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
-      "description": "সকল আন্তঃনগর ট্রেনের রিয়েল-টাইম সময়সূচি, ভাড়ার তালিকা ও টিকিট প্রাপ্যতা",
+      "description": "আন্তঃনগর ট্রেনের শিডিউলভিত্তিক সময়সূচি ও ভাড়ার তালিকা",
     },
     {
       "@type": "FAQPage",

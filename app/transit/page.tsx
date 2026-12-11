@@ -84,7 +84,7 @@ export default function TransitPage() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-500 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-500" />
                 </span>
-                মেট্রো • বাস • ট্রেন • লঞ্চ • ফ্লাইট — লাইভ তথ্য
+                মেট্রো • বাস • ট্রেন • লঞ্চ • ফ্লাইট — শিডিউলভিত্তিক তথ্য
               </span>
             </div>
 

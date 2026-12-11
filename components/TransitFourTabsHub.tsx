@@ -42,11 +42,11 @@ export function TransitFourTabsHub() {
     activeCls: string;
     iconCls: string;
   }[] = [
-    { id: "metro", settingKey: "transitTabMetro", labelBn: "মেট্রোরেল", subBn: "MRT Line-6", icon: Train, activeCls: "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 shadow-sm", iconCls: "bg-emerald-600 text-white" },
+    { id: "metro", settingKey: "transitTabMetro", labelBn: "মেট্রোরেল", subBn: "MRT Line-6", icon: Train, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
     { id: "bus", settingKey: "transitTabBus", labelBn: "বাস রুট", subBn: "ঢাকা লোকাল", icon: Bus, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
-    { id: "train", settingKey: "transitTabTrain", labelBn: "আন্তঃনগর ট্রেন", subBn: "বাংলাদেশ রেলওয়ে", icon: Train, activeCls: "border-teal-500 bg-teal-50/90 dark:bg-teal-950/50 text-teal-900 dark:text-teal-200 shadow-sm", iconCls: "bg-teal-600 text-white" },
-    { id: "launch", settingKey: "transitTabLaunch", labelBn: "লঞ্চ শিডিউল", subBn: "সদরঘাট টার্মিনাল", icon: Ship, activeCls: "border-indigo-500 bg-indigo-50/90 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 shadow-sm", iconCls: "bg-indigo-600 text-white" },
-    { id: "plane", settingKey: "transitTabPlane", labelBn: "ফ্লাইট / প্লেন", subBn: "বিমানবন্দর ও FIDS", icon: Plane, activeCls: "border-amber-500 bg-amber-50/90 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 shadow-sm", iconCls: "bg-amber-600 text-white" },
+    { id: "train", settingKey: "transitTabTrain", labelBn: "আন্তঃনগর ট্রেন", subBn: "বাংলাদেশ রেলওয়ে", icon: Train, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+    { id: "launch", settingKey: "transitTabLaunch", labelBn: "লঞ্চ শিডিউল", subBn: "সদরঘাট টার্মিনাল", icon: Ship, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+    { id: "plane", settingKey: "transitTabPlane", labelBn: "ফ্লাইট / প্লেন", subBn: "বিমানবন্দর ও FIDS", icon: Plane, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
   ];
 
   const enabledTransitTabs = transitTabsList.filter((t) => isSectionEnabled(t.settingKey));
@@ -87,7 +87,7 @@ export function TransitFourTabsHub() {
       setBstTimeStr(`${toBnDigit(h12)}:${toBnDigit(mStr)} ${ampm}`);
     };
     syncLiveTransit();
-    const timer = setInterval(syncLiveTransit, 10 * 60 * 1000);
+    const timer = setInterval(syncLiveTransit, 60 * 1000);
     return () => clearInterval(timer);
   }, []);
 
@@ -98,7 +98,7 @@ export function TransitFourTabsHub() {
 
     if (offDayBn && offDayBn !== "নেই (দৈনিক)" && offDayBn.includes(currentDayBn)) {
       return {
-        label: "🔴 আজ সাপ্তাহিক বন্ধ",
+        label: "আজ সাপ্তাহিক বন্ধ",
         cls: "bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-300 dark:border-rose-800",
         diffMins: 9999,
         isOff: true,
@@ -117,7 +117,7 @@ export function TransitFourTabsHub() {
       const hrs = Math.floor(diff / 60);
       const mins = diff % 60;
       return {
-        label: `🕒 আর ${toBnDigit(hrs)} ঘণ্টা ${toBnDigit(mins)} মি. পর ছাড়বে`,
+        label: `শিডিউল অনুযায়ী আর ${toBnDigit(hrs)} ঘণ্টা ${toBnDigit(mins)} মি. পর`,
         cls: "bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-300 dark:border-sky-800",
         diffMins: diff,
         isOff: false,
@@ -125,7 +125,7 @@ export function TransitFourTabsHub() {
     }
     if (diff > 0 && diff <= 60) {
       return {
-        label: `🟡 বোর্ডিং চলছে (${toBnDigit(diff)} মি. বাকি)`,
+        label: `ছাড়তে প্রায় ${toBnDigit(diff)} মি. বাকি (শিডিউল)`,
         cls: "bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-200 border border-amber-400 dark:border-amber-700 animate-pulse font-black",
         diffMins: diff,
         isOff: false,
@@ -134,14 +134,14 @@ export function TransitFourTabsHub() {
     if (diff <= 0 && diff >= -300) {
       const passed = Math.abs(diff);
       return {
-        label: `🟢 যাত্রাপথে সচল (${toBnDigit(passed)} মি. আগে ছেড়েছে)`,
+        label: `শিডিউল অনুযায়ী ${toBnDigit(passed)} মি. আগে ছেড়েছে`,
         cls: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800",
         diffMins: diff,
         isOff: false,
       };
     }
     return {
-      label: "✔️ আজকের ট্রিপ সম্পন্ন",
+      label: "আজকের শিডিউল সম্পন্ন",
       cls: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700",
       diffMins: diff,
       isOff: false,
@@ -266,17 +266,17 @@ export function TransitFourTabsHub() {
                 </span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-                মেট্রোরেল, বাস, ট্রেন, লঞ্চ ও ফ্লাইট লাইভ শিডিউল
+                মেট্রোরেল, বাস, ট্রেন, লঞ্চ ও ফ্লাইট শিডিউল
               </h2>
               <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-                দেশের প্রধান ৫টি গণপরিবহন মাধ্যমের রিয়েল-টাইম সময়সূচি, রুট ও ভাড়া এক জায়গায়
+                দেশের প্রধান ৫টি গণপরিবহন মাধ্যমের সময়সূচি, রুট ও ভাড়া এক জায়গায় — শিডিউলভিত্তিক হিসাব, সর্বশেষ যাচাই: ১১ ডিসেম্বর ২০২৬
               </p>
             </div>
 
             {bstTimeStr && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 self-start">
                 <Radio className="h-3.5 w-3.5 text-emerald-500" />
-                <span>BST {bstTimeStr} • লাইভ</span>
+                <span>ঢাকার সময় {bstTimeStr}</span>
               </span>
             )}
           </div>
@@ -341,7 +341,7 @@ export function TransitFourTabsHub() {
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
                       {metroStatus?.isOpen
                         ? `আনুমানিক সচল: ${toBnDigit(metroStatus.activeTrainsCount)}টি ট্রেন • প্রতি ${toBnDigit(metroStatus.headwayMinutes)} মি. পরপর (শিডিউলভিত্তিক)`
-                        : "নিয়মিত সময়: সকাল ৭:১০ – রাত ৯:৪০ (শুক্রবার ৩:০০ PM)"}
+                        : "প্রথম ট্রেন সকাল ৬:৩০ (উত্তরা) / ৭:১৫ (মতিঝিল), শেষ রাত ৯:৫০ / ১০:৩০ (শুক্রবার বিকাল ৩:০০ থেকে)"}
                     </p>
                   </div>
                 </div>
@@ -350,7 +350,7 @@ export function TransitFourTabsHub() {
                   href="/metro"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold shadow-xs transition-all active:scale-95 self-start md:self-auto"
                 >
-                  <span>লাইভ স্টেশন রাডার</span>
+                  <span>স্টেশন ও ভাড়া দেখুন</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -478,10 +478,10 @@ export function TransitFourTabsHub() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="font-black text-base sm:text-lg text-zinc-900 dark:text-white">
-                        আন্তঃনগর ট্রেন লাইভ ট্র্যাকিং ও তাৎক্ষণিক শিডিউল
+                        আন্তঃনগর ট্রেনের শিডিউল (ঢাকা থেকে ছাড়া)
                       </h3>
                       <span className="text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
-                        ১৫টি ট্রেন লাইভ
+                        {toBnDigit(BANGLADESH_INTERCITY_TRAINS.length)}টি ট্রেন
                       </span>
                     </div>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -513,7 +513,7 @@ export function TransitFourTabsHub() {
               {/* 3 Real-time Upcoming Hero Train Cards */}
               <div className="space-y-1.5">
                 <span className="text-[11px] font-black uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  ⚡ এখন থেকে পরবর্তী ৩টি আসন্ন ট্রেনের লাইভ কাউন্টডাউন:
+                  শিডিউল অনুযায়ী পরবর্তী ৩টি আসন্ন ট্রেন:
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {top3RealtimeTrains.map((tr) => (
@@ -563,7 +563,7 @@ export function TransitFourTabsHub() {
                 >
                   <div className="flex items-center gap-2">
                     <Train className="h-4 w-4 text-emerald-600" />
-                    <span>সকল ১৫টি আন্তঃনগর ট্রেনের সময়সূচী, ভাড়া ও সাপ্তাহিক বন্ধ তালিকা</span>
+                    <span>সকল আন্তঃনগর ট্রেনের সময়সূচী, ভাড়া ও সাপ্তাহিক বন্ধ তালিকা</span>
                     <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px]">
                       {showAllTrains ? "লুকান" : "ক্লিক করে দেখুন"}
                     </span>
@@ -577,7 +577,7 @@ export function TransitFourTabsHub() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none text-[11px]">
                         {[
-                          { id: "all", label: "সব রুট (১৫টি)" },
+                          { id: "all", label: "সব রুট" },
                           { id: "ctg", label: "চট্টগ্রাম ও কক্সবাজার" },
                           { id: "sylhet", label: "সিলেট" },
                           { id: "rajshahi", label: "রাজশাহী" },
@@ -657,10 +657,10 @@ export function TransitFourTabsHub() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="font-black text-base sm:text-lg text-zinc-900 dark:text-white">
-                        সদরঘাট লঞ্চ টার্মিনাল লাইভ শিডিউল ও কেবিন ভাড়া
+                        সদরঘাট লঞ্চের আনুমানিক শিডিউল ও কেবিন ভাড়া
                       </h3>
                       <span className="text-[10px] font-black bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 px-2 py-0.5 rounded-full border border-sky-300 dark:border-sky-800">
-                        ৪৩টি নৌযান লাইভ
+                        {toBnDigit(BANGLADESH_LAUNCH_DATABASE.length)}টি নৌযান
                       </span>
                     </div>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -692,7 +692,7 @@ export function TransitFourTabsHub() {
               {/* 3 Real-time Upcoming Hero Launch Cards */}
               <div className="space-y-1.5">
                 <span className="text-[11px] font-black uppercase text-zinc-600 dark:text-zinc-400 tracking-wider block">
-                  ⚡ এখন থেকে পরবর্তী ৩টি আসন্ন লঞ্চের লাইভ কাউন্টডাউন:
+                  শিডিউল অনুযায়ী পরবর্তী ৩টি আসন্ন লঞ্চ (রোটেশন অনুযায়ী বদলাতে পারে):
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {top3RealtimeLaunches.map((ln) => (
@@ -742,7 +742,7 @@ export function TransitFourTabsHub() {
                 >
                   <div className="flex items-center gap-2">
                     <Ship className="h-4 w-4 text-sky-600" />
-                    <span>সদরঘাট টার্মিনালের সকল প্রধান লঞ্চের লাইভ শিডিউল ও কেবিন ভাড়া</span>
+                    <span>সদরঘাট টার্মিনালের প্রধান লঞ্চের আনুমানিক শিডিউল ও কেবিন ভাড়া — আজ কোনটি চলবে ঘাটে যাচাই করুন</span>
                     <span className="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-[10px]">
                       {showAllLaunches ? "লুকান" : "ক্লিক করে দেখুন"}
                     </span>
@@ -827,31 +827,31 @@ export function TransitFourTabsHub() {
         {activeTab === "plane" && (
           <div className="space-y-4 animate-in fade-in duration-200">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-1">
+              <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                 <span className="text-[10px] uppercase font-black text-amber-700 dark:text-amber-400">
                   হযরত শাহজালাল বিমানবন্দর (DAC)
                 </span>
                 <p className="font-black text-sm text-zinc-900 dark:text-white">
-                  🟢 রানওয়ে ও টার্মিনাল ১, ২ ও ৩ সচল
+                  টার্মিনাল ১ ও ২ সচল; টার্মিনাল ৩ সীমিতভাবে চালু হচ্ছে
                 </p>
                 <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                  আন্তর্জাতিক ফ্লাইটে ৩ ঘণ্টা এবং অভ্যন্তরীণ ফ্লাইটে ১.৫ ঘণ্টা পূর্বে পৌঁছান।
+                  টার্মিনাল ৩: ১৬ ডিসেম্বর ২০২৬ উদ্বোধন, ১৭ ডিসেম্বর থেকে সীমিত ফ্লাইট। আন্তর্জাতিক ফ্লাইটে ৩ ঘণ্টা আগে পৌঁছান।
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-1">
+              <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                 <span className="text-[10px] uppercase font-black text-sky-700 dark:text-sky-300">
                   অভ্যন্তরীণ রুট সময়সূচি
                 </span>
                 <p className="font-black text-sm text-zinc-900 dark:text-white">
-                  কক্সবাজার, সিলেট, চট্টগ্রাম, সৈয়দপুর
+                  কক্সবাজার, সিলেট, চট্টগ্রাম, সৈয়দপুর, যশোর, রাজশাহী, বরিশাল
                 </p>
                 <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                  বিমান বাংলাদেশ, ইউএস-বাংলা ও নভোএয়ার নিয়মিত শিডিউল।
+                  বিমান বাংলাদেশ, ইউএস-বাংলা, নভোএয়ার ও এয়ার অ্যাস্ট্রা নিয়মিত শিডিউল চালায়।
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-1">
+              <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                 <span className="text-[10px] uppercase font-black text-emerald-700 dark:text-emerald-400">
                   এয়ারপোর্ট যাতায়াত
                 </span>
@@ -869,7 +869,7 @@ export function TransitFourTabsHub() {
                 href="/flights"
                 className="inline-flex items-center gap-1.5 rounded-full bg-sky-600 text-white px-5 py-2 text-xs font-bold hover:bg-sky-700 transition-colors shadow-xs"
               >
-                <span>ফ্লাইট শিডিউল ও লাইভ FIDS বোর্ড দেখুন</span>
+                <span>ফ্লাইট তথ্য ও অফিসিয়াল FIDS লিংক দেখুন</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </Link>
             </div>

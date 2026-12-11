@@ -2,9 +2,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "হযরত শাহজালাল বিমানবন্দর লাইভ ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",
+  title: "হযরত শাহজালাল বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",
   description:
-    "ঢাকা হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC), চট্টগ্রাম শাহ আমানত ও সিলেট ওসমানী বিমানবন্দরের লাইভ আন্তর্জাতিক ও অভ্যন্তরীণ ফ্লাইট শিডিউল, বিমান বাংলাদেশ, ইউএস-বাংলা ও এয়ার অ্যাস্ট্রা ফ্লাইট ট্র্যাকিং।",
+    "ঢাকা হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC), চট্টগ্রাম শাহ আমানত ও সিলেট ওসমানী বিমানবন্দরের শিডিউলভিত্তিক আন্তর্জাতিক ও অভ্যন্তরীণ ফ্লাইট শিডিউল, বিমান বাংলাদেশ, ইউএস-বাংলা ও এয়ার অ্যাস্ট্রা ফ্লাইট তথ্য।",
   keywords: [
     "হযরত শাহজালাল বিমানবন্দর ফ্লাইট শিডিউল",
     "Dhaka airport flight schedule live",
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     canonical: "https://khujedekho.xyz/flights",
   },
   openGraph: {
-    title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট স্ট্যাটাস | KhujeDekho",
-    description: "শাহজালাল বিমানবন্দর ও অভ্যন্তরীণ ফ্লাইটের রিয়েল-টাইম অ্যারাইভাল ও ডিপার্চার গাইড।",
+    title: "ঢাকা বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট স্ট্যাটাস | KhujeDekho",
+    description: "শাহজালাল বিমানবন্দর ও অভ্যন্তরীণ ফ্লাইটের শিডিউলভিত্তিক অ্যারাইভাল ও ডিপার্চার গাইড।",
     url: "https://khujedekho.xyz/flights",
     type: "website",
     images: [
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট স্ট্যাটাস - KhujeDekho",
+        alt: "ঢাকা বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট স্ট্যাটাস - KhujeDekho",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট ও টিকিট | KhujeDekho",
-    description: "লাইভ ফ্লাইট ট্র্যাকিং, এয়ারলাইন্স শিডিউল ও বিমানবন্দর তথ্য।",
+    title: "ঢাকা বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট ও টিকিট | KhujeDekho",
+    description: "শিডিউলভিত্তিক ফ্লাইট তথ্য, এয়ারলাইন্স শিডিউল ও বিমানবন্দর তথ্য।",
     images: ["/opengraph-image"],
   },
 };
@@ -67,15 +67,15 @@ const flightJsonLd = {
     },
     {
       "@type": "Service",
-      "name": "বাংলাদেশ বিমানবন্দর ও ফ্লাইট ট্র্যাকিং সেবা",
-      "serviceType": "Airport Flight Information Display",
+      "name": "বাংলাদেশ বিমানবন্দর ও ফ্লাইট তথ্য সেবা",
+      "serviceType": "Airport Flight Schedule Information",
       "provider": {
         "@type": "Organization",
         "name": "KhujeDekho",
         "url": "https://khujedekho.xyz",
       },
       "areaServed": "Bangladesh",
-      "description": "হযরত শাহজালাল ও অভ্যন্তরীণ বিমানবন্দরের লাইভ ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",
+      "description": "হযরত শাহজালাল ও অভ্যন্তরীণ বিমানবন্দরের শিডিউলভিত্তিক ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",
     },
   ],
 };

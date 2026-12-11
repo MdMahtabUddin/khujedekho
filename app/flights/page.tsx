@@ -280,7 +280,7 @@ export default function FlightSchedulePage() {
 
             <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed max-w-2xl">
               {lang === "bn"
-                ? "হযরত শাহজালাল (DAC), শাহ আমানত (CGP) এবং ওসমানী (ZYL) আন্তর্জাতিক বিমানবন্দরের ফ্লাইটের শিডিউলভিত্তিক তথ্য। অবস্থা শিডিউল থেকে আনুমানিক — এটি লাইভ রাডার নয়; গেট, বেল্ট ও ভাড়ার জন্য বিমানবন্দরের ডিসপ্লে ও এয়ারলাইন্সের অফিশিয়াল সাইট দেখুন।"
+                ? "নিচের তালিকা সাধারণ শিডিউলের ধারণা মাত্র — আজকের নির্দিষ্ট ফ্লাইটের সময়/অবস্থা নয়। ঢাকার আজকের লাইভ অবস্থা, টার্মিনাল, গেট ও চেক-ইন রো দেখুন HSIA-এর অফিসিয়াল FIDS-এ: hsia.gov.bd/flight-info । দেশে ৩টি আন্তর্জাতিক (DAC, CGP, ZYL) ও ৫টি অভ্যন্তরীণ বিমানবন্দর (কক্সবাজার, যশোর, রাজশাহী, সৈয়দপুর, বরিশাল) চালু আছে; অভ্যন্তরীণ এয়ারলাইন্স: বিমান, ইউএস-বাংলা, নভোএয়ার, এয়ার অ্যাস্ট্রা। সর্বশেষ যাচাই: ১১ ডিসেম্বর ২০২৬।"
                 : "Schedule-based flight information for Hazrat Shahjalal (DAC), Shah Amanat (CGP), and Osmani (ZYL) international airports. Status is estimated from the timetable — not live radar; check airport displays and airline sites for gate, belt and fares."}
             </p>
 
@@ -296,62 +296,25 @@ export default function FlightSchedulePage() {
               </span>
             </div>
           </div>
-
-          {/* ANIMATED ATC AIRSPACE RADAR DISPLAY */}
-          <div className="hidden lg:flex items-center justify-center relative w-56 h-56 shrink-0">
-            {/* Outer Glow */}
-            <div className="absolute inset-0 rounded-full bg-sky-500/10 blur-xl" />
-
-            {/* Concentric Radar Rings */}
-            <div className="absolute inset-0 rounded-full border border-sky-400/30 bg-slate-900/70 backdrop-blur-md flex items-center justify-center shadow-inner">
-              <div className="w-44 h-44 rounded-full border border-sky-400/25 flex items-center justify-center">
-                <div className="w-32 h-32 rounded-full border border-sky-400/30 flex items-center justify-center">
-                  <div className="w-20 h-20 rounded-full border border-sky-400/40 flex items-center justify-center">
-                    <div className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Crosshairs */}
-            <div className="absolute inset-x-0 top-1/2 h-px bg-sky-400/20" />
-            <div className="absolute inset-y-0 left-1/2 w-px bg-sky-400/20" />
-
-            {/* Rotating Radar Sweep Beam */}
-            <div className="absolute inset-0 rounded-full animate-radar-sweep pointer-events-none">
-              <div className="w-1/2 h-1/2 bg-gradient-to-br from-sky-400/35 via-sky-400/10 to-transparent origin-bottom-right rounded-tl-full" />
-            </div>
-
-            {/* Pulsing Aircraft Radar Blips */}
-            <div className="absolute top-10 left-14 flex items-center gap-1 z-20">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
-              <span className="text-[9px] font-mono font-bold text-emerald-300 bg-slate-900/90 px-1 rounded">BG 084</span>
-            </div>
-            <div className="absolute bottom-12 right-12 flex items-center gap-1 z-20">
-              <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
-              <span className="text-[9px] font-mono font-bold text-cyan-300 bg-slate-900/90 px-1 rounded">EK 585</span>
-            </div>
-            <div className="absolute top-20 right-10 flex items-center gap-1 z-20">
-              <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_#fbbf24]" />
-              <span className="text-[9px] font-mono font-bold text-amber-300 bg-slate-900/90 px-1 rounded">BS 101</span>
-            </div>
-
-            {/* Center Airport Label */}
-            <div className="absolute bottom-2 text-center w-full z-20">
-              <span className="text-[9px] font-mono font-black text-sky-200 uppercase tracking-widest bg-sky-950/90 px-2.5 py-0.5 rounded-full border border-sky-400/40">
-                {selectedAirport} শিডিউল
-              </span>
-            </div>
-          </div>
         </div>
       </div>
+      {/* Official live FIDS link (HSIA) */}
+      <div className="mx-auto max-w-7xl rounded-[1.75rem] border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/40 p-5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+        <div>
+          <p className="font-black text-zinc-900 dark:text-white text-sm sm:text-base">আজকের লাইভ ফ্লাইট অবস্থা — HSIA অফিসিয়াল FIDS</p>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400">ঢাকা বিমানবন্দরের প্রকৃত ছাড়া/পৌঁছানো, বিলম্ব/বাতিল, টার্মিনাল, গেট ও চেক-ইন রো সরাসরি অফিসিয়াল বোর্ডে দেখুন।</p>
+        </div>
+        <a href="https://hsia.gov.bd/flight-info" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-sky-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-sky-700 transition-colors">
+          অফিসিয়াল FIDS খুলুন
+        </a>
+      </div>
 
-      {/* Real-Time Air Traffic KPI Metrics Bar */}
+      {/* Schedule summary cards */}
       <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs">
           <div className="flex items-center justify-between text-zinc-500 mb-1">
             <span className="text-xs font-bold">
-              {lang === "bn" ? "আজকের মোট ফ্লাইট" : "Today's Total Flights"}
+              {lang === "bn" ? "তালিকায় ফ্লাইট (সাধারণ শিডিউল)" : "Flights Listed (General Schedule)"}
             </span>
             <Plane className="h-4 w-4 text-sky-600" />
           </div>
@@ -362,7 +325,7 @@ export default function FlightSchedulePage() {
             </span>
           </div>
           <span className="text-[11px] text-zinc-500">
-            {lang === "bn" ? "নির্বাচিত বিমানবন্দরে পরিচালিত" : "At selected airport today"}
+            {lang === "bn" ? "আজকের প্রকৃত সংখ্যা নয়" : "Not today's actual count"}
           </span>
         </div>
 
@@ -833,7 +796,7 @@ export default function FlightSchedulePage() {
                             title={
                               lang === "bn"
                                 ? "এয়ারলাইন্সের বিস্তারিত তথ্য ও শিডিউল দেখতে ক্লিক করুন"
-                                : "Click to view airline profile, live radar position & flight details"
+                                : "Click to view airline profile & flight details"
                             }
                           >
                             {/* Vector Airline Brand Logo */}
@@ -892,7 +855,7 @@ export default function FlightSchedulePage() {
                         {/* Terminal */}
                         <td className="py-3.5 px-3">
                           <div className="font-bold text-zinc-800 dark:text-zinc-200">
-                            {lang === "bn" ? flight.terminalBn : flight.terminal}
+                            {lang === "bn" ? "ডিসপ্লেতে দেখুন" : "See airport display"}
                           </div>
                         </td>
 
@@ -1019,7 +982,7 @@ export default function FlightSchedulePage() {
                             </div>
                           </div>
                           <span className="text-[9px] text-zinc-400 mt-1">
-                            {lang === "bn" ? flight.terminalBn : flight.terminal}
+                            {lang === "bn" ? "ডিসপ্লেতে দেখুন" : "See airport display"}
                           </span>
                         </div>
 
@@ -1030,7 +993,7 @@ export default function FlightSchedulePage() {
                           <p className="text-xs font-bold text-zinc-600 dark:text-zinc-400">
                             {lang === "bn" ? flight.destinationCityBn : flight.destinationCity}
                           </p>
-                          <span className="text-[11px] text-zinc-400">{lang === "bn" ? flight.terminalBn : flight.terminal}</span>
+                          <span className="text-[11px] text-zinc-400">{lang === "bn" ? "ডিসপ্লেতে দেখুন" : "See airport display"}</span>
                         </div>
                       </div>
                     </div>
@@ -1195,7 +1158,7 @@ export default function FlightSchedulePage() {
                     </div>
 
                     <span className="text-[11px] font-mono font-bold text-sky-600 dark:text-sky-400">
-                      {lang === "bn" ? "শিডিউলভিত্তিক অগ্রগতি (আনুমানিক):" : "Schedule progress (estimate):"} {selectedFlightLiveLoc.progressPercent}%
+                      {lang === "bn" ? "অবস্থা শিডিউলভিত্তিক আনুমানিক — লাইভ অবস্থান নয়" : "Status is schedule-based estimate — not live position"}
                     </span>
 
                     <div className="flex items-center gap-1.5">
@@ -1277,7 +1240,7 @@ export default function FlightSchedulePage() {
                       <div className="flex justify-between">
                         <span className="text-zinc-500">{lang === "bn" ? "টার্মিনাল:" : "Terminal:"}</span>
                         <span className="font-bold text-zinc-900 dark:text-zinc-100">
-                          {lang === "bn" ? selectedFlightForDetails.terminalBn : selectedFlightForDetails.terminal}
+                          {lang === "bn" ? "বিমানবন্দরের ডিসপ্লেতে দেখুন" : "See airport display"}
                         </span>
                       </div>
                       <div className="flex justify-between">
@@ -1305,9 +1268,7 @@ export default function FlightSchedulePage() {
                           {lang === "bn" ? "চেক-ইন কাউন্টার:" : "Check-in Counters:"}
                         </span>
                         <span className="font-bold text-zinc-700 dark:text-zinc-300 text-right">
-                          {lang === "bn"
-                            ? selectedFlightAirlineMeta.counterBn
-                            : selectedFlightAirlineMeta.counterEn}
+                          {lang === "bn" ? "বিমানবন্দরের ডিসপ্লেতে দেখুন (রো A–E)" : "See airport display (Rows A–E)"}
                         </span>
                       </div>
                     </div>

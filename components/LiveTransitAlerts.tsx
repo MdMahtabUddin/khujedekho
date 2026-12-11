@@ -36,7 +36,7 @@ export function LiveTransitAlerts() {
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-black uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
                 <Fuel className="h-3.5 w-3.5 text-amber-600" />
-                <span>সরকারি সিএনজি গ্যাস রেশনিং লাইভ স্ট্যাটাস</span>
+                <span>সরকারি সিএনজি রেশনিং — সময়সূচি অনুযায়ী অবস্থা</span>
               </span>
               <span
                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-black ${cngStatus.statusBadgeColor}`}

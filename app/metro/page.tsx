@@ -7,6 +7,7 @@ import { useLanguage } from "@/components/LanguageContext";
 import { METRO_STATIONS, calculateMetroFare } from "@/lib/extraCivicData";
 import {
   getMetroSystemStatus,
+  getBstDate,
   getNextTrainArrivals,
   MetroSystemLiveStatus,
   NextTrainArrival,
@@ -36,7 +37,7 @@ export default function MetroPage() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const nowBst = new Date();
+      const nowBst = getBstDate();
       setSystemStatus(getMetroSystemStatus(nowBst));
       setArrivals(getNextTrainArrivals(trackedStationId, nowBst));
     }, 1000);
@@ -92,12 +93,12 @@ export default function MetroPage() {
               </span>
 
               <a
-                href="tel:16122"
+                href="tel:16145"
                 className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 text-xs font-bold shadow-xs transition-colors"
                 title="মেট্রোরেল কাস্টমার সাপোর্ট হেল্পলাইন"
               >
                 <PhoneCall className="h-3 w-3" />
-                <span>১৬১২২</span>
+                <span>১৬১৪৫</span>
               </a>
             </div>
           </div>
@@ -127,13 +128,13 @@ export default function MetroPage() {
             <div className="space-y-1">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 px-3 py-0.5 text-[11px] font-bold">
                 <Timer className="h-3.5 w-3.5" />
-                <span>পরবর্তী ট্রেন আগমন কাউন্টডাউন</span>
+                <span>পরবর্তী ট্রেনের আনুমানিক আগমন (শিডিউলভিত্তিক)</span>
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white pt-1">
                 {trackedStation.nameBn} স্টেশন ({trackedStation.areaBn})
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                স্টেশন নির্বাচন করলেই উভয় প্ল্যাটফর্মের পরবর্তী ট্রেনের সময় ও ভিড়ের অবস্থা দেখা যাবে।
+                স্টেশন নির্বাচন করলেই উভয় দিকের পরবর্তী ট্রেনের আনুমানিক সময় দেখা যাবে (শিডিউলভিত্তিক হিসাব, লাইভ ট্র্যাকিং নয়)।
               </p>
             </div>
 
@@ -188,7 +189,7 @@ export default function MetroPage() {
                     </span>
                     <span>•</span>
                     <span>
-                      ভিড়: <strong className="text-amber-600 dark:text-amber-400">{arrivals.upTrain.crowdLevel}</strong>
+                      সাধারণত ভিড়: <strong className="text-amber-600 dark:text-amber-400">{arrivals.upTrain.crowdLevel}</strong>
                     </span>
                     <span>•</span>
                     <span>
@@ -235,7 +236,7 @@ export default function MetroPage() {
                     </span>
                     <span>•</span>
                     <span>
-                      ভিড়: <strong className="text-amber-600 dark:text-amber-400">{arrivals.downTrain.crowdLevel}</strong>
+                      সাধারণত ভিড়: <strong className="text-amber-600 dark:text-amber-400">{arrivals.downTrain.crowdLevel}</strong>
                     </span>
                     <span>•</span>
                     <span>
@@ -452,10 +453,11 @@ export default function MetroPage() {
               <h3>মেট্রোরেল সময়সূচি ও ট্রেনের ব্যবধান</h3>
             </div>
             <div className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-              <p>• <strong>শনি থেকে বৃহস্পতি:</strong> সকাল ৭:১০ থেকে রাত ৯:৪০ পর্যন্ত নিয়মিত ট্রেন চলে।</p>
-              <p>• <strong>শুক্রবার:</strong> দুপুর ৩:০০ থেকে রাত ৯:৪০ পর্যন্ত ট্রেন চলাচল করে।</p>
-              <p>• <strong>পিক আওয়ার (সকাল ৮–১১ ও বিকাল ৪–রাত ৮):</strong> প্রতি ৫–৮ মিনিট পরপর ট্রেন।</p>
-              <p>• <strong>অফ-পিক আওয়ার:</strong> প্রতি ৮–১০ মিনিট পরপর ট্রেন।</p>
+              <p>• <strong>শনি–বৃহস্পতি:</strong> প্রথম ট্রেন সকাল ৬:৩০ (উত্তরা উত্তর) / ৭:১৫ (মতিঝিল), শেষ ট্রেন রাত ৯:৫০ / ১০:৩০।</p>
+              <p>• <strong>শুক্রবার:</strong> প্রথম ট্রেন বিকাল ৩:০০ (উত্তরা উত্তর) / ৩:২০ (মতিঝিল), শেষ ট্রেন রাত ৯:৫০ / ১০:৩০।</p>
+              <p>• <strong>পিক আওয়ার (কর্মদিবস):</strong> প্রায় প্রতি ৫ মিনিট পরপর ট্রেন (DMTCL টাইমটেবিল, ১৯ নভেম্বর ২০২৬)।</p>
+              <p>• <strong>অফ-পিক:</strong> ৬–৮ মিনিট, ভোর/রাত ও শুক্র-শনিবারে সর্বোচ্চ ২০ মিনিট পর্যন্ত ব্যবধান হতে পারে।</p>
+              <p>• <strong>ছাড়:</strong> ৬৫+ বয়সী ও প্রতিবন্ধী যাত্রীদের একক টিকিটে ২৫% ছাড় (কাউন্টারে NID/সুবর্ণা কার্ড দেখিয়ে, ২৫ মে ২০২৬ থেকে)।</p>
             </div>
           </div>
 
@@ -465,10 +467,10 @@ export default function MetroPage() {
               <h3>এমআরটি ও র‍্যাপিড পাস নিয়ম</h3>
             </div>
             <div className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-              <p>• <strong>পাস কেনা:</strong> স্টেশন কাউন্টারে ৫০০ টাকায় কার্ড পাওয়া যায় (২০০ জামানত + ৩০০ ব্যালেন্স)।</p>
+              <p>• <strong>পাস কেনা:</strong> MRT Pass ৫০০ টাকা (২০০ জামানত + ৩০০ ব্যালেন্স); Rapid Pass ৪০০ টাকা (২০০ + ২০০)।</p>
               <p>• <strong>১০% ছাড়:</strong> প্রতিটি ট্রিপে মূল ভাড়ার উপর ১০% ছাড়।</p>
-              <p>• <strong>রিচার্জ:</strong> ভেন্ডিং মেশিন বা কাউন্টার থেকে ১০০ – ১০,০০০ টাকা রিচার্জ করা যায়।</p>
-              <p>• <strong>হেল্পলাইন:</strong> ১৬১২২ (মেট্রোরেল কাস্টমার সাপোর্ট)।</p>
+              <p>• <strong>রিচার্জ:</strong> কাউন্টারে সাধারণত ১০০–১,০০০ টাকা, অনলাইনে ১০০–৫,০০০ টাকা; সর্বোচ্চ ব্যালেন্স ১০,০০০ টাকা।</p>
+              <p>• <strong>হেল্পলাইন:</strong> ১৬১৪৫ (DMTCL, সকাল ৮টা–রাত ৯টা)।</p>
             </div>
           </div>
         </section>

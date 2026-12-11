@@ -28,11 +28,11 @@ export const airportMetaMap: Record<AirportCode, AirportMeta> = {
     nameBn: "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর, ঢাকা",
     cityBn: "ঢাকা",
     cityEn: "Dhaka",
-    locationBn: "কুর্মিটোলা, ঢাকা • টার্মিনাল ১, ২ ও ৩",
+    locationBn: "কুর্মিটোলা, ঢাকা • টার্মিনাল ১, ২ ও অভ্যন্তরীণ (টার্মিনাল ৩ সীমিতভাবে চালু হচ্ছে, ডিসেম্বর ২০২৬)",
     locationEn: "Kurmitola, Dhaka • Terminals 1, 2 & 3",
     terminalCount: "টার্মিনাল ১, ২ ও অভ্যন্তরীণ",
     terminalCountEn: "Terminals 1, 2 & Domestic",
-    helpline: "+880 2-8901449 / 13600",
+    helpline: "13600 / 09614-013600",
     transitGuideBn:
       "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে দিয়ে বিমানবন্দর কাওলা থেকে ফার্মগেটে মাত্র ১২-১৫ মিনিট। বিমানবন্দর রেলস্টেশন পূর্ব পাশে অবস্থিত। মেট্রোরেল উত্তরা উত্তর স্টেশন সংলগ্ন শাটল সুবিধা।",
     transitGuideEn:
@@ -2829,7 +2829,7 @@ export function getAirlineMeta(airlineName: string, flightNumber?: string): Airl
     countryEn: "International",
     hubBn: "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC)",
     hubEn: "Hazrat Shahjalal Int'l Airport (DAC)",
-    helpline: "+880 2-8901449 / 13600",
+    helpline: "13600 / 09614-013600",
     website: "https://www.caab.gov.bd",
     fleetBn: "বোয়িং ও এয়ারবাস প্যাসেঞ্জার জেট",
     fleetEn: "Boeing & Airbus Commercial Passenger Jet",

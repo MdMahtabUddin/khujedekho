@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import {
   getLiveFerryGhats,
-  BMD_RIVER_WARNING,
   FerryGhatLiveStatus,
 } from "@/lib/ferryWaterwaysLive";
 import {
@@ -25,12 +24,10 @@ import {
   Truck,
   Car,
   Bus,
-  Gauge,
   AlertTriangle,
   X,
   ChevronDown,
   ChevronUp,
-  MapPin,
   CheckCircle2,
   RefreshCw,
   ArrowUpRight,
@@ -325,8 +322,8 @@ export default function LaunchSchedulePage() {
               </div>
               <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
                 {lang === "bn"
-                  ? "সদরঘাট, টেকনাফ ও মোংলা থেকে বরিশাল, চাঁদপুর, ভোলা, সেন্টমার্টিন ও সুন্দরবন রুটের লঞ্চ সময়সূচি, কেবিন ভাড়া এবং ফেরিঘাটের আনুমানিক কিউ চিত্র।"
-                  : "Live launch schedules, cabin fares, river channel positions, and BIWTC ferry ghat queue status."}
+                  ? "সদরঘাট থেকে বরিশাল, চাঁদপুর, ভোলাসহ প্রধান রুটের আনুমানিক লঞ্চ শিডিউল ও কেবিন ভাড়া। লঞ্চ রোটেশনে চলে — আজ কোনটি চলবে ঘাটে/অপারেটরে যাচাই করুন। সেন্টমার্টিন জাহাজ মৌসুমে (নভেম্বর–মার্চ) শুধু কক্সবাজার থেকে ছাড়ে। সর্বশেষ যাচাই: ১১ ডিসেম্বর ২০২৬।"
+                  : "Schedule-based launch times and cabin fares. Launches run on rotation — confirm today's vessel at the ghat/operator."}
               </p>
             </div>
 
@@ -337,15 +334,15 @@ export default function LaunchSchedulePage() {
                 className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-amber-200 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/40 text-xs font-semibold text-amber-800 dark:text-amber-300 cursor-pointer"
               >
                 <AlertTriangle className="h-3.5 w-3.5" />
-                <span>{lang === "bn" ? "নদী সংকেত: ১ নং" : "Signal: #1"}</span>
+                <span>{lang === "bn" ? "নদী সংকেত যাচাই করুন" : "Check river signal"}</span>
               </button>
 
               <a
-                href="tel:16111"
+                href="tel:16113"
                 className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold transition-colors"
               >
                 <Phone className="h-3.5 w-3.5" />
-                <span>BIWTA ১৬১১১</span>
+                <span>BIWTA ১৬১১৩</span>
               </a>
             </div>
           </div>
@@ -357,11 +354,11 @@ export default function LaunchSchedulePage() {
                 <div className="space-y-0.5">
                   <div className="font-bold text-amber-900 dark:text-amber-200">
                     {lang === "bn"
-                      ? "আবহাওয়া অধিদপ্তর (BMD) অভ্যন্তরীণ নদীবন্দর বুলেটিন — স্বাভাবিক চলাচল"
-                      : "BMD Inland River Port Bulletin — Normal Operation"}
+                      ? "নদী সংকেত — আজকের সংকেত এখানে দেখানো হয় না"
+                      : "River signal — today's signal is not shown here"}
                   </div>
                   <p className="text-zinc-600 dark:text-zinc-300">
-                    {BMD_RIVER_WARNING.meaningBn} — {BMD_RIVER_WARNING.instructionsBn}
+                    {lang === "bn" ? "ঝড়/কুয়াশায় BIWTA লঞ্চ চলাচল বন্ধ করতে পারে। যাত্রার আগে BIWTA হটলাইন ১৬১১৩-এ কল করে আজকের সংকেত ও চলাচল যাচাই করুন।" : "BIWTA may suspend launches in storm/fog. Call 16113 before travelling to confirm today's signal."}
                   </p>
                 </div>
               </div>
@@ -556,10 +553,6 @@ export default function LaunchSchedulePage() {
                         {lang === "bn" ? launch.routeBn : launch.routeEn}
                       </p>
                     </div>
-
-                    <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10.5px] font-semibold text-zinc-700 dark:text-zinc-300 shrink-0 tabular-nums">
-                      {toBnDigit(launch.progressPercent)}%
-                    </span>
                   </div>
 
                   {/* Departure -> Arrival & Progress */}
@@ -582,25 +575,6 @@ export default function LaunchSchedulePage() {
                         </span>
                       </div>
                     </div>
-
-                    <div className="h-1 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-emerald-500"
-                        style={{ width: `${launch.progressPercent}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* River Channel & Speed */}
-                  <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800/50 rounded-lg px-2.5 py-1.5">
-                    <span className="inline-flex items-center gap-1.5 truncate">
-                      <MapPin className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span className="truncate">{launch.currentRiverLocationBn}</span>
-                    </span>
-                    <span className="font-mono tabular-nums shrink-0 ml-2 inline-flex items-center gap-1">
-                      <Gauge className="h-3 w-3" />
-                      <span>{toBnDigit(launch.liveSpeedKnots)} kt</span>
-                    </span>
                   </div>
 
                   {/* Clean Cabin Fare Grid */}
@@ -867,13 +841,7 @@ export default function LaunchSchedulePage() {
 
             <div className="p-5 space-y-5">
               <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-800 p-3 text-xs flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300">
-                  <Gauge className="h-4 w-4 text-emerald-600" />
-                  <span>নটিক্যাল গতি:</span>
-                  <strong className="font-mono text-zinc-900 dark:text-white">
-                    {toBnDigit(selectedLaunchModal.liveSpeedKnots)} knots ({toBnDigit(selectedLaunchModal.liveSpeedKmH)} km/h)
-                  </strong>
-                </span>
+                <span className="text-zinc-600 dark:text-zinc-300">শিডিউলভিত্তিক আনুমানিক সময় — লাইভ অবস্থান নয়। আজ চলবে কিনা ঘাটে যাচাই করুন (BIWTA ১৬১১৩)।</span>
                 <span className="font-mono text-zinc-600 dark:text-zinc-300">
                   ধারণক্ষমতা: {toBnDigit(selectedLaunchModal.passengerCapacity)} জন
                 </span>
@@ -881,7 +849,7 @@ export default function LaunchSchedulePage() {
 
               <div className="space-y-2">
                 <h4 className="text-xs font-bold uppercase text-zinc-500 tracking-wider">
-                  স্টপেজ সময়সূচি
+                  প্রধান স্টপেজ (আনুমানিক)
                 </h4>
                 <div className="divide-y divide-zinc-100 dark:divide-zinc-800 rounded-xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden">
                   {selectedLaunchModal.stoppages.map((stop, idx) => (
@@ -916,7 +884,7 @@ export default function LaunchSchedulePage() {
 
               <div className="space-y-2">
                 <h4 className="text-xs font-bold uppercase text-zinc-500 tracking-wider">
-                  কেবিন ভাড়া ও প্রাপ্যতা
+                  কেবিন ভাড়া (আনুমানিক)
                 </h4>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   {selectedLaunchModal.cabins.map((c, idx) => (
@@ -932,9 +900,6 @@ export default function LaunchSchedulePage() {
                           {c.fareBn}
                         </strong>
                       </div>
-                      <span className="text-[10.5px] font-medium text-zinc-500 dark:text-zinc-400">
-                        {c.availabilityBn}
-                      </span>
                     </div>
                   ))}
                 </div>

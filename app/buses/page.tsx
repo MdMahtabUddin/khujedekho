@@ -475,7 +475,7 @@ export default function BusRoutesPage() {
           trip.originTerminalBn.toLowerCase().includes(q) ||
           trip.destinationTerminalBn.toLowerCase().includes(q) ||
           trip.vehicleModel.toLowerCase().includes(q) ||
-          trip.regPlateNumber.toLowerCase().includes(q) ||
+          
           trip.scheduledDepartureTime.toLowerCase().includes(q) ||
           trip.fareBn.includes(q) ||
           trip.corridorNameBn.toLowerCase().includes(q) ||
@@ -981,7 +981,7 @@ export default function BusRoutesPage() {
                   <div className="space-y-1">
                     <div className="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white px-3 py-0.5 text-xs font-black shadow-xs">
                       <Bus className="h-3.5 w-3.5" />
-                      <span>{lang === "bn" ? "৪টি শীর্ষ বাস কোম্পানি ও পূর্ণাঙ্গ ছাড়ার সময়সূচি" : "4 Top Bus Operators & Full Departure Timetable"}</span>
+                      <span>{lang === "bn" ? "বাস কোম্পানির সংগৃহীত তালিকা (সময়/ভাড়া অপারেটরে যাচাই করুন)" : "Collected operator list (verify times/fares with operator)"}</span>
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                       <span>📍 {activeDistrictScheduleInfo.districtNameBn} ({activeDistrictScheduleInfo.districtNameEn})</span>
@@ -1431,7 +1431,6 @@ export default function BusRoutesPage() {
                               <span>{trip.coachNumber}</span>
                             </span>
                             <span className="block text-[10px] text-zinc-400 font-normal pl-5">
-                              {trip.regPlateNumber}
                             </span>
                           </td>
 
@@ -1574,7 +1573,7 @@ export default function BusRoutesPage() {
                             {lang === "bn" ? trip.operatorBn : trip.operatorEn}
                           </h3>
                           <span className="text-[10px] text-zinc-400 font-mono">
-                            {trip.coachNumber} • {trip.regPlateNumber}
+                            {trip.coachNumber}
                           </span>
                         </div>
                       </div>
@@ -1825,7 +1824,7 @@ export default function BusRoutesPage() {
                         <span>{lang === "bn" ? "শীর্ষ ৩ সেরা বাস অপারেটর" : "Top 3 Bus Operators"}</span>
                       </span>
                       <span className="text-[10px] text-zinc-400">
-                        ভাড়া ও শিডিউল ভেরিফাইড
+                        ভাড়া ও শিডিউল অপারেটরে যাচাই করুন
                       </span>
                     </div>
 
@@ -1937,7 +1936,7 @@ export default function BusRoutesPage() {
               </h2>
               <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 {lang === "bn"
-                  ? "দেশের যেকোনো জেলায় ভ্রমণের জন্য সবচেয়ে বিশ্বস্ত ৩টি বাস সার্ভিস, তাদের এসি/নন-এসি টিকিট ভাড়া, ঢাকার প্রধান কাউন্টার ও বোর্ডের ঠিকানা এবং সরাসরি হটলাইন নম্বর।"
+                  ? "জেলাভিত্তিক বাস সার্ভিসের সংগৃহীত তালিকা — এসি ভাড়া অপারেটর নির্ধারিত, নন-এসি সরকারি রেট কিমি প্রতি ২.৪০ টাকা (২২ সেপ্টেম্বর ২০২৬ থেকে)। টিকিটের আগে অপারেটরে যাচাই করুন।"
                   : "Comprehensive directory covering the top 3 interdistrict bus operators for every single district in Bangladesh with fares, counter hotlines, and route quick-access."}
               </p>
             </div>
@@ -2364,7 +2363,7 @@ export default function BusRoutesPage() {
                     </span>
                   </div>
                   <p className="text-xs text-zinc-500 mt-0.5 font-mono">
-                    {selectedBusForModal.trip.vehicleModel} • {selectedBusForModal.trip.regPlateNumber}
+                    {selectedBusForModal.trip.vehicleModel}
                   </p>
                 </div>
               </div>
