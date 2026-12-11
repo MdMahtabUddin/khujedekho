@@ -37,13 +37,13 @@ export const TOURIST_DIVISIONS = [
 
 export const TOURIST_CATEGORIES = [
   { id: "all", label: "সকল স্পট" },
-  { id: "leisure", label: "অবসর, পার্ক ও নদীতীর 🌳" },
-  { id: "nature", label: "পাহাড় ও মেঘ ⛰️" },
-  { id: "beach", label: "সমুদ্র ও দ্বীপ 🏖️" },
-  { id: "water", label: "হাওর ও জলপ্রপাত 💦" },
-  { id: "heritage", label: "ঐতিহাসিক ও দুর্গ 🏛️" },
-  { id: "tea", label: "চা বাগান ও প্রকৃতি 🍃" },
-  { id: "spiritual", label: "মাজার ও তীর্থ 🕌" },
+  { id: "leisure", label: "অবসর, পার্ক ও নদীতীর" },
+  { id: "nature", label: "পাহাড় ও মেঘ" },
+  { id: "beach", label: "সমুদ্র ও দ্বীপ" },
+  { id: "water", label: "হাওর ও জলপ্রপাত" },
+  { id: "heritage", label: "ঐতিহাসিক ও দুর্গ" },
+  { id: "tea", label: "চা বাগান ও প্রকৃতি" },
+  { id: "spiritual", label: "মাজার ও তীর্থ" },
 ] as const;
 
 export const BANGLADESH_TOURIST_PLACES: TouristPlace[] = [
