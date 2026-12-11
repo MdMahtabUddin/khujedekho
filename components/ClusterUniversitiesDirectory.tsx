@@ -2,9 +2,9 @@
 
 import React, { useMemo, useState } from "react";
 import {
-  GST_24_UNIVERSITIES,
+  GST_UNIVERSITIES,
   AGRI_9_UNIVERSITIES,
-  GOVT_MEDICAL_37_COLLEGES,
+  GOVT_MEDICAL_COLLEGES,
   GOVT_DENTAL_COLLEGES,
   ClusterInstitution,
 } from "@/lib/clusterUniversitiesData";
@@ -19,11 +19,11 @@ export default function ClusterUniversitiesDirectory() {
   const activeList: ClusterInstitution[] = useMemo(() => {
     const source =
       tab === "gst"
-        ? GST_24_UNIVERSITIES
+        ? GST_UNIVERSITIES
         : tab === "agri"
         ? AGRI_9_UNIVERSITIES
         : tab === "medical"
-        ? GOVT_MEDICAL_37_COLLEGES
+        ? GOVT_MEDICAL_COLLEGES
         : GOVT_DENTAL_COLLEGES;
     const q = search.trim().toLowerCase();
     if (!q) return source;
@@ -36,9 +36,9 @@ export default function ClusterUniversitiesDirectory() {
   }, [tab, search]);
 
   const tabs: { id: ClusterTab; label: string; count: string }[] = [
-    { id: "gst", label: "জিএসটি গুচ্ছ (GST)", count: "২৪টি" },
+    { id: "gst", label: "জিএসটি গুচ্ছ (GST)", count: "২৩টি" },
     { id: "agri", label: "কৃষি গুচ্ছ (Agri)", count: "৯টি" },
-    { id: "medical", label: "সরকারি মেডিকেল", count: "৩৭টি • ৫,৩৮০ আসন" },
+    { id: "medical", label: "সরকারি মেডিকেল", count: "৪০টি • ৫,২৭০ আসন" },
     { id: "dental", label: "সরকারি ডেন্টাল", count: "৯টি • ৫৪৫ আসন" },
   ];
 
@@ -51,7 +51,7 @@ export default function ClusterUniversitiesDirectory() {
             <span>গুচ্ছভুক্ত ও মেডিকেল প্রতিষ্ঠানসমূহের পূর্ণাঙ্গ তালিকা</span>
           </span>
           <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mt-0.5">
-            জিএসটি ২৪ বিশ্ববিদ্যালয়, কৃষি গুচ্ছ ৯ বিশ্ববিদ্যালয় ও ৩৭ মেডিকেল/ডেন্টাল
+            জিএসটি ২৩ বিশ্ববিদ্যালয়, কৃষি গুচ্ছ ৯ বিশ্ববিদ্যালয় ও ৪০ মেডিকেল/ডেন্টাল
           </h3>
         </div>
 

@@ -19,6 +19,10 @@ import {
   PRIZE_BOND_DRAWS,
   checkPrizeBondMatch,
   UNIVERSITY_ADMISSIONS,
+  getAdmissionLiveStatus,
+  SSC_2027_ROUTINE,
+  SSC_2027_ROUTINE_SOURCE_BN,
+  formatBnDate,
   calculateElectricityBill,
   convertLandArea,
   calculateZakat,
@@ -449,6 +453,14 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
         u.clusterTypeBn.toLowerCase().includes(q)
     );
   }, [univSearchQuery]);
+
+  // SSC 2027 routine: highlight today's / the next upcoming exam day
+  const sscRoutineToday = eduNow
+    ? eduNow.toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" })
+    : null;
+  const sscNextExamISO = sscRoutineToday
+    ? SSC_2027_ROUTINE.find((d) => d.dateISO >= sscRoutineToday)?.dateISO
+    : undefined;
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const handleCopy = (id: string, text: string) => {
@@ -1369,7 +1381,39 @@ ${gdApplicantName || "[আপনার নাম]"}
 
               {/* Public Universities & Clusters Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredUniversities.map((uni) => (
+                {filteredUniversities.map((uni) => {
+                  const admStatus = getAdmissionLiveStatus(uni, eduNow);
+                  const admMatchedNotice = uni.noticeKeywordsBn?.length
+                    ? liveAdmissionNotices.find((n) =>
+                        uni.noticeKeywordsBn!.some((k) => n.titleBn?.includes(k))
+                      )
+                    : undefined;
+                  const admStatusPillClass =
+                    admStatus.kind === "application_open"
+                      ? admStatus.daysLeft !== undefined && admStatus.daysLeft <= 4
+                        ? "bg-rose-600 text-white border-rose-600"
+                        : "bg-emerald-600 text-white border-emerald-600"
+                      : admStatus.kind === "application_closed_exam_upcoming"
+                      ? "bg-amber-500 text-zinc-950 border-amber-500"
+                      : admStatus.kind === "exam_ongoing"
+                      ? "bg-violet-600 text-white border-violet-600"
+                      : admStatus.kind === "exam_done"
+                      ? "bg-zinc-200 text-zinc-600 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-800"
+                      : "bg-cyan-50 text-cyan-800 border-cyan-200/60 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800";
+                  const admDeadlineClass =
+                    admStatus.kind === "application_open"
+                      ? admStatus.daysLeft !== undefined && admStatus.daysLeft <= 7
+                        ? "text-rose-600 dark:text-rose-400"
+                        : "text-emerald-700 dark:text-emerald-400"
+                      : admStatus.kind === "application_upcoming" ||
+                        admStatus.kind === "tentative"
+                      ? "text-zinc-800 dark:text-zinc-200"
+                      : "text-zinc-400 dark:text-zinc-500";
+                  const admDeadlinePassed =
+                    admStatus.kind === "application_closed_exam_upcoming" ||
+                    admStatus.kind === "exam_ongoing" ||
+                    admStatus.kind === "exam_done";
+                  return (
                   <div
                     key={uni.id}
                     className="group rounded-[1.75rem] border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm hover:border-cyan-500 hover:shadow-md transition-all flex flex-col justify-between space-y-4 relative overflow-hidden"
@@ -1385,8 +1429,8 @@ ${gdApplicantName || "[আপনার নাম]"}
                             {uni.sessionBn || "২০২৬-২৭ সেশন"}
                           </span>
                         </div>
-                        <span className="text-[11px] font-semibold text-cyan-800 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 px-2.5 py-0.5 rounded-md border border-cyan-200/60 shrink-0">
-                          {uni.statusBadgeBn}
+                        <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${admStatusPillClass}`}>
+                          {admStatus.labelBn}
                         </span>
                       </div>
 
@@ -1400,21 +1444,24 @@ ${gdApplicantName || "[আপনার নাম]"}
                       </div>
 
                       <div className="space-y-2 text-xs bg-zinc-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl border border-zinc-200/60 dark:border-zinc-800">
-                        <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">আবেদনের শেষ তারিখ:</span>
-                          <span className="font-bold text-rose-600 dark:text-rose-400">{uni.applicationDeadlineBn}</span>
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-zinc-500 shrink-0">আবেদনের শেষ তারিখ:</span>
+                          <span className={`font-bold text-right ${admDeadlineClass}`}>
+                            {uni.applicationDeadlineBn}
+                            {admDeadlinePassed ? " (শেষ)" : ""}
+                          </span>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">পরীক্ষার সময়সূচি:</span>
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200">{uni.examDateBn}</span>
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-zinc-500 shrink-0">পরীক্ষার সময়সূচি:</span>
+                          <span className="font-bold text-right text-zinc-800 dark:text-zinc-200">{uni.examDateBn}</span>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">ন্যূনতম জিপিএ:</span>
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200">{uni.minGpaBn}</span>
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-zinc-500 shrink-0">ন্যূনতম জিপিএ:</span>
+                          <span className="font-bold text-right text-zinc-800 dark:text-zinc-200">{uni.minGpaBn}</span>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-zinc-500">মোট আসন সংখ্যা:</span>
-                          <span className="font-mono font-bold text-cyan-700 dark:text-cyan-400">{uni.seatCountBn}</span>
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-zinc-500 shrink-0">মোট আসন সংখ্যা:</span>
+                          <span className="font-mono font-bold text-right text-cyan-700 dark:text-cyan-400">{uni.seatCountBn}</span>
                         </div>
                       </div>
 
@@ -1428,6 +1475,21 @@ ${gdApplicantName || "[আপনার নাম]"}
                           <span className="truncate">{uni.sourceVerificationBn}</span>
                         </div>
                       )}
+
+                      {admMatchedNotice && (
+                        <a
+                          href={admMatchedNotice.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-start gap-1.5 text-[11px] font-semibold text-cyan-800 dark:text-cyan-300 hover:text-cyan-600 dark:hover:text-cyan-200 transition-colors"
+                        >
+                          <ExternalLink className="h-3 w-3 shrink-0 mt-0.5" />
+                          <span>
+                            নোটিশ প্রকাশিত হয়েছে: {admMatchedNotice.titleBn}
+                            {admMatchedNotice.publishDateBn ? ` · ${admMatchedNotice.publishDateBn}` : ""}
+                          </span>
+                        </a>
+                      )}
                     </div>
 
                     <a
@@ -1440,10 +1502,11 @@ ${gdApplicantName || "[আপনার নাম]"}
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
-                ))}
+                  );
+                })}
               </div>
 
-              {/* Individual GST 24, Agri 9 & 37 Govt Medical + 9 Dental Directory */}
+              {/* Individual GST 23, Agri 9 & 40 Govt Medical + 9 Dental Directory */}
               <ClusterUniversitiesDirectory />
             </div>
           )}
@@ -1835,6 +1898,91 @@ ${gdApplicantName || "[আপনার নাম]"}
                     </div>
                   </div>
                 ))}
+              </div>
+
+              {/* SSC 2027 subject-wise exam routine (official, 24 Aug 2026) */}
+              <div className="rounded-[1.75rem] border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
+                <div className="p-5 sm:p-6 pb-4">
+                  <div className="flex items-start justify-between gap-3 flex-wrap">
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
+                        এসএসসি ২০২৭ পরীক্ষার রুটিন (বিষয়ভিত্তিক)
+                      </h3>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-medium">
+                        ৯টি সাধারণ শিক্ষা বোর্ডের জন্য একই রুটিন · তত্ত্বীয় পরীক্ষা ১৪ মার্চ – ১৫ এপ্রিল ২০২৭ · ব্যবহারিক পরীক্ষা ২২ এপ্রিল ২০২৭-এর মধ্যে শেষ হবে
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-cyan-100 text-cyan-950 dark:bg-cyan-950 dark:text-cyan-300 shrink-0">
+                      ১৫টি পরীক্ষার দিন
+                    </span>
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[640px] text-xs">
+                    <thead>
+                      <tr className="bg-zinc-50 dark:bg-zinc-800/50 text-left text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <th className="px-5 sm:px-6 py-2.5 font-bold whitespace-nowrap">তারিখ</th>
+                        <th className="px-3 py-2.5 font-bold whitespace-nowrap">বার</th>
+                        <th className="px-3 py-2.5 font-bold">বিষয়</th>
+                        <th className="px-3 py-2.5 font-bold whitespace-nowrap">বিষয় কোড</th>
+                        <th className="px-5 sm:px-6 py-2.5 font-bold whitespace-nowrap">সময়</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {SSC_2027_ROUTINE.map((day) => {
+                        const isNext = day.dateISO === sscNextExamISO;
+                        const isPast = sscRoutineToday ? day.dateISO < sscRoutineToday : false;
+                        return (
+                          <tr
+                            key={day.dateISO}
+                            className={`border-t border-zinc-100 dark:border-zinc-800/80 align-top ${
+                              isNext
+                                ? "bg-cyan-50 dark:bg-cyan-950/40"
+                                : isPast
+                                ? "opacity-50"
+                                : ""
+                            }`}
+                          >
+                            <td className="px-5 sm:px-6 py-3 font-bold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                              {formatBnDate(day.dateISO)}
+                              {isNext && (
+                                <span className="ml-2 inline-flex items-center rounded-full bg-cyan-700 px-2 py-px text-[10px] font-bold text-white align-middle">
+                                  {day.dateISO === sscRoutineToday ? "আজকের পরীক্ষা" : "পরবর্তী পরীক্ষা"}
+                                </span>
+                              )}
+                            </td>
+                            <td className="px-3 py-3 text-zinc-600 dark:text-zinc-400 whitespace-nowrap">{day.dayBn}</td>
+                            <td className="px-3 py-3">
+                              <div className="space-y-1 leading-5 font-medium text-zinc-800 dark:text-zinc-200">
+                                {day.subjects.map((sub) => (
+                                  <div key={sub.codeBn}>{sub.nameBn}</div>
+                                ))}
+                              </div>
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="space-y-1 leading-5 font-mono font-bold text-cyan-700 dark:text-cyan-400">
+                                {day.subjects.map((sub) => (
+                                  <div key={sub.codeBn}>{sub.codeBn}</div>
+                                ))}
+                              </div>
+                            </td>
+                            <td className="px-5 sm:px-6 py-3 text-zinc-600 dark:text-zinc-400 whitespace-nowrap">{day.timeBn}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="px-5 sm:px-6 py-4 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5">
+                  <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    পরীক্ষা শুরুর অন্তত ৩০ মিনিট আগে কেন্দ্রে প্রবেশ করতে হবে। প্রথমে MCQ, এরপর সৃজনশীল অংশ — মাঝে বিরতি নেই। একই দিনে একাধিক বিষয় থাকলে প্রত্যেকে শুধু নিজের নিবন্ধিত বিষয়ের পরীক্ষা দেবে। দাখিল ও এসএসসি (ভোকেশনাল) রুটিন আলাদা।
+                  </p>
+                  <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
+                    সূত্র: {SSC_2027_ROUTINE_SOURCE_BN}
+                  </p>
+                </div>
               </div>
 
             </div>

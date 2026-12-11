@@ -1804,8 +1804,18 @@ export interface UniversityAdmission {
   seatCountBn: string;
   applyUrl: string;
   notesBn: string;
+  /** Static fallback badge (SSR / cards without verified ISO dates) */
   statusBadgeBn: string;
   sourceVerificationBn?: string;
+  /** ISO dates (Asia/Dhaka, YYYY-MM-DD) driving the live status pill.
+   *  Verified against official circulars / reputable reports on 2026-12-11.
+   *  Omitted when the circular is not published yet (e.g. NU 2026-27). */
+  applicationStartISO?: string;
+  applicationDeadlineISO?: string;
+  examStartISO?: string;
+  examEndISO?: string;
+  /** Bengali keywords to surface a real matching notice from the live feed */
+  noticeKeywordsBn?: string[];
 }
 
 export const UNIVERSITY_ADMISSIONS: UniversityAdmission[] = [
@@ -1813,16 +1823,21 @@ export const UNIVERSITY_ADMISSIONS: UniversityAdmission[] = [
     id: "adm-du",
     universityNameBn: "ঢাকা বিশ্ববিদ্যালয় (DU)",
     clusterTypeBn: "সাধারণ সরকারি বিশ্ববিদ্যালয়",
-    unitNameBn: "কলা, আইন ও সামাজিক বিজ্ঞান | বিজ্ঞান | ব্যবসায় শিক্ষা | চারুকলা",
-    sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ (আসন্ন)",
-    applicationDeadlineBn: "৩০ নভেম্বর ২০২৬ (সম্ভাব্য)",
-    examDateBn: "২০ ডিসেম্বর ২০২৬ - ১০ জানুয়ারি ২০২৭",
+    unitNameBn: "বিজ্ঞান | কলা, আইন ও সামাজিক বিজ্ঞান | ব্যবসায় শিক্ষা | চারুকলা | আইবিএ",
+    sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
+    applicationDeadlineBn: "২৮ নভেম্বর ২০২৬",
+    examDateBn: "বিজ্ঞান ১২, কলা/আইন/সামাজিক বিজ্ঞান ১৯, চারুকলা ২২, ব্যবসায় শিক্ষা ২৬ ডিসেম্বর ২০২৬; আইবিএ ৫ ডিসেম্বর",
     minGpaBn: "বিজ্ঞান: ৮.৫, মানবিক ও ব্যবসায় শিক্ষা: ৮.০ (প্রতিটিতে ন্যূনতম ৩.৫)",
-    seatCountBn: "প্রায় ৫,৯৬৫টি আসন",
+    seatCountBn: "৬,১২৫টি আসন",
     applyUrl: "https://admission.eis.du.ac.bd",
-    notesBn: "ঢাকা বিশ্ববিদ্যালয় কেন্দ্রীয় ভর্তি পোর্টালে অনলাইন ফি মোবাইল ব্যাংকিংয়ে পরিশোধ করা যাবে। ঢাকা সহ ৮টি বিভাগীয় শহরে পরীক্ষা অনুষ্ঠিত হবে।",
-    statusBadgeBn: "ভর্তি নির্দেশনা ও শিডিউল",
-    sourceVerificationBn: "ঢাবি কেন্দ্রীয় ভর্তি সেল ও admission.eis.du.ac.bd",
+    notesBn: "আবেদন ছিল ১১–২৮ নভেম্বর ২০২৬। আসন: বিজ্ঞান ১,৮৯১; কলা/আইন/সামাজিক বিজ্ঞান ২,৯৩৪; ব্যবসায় শিক্ষা ১,০৫০; চারুকলা ১৩০; আইবিএ ১২০।",
+    statusBadgeBn: "আবেদন শেষ · পরীক্ষা চলছে",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · ঢাবি কেন্দ্রীয় ভর্তি সেল ও admission.eis.du.ac.bd",
+    applicationStartISO: "2026-11-11",
+    applicationDeadlineISO: "2026-11-28",
+    examStartISO: "2026-12-05",
+    examEndISO: "2026-12-26",
+    noticeKeywordsBn: ["ঢাকা বিশ্ববিদ্যালয়", "ঢাবি"],
   },
   {
     id: "adm-buet",
@@ -1830,14 +1845,19 @@ export const UNIVERSITY_ADMISSIONS: UniversityAdmission[] = [
     clusterTypeBn: "প্রকৌশল ও প্রযুক্তি",
     unitNameBn: "প্রকৌশল বিভাগসমূহ এবং নগর ও অঞ্চল পরিকল্পনা বিভাগ (ক) ও স্থাপত্য বিভাগ (খ)",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
-    applicationDeadlineBn: "০৫ ডিসেম্বর ২০২৬",
-    examDateBn: "প্রাক-নির্বাচনী (MCQ): ১৬ জানুয়ারি ২০২৭, চূড়ান্ত লিখিত: ০৬ ফেব্রুয়ারি ২০২৭",
-    minGpaBn: "এইচএসসিতে গণিত, পদার্থ, রসায়নে মোট গ্রেড পয়েন্ট ১৫ এবং ন্যূনতম GPA ৫.০০",
+    applicationDeadlineBn: "৭ জানুয়ারি ২০২৭",
+    examDateBn: "১ ফেব্রুয়ারি ২০২৭ (মডিউল এ: সকাল ৯টা–১২টা; মডিউল বি: দুপুর ২:৩০–৪টা)",
+    minGpaBn: "এসএসসি (বিজ্ঞান) জিপিএ ৪.০০; এইচএসসি জিপিএ ৫.০০ এবং উচ্চতর গণিত, পদার্থ ও রসায়নে প্রতিটিতে জিপি ৫.০০",
     seatCountBn: "১,৩০৯টি আসন",
     applyUrl: "https://www.buet.ac.bd",
-    notesBn: "প্রাক-নির্বাচনী এমসিকিউ পরীক্ষায় শীর্ষ ২০,০০০ পরীক্ষার্থী চূড়ান্ত লিখিত পরীক্ষায় অংশগ্রহণের সুযোগ পাবেন।",
-    statusBadgeBn: "ভর্তি বিজ্ঞপ্তি প্রকাশিত",
-    sourceVerificationBn: "বুয়েট অ্যাকাডেমিক কাউন্সিল ও buet.ac.bd",
+    notesBn: "আবেদন ১ ডিসেম্বর ২০২৬ – ৭ জানুয়ারি ২০২৭; ফি জমা ৮ জানুয়ারি পর্যন্ত। যোগ্যতার মেধাক্রমে শীর্ষ ১০,০০০ প্রার্থী লিখিত পরীক্ষায় বসবেন; যোগ্য প্রার্থীর তালিকা ১৬ জানুয়ারি ২০২৭ (সম্ভাব্য)।",
+    statusBadgeBn: "আবেদন চলছে",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · বুয়েট ভর্তি বিজ্ঞপ্তি (২২ নভেম্বর ২০২৬) ও buet.ac.bd",
+    applicationStartISO: "2026-12-01",
+    applicationDeadlineISO: "2027-01-07",
+    examStartISO: "2027-02-01",
+    examEndISO: "2027-02-01",
+    noticeKeywordsBn: ["বুয়েট", "প্রকৌশল বিশ্ববিদ্যালয়"],
   },
   {
     id: "adm-medical",
@@ -1845,29 +1865,38 @@ export const UNIVERSITY_ADMISSIONS: UniversityAdmission[] = [
     clusterTypeBn: "স্বাস্থ্য ও চিকিৎসা শিক্ষা",
     unitNameBn: "এমবিবিএস (MBBS) ও বিডিএস (BDS) ভর্তি পরীক্ষা ২০২৬-২৭",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
-    applicationDeadlineBn: "১০ ডিসেম্বর ২০২৬",
-    examDateBn: "১৬ জানুয়ারি ২০২৭ (শুক্রবার সকাল ১০:০০ - ১১:০০)",
-    minGpaBn: "এসএসসি ও এইচএসসি মিলে মোট জিপিএ ৯.০০ (জীববিজ্ঞানে ন্যূনতম ৪.০০)",
-    seatCountBn: "সরকারি ৩৭টি মেডিকেলে ৫,৩৮০টি ও ডেন্টালে ৫৪৫টি আসন",
+    applicationDeadlineBn: "৩ ডিসেম্বর ২০২৬",
+    examDateBn: "১৮ ডিসেম্বর ২০২৬, শুক্রবার সকাল ১০টা–১১:১৫",
+    minGpaBn: "এসএসসি ও এইচএসসি মিলে মোট জিপিএ ৮.৫০ (জীববিজ্ঞানে ন্যূনতম ৩.৫০)",
+    seatCountBn: "সরকারি ৪০টি মেডিকেলে ৫,২৭০টি ও ডেন্টালে ৫৪৫টি আসন",
     applyUrl: "https://dgme.teletalk.com.bd",
-    notesBn: "১০০ নম্বরের কেন্দ্রীয় এমসিকিউ পরীক্ষা (জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থ ২০, ইংরেজি ১৫, সাধারণ জ্ঞান ১০)। নেগেটিভ মার্কিং ০.২৫।",
-    statusBadgeBn: "পরীক্ষার তারিখ নির্ধারিত",
-    sourceVerificationBn: "স্বাস্থ্য শিক্ষা অধিদপ্তর (DGME) ও dgme.teletalk.com.bd",
+    notesBn: "১০০ নম্বরের এমসিকিউ পরীক্ষা; নেগেটিভ মার্কিং ০.২৫, পাস নম্বর ৪০। প্রবেশপত্র ডাউনলোড ১৪–১৭ ডিসেম্বর ২০২৬।",
+    statusBadgeBn: "আবেদন শেষ · পরীক্ষা আসন্ন",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · স্বাস্থ্য শিক্ষা অধিদপ্তর (DGME) ও dgme.teletalk.com.bd",
+    applicationDeadlineISO: "2026-12-03",
+    examStartISO: "2026-12-18",
+    examEndISO: "2026-12-18",
+    noticeKeywordsBn: ["মেডিকেল", "এমবিবিএস", "বিডিএস", "DGME"],
   },
   {
     id: "adm-gst",
-    universityNameBn: "জিএসটি (GST) সাধারণ এবং বিজ্ঞান ও প্রযুক্তি গুচ্ছভুক্ত ২৪ পাবলিক বিশ্ববিদ্যালয়",
+    universityNameBn: "জিএসটি (GST) সাধারণ এবং বিজ্ঞান ও প্রযুক্তি গুচ্ছভুক্ত ২৩ পাবলিক বিশ্ববিদ্যালয়",
     clusterTypeBn: "সাধারণ ও প্রযুক্তি গুচ্ছ",
     unitNameBn: "এ (বিজ্ঞান), বি (মানবিক), সি (ব্যবসায় শিক্ষা)",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
-    applicationDeadlineBn: "৩১ ডিসেম্বর ২০২৬",
-    examDateBn: "ফেব্রুয়ারি - মার্চ ২০২৭ (সম্ভাব্য)",
-    minGpaBn: "বিজ্ঞান: ৮.০, ব্যবসায় শিক্ষা: ৬.৫, মানবিক: ৬.০ (ন্যূনতম ৩.০)",
-    seatCountBn: "প্রায় ২১,৫০০+ আসন (২৪টি বিশ্ববিদ্যালয়ে)",
+    applicationDeadlineBn: "১৫ জানুয়ারি ২০২৭",
+    examDateBn: "সি (বাণিজ্য) ১৯, বি (মানবিক) ২০, এ (বিজ্ঞান) ২৭ মার্চ ২০২৭",
+    minGpaBn: "বিজ্ঞান: প্রতিটিতে ৩.০০, মোট ৬.৫০; মানবিক ও বাণিজ্য: প্রতিটিতে ২.৭৫, মোট ৬.০০",
+    seatCountBn: "প্রায় ২১,৫০০+ আসন (২৩টি বিশ্ববিদ্যালয়ে)",
     applyUrl: "https://gstadmission.ac.bd",
-    notesBn: "একটি মাত্র সমন্বিত পরীক্ষার মাধ্যমে জগন্নাথ, শাবিপ্রবি, কুবি, খুলনা সহ ২৪টি সাধারণ ও বিজ্ঞান প্রযুক্তি বিশ্ববিদ্যালয়ে ভর্তির সুবর্ণ সুযোগ।",
-    statusBadgeBn: "গুচ্ছ ভর্তি প্রস্তুতি",
-    sourceVerificationBn: "জিএসটি সমন্বিত ভর্তি কমিটি ও gstadmission.ac.bd",
+    notesBn: "সংশোধিত সূচিতে আবেদন ১৫ ডিসেম্বর ২০২৬ দুপুর ১২টা – ১৫ জানুয়ারি ২০২৭। একটি সমন্বিত পরীক্ষায় ২৩টি সাধারণ, বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ে ভর্তির সুযোগ।",
+    statusBadgeBn: "আবেদন আসন্ন",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · জিএসটি সমন্বিত ভর্তি কমিটির সংশোধিত সূচি (৭ ডিসেম্বর ২০২৬) ও gstadmission.ac.bd",
+    applicationStartISO: "2026-12-15",
+    applicationDeadlineISO: "2027-01-15",
+    examStartISO: "2027-03-19",
+    examEndISO: "2027-03-27",
+    noticeKeywordsBn: ["জিএসটি", "GST", "সাধারণ, বিজ্ঞান ও প্রযুক্তি"],
   },
   {
     id: "adm-agri",
@@ -1875,29 +1904,39 @@ export const UNIVERSITY_ADMISSIONS: UniversityAdmission[] = [
     clusterTypeBn: "কৃষি বিজ্ঞান গুচ্ছ",
     unitNameBn: "কৃষি, ভেটেরিনারি, মাৎস্যবিজ্ঞান, কৃষি অর্থনীতি ও কৃষি প্রকৌশল",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
-    applicationDeadlineBn: "০৫ জানুয়ারি ২০২৭",
-    examDateBn: "মার্চ ২০২৭",
-    minGpaBn: "বিজ্ঞান বিভাগ হতে এসএসসি ও এইচএসসিতে মোট জিপিএ ৮.৫ (প্রতিটিতে ন্যূনতম ৪.০)",
-    seatCountBn: "৩,৭১৫টি আসন (বাকৃবি, শকৃবি, সকৃবি সহ ৯ বিশ্ববিদ্যালয়)",
+    applicationDeadlineBn: "১৫ ডিসেম্বর ২০২৬",
+    examDateBn: "২ জানুয়ারি ২০২৭, শনিবার সকাল ১১টা–১২টা",
+    minGpaBn: "বিজ্ঞান বিভাগে এসএসসি ও এইচএসসিতে প্রতিটিতে ন্যূনতম জিপিএ ৪.০০",
+    seatCountBn: "৩,৭৯৫টি আসন (৯টি কৃষি বিশ্ববিদ্যালয়ে)",
     applyUrl: "https://acas.edu.bd",
-    notesBn: "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (বাকৃবি) এর নেতৃত্বে ৯টি কৃষি বিশ্ববিদ্যালয়ে এক আবেদনেই ভর্তি পরীক্ষা অনুষ্ঠিত হবে।",
-    statusBadgeBn: "ভর্তি বিজ্ঞপ্তি আসন্ন",
-    sourceVerificationBn: "কেন্দ্রীয় কৃষি গুচ্ছ ভর্তি কমিটি ও acas.edu.bd",
+    notesBn: "শেরেবাংলা কৃষি বিশ্ববিদ্যালয়ের সমন্বয়ে ৯টি কৃষি বিশ্ববিদ্যালয়ে এক আবেদনেই ভর্তি পরীক্ষা। আবেদন ২৫ নভেম্বর – ১৫ ডিসেম্বর ২০২৬; প্রবেশপত্র ২৭ ডিসেম্বর থেকে।",
+    statusBadgeBn: "আবেদন চলছে",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · কৃষি গুচ্ছ কেন্দ্রীয় ভর্তি কমিটির বিজ্ঞপ্তি (১৯ নভেম্বর ২০২৬) ও acas.edu.bd",
+    applicationStartISO: "2026-11-25",
+    applicationDeadlineISO: "2026-12-15",
+    examStartISO: "2027-01-02",
+    examEndISO: "2027-01-02",
+    noticeKeywordsBn: ["কৃষি গুচ্ছ"],
   },
   {
     id: "adm-ju",
     universityNameBn: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় (JU)",
     clusterTypeBn: "সাধারণ আবাসিক বিশ্ববিদ্যালয়",
-    unitNameBn: "এ (গাণিতিক ও পদার্থবিজ্ঞান), বি (সমাজবিজ্ঞান), সি (কলা), ডি (জীববিজ্ঞান), ই (বিজনেস স্টাডিজ)",
+    unitNameBn: "এ, বি, সি, সি-১, ডি, ই ইউনিট ও আইবিএ-জেইউ (৭টি ইউনিট)",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
     applicationDeadlineBn: "১৫ ডিসেম্বর ২০২৬",
-    examDateBn: "জানুয়ারি ২০২৭ শেষ সপ্তাহ",
-    minGpaBn: "ইউনিটভেদে মোট জিপিএ ৭.৫ থেকে ৯.০ পর্যন্ত",
-    seatCountBn: "১,৮৪৪টি আসন (ছেলে ও মেয়ে ৫০:৫০ আনুপাতিক কোটা)",
-    applyUrl: "https://ju-admission.org",
-    notesBn: "দেশের একমাত্র পূর্ণাঙ্গ আবাসিক বিশ্ববিদ্যালয়। প্রতিটি ইউনিটে ছেলে ও মেয়েদের জন্য সমসংখ্যক পৃথক আসন বরাদ্দ থাকে।",
-    statusBadgeBn: "অনলাইন আবেদন শিডিউল",
-    sourceVerificationBn: "জাবি ভর্তি পরিচালনা কমিটি ও ju-admission.org",
+    examDateBn: "১০–২১ জানুয়ারি ২০২৭ (ক্যাম্পাসে, ইউনিটভিত্তিক)",
+    minGpaBn: "ইউনিটভিত্তিক; এবার শিথিল করা হয়েছে (এ ইউনিটে মোট ৭.৫০)",
+    seatCountBn: "১,৮৪৮টি আসন (৩৭টি বিভাগ ও ইনস্টিটিউটে)",
+    applyUrl: "https://admission.juniv.edu",
+    notesBn: "দেশের একমাত্র পূর্ণ আবাসিক পাবলিক বিশ্ববিদ্যালয়। আবেদন ২২ নভেম্বর – ১৫ ডিসেম্বর ২০২৬; প্রবেশপত্র ডাউনলোড ২৫ ডিসেম্বর থেকে।",
+    statusBadgeBn: "আবেদন চলছে",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · জাবি ভর্তি বিজ্ঞপ্তি (১৬ নভেম্বর ২০২৬) ও admission.juniv.edu",
+    applicationStartISO: "2026-11-22",
+    applicationDeadlineISO: "2026-12-15",
+    examStartISO: "2027-01-10",
+    examEndISO: "2027-01-21",
+    noticeKeywordsBn: ["জাহাঙ্গীরনগর", "জাবি"],
   },
   {
     id: "adm-ru",
@@ -1905,44 +1944,59 @@ export const UNIVERSITY_ADMISSIONS: UniversityAdmission[] = [
     clusterTypeBn: "সাধারণ সরকারি বিশ্ববিদ্যালয়",
     unitNameBn: "এ (মানবিক), বি (বাণিজ্য), সি (বিজ্ঞান)",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
-    applicationDeadlineBn: "১৮ ডিসেম্বর ২০২৬",
-    examDateBn: "ফেব্রুয়ারি ২০২৭ ১ম সপ্তাহ",
-    minGpaBn: "বিজ্ঞান: ৮.০, মানবিক: ৭.৫, বাণিজ্য: ৭.৫ (ন্যূনতম প্রতিটি পরীক্ষায় ৩.৫)",
-    seatCountBn: "৩,৯০০+ আসন",
+    applicationDeadlineBn: "৩০ নভেম্বর ২০২৬",
+    examDateBn: "বি (বাণিজ্য) ১২, সি (বিজ্ঞান) ১৩, এ (মানবিক) ২০ ফেব্রুয়ারি ২০২৭",
+    minGpaBn: "এ ও বি ইউনিট: প্রতিটিতে ৩.০০, মোট ৬.৫০; সি ইউনিট: প্রতিটিতে ৩.৫০, মোট ৭.৫০",
+    seatCountBn: "৪,৪৩৮টি আসন",
     applyUrl: "https://admission.ru.ac.bd",
-    notesBn: "প্রাথমিক আবেদন যাচাই শেষে প্রতিটি ইউনিটে নির্বাচিত শীর্ষ ৭২,০০০ শিক্ষার্থী চূড়ান্ত পরীক্ষায় অংশ নিতে পারেন।",
-    statusBadgeBn: "ভর্তি নির্দেশিকা",
-    sourceVerificationBn: "রাবি আইসিটি সেন্টার ও admission.ru.ac.bd",
+    notesBn: "আবেদন ছিল ১৫–৩০ নভেম্বর ২০২৬। ৮টি বিভাগীয় শহরে দুই শিফটে পরীক্ষা; ছবি/সেলফি সংশোধনের সুযোগ ২০ ডিসেম্বর ২০২৬ পর্যন্ত।",
+    statusBadgeBn: "আবেদন শেষ · পরীক্ষা আসন্ন",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · রাবি ভর্তি বিজ্ঞপ্তি ও admission.ru.ac.bd",
+    applicationStartISO: "2026-11-15",
+    applicationDeadlineISO: "2026-11-30",
+    examStartISO: "2027-02-12",
+    examEndISO: "2027-02-20",
+    noticeKeywordsBn: ["রাজশাহী বিশ্ববিদ্যালয়", "রাবি"],
   },
   {
     id: "adm-cu",
     universityNameBn: "চট্টগ্রাম বিশ্ববিদ্যালয় (CU)",
     clusterTypeBn: "সাধারণ সরকারি বিশ্ববিদ্যালয়",
-    unitNameBn: "এ (বিজ্ঞান), বি (কলা ও মানববিদ্যা), সি (ব্যবসায় প্রশাসন), ডি (সমাজবিজ্ঞান ও সম্মিলিত)",
+    unitNameBn: "এ, বি, সি, ডি ইউনিট ও উপ-ইউনিট বি-১, বি-২, ডি-১",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
-    applicationDeadlineBn: "২০ ডিসেম্বর ২০২৬",
-    examDateBn: "ফেব্রুয়ারি - মার্চ ২০২৭",
-    minGpaBn: "বিজ্ঞান: ৮.০, মানবিক: ৭.৫, ব্যবসায়: ৮.০",
-    seatCountBn: "৪,৯২৬টি আসন",
+    applicationDeadlineBn: "১০ জানুয়ারি ২০২৭",
+    examDateBn: "২৯ জানুয়ারি – ৮ ফেব্রুয়ারি ২০২৭ (ইউনিটভিত্তিক)",
+    minGpaBn: "ইউনিটভিত্তিক; এবার শিথিল করা হয়েছে (এ ইউনিটে মোট ৭.৫০)",
+    seatCountBn: "৪,০৭২টি আসন (সাধারণ ৩,৬১০ + কোটা ৪৬২)",
     applyUrl: "https://admission.cu.ac.bd",
-    notesBn: "১০০ নম্বরের এমসিকিউ পরীক্ষা এবং এসএসসি ও এইচএসসি ফলাফলের ওপর ২০ নম্বর (মোট ১২০ নম্বরে মূল্যায়ন)।",
-    statusBadgeBn: "ভর্তি আপডেট",
-    sourceVerificationBn: "চবি আইসিটি সেল ও admission.cu.ac.bd",
+    notesBn: "সংশোধিত সূচিতে আবেদন ১০ ডিসেম্বর ২০২৬ – ১০ জানুয়ারি ২০২৭; ফি জমা ১২ জানুয়ারি পর্যন্ত। মূল ইউনিটের পরীক্ষা চবি, ঢাবি ও রাবি কেন্দ্রে।",
+    statusBadgeBn: "আবেদন চলছে",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · চবি সংশোধিত আবেদনসূচি ও admission.cu.ac.bd",
+    applicationStartISO: "2026-12-10",
+    applicationDeadlineISO: "2027-01-10",
+    examStartISO: "2027-01-29",
+    examEndISO: "2027-02-08",
+    noticeKeywordsBn: ["চট্টগ্রাম বিশ্ববিদ্যালয়", "চবি"],
   },
   {
     id: "adm-bup",
     universityNameBn: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)",
     clusterTypeBn: "প্রতিরক্ষা মন্ত্রণালয় পরিচালিত বিশ্ববিদ্যালয়",
-    unitNameBn: "FBS (বিজনেস), FST (বিজ্ঞান ও প্রযুক্তি), FASS (সমাজবিজ্ঞান), FSSS (নিরাপত্তা ও কৌশল)",
+    unitNameBn: "FASS, FST, FET, FMS, FSSS ও FBS অনুষদসমূহ",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
-    applicationDeadlineBn: "২২ নভেম্বর ২০২৬",
-    examDateBn: "১২ - ১৩ ডিসেম্বর ২০২৬",
+    applicationDeadlineBn: "৫ জানুয়ারি ২০২৭",
+    examDateBn: "১৬–২৩ জানুয়ারি ২০২৭ (অনুষদভিত্তিক, ঢাকায়)",
     minGpaBn: "বিজ্ঞান: ৯.০, মানবিক ও বাণিজ্য: ৮.৫ (এসএসসি ও এইচএসসি মিলে)",
     seatCountBn: "১,৪৫০টি আসন",
     applyUrl: "https://admission.bup.edu.bd",
-    notesBn: "মিরপুর সেনানিবাসস্থ মনোরম ক্যাম্পাসে আধুনিক সেমিস্টারভিত্তিক শিক্ষা কার্যক্রম ও মেধাভিত্তিক স্কলারশিপ সুবিধা।",
+    notesBn: "আবেদন ১ ডিসেম্বর ২০২৬ – ৫ জানুয়ারি ২০২৭। যোগ্য প্রার্থীর তালিকা ১০ জানুয়ারি, প্রবেশপত্র ডাউনলোড ১১ জানুয়ারি ২০২৭ থেকে।",
     statusBadgeBn: "আবেদন চলমান",
-    sourceVerificationBn: "বিইউপি ভর্তি শাখা ও admission.bup.edu.bd",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · বিইউপি ভর্তি বিজ্ঞপ্তি (১৭ নভেম্বর ২০২৬) ও bup.edu.bd",
+    applicationStartISO: "2026-12-01",
+    applicationDeadlineISO: "2027-01-05",
+    examStartISO: "2027-01-16",
+    examEndISO: "2027-01-23",
+    noticeKeywordsBn: ["বিইউপি", "BUP", "প্রফেশনালস"],
   },
   {
     id: "adm-nu",
@@ -1950,15 +2004,181 @@ export const UNIVERSITY_ADMISSIONS: UniversityAdmission[] = [
     clusterTypeBn: "অনার্স ও ডিগ্রি অধিভুক্ত কলেজসমূহ",
     unitNameBn: "স্নাতক (সম্মান) ১ম বর্ষ ও পাস কোর্স ২০২৬-২৭",
     sessionBn: "২০২৬-২০২৭ শিক্ষাবর্ষ",
-    applicationDeadlineBn: "জানুয়ারি ২০২৭ (সম্ভাব্য)",
-    examDateBn: "কোনো ভর্তি পরীক্ষা নেই (এসএসসি ও এইচএসসি জিপিএ মেধার ভিত্তিতে ভর্তি)",
-    minGpaBn: "এসএসসি ও এইচএসসি উভয়টিতে ন্যূনতম ৩.০ (মোট জিপিএ ৬.৫)",
-    seatCountBn: "৪,৫০,০০০+ আসন (সারাদেশের সরকারি ও বেসরকারি কলেজসমূহে)",
+    applicationDeadlineBn: "বিজ্ঞপ্তি এখনো প্রকাশ হয়নি",
+    examDateBn: "১০০ নম্বরের MCQ ভর্তি পরীক্ষা (তারিখ বিজ্ঞপ্তিতে জানানো হবে)",
+    minGpaBn: "এসএসসি ও এইচএসসিতে ন্যূনতম ৩.০০, মোট ৬.৫০ (গত শিক্ষাবর্ষ অনুযায়ী)",
+    seatCountBn: "সারাদেশের অধিভুক্ত সরকারি ও বেসরকারি কলেজে লক্ষাধিক আসন",
     applyUrl: "http://app1.nu.edu.bd",
-    notesBn: "অনলাইন মেধা তালিকার ভিত্তিতে ১ম মেধা তালিকা, ২য় মেধা তালিকা ও রিলিজ স্লিপের মাধ্যমে সারাদেশের কলেজগুলোতে শিক্ষার্থী ভর্তি করা হয়।",
-    statusBadgeBn: "ভর্তি নির্দেশিকা ২০২৬-২৭",
-    sourceVerificationBn: "জাতীয় বিশ্ববিদ্যালয় ভর্তি উইং ও nu.ac.bd",
+    notesBn: "২০২৬-২৭ শিক্ষাবর্ষের অনার্স ভর্তি বিজ্ঞপ্তি ৭ ডিসেম্বর ২০২৬ পর্যন্ত প্রকাশ হয়নি। বিজ্ঞপ্তি প্রকাশ হলে আবেদন ও পরীক্ষার তারিখ এখানে হালনাগাদ করা হবে।",
+    statusBadgeBn: "বিজ্ঞপ্তির অপেক্ষায়",
+    sourceVerificationBn: "যাচাই: ১১ ডিসেম্বর ২০২৬ · জাতীয় বিশ্ববিদ্যালয় ও nu.ac.bd (বিজ্ঞপ্তি প্রকাশ হয়নি)",
+    noticeKeywordsBn: ["জাতীয় বিশ্ববিদ্যালয়"],
   },
+];
+
+export type AdmissionStatusKind =
+  | "application_upcoming"
+  | "application_open"
+  | "application_closed_exam_upcoming"
+  | "exam_ongoing"
+  | "exam_done"
+  | "tentative";
+
+export interface AdmissionLiveStatus {
+  kind: AdmissionStatusKind;
+  labelBn: string;
+  /** Days left to apply (only while application is open) */
+  daysLeft?: number;
+}
+
+const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+export function toBnDigits(value: number | string): string {
+  return String(value).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
+}
+
+const BN_MONTHS = [
+  "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+  "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর",
+];
+
+/** "2027-01-15" -> "১৫ জানুয়ারি ২০২৭" */
+export function formatBnDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${toBnDigits(d)} ${BN_MONTHS[m - 1]} ${toBnDigits(y)}`;
+}
+
+/**
+ * Date-driven admission status: the pill flips automatically as the
+ * application window and exam dates pass, so a closed deadline is never
+ * shown as an urgent upcoming date. Cards without verified ISO dates
+ * (circular not published yet) keep their honest static badge.
+ */
+export function getAdmissionLiveStatus(
+  adm: UniversityAdmission,
+  now: Date | null
+): AdmissionLiveStatus {
+  if (!now || !adm.applicationDeadlineISO) {
+    return { kind: "tentative", labelBn: adm.statusBadgeBn };
+  }
+  const today = now.toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+  const dayDiff = (iso: string) =>
+    Math.round((Date.parse(iso) - Date.parse(today)) / 86400000);
+
+  if (adm.applicationStartISO && today < adm.applicationStartISO) {
+    return {
+      kind: "application_upcoming",
+      labelBn: `আবেদন শুরু ${formatBnDate(adm.applicationStartISO)}`,
+    };
+  }
+  if (today <= adm.applicationDeadlineISO) {
+    const daysLeft = dayDiff(adm.applicationDeadlineISO);
+    return {
+      kind: "application_open",
+      daysLeft,
+      labelBn:
+        daysLeft === 0
+          ? "আবেদন চলছে · আজই শেষ দিন"
+          : `আবেদন চলছে · আর ${toBnDigits(daysLeft)} দিন`,
+    };
+  }
+  if (adm.examStartISO && today < adm.examStartISO) {
+    return {
+      kind: "application_closed_exam_upcoming",
+      labelBn: "আবেদন শেষ · পরীক্ষা আসন্ন",
+    };
+  }
+  if (adm.examEndISO && today <= adm.examEndISO) {
+    return { kind: "exam_ongoing", labelBn: "পরীক্ষা চলছে" };
+  }
+  if (adm.examEndISO) {
+    return { kind: "exam_done", labelBn: "পরীক্ষা সম্পন্ন" };
+  }
+  return { kind: "tentative", labelBn: adm.statusBadgeBn };
+}
+
+// =========================================================================
+// 8B. SSC 2027 SUBJECT-WISE EXAM ROUTINE
+// Source: Inter-Education Board Coordination Committee routine published
+// 24 August 2026 (written exams 14 March – 15 April 2027, practicals by
+// 22 April 2027), cross-checked 2026-12-11 against teachers.gov.bd,
+// RTV Online, Dhaka Prokash, Dinajpur TV and ShikkhaWeb full tables.
+// Same routine for the nine general education boards; Dakhil and SSC
+// Vocational routines are separate. All written exams start 10:00 AM.
+// =========================================================================
+export interface SscRoutineDay {
+  dateISO: string; // YYYY-MM-DD (Asia/Dhaka)
+  dayBn: string;
+  subjects: { nameBn: string; codeBn: string }[];
+  timeBn: string;
+}
+
+export const SSC_2027_ROUTINE_SOURCE_BN =
+  "আন্তঃশিক্ষা বোর্ড সমন্বয় কমিটি, প্রকাশ: ২৪ আগস্ট ২০২৬";
+
+export const SSC_2027_ROUTINE: SscRoutineDay[] = [
+  { dateISO: "2027-03-14", dayBn: "রবিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "বাংলা (আবশ্যিক) ১ম পত্র", codeBn: "১০১" },
+    { nameBn: "সহজ বাংলা ১ম পত্র", codeBn: "১০৩" },
+  ]},
+  { dateISO: "2027-03-16", dayBn: "মঙ্গলবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "বাংলা (আবশ্যিক) ২য় পত্র", codeBn: "১০২" },
+    { nameBn: "সহজ বাংলা ২য় পত্র", codeBn: "১০৪" },
+  ]},
+  { dateISO: "2027-03-18", dayBn: "বৃহস্পতিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "ইংরেজি (আবশ্যিক) ১ম পত্র", codeBn: "১০৭" },
+  ]},
+  { dateISO: "2027-03-21", dayBn: "রবিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "ইংরেজি (আবশ্যিক) ২য় পত্র", codeBn: "১০৮" },
+  ]},
+  { dateISO: "2027-03-22", dayBn: "সোমবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "তথ্য ও যোগাযোগ প্রযুক্তি", codeBn: "১৫৪" },
+  ]},
+  { dateISO: "2027-03-25", dayBn: "বৃহস্পতিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "গণিত (আবশ্যিক)", codeBn: "১০৯" },
+  ]},
+  { dateISO: "2027-03-28", dayBn: "রবিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "বাংলাদেশ ও বিশ্বপরিচয়", codeBn: "১৫০" },
+  ]},
+  { dateISO: "2027-03-30", dayBn: "মঙ্গলবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "পদার্থবিজ্ঞান (তত্ত্বীয়)", codeBn: "১৩৬" },
+    { nameBn: "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা", codeBn: "১৫৩" },
+    { nameBn: "ফিন্যান্স ও ব্যাংকিং", codeBn: "১৫২" },
+  ]},
+  { dateISO: "2027-04-01", dayBn: "বৃহস্পতিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "ভূগোল ও পরিবেশ", codeBn: "১১০" },
+  ]},
+  { dateISO: "2027-04-04", dayBn: "রবিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "রসায়ন (তত্ত্বীয়)", codeBn: "১৩৭" },
+    { nameBn: "পৌরনীতি ও নাগরিকতা", codeBn: "১৪০" },
+    { nameBn: "ব্যবসায় উদ্যোগ", codeBn: "১৪৩" },
+  ]},
+  { dateISO: "2027-04-06", dayBn: "মঙ্গলবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "গার্হস্থ্য বিজ্ঞান (তত্ত্বীয়)", codeBn: "১৫১" },
+    { nameBn: "কৃষিশিক্ষা (তত্ত্বীয়)", codeBn: "১৩৪" },
+    { nameBn: "সংগীত (তত্ত্বীয়)", codeBn: "১৪৯" },
+    { nameBn: "আরবি", codeBn: "১২১" },
+    { nameBn: "সংস্কৃত", codeBn: "১২৩" },
+    { nameBn: "পালি", codeBn: "১২৪" },
+    { nameBn: "শারীরিক শিক্ষা ও ক্রীড়া (তত্ত্বীয়)", codeBn: "১৩৩" },
+    { nameBn: "চারু ও কারুকলা (তত্ত্বীয়)", codeBn: "১৪৮" },
+  ]},
+  { dateISO: "2027-04-08", dayBn: "বৃহস্পতিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "হিসাববিজ্ঞান", codeBn: "১৪৬" },
+  ]},
+  { dateISO: "2027-04-11", dayBn: "রবিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "উচ্চতর গণিত (তত্ত্বীয়)", codeBn: "১২৬" },
+    { nameBn: "বিজ্ঞান", codeBn: "১২৭" },
+  ]},
+  { dateISO: "2027-04-13", dayBn: "মঙ্গলবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "জীববিজ্ঞান (তত্ত্বীয়)", codeBn: "১৩৮" },
+    { nameBn: "অর্থনীতি", codeBn: "১৪১" },
+  ]},
+  { dateISO: "2027-04-15", dayBn: "বৃহস্পতিবার", timeBn: "সকাল ১০টা", subjects: [
+    { nameBn: "ইসলাম ও নৈতিক শিক্ষা", codeBn: "১১১" },
+    { nameBn: "হিন্দুধর্ম ও নৈতিক শিক্ষা", codeBn: "১১২" },
+    { nameBn: "বৌদ্ধধর্ম ও নৈতিক শিক্ষা", codeBn: "১১৩" },
+    { nameBn: "খ্রিষ্টধর্ম ও নৈতিক শিক্ষা", codeBn: "১১৪" },
+  ]},
 ];
 
 // =========================================================================
