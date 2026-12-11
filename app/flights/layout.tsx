@@ -28,11 +28,20 @@ export const metadata: Metadata = {
     description: "শাহজালাল বিমানবন্দর ও অভ্যন্তরীণ ফ্লাইটের রিয়েল-টাইম অ্যারাইভাল ও ডিপার্চার গাইড।",
     url: "https://khujedekho.xyz/flights",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট স্ট্যাটাস - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট ও টিকিট | KhujeDekho",
     description: "লাইভ ফ্লাইট ট্র্যাকিং, এয়ারলাইন্স শিডিউল ও বিমানবন্দর তথ্য।",
+    images: ["/opengraph-image"],
   },
 };
 

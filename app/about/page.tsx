@@ -10,6 +10,28 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://khujedekho.xyz/about",
   },
+  openGraph: {
+    title: "আমাদের সম্পর্কে (About Us) | KhujeDekho (খুঁজে দেখো)",
+    description: "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর রিয়েল-টাইম গণপরিবহন, বাজার দর ও নাগরিক সেবা ডিরেক্টরি সুপার-অ্যাপ। আমাদের লক্ষ্য ও ভিশন সম্পর্কে জানুন।",
+    url: "https://khujedekho.xyz/about",
+    siteName: "KhujeDekho (খুঁজে দেখো)",
+    locale: "bn_BD",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "আমাদের সম্পর্কে (About Us) - KhujeDekho",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "আমাদের সম্পর্কে (About Us) | KhujeDekho",
+    description: "KhujeDekho (খুঁজে দেখো) — বাংলাদেশের ১ নম্বর রিয়েল-টাইম গণপরিবহন, বাজার দর ও নাগরিক সেবা ডিরেক্টরি সুপার-অ্যাপ। আমাদের লক্ষ্য ও ভিশন সম্পর্কে জানুন।",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function AboutPage() {

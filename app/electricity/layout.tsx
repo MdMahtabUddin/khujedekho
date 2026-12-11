@@ -31,11 +31,20 @@ export const metadata: Metadata = {
     description: "আপনার এলাকায় আজ কখন লোডশেডিং হবে এবং বিদ্যুৎ বিভ্রাটের লাইভ স্ট্যাটাস দেখুন।",
     url: "https://khujedekho.xyz/electricity",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "লাইভ লোডশেডিং শিডিউল ও বিদ্যুৎ বিভ্রাট মনিটর - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "লাইভ লোডশেডিং ও বিদ্যুৎ বিভ্রাট ট্র্যাকার | KhujeDekho",
     description: "ডিপিডিসি, ডেসকো ও পল্লী বিদ্যুতের লাইভ লোডশেডিং ও অভিযোগ কেন্দ্র।",
+    images: ["/opengraph-image"],
   },
 };
 

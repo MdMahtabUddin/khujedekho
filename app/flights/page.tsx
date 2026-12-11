@@ -299,16 +299,6 @@ export default function FlightSchedulePage() {
               <span className="bg-white/10 px-3 py-1 rounded-full border border-white/10 backdrop-blur-xs">
                 {lang === "bn" ? "✓ বহির্গমন ও আগমন উভয় তথ্য" : "✓ Departures & Arrivals Both Included"}
               </span>
-              <Link
-                href="/airports"
-                className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-zinc-950 px-4 py-1.5 rounded-full font-black text-xs transition-all shadow-md ml-auto sm:ml-0"
-              >
-                <span>
-                  {lang === "bn"
-                    ? "দেশের সকল ১৪টি বিমানবন্দরের পূর্ণ বিবরণ →"
-                    : "View All 14 Bangladesh Airports →"}
-                </span>
-              </Link>
             </div>
           </div>
 

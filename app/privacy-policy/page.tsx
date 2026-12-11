@@ -9,6 +9,28 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://khujedekho.xyz/privacy-policy",
   },
+  openGraph: {
+    title: "গোপনীয়তা নীতিমালা (Privacy Policy) | KhujeDekho (খুঁজে দেখো)",
+    description: "KhujeDekho (খুঁজে দেখো) প্ল্যাটফর্মের গোপনীয়তা নীতিমালা, কুকিজ ও গুগল অ্যাডসেন্স ডেটা পলিসি সম্পর্কে বিস্তারিত জানুন।",
+    url: "https://khujedekho.xyz/privacy-policy",
+    siteName: "KhujeDekho (খুঁজে দেখো)",
+    locale: "bn_BD",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "গোপনীয়তা নীতিমালা (Privacy Policy) - KhujeDekho",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "গোপনীয়তা নীতিমালা (Privacy Policy) | KhujeDekho",
+    description: "KhujeDekho (খুঁজে দেখো) প্ল্যাটফর্মের গোপনীয়তা নীতিমালা, কুকিজ ও গুগল অ্যাডসেন্স ডেটা পলিসি সম্পর্কে বিস্তারিত জানুন।",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function PrivacyPolicyPage() {

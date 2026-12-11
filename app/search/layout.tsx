@@ -21,6 +21,14 @@ export const metadata: Metadata = {
     description: "যাওয়ার আগে দেখে নিন প্রতিষ্ঠানটি এখন খোলা কিনা।",
     url: "https://khujedekho.xyz/search",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "দোকান, হাসপাতাল ও সেবা সার্চ - KhujeDekho",
+      },
+    ],
   },
 };
 

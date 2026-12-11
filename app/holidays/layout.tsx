@@ -27,11 +27,20 @@ export const metadata: Metadata = {
     description: "সব সরকারি, ব্যাংক ও ঐচ্ছিক ছুটির লাইভ কাউন্টডাউন ও দিনপঞ্জি।",
     url: "https://khujedekho.xyz/holidays",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "বাংলাদেশ সরকারি ছুটির ক্যালেন্ডার ২০২৬-২০২৭ - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "বাংলাদেশ সরকারি ছুটির ক্যালেন্ডার | KhujeDekho",
     description: "২০২৬ সালের সকল সাধারণ ও নির্বাহী ছুটি সহজে জানুন।",
+    images: ["/opengraph-image"],
   },
 };
 

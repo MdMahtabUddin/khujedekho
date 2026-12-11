@@ -9,6 +9,28 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://khujedekho.xyz/terms",
   },
+  openGraph: {
+    title: "ব্যবহারের শর্তাবলী (Terms of Service) | KhujeDekho (খুঁজে দেখো)",
+    description: "KhujeDekho (খুঁজে দেখো) ব্যবহারের সাধারণ নিয়ম ও আইনি শর্তাবলী সম্পর্কে অবগত হোন।",
+    url: "https://khujedekho.xyz/terms",
+    siteName: "KhujeDekho (খুঁজে দেখো)",
+    locale: "bn_BD",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "ব্যবহারের শর্তাবলী (Terms of Service) - KhujeDekho",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ব্যবহারের শর্তাবলী (Terms of Service) | KhujeDekho",
+    description: "KhujeDekho (খুঁজে দেখো) ব্যবহারের সাধারণ নিয়ম ও আইনি শর্তাবলী সম্পর্কে অবগত হোন।",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function TermsOfServicePage() {

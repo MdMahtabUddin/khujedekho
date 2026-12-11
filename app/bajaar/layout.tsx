@@ -26,11 +26,20 @@ export const metadata: Metadata = {
     description: "চাল, ডাল, তেল, পেঁয়াজ, মাংস ও শাকসবজির আজকের বাজারদর দেখে নিন।",
     url: "https://khujedekho.xyz/bajaar",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "আজকের কাঁচাবাজারের দরদাম তালিকা - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "আজকের কাঁচাবাজার দরদাম | KhujeDekho",
     description: "কাওরান বাজার ও ঢাকার নিত্যপণ্যের সরকারি ও খুচরা দরদাম।",
+    images: ["/opengraph-image"],
   },
 };
 

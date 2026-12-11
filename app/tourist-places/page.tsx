@@ -285,6 +285,20 @@ export default function TouristPlacesPage() {
     },
   ];
 
+  // FAQPage schema mirroring the visible FAQ accordion below (same faqData)
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqData.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
+  };
+
   const POPULAR_SEARCH_TAGS = [
     "সাজেক ভ্যালি",
     "কক্সবাজার সৈকত",
@@ -306,6 +320,10 @@ export default function TouristPlacesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       {/* Top row: back link + tourist police hotline */}

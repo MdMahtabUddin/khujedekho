@@ -28,11 +28,20 @@ export const metadata: Metadata = {
     description: "উত্তরা-মতিঝিল মেট্রোরেলের সময়সূচি, ট্রেনের ব্যবধান ও স্টেশনভিত্তিক ভাড়া চার্ট।",
     url: "https://khujedekho.xyz/metro",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "ঢাকা মেট্রোরেল (MRT Line-6) সময়সূচি ও ভাড়া - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ঢাকা মেট্রোরেল সময়সূচি ও স্টেশন গাইড | KhujeDekho",
     description: "মেট্রোরেল ট্রেনের সময়, ভাড়া ও রিচার্জ তথ্য।",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -325,8 +325,8 @@ export function buildGovServiceJsonLd(tabKey: keyof typeof GOV_SERVICES_SEO) {
           {
             "@type": "ListItem",
             position: 2,
-            name: "সরকারি ও নাগরিক সেবা",
-            item: "https://khujedekho.xyz/gov-services-jobs",
+            name: "কাগজপত্র — সরকারি ও নাগরিক সেবা",
+            item: "https://khujedekho.xyz/gov_services",
           },
           {
             "@type": "ListItem",

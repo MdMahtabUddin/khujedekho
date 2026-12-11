@@ -171,7 +171,7 @@ export const DOC_SERVICES = [
   },
   {
     key: "brta",
-    href: "/brta-guide",
+    href: "/gov-services-brta",
     icon: Car,
     tint: "bg-sky-50 text-sky-600 ring-sky-600/15 dark:bg-sky-500/10 dark:text-sky-400 dark:ring-sky-500/20",
     title: "ড্রাইভিং লাইসেন্স (BRTA)",
@@ -202,7 +202,7 @@ export const DOC_SERVICES = [
 /* More gov services — revealed by the hero "সব সরকারি সেবা দেখুন"    */
 /* toggle. These modules live outside the portal switcher below —     */
 /* mostly on their own detail routes; the GD card points to           */
-/* /police-services, which now hosts the merged online-GD guide.      */
+/* /gov-services-police-services, which now hosts the merged online-GD guide.      */
 /* Icons/tints mirror the portal's SERVICE_MODULES definitions in     */
 /* GovServicesClient.                                                 */
 /* ------------------------------------------------------------------ */
@@ -236,7 +236,7 @@ const MORE_SERVICES = [
   },
   {
     key: "gd_police",
-    href: "/police-services",
+    href: "/gov-services-police-services",
     icon: ShieldCheck,
     tint: "bg-blue-50 text-blue-600 ring-blue-600/15 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20",
     title: "অনলাইন জিডি ও পুলিশ ক্লিয়ারেন্স",
@@ -466,9 +466,9 @@ const GUIDE_TABS = [
 
 const EXPIRY_TYPES = [
   { id: "passport", label: "ই-পাসপোর্ট", href: "/gov-services-passport", cta: "পাসপোর্ট রিনিউ গাইড ও ফি" },
-  { id: "driving", label: "ড্রাইভিং লাইসেন্স", href: "/brta-guide", cta: "লাইসেন্স নবায়ন গাইড ও ফি" },
+  { id: "driving", label: "ড্রাইভিং লাইসেন্স", href: "/gov-services-brta", cta: "লাইসেন্স নবায়ন গাইড ও ফি" },
   { id: "trade", label: "ট্রেড লাইসেন্স", href: "/gov-services-public_demanded", cta: "ট্রেড লাইসেন্স নবায়ন গাইড" },
-  { id: "vehicle", label: "যানবাহনের ট্যাক্স টোকেন/ফিটনেস", href: "/brta-guide", cta: "যানবাহন ফি ও নবায়ন গাইড" },
+  { id: "vehicle", label: "যানবাহনের ট্যাক্স টোকেন/ফিটনেস", href: "/gov-services-brta", cta: "যানবাহন ফি ও নবায়ন গাইড" },
 ] as const;
 
 /* ------------------------------------------------------------------ */

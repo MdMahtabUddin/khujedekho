@@ -8,6 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Always enforce official production domain for Search Engine indexation
   const baseUrl = "https://khujedekho.xyz";
   const now = new Date();
+  // Fixed content-update date for static pages so <lastmod> stays truthful:
+  // live-data pages keep "now", rarely-changing pages must not claim a fresh
+  // modification on every sitemap regeneration.
+  const contentUpdated = new Date("2026-12-09T00:00:00+06:00");
 
   // Core high-traffic transit and live utility pages
   const coreHubUrls: MetadataRoute.Sitemap = [
@@ -85,13 +89,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/emergency-helpline`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.97,
     },
     {
       url: `${baseUrl}/blood`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -127,7 +131,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/app`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -148,12 +152,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "hourly",
       priority: 0.98,
-    },
-    {
-      url: `${baseUrl}/airports`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.85,
     },
     {
       url: `${baseUrl}/gov_services`,
@@ -213,56 +211,50 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/brta-guide`,
-      lastModified: now,
+      url: `${baseUrl}/gov-services-brta`,
+      lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.94,
     },
     {
-      url: `${baseUrl}/police-services`,
-      lastModified: now,
+      url: `${baseUrl}/gov-services-police-services`,
+      lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.93,
     },
     {
       url: `${baseUrl}/post-codes`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.92,
     },
     {
       url: `${baseUrl}/add-business`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
-      url: `${baseUrl}/brand`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
       url: `${baseUrl}/about`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: now,
+      lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.6,
     },

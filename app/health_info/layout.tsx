@@ -40,10 +40,73 @@ export const metadata: Metadata = {
     description:
       "৬৪ জেলার সরকারি হাসপাতাল, ২৪/৭ অ্যাম্বুলেন্স, ব্লাড ব্যাংক ও মেডিকেল টেস্ট ফি।",
     url: "https://khujedekho.xyz/health_info",
+    siteName: "KhujeDekho (খুঁজে দেখো)",
+    locale: "bn_BD",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "স্বাস্থ্যবন্ধু • ShasthoBondhu — জরুরি স্বাস্থ্য ও হাসপাতাল গাইড - KhujeDekho",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "জরুরি স্বাস্থ্য, হাসপাতাল ও ব্লাড ব্যাংক | KhujeDekho",
+    description:
+      "৬৪ জেলার সরকারি হাসপাতাল, ২৪/৭ অ্যাম্বুলেন্স, ব্লাড ব্যাংক ও মেডিকেল টেস্ট ফি।",
+    images: ["/opengraph-image"],
   },
 };
 
+const healthJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "হোম (Home)",
+          item: "https://khujedekho.xyz",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "স্বাস্থ্যবন্ধু — জরুরি স্বাস্থ্য ও হাসপাতাল",
+          item: "https://khujedekho.xyz/health_info",
+        },
+      ],
+    },
+    {
+      "@type": "Service",
+      name: "স্বাস্থ্যবন্ধু • ShasthoBondhu — জরুরি স্বাস্থ্য, হাসপাতাল, অ্যাম্বুলেন্স ও ব্লাড ব্যাংক গাইড",
+      description:
+        "বাংলাদেশের ৬৪ জেলার সরকারি মেডিকেল কলেজ হাসপাতাল, ওপিডি টিকিট সময়সূচি, ২৪/৭ অ্যাম্বুলেন্স, রক্তদান ও ব্লাড ব্যাংক এবং প্রাইভেট ডায়াগনস্টিক টেস্ট ফি।",
+      url: "https://khujedekho.xyz/health_info",
+      areaServed: {
+        "@type": "Country",
+        name: "Bangladesh",
+      },
+      availableLanguage: ["bn", "en"],
+      provider: {
+        "@id": "https://khujedekho.xyz/#organization",
+      },
+    },
+  ],
+};
+
 export default function HealthInfoLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(healthJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

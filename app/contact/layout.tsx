@@ -13,6 +13,14 @@ export const metadata: Metadata = {
     url: "https://khujedekho.xyz/contact",
     type: "website",
     locale: "bn_BD",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "যোগাযোগ করুন | KhujeDekho (খুঁজে দেখো) - KhujeDekho",
+      },
+    ],
   },
 };
 

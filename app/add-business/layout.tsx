@@ -20,6 +20,14 @@ export const metadata: Metadata = {
     description: "KhujeDekho প্ল্যাটফর্মে বিনামূল্যে আপনার ব্যবসা বা সেবা তালিকাভুক্ত করুন।",
     url: "https://khujedekho.xyz/add-business",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "আপনার প্রতিষ্ঠান যুক্ত করুন - KhujeDekho",
+      },
+    ],
   },
 };
 

@@ -24,11 +24,20 @@ export const metadata: Metadata = {
     description: "ঢাকার লাইভ বাতাস দূষণ সূচক ও আবহাওয়ার সার্বক্ষণিক আপডেট।",
     url: "https://khujedekho.xyz/weather-aqi",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "ঢাকার লাইভ বায়ুমান (AQI) ও আবহাওয়া - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ঢাকার বায়ুমান সূচক ও আবহাওয়া | KhujeDekho",
     description: "রিয়েল-টাইম AQI এবং আবহাওয়ার পূর্বাভাস।",
+    images: ["/opengraph-image"],
   },
 };
 

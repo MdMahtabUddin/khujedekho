@@ -30,11 +30,20 @@ export const metadata: Metadata = {
     description: "দক্ষিণাঞ্চলের সব লঞ্চের সময়সূচি, কেবিন ভাড়া ও ফেরিঘাটের গাড়ির লাইন রিয়েল-টাইম দেখুন।",
     url: "https://khujedekho.xyz/launches",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "সদরঘাট লঞ্চ সময়সূচি ও ফেরিঘাট লাইভ ট্র্যাকার - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "সদরঘাট লঞ্চের সময়সূচি ও ফেরিঘাট লাইভ কিউ | KhujeDekho",
     description: "লঞ্চের সময়সূচি, কেবিন ভাড়া ও ফেরিঘাটের লাইভ স্ট্যাটাস।",
+    images: ["/opengraph-image"],
   },
 };
 

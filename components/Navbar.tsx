@@ -425,7 +425,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/brta-guide"
+                          href="/gov-services-brta"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-sky-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-sky-700 transition-colors"
                         >
@@ -502,7 +502,7 @@ export function Navbar() {
                       </li>
                       <li>
                         <Link
-                          href="/police-services"
+                          href="/gov-services-police-services"
                           onClick={() => setCivicMenuOpen(false)}
                           className="flex items-start gap-2 rounded-xl p-1.5 hover:bg-blue-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-blue-700 transition-colors"
                         >
@@ -1188,7 +1188,7 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "তেল ও সিএনজি রেশনিং" : "Fuel & CNG"}</span>
               </Link>
               <Link
-                href="/brta-guide"
+                href="/gov-services-brta"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 hover:border-emerald-400"
               >
@@ -1237,7 +1237,7 @@ export function Navbar() {
                 <span className="truncate">{lang === "bn" ? "পাসপোর্ট ও এনআইডি ফি" : "Govt Fees"}</span>
               </Link>
               <Link
-                href="/police-services"
+                href="/gov-services-police-services"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/50 p-2.5 text-blue-950 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-200"
               >

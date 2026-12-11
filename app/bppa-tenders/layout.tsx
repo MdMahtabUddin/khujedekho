@@ -22,6 +22,14 @@ export const metadata: Metadata = {
     url: "https://khujedekho.xyz/bppa-tenders",
     type: "website",
     locale: "bn_BD",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "সরকারি ই-জিপি দরপত্র ও বিপিপিএ (BPPA) - KhujeDekho",
+      },
+    ],
   },
 };
 

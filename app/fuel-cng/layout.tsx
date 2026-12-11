@@ -33,11 +33,20 @@ export const metadata: Metadata = {
     description: "আজকের অকটেন, পেট্রোল, ডিজেল, সিএনজি সরকারি রেট এবং সিএনজি রেশনিং লাইভ কাউন্টডাউন।",
     url: "https://khujedekho.xyz/fuel-cng",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "জ্বালানি তেলের দাম, সিএনজি রেশনিং ও পাম্প ডিরেক্টরি - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "বাংলাদেশ জ্বালানি তেল ও সিএনজি ডিরেক্টরি | KhujeDekho",
     description: "বিপিসি অনুমোদিত তেলের দাম, সিএনজি রেশনিং সময় ও ২৪/৭ পাম্পের তালিকা।",
+    images: ["/opengraph-image"],
   },
 };
 

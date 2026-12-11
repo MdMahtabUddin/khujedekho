@@ -27,11 +27,20 @@ export const metadata: Metadata = {
     url: "https://khujedekho.xyz/emergency-helpline",
     type: "website",
     locale: "bn_BD",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "বাংলাদেশ ২৪/৭ জরুরি হেল্পলাইন ও টোল-ফ্রি নম্বর - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "বাংলাদেশ ২৪/৭ জরুরি হেল্পলাইন নম্বর | KhujeDekho",
     description: "৯৯৯, ১৬২৬৩, ৩৩৩, ১০৯, ১০৯৮ ও সকল সরকারি টোল-ফ্রি নম্বর।",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -114,6 +114,31 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
+      {
+        userAgent: "DuckAssistBot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "MistralAI-User",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "GoogleOther",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "AI2Bot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
+      {
+        userAgent: "Diffbot",
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
+      },
     ],
     sitemap: "https://khujedekho.xyz/sitemap.xml",
     host: "https://khujedekho.xyz",

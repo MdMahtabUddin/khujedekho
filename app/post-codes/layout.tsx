@@ -28,11 +28,20 @@ export const metadata: Metadata = {
     description: "৬৪ জেলার সকল থানা ও পোস্ট অফিসের সঠিক পোস্ট কোড খুঁজুন এবং ১ ক্লিকে কপি করুন।",
     url: "https://khujedekho.xyz/post-codes",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "বাংলাদেশ সকল জেলা পোস্ট কোড ডিরেক্টরি - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "বাংলাদেশ পোস্ট কোড ডিরেক্টরি | KhujeDekho",
     description: "এনআইডি, পাসপোর্ট ও কুরিয়ার পার্সেলের সঠিক পোস্ট কোড ফাইন্ডার।",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -24,11 +24,20 @@ export const metadata: Metadata = {
     description: "এলাকাভিত্তিক ফ্ল্যাট ও মেস ভাড়া, ভাড়ার চুক্তিপত্র ও ভাড়াটিয়া নীতিমালা।",
     url: "https://khujedekho.xyz/house-rent",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "বাড়ি ভাড়া ডিরেক্টরি ও ফ্ল্যাট ভাড়া গাইড - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "বাড়ি ভাড়া ও মেস ডিরেক্টরি | KhujeDekho",
     description: "ঢাকা ও বিভাগীয় শহরের এলাকাভিত্তিক ফ্ল্যাট ও বাড়ি ভাড়ার সঠিক তথ্য।",
+    images: ["/opengraph-image"],
   },
 };
 

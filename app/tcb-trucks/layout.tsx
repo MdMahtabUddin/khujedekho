@@ -27,11 +27,20 @@ export const metadata: Metadata = {
     description: "আপনার নিকটস্থ টিসিবি ট্রাকের আজকের অবস্থান ও পণ্যের সরকারি মূল্য তালিকা জেনে নিন।",
     url: "https://khujedekho.xyz/tcb-trucks",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "টিসিবি ট্রাক সেল আজকের লোকেশন ও ন্যায্যমূল্য তালিকা - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "টিসিবি ট্রাক সেল আজকের অবস্থান ও মূল্য | KhujeDekho",
     description: "টিসিবি ট্রাকের লোকেশন ও সয়াবিন তেল, চিনি, ডালের মূল্য তালিকা।",
+    images: ["/opengraph-image"],
   },
 };
 

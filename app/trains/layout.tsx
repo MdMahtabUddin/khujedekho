@@ -34,11 +34,20 @@ export const metadata: Metadata = {
       "সকল আন্তঃনগর ট্রেনের সময়সূচি, টিকিট প্রাপ্যতা, ভাড়ার চার্ট ও লাইভ ট্রেন রানিং স্ট্যাটাস।",
     url: "https://khujedekho.xyz/trains",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও লাইভ ট্র্যাকিং - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "বাংলাদেশ রেলওয়ে ট্রেন শিডিউল ও টিকিট | KhujeDekho",
     description: "ট্রেনের সময়সূচি, লাইভ লোকেশন ও টিকিট প্রাপ্যতা জেনে নিন।",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -1,4 +1,4 @@
-﻿// app/brta-guide/layout.tsx - SEO Layout for BRTA Driving License, Fees & Traffic Signs
+// app/gov-services-brta/layout.tsx - SEO Layout for BRTA Driving License, Fees & Traffic Signs
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,18 +19,27 @@ export const metadata: Metadata = {
     "বিআরটিএ হেল্পলাইন ১৬১০৭",
   ],
   alternates: {
-    canonical: "https://khujedekho.xyz/brta-guide",
+    canonical: "https://khujedekho.xyz/gov-services-brta",
   },
   openGraph: {
     title: "বিআরটিএ ড্রাইভিং লাইসেন্স, ফি ও ট্রাফিক সাইন | KhujeDekho",
     description: "অনলাইনে লার্নার আবেদন, স্মার্ট কার্ড ফি, ট্রাফিক সাইন এবং বিআরটিএ সার্কেল অফিস নির্দেশিকা।",
-    url: "https://khujedekho.xyz/brta-guide",
+    url: "https://khujedekho.xyz/gov-services-brta",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "বিআরটিএ ড্রাইভিং লাইসেন্স, ফি ও ট্রাফিক সাইন - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "বিআরটিএ ড্রাইভিং লাইসেন্স গাইড | KhujeDekho",
     description: "দালাল ছাড়া সরাসরি বিএসপি পোর্টালে লার্নার ও স্মার্ট কার্ড ড্রাইভিং লাইসেন্স পাওয়ার সঠিক নিয়ম।",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -50,7 +59,7 @@ const brtaJsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "বিআরটিএ ড্রাইভিং লাইসেন্স ও ফি হাব",
-          "item": "https://khujedekho.xyz/brta-guide",
+          "item": "https://khujedekho.xyz/gov-services-brta",
         },
       ],
     },

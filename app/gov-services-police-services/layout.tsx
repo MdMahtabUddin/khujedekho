@@ -1,4 +1,4 @@
-﻿// app/police-services/layout.tsx - SEO Layout for Online GD, FIR & Police Clearance Guide
+// app/gov-services-police-services/layout.tsx - SEO Layout for Online GD, FIR & Police Clearance Guide
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,18 +24,27 @@ export const metadata: Metadata = {
     "পুলিশ সাইবার ক্রাইম হেল্পলাইন",
   ],
   alternates: {
-    canonical: "https://khujedekho.xyz/police-services",
+    canonical: "https://khujedekho.xyz/gov-services-police-services",
   },
   openGraph: {
     title: "অনলাইন জিডি, মামলা ও পুলিশ ভেরিফিকেশন গাইড | KhujeDekho",
     description: "ঘরে বসে ৩ মিনিটে অনলাইন জিডি, এফআইআর আইনি অধিকার ও পুলিশ ক্লিয়ারেন্স আবেদন পদ্ধতি।",
-    url: "https://khujedekho.xyz/police-services",
+    url: "https://khujedekho.xyz/gov-services-police-services",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "অনলাইন জিডি, মামলা ও পুলিশ ভেরিফিকেশন গাইড - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "নাগরিক পুলিশ সেবা ও অনলাইন জিডি গাইড | KhujeDekho",
     description: "অনলাইন জিডি, মামলা ও পুলিশ ক্লিয়ারেন্স সংক্রান্ত সকল তথ্য ও আইনি পরামর্শ।",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -55,7 +64,7 @@ const policeServicesJsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "নাগরিক পুলিশ সেবা ও অনলাইন জিডি",
-          "item": "https://khujedekho.xyz/police-services",
+          "item": "https://khujedekho.xyz/gov-services-police-services",
         },
       ],
     },

@@ -21,6 +21,14 @@ export const metadata: Metadata = {
     url: "https://khujedekho.xyz/aj-saradin",
     type: "website",
     locale: "bn_BD",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "আজ সারাদিন - বাংলাদেশের লাইভ ব্রেকিং নিউজ - KhujeDekho",
+      },
+    ],
   },
 };
 

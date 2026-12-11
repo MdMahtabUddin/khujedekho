@@ -28,11 +28,20 @@ export const metadata: Metadata = {
     description: "যাওয়ার আগে দেখে নিন ঢাকার কোন শপিং মল ও মার্কেট আজ খোলা নাকি বন্ধ।",
     url: "https://khujedekho.xyz/market-holidays",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "ঢাকার মার্কেট সাপ্তাহিক ছুটির দিন তালিকা - KhujeDekho",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ঢাকার মার্কেট ছুটির তালিকা | KhujeDekho",
     description: "কোন মার্কেট কোন দিন বন্ধ — যাওয়ার আগে নিশ্চিত হোন।",
+    images: ["/opengraph-image"],
   },
 };
 
