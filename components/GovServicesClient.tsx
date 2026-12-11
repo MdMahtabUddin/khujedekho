@@ -323,29 +323,83 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
   const [eduNoticeCategory, setEduNoticeCategory] = useState<string>("all");
   const [liveEduNotices, setLiveEduNotices] = useState<any[]>([]);
   const [isFetchingEduNotices, setIsFetchingEduNotices] = useState(false);
-  const [eduNoticesLastSync, setEduNoticesLastSync] = useState<string>("");
+  // Freshness metadata from the API itself (not the client clock): where the
+  // data came from and when it was actually scraped from the source sites.
+  const [eduNoticesMeta, setEduNoticesMeta] = useState<{
+    source: "live" | "cache" | "fallback";
+    lastSync: string | null;
+    includesFallback: boolean;
+    stale?: boolean;
+  } | null>(null);
+  const [eduNoticesError, setEduNoticesError] = useState(false);
 
-  const fetchEduNotices = useCallback(async () => {
+  const fetchEduNotices = useCallback(async (forceFresh: boolean = false) => {
     setIsFetchingEduNotices(true);
     try {
-      const res = await fetch(`/api/education-notices?_t=${Date.now()}`, { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.notices) {
-          setLiveEduNotices(data.notices);
-          setEduNoticesLastSync(new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }));
-        }
+      const res = await fetch(`/api/education-notices${forceFresh ? "?fresh=1" : ""}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (Array.isArray(data.notices)) {
+        setLiveEduNotices(data.notices);
+        setEduNoticesMeta({
+          source: data.source ?? (data.fallback ? "fallback" : data.fromCache ? "cache" : "live"),
+          lastSync: data.lastSync ?? null,
+          includesFallback: !!data.includesFallback,
+          stale: !!data.stale,
+        });
+        setEduNoticesError(false);
       }
     } catch (err) {
+      // Keep showing the last known notices (labeled with their real sync
+      // time); only surface the error state when we have nothing to show.
       console.warn("Failed to load edu notices:", err);
+      setEduNoticesError(true);
     } finally {
       setIsFetchingEduNotices(false);
     }
   }, []);
 
+  // Initial load + live polling: while the education section is open, refetch
+  // every 60s (and whenever the tab regains focus) so a newly published
+  // SSC/HSC result or board notice appears on its own, without a page reload.
   useEffect(() => {
     fetchEduNotices();
   }, [fetchEduNotices]);
+
+  useEffect(() => {
+    if (activeTab !== "education") return;
+    const poll = setInterval(() => {
+      if (typeof document === "undefined" || !document.hidden) fetchEduNotices();
+    }, 60000);
+    const onVisible = () => {
+      if (!document.hidden) fetchEduNotices();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onVisible);
+    return () => {
+      clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onVisible);
+    };
+  }, [activeTab, fetchEduNotices]);
+
+  // Honest freshness label derived from the API metadata.
+  const eduFreshnessLabel = (() => {
+    if (!eduNoticesMeta) return "";
+    if (eduNoticesMeta.source === "fallback" || !eduNoticesMeta.lastSync) {
+      return "সরাসরি সংযোগ পাওয়া যাচ্ছে না — সংরক্ষিত তথ্য দেখানো হচ্ছে";
+    }
+    const when = new Date(eduNoticesMeta.lastSync).toLocaleString("bn-BD", {
+      timeZone: "Asia/Dhaka",
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    return eduNoticesMeta.stale
+      ? `সর্বশেষ হালনাগাদ: ${when} (নতুন তথ্য আনা যায়নি)`
+      : `সর্বশেষ হালনাগাদ: ${when}`;
+  })();
 
   // Real-Time Live Admission Notices from UGC, Ministry & Public University Portals
   const liveAdmissionNotices = useMemo(() => {
@@ -361,16 +415,18 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
     );
   }, [liveEduNotices]);
 
+  // Only genuine SSC/HSC notices belong in the results section — the old
+  // filter also admitted every "general" ministry notice, so the strip showed
+  // unrelated items (stipends, essay competitions) under the SSC/HSC heading.
   const liveSscHscNotices = useMemo(() => {
     return liveEduNotices.filter(
       (n) =>
         n.category === "ssc" ||
         n.category === "hsc" ||
-        n.category === "general" ||
         n.titleBn?.includes("এসএসসি") ||
         n.titleBn?.includes("এইচএসসি") ||
-        n.titleBn?.includes("রুটিন") ||
-        n.titleBn?.includes("পরীক্ষা")
+        n.titleBn?.includes("দাখিল") ||
+        n.titleBn?.includes("আলিম")
     );
   }, [liveEduNotices]);
 
@@ -1146,7 +1202,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                       : "bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300"
                   }`}
                 >
-                  {toBnDigit(EDUCATION_BOARD_UPDATES.length)}
+                  {toBnDigit(liveSscHscNotices.length > 0 ? liveSscHscNotices.length : EDUCATION_BOARD_UPDATES.length)}
                 </span>
               </button>
 
@@ -1190,7 +1246,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 </div>
                 <button
                   type="button"
-                  onClick={fetchEduNotices}
+                  onClick={() => fetchEduNotices(true)}
                   disabled={isFetchingEduNotices}
                   title="ভর্তি নোটিশ রিফ্রেশ করুন"
                   className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 transition-colors cursor-pointer shrink-0"
@@ -1214,7 +1270,7 @@ ${gdApplicantName || "[আপনার নাম]"}
                 </div>
                 <button
                   type="button"
-                  onClick={fetchEduNotices}
+                  onClick={() => fetchEduNotices(true)}
                   disabled={isFetchingEduNotices}
                   title="রিফ্রেশ করুন"
                   className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 transition-colors cursor-pointer shrink-0"
@@ -1265,15 +1321,15 @@ ${gdApplicantName || "[আপনার নাম]"}
                       <span className="text-xs font-bold text-cyan-950 dark:text-cyan-100">
                         লাইভ বিশ্ববিদ্যালয় ভর্তি সার্কুলার ও অফিসিয়াল প্রেস নোটিশ
                       </span>
-                      {eduNoticesLastSync && (
+                      {eduFreshnessLabel && (
                         <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">
-                          (রিয়েল-টাইম সিঙ্ক: {eduNoticesLastSync})
+                          ({eduFreshnessLabel})
                         </span>
                       )}
                     </div>
                     <button
                       type="button"
-                      onClick={fetchEduNotices}
+                      onClick={() => fetchEduNotices(true)}
                       disabled={isFetchingEduNotices}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-700 hover:bg-cyan-600 text-white font-semibold text-[11px] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                     >
@@ -1419,6 +1475,59 @@ ${gdApplicantName || "[আপনার নাম]"}
                 </div>
               </div>
 
+              {/* Freshness states: first load skeleton / honest error (no fake "live") */}
+              {isFetchingEduNotices && liveSscHscNotices.length === 0 && !eduNoticesMeta && (
+                <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-xs space-y-3" aria-busy="true">
+                  <div className="flex items-center gap-2 text-xs font-bold text-cyan-950 dark:text-cyan-100">
+                    <RefreshCw className="h-3.5 w-3.5 animate-spin text-cyan-700" />
+                    <span>শিক্ষা বোর্ড থেকে সর্বশেষ ফলাফল ও নোটিশ আনা হচ্ছে...</span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    {[0, 1, 2, 3].map((i) => (
+                      <div key={i} className="h-[68px] rounded-2xl bg-zinc-100 dark:bg-zinc-800 animate-pulse" />
+                    ))}
+                  </div>
+                </div>
+              )}
+              {eduNoticesError && liveSscHscNotices.length === 0 && (
+                <div className="rounded-[1.75rem] border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/20 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-xs font-semibold text-amber-950 dark:text-amber-200">
+                    এই মুহূর্তে শিক্ষা বোর্ডের সর্বশেষ তথ্য আনা যাচ্ছে না। নিচের যাচাইকৃত ফলাফল তথ্য ও অফিসিয়াল পোর্টাল লিংক ব্যবহার করুন।
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => fetchEduNotices(true)}
+                    disabled={isFetchingEduNotices}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cyan-700 hover:bg-cyan-600 text-white font-semibold text-[11px] transition-all cursor-pointer shrink-0 disabled:opacity-50"
+                  >
+                    <RefreshCw className={`h-3 w-3 ${isFetchingEduNotices ? "animate-spin" : ""}`} />
+                    <span>আবার চেষ্টা করুন</span>
+                  </button>
+                </div>
+              )}
+
+              {eduNoticesMeta && !eduNoticesError && liveSscHscNotices.length === 0 && (
+                <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold text-cyan-950 dark:text-cyan-100">
+                      এই মুহূর্তে নতুন এসএসসি/এইচএসসি ফলাফল বা বোর্ড নোটিশ নেই
+                    </p>
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      বোর্ড বা মন্ত্রণালয় নতুন নোটিশ প্রকাশ করলেই তা এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে। {eduFreshnessLabel}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => fetchEduNotices(true)}
+                    disabled={isFetchingEduNotices}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cyan-700 hover:bg-cyan-600 text-white font-semibold text-[11px] transition-all cursor-pointer shrink-0 disabled:opacity-50"
+                  >
+                    <RefreshCw className={`h-3 w-3 ${isFetchingEduNotices ? "animate-spin" : ""}`} />
+                    <span>{isFetchingEduNotices ? "সিঙ্ক হচ্ছে..." : "এখনই যাচাই করুন"}</span>
+                  </button>
+                </div>
+              )}
+
               {/* Real-Time Live SSC & HSC Exam Routine & Board Notice Board (Same style as Public Varsity) */}
               {liveSscHscNotices.length > 0 && (
                 <div className="rounded-[1.75rem] border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-xs space-y-3">
@@ -1431,15 +1540,15 @@ ${gdApplicantName || "[আপনার নাম]"}
                       <span className="text-xs font-bold text-cyan-950 dark:text-cyan-100">
                         লাইভ এসএসসি ও এইচএসসি পরীক্ষার রুটিন, ফলাফল ও বোর্ড নোটিশ
                       </span>
-                      {eduNoticesLastSync && (
+                      {eduFreshnessLabel && (
                         <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">
-                          (রিয়েল-টাইম সিঙ্ক: {eduNoticesLastSync})
+                          ({eduFreshnessLabel})
                         </span>
                       )}
                     </div>
                     <button
                       type="button"
-                      onClick={fetchEduNotices}
+                      onClick={() => fetchEduNotices(true)}
                       disabled={isFetchingEduNotices}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-700 hover:bg-cyan-600 text-white font-semibold text-[11px] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                     >
@@ -1713,10 +1822,10 @@ ${gdApplicantName || "[আপনার নাম]"}
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0 text-[11px] text-cyan-800 dark:text-cyan-300 font-bold">
-                  {eduNoticesLastSync && <span>সর্বশেষ সিঙ্ক: {eduNoticesLastSync}</span>}
+                  {eduFreshnessLabel && <span>{eduFreshnessLabel}</span>}
                   <button
                     type="button"
-                    onClick={fetchEduNotices}
+                    onClick={() => fetchEduNotices(true)}
                     disabled={isFetchingEduNotices}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cyan-700 hover:bg-cyan-600 text-white font-semibold transition-all shadow-md shadow-cyan-800/25 cursor-pointer  disabled:opacity-50"
                   >

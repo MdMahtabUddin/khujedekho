@@ -4,7 +4,11 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 
-export const revalidate = 3600;
+// Always run fresh: SSC/HSC result & board notices must show as soon as the
+// source sites publish them. (Previously revalidate=3600 cached GET responses
+// for up to an hour, so new notices lagged behind.)
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export interface EducationNoticeItem {
   id: string;
@@ -19,10 +23,15 @@ export interface EducationNoticeItem {
   isUrgent: boolean;
 }
 
-// In-memory cache (15-minute TTL)
+// Short in-memory cache (60-second TTL) — only to avoid hammering the
+// government source sites on every page view. Manual refresh (?fresh=1)
+// bypasses it, and the client polls every 60s, so a newly published notice
+// appears within about a minute instead of up to 15 minutes / 1 hour.
 let cachedNotices: EducationNoticeItem[] | null = null;
+let cachedIncludesFallback = false;
 let lastFetchTime = 0;
-const CACHE_TTL_MS = 15 * 60 * 1000;
+let inFlightScrape: Promise<{ notices: EducationNoticeItem[]; includesFallback: boolean }> | null = null;
+const CACHE_TTL_MS = 60 * 1000;
 
 // Curated authentic fallbacks in case network timeout
 const FALLBACK_NOTICES: EducationNoticeItem[] = [
@@ -139,6 +148,7 @@ const FALLBACK_NOTICES: EducationNoticeItem[] = [
 async function bypassAndFetch(url: string, timeoutMs = 6000): Promise<string | null> {
   try {
     const res = await fetch(url, {
+      cache: "no-store",
       headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) KhujeDekho/2.0" },
       signal: AbortSignal.timeout(timeoutMs),
     });
@@ -167,6 +177,7 @@ async function bypassAndFetch(url: string, timeoutMs = 6000): Promise<string | n
     const vcookie = vres.headers.get("set-cookie");
 
     const finalRes = await fetch(url, {
+      cache: "no-store",
       headers: {
         Cookie: (cookie ? cookie + "; " : "") + (vcookie || ""),
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) KhujeDekho/2.0",
@@ -182,14 +193,14 @@ async function bypassAndFetch(url: string, timeoutMs = 6000): Promise<string | n
 
 function categorizeNotice(title: string): "hsc" | "ssc" | "admission" | "admin" | "general" {
   const t = title.toLowerCase();
-  if (t.includes("এইচএসসি") || t.includes("hsc") || t.includes("আলিম") || t.includes("দাখিল")) return "hsc";
-  if (t.includes("এসএসসি") || t.includes("ssc")) return "ssc";
+  if (t.includes("এইচএসসি") || t.includes("hsc") || t.includes("আলিম")) return "hsc";
+  if (t.includes("এসএসসি") || t.includes("ssc") || t.includes("দাখিল")) return "ssc";
   if (t.includes("ভর্তি") || t.includes("admission") || t.includes("একাদশ")) return "admission";
   if (t.includes("বিসিএস") || t.includes("নিয়োগ") || t.includes("পদায়ন") || t.includes("বদলি")) return "admin";
   return "general";
 }
 
-async function scrapeEducationNotices(): Promise<EducationNoticeItem[]> {
+async function scrapeEducationNotices(): Promise<{ notices: EducationNoticeItem[]; includesFallback: boolean }> {
   const targets = [
     {
       source: "SHED",
@@ -246,69 +257,104 @@ async function scrapeEducationNotices(): Promise<EducationNoticeItem[]> {
     }
   }
 
-  // Always make sure the top live HSC 2026 result & re-scrutiny is pinned
-  const topPinned: EducationNoticeItem = {
-    id: "live-hsc-2026-pin",
-    source: "INTER_BOARD",
-    sourceNameBn: "আন্তঃশিক্ষা বোর্ড সমন্বয় সাব-কমিটি",
-    sourceUrl: "https://rescrutiny.eduboardresults.gov.bd",
-    title: "HSC 2026 Results Published Today (31 Oct) - Online Re-scrutiny Open 1 to 7 Nov",
-    titleBn: "এইচএসসি পরীক্ষা ২০২৬-এর ফলাফল প্রকাশিত — ১ থেকে ৭ নভেম্বর পর্যন্ত অনলাইনে খাতা পুনর্নিরীক্ষণ আবেদন গ্রহণ",
-    publishDateBn: "৩১-১০-২০২৬",
-    fileUrl: "https://rescrutiny.eduboardresults.gov.bd",
-    category: "hsc",
-    isUrgent: true,
-  };
-
-  const combined = [topPinned, ...scraped];
-
-  // If scraped returned very few items, append fallbacks
+  // No hardcoded "pinned" notice: whatever the source sites publish is what
+  // shows, in source order. Curated fallbacks are only appended when the
+  // scrape returns almost nothing, and that is flagged to the client so the
+  // UI can label it honestly instead of presenting it as live.
+  let includesFallback = false;
+  const combined = [...scraped];
   if (combined.length < 5) {
     combined.push(...FALLBACK_NOTICES);
+    includesFallback = true;
   }
 
   // Deduplicate by title
   const seen = new Set<string>();
-  return combined.filter((item) => {
+  const notices = combined.filter((item) => {
     if (seen.has(item.titleBn)) return false;
     seen.add(item.titleBn);
     return true;
   });
+  return { notices, includesFallback };
 }
 
-export async function GET() {
-  const now = Date.now();
+const NO_STORE_HEADERS = { "Cache-Control": "no-store, max-age=0" };
 
-  if (cachedNotices && now - lastFetchTime < CACHE_TTL_MS) {
-    return NextResponse.json({
-      success: true,
-      fromCache: true,
-      lastSync: new Date(lastFetchTime).toISOString(),
-      count: cachedNotices.length,
-      notices: cachedNotices,
-    });
+export async function GET(request: Request) {
+  const now = Date.now();
+  // Manual refresh from the UI passes ?fresh=1 to bypass the 60s cache.
+  const forceFresh = new URL(request.url).searchParams.get("fresh") === "1";
+
+  if (!forceFresh && cachedNotices && now - lastFetchTime < CACHE_TTL_MS) {
+    return NextResponse.json(
+      {
+        success: true,
+        source: "cache",
+        fromCache: true,
+        includesFallback: cachedIncludesFallback,
+        lastSync: new Date(lastFetchTime).toISOString(),
+        count: cachedNotices.length,
+        notices: cachedNotices,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 
   try {
-    const notices = await scrapeEducationNotices();
+    // Share one scrape between concurrent requests.
+    if (!inFlightScrape) {
+      inFlightScrape = scrapeEducationNotices().finally(() => {
+        inFlightScrape = null;
+      });
+    }
+    const { notices, includesFallback } = await inFlightScrape;
     cachedNotices = notices;
-    lastFetchTime = now;
+    cachedIncludesFallback = includesFallback;
+    lastFetchTime = Date.now();
 
-    return NextResponse.json({
-      success: true,
-      fromCache: false,
-      lastSync: new Date(now).toISOString(),
-      count: notices.length,
-      notices,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        source: "live",
+        fromCache: false,
+        includesFallback,
+        lastSync: new Date(lastFetchTime).toISOString(),
+        count: notices.length,
+        notices,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err: any) {
     console.error("[EducationNotices GET error]:", err);
-    return NextResponse.json({
-      success: true,
-      fromCache: true,
-      fallback: true,
-      count: FALLBACK_NOTICES.length,
-      notices: FALLBACK_NOTICES,
-    });
+    // Honest fallback: flagged as such, with the time of the last successful
+    // scrape (or null if there never was one) — never dressed up as live.
+    if (cachedNotices) {
+      return NextResponse.json(
+        {
+          success: true,
+          source: "cache",
+          fromCache: true,
+          stale: true,
+          includesFallback: cachedIncludesFallback,
+          lastSync: new Date(lastFetchTime).toISOString(),
+          count: cachedNotices.length,
+          notices: cachedNotices,
+        },
+        { headers: NO_STORE_HEADERS }
+      );
+    }
+    return NextResponse.json(
+      {
+        success: true,
+        source: "fallback",
+        fromCache: true,
+        fallback: true,
+        includesFallback: true,
+        lastSync: null,
+        count: FALLBACK_NOTICES.length,
+        notices: FALLBACK_NOTICES,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 }
