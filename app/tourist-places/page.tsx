@@ -51,6 +51,14 @@ import {
   Shuffle,
   Link2,
   CalendarCheck,
+  ClipboardList,
+  Scale,
+  Plus,
+  Printer,
+  ArrowUp,
+  ArrowDown,
+  Maximize2,
+  Trash,
 } from "lucide-react";
 
 /* Hero button styling — mirrors Kagojpotro's primaryBtnCls/secondaryBtnCls
@@ -62,9 +70,33 @@ const heroSecondaryBtnCls =
 
 const PAGE_SIZE = 24;
 const FAVORITES_KEY = "khujedekho_tourist_favorites";
+const PLAN_KEY = "khujedekho_tourist_plan";
+const RECENT_KEY = "khujedekho_tourist_recent";
+const RECENT_LIMIT = 8;
+
+/** Parse a stored JSON id list, keeping only ids that still exist. */
+function parseStoredIds(raw: string): string[] {
+  try {
+    const list = JSON.parse(raw);
+    if (!Array.isArray(list)) return [];
+    return list.filter(
+      (x): x is string =>
+        typeof x === "string" && BANGLADESH_TOURIST_PLACES.some((place) => place.id === x)
+    );
+  } catch {
+    return [];
+  }
+}
 
 /** Bengali numerals for counts (e.g. 100 -> ১০০). */
 const bnNum = (n: number) => n.toLocaleString("bn-BD");
+
+/** Approximate hours as Bangla text, e.g. 0.75 -> "৪৫ মিনিট", 12.5 -> "১২.৫ ঘণ্টা". */
+function formatHoursBn(hours: number): string {
+  if (hours < 1) return `${bnNum(Math.round(hours * 60))} মিনিট`;
+  const rounded = Math.round(hours * 10) / 10;
+  return `${bnNum(rounded)} ঘণ্টা`;
+}
 
 /** Map a place's categoryBn text to one of the TOURIST_CATEGORIES ids. */
 function categoryKeyOf(place: TouristPlace): string {
@@ -253,6 +285,45 @@ export default function TouristPlacesPage() {
     }
   }, [favoritesOverride, storedFavorites]);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
+  // Trip plan + recently viewed: same localStorage pattern as favorites
+  // (empty on the server via useSyncExternalStore, real list after hydration).
+  const [planOverride, setPlanOverride] = useState<string[] | null>(null);
+  const storedPlan = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        return localStorage.getItem(PLAN_KEY) ?? "[]";
+      } catch {
+        return "[]";
+      }
+    },
+    () => "[]"
+  );
+  const planIds = useMemo<string[]>(
+    () => planOverride ?? parseStoredIds(storedPlan),
+    [planOverride, storedPlan]
+  );
+  const [recentOverride, setRecentOverride] = useState<string[] | null>(null);
+  const storedRecent = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        return localStorage.getItem(RECENT_KEY) ?? "[]";
+      } catch {
+        return "[]";
+      }
+    },
+    () => "[]"
+  );
+  const recentIds = useMemo<string[]>(
+    () => recentOverride ?? parseStoredIds(storedRecent),
+    [recentOverride, storedRecent]
+  );
+  const [plannerOpen, setPlannerOpen] = useState(false);
+  const [planLinkCopied, setPlanLinkCopied] = useState(false);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const hydratedRef = useRef(false);
 
@@ -265,6 +336,66 @@ export default function TouristPlacesPage() {
       localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
     } catch {
       // storage unavailable — favorites simply stay off
+    }
+  };
+
+  const persistPlan = (next: string[]) => {
+    setPlanOverride(next);
+    try {
+      localStorage.setItem(PLAN_KEY, JSON.stringify(next));
+    } catch {
+      // storage unavailable — plan simply stays on screen
+    }
+  };
+
+  const togglePlan = (id: string) => {
+    persistPlan(
+      planIds.includes(id) ? planIds.filter((x) => x !== id) : [...planIds, id]
+    );
+  };
+
+  // Reorder within the place's own division group (the planner lists
+  // places grouped by division, so up/down swaps with the nearest
+  // same-division neighbour in the plan order).
+  const movePlanItem = (id: string, direction: -1 | 1) => {
+    const place = BANGLADESH_TOURIST_PLACES.find((x) => x.id === id);
+    if (!place) return;
+    const index = planIds.indexOf(id);
+    let swapIndex = -1;
+    for (
+      let i = index + direction;
+      i >= 0 && i < planIds.length;
+      i += direction
+    ) {
+      const other = BANGLADESH_TOURIST_PLACES.find((x) => x.id === planIds[i]);
+      if (other && other.divisionId === place.divisionId) {
+        swapIndex = i;
+        break;
+      }
+    }
+    if (swapIndex === -1) return;
+    const next = [...planIds];
+    [next[index], next[swapIndex]] = [next[swapIndex], next[index]];
+    persistPlan(next);
+  };
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      // At most two places: a third pick replaces the oldest one.
+      return prev.length >= 2 ? [prev[1], id] : [...prev, id];
+    });
+  };
+
+  // Open a place's detail modal and remember it under "recently viewed".
+  const openDetail = (id: string) => {
+    setDetailId(id);
+    const next = [id, ...recentIds.filter((x) => x !== id)].slice(0, RECENT_LIMIT);
+    setRecentOverride(next);
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    } catch {
+      // storage unavailable — recently viewed simply stays off
     }
   };
 
@@ -290,6 +421,18 @@ export default function TouristPlacesPage() {
           .split(",")
           .filter((id) => BANGLADESH_TOURIST_PLACES.some((p) => p.id === id));
         if (ids.length > 0) setSharedList(ids);
+      }
+      const planParam = params.get("plan");
+      if (planParam) {
+        const ids = planParam
+          .split(",")
+          .filter((id) => BANGLADESH_TOURIST_PLACES.some((p) => p.id === id));
+        if (ids.length > 0) {
+          // Shared plan opens in the planner; it only replaces the saved
+          // plan on this device if the visitor then edits it.
+          setPlanOverride([...new Set(ids)]);
+          setPlannerOpen(true);
+        }
       }
       const placeId = params.get("place");
       if (placeId && BANGLADESH_TOURIST_PLACES.some((p) => p.id === placeId)) {
@@ -325,11 +468,16 @@ export default function TouristPlacesPage() {
     setVisibleCount(PAGE_SIZE);
   }
 
-  // Esc closes the detail modal; lock body scroll while it is open.
+  // Esc closes the topmost overlay (lightbox > compare > planner > detail);
+  // lock body scroll while any of them is open.
   useEffect(() => {
-    if (!detailId) return;
+    if (!detailId && !plannerOpen && !compareOpen && !lightboxId) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDetailId(null);
+      if (e.key !== "Escape") return;
+      if (lightboxId) setLightboxId(null);
+      else if (compareOpen) setCompareOpen(false);
+      else if (plannerOpen) setPlannerOpen(false);
+      else setDetailId(null);
     };
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
@@ -338,7 +486,8 @@ export default function TouristPlacesPage() {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [detailId]);
+  }, [detailId, plannerOpen, compareOpen, lightboxId]);
+
 
   // Available districts based on selectedDivision
   const availableDistricts = useMemo(() => {
@@ -458,7 +607,7 @@ export default function TouristPlacesPage() {
   const openRandomPlace = () => {
     const pool = filteredPlaces.length > 0 ? filteredPlaces : BANGLADESH_TOURIST_PLACES;
     const pick = pool[Math.floor(Math.random() * pool.length)];
-    if (pick) setDetailId(pick.id);
+    if (pick) openDetail(pick.id);
   };
 
   // Share the favorites list as a ?list= link anyone can open.
@@ -528,6 +677,84 @@ export default function TouristPlacesPage() {
     );
     return [...sameDistrict, ...sameDivision].slice(0, 4);
   }, [detailPlace]);
+
+  // Trip plan places in plan order, grouped by division for display.
+  const planPlaces = useMemo(
+    () =>
+      planIds
+        .map((id) => BANGLADESH_TOURIST_PLACES.find((place) => place.id === id))
+        .filter((place): place is TouristPlace => Boolean(place)),
+    [planIds]
+  );
+  const planGroups = useMemo(() => {
+    const groups: { divisionBn: string; places: TouristPlace[] }[] = [];
+    planPlaces.forEach((place) => {
+      const group = groups.find((g) => g.divisionBn === place.divisionBn);
+      if (group) group.places.push(place);
+      else groups.push({ divisionBn: place.divisionBn, places: [place] });
+    });
+    return groups;
+  }, [planPlaces]);
+  // Sum of the parsed one-way Dhaka-to-place hours. This is an honest
+  // rough total only — it is NOT inter-place routing time.
+  const planTravel = useMemo(() => {
+    let total = 0;
+    let unknown = 0;
+    planPlaces.forEach((place) => {
+      const hours = travelHours(place);
+      if (hours === null) unknown += 1;
+      else total += hours;
+    });
+    return { total, unknown };
+  }, [planPlaces]);
+  const favoritesNotInPlan = favorites.filter((id) => !planIds.includes(id));
+
+  const comparePlaces = useMemo(
+    () =>
+      compareIds
+        .map((id) => BANGLADESH_TOURIST_PLACES.find((place) => place.id === id))
+        .filter((place): place is TouristPlace => Boolean(place)),
+    [compareIds]
+  );
+  const recentPlaces = useMemo(
+    () =>
+      recentIds
+        .map((id) => BANGLADESH_TOURIST_PLACES.find((place) => place.id === id))
+        .filter((place): place is TouristPlace => Boolean(place)),
+    [recentIds]
+  );
+  const lightboxPlace = lightboxId
+    ? BANGLADESH_TOURIST_PLACES.find((place) => place.id === lightboxId) ?? null
+    : null;
+
+  const addFavoritesToPlan = () => {
+    if (favoritesNotInPlan.length > 0) {
+      persistPlan([...planIds, ...favoritesNotInPlan]);
+    }
+  };
+
+  // Share the trip plan as a ?plan= link anyone can open.
+  const sharePlan = () => {
+    const url = `${window.location.origin}${window.location.pathname}?plan=${planIds.join(",")}`;
+    if (navigator.share) {
+      navigator
+        .share({ title: "আমার ভ্রমণ পরিকল্পনা", text: "ঘুরে দেখো • GhureDekho — আমার ভ্রমণ পরিকল্পনা", url })
+        .catch(() => {});
+    } else {
+      navigator.clipboard.writeText(url);
+      setPlanLinkCopied(true);
+      setTimeout(() => setPlanLinkCopied(false), 2500);
+    }
+  };
+
+  const clearRecent = () => {
+    setRecentOverride([]);
+    try {
+      localStorage.removeItem(RECENT_KEY);
+    } catch {
+      // storage unavailable — strip simply hides for this visit
+    }
+  };
 
   // Share handler
   const handleShare = (place: TouristPlace) => {
@@ -661,6 +888,48 @@ export default function TouristPlacesPage() {
     </button>
   );
 
+  const renderPlanButton = (place: TouristPlace, overlay = false) => {
+    const inPlan = planIds.includes(place.id);
+    return (
+      <button
+        onClick={() => togglePlan(place.id)}
+        aria-pressed={inPlan}
+        aria-label={inPlan ? "ভ্রমণ পরিকল্পনা থেকে সরান" : "ভ্রমণ পরিকল্পনায় যোগ করুন"}
+        title={inPlan ? "ভ্রমণ পরিকল্পনা থেকে সরান" : "ভ্রমণ পরিকল্পনায় যোগ করুন"}
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${
+          inPlan
+            ? "border-orange-600 bg-orange-600 text-white"
+            : overlay
+              ? "border-white/60 bg-white/90 text-zinc-600 backdrop-blur-sm hover:text-orange-700 dark:border-zinc-700/60 dark:bg-zinc-900/85 dark:text-zinc-300"
+              : "border-zinc-200 bg-zinc-50 text-zinc-500 hover:text-orange-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400"
+        }`}
+      >
+        {inPlan ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+      </button>
+    );
+  };
+
+  const renderCompareButton = (place: TouristPlace, overlay = false) => {
+    const inCompare = compareIds.includes(place.id);
+    return (
+      <button
+        onClick={() => toggleCompare(place.id)}
+        aria-pressed={inCompare}
+        aria-label={inCompare ? "তুলনা থেকে সরান" : "তুলনার জন্য বাছুন"}
+        title={inCompare ? "তুলনা থেকে সরান" : "তুলনার জন্য বাছুন (সর্বোচ্চ ২টি)"}
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${
+          inCompare
+            ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
+            : overlay
+              ? "border-white/60 bg-white/90 text-zinc-600 backdrop-blur-sm hover:text-orange-700 dark:border-zinc-700/60 dark:bg-zinc-900/85 dark:text-zinc-300"
+              : "border-zinc-200 bg-zinc-50 text-zinc-500 hover:text-orange-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400"
+        }`}
+      >
+        <Scale className="h-4 w-4" />
+      </button>
+    );
+  };
+
   return (
     <div className="min-h-screen bg-zinc-50 pb-24 dark:bg-zinc-950 font-sans selection:bg-orange-500 selection:text-white">
       {/* Schema.org Injections */}
@@ -723,7 +992,7 @@ export default function TouristPlacesPage() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-500 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
                 </span>
-                ৬৪ জেলার ১০০টি দর্শনীয় স্থান
+                ৬৪ জেলার {bnNum(BANGLADESH_TOURIST_PLACES.length)}টি দর্শনীয় স্থান
               </span>
             </div>
 
@@ -761,11 +1030,20 @@ export default function TouristPlacesPage() {
                 <Shuffle className="h-4 w-4 text-orange-600 dark:text-orange-400" />
                 {lang === "bn" ? "আজ কোথায় যাবেন?" : "Surprise me"}
               </button>
+              <button onClick={() => setPlannerOpen(true)} className={`${heroSecondaryBtnCls} cursor-pointer`}>
+                <ClipboardList className="h-4 w-4 text-orange-600 dark:text-orange-400" />
+                {lang === "bn" ? "ভ্রমণ পরিকল্পনা" : "Trip planner"}
+                {planIds.length > 0 && (
+                  <span className="rounded-full bg-orange-600 px-2 py-0.5 text-[11px] font-black text-white">
+                    {bnNum(planIds.length)}
+                  </span>
+                )}
+              </button>
             </div>
 
             <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {[
-                { icon: MapPin, value: "১০০টি", label: "দর্শনীয় স্থান — সারাদেশজুড়ে ছড়িয়ে" },
+                { icon: MapPin, value: `${bnNum(BANGLADESH_TOURIST_PLACES.length)}টি`, label: "দর্শনীয় স্থান — সারাদেশজুড়ে ছড়িয়ে" },
                 { icon: Compass, value: "৬৪টি জেলা", label: "দেশের সব জেলার জনপ্রিয় পর্যটন স্পট" },
                 { icon: Calendar, value: "৮টি বিভাগ", label: "বিভাগভিত্তিক ফিল্টার, সময়সূচি ও ফি গাইড" },
               ].map((s) => (
@@ -831,7 +1109,7 @@ export default function TouristPlacesPage() {
 
             {TOURIST_PLACE_PHOTOS[spotlightSpot.id] && (
               <button
-                onClick={() => setDetailId(spotlightSpot.id)}
+                onClick={() => openDetail(spotlightSpot.id)}
                 aria-label={`${spotlightSpot.nameBn} বিস্তারিত দেখুন`}
                 className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl lg:w-80 cursor-pointer"
               >
@@ -846,15 +1124,72 @@ export default function TouristPlacesPage() {
             )}
             <div className="flex items-center gap-2.5 shrink-0">
               <button
-                onClick={() => setDetailId(spotlightSpot.id)}
+                onClick={() => openDetail(spotlightSpot.id)}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 text-sm font-black text-white shadow-lg shadow-orange-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-700 hover:shadow-xl hover:shadow-orange-600/25 active:translate-y-0 cursor-pointer"
               >
                 <Compass className="h-4 w-4" />
                 <span>বিস্তারিত দেখুন</span>
               </button>
               {renderFavoriteButton(spotlightSpot)}
+              {renderPlanButton(spotlightSpot)}
+              {renderCompareButton(spotlightSpot)}
               {renderShareButton(spotlightSpot)}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Recently viewed (this device only, hidden until a place is opened) */}
+      {recentPlaces.length > 0 && (
+        <section aria-label="সম্প্রতি দেখা স্থান" className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 mt-6">
+          <div className="flex items-center gap-2">
+            <Clock className="h-4 w-4 text-orange-600 dark:text-orange-400" />
+            <h2 className="text-sm font-black text-zinc-900 dark:text-zinc-100">সম্প্রতি দেখা</h2>
+            <button
+              onClick={clearRecent}
+              aria-label="সম্প্রতি দেখা তালিকা মুছুন"
+              className="ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-zinc-400 transition-colors hover:text-orange-700 dark:hover:text-orange-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+            >
+              <Trash className="h-3 w-3" />
+              মুছুন
+            </button>
+          </div>
+          <div className="mt-3 flex gap-3 overflow-x-auto pb-1 scrollbar-none">
+            {recentPlaces.map((place) => {
+              const photo = TOURIST_PLACE_PHOTOS[place.id];
+              return (
+                <button
+                  key={place.id}
+                  onClick={() => openDetail(place.id)}
+                  aria-label={`${place.nameBn} আবার দেখুন`}
+                  className="group w-44 shrink-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-orange-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                >
+                  <span className="relative block aspect-[16/9] w-full overflow-hidden bg-orange-50 dark:bg-orange-950/30">
+                    {photo ? (
+                      <Image
+                        src={photo.src}
+                        alt={place.nameBn}
+                        fill
+                        sizes="176px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <span className="flex h-full w-full items-center justify-center text-orange-600/70 dark:text-orange-400/70">
+                        <MapPin className="h-6 w-6" />
+                      </span>
+                    )}
+                  </span>
+                  <span className="block p-3">
+                    <span className="block truncate text-xs font-black text-zinc-900 dark:text-zinc-100">
+                      {place.nameBn}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                      {place.districtBn}, {place.divisionBn}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </section>
       )}
@@ -1171,10 +1506,11 @@ export default function TouristPlacesPage() {
                   key={place.id}
                   className="group flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-zinc-200/80 bg-white shadow-[0_10px_40px_-16px_rgba(0,0,0,0.12)] ring-1 ring-zinc-950/[0.02] transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-[0_16px_48px_-16px_rgba(0,0,0,0.16)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/[0.03] dark:hover:border-orange-900"
                 >
+                  <div className="relative shrink-0">
                   <button
-                    onClick={() => setDetailId(place.id)}
+                    onClick={() => openDetail(place.id)}
                     aria-label={`${place.nameBn} বিস্তারিত দেখুন`}
-                    className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-orange-50 dark:bg-orange-950/30 cursor-pointer"
+                    className="relative block aspect-[16/10] w-full overflow-hidden bg-orange-50 dark:bg-orange-950/30 cursor-pointer"
                   >
                     {photo ? (
                       <Image
@@ -1197,6 +1533,11 @@ export default function TouristPlacesPage() {
                       </span>
                     )}
                   </button>
+                  <div className="absolute right-3 top-3 flex gap-2">
+                    {renderPlanButton(place, true)}
+                    {renderCompareButton(place, true)}
+                  </div>
+                  </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
@@ -1213,7 +1554,7 @@ export default function TouristPlacesPage() {
                     <div>
                       <h3 className="text-lg font-black leading-snug text-zinc-900 transition-colors group-hover:text-orange-700 dark:text-zinc-100 dark:group-hover:text-orange-400">
                         <button
-                          onClick={() => setDetailId(place.id)}
+                          onClick={() => openDetail(place.id)}
                           className="text-left cursor-pointer"
                         >
                           {place.nameBn}
@@ -1249,7 +1590,7 @@ export default function TouristPlacesPage() {
 
                   <div className="mt-5 flex items-center gap-2 border-t border-zinc-100 pt-4 dark:border-zinc-800">
                     <button
-                      onClick={() => setDetailId(place.id)}
+                      onClick={() => openDetail(place.id)}
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-orange-600 px-3 py-2.5 text-xs font-black text-white transition-colors hover:bg-orange-700 active:scale-[0.98] cursor-pointer"
                     >
                       <Compass className="h-3.5 w-3.5" />
@@ -1285,7 +1626,7 @@ export default function TouristPlacesPage() {
                 >
                   {photo && (
                     <button
-                      onClick={() => setDetailId(place.id)}
+                      onClick={() => openDetail(place.id)}
                       aria-label={`${place.nameBn} বিস্তারিত দেখুন`}
                       className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl lg:aspect-auto lg:h-28 lg:w-44 cursor-pointer"
                     >
@@ -1316,7 +1657,7 @@ export default function TouristPlacesPage() {
                     </div>
                     <h3 className="text-base font-black text-zinc-900 dark:text-zinc-100">
                       <button
-                        onClick={() => setDetailId(place.id)}
+                        onClick={() => openDetail(place.id)}
                         className="text-left hover:text-orange-700 dark:hover:text-orange-400 cursor-pointer"
                       >
                         {place.nameBn}
@@ -1337,9 +1678,9 @@ export default function TouristPlacesPage() {
                       </span>
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
                     <button
-                      onClick={() => setDetailId(place.id)}
+                      onClick={() => openDetail(place.id)}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2.5 text-xs font-black text-white transition-colors hover:bg-orange-700 active:scale-[0.98] cursor-pointer"
                     >
                       <Compass className="h-3.5 w-3.5" />
@@ -1356,6 +1697,8 @@ export default function TouristPlacesPage() {
                       <Navigation className="h-4 w-4" />
                     </a>
                     {renderFavoriteButton(place)}
+                    {renderPlanButton(place)}
+                    {renderCompareButton(place)}
                     {renderShareButton(place)}
                   </div>
                 </article>
@@ -1502,15 +1845,23 @@ export default function TouristPlacesPage() {
           >
             {TOURIST_PLACE_PHOTOS[detailPlace.id] && (
               <figure className="mb-5">
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-orange-50 dark:bg-orange-950/30">
+                <button
+                  onClick={() => setLightboxId(detailPlace.id)}
+                  aria-label={`${detailPlace.nameBn}-এর ছবি বড় করে দেখুন`}
+                  className="group relative block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-orange-50 dark:bg-orange-950/30 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                >
                   <Image
                     src={TOURIST_PLACE_PHOTOS[detailPlace.id].src}
                     alt={detailPlace.nameBn}
                     fill
                     sizes="(max-width: 640px) 100vw, 672px"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                </div>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-zinc-950/70 px-2.5 py-1 text-[10px] font-black text-white backdrop-blur-sm">
+                    <Maximize2 className="h-3 w-3" />
+                    বড় করে দেখুন
+                  </span>
+                </button>
                 <figcaption className="mt-1.5 text-right text-[10px] font-semibold text-zinc-400">
                   ছবি: {TOURIST_PLACE_PHOTOS[detailPlace.id].credit} •{" "}
                   {TOURIST_PLACE_PHOTOS[detailPlace.id].license} •{" "}
@@ -1654,6 +2005,43 @@ export default function TouristPlacesPage() {
               {renderFavoriteButton(detailPlace)}
               {renderShareButton(detailPlace)}
             </div>
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => togglePlan(detailPlace.id)}
+                aria-pressed={planIds.includes(detailPlace.id)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-black transition-colors cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${
+                  planIds.includes(detailPlace.id)
+                    ? "border-orange-600 bg-orange-600 text-white"
+                    : "border-orange-200 bg-orange-50 text-orange-800 hover:bg-orange-100 dark:border-orange-900 dark:bg-orange-950/40 dark:text-orange-200"
+                }`}
+              >
+                {planIds.includes(detailPlace.id) ? <Check className="h-4 w-4" /> : <ClipboardList className="h-4 w-4" />}
+                {planIds.includes(detailPlace.id) ? "পরিকল্পনায় আছে" : "পরিকল্পনায় যোগ করুন"}
+              </button>
+              <button
+                onClick={() => toggleCompare(detailPlace.id)}
+                aria-pressed={compareIds.includes(detailPlace.id)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-black transition-colors cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${
+                  compareIds.includes(detailPlace.id)
+                    ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
+                    : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-orange-200 hover:text-orange-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                }`}
+              >
+                <Scale className="h-4 w-4" />
+                {compareIds.includes(detailPlace.id) ? "তুলনায় আছে" : "তুলনায় যোগ করুন"}
+              </button>
+              {planIds.length > 0 && (
+                <button
+                  onClick={() => {
+                    setDetailId(null);
+                    setPlannerOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-black text-orange-700 underline decoration-dotted underline-offset-4 hover:text-orange-800 dark:text-orange-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                >
+                  পরিকল্পনা দেখুন ({bnNum(planIds.length)}টি)
+                </button>
+              )}
+            </div>
 
             {nearbyPlaces.length > 0 && (
               <div className="mt-7 border-t border-zinc-100 pt-5 dark:border-zinc-800">
@@ -1664,7 +2052,7 @@ export default function TouristPlacesPage() {
                   {nearbyPlaces.map((near) => (
                     <button
                       key={near.id}
-                      onClick={() => setDetailId(near.id)}
+                      onClick={() => openDetail(near.id)}
                       className="rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 text-left transition-all hover:border-orange-200 hover:bg-orange-50/50 dark:border-zinc-800 dark:bg-zinc-800/50 dark:hover:border-orange-900 cursor-pointer"
                     >
                       <span className="block truncate text-sm font-black text-zinc-900 dark:text-zinc-100">
@@ -1680,6 +2068,423 @@ export default function TouristPlacesPage() {
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {/* Floating plan / compare tray */}
+      {(planIds.length > 0 || compareIds.length > 0) && !plannerOpen && !compareOpen && (
+        <div className="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-xl flex-wrap items-center justify-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-3 py-2 shadow-[0_16px_48px_-16px_rgba(0,0,0,0.35)] backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/95 sm:inset-x-6">
+          {planIds.length > 0 && (
+            <button
+              onClick={() => setPlannerOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-orange-700 cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+            >
+              <ClipboardList className="h-4 w-4" />
+              ভ্রমণ পরিকল্পনা ({bnNum(planIds.length)}টি)
+            </button>
+          )}
+          {compareIds.length > 0 && (
+            <>
+              <span className="max-w-[10rem] truncate text-[11px] font-bold text-zinc-500 dark:text-zinc-400 sm:max-w-[14rem]">
+                তুলনা: {comparePlaces.map((place) => place.nameBn).join(" বনাম ")}
+                {compareIds.length < 2 ? " — আরেকটি বাছুন" : ""}
+              </span>
+              <button
+                onClick={() => setCompareOpen(true)}
+                disabled={compareIds.length < 2}
+                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+              >
+                <Scale className="h-4 w-4" />
+                তুলনা করুন
+              </button>
+              <button
+                onClick={() => setCompareIds([])}
+                aria-label="তুলনার বাছাই মুছুন"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Trip planner panel */}
+      {plannerOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-zinc-950/50 backdrop-blur-sm sm:items-center sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="ভ্রমণ পরিকল্পনা"
+          onClick={() => setPlannerOpen(false)}
+        >
+          <div
+            className="ghure-plan-print max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[1.75rem] bg-white p-6 shadow-2xl dark:bg-zinc-900 sm:rounded-[1.75rem] sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3 className="flex items-center gap-2 text-xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-2xl">
+                  <ClipboardList className="h-6 w-6 text-orange-600 dark:text-orange-400" />
+                  ভ্রমণ পরিকল্পনা
+                </h3>
+                <p className="mt-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                  ঘুরে দেখো • GhureDekho — পছন্দের স্থানগুলো এক জায়গায় সাজানো
+                </p>
+              </div>
+              <button
+                onClick={() => setPlannerOpen(false)}
+                aria-label="পরিকল্পনা বন্ধ করুন"
+                className="no-print flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-zinc-600 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {planPlaces.length === 0 ? (
+              <div className="mt-6 rounded-2xl border border-dashed border-zinc-300 p-8 text-center dark:border-zinc-700">
+                <ClipboardList className="mx-auto h-8 w-8 text-orange-600/70 dark:text-orange-400/70" />
+                <p className="mt-3 text-sm font-black text-zinc-900 dark:text-zinc-100">
+                  পরিকল্পনা এখনো খালি
+                </p>
+                <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  যেকোনো স্থানের কার্ডে যোগ (+) বোতামে চাপ দিলে সেটি এখানে জমা হবে। পছন্দের তালিকা থাকলে সেখান থেকেও একবারে যোগ করা যায়।
+                </p>
+                {favoritesNotInPlan.length > 0 && (
+                  <button
+                    onClick={addFavoritesToPlan}
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-5 py-2.5 text-xs font-black text-white transition-colors hover:bg-orange-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                  >
+                    <Heart className="h-4 w-4" />
+                    পছন্দের {bnNum(favoritesNotInPlan.length)}টি স্থান যোগ করুন
+                  </button>
+                )}
+              </div>
+            ) : (
+              <>
+                <dl className="mt-5 grid grid-cols-3 gap-3">
+                  {[
+                    { label: "মোট স্থান", value: `${bnNum(planPlaces.length)}টি` },
+                    { label: "বিভাগ", value: `${bnNum(planGroups.length)}টি` },
+                    {
+                      label: "ঢাকা থেকে আনুমানিক যাতায়াত",
+                      value: `প্রায় ${formatHoursBn(planTravel.total)}`,
+                    },
+                  ].map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-3.5 text-center dark:border-zinc-800 dark:bg-zinc-800/50"
+                    >
+                      <dd className="text-base font-black text-zinc-900 dark:text-zinc-100 sm:text-lg">
+                        {stat.value}
+                      </dd>
+                      <dt className="mt-0.5 text-[10px] font-bold leading-snug text-zinc-500 dark:text-zinc-400">
+                        {stat.label}
+                      </dt>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-2.5 text-[11px] font-semibold leading-relaxed text-zinc-400">
+                  মোট সময়টি প্রতিটি স্থানে ঢাকা থেকে আলাদাভাবে যাওয়ার আনুমানিক সময়ের যোগফল — এক স্থান থেকে আরেক স্থানে যাওয়ার প্রকৃত রুটের সময় নয়।
+                  {planTravel.unknown > 0 &&
+                    ` ${bnNum(planTravel.unknown)}টি স্থানের সময়ের তথ্য না থাকায় হিসাবের বাইরে রাখা হয়েছে।`}
+                </p>
+
+                <div className="mt-5 space-y-5">
+                  {planGroups.map((group) => (
+                    <div key={group.divisionBn}>
+                      <h4 className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-orange-700 dark:text-orange-400">
+                        <MapPin className="h-3.5 w-3.5" />
+                        {group.divisionBn}
+                        <span className="font-bold normal-case text-zinc-400">
+                          ({bnNum(group.places.length)}টি)
+                        </span>
+                      </h4>
+                      <ul className="mt-2.5 space-y-2.5">
+                        {group.places.map((place, groupIndex) => {
+                          const photo = TOURIST_PLACE_PHOTOS[place.id];
+                          const hours = travelHours(place);
+                          return (
+                            <li
+                              key={place.id}
+                              className="flex items-center gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-800/50"
+                            >
+                              <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-orange-50 dark:bg-orange-950/30">
+                                {photo ? (
+                                  <Image
+                                    src={photo.src}
+                                    alt={place.nameBn}
+                                    fill
+                                    sizes="56px"
+                                    className="object-cover"
+                                  />
+                                ) : (
+                                  <span className="flex h-full w-full items-center justify-center text-orange-600/70 dark:text-orange-400/70">
+                                    <MapPin className="h-5 w-5" />
+                                  </span>
+                                )}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <button
+                                  onClick={() => {
+                                    setPlannerOpen(false);
+                                    openDetail(place.id);
+                                  }}
+                                  className="block max-w-full truncate text-left text-sm font-black text-zinc-900 hover:text-orange-700 dark:text-zinc-100 dark:hover:text-orange-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                                >
+                                  {place.nameBn}
+                                </button>
+                                <span className="mt-0.5 block truncate text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                                  {place.districtBn} জেলা
+                                  {hours !== null &&
+                                    ` • ঢাকা থেকে আনুমানিক ${formatHoursBn(hours)}`}
+                                </span>
+                              </span>
+                              <span className="no-print flex shrink-0 items-center gap-1">
+                                <button
+                                  onClick={() => movePlanItem(place.id, -1)}
+                                  disabled={groupIndex === 0}
+                                  aria-label={`${place.nameBn} উপরে তুলুন`}
+                                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-white hover:text-orange-700 disabled:cursor-not-allowed disabled:opacity-30 dark:text-zinc-400 dark:hover:bg-zinc-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                                >
+                                  <ArrowUp className="h-4 w-4" />
+                                </button>
+                                <button
+                                  onClick={() => movePlanItem(place.id, 1)}
+                                  disabled={groupIndex === group.places.length - 1}
+                                  aria-label={`${place.nameBn} নিচে নামান`}
+                                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-white hover:text-orange-700 disabled:cursor-not-allowed disabled:opacity-30 dark:text-zinc-400 dark:hover:bg-zinc-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                                >
+                                  <ArrowDown className="h-4 w-4" />
+                                </button>
+                                <button
+                                  onClick={() => togglePlan(place.id)}
+                                  aria-label={`${place.nameBn} পরিকল্পনা থেকে সরান`}
+                                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-rose-50 hover:text-rose-700 dark:text-zinc-400 dark:hover:bg-rose-950/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                                >
+                                  <Trash className="h-4 w-4" />
+                                </button>
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="no-print mt-6 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-5 dark:border-zinc-800">
+                  {favoritesNotInPlan.length > 0 && (
+                    <button
+                      onClick={addFavoritesToPlan}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-4 py-2.5 text-xs font-black text-orange-800 transition-colors hover:bg-orange-100 dark:border-orange-900 dark:bg-orange-950/40 dark:text-orange-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                    >
+                      <Heart className="h-4 w-4" />
+                      পছন্দের থেকে যোগ করুন ({bnNum(favoritesNotInPlan.length)}টি)
+                    </button>
+                  )}
+                  <button
+                    onClick={sharePlan}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2.5 text-xs font-black text-white transition-colors hover:bg-orange-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                  >
+                    {planLinkCopied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+                    {planLinkCopied ? "লিংক কপি হয়েছে" : "পরিকল্পনা শেয়ার করুন"}
+                  </button>
+                  <button
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-xs font-black text-zinc-700 transition-colors hover:border-orange-200 hover:text-orange-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                  >
+                    <Printer className="h-4 w-4" />
+                    প্রিন্ট করুন
+                  </button>
+                  <button
+                    onClick={() => persistPlan([])}
+                    className="ml-auto inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-black text-zinc-400 transition-colors hover:text-rose-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                  >
+                    <Trash className="h-4 w-4" />
+                    সব মুছুন
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+          {/* Print: only the plan panel, in plain light colours. */}
+          <style>{`@media print {
+            body * { visibility: hidden !important; }
+            .ghure-plan-print, .ghure-plan-print * { visibility: visible !important; }
+            .ghure-plan-print { position: fixed !important; inset: 0 auto auto 0 !important; width: 100% !important; max-height: none !important; overflow: visible !important; background: #fff !important; box-shadow: none !important; }
+            .ghure-plan-print * { color: #111 !important; border-color: #ddd !important; background: transparent !important; box-shadow: none !important; }
+            .ghure-plan-print .no-print { display: none !important; }
+          }`}</style>
+        </div>
+      )}
+
+      {/* Compare panel: two places side by side (stacked on mobile) */}
+      {compareOpen && comparePlaces.length > 0 && (
+        <div
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-zinc-950/50 backdrop-blur-sm sm:items-center sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="স্থান তুলনা"
+          onClick={() => setCompareOpen(false)}
+        >
+          <div
+            className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-[1.75rem] bg-white p-6 shadow-2xl dark:bg-zinc-900 sm:rounded-[1.75rem] sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="flex items-center gap-2 text-xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-2xl">
+                <Scale className="h-6 w-6 text-orange-600 dark:text-orange-400" />
+                স্থান তুলনা
+              </h3>
+              <button
+                onClick={() => setCompareOpen(false)}
+                aria-label="তুলনা বন্ধ করুন"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-zinc-600 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {comparePlaces.map((place) => {
+                const photo = TOURIST_PLACE_PHOTOS[place.id];
+                const travel = TOURIST_TRAVEL_INFO[place.id];
+                const rows: { label: string; value: string }[] = [
+                  { label: "জেলা / বিভাগ", value: `${place.districtBn}, ${place.divisionBn}` },
+                  { label: "ক্যাটাগরি", value: categoryLabel(place) },
+                  { label: "ভ্রমণের সেরা সময়", value: place.bestTimeToVisitBn },
+                  {
+                    label: "ঢাকা থেকে যাতায়াতের সময়",
+                    value: travel ? travel.durationBn : "তথ্য নেই",
+                  },
+                  { label: "প্রবেশ ফি", value: place.entryFeeBn },
+                  {
+                    label: "সহজ রুট",
+                    value: travel ? travel.suggestedBn : place.howToReachBn,
+                  },
+                ];
+                return (
+                  <article
+                    key={place.id}
+                    className="overflow-hidden rounded-[1.5rem] border border-zinc-200/80 dark:border-zinc-800"
+                  >
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-orange-50 dark:bg-orange-950/30">
+                      {photo ? (
+                        <Image
+                          src={photo.src}
+                          alt={place.nameBn}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 420px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center text-orange-600/70 dark:text-orange-400/70">
+                          <MapPin className="h-8 w-8" />
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <h4 className="text-lg font-black leading-snug text-zinc-900 dark:text-zinc-100">
+                        {place.nameBn}
+                      </h4>
+                      <p className="mt-0.5 text-xs font-medium text-zinc-400">{place.nameEn}</p>
+                      <dl className="mt-4 space-y-3">
+                        {rows.map((row) => (
+                          <div
+                            key={row.label}
+                            className="border-b border-zinc-100 pb-3 last:border-b-0 last:pb-0 dark:border-zinc-800"
+                          >
+                            <dt className="text-[10px] font-black uppercase tracking-wide text-zinc-400">
+                              {row.label}
+                            </dt>
+                            <dd className="mt-1 text-xs font-semibold leading-relaxed text-zinc-800 dark:text-zinc-200">
+                              {row.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <div className="mt-4 flex flex-wrap items-center gap-2">
+                        <button
+                          onClick={() => {
+                            setCompareOpen(false);
+                            openDetail(place.id);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2.5 text-xs font-black text-white transition-colors hover:bg-orange-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                        >
+                          <Compass className="h-4 w-4" />
+                          বিস্তারিত দেখুন
+                        </button>
+                        {renderPlanButton(place)}
+                        <button
+                          onClick={() => toggleCompare(place.id)}
+                          aria-label={`${place.nameBn} তুলনা থেকে সরান`}
+                          className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-black text-zinc-400 transition-colors hover:text-rose-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                        >
+                          <Trash className="h-4 w-4" />
+                          সরান
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            {comparePlaces.length < 2 && (
+              <p className="mt-4 text-center text-xs font-bold text-zinc-400">
+                তুলনার জন্য আরেকটি স্থান বাছুন — কার্ডের তুলনা বোতামে চাপ দিন।
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Photo lightbox */}
+      {lightboxPlace && TOURIST_PLACE_PHOTOS[lightboxPlace.id] && (
+        <div
+          className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-zinc-950/90 p-4 backdrop-blur-sm sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${lightboxPlace.nameBn}-এর ছবি`}
+          onClick={() => setLightboxId(null)}
+        >
+          <button
+            onClick={() => setLightboxId(null)}
+            aria-label="ছবি বন্ধ করুন"
+            autoFocus
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/80"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <figure
+            className="w-full max-w-5xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative aspect-[16/10] max-h-[78vh] w-full overflow-hidden rounded-2xl bg-zinc-900">
+              <Image
+                src={TOURIST_PLACE_PHOTOS[lightboxPlace.id].src}
+                alt={lightboxPlace.nameBn}
+                fill
+                sizes="100vw"
+                className="object-contain"
+              />
+            </div>
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-zinc-300">
+              <span className="font-black text-white">{lightboxPlace.nameBn}</span>
+              <span>
+                ছবি: {TOURIST_PLACE_PHOTOS[lightboxPlace.id].credit} •{" "}
+                {TOURIST_PLACE_PHOTOS[lightboxPlace.id].license} •{" "}
+                <a
+                  href={TOURIST_PLACE_PHOTOS[lightboxPlace.id].sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dotted underline-offset-2 hover:text-orange-300"
+                >
+                  Wikimedia Commons
+                </a>
+              </span>
+            </figcaption>
+          </figure>
         </div>
       )}
     </div>
