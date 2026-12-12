@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/LanguageContext";
 import { AnimatedBrandLink } from "@/components/AnimatedBrandLink";
+import { GhureDekhoLogo } from "@/components/GhureDekhoLogo";
 import {
   BANGLADESH_TOURIST_PLACES,
   TOURIST_DIVISIONS,
@@ -511,23 +512,15 @@ export default function TouristPlacesPage() {
             className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-amber-400/[0.06] blur-3xl dark:bg-amber-500/[0.05]"
           />
           <div className="relative">
-            {/* GhureDekho sub-brand lockup */}
+            {/* GhureDekho sub-brand lockup — Concept 4D logo (dark wordmark,
+                orange pin as final "o", "A KHUJEDEKHO TRAVEL BRAND" sub-line).
+                Animated parent-brand link kept as a small back link below. */}
             <div className="flex flex-wrap items-center gap-3">
-              <Image
-                src="/ghuredekho-icon.svg"
-                alt="ঘুরে দেখো • GhureDekho লোগো"
-                width={1024}
-                height={1024}
-                preload
-                className="h-14 w-14 shrink-0"
-              />
               <div>
-                <p className="text-xl font-black leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-2xl">
-                  ঘুরে দেখো <span className="text-orange-500">•</span>{" "}
-                  <span className="text-orange-600 dark:text-orange-400">GhureDekho</span>
-                </p>
-                <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                  <AnimatedBrandLink />-এর ভ্রমণ সাব-ব্র্যান্ড
+                <GhureDekhoLogo className="h-auto w-52 text-zinc-900 dark:text-white sm:w-64" />
+                <p className="mt-1.5 text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                  <span aria-hidden>← </span>
+                  <AnimatedBrandLink />
                 </p>
               </div>
               <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-[11px] font-black text-orange-700 dark:border-orange-900 dark:bg-orange-950/60 dark:text-orange-300">
