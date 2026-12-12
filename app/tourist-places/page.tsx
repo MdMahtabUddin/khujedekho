@@ -48,6 +48,9 @@ import {
   Route,
   Timer,
   HelpCircle,
+  Shuffle,
+  Link2,
+  CalendarCheck,
 } from "lucide-react";
 
 /* Hero button styling — mirrors Kagojpotro's primaryBtnCls/secondaryBtnCls
@@ -106,13 +109,122 @@ function shortDuration(place: TouristPlace): string | null {
   return m ? `ঢাকা থেকে ${m[1].trim()}` : null;
 }
 
+/** Bengali digits -> Latin digits, for parsing duration text. */
+const bnDigitsToEn = (text: string) =>
+  text.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
+
+/** Hours from one duration segment like "৯–১১ ঘণ্টা" or "৪৫ মিনিট–১ ঘণ্টা". */
+function segmentHours(segment: string): number | null {
+  let m = segment.match(/(\d+(?:\.\d+)?)\s*মিনিট\s*[–-]\s*(\d+(?:\.\d+)?)\s*ঘণ্টা/);
+  if (m) return (parseFloat(m[1]) / 60 + parseFloat(m[2])) / 2;
+  m = segment.match(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*(ঘণ্টা|মিনিট)/);
+  if (m) {
+    const mid = (parseFloat(m[1]) + parseFloat(m[2])) / 2;
+    return m[3] === "মিনিট" ? mid / 60 : mid;
+  }
+  m = segment.match(/(\d+(?:\.\d+)?)\s*(ঘণ্টা|মিনিট)/);
+  if (m) return m[2] === "মিনিট" ? parseFloat(m[1]) / 60 : parseFloat(m[1]);
+  return null;
+}
+
+/**
+ * Approximate one-way hours from Dhaka, parsed from the existing
+ * durationBn text (first/primary mode per leg; "রাতভর" launch = ~12h).
+ * Used only for sorting and the near-Dhaka filter — the modal still
+ * shows the full honest duration text.
+ */
+function travelHours(place: TouristPlace): number | null {
+  const info = TOURIST_TRAVEL_INFO[place.id];
+  if (!info) return null;
+  if (info.durationBn.includes("ঢাকার ভেতরেই")) return 0.75;
+  let total = 0;
+  let found = false;
+  for (const segment of bnDigitsToEn(info.durationBn).split("+")) {
+    if (segment.includes("রাতভর") && !/\d/.test(segment.split("রাতভর")[0])) {
+      total += 12;
+      found = true;
+      continue;
+    }
+    const hours = segmentHours(segment);
+    if (hours !== null) {
+      total += hours;
+      found = true;
+    }
+  }
+  return found ? total : null;
+}
+
+const MONTH_NAMES_BN = [
+  "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+  "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর",
+];
+
+/**
+ * Months (0-11) a place's existing bestTimeToVisitBn covers, or "all"
+ * for year-round. Returns null when the text only names a time of day —
+ * those places are honestly excluded from the "best this month" filter.
+ */
+function bestSeasonMonths(bestTimeBn: string): number[] | "all" | null {
+  const text = bestTimeBn.replace(/য়/g, "য়");
+  if (/সারাবছর|সারা বছর/.test(text)) return "all";
+  const monthAlt = MONTH_NAMES_BN.join("|");
+  const range = text.match(new RegExp(`(${monthAlt}) থেকে (${monthAlt})`));
+  if (range) {
+    const from = MONTH_NAMES_BN.indexOf(range[1]);
+    const to = MONTH_NAMES_BN.indexOf(range[2]);
+    const months: number[] = [];
+    let i = from;
+    for (;;) {
+      months.push(i);
+      if (i === to) break;
+      i = (i + 1) % 12;
+    }
+    return months;
+  }
+  const named = MONTH_NAMES_BN.map((name, i) =>
+    name === "মে"
+      ? /(^|[\s(])মে([\s),]|$)/.test(text)
+        ? i
+        : null
+      : text.includes(name)
+        ? i
+        : null
+  ).filter((i): i is number => i !== null);
+  if (named.length > 0) return named;
+  const seasons: [RegExp, number[]][] = [
+    [/শীত/, [10, 11, 0, 1]],
+    [/বর্ষা/, [5, 6, 7, 8]],
+    [/বসন্ত/, [1, 2]],
+    [/শরৎ/, [8, 9]],
+    [/গ্রীষ্ম/, [2, 3, 4]],
+    [/হেমন্ত/, [9, 10]],
+  ];
+  const months = new Set<number>();
+  seasons.forEach(([pattern, list]) => {
+    if (pattern.test(text)) list.forEach((m) => months.add(m));
+  });
+  return months.size > 0 ? [...months] : null;
+}
+
 export default function TouristPlacesPage() {
   const { lang } = useLanguage();
   const [selectedDivision, setSelectedDivision] = useState<string>("all");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
-  const [sortBy, setSortBy] = useState<"featured" | "name" | "division">("featured");
+  const [sortBy, setSortBy] = useState<"featured" | "name" | "division" | "nearest">("featured");
+  const [nearDhaka, setNearDhaka] = useState(false);
+  const [bestThisMonth, setBestThisMonth] = useState(false);
+  // Current month via useSyncExternalStore: null on the server so SSR
+  // markup never mismatches, real month after hydration.
+  const currentMonth = useSyncExternalStore<number | null>(
+    () => () => {},
+    () => new Date().getMonth(),
+    () => null
+  );
+  // A favorites list shared via ?list=id,id,... link.
+  const [sharedList, setSharedList] = useState<string[] | null>(null);
+  const [listLinkCopied, setListLinkCopied] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -172,6 +284,13 @@ export default function TouristPlacesPage() {
       if (div && TOURIST_DIVISIONS.some((d) => d.id === div)) setSelectedDivision(div);
       if (dist) setSelectedDistrict(dist);
       if (q) setSearch(q);
+      const listParam = params.get("list");
+      if (listParam) {
+        const ids = listParam
+          .split(",")
+          .filter((id) => BANGLADESH_TOURIST_PLACES.some((p) => p.id === id));
+        if (ids.length > 0) setSharedList(ids);
+      }
       const placeId = params.get("place");
       if (placeId && BANGLADESH_TOURIST_PLACES.some((p) => p.id === placeId)) {
         setDetailId(placeId);
@@ -191,14 +310,15 @@ export default function TouristPlacesPage() {
     if (selectedDistrict !== "all") params.set("district", selectedDistrict);
     if (selectedCategory !== "all") params.set("category", selectedCategory);
     if (search.trim()) params.set("q", search.trim());
+    if (sharedList && sharedList.length > 0) params.set("list", sharedList.join(","));
     const qs = params.toString();
     const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, "", url);
-  }, [selectedDivision, selectedDistrict, selectedCategory, search]);
+  }, [selectedDivision, selectedDistrict, selectedCategory, search, sharedList]);
 
   // Reset pagination whenever the result set changes (adjust-state-on-render
   // pattern, avoids an effect).
-  const filterSignature = [selectedDivision, selectedDistrict, selectedCategory, search, sortBy, onlyFavorites].join("|");
+  const filterSignature = [selectedDivision, selectedDistrict, selectedCategory, search, sortBy, onlyFavorites, nearDhaka, bestThisMonth, sharedList?.join(",") ?? ""].join("|");
   const [prevFilterSignature, setPrevFilterSignature] = useState(filterSignature);
   if (filterSignature !== prevFilterSignature) {
     setPrevFilterSignature(filterSignature);
@@ -243,6 +363,15 @@ export default function TouristPlacesPage() {
   const filteredPlaces = useMemo(() => {
     return BANGLADESH_TOURIST_PLACES.filter((p) => {
       if (onlyFavorites && !favorites.includes(p.id)) return false;
+      if (sharedList && !sharedList.includes(p.id)) return false;
+      if (nearDhaka) {
+        const hours = travelHours(p);
+        if (hours === null || hours > 2.5) return false;
+      }
+      if (bestThisMonth && currentMonth !== null) {
+        const months = bestSeasonMonths(p.bestTimeToVisitBn);
+        if (months !== "all" && !(months?.includes(currentMonth) ?? false)) return false;
+      }
       if (selectedDivision !== "all" && p.divisionId !== selectedDivision) return false;
       if (selectedDistrict !== "all" && p.districtBn !== selectedDistrict) return false;
       if (selectedCategory !== "all" && categoryKeyOf(p) !== selectedCategory) return false;
@@ -260,13 +389,21 @@ export default function TouristPlacesPage() {
       }
       return true;
     });
-  }, [selectedDivision, selectedDistrict, selectedCategory, search, onlyFavorites, favorites]);
+  }, [selectedDivision, selectedDistrict, selectedCategory, search, onlyFavorites, favorites, sharedList, nearDhaka, bestThisMonth, currentMonth]);
 
   // Sorted list
   const sortedPlaces = useMemo(() => {
     const list = [...filteredPlaces];
     if (sortBy === "name") {
       return list.sort((a, b) => a.nameBn.localeCompare(b.nameBn, "bn"));
+    }
+    if (sortBy === "nearest") {
+      return list.sort(
+        (a, b) =>
+          (travelHours(a) ?? Number.POSITIVE_INFINITY) -
+            (travelHours(b) ?? Number.POSITIVE_INFINITY) ||
+          a.nameBn.localeCompare(b.nameBn, "bn")
+      );
     }
     if (sortBy === "division") {
       return list.sort(
@@ -300,12 +437,67 @@ export default function TouristPlacesPage() {
     return counts;
   }, []);
 
+  const nearDhakaCount = useMemo(
+    () =>
+      BANGLADESH_TOURIST_PLACES.filter((p) => {
+        const hours = travelHours(p);
+        return hours !== null && hours <= 2.5;
+      }).length,
+    []
+  );
+
+  const bestThisMonthCount = useMemo(() => {
+    if (currentMonth === null) return null;
+    return BANGLADESH_TOURIST_PLACES.filter((p) => {
+      const months = bestSeasonMonths(p.bestTimeToVisitBn);
+      return months === "all" || (months?.includes(currentMonth) ?? false);
+    }).length;
+  }, [currentMonth]);
+
+  // "আজ কোথায় যাবেন?" — open a random place (from current filters if any).
+  const openRandomPlace = () => {
+    const pool = filteredPlaces.length > 0 ? filteredPlaces : BANGLADESH_TOURIST_PLACES;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) setDetailId(pick.id);
+  };
+
+  // Share the favorites list as a ?list= link anyone can open.
+  const shareFavoritesList = () => {
+    const url = `${window.location.origin}${window.location.pathname}?list=${favorites.join(",")}`;
+    if (navigator.share) {
+      navigator
+        .share({ title: "আমার পছন্দের দর্শনীয় স্থান", text: "ঘুরে দেখো • GhureDekho — আমার পছন্দের তালিকা", url })
+        .catch(() => {});
+    } else {
+      navigator.clipboard.writeText(url);
+      setListLinkCopied(true);
+      setTimeout(() => setListLinkCopied(false), 2500);
+    }
+  };
+
+  const mergeSharedListIntoFavorites = () => {
+    if (!sharedList) return;
+    const next = [...favorites];
+    sharedList.forEach((id) => {
+      if (!next.includes(id)) next.push(id);
+    });
+    setFavoritesOverride(next);
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
+    } catch {
+      // storage unavailable — list simply stays on screen
+    }
+  };
+
   const hasActiveFilters =
     selectedDivision !== "all" ||
     selectedDistrict !== "all" ||
     selectedCategory !== "all" ||
     search.trim() !== "" ||
-    onlyFavorites;
+    onlyFavorites ||
+    nearDhaka ||
+    bestThisMonth ||
+    sharedList !== null;
 
   const resetFilters = () => {
     setSelectedDivision("all");
@@ -313,6 +505,9 @@ export default function TouristPlacesPage() {
     setSelectedCategory("all");
     setSearch("");
     setOnlyFavorites(false);
+    setNearDhaka(false);
+    setBestThisMonth(false);
+    setSharedList(null);
   };
 
   const detailPlace = detailId
@@ -562,6 +757,10 @@ export default function TouristPlacesPage() {
                 {lang === "bn" ? "ভ্রমণ প্রশ্নোত্তর দেখুন" : "Travel FAQs"}
                 <ChevronDown className="h-4 w-4" />
               </a>
+              <button onClick={openRandomPlace} className={`${heroSecondaryBtnCls} cursor-pointer`}>
+                <Shuffle className="h-4 w-4 text-orange-600 dark:text-orange-400" />
+                {lang === "bn" ? "আজ কোথায় যাবেন?" : "Surprise me"}
+              </button>
             </div>
 
             <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -709,6 +908,7 @@ export default function TouristPlacesPage() {
                 <option value="featured">জনপ্রিয়তা অনুযায়ী</option>
                 <option value="name">নাম অনুযায়ী</option>
                 <option value="division">বিভাগ অনুযায়ী</option>
+                <option value="nearest">ঢাকা থেকে কাছের আগে</option>
               </select>
 
               <div className="flex items-center rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 p-1">
@@ -830,12 +1030,76 @@ export default function TouristPlacesPage() {
                 {bnNum(favorites.length)}
               </span>
             </button>
+            <button
+              onClick={() => setNearDhaka((v) => !v)}
+              aria-pressed={nearDhaka}
+              title="ঢাকা থেকে আনুমানিক আড়াই ঘণ্টার মধ্যে পৌঁছানো যায় এমন স্থান"
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
+                nearDhaka
+                  ? "bg-orange-600 text-white shadow-sm"
+                  : "bg-white border border-zinc-200 text-zinc-700 hover:border-orange-200 hover:text-orange-800 dark:bg-zinc-800/80 dark:border-zinc-700 dark:text-zinc-300"
+              }`}
+            >
+              <Timer className="h-3.5 w-3.5" />
+              <span>ঢাকার কাছাকাছি</span>
+              <span className={nearDhaka ? "text-white/70" : "text-zinc-400"}>
+                {bnNum(nearDhakaCount)}
+              </span>
+            </button>
+            <button
+              onClick={() => setBestThisMonth((v) => !v)}
+              aria-pressed={bestThisMonth}
+              title="প্রতিটি স্থানের সেরা ভ্রমণ সময় অনুযায়ী এই মাসে যাওয়া ভালো এমন স্থান"
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
+                bestThisMonth
+                  ? "bg-orange-600 text-white shadow-sm"
+                  : "bg-white border border-zinc-200 text-zinc-700 hover:border-orange-200 hover:text-orange-800 dark:bg-zinc-800/80 dark:border-zinc-700 dark:text-zinc-300"
+              }`}
+            >
+              <CalendarCheck className="h-3.5 w-3.5" />
+              <span>
+                {currentMonth !== null
+                  ? `${MONTH_NAMES_BN[currentMonth]} মাসে সেরা`
+                  : "এই মাসে সেরা"}
+              </span>
+              {bestThisMonthCount !== null && (
+                <span className={bestThisMonth ? "text-white/70" : "text-zinc-400"}>
+                  {bnNum(bestThisMonthCount)}
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </section>
 
       {/* Places listing */}
       <main id="tourist-places-list" className="mx-auto max-w-7xl scroll-mt-24 px-3 sm:px-6 lg:px-8 py-8 space-y-6">
+        {/* Shared favorites list banner (opened via ?list= link) */}
+        {sharedList && (
+          <div className="flex flex-wrap items-center gap-3 rounded-[1.5rem] border border-orange-200 bg-orange-50/70 px-5 py-4 dark:border-orange-900/60 dark:bg-orange-950/30">
+            <span className="inline-flex items-center gap-2 text-sm font-black text-orange-900 dark:text-orange-100">
+              <Link2 className="h-4 w-4 text-orange-600 dark:text-orange-400" />
+              শেয়ার করা তালিকা দেখছেন — {bnNum(sharedList.length)}টি স্থান
+            </span>
+            <span className="ml-auto flex flex-wrap items-center gap-2">
+              <button
+                onClick={mergeSharedListIntoFavorites}
+                className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-orange-700 cursor-pointer"
+              >
+                <Heart className="h-3.5 w-3.5" />
+                আমার পছন্দে যোগ করুন
+              </button>
+              <button
+                onClick={() => setSharedList(null)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-xs font-black text-orange-800 transition-colors hover:bg-orange-100 dark:border-orange-900 dark:bg-zinc-900 dark:text-orange-200 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+                তালিকা বন্ধ করুন
+              </button>
+            </span>
+          </div>
+        )}
+
         {/* Results bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
           <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
@@ -846,6 +1110,20 @@ export default function TouristPlacesPage() {
               </span>
             )}
           </h2>
+          <span className="flex flex-wrap items-center gap-2">
+          {favorites.length > 0 && (
+            <button
+              onClick={shareFavoritesList}
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-600 hover:border-orange-200 hover:text-orange-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 transition-colors cursor-pointer"
+            >
+              {listLinkCopied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+              ) : (
+                <Link2 className="h-3.5 w-3.5" />
+              )}
+              {listLinkCopied ? "লিংক কপি হয়েছে" : "পছন্দের তালিকা শেয়ার করুন"}
+            </button>
+          )}
           {hasActiveFilters && (
             <button
               onClick={resetFilters}
@@ -855,6 +1133,7 @@ export default function TouristPlacesPage() {
               ফিল্টার রিসেট করুন
             </button>
           )}
+          </span>
         </div>
 
         {sortedPlaces.length === 0 ? (
