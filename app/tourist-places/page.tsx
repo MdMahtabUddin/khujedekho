@@ -1,8 +1,9 @@
 // app/tourist-places/page.tsx - ঘুরে দেখো • GhureDekho: clean tourist places directory
 "use client";
 
-import React, { useState, useMemo, useEffect, useRef, useSyncExternalStore } from "react";
+import React, { useState, useMemo, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useLanguage } from "@/components/LanguageContext";
 import { AnimatedBrandLink } from "@/components/AnimatedBrandLink";
@@ -15,6 +16,25 @@ import {
 } from "@/lib/touristPlacesData";
 import { TOURIST_PLACE_PHOTOS } from "@/lib/touristPhotosData";
 import { TOURIST_TRAVEL_INFO, TravelMode } from "@/lib/touristTravelData";
+import {
+  ORIGIN_DISTRICTS,
+  DEFAULT_ORIGIN,
+  placeCoords,
+  estimateTravel,
+  possessiveBn,
+  TravelEstimate,
+} from "@/lib/touristOrigin";
+
+// Leaflet map loads only when the visitor opens map view.
+const TouristPlacesMap = dynamic(() => import("@/components/TouristPlacesMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[62vh] min-h-[380px] w-full flex-col items-center justify-center gap-3 rounded-[1.75rem] border border-zinc-200/80 bg-orange-50/60 text-orange-700 dark:border-zinc-800 dark:bg-orange-950/20 dark:text-orange-300">
+      <MapPin className="h-8 w-8 animate-bounce" />
+      <p className="text-sm font-black">ম্যাপ লোড হচ্ছে…</p>
+    </div>
+  ),
+});
 import {
   Compass,
   MapPin,
@@ -59,6 +79,8 @@ import {
   ArrowDown,
   Maximize2,
   Trash,
+  Map as MapIcon,
+  LocateFixed,
 } from "lucide-react";
 
 /* Hero button styling — mirrors Kagojpotro's primaryBtnCls/secondaryBtnCls
@@ -73,6 +95,7 @@ const FAVORITES_KEY = "khujedekho_tourist_favorites";
 const PLAN_KEY = "khujedekho_tourist_plan";
 const RECENT_KEY = "khujedekho_tourist_recent";
 const RECENT_LIMIT = 8;
+const ORIGIN_KEY = "khujedekho_tourist_origin";
 
 /** Parse a stored JSON id list, keeping only ids that still exist. */
 function parseStoredIds(raw: string): string[] {
@@ -245,7 +268,7 @@ export default function TouristPlacesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
   const [sortBy, setSortBy] = useState<"featured" | "name" | "division" | "nearest">("featured");
-  const [nearDhaka, setNearDhaka] = useState(false);
+  const [nearOrigin, setNearDhaka] = useState(false);
   const [bestThisMonth, setBestThisMonth] = useState(false);
   // Current month via useSyncExternalStore: null on the server so SSR
   // markup never mismatches, real month after hydration.
@@ -257,7 +280,11 @@ export default function TouristPlacesPage() {
   // A favorites list shared via ?list=id,id,... link.
   const [sharedList, setSharedList] = useState<string[] | null>(null);
   const [listLinkCopied, setListLinkCopied] = useState(false);
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [viewMode, setViewMode] = useState<"grid" | "list" | "map">("grid");
+  // Origin: where the visitor travels FROM (district, or device location).
+  const [originDistrict, setOriginDistrict] = useState<string>(DEFAULT_ORIGIN);
+  const [geoOrigin, setGeoOrigin] = useState<{ lat: number; lng: number } | null>(null);
+  const [geoStatus, setGeoStatus] = useState<"idle" | "loading" | "error">("idle");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [detailId, setDetailId] = useState<string | null>(null);
@@ -399,6 +426,74 @@ export default function TouristPlacesPage() {
     }
   };
 
+  const origin = useMemo(() => {
+    if (geoOrigin) {
+      return { lat: geoOrigin.lat, lng: geoOrigin.lng, label: "আমার অবস্থান", isDhaka: false, isGeo: true };
+    }
+    const district =
+      ORIGIN_DISTRICTS.find((d) => d.districtBn === originDistrict) ??
+      ORIGIN_DISTRICTS.find((d) => d.districtBn === DEFAULT_ORIGIN)!;
+    return {
+      lat: district.lat,
+      lng: district.lng,
+      label: district.districtBn,
+      isDhaka: district.districtBn === DEFAULT_ORIGIN,
+      isGeo: false,
+    };
+  }, [originDistrict, geoOrigin]);
+
+  // Honest rough estimates from the chosen origin to every place.
+  const estimates = useMemo(() => {
+    const map = new Map<string, TravelEstimate>();
+    BANGLADESH_TOURIST_PLACES.forEach((place) => {
+      const coords = placeCoords(place);
+      if (coords) map.set(place.id, estimateTravel(origin, coords));
+    });
+    return map;
+  }, [origin]);
+
+  /** One-way hours from the chosen origin (curated text for Dhaka). */
+  const hoursFromOrigin = useCallback(
+    (place: TouristPlace): number | null =>
+      origin.isDhaka ? travelHours(place) : estimates.get(place.id)?.hours ?? null,
+    [origin, estimates]
+  );
+
+  /** Card chip: curated Dhaka text, or origin estimate with distance. */
+  const chipFor = (place: TouristPlace): string | null => {
+    if (origin.isDhaka) return shortDuration(place);
+    const est = estimates.get(place.id);
+    if (!est) return null;
+    return `${origin.label} থেকে প্রায় ${formatHoursBn(est.hours)} · ${bnNum(Math.round(est.roadKm))} কিমি`;
+  };
+
+  const chooseOriginDistrict = (districtBn: string) => {
+    setOriginDistrict(districtBn);
+    setGeoOrigin(null);
+    setGeoStatus("idle");
+    try {
+      localStorage.setItem(ORIGIN_KEY, districtBn);
+    } catch {
+      // storage unavailable — choice simply lasts this visit
+    }
+  };
+
+  const useMyLocation = () => {
+    if (!("geolocation" in navigator)) {
+      setGeoStatus("error");
+      return;
+    }
+    setGeoStatus("loading");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setGeoOrigin({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setGeoStatus("idle");
+      },
+      () => setGeoStatus("error"),
+      { timeout: 10000, maximumAge: 300000 }
+    );
+  };
+
   // Sync with URL query parameters or #hash category on mount and hash change
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -409,6 +504,24 @@ export default function TouristPlacesPage() {
       const div = params.get("division");
       const dist = params.get("district");
       const q = params.get("q");
+      const fromParam = params.get("from");
+      const fromDistrict = fromParam
+        ? ORIGIN_DISTRICTS.find(
+            (d) => d.nameEn.toLowerCase() === fromParam.toLowerCase() || d.districtBn === fromParam
+          )
+        : undefined;
+      if (fromDistrict) {
+        setOriginDistrict(fromDistrict.districtBn);
+      } else {
+        try {
+          const saved = localStorage.getItem(ORIGIN_KEY);
+          if (saved && ORIGIN_DISTRICTS.some((d) => d.districtBn === saved)) {
+            setOriginDistrict(saved);
+          }
+        } catch {
+          // storage unavailable — default Dhaka origin stays
+        }
+      }
       if (cat && TOURIST_CATEGORIES.some((c) => c.id === cat)) {
         setSelectedCategory(cat);
       }
@@ -454,14 +567,18 @@ export default function TouristPlacesPage() {
     if (selectedCategory !== "all") params.set("category", selectedCategory);
     if (search.trim()) params.set("q", search.trim());
     if (sharedList && sharedList.length > 0) params.set("list", sharedList.join(","));
+    if (!origin.isDhaka && !origin.isGeo) {
+      const district = ORIGIN_DISTRICTS.find((d) => d.districtBn === origin.label);
+      if (district) params.set("from", district.nameEn);
+    }
     const qs = params.toString();
     const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, "", url);
-  }, [selectedDivision, selectedDistrict, selectedCategory, search, sharedList]);
+  }, [selectedDivision, selectedDistrict, selectedCategory, search, sharedList, origin]);
 
   // Reset pagination whenever the result set changes (adjust-state-on-render
   // pattern, avoids an effect).
-  const filterSignature = [selectedDivision, selectedDistrict, selectedCategory, search, sortBy, onlyFavorites, nearDhaka, bestThisMonth, sharedList?.join(",") ?? ""].join("|");
+  const filterSignature = [selectedDivision, selectedDistrict, selectedCategory, search, sortBy, onlyFavorites, nearOrigin, bestThisMonth, origin.label, sharedList?.join(",") ?? ""].join("|");
   const [prevFilterSignature, setPrevFilterSignature] = useState(filterSignature);
   if (filterSignature !== prevFilterSignature) {
     setPrevFilterSignature(filterSignature);
@@ -513,8 +630,8 @@ export default function TouristPlacesPage() {
     return BANGLADESH_TOURIST_PLACES.filter((p) => {
       if (onlyFavorites && !favorites.includes(p.id)) return false;
       if (sharedList && !sharedList.includes(p.id)) return false;
-      if (nearDhaka) {
-        const hours = travelHours(p);
+      if (nearOrigin) {
+        const hours = hoursFromOrigin(p);
         if (hours === null || hours > 2.5) return false;
       }
       if (bestThisMonth && currentMonth !== null) {
@@ -538,7 +655,7 @@ export default function TouristPlacesPage() {
       }
       return true;
     });
-  }, [selectedDivision, selectedDistrict, selectedCategory, search, onlyFavorites, favorites, sharedList, nearDhaka, bestThisMonth, currentMonth]);
+  }, [selectedDivision, selectedDistrict, selectedCategory, search, onlyFavorites, favorites, sharedList, nearOrigin, bestThisMonth, currentMonth, hoursFromOrigin]);
 
   // Sorted list
   const sortedPlaces = useMemo(() => {
@@ -549,8 +666,8 @@ export default function TouristPlacesPage() {
     if (sortBy === "nearest") {
       return list.sort(
         (a, b) =>
-          (travelHours(a) ?? Number.POSITIVE_INFINITY) -
-            (travelHours(b) ?? Number.POSITIVE_INFINITY) ||
+          (hoursFromOrigin(a) ?? Number.POSITIVE_INFINITY) -
+            (hoursFromOrigin(b) ?? Number.POSITIVE_INFINITY) ||
           a.nameBn.localeCompare(b.nameBn, "bn")
       );
     }
@@ -562,7 +679,7 @@ export default function TouristPlacesPage() {
       );
     }
     return list;
-  }, [filteredPlaces, sortBy]);
+  }, [filteredPlaces, sortBy, hoursFromOrigin]);
 
   const visiblePlaces = sortedPlaces.slice(0, visibleCount);
 
@@ -586,13 +703,13 @@ export default function TouristPlacesPage() {
     return counts;
   }, []);
 
-  const nearDhakaCount = useMemo(
+  const nearOriginCount = useMemo(
     () =>
       BANGLADESH_TOURIST_PLACES.filter((p) => {
-        const hours = travelHours(p);
+        const hours = hoursFromOrigin(p);
         return hours !== null && hours <= 2.5;
       }).length,
-    []
+    [hoursFromOrigin]
   );
 
   const bestThisMonthCount = useMemo(() => {
@@ -644,7 +761,7 @@ export default function TouristPlacesPage() {
     selectedCategory !== "all" ||
     search.trim() !== "" ||
     onlyFavorites ||
-    nearDhaka ||
+    nearOrigin ||
     bestThisMonth ||
     sharedList !== null;
 
@@ -701,12 +818,12 @@ export default function TouristPlacesPage() {
     let total = 0;
     let unknown = 0;
     planPlaces.forEach((place) => {
-      const hours = travelHours(place);
+      const hours = hoursFromOrigin(place);
       if (hours === null) unknown += 1;
       else total += hours;
     });
     return { total, unknown };
-  }, [planPlaces]);
+  }, [planPlaces, hoursFromOrigin]);
   const favoritesNotInPlan = favorites.filter((id) => !planIds.includes(id));
 
   const comparePlaces = useMemo(
@@ -1197,6 +1314,59 @@ export default function TouristPlacesPage() {
       {/* Search & filter toolbar (sticky on desktop) */}
       <section className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 mt-8 lg:sticky lg:top-4 lg:z-40">
         <div className="rounded-[1.75rem] border border-zinc-200/80 bg-white/95 p-5 shadow-[0_10px_40px_-16px_rgba(0,0,0,0.14)] ring-1 ring-zinc-950/[0.02] backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95 dark:shadow-black/40 dark:ring-white/[0.03] sm:p-6 space-y-4">
+          {/* Origin selector: distance/time are shown from here */}
+          <div className="flex flex-col gap-3 rounded-3xl bg-gradient-to-br from-orange-50 via-orange-50/60 to-white p-4 ring-1 ring-inset ring-orange-100 dark:from-orange-950/40 dark:via-orange-950/20 dark:to-zinc-900 dark:ring-orange-900/50 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3 sm:min-w-52">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-600 text-white shadow-md shadow-orange-600/30">
+                <Navigation className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-black text-zinc-900 dark:text-zinc-100">
+                  আপনি কোথা থেকে যাবেন?
+                </span>
+                <span className="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                  দূরত্ব ও সময় দেখানো হবে {possessiveBn(origin.label)} থেকে
+                </span>
+              </span>
+            </div>
+            <div className="flex flex-1 flex-wrap items-center gap-2 sm:justify-end">
+              <select
+                value={origin.isGeo ? "" : originDistrict}
+                onChange={(e) => chooseOriginDistrict(e.target.value)}
+                aria-label="যাত্রা শুরুর জেলা বাছুন"
+                className="min-w-44 flex-1 rounded-full border border-orange-200 bg-white px-4 py-2.5 text-sm font-black text-zinc-900 shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-orange-500/50 dark:border-orange-900 dark:bg-zinc-900 dark:text-zinc-100 sm:flex-none"
+              >
+                {origin.isGeo && <option value="">আমার অবস্থান (GPS)</option>}
+                {ORIGIN_DISTRICTS.map((d) => (
+                  <option key={d.nameEn} value={d.districtBn}>
+                    {d.districtBn} জেলা
+                  </option>
+                ))}
+              </select>
+              <button
+                onClick={useMyLocation}
+                aria-pressed={origin.isGeo}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-black transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${
+                  origin.isGeo
+                    ? "bg-orange-600 text-white shadow-md shadow-orange-600/25"
+                    : "border border-orange-200 bg-white text-orange-800 hover:bg-orange-50 dark:border-orange-900 dark:bg-zinc-900 dark:text-orange-200 dark:hover:bg-orange-950/40"
+                }`}
+              >
+                <LocateFixed className={`h-4 w-4 ${geoStatus === "loading" ? "animate-spin" : ""}`} />
+                {geoStatus === "loading" ? "অবস্থান খুঁজছি…" : "আমার অবস্থান"}
+              </button>
+            </div>
+          </div>
+          {geoStatus === "error" && (
+            <p role="status" className="rounded-2xl bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-800 ring-1 ring-inset ring-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:ring-amber-900">
+              আপনার অবস্থান পাওয়া যায়নি — ব্রাউজারে লোকেশন অনুমতি দিন, অথবা তালিকা থেকে জেলা বেছে নিন।
+            </p>
+          )}
+          {!origin.isDhaka && (
+            <p className="px-1 text-[11px] font-semibold leading-relaxed text-zinc-400">
+              {origin.label} থেকে দূরত্ব ও সময় আনুমানিক হিসাব (সরলরেখার দূরত্ব থেকে সড়কপথ ধরে) — প্রকৃত রুট, যানজট ও যানবাহনভেদে বদলাতে পারে।
+            </p>
+          )}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div className="relative flex-1">
               <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
@@ -1243,7 +1413,7 @@ export default function TouristPlacesPage() {
                 <option value="featured">জনপ্রিয়তা অনুযায়ী</option>
                 <option value="name">নাম অনুযায়ী</option>
                 <option value="division">বিভাগ অনুযায়ী</option>
-                <option value="nearest">ঢাকা থেকে কাছের আগে</option>
+                <option value="nearest">{origin.label} থেকে কাছের আগে</option>
               </select>
 
               <div className="flex items-center rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 p-1">
@@ -1272,6 +1442,20 @@ export default function TouristPlacesPage() {
                   title="লিস্ট ভিউ"
                 >
                   <List className="h-4 w-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("map")}
+                  aria-label="ম্যাপ ভিউ"
+                  aria-pressed={viewMode === "map"}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-black transition-colors cursor-pointer ${
+                    viewMode === "map"
+                      ? "bg-orange-600 text-white shadow-sm"
+                      : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
+                  title="ম্যাপ ভিউ"
+                >
+                  <MapIcon className="h-4 w-4" />
+                  ম্যাপ
                 </button>
               </div>
             </div>
@@ -1367,18 +1551,18 @@ export default function TouristPlacesPage() {
             </button>
             <button
               onClick={() => setNearDhaka((v) => !v)}
-              aria-pressed={nearDhaka}
-              title="ঢাকা থেকে আনুমানিক আড়াই ঘণ্টার মধ্যে পৌঁছানো যায় এমন স্থান"
+              aria-pressed={nearOrigin}
+              title={`${origin.label} থেকে আনুমানিক আড়াই ঘণ্টার মধ্যে পৌঁছানো যায় এমন স্থান`}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
-                nearDhaka
+                nearOrigin
                   ? "bg-orange-600 text-white shadow-sm"
                   : "bg-white border border-zinc-200 text-zinc-700 hover:border-orange-200 hover:text-orange-800 dark:bg-zinc-800/80 dark:border-zinc-700 dark:text-zinc-300"
               }`}
             >
               <Timer className="h-3.5 w-3.5" />
-              <span>ঢাকার কাছাকাছি</span>
-              <span className={nearDhaka ? "text-white/70" : "text-zinc-400"}>
-                {bnNum(nearDhakaCount)}
+              <span>{possessiveBn(origin.label)} কাছাকাছি</span>
+              <span className={nearOrigin ? "text-white/70" : "text-zinc-400"}>
+                {bnNum(nearOriginCount)}
               </span>
             </button>
             <button
@@ -1439,7 +1623,7 @@ export default function TouristPlacesPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
           <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
             {bnNum(sortedPlaces.length)}টি দর্শনীয় স্থান
-            {sortedPlaces.length > visiblePlaces.length && (
+            {viewMode !== "map" && sortedPlaces.length > visiblePlaces.length && (
               <span className="ml-2 text-xs font-bold text-zinc-400">
                 (দেখানো হচ্ছে {bnNum(visiblePlaces.length)}টি)
               </span>
@@ -1495,12 +1679,46 @@ export default function TouristPlacesPage() {
               সকল দর্শনীয় স্থান দেখুন
             </button>
           </div>
+        ) : viewMode === "map" ? (
+          <div className="space-y-3">
+            <TouristPlacesMap
+              places={sortedPlaces.flatMap((place) => {
+                const coords = placeCoords(place);
+                return coords
+                  ? [
+                      {
+                        id: place.id,
+                        nameBn: place.nameBn,
+                        districtBn: place.districtBn,
+                        lat: coords.lat,
+                        lng: coords.lng,
+                        chip: chipFor(place),
+                        photoSrc: TOURIST_PLACE_PHOTOS[place.id]?.src ?? null,
+                      },
+                    ]
+                  : [];
+              })}
+              origin={{ lat: origin.lat, lng: origin.lng, label: origin.label }}
+              onSelect={openDetail}
+            />
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[11px] font-semibold text-zinc-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-orange-600" />
+                দর্শনীয় স্থান ({bnNum(sortedPlaces.length)}টি, ফিল্টার অনুযায়ী)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100" />
+                {origin.label} — যাত্রা শুরু
+              </span>
+              <span>পিনে চাপ দিলে ছবিসহ তথ্য ও বিস্তারিত বোতাম আসবে।</span>
+            </p>
+          </div>
         ) : viewMode === "grid" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {visiblePlaces.map((place) => {
               const Icon = CATEGORY_ICONS[categoryKeyOf(place)] ?? Sparkles;
               const photo = TOURIST_PLACE_PHOTOS[place.id];
-              const duration = shortDuration(place);
+              const duration = chipFor(place);
               return (
                 <article
                   key={place.id}
@@ -1676,6 +1894,12 @@ export default function TouristPlacesPage() {
                         <Ticket className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                         {place.entryFeeBn}
                       </span>
+                      {chipFor(place) && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 font-black text-orange-700 dark:bg-orange-950/50 dark:text-orange-300">
+                          <Timer className="h-3.5 w-3.5" />
+                          {chipFor(place)}
+                        </span>
+                      )}
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -1708,7 +1932,7 @@ export default function TouristPlacesPage() {
         )}
 
         {/* Show more (keeps the initial page light) */}
-        {sortedPlaces.length > visiblePlaces.length && (
+        {viewMode !== "map" && sortedPlaces.length > visiblePlaces.length && (
           <div className="pt-2 text-center">
             <button
               onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
@@ -1943,7 +2167,44 @@ export default function TouristPlacesPage() {
                 <Route className="h-4 w-4 text-orange-600 dark:text-orange-400" />
                 কীভাবে যাবেন
               </h4>
-              {TOURIST_TRAVEL_INFO[detailPlace.id] && (
+              {!origin.isDhaka && estimates.get(detailPlace.id) && (
+                <div className="mt-3 space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-2xl bg-white/80 p-3.5 text-center ring-1 ring-inset ring-orange-100 dark:bg-zinc-900/70 dark:ring-orange-900/50">
+                      <p className="text-lg font-black text-zinc-900 dark:text-zinc-100">
+                        {bnNum(Math.round(estimates.get(detailPlace.id)!.roadKm))} কিমি
+                      </p>
+                      <p className="mt-0.5 text-[10px] font-bold text-zinc-500 dark:text-zinc-400">
+                        {origin.label} থেকে আনুমানিক সড়ক দূরত্ব
+                      </p>
+                    </div>
+                    <div className="rounded-2xl bg-white/80 p-3.5 text-center ring-1 ring-inset ring-orange-100 dark:bg-zinc-900/70 dark:ring-orange-900/50">
+                      <p className="text-lg font-black text-zinc-900 dark:text-zinc-100">
+                        প্রায় {formatHoursBn(estimates.get(detailPlace.id)!.hours)}
+                      </p>
+                      <p className="mt-0.5 text-[10px] font-bold text-zinc-500 dark:text-zinc-400">
+                        আনুমানিক যাতায়াতের সময়
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    {origin.label} থেকে সরাসরি বাস/ট্রেন আছে কিনা স্থানীয় টার্মিনালে যাচাই করুন; প্রয়োজনে কাছের বড় শহর ({detailPlace.districtBn}) হয়ে যান। দ্বীপ, হাওর বা পাহাড়ি এলাকায় শেষ ধাপে নৌকা/জিপ লাগতে পারে।
+                  </p>
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${placeCoords(detailPlace)?.lat},${placeCoords(detailPlace)?.lng}&travelmode=driving`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-4 py-2 text-xs font-black text-white shadow-md shadow-orange-600/25 transition-all hover:bg-orange-700 active:scale-95"
+                  >
+                    <Navigation className="h-3.5 w-3.5" />
+                    {origin.label} থেকে গুগল ম্যাপসে রুট দেখুন
+                  </a>
+                  <p className="text-[10px] font-semibold leading-relaxed text-zinc-400">
+                    দূরত্ব ও সময় আনুমানিক হিসাব — সরলরেখার দূরত্ব থেকে সড়কপথ ও গড় গতি ধরে। প্রকৃত রুট ও যানজটভেদে বদলাতে পারে।
+                  </p>
+                </div>
+              )}
+              {origin.isDhaka && TOURIST_TRAVEL_INFO[detailPlace.id] && (
                 <>
                   <p className="mt-2.5 flex items-start gap-2 text-xs font-bold leading-relaxed text-zinc-800 dark:text-zinc-100">
                     <Timer className="mt-0.5 h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" />
@@ -2167,7 +2428,7 @@ export default function TouristPlacesPage() {
                     { label: "মোট স্থান", value: `${bnNum(planPlaces.length)}টি` },
                     { label: "বিভাগ", value: `${bnNum(planGroups.length)}টি` },
                     {
-                      label: "ঢাকা থেকে আনুমানিক যাতায়াত",
+                      label: `${origin.label} থেকে আনুমানিক যাতায়াত`,
                       value: `প্রায় ${formatHoursBn(planTravel.total)}`,
                     },
                   ].map((stat) => (
@@ -2185,7 +2446,7 @@ export default function TouristPlacesPage() {
                   ))}
                 </dl>
                 <p className="mt-2.5 text-[11px] font-semibold leading-relaxed text-zinc-400">
-                  মোট সময়টি প্রতিটি স্থানে ঢাকা থেকে আলাদাভাবে যাওয়ার আনুমানিক সময়ের যোগফল — এক স্থান থেকে আরেক স্থানে যাওয়ার প্রকৃত রুটের সময় নয়।
+                  মোট সময়টি প্রতিটি স্থানে {origin.label} থেকে আলাদাভাবে যাওয়ার আনুমানিক সময়ের যোগফল — এক স্থান থেকে আরেক স্থানে যাওয়ার প্রকৃত রুটের সময় নয়।
                   {planTravel.unknown > 0 &&
                     ` ${bnNum(planTravel.unknown)}টি স্থানের সময়ের তথ্য না থাকায় হিসাবের বাইরে রাখা হয়েছে।`}
                 </p>
@@ -2203,7 +2464,7 @@ export default function TouristPlacesPage() {
                       <ul className="mt-2.5 space-y-2.5">
                         {group.places.map((place, groupIndex) => {
                           const photo = TOURIST_PLACE_PHOTOS[place.id];
-                          const hours = travelHours(place);
+                          const hours = hoursFromOrigin(place);
                           return (
                             <li
                               key={place.id}
@@ -2237,7 +2498,7 @@ export default function TouristPlacesPage() {
                                 <span className="mt-0.5 block truncate text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                                   {place.districtBn} জেলা
                                   {hours !== null &&
-                                    ` • ঢাকা থেকে আনুমানিক ${formatHoursBn(hours)}`}
+                                    ` • ${origin.label} থেকে আনুমানিক ${formatHoursBn(hours)}`}
                                 </span>
                               </span>
                               <span className="no-print flex shrink-0 items-center gap-1">
@@ -2355,13 +2616,18 @@ export default function TouristPlacesPage() {
                   { label: "ক্যাটাগরি", value: categoryLabel(place) },
                   { label: "ভ্রমণের সেরা সময়", value: place.bestTimeToVisitBn },
                   {
-                    label: "ঢাকা থেকে যাতায়াতের সময়",
-                    value: travel ? travel.durationBn : "তথ্য নেই",
+                    label: `${origin.label} থেকে যাতায়াত`,
+                    value: origin.isDhaka
+                      ? travel
+                        ? travel.durationBn
+                        : "তথ্য নেই"
+                      : chipFor(place) ?? "তথ্য নেই",
                   },
                   { label: "প্রবেশ ফি", value: place.entryFeeBn },
                   {
-                    label: "সহজ রুট",
-                    value: travel ? travel.suggestedBn : place.howToReachBn,
+                    label: origin.isDhaka ? "সহজ রুট" : "শেষ ধাপ",
+                    value:
+                      origin.isDhaka && travel ? travel.suggestedBn : place.howToReachBn,
                   },
                 ];
                 return (
