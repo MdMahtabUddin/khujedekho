@@ -746,9 +746,13 @@ export default function HomePage() {
     // 1. Metro status
     const metro = getMetroSystemStatus(dhaka);
     const metroOpen = metro.isOpen;
+    const nextMetroOpenBn =
+      (day === 5 && totalMins < 15 * 60) || (day === 4 && totalMins > 22 * 60 + 30)
+        ? "বিকাল ৩:০০-এ"
+        : "সকাল ৬:৩০-এ";
     const metroLabelBn = metroOpen
       ? `চলছে (আনুমানিক ${toBnDigit(metro.activeTrainsCount)}টি ট্রেন • ${toBnDigit(metro.headwayMinutes)}মি. পরপর)`
-      : "এখন বন্ধ (সকাল ৭:১০-এ চালু)";
+      : `এখন বন্ধ (${nextMetroOpenBn} চালু)`;
 
     // 2. Govt Hospital OPD Ticket Counter (Sun-Thu 8:00 AM - 2:30 PM)
     const isWeekend = day === 5 || day === 6;

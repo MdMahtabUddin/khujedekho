@@ -12,6 +12,8 @@ import {
   TOURIST_CATEGORIES,
   TouristPlace,
 } from "@/lib/touristPlacesData";
+import { TOURIST_PLACE_PHOTOS } from "@/lib/touristPhotosData";
+import { TOURIST_TRAVEL_INFO, TravelMode } from "@/lib/touristTravelData";
 import {
   Compass,
   MapPin,
@@ -38,6 +40,12 @@ import {
   X,
   Heart,
   RotateCcw,
+  Bus,
+  TrainFront,
+  Ship,
+  Plane,
+  Route,
+  Timer,
   HelpCircle,
 } from "lucide-react";
 
@@ -76,6 +84,26 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   tea: Leaf,
   spiritual: Sparkles,
 };
+
+const TRAVEL_MODE_META: Record<
+  TravelMode,
+  { label: string; icon: React.ComponentType<{ className?: string }> }
+> = {
+  bus: { label: "বাস", icon: Bus },
+  train: { label: "ট্রেন", icon: TrainFront },
+  launch: { label: "লঞ্চ / জাহাজ", icon: Ship },
+  flight: { label: "ফ্লাইট", icon: Plane },
+  local: { label: "স্থানীয় যান", icon: Car },
+};
+
+/** Short duration chip text for cards (full text lives in the modal). */
+function shortDuration(place: TouristPlace): string | null {
+  const info = TOURIST_TRAVEL_INFO[place.id];
+  if (!info) return null;
+  if (place.districtBn === "ঢাকা") return "ঢাকার ভেতরেই";
+  const m = info.durationBn.match(/আনুমানিক ([^,;+]+)/);
+  return m ? `ঢাকা থেকে ${m[1].trim()}` : null;
+}
 
 export default function TouristPlacesPage() {
   const { lang } = useLanguage();
@@ -201,6 +229,14 @@ export default function TouristPlacesPage() {
     });
     return Array.from(set).sort((a, b) => a.localeCompare(b, "bn"));
   }, [selectedDivision]);
+
+  const districtCounts = useMemo<Record<string, number>>(() => {
+    const counts: Record<string, number> = {};
+    BANGLADESH_TOURIST_PLACES.forEach((p) => {
+      counts[p.districtBn] = (counts[p.districtBn] ?? 0) + 1;
+    });
+    return counts;
+  }, []);
 
   // Filtered tourist places
   const filteredPlaces = useMemo(() => {
@@ -601,6 +637,21 @@ export default function TouristPlacesPage() {
               </div>
             </div>
 
+            {TOURIST_PLACE_PHOTOS[spotlightSpot.id] && (
+              <button
+                onClick={() => setDetailId(spotlightSpot.id)}
+                aria-label={`${spotlightSpot.nameBn} বিস্তারিত দেখুন`}
+                className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl lg:w-80 cursor-pointer"
+              >
+                <Image
+                  src={TOURIST_PLACE_PHOTOS[spotlightSpot.id].src}
+                  alt={spotlightSpot.nameBn}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 320px"
+                  className="object-cover"
+                />
+              </button>
+            )}
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 onClick={() => setDetailId(spotlightSpot.id)}
@@ -651,7 +702,7 @@ export default function TouristPlacesPage() {
                 <option value="all">সকল জেলা ({bnNum(availableDistricts.length)})</option>
                 {availableDistricts.map((dist) => (
                   <option key={dist} value={dist}>
-                    {dist} জেলা
+                    {dist} জেলা ({bnNum(districtCounts[dist] ?? 0)}টি স্থান)
                   </option>
                 ))}
               </select>
@@ -841,11 +892,40 @@ export default function TouristPlacesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {visiblePlaces.map((place) => {
               const Icon = CATEGORY_ICONS[categoryKeyOf(place)] ?? Sparkles;
+              const photo = TOURIST_PLACE_PHOTOS[place.id];
+              const duration = shortDuration(place);
               return (
                 <article
                   key={place.id}
-                  className="group flex flex-col justify-between rounded-[1.75rem] border border-zinc-200/80 bg-white p-5 shadow-[0_10px_40px_-16px_rgba(0,0,0,0.12)] ring-1 ring-zinc-950/[0.02] transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-[0_16px_48px_-16px_rgba(0,0,0,0.16)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/[0.03] dark:hover:border-orange-900"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-zinc-200/80 bg-white shadow-[0_10px_40px_-16px_rgba(0,0,0,0.12)] ring-1 ring-zinc-950/[0.02] transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-[0_16px_48px_-16px_rgba(0,0,0,0.16)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/[0.03] dark:hover:border-orange-900"
                 >
+                  <button
+                    onClick={() => setDetailId(place.id)}
+                    aria-label={`${place.nameBn} বিস্তারিত দেখুন`}
+                    className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-orange-50 dark:bg-orange-950/30 cursor-pointer"
+                  >
+                    {photo ? (
+                      <Image
+                        src={photo.src}
+                        alt={place.nameBn}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <span className="flex h-full w-full flex-col items-center justify-center gap-2 text-orange-600/70 dark:text-orange-400/70">
+                        <Icon className="h-10 w-10" />
+                        <span className="text-[11px] font-black">{place.districtBn} জেলা</span>
+                      </span>
+                    )}
+                    {duration && (
+                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-zinc-950/70 px-2.5 py-1 text-[10px] font-black text-white backdrop-blur-sm">
+                        <Timer className="h-3 w-3" />
+                        {duration}
+                      </span>
+                    )}
+                  </button>
+                  <div className="flex flex-1 flex-col justify-between p-5">
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 dark:text-zinc-400">
@@ -916,6 +996,7 @@ export default function TouristPlacesPage() {
                     {renderFavoriteButton(place)}
                     {renderShareButton(place)}
                   </div>
+                  </div>
                 </article>
               );
             })}
@@ -924,11 +1005,27 @@ export default function TouristPlacesPage() {
           <div className="space-y-3">
             {visiblePlaces.map((place) => {
               const Icon = CATEGORY_ICONS[categoryKeyOf(place)] ?? Sparkles;
+              const photo = TOURIST_PLACE_PHOTOS[place.id];
               return (
                 <article
                   key={place.id}
                   className="flex flex-col gap-4 rounded-[1.75rem] border border-zinc-200/80 bg-white p-5 shadow-[0_10px_40px_-16px_rgba(0,0,0,0.12)] ring-1 ring-zinc-950/[0.02] transition-all hover:border-orange-200 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/[0.03] dark:hover:border-orange-900 lg:flex-row lg:items-center lg:justify-between"
                 >
+                  {photo && (
+                    <button
+                      onClick={() => setDetailId(place.id)}
+                      aria-label={`${place.nameBn} বিস্তারিত দেখুন`}
+                      className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl lg:aspect-auto lg:h-28 lg:w-44 cursor-pointer"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={place.nameBn}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 176px"
+                        className="object-cover"
+                      />
+                    </button>
+                  )}
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                       <span className="inline-flex items-center gap-1">
@@ -1131,6 +1228,31 @@ export default function TouristPlacesPage() {
             className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[1.75rem] bg-white p-6 shadow-2xl dark:bg-zinc-900 sm:rounded-[1.75rem] sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
+            {TOURIST_PLACE_PHOTOS[detailPlace.id] && (
+              <figure className="mb-5">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-orange-50 dark:bg-orange-950/30">
+                  <Image
+                    src={TOURIST_PLACE_PHOTOS[detailPlace.id].src}
+                    alt={detailPlace.nameBn}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 672px"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-1.5 text-right text-[10px] font-semibold text-zinc-400">
+                  ছবি: {TOURIST_PLACE_PHOTOS[detailPlace.id].credit} •{" "}
+                  {TOURIST_PLACE_PHOTOS[detailPlace.id].license} •{" "}
+                  <a
+                    href={TOURIST_PLACE_PHOTOS[detailPlace.id].sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-dotted underline-offset-2 hover:text-orange-700 dark:hover:text-orange-400"
+                  >
+                    Wikimedia Commons
+                  </a>
+                </figcaption>
+              </figure>
+            )}
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
@@ -1195,11 +1317,41 @@ export default function TouristPlacesPage() {
 
             <div className="mt-5 rounded-2xl border border-orange-100 bg-orange-50/60 p-4 dark:border-orange-900/50 dark:bg-orange-950/30">
               <h4 className="flex items-center gap-1.5 text-xs font-black text-orange-900 dark:text-orange-200">
-                <Car className="h-4 w-4 text-orange-600 dark:text-orange-400" />
-                যাতায়াত নির্দেশিকা
+                <Route className="h-4 w-4 text-orange-600 dark:text-orange-400" />
+                কীভাবে যাবেন
               </h4>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
-                {detailPlace.howToReachBn}
+              {TOURIST_TRAVEL_INFO[detailPlace.id] && (
+                <>
+                  <p className="mt-2.5 flex items-start gap-2 text-xs font-bold leading-relaxed text-zinc-800 dark:text-zinc-100">
+                    <Timer className="mt-0.5 h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" />
+                    <span>
+                      কতক্ষণ লাগবে: {TOURIST_TRAVEL_INFO[detailPlace.id].durationBn}
+                    </span>
+                  </p>
+                  <ul className="mt-3 space-y-2">
+                    {TOURIST_TRAVEL_INFO[detailPlace.id].modes.map((m) => {
+                      const meta = TRAVEL_MODE_META[m.mode];
+                      return (
+                        <li key={m.mode} className="flex items-start gap-2.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                          <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-black text-orange-700 ring-1 ring-inset ring-orange-200 dark:bg-zinc-900 dark:text-orange-300 dark:ring-orange-900">
+                            <meta.icon className="h-3 w-3" />
+                            {meta.label}
+                          </span>
+                          <span>{m.detailBn}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p className="mt-3 rounded-xl bg-orange-600/[0.08] px-3 py-2.5 text-xs font-bold leading-relaxed text-orange-900 ring-1 ring-inset ring-orange-600/15 dark:bg-orange-500/10 dark:text-orange-100">
+                    সহজ রুট: {TOURIST_TRAVEL_INFO[detailPlace.id].suggestedBn}
+                  </p>
+                </>
+              )}
+              <p className="mt-3 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                <strong className="font-black">শেষ ধাপ:</strong> {detailPlace.howToReachBn}
+              </p>
+              <p className="mt-2 text-[10px] font-semibold text-zinc-400">
+                সময় আনুমানিক; যাত্রার আগে বাস/ট্রেন/লঞ্চের হালনাগাদ সময়সূচি যাচাই করে নিন।
               </p>
             </div>
 

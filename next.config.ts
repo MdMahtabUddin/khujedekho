@@ -64,6 +64,15 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
       },
       {
+        // Verified Wikimedia Commons photos for GhureDekho tourist places
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+      },
+      {
+        protocol: "https",
+        hostname: "thumb.wikimedia.org",
+      },
+      {
         protocol: "https",
         hostname: "d13mylkkj3ppm7.cloudfront.net",
       },
