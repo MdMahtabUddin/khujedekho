@@ -76,8 +76,8 @@ export default function AjSaradinPage() {
     setIsRefreshing(true);
     try {
       const [newsRes, forexRes] = await Promise.allSettled([
-        fetch(`/api/aj-saradin?_t=${Date.now()}`, { cache: "no-store" }),
-        fetch(`/api/forex?_t=${Date.now()}`, { cache: "no-store" }),
+        fetch("/api/aj-saradin"),
+        fetch("/api/forex"),
       ]);
 
       if (newsRes.status === "fulfilled" && newsRes.value.ok) {

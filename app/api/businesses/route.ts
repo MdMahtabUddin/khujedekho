@@ -114,11 +114,36 @@ export async function GET(req: Request) {
       }
 
       return {
-        ...b,
-        category: cat,
-        area: ar,
-        district: dist,
-        liveStatus: statusInfo,
+        id: b.id,
+        name: b.name,
+        banglaName: b.banglaName,
+        slug: b.slug,
+        categoryId: b.categoryId,
+        districtId: b.districtId,
+        areaId: b.areaId,
+        address: b.address,
+        banglaAddress: b.banglaAddress,
+        latitude: b.latitude,
+        longitude: b.longitude,
+        phone: b.phone,
+        googleMapsUrl: b.googleMapsUrl,
+        verified: b.verified,
+        ownerVerified: b.ownerVerified,
+        category: cat
+          ? { id: cat.id, name: cat.name, banglaName: cat.banglaName, slug: cat.slug }
+          : undefined,
+        area: ar ? { id: ar.id, name: ar.name, banglaName: ar.banglaName, slug: ar.slug } : undefined,
+        district: dist
+          ? { id: dist.id, name: dist.name, banglaName: dist.banglaName, slug: dist.slug }
+          : undefined,
+        liveStatus: {
+          status: statusInfo.status,
+          isOpen: statusInfo.isOpen,
+          nextChange: statusInfo.nextChange,
+          banglaReason: statusInfo.banglaReason,
+          todayHoursDisplay: statusInfo.todayHoursDisplay,
+          banglaTodayHoursDisplay: statusInfo.banglaTodayHoursDisplay,
+        },
         distanceKm,
       };
     });
@@ -151,10 +176,19 @@ export async function GET(req: Request) {
       finalResults.sort((a, b) => a.name.localeCompare(b.name));
     }
 
-    return NextResponse.json({
-      total: finalResults.length,
-      businesses: finalResults.slice(0, limit),
-    });
+    return NextResponse.json(
+      {
+        total: finalResults.length,
+        businesses: finalResults.slice(0, limit),
+      },
+      {
+        headers: {
+          // Shared CDN cache: one function run per filter variant per 2 min
+          // instead of one per visitor. Open/closed status can lag <=2 min.
+          "Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (err: any) {
     return NextResponse.json({ error: err.message || "Failed to fetch businesses" }, { status: 500 });
   }

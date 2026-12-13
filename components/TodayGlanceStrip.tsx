@@ -49,7 +49,7 @@ export function TodayGlanceStrip() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/forex", { cache: "no-store" })
+    fetch("/api/forex")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (cancelled || !d || typeof d.gold22kBhoriTk !== "number") return;
@@ -60,7 +60,7 @@ export function TodayGlanceStrip() {
         });
       })
       .catch(() => {});
-    fetch("/api/weather-aqi", { cache: "no-store" })
+    fetch("/api/weather-aqi")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (cancelled || !d || !Array.isArray(d.cities)) return;

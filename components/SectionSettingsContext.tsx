@@ -37,9 +37,7 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
 
   const refreshSettings = useCallback(async () => {
     try {
-      const res = await fetch("/api/admin/section-settings?_t=" + Date.now(), {
-        cache: "no-store",
-      });
+      const res = await fetch("/api/admin/section-settings");
       if (res.ok) {
         const data = await res.json();
         if (data.success && data.settings) {

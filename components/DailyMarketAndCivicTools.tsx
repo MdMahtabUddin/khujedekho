@@ -40,7 +40,7 @@ export function DailyMarketAndCivicTools() {
   const fetchLiveBajaar = useCallback(async () => {
     setIsSyncing(true);
     try {
-      const res = await fetch("/api/bajaar?_t=" + Date.now(), { cache: "no-store" });
+      const res = await fetch("/api/bajaar");
       if (res.ok) {
         const data = await res.json();
         if (data.items && Array.isArray(data.items) && data.items.length > 0) {

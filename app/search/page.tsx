@@ -111,8 +111,8 @@ function SearchPageContent() {
       if (sort) params.set("sort", sort);
       params.set("limit", "2000"); // Load all 1425+ places
       if (userLocation) {
-        params.set("lat", userLocation.latitude.toString());
-        params.set("lng", userLocation.longitude.toString());
+        params.set("lat", userLocation.latitude.toFixed(3));
+        params.set("lng", userLocation.longitude.toFixed(3));
       }
 
       try {

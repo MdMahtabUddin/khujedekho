@@ -47,9 +47,7 @@ export default function BdOpenDataHub() {
   const load = useCallback(async (div: string) => {
     try {
       setLoading(true);
-      const res = await fetch(`/api/bd-open-data?division=${encodeURIComponent(div)}`, {
-        cache: "no-store",
-      });
+      const res = await fetch(`/api/bd-open-data?division=${encodeURIComponent(div)}`);
       if (res.ok) {
         setData(await res.json());
       }

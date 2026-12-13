@@ -69,7 +69,7 @@ export default function WeatherAqiPage() {
   const fetchLiveWeatherAqi = useCallback(async () => {
     setIsRefreshing(true);
     try {
-      const res = await fetch("/api/weather-aqi", { cache: "no-store" });
+      const res = await fetch("/api/weather-aqi");
       if (res.ok) {
         const json = await res.json();
         if (json.success && json.cities && json.cities.length > 0) {

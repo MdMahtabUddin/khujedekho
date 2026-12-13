@@ -352,5 +352,5 @@ export async function GET(request: Request) {
     upCount: liveItems.filter((i) => i.trend === "up").length,
     tcbCount: liveItems.filter((i) => Boolean(i.tcbPrice)).length,
     items,
-  });
+  }, { headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=3600" } });
 }

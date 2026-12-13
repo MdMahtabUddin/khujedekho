@@ -40,10 +40,10 @@ export async function GET() {
     ...n,
     timeAgo: formatRelativeTimeBn(n.createdAt),
   }));
-  return NextResponse.json({
-    success: true,
-    notices: liveNotices,
-  });
+  return NextResponse.json(
+    { success: true, notices: liveNotices },
+    { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120" } }
+  );
 }
 
 export async function POST(req: Request) {

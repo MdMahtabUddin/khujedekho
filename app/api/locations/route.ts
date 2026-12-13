@@ -11,9 +11,8 @@ export async function GET(req: Request) {
   const districts = db.getDistricts(divisionId);
   const areas = db.getAreas(districtId);
 
-  return NextResponse.json({
-    divisions,
-    districts,
-    areas,
-  });
+  return NextResponse.json(
+    { divisions, districts, areas },
+    { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } }
+  );
 }

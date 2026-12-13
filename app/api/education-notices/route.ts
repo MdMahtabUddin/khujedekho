@@ -279,6 +279,12 @@ async function scrapeEducationNotices(): Promise<{ notices: EducationNoticeItem[
 }
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store, max-age=0" };
+// Normal polls are served from the shared CDN cache for 60s (same freshness
+// as the in-memory TTL below) instead of invoking the function for every
+// visitor every minute. ?fresh=1 (manual refresh) still bypasses everything.
+const CDN_HEADERS = {
+  "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+};
 
 export async function GET(request: Request) {
   const now = Date.now();
@@ -296,7 +302,7 @@ export async function GET(request: Request) {
         count: cachedNotices.length,
         notices: cachedNotices,
       },
-      { headers: NO_STORE_HEADERS }
+      { headers: CDN_HEADERS }
     );
   }
 
@@ -322,7 +328,7 @@ export async function GET(request: Request) {
         count: notices.length,
         notices,
       },
-      { headers: NO_STORE_HEADERS }
+      { headers: forceFresh ? NO_STORE_HEADERS : CDN_HEADERS }
     );
   } catch (err: any) {
     console.error("[EducationNotices GET error]:", err);

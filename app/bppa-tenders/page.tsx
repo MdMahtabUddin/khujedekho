@@ -32,7 +32,7 @@ export default function BppaTendersPage() {
   const loadData = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/bd-open-data?division=dhaka", { cache: "no-store" });
+      const res = await fetch("/api/bd-open-data?division=dhaka");
       if (res.ok) {
         const json = await res.json();
         if (json?.tender) setTender(json.tender);

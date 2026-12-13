@@ -3,7 +3,7 @@
 // Kagojpotro module portal (12 modules) + standalone Govt Jobs / Education / Share Market pages
 import { toBnDigit, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import {
@@ -393,7 +393,7 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
   const fetchGovJobsApi = useCallback(async () => {
     setIsFetchingLiveJobs(true);
     try {
-      const res = await fetch("/api/gov-jobs?includeFeed=true", { cache: "no-store" });
+      const res = await fetch("/api/gov-jobs?includeFeed=true");
       if (res.ok) {
         const json = await res.json();
         if (json.success) {
@@ -508,7 +508,10 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
   const fetchEduNotices = useCallback(async (forceFresh: boolean = false) => {
     setIsFetchingEduNotices(true);
     try {
-      const res = await fetch(`/api/education-notices${forceFresh ? "?fresh=1" : ""}`, { cache: "no-store" });
+      const res = await fetch(
+        `/api/education-notices${forceFresh ? "?fresh=1" : ""}`,
+        forceFresh ? { cache: "no-store" } : undefined
+      );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (Array.isArray(data.notices)) {
@@ -538,13 +541,22 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
     fetchEduNotices();
   }, [fetchEduNotices]);
 
+  const lastEduFetchRef = useRef(0);
   useEffect(() => {
     if (activeTab !== "education") return;
     const poll = setInterval(() => {
-      if (typeof document === "undefined" || !document.hidden) fetchEduNotices();
+      if (typeof document === "undefined" || !document.hidden) {
+        lastEduFetchRef.current = Date.now();
+        fetchEduNotices();
+      }
     }, 60000);
     const onVisible = () => {
-      if (!document.hidden) fetchEduNotices();
+      // Throttle focus/visibility refetches: at most once a minute, matching
+      // the poll cadence (the CDN cache would absorb these anyway).
+      if (!document.hidden && Date.now() - lastEduFetchRef.current > 60000) {
+        lastEduFetchRef.current = Date.now();
+        fetchEduNotices();
+      }
     };
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("focus", onVisible);
@@ -769,7 +781,7 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
 
   const fetchLiveShareMarket = useCallback(async () => {
     try {
-      const res = await fetch(`/api/share-market?_t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch("/api/share-market");
       if (res.ok) {
         const data = await res.json();
         if (data.overview) {
@@ -850,7 +862,7 @@ export function GovServicesContent({ initialTab, detail = false, standalone = fa
   const fetchCitizenServicesLive = useCallback(async () => {
     setIsSyncingCitizenPortals(true);
     try {
-      const res = await fetch("/api/citizen-services", { cache: "no-store" });
+      const res = await fetch("/api/citizen-services");
       if (res.ok) {
         const json = await res.json();
         if (json.success) {

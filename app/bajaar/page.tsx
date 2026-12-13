@@ -98,7 +98,7 @@ export default function KitchenMarketPage() {
   const fetchLiveBajaar = useCallback(async () => {
     setIsRefreshing(true);
     try {
-      const res = await fetch("/api/bajaar?_t=" + Date.now(), { cache: "no-store" });
+      const res = await fetch("/api/bajaar");
       if (res.ok) {
         const json = await res.json();
         if (json.success && json.items) {

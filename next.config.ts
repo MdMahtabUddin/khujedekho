@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Tourist photos are already-compressed WebP; cache optimized variants
+    // for 31 days so repeat views don't re-run image transformations.
+    minimumCacheTTL: 2678400,
+    // Drop 2048/3840w variants (no layout here needs them) to shrink the
+    // pool of paid image transformations.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
       {
         protocol: "https",
@@ -140,6 +146,35 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Tourist photos: long browser/CDN cache (was max-age=0, so every
+        // repeat view revalidated). If a photo is ever replaced, rename the
+        // file so visitors don't keep the old cached copy.
+        source: "/tourist-photos/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      ...[
+        "kagojpotro-icon.svg",
+        "jibonrekha-icon.svg",
+        "shasthobondhu-icon.svg",
+        "mohor-icon.svg",
+        "safarnama-icon.svg",
+        "ghuredekho-icon.svg",
+        "logo.svg",
+      ].map((icon) => ({
+        source: `/${icon}`,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      })),
       {
         source: "/logo-icon.svg",
         headers: [

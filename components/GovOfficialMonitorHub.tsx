@@ -244,7 +244,7 @@ export default function GovOfficialMonitorHub() {
   const fetchLiveStream = useCallback(async () => {
     setIsSyncing(true);
     try {
-      const res = await fetch("/api/gov-monitor", { cache: "no-store" });
+      const res = await fetch("/api/gov-monitor");
       if (res.ok) {
         const json = await res.json();
         if (json.success && json.items && json.items.length > 0) {

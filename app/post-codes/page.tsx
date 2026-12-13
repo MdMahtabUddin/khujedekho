@@ -95,7 +95,7 @@ export default function PostCodesPage() {
   useEffect(() => {
     const divSlug = DIVISION_SLUG_MAP[currentDistrictInfo.divisionBn] || "dhaka";
     let active = true;
-    fetch(`/api/bd-open-data?division=${encodeURIComponent(divSlug)}`, { cache: "no-store" })
+    fetch(`/api/bd-open-data?division=${encodeURIComponent(divSlug)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (active && Array.isArray(json?.geo?.districts)) {

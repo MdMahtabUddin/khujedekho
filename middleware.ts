@@ -180,5 +180,10 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: [
+    // Skip Next internals and static files (tourist photos, icons, llms.txt,
+    // sitemap.xml, manifest/sw.js, ...): running middleware on every image
+    // request burns edge invocations for zero benefit.
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|txt|xml|json|js|css|woff|woff2)$).*)",
+  ],
 };

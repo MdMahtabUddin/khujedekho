@@ -50,7 +50,7 @@ export default function DghsSystemsPanel({
     let mounted = true;
     async function load() {
       try {
-        const res = await fetch("/api/health-telemetry", { cache: "no-store" });
+        const res = await fetch("/api/health-telemetry");
         if (res.ok && mounted) {
           setTelemetry(await res.json());
         }

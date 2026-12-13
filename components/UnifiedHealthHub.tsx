@@ -46,7 +46,7 @@ export default function UnifiedHealthHub({
 
   useEffect(() => {
     let mounted = true;
-    fetch("/api/health-telemetry", { cache: "no-store" })
+    fetch("/api/health-telemetry")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (mounted && j) setTelemetry(j);

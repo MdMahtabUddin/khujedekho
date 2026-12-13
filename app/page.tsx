@@ -11,14 +11,26 @@ import { TodayGlanceStrip } from "@/components/TodayGlanceStrip";
 import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
 import { MidSponsorBanner } from "@/components/SponsorAdSlots";
 import { DhakaLiveAlertTicker } from "@/components/DhakaLiveAlertTicker";
-import { TodayMarketScheduleSection } from "@/components/TodayMarketScheduleSection";
-import { TransitFourTabsHub } from "@/components/TransitFourTabsHub";
-import UnifiedHealthHub from "@/components/UnifiedHealthHub";
-import { AmbulanceDispatchSection } from "@/components/AmbulanceDispatchSection";
-import { DailyMarketAndCivicTools } from "@/components/DailyMarketAndCivicTools";
 import { DOC_SERVICES, SectionHeader } from "@/components/KagojpotroHub";
-import { BangladeshPrayerTimesHub } from "@/components/BangladeshPrayerTimesHub";
-import { PrizeBondCheckerWidget } from "@/components/PrizeBondCheckerWidget";
+import dynamic from "next/dynamic";
+
+// Tab hubs render only after a tab click, so their JS (incl. train/launch/
+// hospital data) is code-split out of the homepage's initial bundle and
+// fetched on first open instead of by every homepage visitor.
+const TransitFourTabsHub = dynamic(() =>
+  import("@/components/TransitFourTabsHub").then((m) => m.TransitFourTabsHub)
+);
+const TodayMarketScheduleSection = dynamic(() =>
+  import("@/components/TodayMarketScheduleSection").then(
+    (m) => m.TodayMarketScheduleSection
+  )
+);
+const UnifiedHealthHub = dynamic(() => import("@/components/UnifiedHealthHub"));
+const DailyMarketAndCivicTools = dynamic(() =>
+  import("@/components/DailyMarketAndCivicTools").then(
+    (m) => m.DailyMarketAndCivicTools
+  )
+);
 import { useSectionSettings } from "@/components/SectionSettingsContext";
 import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 import {
@@ -873,15 +885,13 @@ export default function HomePage() {
         if (selectedDivision) queryParams.set("division", selectedDivision);
         if (selectedDistrict) queryParams.set("district", selectedDistrict);
         if (userLocation) {
-          queryParams.set("lat", userLocation.latitude.toString());
-          queryParams.set("lng", userLocation.longitude.toString());
+          queryParams.set("lat", userLocation.latitude.toFixed(3));
+          queryParams.set("lng", userLocation.longitude.toFixed(3));
           queryParams.set("sort", "distance");
         }
         queryParams.set("limit", "2000");
 
-        const res = await fetch(`/api/businesses?${queryParams.toString()}&_t=${Date.now()}`, {
-          cache: "no-store",
-        });
+        const res = await fetch(`/api/businesses?${queryParams.toString()}`);
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data.businesses) && data.businesses.length > 0) {

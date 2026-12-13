@@ -158,6 +158,11 @@ export default function OpenGraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      headers: {
+        "Cache-Control": "public, max-age=86400, s-maxage=31536000, immutable",
+      },
+    }
   );
 }

@@ -325,7 +325,7 @@ export function DhakaLiveAlertTicker({
 
   const loadLiveHeadlines = useCallback(async () => {
     try {
-      const res = await fetch(`/api/aj-saradin?_t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch("/api/aj-saradin");
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.headlines) && data.headlines.length > 0) {

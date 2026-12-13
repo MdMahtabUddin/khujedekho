@@ -38,7 +38,7 @@ export function Footer() {
                 <PhoneCall className="h-3 w-3 text-emerald-400" />
                 <span>১৬২৬৩</span>
               </a>
-              <Link
+              <Link prefetch={false}
                 href="/add-business"
                 className="inline-flex items-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 font-semibold transition-colors"
               >
@@ -55,13 +55,13 @@ export function Footer() {
                 যাতায়াত ও ভ্রমণ
               </h4>
               <ul className="space-y-1.5">
-                <li><Link href="/transit-metro" className="hover:text-white transition-colors">মেট্রোরেল MRT-6</Link></li>
-                <li><Link href="/transit-buses" className="hover:text-white transition-colors">বাস রুট ও ভাড়া</Link></li>
-                <li><Link href="/transit-trains" className="hover:text-white transition-colors">আন্তঃনগর ট্রেন</Link></li>
-                <li><Link href="/transit-launches" className="hover:text-white transition-colors">লঞ্চ ও নৌপরিবহন</Link></li>
-                <li><Link href="/transit-flights" className="hover:text-white transition-colors">বিমান ফ্লাইট স্ট্যাটাস</Link></li>
-                <li><Link href="/tolls" className="hover:text-white transition-colors">সেতু ও এক্সপ্রেসওয়ে টোল</Link></li>
-                <li><Link href="/tourist-places" className="hover:text-white transition-colors">দর্শনীয় স্থান</Link></li>
+                <li><Link prefetch={false} href="/transit-metro" className="hover:text-white transition-colors">মেট্রোরেল MRT-6</Link></li>
+                <li><Link prefetch={false} href="/transit-buses" className="hover:text-white transition-colors">বাস রুট ও ভাড়া</Link></li>
+                <li><Link prefetch={false} href="/transit-trains" className="hover:text-white transition-colors">আন্তঃনগর ট্রেন</Link></li>
+                <li><Link prefetch={false} href="/transit-launches" className="hover:text-white transition-colors">লঞ্চ ও নৌপরিবহন</Link></li>
+                <li><Link prefetch={false} href="/transit-flights" className="hover:text-white transition-colors">বিমান ফ্লাইট স্ট্যাটাস</Link></li>
+                <li><Link prefetch={false} href="/tolls" className="hover:text-white transition-colors">সেতু ও এক্সপ্রেসওয়ে টোল</Link></li>
+                <li><Link prefetch={false} href="/tourist-places" className="hover:text-white transition-colors">দর্শনীয় স্থান</Link></li>
               </ul>
             </div>
 
@@ -70,13 +70,13 @@ export function Footer() {
                 জরুরি ও বাজারদর
               </h4>
               <ul className="space-y-1.5">
-                <li><Link href="/gold" className="hover:text-white transition-colors">আজকের স্বর্ণের দাম (BAJUS)</Link></li>
-                <li><Link href="/forex" className="hover:text-white transition-colors">ডলার ও রেমিট্যান্স রেট</Link></li>
-                <li><Link href="/bajaar" className="hover:text-white transition-colors">আজকের কাঁচাবাজার</Link></li>
-                <li><Link href="/tcb-trucks" className="hover:text-white transition-colors">টিসিবি ট্রাক সেল</Link></li>
-                <li><Link href="/health_info" className="hover:text-white transition-colors">সরকারি হাসপাতাল ও ICU</Link></li>
-                <li><Link href="/blood" className="hover:text-white transition-colors">ব্লাড ব্যাংক ও রক্তদাতা</Link></li>
-                <li><Link href="/market-holidays" className="hover:text-white transition-colors">মার্কেট ছুটির দিন</Link></li>
+                <li><Link prefetch={false} href="/gold" className="hover:text-white transition-colors">আজকের স্বর্ণের দাম (BAJUS)</Link></li>
+                <li><Link prefetch={false} href="/forex" className="hover:text-white transition-colors">ডলার ও রেমিট্যান্স রেট</Link></li>
+                <li><Link prefetch={false} href="/bajaar" className="hover:text-white transition-colors">আজকের কাঁচাবাজার</Link></li>
+                <li><Link prefetch={false} href="/tcb-trucks" className="hover:text-white transition-colors">টিসিবি ট্রাক সেল</Link></li>
+                <li><Link prefetch={false} href="/health_info" className="hover:text-white transition-colors">সরকারি হাসপাতাল ও ICU</Link></li>
+                <li><Link prefetch={false} href="/blood" className="hover:text-white transition-colors">ব্লাড ব্যাংক ও রক্তদাতা</Link></li>
+                <li><Link prefetch={false} href="/market-holidays" className="hover:text-white transition-colors">মার্কেট ছুটির দিন</Link></li>
               </ul>
             </div>
 
@@ -85,13 +85,13 @@ export function Footer() {
                 সরকারি ও নাগরিক সেবা
               </h4>
               <ul className="space-y-1.5">
-                <li><Link href="/gov-services-jobs" className="hover:text-white transition-colors">সরকারি চাকরি</Link></li>
-                <li><Link href="/gov-services-passport" className="hover:text-white transition-colors">ই-পাসপোর্ট ও এনআইডি</Link></li>
-                <li><Link href="/gov-services-land_mutation" className="hover:text-white transition-colors">ভূমি ই-নামজারি ও খতিয়ান</Link></li>
-                <li><Link href="/electricity" className="hover:text-white transition-colors">বিদ্যুৎ ও লোডশেডিং</Link></li>
-                <li><Link href="/post-codes" className="hover:text-white transition-colors">৬৪ জেলার পোস্ট কোড</Link></li>
-                <li><Link href="/prayer-times" className="hover:text-white transition-colors">নামাজের সময়সূচি</Link></li>
-                <li><Link href="/app" className="hover:text-emerald-400 text-emerald-300 font-semibold transition-colors">মোবাইল অ্যাপ ইনস্টল</Link></li>
+                <li><Link prefetch={false} href="/gov-services-jobs" className="hover:text-white transition-colors">সরকারি চাকরি</Link></li>
+                <li><Link prefetch={false} href="/gov-services-passport" className="hover:text-white transition-colors">ই-পাসপোর্ট ও এনআইডি</Link></li>
+                <li><Link prefetch={false} href="/gov-services-land_mutation" className="hover:text-white transition-colors">ভূমি ই-নামজারি ও খতিয়ান</Link></li>
+                <li><Link prefetch={false} href="/electricity" className="hover:text-white transition-colors">বিদ্যুৎ ও লোডশেডিং</Link></li>
+                <li><Link prefetch={false} href="/post-codes" className="hover:text-white transition-colors">৬৪ জেলার পোস্ট কোড</Link></li>
+                <li><Link prefetch={false} href="/prayer-times" className="hover:text-white transition-colors">নামাজের সময়সূচি</Link></li>
+                <li><Link prefetch={false} href="/app" className="hover:text-emerald-400 text-emerald-300 font-semibold transition-colors">মোবাইল অ্যাপ ইনস্টল</Link></li>
               </ul>
             </div>
           </div>
@@ -101,10 +101,10 @@ export function Footer() {
         <div className="py-3.5 border-t border-zinc-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-500">
           <span>© {new Date().getFullYear()} KhujeDekho (খুঁজে দেখো) • উন্মুক্ত নাগরিক তথ্য নির্দেশিকা</span>
           <div className="flex items-center gap-4 flex-wrap justify-center">
-            <Link href="/about" className="hover:text-zinc-200 transition-colors">আমাদের সম্পর্কে</Link>
-            <Link href="/contact" className="hover:text-zinc-200 transition-colors">যোগাযোগ</Link>
-            <Link href="/privacy-policy" className="hover:text-zinc-200 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-zinc-200 transition-colors">Terms</Link>
+            <Link prefetch={false} href="/about" className="hover:text-zinc-200 transition-colors">আমাদের সম্পর্কে</Link>
+            <Link prefetch={false} href="/contact" className="hover:text-zinc-200 transition-colors">যোগাযোগ</Link>
+            <Link prefetch={false} href="/privacy-policy" className="hover:text-zinc-200 transition-colors">Privacy Policy</Link>
+            <Link prefetch={false} href="/terms" className="hover:text-zinc-200 transition-colors">Terms</Link>
           </div>
         </div>
       </div>
