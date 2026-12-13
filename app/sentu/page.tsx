@@ -112,6 +112,7 @@ export default function SentuAdminPage() {
   const [telemetry, setTelemetry] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [isRefreshingTelemetry, setIsRefreshingTelemetry] = useState(false);
+  const [lastTelemetryUpdatedAt, setLastTelemetryUpdatedAt] = useState<string>("");
   const [actionMsg, setActionMsg] = useState("");
   const [contactMessages, setContactMessages] = useState<any[]>([]);
   const [unreadContactCount, setUnreadContactCount] = useState(0);
@@ -183,7 +184,7 @@ export default function SentuAdminPage() {
     try {
       const [statsRes, teleRes, contactRes] = await Promise.allSettled([
         fetch("/api/admin/stats"),
-        fetch("/api/admin/telemetry"),
+        fetch("/api/admin/telemetry", { cache: "no-store" }),
         fetch("/api/contact"),
       ]);
 
@@ -199,44 +200,14 @@ export default function SentuAdminPage() {
       }
 
       if (teleRes.status === "fulfilled" && teleRes.value.ok) {
-        let tJson = await teleRes.value.json();
-        if (typeof window !== "undefined") {
-          try {
-            const BACKUP_KEY = "kd_admin_visitor_logs_backup_v3";
-            const rawBackup = window.localStorage.getItem(BACKUP_KEY);
-            const serverTodayKey = tJson?.visitorAnalytics?.todayDateKey || "";
-            const serverDevs = tJson?.visitorAnalytics?.deviceLogs || [];
-            if (rawBackup && serverTodayKey) {
-              const backup = JSON.parse(rawBackup);
-              const backupDevs = backup?.deviceLogs || [];
-              if (
-                backup?.todayDateKey === serverTodayKey &&
-                backupDevs.length > serverDevs.length
-              ) {
-                const mergeRes = await fetch("/api/admin/telemetry", {
-                  method: "PUT",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    dateKey: serverTodayKey,
-                    deviceLogs: backupDevs,
-                  }),
-                });
-                if (mergeRes.ok) {
-                  const merged = await mergeRes.json();
-                  if (merged?.visitorAnalytics) {
-                    tJson = { ...tJson, visitorAnalytics: merged.visitorAnalytics };
-                  }
-                }
-              }
-            }
-            if (tJson?.visitorAnalytics) {
-              window.localStorage.setItem(BACKUP_KEY, JSON.stringify(tJson.visitorAnalytics));
-            }
-          } catch {
-            // ignore storage errors
-          }
-        }
+        const tJson = await teleRes.value.json();
+        // Server-recorded hits are the only source of truth. Remove the old
+        // browser backup so it can never resurrect stale/invented logs.
+        try {
+          window.localStorage.removeItem("kd_admin_visitor_logs_backup_v3");
+        } catch {}
         setTelemetry(tJson);
+        setLastTelemetryUpdatedAt(tJson?.timestamp || new Date().toISOString());
       }
     } catch (err) {
       console.error("Admin load error:", err);
@@ -411,59 +382,40 @@ export default function SentuAdminPage() {
     setTimeout(() => setActionMsg(""), 3500);
   };
 
-  // Telemetry Manual Sync
-  const handleRefreshTelemetry = async () => {
-    setIsRefreshingTelemetry(true);
+  // Telemetry sync (manual + silent auto-refresh). No browser-local backup:
+  // /sentu always displays the server snapshot exactly as recorded.
+  const handleRefreshTelemetry = useCallback(async (silent = false) => {
+    if (!silent) setIsRefreshingTelemetry(true);
     try {
-      const res = await fetch("/api/admin/telemetry?_t=" + Date.now());
-      if (res.ok) {
-        let tJson = await res.json();
-        if (typeof window !== "undefined") {
-          try {
-            const BACKUP_KEY = "kd_admin_visitor_logs_backup_v3";
-            const rawBackup = window.localStorage.getItem(BACKUP_KEY);
-            const serverTodayKey = tJson?.visitorAnalytics?.todayDateKey || "";
-            const serverDevs = tJson?.visitorAnalytics?.deviceLogs || [];
-            if (rawBackup && serverTodayKey) {
-              const backup = JSON.parse(rawBackup);
-              const backupDevs = backup?.deviceLogs || [];
-              if (
-                backup?.todayDateKey === serverTodayKey &&
-                backupDevs.length > serverDevs.length
-              ) {
-                const mergeRes = await fetch("/api/admin/telemetry", {
-                  method: "PUT",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    dateKey: serverTodayKey,
-                    deviceLogs: backupDevs,
-                  }),
-                });
-                if (mergeRes.ok) {
-                  const merged = await mergeRes.json();
-                  if (merged?.visitorAnalytics) {
-                    tJson = { ...tJson, visitorAnalytics: merged.visitorAnalytics };
-                  }
-                }
-              }
-            }
-            if (tJson?.visitorAnalytics) {
-              window.localStorage.setItem(BACKUP_KEY, JSON.stringify(tJson.visitorAnalytics));
-            }
-          } catch {
-            // ignore
-          }
-        }
-        setTelemetry(tJson);
+      const res = await fetch("/api/admin/telemetry", { cache: "no-store" });
+      if (!res.ok) return;
+      const tJson = await res.json();
+      try {
+        window.localStorage.removeItem("kd_admin_visitor_logs_backup_v3");
+      } catch {}
+      setTelemetry(tJson);
+      setLastTelemetryUpdatedAt(tJson?.timestamp || new Date().toISOString());
+      if (!silent) {
         setActionMsg("লাইভ মনিটরিং ডেটা সফলভাবে সিঙ্ক হয়েছে");
         setTimeout(() => setActionMsg(""), 3000);
       }
     } catch (err) {
-      console.error(err);
+      if (!silent) console.error(err);
     } finally {
-      setIsRefreshingTelemetry(false);
+      if (!silent) setIsRefreshingTelemetry(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (user?.role !== "ADMIN") return;
+    if (!["overview", "live_analytics", "telemetry", "cloud_routing"].includes(activeTab)) return;
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        handleRefreshTelemetry(true);
+      }
+    }, 15_000);
+    return () => clearInterval(interval);
+  }, [user?.role, activeTab, handleRefreshTelemetry]);
 
   // Business Status Handlers
   const handleUpdateBusinessStatus = async (id: string, status: string) => {
@@ -1575,7 +1527,7 @@ export default function SentuAdminPage() {
                       <span>সার্ভার রিসোর্স ও পিক ভিজিটর মনিটর</span>
                     </h3>
                     <p className="text-[11px] text-zinc-500 mt-0.5">
-                      রিয়েল-টাইম RAM, CPU, ডাটাবেজ এবং সর্বোচ্চ ভিজিটরের দিন (ভিজিটর লগ ৭ দিন পর অটো-ডিলিট হয়)
+                      রিয়েল-টাইম RAM, CPU, ডাটাবেজ এবং সর্বোচ্চ ভিজিটরের দিন (ভিজিটর লগ ১৪ দিন পর অটো-ডিলিট হয়)
                     </p>
                   </div>
 
@@ -1650,7 +1602,7 @@ export default function SentuAdminPage() {
                       {toBnDigit(telemetry?.systemResources?.database?.totalBusinesses ?? 0)} রেকর্ড
                     </div>
                     <div className="text-[11px] text-zinc-500 font-mono">
-                      স্টোরেজ: {toBnDigit(telemetry?.systemResources?.database?.storageKb ?? 4280)} KB • ৭ দিন লগ রিটেনশন
+                      স্টোরেজ: {toBnDigit(telemetry?.systemResources?.database?.storageKb ?? 4280)} KB • ১৪ দিন লগ রিটেনশন
                     </div>
                   </div>
                 </div>
@@ -1667,7 +1619,7 @@ export default function SentuAdminPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={handleRefreshTelemetry}
+                    onClick={() => handleRefreshTelemetry()}
                     disabled={isRefreshingTelemetry}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition-colors cursor-pointer"
                   >
@@ -1720,6 +1672,20 @@ export default function SentuAdminPage() {
                     <span>সম্পূর্ণ ডিভাইস লগ দেখুন</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-zinc-500">
+                  <span>সার্ভারে রেকর্ড করা আসল hit থেকে হিসাব • প্রতি ১৫ সেকেন্ডে auto-refresh</span>
+                  {lastTelemetryUpdatedAt && (
+                    <span>
+                      সর্বশেষ আপডেট: {new Date(lastTelemetryUpdatedAt).toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                    </span>
+                  )}
+                  {telemetry?.visitorAnalytics?.storage && !telemetry.visitorAnalytics.storage.durable && (
+                    <span className="font-bold text-amber-700 dark:text-amber-300">
+                      ⚠️ {telemetry.visitorAnalytics.storage.messageBn}
+                    </span>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1881,6 +1847,15 @@ export default function SentuAdminPage() {
                       <p className="text-xs text-zinc-500 dark:text-zinc-400">
                         বাংলাদেশ সময় (Asia/Dhaka) অনুযায়ী প্রতিদিনের ভিজিটর সংখ্যা ও লগ সম্পূর্ণ আলাদা রাখা হয় — একদিনের হিসাব অন্যদিনে যোগ হয় না।
                       </p>
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                        সার্ভারে রেকর্ড করা আসল page hit থেকে হিসাব • প্রতি ১৫ সেকেন্ডে auto-refresh
+                        {lastTelemetryUpdatedAt
+                          ? ` • সর্বশেষ আপডেট ${new Date(lastTelemetryUpdatedAt).toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
+                          : ""}
+                      </p>
+                      {rawVa.storage && !rawVa.storage.durable && (
+                        <p className="text-[11px] font-bold text-amber-700 dark:text-amber-300">⚠️ {rawVa.storage.messageBn}</p>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
@@ -1893,7 +1868,7 @@ export default function SentuAdminPage() {
                       />
                       <button
                         type="button"
-                        onClick={handleRefreshTelemetry}
+                        onClick={() => handleRefreshTelemetry()}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-bold hover:opacity-90 cursor-pointer shrink-0"
                       >
                         <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingTelemetry ? "animate-spin" : ""}`} />
@@ -2936,7 +2911,7 @@ export default function SentuAdminPage() {
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={handleRefreshTelemetry}
+                        onClick={() => handleRefreshTelemetry()}
                         className="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black shadow-xs transition-colors cursor-pointer"
                       >
                         এপিআই সিঙ্ক টেস্ট
@@ -3261,7 +3236,7 @@ export default function SentuAdminPage() {
 
                   <button
                     type="button"
-                    onClick={handleRefreshTelemetry}
+                    onClick={() => handleRefreshTelemetry()}
                     disabled={isRefreshingTelemetry}
                     className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-black shadow-xs cursor-pointer active:scale-95 disabled:opacity-70"
                   >

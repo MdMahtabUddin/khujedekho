@@ -7,45 +7,64 @@ import { db } from "@/lib/db";
 import { BANGLADESH_FOREX_RATES, BAJUS_GOLD_SILVER_RATES } from "@/lib/forexRatesData";
 import { getMetroSystemStatus } from "@/lib/metroLiveTracking";
 import { getDhakaMarketsToday, getDhakaDayInfo } from "@/lib/bangladeshDateHelper";
+import { getCurrentUser, getSessionFromHeader } from "@/lib/auth";
 import {
-  getVisitorAnalyticsSnapshot,
-  mergeTelemetryBackup,
-  flushVisitorTelemetry,
-  recordVisitorHit,
-  syncTelemetryFromCloud,
-  syncTelemetryToCloud,
+  getVisitorAnalyticsSnapshotAsync,
+  isExcludedTelemetryPath,
+  recordVisitorHits,
 } from "@/lib/visitorTelemetry";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "private, no-store, max-age=0",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+
+async function requireAdmin(req: Request): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (user?.role === "ADMIN") return true;
+  return getSessionFromHeader(req.headers.get("Authorization"))?.role === "ADMIN";
+}
+
+function adminRequired() {
+  return NextResponse.json(
+    { error: "Admin access required" },
+    { status: 403, headers: NO_STORE_HEADERS }
+  );
+}
+
 export async function PUT(req: Request) {
-  try {
-    await syncTelemetryFromCloud();
-    const body = await req.json().catch(() => ({}));
-    mergeTelemetryBackup({
-      dateKey: body.dateKey,
-      deviceLogs: body.deviceLogs,
-    });
-    await syncTelemetryToCloud();
-    return NextResponse.json({
-      success: true,
-      visitorAnalytics: getVisitorAnalyticsSnapshot(),
-    });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Failed to merge telemetry" }, { status: 500 });
-  }
+  if (!(await requireAdmin(req))) return adminRequired();
+  // Browser-local visitor backups are no longer accepted: they could
+  // resurrect stale records or inject invented device logs into /sentu.
+  return NextResponse.json(
+    { error: "Visitor backup merge is disabled; server-recorded hits are the source of truth" },
+    { status: 410, headers: NO_STORE_HEADERS }
+  );
 }
 
 export async function POST(req: Request) {
   try {
-    await syncTelemetryFromCloud();
     const body = await req.json().catch(() => ({}));
-    const deviceId = typeof body.deviceId === "string" && body.deviceId.trim() ? body.deviceId.trim() : "";
-    const pagePath = typeof body.path === "string" && body.path.trim() ? body.path.trim() : "/";
-    const isNewSession = Boolean(body.isNewSession);
-    const hasStoredId = Boolean(body.hasStoredId);
-    const deviceNameHint = typeof body.deviceNameHint === "string" ? body.deviceNameHint : "";
+    const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim() : "";
+    if (!/^(kd_[A-Za-z0-9-]{16,80}|[0-9A-F]{2}(:[0-9A-F]{2}){5})$/.test(deviceId)) {
+      return NextResponse.json({ error: "valid deviceId required" }, { status: 400, headers: NO_STORE_HEADERS });
+    }
 
-    if (!deviceId) {
-      return NextResponse.json({ error: "deviceId required" }, { status: 400 });
+    // If a browser sends Origin, it must be this site. Non-browser clients
+    // can still spoof a public analytics endpoint, so payload validation and
+    // middleware rate limiting remain important; admin reads are protected.
+    const origin = req.headers.get("origin");
+    if (origin) {
+      try {
+        if (new URL(origin).host !== new URL(req.url).host) {
+          return NextResponse.json({ error: "cross-origin telemetry rejected" }, { status: 403, headers: NO_STORE_HEADERS });
+        }
+      } catch {
+        return NextResponse.json({ error: "invalid origin" }, { status: 400, headers: NO_STORE_HEADERS });
+      }
     }
 
     const cfIp = req.headers.get("cf-connecting-ip")?.trim();
@@ -56,67 +75,66 @@ export async function POST(req: Request) {
       (forwarded ? forwarded.split(",")[0].trim() : "") ||
       "Unknown";
     const userAgent = req.headers.get("user-agent") || "";
-
-    // Extract location from Vercel Edge or Cloudflare geo headers
     const rawCity = req.headers.get("x-vercel-ip-city") || req.headers.get("cf-ipcity");
     const rawRegion = req.headers.get("x-vercel-ip-country-region") || req.headers.get("cf-region");
     const rawCountry = req.headers.get("x-vercel-ip-country") || req.headers.get("cf-ipcountry");
-    const city = rawCity ? decodeURIComponent(rawCity) : "";
-    const locationParts = [city, rawRegion, rawCountry].filter(Boolean);
-    const location = locationParts.length > 0 ? locationParts.join(", ") : "";
+    let city = "";
+    try {
+      city = rawCity ? decodeURIComponent(rawCity) : "";
+    } catch {
+      city = rawCity || "";
+    }
+    const location = [city, rawRegion, rawCountry].filter(Boolean).join(", ");
 
     const rawHits = Array.isArray(body.hits) ? body.hits.slice(0, 20) : null;
-    const hits = rawHits?.length
-      ? rawHits.map((hit: any, index: number) => ({
-          pagePath:
-            typeof hit?.path === "string" && hit.path.trim() ? hit.path.trim() : "/",
-          isNewSession: index === 0 ? isNewSession : Boolean(hit?.isNewSession),
+    const candidateHits = rawHits?.length
+      ? rawHits.map((hit: { path?: unknown; isNewSession?: unknown }, index: number) => ({
+          pagePath: typeof hit?.path === "string" ? hit.path.trim() : "",
+          isNewSession: index === 0 ? Boolean(body.isNewSession) : Boolean(hit?.isNewSession),
         }))
-      : [{ pagePath, isNewSession }];
+      : [{ pagePath: typeof body.path === "string" ? body.path.trim() : "/", isNewSession: Boolean(body.isNewSession) }];
 
-    let recordedCount = 0;
-    for (const hit of hits) {
-      if (
-        recordVisitorHit({
-          deviceId,
-          pagePath: hit.pagePath,
-          ip,
-          userAgent,
-          location,
-          deviceNameHint,
-          hasStoredId,
-          isNewSession: hit.isNewSession,
-          persist: false,
-        })
-      ) {
-        recordedCount += 1;
-      }
-    }
-    if (recordedCount > 0) {
-      // One local persist + one cloud sync for the whole batch, instead of
-      // one of each per pageview.
-      flushVisitorTelemetry();
-      await syncTelemetryToCloud();
-    }
+    const hits = candidateHits
+      .filter(
+        (hit: { pagePath: string; isNewSession: boolean }) =>
+          hit.pagePath.startsWith("/") &&
+          !hit.pagePath.startsWith("//") &&
+          hit.pagePath.length <= 300 &&
+          !isExcludedTelemetryPath(hit.pagePath)
+      )
+      .map((hit: { pagePath: string; isNewSession: boolean }) => ({
+        deviceId,
+        pagePath: hit.pagePath,
+        ip,
+        userAgent,
+        location,
+        hasStoredId: Boolean(body.hasStoredId),
+        isNewSession: hit.isNewSession,
+      }));
 
-    return NextResponse.json({
-      success: true,
-      recorded: recordedCount > 0,
-      recordedCount,
-    });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Failed to record telemetry" }, { status: 500 });
+    const { recordedCount, storage } = await recordVisitorHits(hits);
+    return NextResponse.json(
+      {
+        success: true,
+        recorded: recordedCount > 0,
+        recordedCount,
+        storage: { mode: storage.mode, durable: storage.durable, degraded: storage.degraded },
+      },
+      { headers: NO_STORE_HEADERS }
+    );
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Failed to record telemetry" },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  if (!(await requireAdmin(req))) return adminRequired();
   const startTime = Date.now();
 
   try {
-    await syncTelemetryFromCloud();
-    const dhakaNow = new Date(
-      new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" })
-    );
     const dayInfo = getDhakaDayInfo();
     const metroStatus = getMetroSystemStatus();
     const marketData = getDhakaMarketsToday();
@@ -175,7 +193,7 @@ export async function GET() {
 
     // 5. Database Platform Stats & Real Visitor Analytics
     const stats = db.getStats();
-    const visitorAnalytics = getVisitorAnalyticsSnapshot();
+    const visitorAnalytics = await getVisitorAnalyticsSnapshotAsync();
 
     // 6. Real Server System Resources (RAM, CPU & Database Size)
     const totalMemMb = Math.round(os.totalmem() / (1024 * 1024));
@@ -249,8 +267,8 @@ export async function GET() {
       goldStatus,
       transitStatus,
       bajaarStatus,
-    });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Failed to fetch telemetry" }, { status: 500 });
+    }, { headers: NO_STORE_HEADERS });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed to fetch telemetry" }, { status: 500, headers: NO_STORE_HEADERS });
   }
 }

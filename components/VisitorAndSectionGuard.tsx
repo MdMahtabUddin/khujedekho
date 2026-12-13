@@ -57,44 +57,45 @@ const ROUTE_TO_SECTION: {
   { prefix: "/gov-services", key: "menuGovServices", apiKey: "apiCitizenServices", titleBn: "জাতীয় সরকারি সেবা হাব" },
 ];
 
+const TELEMETRY_EXCLUDED_PREFIXES = ["/sentu", "/admin", "/api", "/login", "/register", "/blocked"];
+
+function isTelemetryExcludedPath(path: string): boolean {
+  const clean = path.split("?")[0].split("#")[0];
+  return TELEMETRY_EXCLUDED_PREFIXES.some(
+    (prefix) => clean === prefix || clean.startsWith(prefix + "/")
+  );
+}
+
 function getOrCreateDeviceId(): { deviceId: string; hasStoredId: boolean } {
   if (typeof window === "undefined") {
-    return { deviceId: "00:00:00:00:00:00", hasStoredId: false };
+    return { deviceId: "kd_server_render", hasStoredId: false };
   }
-  const KEY = "kd_device_id";
-  const existing = window.localStorage.getItem(KEY);
-  if (existing && /^[0-9A-F]{2}(:[0-9A-F]{2}){5}$/.test(existing)) {
-    return { deviceId: existing, hasStoredId: true };
-  }
-
-  // Deterministic browser hardware/environment fingerprint formatted as MAC-style 6-octet ID
-  const seedStr = [
-    navigator.userAgent,
-    navigator.language,
-    navigator.hardwareConcurrency || "",
-    screen.width + "x" + screen.height + "x" + screen.colorDepth,
-    Intl.DateTimeFormat().resolvedOptions().timeZone || "",
-  ].join("|");
-
-  let hash = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) {
-    hash ^= seedStr.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  const bytes: string[] = [];
-  for (let i = 0; i < 6; i++) {
-    hash ^= i * 31 + 17;
-    hash = Math.imul(hash, 16777619);
-    const val = (hash >>> 24) & 0xff;
-    bytes.push(val.toString(16).toUpperCase().padStart(2, "0"));
-  }
-  const macStyleId = bytes.join(":");
+  const KEY = "kd_device_id_v2";
   try {
-    window.localStorage.setItem(KEY, macStyleId);
+    const existing = window.localStorage.getItem(KEY);
+    if (existing && /^kd_[A-Za-z0-9-]{16,80}$/.test(existing)) {
+      return { deviceId: existing, hasStoredId: true };
+    }
   } catch {
-    // ignore storage quota errors
+    // Storage may be unavailable in private/blocked contexts.
   }
-  return { deviceId: macStyleId, hasStoredId: false };
+
+  // A random first-party browser-profile ID. The previous deterministic
+  // fingerprint made many different phones with the same model/browser/screen
+  // collapse into one "unique visitor".
+  const randomPart =
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random()
+          .toString(36)
+          .slice(2)}`;
+  const deviceId = `kd_${randomPart}`;
+  try {
+    window.localStorage.setItem(KEY, deviceId);
+  } catch {
+    // The hit can still be recorded for this page load.
+  }
+  return { deviceId, hasStoredId: false };
 }
 
 type QueuedHit = { path: string; isNewSession: boolean };
@@ -108,6 +109,7 @@ const telemetryQueue: QueuedHit[] = [];
 let telemetryIdentity: { deviceId: string; hasStoredId: boolean } | null = null;
 let telemetryTimer: ReturnType<typeof setTimeout> | null = null;
 let telemetryListenersInstalled = false;
+let telemetryFirstHitSent = false;
 
 function flushTelemetryQueue() {
   if (telemetryTimer) {
@@ -119,6 +121,7 @@ function flushTelemetryQueue() {
     ...telemetryIdentity,
     hits: telemetryQueue.splice(0, telemetryQueue.length),
   };
+  telemetryFirstHitSent = true;
   const body = JSON.stringify(payload);
   try {
     if (navigator.sendBeacon) {
@@ -157,9 +160,11 @@ function queueTelemetryHit(
     return;
   }
   if (!telemetryTimer) {
-    // Batch SPA pageviews for up to 15 seconds; pagehide/visibility-hidden
-    // flushes immediately so short visits are still recorded.
-    telemetryTimer = setTimeout(flushTelemetryQueue, 15_000);
+    // Send the first hit quickly so /sentu active-now is meaningful, then
+    // batch later SPA pageviews for up to 15 seconds to protect usage.
+    // pagehide/visibility-hidden still flushes immediately.
+    const delayMs = telemetryFirstHitSent ? 15_000 : 2_000;
+    telemetryTimer = setTimeout(flushTelemetryQueue, delayMs);
   }
 }
 
@@ -203,6 +208,13 @@ export default function VisitorAndSectionGuard() {
         nav?.userAgent || ""
       )
     ) {
+      return;
+    }
+    if (isTelemetryExcludedPath(pathname)) {
+      // Flush any queued public-page hits before entering admin/auth areas,
+      // but never count the admin/auth page itself as a visitor pageview.
+      flushTelemetryQueue();
+      lastTrackedRef.current = pathname;
       return;
     }
     if (lastTrackedRef.current === pathname) return;

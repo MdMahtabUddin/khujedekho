@@ -67,6 +67,22 @@ const RETENTION_MS = RETENTION_DAYS * 24 * 60 * 60 * 1000;
 const TELEMETRY_FILE_PATH = path.join(process.cwd(), "data", "visitor_telemetry.json");
 const TMP_TELEMETRY_FILE_PATH = path.join(os.tmpdir(), "khujedekho_visitor_telemetry.json");
 const CLOUD_TELEMETRY_KEY = "khujedekho:visitor_telemetry:v1";
+const CLOUD_TELEMETRY_V2_PREFIX = "khujedekho:visitor_telemetry:v2";
+const CLOUD_LEGACY_IMPORT_KEY = `${CLOUD_TELEMETRY_V2_PREFIX}:legacy-imported`;
+export const ACTIVE_NOW_WINDOW_MINUTES = 5;
+
+export interface VisitorStorageStatus {
+  mode: "cloud" | "local-file";
+  durable: boolean;
+  cloudConfigured: boolean;
+  degraded: boolean;
+  messageBn: string;
+  lastCloudSyncAt: string | null;
+}
+
+let lastCloudSyncAt: string | null = null;
+let lastCloudErrorAt: string | null = null;
+let legacyImportAttempted = false;
 
 let memoryStore: TelemetryStore = {
   devices: {},
@@ -288,203 +304,70 @@ function getCloudRedisConfig(): { url: string; token: string } | null {
   return { url: url.replace(/\/+$/, ""), token };
 }
 
-export async function syncTelemetryFromCloud(): Promise<void> {
-  const cfg = getCloudRedisConfig();
-  if (!cfg) return;
-  try {
-    const res = await fetch(`${cfg.url}/get/${encodeURIComponent(CLOUD_TELEMETRY_KEY)}`, {
-      headers: { Authorization: `Bearer ${cfg.token}` },
-      cache: "no-store",
-    });
-    if (!res.ok) return;
-    const json = await res.json();
-    if (json?.result) {
-      let parsed: any = typeof json.result === "string" ? JSON.parse(json.result) : json.result;
-      if (typeof parsed === "string") {
-        parsed = JSON.parse(parsed);
-      }
-      if (parsed && typeof parsed === "object" && parsed.devices) {
-        memoryStore = {
-          devices: parsed.devices || {},
-          pages: parsed.pages || {},
-          hourlyToday: parsed.hourlyToday || {},
-          dailyVisitors: parsed.dailyVisitors || {},
-          migratedV2: Boolean(parsed.migratedV2),
-        };
-        if (ensureDailyMigration(memoryStore)) {
-          await syncTelemetryToCloud();
-        }
-        initialized = true;
-      }
-    }
-  } catch {
-    // Fallback to local /tmp store silently
+export function getVisitorStorageStatus(degraded = false): VisitorStorageStatus {
+  const cloudConfigured = Boolean(getCloudRedisConfig());
+  if (cloudConfigured && !degraded) {
+    return {
+      mode: "cloud",
+      durable: true,
+      cloudConfigured,
+      degraded: false,
+      messageBn: "Cloud storage-এ আসল visitor data সংরক্ষিত হচ্ছে।",
+      lastCloudSyncAt,
+    };
   }
+  return {
+    mode: "local-file",
+    durable: false,
+    cloudConfigured,
+    degraded: degraded || Boolean(lastCloudErrorAt),
+    messageBn: cloudConfigured
+      ? "Cloud storage সাময়িকভাবে পাওয়া যাচ্ছে না; এই instance-এর local data দেখানো হচ্ছে।"
+      : "Cloud storage configured নয়; Vercel-এর অস্থায়ী filesystem-এ data instance বদলালে হারাতে পারে। UPSTASH_REDIS_REST_URL ও UPSTASH_REDIS_REST_TOKEN যোগ করুন।",
+    lastCloudSyncAt,
+  };
 }
 
-export async function syncTelemetryToCloud(): Promise<void> {
-  const cfg = getCloudRedisConfig();
-  if (!cfg) return;
-  try {
-    await fetch(cfg.url, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${cfg.token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(["SET", CLOUD_TELEMETRY_KEY, JSON.stringify(memoryStore)]),
-    });
-  } catch {
-    // Ignore transient cloud sync failure
-  }
-}
+// Compatibility exports for older callers. The old whole-JSON cloud sync is
+// intentionally gone: concurrent serverless instances overwrote each other.
+export async function syncTelemetryFromCloud(): Promise<void> {}
+export async function syncTelemetryToCloud(): Promise<void> {}
 
-export function mergeTelemetryBackup(backup: {
+/**
+ * Browser-local backups must never resurrect or inject visitor records.
+ * Server-recorded hits are the only source of truth for /sentu.
+ */
+export function mergeTelemetryBackup(_backup: {
   dateKey?: string;
   deviceLogs?: DeviceVisitRecord[];
-}) {
-  const store = loadStore();
-  const { dateKey: todayKey } = getDhakaDateParts();
-
-  // Strictly refuse merging undated or stale-date client backups into today
-  if (!backup?.dateKey || backup.dateKey !== todayKey) {
-    return;
-  }
-
-  let changed = false;
-  if (Array.isArray(backup.deviceLogs) && backup.deviceLogs.length > 0) {
-    const { dateBn } = getDhakaDateParts();
-    const dayBucket: DailyVisitorBucket = store.dailyVisitors[todayKey] || {
-      dateKey: todayKey,
-      dateBn,
-      uniqueIds: [],
-      hits: 0,
-      devices: {},
-      pages: {},
-    };
-    if (!dayBucket.devices) dayBucket.devices = {};
-    if (!dayBucket.pages) dayBucket.pages = {};
-
-    for (const dev of backup.deviceLogs) {
-      if (!dev?.deviceId) continue;
-      // Double-check the device record itself belongs to today in Dhaka time
-      const devDateKey = getDhakaDateParts(dev.lastSeen).dateKey;
-      if (devDateKey !== todayKey) continue;
-
-      if (!dayBucket.devices[dev.deviceId]) {
-        dayBucket.devices[dev.deviceId] = dev;
-        if (!dayBucket.uniqueIds.includes(dev.deviceId)) {
-          dayBucket.uniqueIds.push(dev.deviceId);
-        }
-        changed = true;
-      }
-    }
-
-    if (changed) {
-      dayBucket.hits = Object.values(dayBucket.devices).reduce(
-        (sum, d) => sum + (d.totalHits || 1),
-        0
-      );
-      store.dailyVisitors[todayKey] = dayBucket;
-      saveStore(store);
-    }
-  }
+}): boolean {
+  return false;
 }
 
 const BOT_UA_RE =
   /(bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|googleother|adsbot|mediapartners|headlesschrome|puppeteer|playwright|lighthouse|pagespeed|ahrefs|semrush|mj12bot|yandex|baiduspider|duckduckbot|facebookexternalhit|meta-externalagent|twitterbot|whatsapp|telegrambot|applebot|gptbot|claudebot|bytespider|vercel|curl|wget|python-requests|go-http-client)/i;
-
-const CLOUD_CRAWLER_IP_PREFIXES = [
-  "74.125.", // Googlebot / Google WRS
-  "66.249.", // Googlebot
-  "64.233.", // Google
-  "142.250.", // Google
-  "172.217.", // Google
-  "34.", // Google Cloud / Crawlers
-  "35.", // Google Cloud
-  "31.13.", // Meta / Facebook Crawler (Clonee IE, Lulea SE, etc.)
-  "173.252.", // Meta / Facebook Crawler (DeKalb IL, etc.)
-  "69.63.", // Meta / Facebook
-  "69.171.", // Meta / Facebook
-  "66.220.", // Meta / Facebook
-  "157.55.", // Bing / Microsoft
-  "207.46.", // Bing / Microsoft
-  "40.", // Microsoft Azure
-  "20.", // Microsoft Azure
-  "13.", // AWS / Azure
-  "54.", // AWS EC2
-  "52.", // AWS EC2
-  "18.", // AWS EC2
-  "3.", // AWS EC2
-  "104.168.", // ColoCrossing Datacenter
-  "192.3.", // ColoCrossing Datacenter
-  "198.23.", // ColoCrossing Datacenter
-  "147.185.", // Cloud / Scanner
-  "205.169.", // Cloud / Scanner
-  "178.128.", // DigitalOcean
-  "104.131.", // DigitalOcean
-  "104.248.", // DigitalOcean
-  "134.209.", // DigitalOcean
-  "137.184.", // DigitalOcean
-  "138.197.", // DigitalOcean
-  "142.93.", // DigitalOcean
-  "143.198.", // DigitalOcean
-  "146.190.", // DigitalOcean
-  "157.230.", // DigitalOcean
-  "159.65.", // DigitalOcean
-  "159.89.", // DigitalOcean
-  "161.35.", // DigitalOcean
-  "164.90.", // DigitalOcean
-  "165.22.", // DigitalOcean
-  "167.71.", // DigitalOcean
-  "167.99.", // DigitalOcean
-  "188.166.", // DigitalOcean
-  "206.189.", // DigitalOcean
-  "202.181.", // Datacenter
-  "65.108.", // Hetzner
-  "65.109.", // Hetzner
-  "95.216.", // Hetzner
-  "95.217.", // Hetzner
-  "116.202.", // Hetzner
-  "135.181.", // Hetzner
-  "142.132.", // Hetzner
-  "168.119.", // Hetzner
-  "195.201.", // Hetzner
-];
-
-const DATACENTER_CITY_RE =
-  /(council bluffs,\s*ia,\s*us|ashburn,\s*va,\s*us|boardman,\s*or,\s*us|san jose,\s*ca,\s*us|mountain view,\s*ca,\s*us|the dalles,\s*or,\s*us|boydton,\s*va,\s*us|des moines,\s*ia,\s*us|santa clara,\s*ca,\s*us|chicago,\s*il,\s*us|dallas,\s*tx,\s*us|buffalo,\s*ny,\s*us|dekalb,\s*il,\s*us|clonee,\s*l,\s*ie|lule.*,\s*bd,\s*se|amsterdam,\s*nh,\s*nl|tokyo,\s*13,\s*jp|taipei,\s*04,\s*tw)/i;
 
 export function isBotTraffic(params: {
   userAgent?: string;
   ip?: string;
   location?: string;
 }): boolean {
-  const ua = params.userAgent || "";
-  const ip = (params.ip || "").trim();
-  const loc = (params.location || "").trim();
-
-  if (BOT_UA_RE.test(ua)) return true;
-  if (CLOUD_CRAWLER_IP_PREFIXES.some((prefix) => ip.startsWith(prefix))) return true;
-  if (DATACENTER_CITY_RE.test(loc)) return true;
-  return false;
+  // Only explicit automated-client user agents are excluded. The previous
+  // broad IP-prefix/city/Linux heuristics could silently erase real visitors
+  // (including whole ISP/cloud ranges and non-Bangladesh Linux users).
+  return BOT_UA_RE.test(params.userAgent || "");
 }
 
 export function isBotDeviceRecord(dev: DeviceVisitRecord): boolean {
   if (!dev) return true;
-  const nameAndBrowser = `${dev.deviceName || ""} ${dev.browser || ""}`;
-  if (BOT_UA_RE.test(nameAndBrowser)) return true;
-  if (isBotTraffic({ ip: dev.ip, location: dev.location })) return true;
+  return BOT_UA_RE.test(`${dev.deviceName || ""} ${dev.browser || ""}`);
+}
 
-  // Non-BD Linux/Server probe heuristic
-  const locLower = (dev.location || "").toLowerCase().trim();
-  const isBd =
-    /,\s*bd$/i.test(locLower) ||
-    locLower.includes("dhaka") ||
-    locLower.includes("bangladesh") ||
-    locLower.includes("localhost");
-  if (!isBd && (dev.deviceName || "").toLowerCase().includes("linux")) return true;
-  return false;
+export function isExcludedTelemetryPath(pagePath: string): boolean {
+  const clean = (pagePath || "/").split("?")[0].split("#")[0] || "/";
+  return ["/sentu", "/admin", "/api", "/login", "/register", "/blocked"].some(
+    (prefix) => clean === prefix || clean.startsWith(prefix + "/")
+  );
 }
 
 function parseUserAgent(ua: string): {
@@ -535,6 +418,7 @@ export function recordVisitorHit(params: {
 }): boolean {
   // Ignore automated bots, search crawlers, and datacenter probes — record ONLY real human users
   if (
+    isExcludedTelemetryPath(params.pagePath) ||
     isBotTraffic({
       userAgent: params.userAgent,
       ip: params.ip,
@@ -570,21 +454,7 @@ export function recordVisitorHit(params: {
   if (!dayBucket.devices) dayBucket.devices = {};
   if (!dayBucket.pages) dayBucket.pages = {};
 
-  // Deduplicate stateless bot/session within the SAME date bucket by IP + browser + deviceName
-  let effectiveDeviceId = params.deviceId;
-  if (
-    !dayBucket.devices[effectiveDeviceId] &&
-    !params.hasStoredId &&
-    params.ip &&
-    params.ip !== "Unknown"
-  ) {
-    const existingTodayByIpUa = Object.values(dayBucket.devices).find(
-      (d) => d.ip === params.ip && d.browser === browser && d.deviceName === deviceName
-    );
-    if (existingTodayByIpUa) {
-      effectiveDeviceId = existingTodayByIpUa.deviceId;
-    }
-  }
+  const effectiveDeviceId = params.deviceId;
 
   // 1. Update strictly TODAY's device record (never carries over yesterday's counts)
   const existingToday = dayBucket.devices[effectiveDeviceId];
@@ -685,18 +555,41 @@ function buildDaySnapshot(
     }));
 
   const uniqueVisitors = deviceList.length;
-  const pageMap = bucket?.pages || {};
   const totalPageViews = deviceList.reduce((acc, d) => acc + (d.totalHits || 0), 0);
 
   const mobileCount = deviceList.filter((d) => d.deviceType === "Mobile").length;
   const mobilePct =
     uniqueVisitors > 0 ? Math.round((mobileCount / uniqueVisitors) * 1000) / 10 : 0;
 
-  const topPages = Object.values(pageMap)
+  // Derive top pages from the same filtered device records used for unique
+  // visitors/pageviews. The separate legacy page map could retain bot/admin
+  // hits and therefore disagree with the KPI cards.
+  const derivedPages = new Map<
+    string,
+    { path: string; totalViews: number; uniqueDevices: Set<string>; lastVisited: string }
+  >();
+  for (const dev of deviceList) {
+    for (const [pagePath, count] of Object.entries(dev.pagesVisited || {})) {
+      if (isExcludedTelemetryPath(pagePath)) continue;
+      const rec = derivedPages.get(pagePath) || {
+        path: pagePath,
+        totalViews: 0,
+        uniqueDevices: new Set<string>(),
+        lastVisited: dev.lastSeen,
+      };
+      rec.totalViews += Number(count) || 0;
+      rec.uniqueDevices.add(dev.deviceId);
+      if (new Date(dev.lastSeen).getTime() > new Date(rec.lastVisited).getTime()) {
+        rec.lastVisited = dev.lastSeen;
+      }
+      derivedPages.set(pagePath, rec);
+    }
+  }
+  const topPages = [...derivedPages.values()]
     .map((p) => ({
       path: p.path,
       totalViews: p.totalViews,
-      uniqueVisitors: p.uniqueDevices.length,
+      uniqueVisitors: p.uniqueDevices.size,
       lastVisited: p.lastVisited,
     }))
     .sort((a, b) => b.totalViews - a.totalViews);
@@ -748,15 +641,11 @@ function buildDaySnapshot(
   };
 }
 
-export function getVisitorAnalyticsSnapshot() {
-  const store = loadStore();
-  let dirty = ensureDailyMigration(store);
-  if (pruneOldLogs(store)) {
-    dirty = true;
-  }
-  if (dirty) {
-    saveStore(store);
-  }
+function buildVisitorAnalyticsSnapshot(
+  store: TelemetryStore,
+  storage: VisitorStorageStatus
+) {
+  ensureDailyMigration(store);
 
   const nowMs = Date.now();
   const { dateKey: todayDateKey, dateBn: todayDateBn } = getDhakaDateParts(nowMs);
@@ -764,7 +653,7 @@ export function getVisitorAnalyticsSnapshot() {
 
   // Active in last 5 minutes across real human live sessions
   const activeNowCount = Object.values(store.dailyVisitors?.[todayDateKey]?.devices || {}).filter(
-    (d) => !isBotDeviceRecord(d) && nowMs - new Date(d.lastSeen).getTime() <= 5 * 60 * 1000
+    (d) => !isBotDeviceRecord(d) && nowMs - new Date(d.lastSeen).getTime() <= ACTIVE_NOW_WINDOW_MINUTES * 60 * 1000
   ).length;
 
   // Build isolated snapshots for Today, Yesterday, and all stored dates (up to 14 days)
@@ -848,5 +737,355 @@ export function getVisitorAnalyticsSnapshot() {
     dailyTraffic,
     peakVisitorDay,
     retentionDays: RETENTION_DAYS,
+    activeNowWindowMinutes: ACTIVE_NOW_WINDOW_MINUTES,
+    generatedAt: new Date(nowMs).toISOString(),
+    storage,
   };
+}
+
+export function getVisitorAnalyticsSnapshot() {
+  const store = loadStore();
+  let dirty = ensureDailyMigration(store);
+  if (pruneOldLogs(store)) dirty = true;
+  if (dirty) saveStore(store);
+  return buildVisitorAnalyticsSnapshot(store, getVisitorStorageStatus());
+}
+
+// ---------------------------------------------------------------------------
+// Durable cloud storage (Upstash Redis / Vercel KV REST)
+//
+// The old implementation stored one whole JSON document and every serverless
+// instance read-modify-wrote it, so concurrent instances overwrote each
+// other's visitor hits. V2 stores per-Dhaka-day hashes and updates each hit
+// with one atomic Lua script: different devices/pages cannot erase each
+// other, and the same device/page counters are incremented atomically.
+// ---------------------------------------------------------------------------
+
+type RedisCommand = (string | number)[];
+type RedisResult = { result?: unknown; error?: string };
+
+async function redisPipeline(commands: RedisCommand[]): Promise<unknown[]> {
+  const cfg = getCloudRedisConfig();
+  if (!cfg) throw new Error("Cloud telemetry storage is not configured");
+  const res = await fetch(`${cfg.url}/pipeline`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(commands),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Cloud telemetry HTTP ${res.status}`);
+  const json = (await res.json()) as RedisResult[];
+  if (!Array.isArray(json)) throw new Error("Cloud telemetry returned an invalid pipeline response");
+  const failed = json.find((item) => item?.error);
+  if (failed?.error) throw new Error(`Cloud telemetry command failed: ${failed.error}`);
+  lastCloudSyncAt = new Date().toISOString();
+  lastCloudErrorAt = null;
+  return json.map((item) => item?.result);
+}
+
+async function redisCommand(command: RedisCommand): Promise<unknown> {
+  const [result] = await redisPipeline([command]);
+  return result;
+}
+
+function cloudDayKeys(dateKey: string) {
+  const base = `${CLOUD_TELEMETRY_V2_PREFIX}:day:${dateKey}`;
+  return {
+    devices: `${base}:devices`,
+    pages: `${base}:pages`,
+    hours: `${base}:hours`,
+    meta: `${base}:meta`,
+  };
+}
+
+const RECORD_HIT_LUA = `
+local deviceRaw = redis.call('HGET', KEYS[1], ARGV[1])
+local device
+if deviceRaw then
+  device = cjson.decode(deviceRaw)
+else
+  device = cjson.decode(ARGV[8])
+end
+
+local nowMs = tonumber(ARGV[5])
+local previousMs = tonumber(device.lastSeenMs or 0)
+if deviceRaw and (ARGV[7] == '1' or (previousMs > 0 and nowMs - previousMs >= 1800000)) then
+  device.totalVisits = tonumber(device.totalVisits or 1) + 1
+end
+device.deviceId = ARGV[1]
+device.ip = ARGV[9]
+device.deviceName = ARGV[10]
+device.location = ARGV[11]
+device.deviceType = ARGV[12]
+device.browser = ARGV[13]
+device.lastSeen = ARGV[4]
+device.lastSeenMs = nowMs
+device.totalHits = tonumber(device.totalHits or 0) + 1
+if type(device.pagesVisited) ~= 'table' then device.pagesVisited = {} end
+device.pagesVisited[ARGV[2]] = tonumber(device.pagesVisited[ARGV[2]] or 0) + 1
+if type(device.recentPaths) ~= 'table' then device.recentPaths = {} end
+table.insert(device.recentPaths, 1, { path = ARGV[2], timestamp = ARGV[4] })
+while #device.recentPaths > 20 do table.remove(device.recentPaths) end
+redis.call('HSET', KEYS[1], ARGV[1], cjson.encode(device))
+
+local pageRaw = redis.call('HGET', KEYS[2], ARGV[2])
+local page
+if pageRaw then
+  page = cjson.decode(pageRaw)
+else
+  page = { path = ARGV[2], totalViews = 0, uniqueDevices = {}, lastVisited = ARGV[4] }
+end
+page.totalViews = tonumber(page.totalViews or 0) + 1
+page.lastVisited = ARGV[4]
+if type(page.uniqueDevices) ~= 'table' then page.uniqueDevices = {} end
+local seen = false
+for _, id in ipairs(page.uniqueDevices) do
+  if id == ARGV[1] then seen = true break end
+end
+if not seen then table.insert(page.uniqueDevices, ARGV[1]) end
+redis.call('HSET', KEYS[2], ARGV[2], cjson.encode(page))
+
+redis.call('HINCRBY', KEYS[3], ARGV[3], 1)
+redis.call('HINCRBY', KEYS[4], 'hits', 1)
+redis.call('HSET', KEYS[4], 'dateKey', ARGV[6])
+local ttl = 15 * 24 * 60 * 60
+redis.call('EXPIRE', KEYS[1], ttl)
+redis.call('EXPIRE', KEYS[2], ttl)
+redis.call('EXPIRE', KEYS[3], ttl)
+redis.call('EXPIRE', KEYS[4], ttl)
+return 1
+`;
+
+export interface VisitorHitInput {
+  deviceId: string;
+  pagePath: string;
+  ip: string;
+  userAgent: string;
+  location?: string;
+  deviceNameHint?: string;
+  hasStoredId?: boolean;
+  isNewSession?: boolean;
+}
+
+function prepareHit(params: VisitorHitInput) {
+  if (isExcludedTelemetryPath(params.pagePath) || isBotTraffic(params)) return null;
+  const now = new Date();
+  const { dateKey, hourKey, dateBn } = getDhakaDateParts(now);
+  const cleanPath = (params.pagePath || "/").split("?")[0] || "/";
+  const parsed = parseUserAgent(params.userAgent);
+  const deviceName = params.deviceNameHint?.trim() || parsed.deviceName;
+  const location =
+    params.location?.trim() ||
+    (params.ip === "::1" || params.ip === "127.0.0.1" ? "Localhost (Dev)" : "Bangladesh / Global");
+  return {
+    ...params,
+    now,
+    nowIso: now.toISOString(),
+    dateKey,
+    hourKey,
+    dateBn,
+    cleanPath,
+    deviceType: parsed.deviceType,
+    browser: parsed.browser,
+    deviceName,
+    location,
+  };
+}
+
+async function importLegacyCloudTelemetryOnce(): Promise<void> {
+  if (legacyImportAttempted || !getCloudRedisConfig()) return;
+  legacyImportAttempted = true;
+  try {
+    const claimed = await redisCommand(["SET", CLOUD_LEGACY_IMPORT_KEY, "1", "NX", "EX", 15 * 24 * 60 * 60]);
+    if (claimed !== "OK") return;
+    const raw = await redisCommand(["GET", CLOUD_TELEMETRY_KEY]);
+    if (!raw) return;
+    let parsed: unknown = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (typeof parsed === "string") parsed = JSON.parse(parsed);
+    if (!parsed || typeof parsed !== "object") return;
+    ensureDailyMigration(parsed as TelemetryStore);
+
+    const commands: RedisCommand[] = [];
+    for (const [dateKey, bucket] of Object.entries((parsed as TelemetryStore).dailyVisitors || {}) as [string, DailyVisitorBucket][]) {
+      const keys = cloudDayKeys(dateKey);
+      for (const dev of Object.values(bucket.devices || {})) {
+        if (dev?.deviceId) commands.push(["HSETNX", keys.devices, dev.deviceId, JSON.stringify(dev)]);
+      }
+      for (const page of Object.values(bucket.pages || {})) {
+        if (page?.path) commands.push(["HSETNX", keys.pages, page.path, JSON.stringify(page)]);
+      }
+      commands.push(["EXPIRE", keys.devices, 15 * 24 * 60 * 60]);
+      commands.push(["EXPIRE", keys.pages, 15 * 24 * 60 * 60]);
+    }
+    for (const [hourBucket, hits] of Object.entries((parsed as TelemetryStore).hourlyToday || {})) {
+      const dateKey = hourBucket.slice(0, 10);
+      const hourKey = hourBucket.slice(11, 13);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateKey) && /^\d{2}$/.test(hourKey)) {
+        const keys = cloudDayKeys(dateKey);
+        commands.push(["HSETNX", keys.hours, hourKey, Number(hits) || 0]);
+        commands.push(["EXPIRE", keys.hours, 15 * 24 * 60 * 60]);
+      }
+    }
+    if (commands.length > 0) await redisPipeline(commands);
+  } catch {
+    lastCloudErrorAt = new Date().toISOString();
+    // Allow a later request to retry; the marker is only a best-effort guard.
+    legacyImportAttempted = false;
+    try {
+      await redisCommand(["DEL", CLOUD_LEGACY_IMPORT_KEY]);
+    } catch {
+      // ignore
+    }
+  }
+}
+
+export async function recordVisitorHits(
+  hits: VisitorHitInput[]
+): Promise<{ recordedCount: number; storage: VisitorStorageStatus }> {
+  const prepared = hits.map(prepareHit).filter(Boolean) as NonNullable<ReturnType<typeof prepareHit>>[];
+  if (prepared.length === 0) {
+    return { recordedCount: 0, storage: getVisitorStorageStatus() };
+  }
+
+  if (getCloudRedisConfig()) {
+    try {
+      await importLegacyCloudTelemetryOnce();
+      const commands: RedisCommand[] = prepared.map((hit) => {
+        const keys = cloudDayKeys(hit.dateKey);
+        const template: DeviceVisitRecord & { lastSeenMs: number } = {
+          deviceId: hit.deviceId,
+          ip: hit.ip || "Unknown",
+          deviceName: hit.deviceName,
+          location: hit.location,
+          deviceType: hit.deviceType,
+          browser: hit.browser,
+          firstSeen: hit.nowIso,
+          lastSeen: hit.nowIso,
+          lastSeenMs: hit.now.getTime(),
+          totalVisits: 1,
+          totalHits: 0,
+          pagesVisited: {},
+          recentPaths: [],
+        };
+        return [
+          "EVAL",
+          RECORD_HIT_LUA,
+          4,
+          keys.devices,
+          keys.pages,
+          keys.hours,
+          keys.meta,
+          hit.deviceId,
+          hit.cleanPath,
+          hit.hourKey,
+          hit.nowIso,
+          hit.now.getTime(),
+          hit.dateKey,
+          hit.isNewSession ? "1" : "0",
+          JSON.stringify(template),
+          hit.ip || "Unknown",
+          hit.deviceName,
+          hit.location,
+          hit.deviceType,
+          hit.browser,
+        ];
+      });
+      await redisPipeline(commands);
+      return { recordedCount: prepared.length, storage: getVisitorStorageStatus() };
+    } catch {
+      lastCloudErrorAt = new Date().toISOString();
+      // Fall through to local storage so the hit is not silently dropped.
+    }
+  }
+
+  let recordedCount = 0;
+  for (const hit of prepared) {
+    if (recordVisitorHit({ ...hit, pagePath: hit.cleanPath, persist: false })) recordedCount += 1;
+  }
+  if (recordedCount > 0) flushVisitorTelemetry();
+  return {
+    recordedCount,
+    storage: getVisitorStorageStatus(Boolean(getCloudRedisConfig())),
+  };
+}
+
+function hashResultToRecord(result: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (Array.isArray(result)) {
+    for (let i = 0; i + 1 < result.length; i += 2) {
+      out[String(result[i])] = String(result[i + 1]);
+    }
+  } else if (result && typeof result === "object") {
+    for (const [key, value] of Object.entries(result as Record<string, unknown>)) {
+      out[key] = String(value);
+    }
+  }
+  return out;
+}
+
+function recentDhakaDateKeys(days: number): string[] {
+  const { dateKey: todayKey } = getDhakaDateParts();
+  const [y, m, d] = todayKey.split("-").map(Number);
+  const noonDhakaUtcMs = Date.UTC(y, (m || 1) - 1, d || 1, 6, 0, 0);
+  return Array.from({ length: days }, (_, index) =>
+    getDhakaDateParts(noonDhakaUtcMs - index * 24 * 60 * 60 * 1000).dateKey
+  );
+}
+
+export async function getVisitorAnalyticsSnapshotAsync() {
+  if (!getCloudRedisConfig()) return getVisitorAnalyticsSnapshot();
+
+  try {
+    await importLegacyCloudTelemetryOnce();
+    const dateKeys = recentDhakaDateKeys(RETENTION_DAYS);
+    const commands: RedisCommand[] = [];
+    for (const dateKey of dateKeys) {
+      const keys = cloudDayKeys(dateKey);
+      commands.push(["HGETALL", keys.devices]);
+      commands.push(["HGETALL", keys.hours]);
+    }
+    const results = await redisPipeline(commands);
+    const store: TelemetryStore = {
+      devices: {},
+      pages: {},
+      hourlyToday: {},
+      dailyVisitors: {},
+      migratedV2: true,
+    };
+
+    dateKeys.forEach((dateKey, index) => {
+      const deviceHash = hashResultToRecord(results[index * 2]);
+      const hourHash = hashResultToRecord(results[index * 2 + 1]);
+      const devices: Record<string, DeviceVisitRecord> = {};
+      for (const [deviceId, raw] of Object.entries(deviceHash)) {
+        try {
+          const parsed = JSON.parse(raw) as DeviceVisitRecord;
+          if (parsed?.deviceId) devices[deviceId] = parsed;
+        } catch {
+          // Skip one corrupt record rather than failing the whole dashboard.
+        }
+      }
+      const { dateBn } = getDhakaDateParts(`${dateKey}T12:00:00+06:00`);
+      store.dailyVisitors[dateKey] = {
+        dateKey,
+        dateBn,
+        uniqueIds: Object.keys(devices),
+        hits: Object.values(devices).reduce((sum, dev) => sum + (dev.totalHits || 0), 0),
+        devices,
+        pages: {},
+      };
+      for (const [hourKey, hits] of Object.entries(hourHash)) {
+        store.hourlyToday[`${dateKey}-${hourKey.padStart(2, "0")}`] = Number(hits) || 0;
+      }
+    });
+
+    return buildVisitorAnalyticsSnapshot(store, getVisitorStorageStatus());
+  } catch {
+    lastCloudErrorAt = new Date().toISOString();
+    const local = getVisitorAnalyticsSnapshot();
+    return { ...local, storage: getVisitorStorageStatus(true) };
+  }
 }
