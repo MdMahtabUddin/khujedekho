@@ -7,6 +7,9 @@ import { db } from "./db";
 
 const JWT_SECRET = process.env.JWT_SECRET || "kholaache-super-secret-jwt-key-dhaka-2026";
 export const AUTH_COOKIE_NAME = "kholaache_token";
+// Non-sensitive presence hint only (never a credential): lets the client
+// skip /api/auth/me entirely for anonymous visitors.
+export const AUTH_HINT_COOKIE_NAME = "kd_auth_hint";
 
 export interface SessionPayload {
   id: string;

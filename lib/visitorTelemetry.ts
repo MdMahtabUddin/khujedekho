@@ -531,6 +531,7 @@ export function recordVisitorHit(params: {
   deviceNameHint?: string;
   hasStoredId?: boolean;
   isNewSession?: boolean;
+  persist?: boolean;
 }): boolean {
   // Ignore automated bots, search crawlers, and datacenter probes — record ONLY real human users
   if (
@@ -650,9 +651,17 @@ export function recordVisitorHit(params: {
   // Keep rolling active-now reference in store.devices for 5-min online check
   store.devices[effectiveDeviceId] = dayBucket.devices[effectiveDeviceId];
 
+  if (params.persist !== false) {
+    pruneOldLogs(store);
+    saveStore(store);
+  }
+  return true;
+}
+
+export function flushVisitorTelemetry() {
+  const store = loadStore();
   pruneOldLogs(store);
   saveStore(store);
-  return true;
 }
 
 function buildDaySnapshot(

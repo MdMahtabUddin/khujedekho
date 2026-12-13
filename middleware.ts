@@ -37,6 +37,21 @@ const UI_FILTER_QUERY_RE =
 
 function nextWithSeoHeaders(req: NextRequest): NextResponse {
   const res = NextResponse.next();
+  const hasAuthCookie = Boolean(req.cookies.get("kholaache_token")?.value);
+  const hasAuthHint = req.cookies.get("kd_auth_hint")?.value === "1";
+  if (hasAuthCookie && !hasAuthHint) {
+    res.cookies.set({
+      name: "kd_auth_hint",
+      value: "1",
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 7 * 24 * 60 * 60,
+    });
+  } else if (!hasAuthCookie && hasAuthHint) {
+    res.cookies.delete("kd_auth_hint");
+  }
   const { pathname, search } = req.nextUrl;
   // Prevent parameterized filter/search URLs from creating duplicate index entries in Google Search Console
   if (!pathname.startsWith("/api/") && search && UI_FILTER_QUERY_RE.test(search)) {

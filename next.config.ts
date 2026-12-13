@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
     // Drop 2048/3840w variants (no layout here needs them) to shrink the
     // pool of paid image transformations.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [56, 96, 128, 176, 256, 384],
+    qualities: [70],
     remotePatterns: [
       {
         protocol: "https",

@@ -10,6 +10,7 @@ import { getDhakaMarketsToday, getDhakaDayInfo } from "@/lib/bangladeshDateHelpe
 import {
   getVisitorAnalyticsSnapshot,
   mergeTelemetryBackup,
+  flushVisitorTelemetry,
   recordVisitorHit,
   syncTelemetryFromCloud,
   syncTelemetryToCloud,
@@ -64,21 +65,45 @@ export async function POST(req: Request) {
     const locationParts = [city, rawRegion, rawCountry].filter(Boolean);
     const location = locationParts.length > 0 ? locationParts.join(", ") : "";
 
-    const recorded = recordVisitorHit({
-      deviceId,
-      pagePath,
-      ip,
-      userAgent,
-      location,
-      deviceNameHint,
-      hasStoredId,
-      isNewSession,
-    });
-    if (recorded) {
+    const rawHits = Array.isArray(body.hits) ? body.hits.slice(0, 20) : null;
+    const hits = rawHits?.length
+      ? rawHits.map((hit: any, index: number) => ({
+          pagePath:
+            typeof hit?.path === "string" && hit.path.trim() ? hit.path.trim() : "/",
+          isNewSession: index === 0 ? isNewSession : Boolean(hit?.isNewSession),
+        }))
+      : [{ pagePath, isNewSession }];
+
+    let recordedCount = 0;
+    for (const hit of hits) {
+      if (
+        recordVisitorHit({
+          deviceId,
+          pagePath: hit.pagePath,
+          ip,
+          userAgent,
+          location,
+          deviceNameHint,
+          hasStoredId,
+          isNewSession: hit.isNewSession,
+          persist: false,
+        })
+      ) {
+        recordedCount += 1;
+      }
+    }
+    if (recordedCount > 0) {
+      // One local persist + one cloud sync for the whole batch, instead of
+      // one of each per pageview.
+      flushVisitorTelemetry();
       await syncTelemetryToCloud();
     }
 
-    return NextResponse.json({ success: true, recorded });
+    return NextResponse.json({
+      success: true,
+      recorded: recordedCount > 0,
+      recordedCount,
+    });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || "Failed to record telemetry" }, { status: 500 });
   }

@@ -33,6 +33,9 @@ export async function GET(req: Request) {
     const districts = db.getDistricts();
 
     // Map helpers
+    const matchingArea = area
+      ? areas.find((a) => a.slug === area || a.id === area)
+      : undefined;
     const catMap = new Map(categories.map((c) => [c.id, c]));
     const catSlugMap = new Map(categories.map((c) => [c.slug, c.id]));
     const areaMap = new Map(areas.map((a) => [a.id, a]));
@@ -60,10 +63,7 @@ export async function GET(req: Request) {
       }
 
       // Area filter
-      if (area) {
-        const matchingArea = areas.find((a) => a.slug === area || a.id === area);
-        if (matchingArea && b.areaId !== matchingArea.id) return false;
-      }
+      if (matchingArea && b.areaId !== matchingArea.id) return false;
 
       // Verified filter
       if (verifiedOnly && !b.verified && !b.ownerVerified) {
@@ -99,8 +99,17 @@ export async function GET(req: Request) {
       return true;
     });
 
+    const effectiveOpenFilter = openStatusFilter || (searchIntent?.wantsOpen ? "open" : searchIntent?.wantsClosed ? "closed" : "");
+    const total = filtered.length;
+    // Default relevance order needs no global sort/open-status pass, so
+    // compute opening status only for the page actually returned.
+    const businessesToDecorate =
+      sort === "relevance" && !effectiveOpenFilter
+        ? filtered.slice(0, limit)
+        : filtered;
+
     // Attach real-time open/closed status to each business
-    const resultsWithStatus = filtered.map((b) => {
+    const resultsWithStatus = businessesToDecorate.map((b) => {
       const oh = db.getOpeningHours(b.id);
       const sh = db.getSpecialHours(b.id);
       const statusInfo = getBusinessStatus(b, oh, sh);
@@ -150,7 +159,6 @@ export async function GET(req: Request) {
 
     // Filter by open/closed if requested or detected in search intent
     let finalResults = resultsWithStatus;
-    const effectiveOpenFilter = openStatusFilter || (searchIntent?.wantsOpen ? "open" : searchIntent?.wantsClosed ? "closed" : "");
     if (effectiveOpenFilter === "open") {
       finalResults = finalResults.filter((item) => item.liveStatus.isOpen);
     } else if (effectiveOpenFilter === "closed") {
@@ -178,7 +186,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json(
       {
-        total: finalResults.length,
+        total: effectiveOpenFilter ? finalResults.length : total,
         businesses: finalResults.slice(0, limit),
       },
       {

@@ -1,7 +1,7 @@
 // app/api/auth/login/route.ts
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { comparePassword, createToken, AUTH_COOKIE_NAME } from "@/lib/auth";
+import { comparePassword, createToken, AUTH_COOKIE_NAME, AUTH_HINT_COOKIE_NAME } from "@/lib/auth";
 
 export async function POST(req: Request) {
   try {
@@ -45,6 +45,15 @@ export async function POST(req: Request) {
       secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 7 * 24 * 60 * 60, // 7 days
+    });
+    response.cookies.set({
+      name: AUTH_HINT_COOKIE_NAME,
+      value: "1",
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 7 * 24 * 60 * 60,
     });
 
     return response;

@@ -13,6 +13,6 @@ export async function GET(req: Request) {
 
   return NextResponse.json(
     { divisions, districts, areas },
-    { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } }
+    { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } }
   );
 }

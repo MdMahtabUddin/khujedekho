@@ -123,7 +123,10 @@ export function PublicReactionSection() {
     if (!voterToken) return;
     (async () => {
       try {
-        const res = await fetch(`/api/polls?voterToken=${encodeURIComponent(voterToken)}`);
+        // Public vote totals are CDN-cacheable; this device's voted state is
+        // already restored from localStorage below. The vote POST still
+        // sends voterToken and remains server-enforced.
+        const res = await fetch("/api/polls");
         if (res.ok) {
           const data = await res.json();
           if (data.categories?.length) {

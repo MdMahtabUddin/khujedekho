@@ -536,6 +536,7 @@ const DB_FILE = path.join(DATA_DIR, "kholaache.json");
 let memoryStore: DatabaseStore | null = null;
 let openingHoursIndex: Map<string, OpeningHourSlot[]> | null = null;
 let specialHoursIndex: Map<string, SpecialHour[]> | null = null;
+let lastAnalyticsSaveAt = Date.now();
 
 function rebuildIndices(store: DatabaseStore) {
   const ohMap = new Map<string, OpeningHourSlot[]>();
@@ -579,51 +580,75 @@ function initStore(): DatabaseStore {
       const loaded: DatabaseStore = JSON.parse(raw);
       const seed = buildSeedDatabase();
 
+      let changed = false;
+
       // Purge excluded categories and businesses from cached file
+      const categoryCount = (loaded.categories || []).length;
+      const businessCount = (loaded.businesses || []).length;
       loaded.categories = (loaded.categories || []).filter((c) => !excludedCategoryIds.has(c.id));
       loaded.businesses = (loaded.businesses || []).filter((b) => !excludedCategoryIds.has(b.categoryId));
+      changed ||= loaded.categories.length !== categoryCount || loaded.businesses.length !== businessCount;
 
-      // Ensure latest divisions and districts are always synced
+      // Ensure latest divisions and districts are always synced in memory.
+      // These are code-owned reference lists, so refreshing them does not
+      // require rewriting the whole JSON store on every cold start.
       loaded.divisions = initialDivisions;
       loaded.districts = initialDistricts;
 
-      // Ensure latest categories are present
+      // Index-based merges: the previous .some()/.find() scans made cold
+      // starts quadratic over thousands of businesses/opening-hour rows.
+      const categoryIds = new Set(loaded.categories.map((c) => c.id));
       for (const cat of initialCategories) {
-        if (!loaded.categories.some((c) => c.id === cat.id)) {
+        if (!categoryIds.has(cat.id)) {
           loaded.categories.push(cat);
+          categoryIds.add(cat.id);
+          changed = true;
         }
       }
-      // Ensure latest areas are present
+      loaded.areas = loaded.areas || [];
+      const areaIds = new Set(loaded.areas.map((a) => a.id));
       for (const area of initialAreas) {
-        if (!loaded.areas.some((a) => a.id === area.id)) {
+        if (!areaIds.has(area.id)) {
           loaded.areas.push(area);
+          areaIds.add(area.id);
+          changed = true;
         }
       }
-      // Ensure all seed businesses (including the 500 new civic places) and transit info are present
+      const businessesById = new Map(loaded.businesses.map((b) => [b.id, b]));
       for (const b of seed.businesses) {
-        const existing = loaded.businesses.find((ex) => ex.id === b.id);
+        const existing = businessesById.get(b.id);
         if (!existing) {
           loaded.businesses.push(b);
+          businessesById.set(b.id, b);
+          changed = true;
         } else if (b.transit) {
           existing.transit = b.transit;
         }
       }
+      loaded.openingHours = loaded.openingHours || [];
+      const openingHourIds = new Set(loaded.openingHours.map((oh) => oh.id));
       for (const oh of seed.openingHours) {
-        if (!loaded.openingHours.some((existing) => existing.id === oh.id)) {
+        if (!openingHourIds.has(oh.id)) {
           loaded.openingHours.push(oh);
+          openingHourIds.add(oh.id);
+          changed = true;
         }
       }
       // Retain only valid non-excluded polls
       const validPollIds = new Set(initialPollCategories.map((p) => p.id));
       if (!loaded.pollCategories || loaded.pollCategories.length !== initialPollCategories.length || loaded.pollCategories.some((p) => !validPollIds.has(p.id))) {
         loaded.pollCategories = initialPollCategories;
+        changed = true;
       }
       if (!loaded.guestVotes) {
         loaded.guestVotes = [];
+        changed = true;
       }
       memoryStore = loaded;
       rebuildIndices(memoryStore);
-      saveStore();
+      // Avoid stringifying/writing the multi-MB store on every cold start
+      // when the seed merge changed nothing.
+      if (changed) saveStore();
       return memoryStore;
     }
   } catch (err) {
@@ -662,7 +687,7 @@ function saveStore() {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
-    fs.writeFileSync(DB_FILE, JSON.stringify(memoryStore, null, 2), "utf-8");
+    fs.writeFileSync(DB_FILE, JSON.stringify(memoryStore), "utf-8");
   } catch (err) {
     console.error("Error saving database file:", err);
   }
@@ -943,7 +968,14 @@ export const db = {
       store.analytics.push(record);
     }
     record[metric] += 1;
-    saveStore();
+    // View analytics are approximate and already instance-local on Vercel.
+    // Persist at most once a minute instead of stringifying the whole
+    // multi-MB store for every business-detail view.
+    const nowMs = Date.now();
+    if (nowMs - lastAnalyticsSaveAt >= 60_000) {
+      lastAnalyticsSaveAt = nowMs;
+      saveStore();
+    }
   },
   getAnalytics: (businessId: string) => {
     const store = initStore();

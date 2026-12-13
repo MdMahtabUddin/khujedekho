@@ -2,7 +2,7 @@
 import { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Always enforce official production domain for Search Engine indexation

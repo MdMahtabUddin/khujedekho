@@ -6,6 +6,6 @@ export async function GET() {
   const categories = db.getCategories();
   return NextResponse.json(
     { categories },
-    { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } }
+    { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } }
   );
 }

@@ -21,7 +21,13 @@ export async function GET(
     // Record view analytics (only for real client-side visits, not server renders/crawlers)
     db.recordAnalytics(payload.business.id, "views");
 
-    return NextResponse.json(payload);
+    return NextResponse.json(payload, {
+      headers: {
+        // Detail/status data may lag up to 2 minutes at the CDN; this
+        // avoids one function run (and analytics write) per visitor.
+        "Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
+      },
+    });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || "Failed to fetch business" }, { status: 500 });
   }

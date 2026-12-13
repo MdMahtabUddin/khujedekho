@@ -21,6 +21,8 @@ const SectionSettingsContext = createContext<SectionSettingsContextType>({
 });
 
 const SETTINGS_CACHE_KEY = "kd_section_settings_cache";
+const SETTINGS_CACHE_AT_KEY = "kd_section_settings_cache_at";
+const SETTINGS_CACHE_TTL_MS = 2 * 60 * 1000;
 
 export function SectionSettingsProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<SectionSettings>(DEFAULT_SECTION_SETTINGS);
@@ -30,6 +32,7 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
     if (typeof window === "undefined") return;
     try {
       window.localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(next));
+      window.localStorage.setItem(SETTINGS_CACHE_AT_KEY, String(Date.now()));
     } catch {
       // ignore quota errors
     }
@@ -77,17 +80,24 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
   }, []);
 
   useEffect(() => {
+    let cacheIsFresh = false;
     if (typeof window !== "undefined") {
       try {
         const cached = window.localStorage.getItem(SETTINGS_CACHE_KEY);
+        const cachedAt = Number(window.localStorage.getItem(SETTINGS_CACHE_AT_KEY) || 0);
         if (cached) {
           setSettings({ ...DEFAULT_SECTION_SETTINGS, ...JSON.parse(cached) });
+          cacheIsFresh = Date.now() - cachedAt < SETTINGS_CACHE_TTL_MS;
         }
       } catch {
         // ignore
       }
     }
-    refreshSettings();
+    if (cacheIsFresh) {
+      setLoading(false);
+    } else {
+      refreshSettings();
+    }
   }, [refreshSettings]);
 
   const isSectionEnabled = useCallback(

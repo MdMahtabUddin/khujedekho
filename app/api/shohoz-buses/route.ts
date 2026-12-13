@@ -2,6 +2,10 @@
 // This is NOT a live feed: data was collected on 2026-11-17 (see
 // SHOHOZ_STATS.lastUpdated from lib/shohozScrapedData.json).
 import { NextResponse } from "next/server";
+
+const CDN_HEADERS = {
+  "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+};
 import {
   SHOHOZ_ROUTES,
   SHOHOZ_OPERATORS,
@@ -28,7 +32,7 @@ export async function GET(request: Request) {
         operator,
         totalFound: schedules.length,
         schedules,
-      });
+      }, { headers: CDN_HEADERS });
     }
 
     if (from || to) {
@@ -42,7 +46,7 @@ export async function GET(request: Request) {
         to: to || null,
         totalRoutes: filteredRoutes.length,
         routes: filteredRoutes,
-      });
+      }, { headers: CDN_HEADERS });
     }
 
     // Default: return stats, operators, and route overview
@@ -66,7 +70,7 @@ export async function GET(request: Request) {
         operatorsCount: r.operators.length,
         operators: r.operators,
       })),
-    });
+    }, { headers: CDN_HEADERS });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message || "Failed to retrieve collected Shohoz bus list" },

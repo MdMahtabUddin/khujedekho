@@ -7,7 +7,7 @@ import { User } from "@/lib/types";
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  refreshUser: () => Promise<void>;
+  refreshUser: (force?: boolean) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -22,8 +22,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const refreshUser = async () => {
+  const refreshUser = async (force = false) => {
     try {
+      const hasAuthHint =
+        typeof document !== "undefined" &&
+        document.cookie.split(";").some((part) => part.trim() === "kd_auth_hint=1");
+      if (!force && !hasAuthHint) {
+        setUser(null);
+        return;
+      }
       const res = await fetch("/api/auth/me");
       if (res.ok) {
         const data = await res.json();
@@ -45,6 +52,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = async () => {
     try {
       await fetch("/api/auth/logout", { method: "POST" });
+      document.cookie = "kd_auth_hint=; Max-Age=0; Path=/; SameSite=Lax";
       setUser(null);
     } catch (err) {
       console.error("Logout failed", err);

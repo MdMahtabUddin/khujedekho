@@ -301,7 +301,7 @@ export default function SentuAdminPage() {
         throw new Error(data.error || "Login failed");
       }
 
-      await refreshUser();
+      await refreshUser(true);
       loadAdminData();
     } catch (err: any) {
       setLoginError(err.message || "লগইন ব্যর্থ হয়েছে। তথ্য যাচাই করুন।");

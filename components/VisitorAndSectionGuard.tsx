@@ -97,6 +97,72 @@ function getOrCreateDeviceId(): { deviceId: string; hasStoredId: boolean } {
   return { deviceId: macStyleId, hasStoredId: false };
 }
 
+type QueuedHit = { path: string; isNewSession: boolean };
+type TelemetryPayload = {
+  deviceId: string;
+  hasStoredId: boolean;
+  hits: QueuedHit[];
+};
+
+const telemetryQueue: QueuedHit[] = [];
+let telemetryIdentity: { deviceId: string; hasStoredId: boolean } | null = null;
+let telemetryTimer: ReturnType<typeof setTimeout> | null = null;
+let telemetryListenersInstalled = false;
+
+function flushTelemetryQueue() {
+  if (telemetryTimer) {
+    clearTimeout(telemetryTimer);
+    telemetryTimer = null;
+  }
+  if (!telemetryIdentity || telemetryQueue.length === 0) return;
+  const payload: TelemetryPayload = {
+    ...telemetryIdentity,
+    hits: telemetryQueue.splice(0, telemetryQueue.length),
+  };
+  const body = JSON.stringify(payload);
+  try {
+    if (navigator.sendBeacon) {
+      const sent = navigator.sendBeacon(
+        "/api/admin/telemetry",
+        new Blob([body], { type: "application/json" })
+      );
+      if (sent) return;
+    }
+  } catch {
+    // fall through to keepalive fetch
+  }
+  fetch("/api/admin/telemetry", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    keepalive: true,
+  }).catch(() => {});
+}
+
+function queueTelemetryHit(
+  identity: { deviceId: string; hasStoredId: boolean },
+  hit: QueuedHit
+) {
+  telemetryIdentity = identity;
+  telemetryQueue.push(hit);
+  if (!telemetryListenersInstalled) {
+    telemetryListenersInstalled = true;
+    window.addEventListener("pagehide", flushTelemetryQueue);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushTelemetryQueue();
+    });
+  }
+  if (telemetryQueue.length >= 10) {
+    flushTelemetryQueue();
+    return;
+  }
+  if (!telemetryTimer) {
+    // Batch SPA pageviews for up to 15 seconds; pagehide/visibility-hidden
+    // flushes immediately so short visits are still recorded.
+    telemetryTimer = setTimeout(flushTelemetryQueue, 15_000);
+  }
+}
+
 function findDisabledSectionForPath(
   path: string,
   isSectionEnabled: (key: keyof SectionSettings) => boolean
@@ -152,16 +218,10 @@ export default function VisitorAndSectionGuard() {
       }
     }
 
-    fetch("/api/admin/telemetry", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        deviceId,
-        hasStoredId,
-        path: pathname,
-        isNewSession,
-      }),
-    }).catch(() => {});
+    queueTelemetryHit(
+      { deviceId, hasStoredId },
+      { path: pathname, isNewSession }
+    );
   }, [pathname]);
 
   // 2. Direct URL visit guard for disabled routes

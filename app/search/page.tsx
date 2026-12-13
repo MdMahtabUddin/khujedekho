@@ -39,6 +39,7 @@ function SearchPageContent() {
   const { userLocation, locationName, detectLocation, detecting } = useUserLocation();
 
   const [q, setQ] = useState("");
+  const [debouncedQ, setDebouncedQ] = useState("");
   const [division, setDivision] = useState("");
   const [category, setCategory] = useState("");
   const [openStatus, setOpenStatus] = useState("");
@@ -95,13 +96,20 @@ function SearchPageContent() {
     loadMetadata();
   }, []);
 
+  // Debounce typing so each keystroke does not invoke the businesses API.
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedQ(q.trim()), 350);
+    return () => clearTimeout(timer);
+  }, [q]);
+
   // Fetch businesses whenever search criteria changes (after initial URL hydration)
   useEffect(() => {
     if (!urlHydrated) return;
+    const controller = new AbortController();
     async function fetchResults() {
       setLoading(true);
       const params = new URLSearchParams();
-      if (q) params.set("q", q);
+      if (debouncedQ) params.set("q", debouncedQ);
       if (division) params.set("division", division);
       if (category) params.set("category", category);
       if (openStatus) params.set("openStatus", openStatus);
@@ -116,21 +124,22 @@ function SearchPageContent() {
       }
 
       try {
-        const res = await fetch(`/api/businesses?${params.toString()}`);
+        const res = await fetch(`/api/businesses?${params.toString()}`, { signal: controller.signal });
         if (res.ok) {
           const data = await res.json();
           setBusinesses(data.businesses || []);
           setVisibleCount(24); // Reset view count on filter/search change
         }
       } catch (err) {
-        console.error(err);
+        if ((err as Error)?.name !== "AbortError") console.error(err);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }
 
     fetchResults();
-  }, [urlHydrated, q, division, category, openStatus, district, area, verifiedOnly, sort, userLocation]);
+    return () => controller.abort();
+  }, [urlHydrated, debouncedQ, division, category, openStatus, district, area, verifiedOnly, sort, userLocation]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -47,7 +47,7 @@ export default function LoginPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Authentication failed");
 
-      await refreshUser();
+      await refreshUser(true);
       if (data.user?.role === "ADMIN") {
         router.push("/sentu");
       } else if (data.user?.role === "OWNER") {
