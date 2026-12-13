@@ -301,16 +301,10 @@ export function Logo({
           {/* ================================================================= */}
           {showTagline && (
             <div
-              className={`flex items-center gap-1.5 pt-1 ${taglineSizes[size]} font-bold tracking-normal leading-none ${
+              className={`flex items-center pt-1 ${taglineSizes[size]} font-bold tracking-normal leading-none ${
                 isDark ? "text-emerald-300/90" : "text-zinc-600 dark:text-zinc-300"
               }`}
             >
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span
-                  style={{ backgroundColor: activeTheme.accent }}
-                  className="relative inline-flex rounded-full h-1.5 w-1.5 transition-colors duration-[1500ms] ease-in-out"
-                />
-              </span>
               <span className="tracking-wide whitespace-nowrap">
                 সঠিক সময়ে সঠিক ঠিকানায়
               </span>

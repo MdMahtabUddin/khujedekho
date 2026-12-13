@@ -199,7 +199,7 @@ export function Navbar() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
         {/* Left: Brand Logo + Inline Weather & Prayer Telemetry Pill */}
         <div className="flex items-center gap-3 min-w-0 shrink-0">
-          <Logo size="md" />
+          <Logo size="md" showTagline={false} />
 
           {/* Inline Weather & Prayer Telemetry Micro-Pill (Desktop XL+) */}
           {isSectionEnabled("weatherPrayerTicker") && (
