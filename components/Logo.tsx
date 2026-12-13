@@ -1,10 +1,9 @@
-// components/Logo.tsx - Official Dynamic & Peaceful Animated KhujeDekho Identity (Sparkles Removed)
+// components/Logo.tsx - Official KhujeDekho Identity (only “dekho” slowly cycles colour)
 // Visual Motif: Precision Location Pin + Search Magnifier + Live 12-Dot Clock Dial ("সঠিক সময়ে সঠিক ঠিকানায়")
 "use client";
 
-import React, { useEffect, useState, useId } from "react";
+import React, { useId } from "react";
 import Link from "next/link";
-import { useCivicTheme, CIVIC_THEMES } from "./CivicThemeContext";
 
 interface LogoProps {
   size?: "sm" | "md" | "lg" | "xl" | "hero";
@@ -13,6 +12,7 @@ interface LogoProps {
   className?: string;
   asLink?: boolean;
   variant?: "default" | "dark" | "light" | "white" | "hero";
+  /** @deprecated Kept for caller compatibility; the logo no longer follows the rotating civic theme. */
   overrideThemeIndex?: number;
 }
 
@@ -26,27 +26,7 @@ export function Logo({
   overrideThemeIndex,
 }: LogoProps) {
   const uid = useId().replace(/:/g, "");
-  const { themeIndex: ctxThemeIndex } = useCivicTheme();
-  const effectiveIndex =
-    typeof overrideThemeIndex === "number"
-      ? overrideThemeIndex % CIVIC_THEMES.length
-      : ctxThemeIndex;
-
-  const [currentThemeIndex, setCurrentThemeIndex] = useState(effectiveIndex);
-  const [prevThemeIndex, setPrevThemeIndex] = useState(effectiveIndex);
-  const [isShifting, setIsShifting] = useState(false);
-
-  useEffect(() => {
-    if (effectiveIndex !== currentThemeIndex) {
-      setPrevThemeIndex(currentThemeIndex);
-      setCurrentThemeIndex(effectiveIndex);
-      setIsShifting(true);
-      const timer = setTimeout(() => setIsShifting(false), 1400);
-      return () => clearTimeout(timer);
-    }
-  }, [effectiveIndex, currentThemeIndex]);
-
-  const activeTheme = CIVIC_THEMES[currentThemeIndex] || CIVIC_THEMES[0];
+  void overrideThemeIndex;
 
   const iconSizes = {
     sm: "h-8 w-7",
@@ -64,12 +44,13 @@ export function Logo({
     hero: "text-3xl sm:text-4xl lg:text-5xl",
   };
 
+  // Tagline stays noticeably smaller than the “khujedekho” wordmark.
   const taglineSizes = {
-    sm: "text-[9px]",
-    md: "text-[10px]",
-    lg: "text-xs",
-    xl: "text-xs sm:text-sm",
-    hero: "text-xs sm:text-sm md:text-base",
+    sm: "text-[7px]",
+    md: "text-[8px]",
+    lg: "text-[9px]",
+    xl: "text-[10px] sm:text-[11px]",
+    hero: "text-[10px] sm:text-xs md:text-sm",
   };
 
   const isDark = variant === "dark" || variant === "white" || variant === "hero";
@@ -84,8 +65,8 @@ export function Logo({
       >
         {/* Peaceful Ambient Living Halo behind pin */}
         <div
-          className="absolute -inset-1.5 rounded-full blur-md opacity-35 transition-colors duration-[1500ms] ease-in-out -z-10"
-          style={{ backgroundColor: activeTheme.accent }}
+          className="absolute -inset-1.5 rounded-full blur-md opacity-35 -z-10"
+          style={{ backgroundColor: "#10b981" }}
         />
 
         <svg
@@ -96,20 +77,17 @@ export function Logo({
           aria-hidden="true"
         >
           <defs>
-            {CIVIC_THEMES.map((t, idx) => (
-              <linearGradient
-                key={t.id}
-                id={`pin-grad-${uid}-${idx}`}
-                x1="16"
-                y1="12"
-                x2="84"
-                y2="100"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop offset="0%" stopColor={t.pinGradFrom} />
-                <stop offset="100%" stopColor={t.pinGradTo} />
-              </linearGradient>
-            ))}
+            <linearGradient
+              id={`pin-grad-${uid}`}
+              x1="16"
+              y1="12"
+              x2="84"
+              y2="100"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#059669" />
+              <stop offset="100%" stopColor="#0d9488" />
+            </linearGradient>
 
             <filter
               id={`lens-shadow-${uid}`}
@@ -129,25 +107,15 @@ export function Logo({
             cy="110"
             rx="18"
             ry="4"
-            fill={activeTheme.pinGradFrom}
-            className="transition-colors duration-[1500ms] ease-in-out opacity-25"
+            fill="#059669"
+            className="opacity-25"
           />
 
-          {/* 2. Dual Cross-fading Location Pin Body */}
-          {CIVIC_THEMES.map((t, idx) => {
-            const isCurrent = idx === currentThemeIndex;
-            const isPrev = idx === prevThemeIndex;
-            if (!isCurrent && !isPrev) return null;
-            return (
-              <path
-                key={t.id}
-                d="M 50 100 C 42 86, 15 64, 15 42 A 35 35 0 1 1 85 42 C 85 64, 58 86, 50 100 Z"
-                fill={`url(#pin-grad-${uid}-${idx})`}
-                className="transition-opacity duration-[1500ms] ease-in-out"
-                style={{ opacity: isCurrent ? 1 : 0 }}
-              />
-            );
-          })}
+          {/* 2. Fixed emerald/teal Location Pin Body */}
+          <path
+            d="M 50 100 C 42 86, 15 64, 15 42 A 35 35 0 1 1 85 42 C 85 64, 58 86, 50 100 Z"
+            fill={`url(#pin-grad-${uid})`}
+          />
 
           {/* Subtle Top Inner Gloss Curve on Pin */}
           <path
@@ -170,8 +138,7 @@ export function Logo({
             cx="73"
             cy="73"
             r="3.2"
-            fill={activeTheme.accent}
-            className="transition-colors duration-[1500ms] ease-in-out"
+            fill="#10b981"
           />
 
           {/* Circular Lens Glass */}
@@ -226,34 +193,22 @@ export function Logo({
             strokeLinecap="round"
           />
 
-          {/* Peaceful Smooth Minute Hand */}
-          <g
-            style={{ transformOrigin: "48px 42px" }}
-            className="animate-[spin_18s_linear_infinite]"
-          >
-            <line
-              x1="48"
-              y1="42"
-              x2="48"
-              y2="26"
-              stroke={activeTheme.accent}
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              className="transition-colors duration-[1500ms] ease-in-out"
-            />
-            <circle
-              cx="48"
-              cy="25.5"
-              r="1.5"
-              fill={activeTheme.accent}
-              className="transition-colors duration-[1500ms] ease-in-out"
-            />
-          </g>
+          {/* Fixed minute hand (no spin; only “dekho” changes colour) */}
+          <line
+            x1="48"
+            y1="42"
+            x2="48"
+            y2="26"
+            stroke="#10b981"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <circle cx="48" cy="25.5" r="1.5" fill="#10b981" />
         </svg>
       </div>
 
       {/* ===================================================================== */}
-      {/* 2. BRAND WORDMARK: "khujedekho" (PEACEFUL COLOR SHIFT, NO SPARKLES)   */}
+      {/* 2. BRAND WORDMARK: "khujedekho" (ONLY “dekho” SLOWLY CYCLES COLOUR)   */}
       {/* ===================================================================== */}
       {!iconOnly && (
         <div className="flex flex-col text-left">
@@ -268,31 +223,10 @@ export function Logo({
               khuje
             </span>
 
-            {/* "dekho" - Peaceful Cross-Dissolving Multi-Color Flow (Sparkles Removed!) */}
-            <span className="relative inline-block ml-0.5 overflow-hidden">
-              <span className="opacity-0 select-none font-black tracking-tight font-sans">
-                dekho
-              </span>
-
-              {CIVIC_THEMES.map((themeItem, idx) => {
-                const isCurrent = idx === currentThemeIndex;
-                const isPrev = idx === prevThemeIndex;
-                if (!isCurrent && !isPrev) return null;
-                return (
-                  <span
-                    key={themeItem.id}
-                    aria-hidden="true"
-                    className={`absolute inset-0 bg-gradient-to-r ${
-                      isDark ? themeItem.darkTextGradient : themeItem.textGradient
-                    } bg-clip-text text-transparent font-black tracking-tight font-sans animate-logo-chroma transition-opacity duration-[1500ms] ease-in-out select-none pointer-events-none ${
-                      isCurrent && isShifting ? "animate-color-sweep" : ""
-                    }`}
-                    style={{ opacity: isCurrent ? 1 : 0 }}
-                  >
-                    dekho
-                  </span>
-                );
-              })}
+            <span
+              className={`${isDark ? "logo-dekho-cycle-dark" : "logo-dekho-cycle"} ml-0.5 font-black tracking-tight font-sans`}
+            >
+              dekho
             </span>
           </div>
 
@@ -301,14 +235,14 @@ export function Logo({
           {/* ================================================================= */}
           {showTagline && (
             <div
-              className={`flex items-center gap-1.5 pt-1 ${taglineSizes[size]} font-bold tracking-normal leading-none ${
+              className={`flex items-center gap-1 pt-0.5 ${taglineSizes[size]} font-bold tracking-normal leading-none ${
                 isDark ? "text-emerald-300/90" : "text-zinc-600 dark:text-zinc-300"
               }`}
             >
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
+              <span className="relative flex h-1 w-1 shrink-0">
                 <span
-                  style={{ backgroundColor: activeTheme.accent }}
-                  className="relative inline-flex rounded-full h-1.5 w-1.5 transition-colors duration-[1500ms] ease-in-out"
+                  style={{ backgroundColor: "#10b981" }}
+                  className="relative inline-flex rounded-full h-1 w-1"
                 />
               </span>
               <span className="tracking-wide whitespace-nowrap">
