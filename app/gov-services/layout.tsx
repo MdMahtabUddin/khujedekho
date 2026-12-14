@@ -1,10 +1,10 @@
-﻿// app/gov-services/layout.tsx - Comprehensive SEO Layout for Government Citizen Services, Jobs, Education, Tax & Market
+// app/gov-services/layout.tsx - Comprehensive SEO Layout for Government Citizen Services, Jobs, Education, Tax & Market
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "সরকারি চাকরির সার্কুলার, বিশ্ববিদ্যালয় ভর্তি, এসএসসি-এইচএসসি, আয়কর ও নাগরিক সেবা",
+  title: "সরকারি চাকরি, বিশ্ববিদ্যালয় ভর্তি ও নাগরিক সেবা",
   description:
-    "সরকারি চাকরির নতুন সার্কুলার ও আবেদনের লাইভ ডেডলাইন ট্র্যাকিং, সকল পাবলিক বিশ্ববিদ্যালয় ভর্তি বিজ্ঞপ্তি (ঢাকা বিশ্ববিদ্যালয়, গুচ্ছ, মেডিকেল), এসএসসি ও এইচএসসি পরীক্ষার রুটিন ও ফলাফল, অনলাইন আয়কর রিটার্ন (e-Return) গাইডলাইন এবং জাতীয় নাগরিক সেবা নির্দেশিকা।",
+    "সরকারি চাকরির সার্কুলার ও ডেডলাইন, বিশ্ববিদ্যালয় ও মেডিকেল ভর্তি, এসএসসি-এইচএসসি রুটিন-ফলাফল, আয়কর রিটার্ন ও নাগরিক সেবা নির্দেশিকা।",
   keywords: [
     "সরকারি চাকরির সার্কুলার ২০২৬",
     "govt job circular bd live countdown",

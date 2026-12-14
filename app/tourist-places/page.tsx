@@ -8,6 +8,7 @@ import Image from "next/image";
 import { useLanguage } from "@/components/LanguageContext";
 import { AnimatedBrandLink } from "@/components/AnimatedBrandLink";
 import { GhureDekhoLogo } from "@/components/GhureDekhoLogo";
+import { TouristCardIcon, TouristCardIconSprite, TouristCardIconName } from "@/components/TouristCardIcons";
 import {
   BANGLADESH_TOURIST_PLACES,
   TOURIST_DIVISIONS,
@@ -53,7 +54,6 @@ import {
   Waves,
   Landmark,
   Leaf,
-  Share2,
   Check,
   LayoutGrid,
   List,
@@ -73,7 +73,6 @@ import {
   CalendarCheck,
   ClipboardList,
   Scale,
-  Plus,
   Printer,
   ArrowUp,
   ArrowDown,
@@ -142,6 +141,18 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   heritage: Landmark,
   tea: Leaf,
   spiritual: Sparkles,
+};
+
+// Sprite names for the same category icons, used inside repeated cards
+// so their path data is not duplicated in the HTML for every place.
+const CATEGORY_ICON_NAMES: Record<string, TouristCardIconName> = {
+  leisure: "palmtree",
+  nature: "mountain",
+  beach: "waves",
+  water: "compass",
+  heritage: "landmark",
+  tea: "leaf",
+  spiritual: "sparkles",
 };
 
 const TRAVEL_MODE_META: Record<
@@ -985,7 +996,7 @@ export default function TouristPlacesPage() {
             : "border-zinc-200 bg-zinc-50 text-zinc-500 hover:text-orange-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400"
         }`}
       >
-        <Heart className={`h-4 w-4 ${isFav ? "fill-current" : ""}`} />
+        <TouristCardIcon name="heart" className={`h-4 w-4 ${isFav ? "fill-current" : ""}`} />
       </button>
     );
   };
@@ -998,9 +1009,9 @@ export default function TouristPlacesPage() {
       className="h-10 w-10 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center justify-center text-zinc-600 hover:text-orange-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 transition-colors shrink-0 cursor-pointer active:scale-95"
     >
       {copiedId === place.id ? (
-        <Check className="h-4 w-4 text-emerald-600" />
+        <TouristCardIcon name="check" className="h-4 w-4 text-emerald-600" />
       ) : (
-        <Share2 className="h-4 w-4" />
+        <TouristCardIcon name="share-2" className="h-4 w-4" />
       )}
     </button>
   );
@@ -1021,7 +1032,7 @@ export default function TouristPlacesPage() {
               : "border-zinc-200 bg-zinc-50 text-zinc-500 hover:text-orange-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400"
         }`}
       >
-        {inPlan ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+        {inPlan ? <TouristCardIcon name="check" className="h-4 w-4" /> : <TouristCardIcon name="plus" className="h-4 w-4" />}
       </button>
     );
   };
@@ -1042,13 +1053,14 @@ export default function TouristPlacesPage() {
               : "border-zinc-200 bg-zinc-50 text-zinc-500 hover:text-orange-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400"
         }`}
       >
-        <Scale className="h-4 w-4" />
+        <TouristCardIcon name="scale" className="h-4 w-4" />
       </button>
     );
   };
 
   return (
     <div className="min-h-screen bg-zinc-50 pb-24 dark:bg-zinc-950 font-sans selection:bg-orange-500 selection:text-white">
+      <TouristCardIconSprite />
       {/* Schema.org Injections */}
       <script
         type="application/ld+json"
@@ -1214,11 +1226,11 @@ export default function TouristPlacesPage() {
 
               <div className="flex items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-600 dark:text-zinc-300 flex-wrap">
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
+                  <TouristCardIcon name="calendar" className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                   <span>সেরা সময়: {spotlightSpot.bestTimeToVisitBn}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Ticket className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
+                  <TouristCardIcon name="ticket" className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                   <span>টিকেট: {spotlightSpot.entryFeeBn}</span>
                 </span>
               </div>
@@ -1559,7 +1571,7 @@ export default function TouristPlacesPage() {
                   : "bg-white border border-zinc-200 text-zinc-700 hover:border-orange-200 hover:text-orange-800 dark:bg-zinc-800/80 dark:border-zinc-700 dark:text-zinc-300"
               }`}
             >
-              <Timer className="h-3.5 w-3.5" />
+              <TouristCardIcon name="timer" className="h-3.5 w-3.5" />
               <span>{possessiveBn(origin.label)} কাছাকাছি</span>
               <span className={nearOrigin ? "text-white/70" : "text-zinc-400"}>
                 {bnNum(nearOriginCount)}
@@ -1716,7 +1728,7 @@ export default function TouristPlacesPage() {
         ) : viewMode === "grid" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {visiblePlaces.map((place) => {
-              const Icon = CATEGORY_ICONS[categoryKeyOf(place)] ?? Sparkles;
+              const iconName = CATEGORY_ICON_NAMES[categoryKeyOf(place)] ?? "sparkles";
               const photo = TOURIST_PLACE_PHOTOS[place.id];
               const duration = chipFor(place);
               return (
@@ -1740,13 +1752,13 @@ export default function TouristPlacesPage() {
                       />
                     ) : (
                       <span className="flex h-full w-full flex-col items-center justify-center gap-2 text-orange-600/70 dark:text-orange-400/70">
-                        <Icon className="h-10 w-10" />
+                        <TouristCardIcon name={iconName} className="h-10 w-10" />
                         <span className="text-[11px] font-black">{place.districtBn} জেলা</span>
                       </span>
                     )}
                     {duration && (
                       <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-zinc-950/70 px-2.5 py-1 text-[10px] font-black text-white backdrop-blur-sm">
-                        <Timer className="h-3 w-3" />
+                        <TouristCardIcon name="timer" className="h-3 w-3" />
                         {duration}
                       </span>
                     )}
@@ -1760,11 +1772,11 @@ export default function TouristPlacesPage() {
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                        <MapPin className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400 shrink-0" />
+                        <TouristCardIcon name="map-pin" className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400 shrink-0" />
                         {place.districtBn}, {place.divisionBn}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-black text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                        <Icon className="h-3 w-3 text-orange-600 dark:text-orange-400" />
+                        <TouristCardIcon name={iconName} className="h-3 w-3 text-orange-600 dark:text-orange-400" />
                         {categoryLabel(place)}
                       </span>
                     </div>
@@ -1792,13 +1804,13 @@ export default function TouristPlacesPage() {
 
                     <dl className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300">
                       <div className="flex items-start gap-2">
-                        <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
+                        <TouristCardIcon name="calendar" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
                         <span className="line-clamp-1">
                           <strong className="font-bold">সেরা সময়:</strong> {place.bestTimeToVisitBn}
                         </span>
                       </div>
                       <div className="flex items-start gap-2">
-                        <Ticket className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
+                        <TouristCardIcon name="ticket" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
                         <span className="line-clamp-1">
                           <strong className="font-bold">প্রবেশ ফি:</strong> {place.entryFeeBn}
                         </span>
@@ -1811,7 +1823,7 @@ export default function TouristPlacesPage() {
                       onClick={() => openDetail(place.id)}
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-orange-600 px-3 py-2.5 text-xs font-black text-white transition-colors hover:bg-orange-700 active:scale-[0.98] cursor-pointer"
                     >
-                      <Compass className="h-3.5 w-3.5" />
+                      <TouristCardIcon name="compass" className="h-3.5 w-3.5" />
                       বিস্তারিত ও রুট
                     </button>
                     <a
@@ -1822,7 +1834,7 @@ export default function TouristPlacesPage() {
                       title="গুগল ম্যাপসে দেখুন"
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-600 transition-colors hover:text-orange-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                     >
-                      <Navigation className="h-4 w-4" />
+                      <TouristCardIcon name="navigation" className="h-4 w-4" />
                     </a>
                     {renderFavoriteButton(place)}
                     {renderShareButton(place)}
@@ -1835,7 +1847,7 @@ export default function TouristPlacesPage() {
         ) : (
           <div className="space-y-3">
             {visiblePlaces.map((place) => {
-              const Icon = CATEGORY_ICONS[categoryKeyOf(place)] ?? Sparkles;
+              const iconName = CATEGORY_ICON_NAMES[categoryKeyOf(place)] ?? "sparkles";
               const photo = TOURIST_PLACE_PHOTOS[place.id];
               return (
                 <article
@@ -1860,11 +1872,11 @@ export default function TouristPlacesPage() {
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
+                        <TouristCardIcon name="map-pin" className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                         {place.districtBn}, {place.divisionBn}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-black text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                        <Icon className="h-3 w-3 text-orange-600 dark:text-orange-400" />
+                        <TouristCardIcon name={iconName} className="h-3 w-3 text-orange-600 dark:text-orange-400" />
                         {categoryLabel(place)}
                       </span>
                       {place.badgeBn && (
@@ -1887,16 +1899,16 @@ export default function TouristPlacesPage() {
                     </p>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
+                        <TouristCardIcon name="calendar" className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                         {place.bestTimeToVisitBn}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Ticket className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
+                        <TouristCardIcon name="ticket" className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                         {place.entryFeeBn}
                       </span>
                       {chipFor(place) && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 font-black text-orange-700 dark:bg-orange-950/50 dark:text-orange-300">
-                          <Timer className="h-3.5 w-3.5" />
+                          <TouristCardIcon name="timer" className="h-3.5 w-3.5" />
                           {chipFor(place)}
                         </span>
                       )}
@@ -1907,7 +1919,7 @@ export default function TouristPlacesPage() {
                       onClick={() => openDetail(place.id)}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2.5 text-xs font-black text-white transition-colors hover:bg-orange-700 active:scale-[0.98] cursor-pointer"
                     >
-                      <Compass className="h-3.5 w-3.5" />
+                      <TouristCardIcon name="compass" className="h-3.5 w-3.5" />
                       বিস্তারিত
                     </button>
                     <a
@@ -1918,7 +1930,7 @@ export default function TouristPlacesPage() {
                       title="গুগল ম্যাপসে দেখুন"
                       className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-600 transition-colors hover:text-orange-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                     >
-                      <Navigation className="h-4 w-4" />
+                      <TouristCardIcon name="navigation" className="h-4 w-4" />
                     </a>
                     {renderFavoriteButton(place)}
                     {renderPlanButton(place)}
@@ -2104,7 +2116,7 @@ export default function TouristPlacesPage() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
+                    <TouristCardIcon name="map-pin" className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                     {detailPlace.districtBn}, {detailPlace.divisionBn}
                   </span>
                   <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-black text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
@@ -2253,7 +2265,7 @@ export default function TouristPlacesPage() {
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-3 text-xs font-black text-white transition-colors hover:bg-orange-700 active:scale-[0.98]"
               >
-                <Navigation className="h-4 w-4" />
+                <TouristCardIcon name="navigation" className="h-4 w-4" />
                 গুগল ম্যাপসে দেখুন
               </a>
               <a
@@ -2288,7 +2300,7 @@ export default function TouristPlacesPage() {
                     : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-orange-200 hover:text-orange-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
                 }`}
               >
-                <Scale className="h-4 w-4" />
+                <TouristCardIcon name="scale" className="h-4 w-4" />
                 {compareIds.includes(detailPlace.id) ? "তুলনায় আছে" : "তুলনায় যোগ করুন"}
               </button>
               {planIds.length > 0 && (
@@ -2355,7 +2367,7 @@ export default function TouristPlacesPage() {
                 disabled={compareIds.length < 2}
                 className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
               >
-                <Scale className="h-4 w-4" />
+                <TouristCardIcon name="scale" className="h-4 w-4" />
                 তুলনা করুন
               </button>
               <button
@@ -2548,7 +2560,7 @@ export default function TouristPlacesPage() {
                     onClick={sharePlan}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2.5 text-xs font-black text-white transition-colors hover:bg-orange-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
                   >
-                    {planLinkCopied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+                    {planLinkCopied ? <Check className="h-4 w-4" /> : <TouristCardIcon name="share-2" className="h-4 w-4" />}
                     {planLinkCopied ? "লিংক কপি হয়েছে" : "পরিকল্পনা শেয়ার করুন"}
                   </button>
                   <button

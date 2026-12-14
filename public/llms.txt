@@ -9,7 +9,7 @@
 - [স্বাস্থ্যবন্ধু • ShasthoBondhu — Health hub](https://khujedekho.xyz/health_info): KhujeDekho's health sub-brand. Government hospital directory for all 64 districts, OPD schedules, 24/7 ambulance, blood banks and diagnostic test fees.
 - [মোহর • Mohor — Gold price](https://khujedekho.xyz/gold): KhujeDekho's gold sub-brand. Today's BAJUS gold and silver price in Bangladesh per bhori, gram and ana for 22, 21 and 18 carat, plus a jewellery cost calculator with VAT and making charges.
 - [সফরনামা • Safarnama — Transit hub](https://khujedekho.xyz/transit): KhujeDekho's travel/transit sub-brand. Dhaka metro rail, bus routes, intercity trains, Sadarghat launches and flights — schedules and fares in one hub.
-- [ঘুরে দেখো • GhureDekho — Tourist places](https://khujedekho.xyz/tourist-places): KhujeDekho's tourism sub-brand. 100 tourist places across all 64 districts of Bangladesh with visiting hours, ticket fees and travel guidance.
+- [ঘুরে দেখো • GhureDekho — Tourist places](https://khujedekho.xyz/tourist-places): KhujeDekho's tourism sub-brand. 142 tourist places across all 64 districts of Bangladesh with verified photos, visiting hours, ticket fees, an origin-location selector (distance/time from your district or GPS), a map view, trip planner and travel guidance.
 
 ## Key pages
 
@@ -32,7 +32,7 @@
 - [Government jobs](https://khujedekho.xyz/gov-services-jobs): Government job circulars, BCS and bank recruitment.
 - [Education](https://khujedekho.xyz/gov-services-education): SSC/HSC routines, university admission information and education services in Bangladesh (standalone page, outside Kagojpotro).
 - [Share market](https://khujedekho.xyz/gov-services-share_market): Dhaka Stock Exchange (DSE) share market information (standalone page, outside Kagojpotro).
-- [Tourist places — GhureDekho](https://khujedekho.xyz/tourist-places): 100 tourist places across all 64 districts of Bangladesh — visiting hours, ticket fees and travel guides.
+- [Tourist places — GhureDekho](https://khujedekho.xyz/tourist-places): 142 tourist places across all 64 districts of Bangladesh — verified photos, visiting hours, ticket fees, distance/time from your own location, map view and travel guides.
 - [Bazaar prices](https://khujedekho.xyz/bajaar): Daily kitchen market (bazaar) prices in Bangladesh.
 - [Weather and AQI](https://khujedekho.xyz/weather-aqi): Weather forecast and air quality index for Bangladesh cities.
 - [Prayer times](https://khujedekho.xyz/prayer-times): Daily prayer (namaz) times for Bangladesh.

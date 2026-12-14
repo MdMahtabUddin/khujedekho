@@ -8,10 +8,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Always enforce official production domain for Search Engine indexation
   const baseUrl = "https://khujedekho.xyz";
   const now = new Date();
-  // Fixed content-update date for static pages so <lastmod> stays truthful:
+  // Fixed content-update dates for static pages so <lastmod> stays truthful:
   // live-data pages keep "now", rarely-changing pages must not claim a fresh
-  // modification on every sitemap regeneration.
-  const contentUpdated = new Date("2026-12-09T00:00:00+06:00");
+  // modification on every sitemap regeneration. Dates below are the last
+  // real content change for each section (from the repo history), not the
+  // sitemap generation time. Business pages already use per-record
+  // updatedAt values further down.
+  const contentUpdated = new Date("2026-12-11T00:00:00+06:00");
+  const bloodUpdated = new Date("2026-12-09T00:00:00+06:00");
+  const touristUpdated = new Date("2026-12-12T00:00:00+06:00");
+  const postCodesUpdated = new Date("2026-12-13T00:00:00+06:00");
 
   // Core high-traffic transit and live utility pages
   const coreHubUrls: MetadataRoute.Sitemap = [
@@ -95,7 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blood`,
-      lastModified: contentUpdated,
+      lastModified: bloodUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -113,14 +119,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/market-holidays`,
-      lastModified: now,
-      changeFrequency: "daily",
+      lastModified: contentUpdated,
+      changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/holidays`,
-      lastModified: now,
-      changeFrequency: "daily",
+      lastModified: contentUpdated,
+      changeFrequency: "monthly",
       priority: 0.96,
     },
     {
@@ -143,8 +149,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/tourist-places`,
-      lastModified: now,
-      changeFrequency: "daily",
+      lastModified: touristUpdated,
+      changeFrequency: "weekly",
       priority: 0.95,
     },
     {
@@ -155,16 +161,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/gov_services`,
-      lastModified: now,
-      changeFrequency: "daily",
+      lastModified: contentUpdated,
+      changeFrequency: "weekly",
       priority: 0.95,
     },
+    // Jobs/education/share-market change daily; the Kagojpotro guide
+    // modules are static content, so they carry their real update date.
+    ...["jobs", "education", "share_market"].map((tab) => ({
+      url: `${baseUrl}/gov-services-${tab}`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    })),
     ...[
-      "jobs",
-      "education",
       "prizebond",
       "smart_tools",
-      "share_market",
       "tax_bills",
       "nid",
       "passport",
@@ -175,8 +186,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "bmet",
     ].map((tab) => ({
       url: `${baseUrl}/gov-services-${tab}`,
-      lastModified: now,
-      changeFrequency: "daily" as const,
+      lastModified: contentUpdated,
+      changeFrequency: "weekly" as const,
       priority: 0.95,
     })),
     {
@@ -187,8 +198,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/tolls`,
-      lastModified: now,
-      changeFrequency: "daily",
+      lastModified: contentUpdated,
+      changeFrequency: "monthly",
       priority: 0.95,
     },
     {
@@ -199,8 +210,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/fuel-cng`,
-      lastModified: now,
-      changeFrequency: "daily",
+      lastModified: contentUpdated,
+      changeFrequency: "weekly",
       priority: 0.95,
     },
     {
@@ -217,7 +228,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/post-codes`,
-      lastModified: contentUpdated,
+      lastModified: postCodesUpdated,
       changeFrequency: "monthly",
       priority: 0.92,
     },

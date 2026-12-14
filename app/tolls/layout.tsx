@@ -1,10 +1,10 @@
-﻿// app/tolls/layout.tsx - Comprehensive SEO Layout for Padma Bridge, Expressway & National Toll Plazas
+// app/tolls/layout.tsx - Comprehensive SEO Layout for Padma Bridge, Expressway & National Toll Plazas
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "পদ্মা সেতু, এক্সপ্রেসওয়ে ও টানেল টোল তালিকা ২০২৬",
   description:
-    "পদ্মা সেতু (মাওয়া ও জাজিরা প্লাজা), ঢাকা এলিভেটেড এক্সপ্রেসওয়ে র​্যাম্প, বঙ্গবন্ধু টানেল, যমুনা সেতু ও মেঘনা সেতুর লাইভ টোল কিউ, গাড়ির ক্যাটাগরিভিত্তিক অফিশিয়াল টোল ভাড়ার চার্ট এবং ফাস্ট্যাগ (FASTag/ETC) লেন নির্দেশিকা।",
+    "পদ্মা সেতু, ঢাকা এলিভেটেড এক্সপ্রেসওয়ে, বঙ্গবন্ধু টানেল, যমুনা ও মেঘনা সেতুর গাড়িভিত্তিক অফিশিয়াল টোল ভাড়ার চার্ট।",
   keywords: [
     "পদ্মা সেতু টোল চার্ট ২০২৬",
     "Padma Bridge toll rate chart",

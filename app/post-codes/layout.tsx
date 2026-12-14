@@ -1,10 +1,10 @@
-﻿// app/post-codes/layout.tsx - SEO Layout for Bangladesh Postal Codes Directory
+// app/post-codes/layout.tsx - SEO Layout for Bangladesh Postal Codes Directory
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "বাংলাদেশ সকল জেলা ও থানার পোস্ট কোড ডিরেক্টরি ও ডাক মাশুল",
   description:
-    "ঢাকা, চট্টগ্রাম, রাজশাহী, খুলনা, সিলেট সহ বাংলাদেশের ৬৪ জেলার সকল প্রধান পোস্ট অফিস ও থানার ৪ ডিজিটের পোস্ট কোড (Postal Codes) খুঁজুন। চিঠি, রেজিস্ট্রি ডাক ও জিইপি পার্সেল সরকারি ডাক মাশুল ক্যালকুলেটর।",
+    "বাংলাদেশের ৬৪ জেলার প্রধান পোস্ট অফিস ও থানার ৪ ডিজিটের পোস্ট কোড খুঁজুন, সাথে চিঠি ও পার্সেলের সরকারি ডাক মাশুল।",
   keywords: [
     "পোস্ট কোড বাংলাদেশ",
     "bangladesh postal code list",

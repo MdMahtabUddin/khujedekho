@@ -1,10 +1,10 @@
-﻿// app/transit-flights/layout.tsx - SEO Layout for Bangladesh Flights & HSIA Airport Hub
+// app/transit-flights/layout.tsx - SEO Layout for Bangladesh Flights & HSIA Airport Hub
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "হযরত শাহজালাল বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",
+  title: "শাহজালাল বিমানবন্দর ফ্লাইট শিডিউল — অ্যারাইভাল ও ডিপার্চার",
   description:
-    "ঢাকা হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর (DAC), চট্টগ্রাম শাহ আমানত ও সিলেট ওসমানী বিমানবন্দরের শিডিউলভিত্তিক আন্তর্জাতিক ও অভ্যন্তরীণ ফ্লাইট শিডিউল, বিমান বাংলাদেশ, ইউএস-বাংলা ও এয়ার অ্যাস্ট্রা ফ্লাইট তথ্য।",
+    "ঢাকা, চট্টগ্রাম ও সিলেট বিমানবন্দরের শিডিউলভিত্তিক অভ্যন্তরীণ ও আন্তর্জাতিক ফ্লাইটের অ্যারাইভাল-ডিপার্চার তথ্য।",
   keywords: [
     "হযরত শাহজালাল বিমানবন্দর ফ্লাইট শিডিউল",
     "Dhaka airport flight schedule live",

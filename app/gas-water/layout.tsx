@@ -1,10 +1,10 @@
-﻿// app/gas-water/layout.tsx - SEO Layout for Bangladesh Gas & WASA Water Live Portal
+// app/gas-water/layout.tsx - SEO Layout for Bangladesh Gas & WASA Water Live Portal
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "ঢাকা ওয়াসা পানি সরবরাহ ও তিতাস গ্যাস লাইভ পোর্টাল",
   description:
-    "ঢাকা ওয়াসা (DWASA) মোডস জোন ১-১০ পানি সরবরাহ পরিস্থিতি, পানির গাড়ি (Bowser) অনলাইন বুকিং ১৬১৬২, তিতাস গ্যাস লো-প্রেশার এলাকা মনিটর ও অভিযোগ হটলাইন ১৬৪৯৬ এবং বিইআরসি সরকারি এলপিজি সিলিন্ডার মূল্য তালিকা।",
+    "ঢাকা ওয়াসার পানি সরবরাহ পরিস্থিতি, পানির গাড়ি বুকিং ১৬১৬২, তিতাস গ্যাস অভিযোগ হটলাইন ১৬৪৯৬ ও এলপিজি সিলিন্ডার মূল্য।",
   keywords: [
     "ঢাকা ওয়াসা পানি সরবরাহ",
     "Dhaka WASA water supply MODS zone",

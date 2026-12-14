@@ -1,8 +1,8 @@
-﻿// app/fuel-cng/layout.tsx - SEO Layout for Bangladesh Fuel Prices, CNG Rationing & Petrol Pumps Directory
+// app/fuel-cng/layout.tsx - SEO Layout for Bangladesh Fuel Prices, CNG Rationing & Petrol Pumps Directory
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "জ্বালানি তেলের দাম, সিএনজি রেশনিং সময় ও পেট্রোল পাম্প ডিরেক্টরি বাংলাদেশ",
+  title: "জ্বালানি তেলের দাম ও সিএনজি রেশনিং সময় বাংলাদেশ",
   description:
     "আজকের বাংলাদেশ পেট্রোলিয়াম করপোরেশন (BPC) অফিশিয়াল জ্বালানি তেলের দাম (অকটেন, পেট্রোল, ডিজেল, সিএনজি, এলপিজি সিলিন্ডার)। লাইভ সিএনজি পাম্প খোলার সময়সূচি ও সন্ধ্যাকালীন রেশনিং ট্র্যাকার।",
   keywords: [
