@@ -12,6 +12,14 @@ import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { parseMultiScriptQuery } from "@/lib/searchHelper";
 import { CivicStoryCartoonHeroAnimation } from "./CivicStoryCartoonHeroAnimation";
 import {
+  getSpecialDayForDate,
+  getSpecialDayFormattedToday,
+  getUpcomingSpecialDayBanner,
+  type SpecialDayTheme,
+} from "@/lib/specialDaysHelper";
+import { SpecialDayArtwork } from "./SpecialDayArtwork";
+import { CalendarDays } from "lucide-react";
+import {
   Search,
   Mic,
   MicOff,
@@ -57,6 +65,27 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
   const [highlightIndex, setHighlightIndex] = useState(0);
   // 2-phase badge cycling: phase 0 = "১০ জায়গায় খোঁজাখুঁজির দিন শেষ!", phase 1 = "বাংলাদেশের নাগরিক তথ্য সুপার-অ্যাপ খুঁজে দেখো-তে"
   const [badgeSlide, setBadgeSlide] = useState<0 | 1>(0);
+
+  // Automatic Asia/Dhaka Special Day Theme (14 Dec, 16 Dec, 21 Feb, 26 Mar, Boishakh, Eid, etc.)
+  const [specialDay, setSpecialDay] = useState<SpecialDayTheme | null>(null);
+  const [specialDayDateText, setSpecialDayDateText] = useState<string>("");
+  const [upcomingSpecialDay, setUpcomingSpecialDay] = useState<ReturnType<typeof getUpcomingSpecialDayBanner>>(null);
+
+  useEffect(() => {
+    const syncSpecialDay = () => {
+      let overrideKey: string | null = null;
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        overrideKey = params.get("specialDay");
+      }
+      setSpecialDay(getSpecialDayForDate(overrideKey));
+      setSpecialDayDateText(getSpecialDayFormattedToday(overrideKey));
+      setUpcomingSpecialDay(getUpcomingSpecialDayBanner());
+    };
+    syncSpecialDay();
+    const dayTimer = setInterval(syncSpecialDay, 60 * 1000);
+    return () => clearInterval(dayTimer);
+  }, []);
 
   useEffect(() => {
     const t = setInterval(() => setBadgeSlide((p) => (p === 0 ? 1 : 0)), 5000);
@@ -379,7 +408,11 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
       role="region"
       itemScope
       itemType="https://schema.org/WebSite"
-      className="relative overflow-hidden bg-[#f7faf8] dark:bg-zinc-950 text-zinc-900 dark:text-white px-4 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:px-8 border-b border-zinc-200/70 dark:border-zinc-800/70"
+      className={`relative overflow-hidden text-zinc-900 dark:text-white px-4 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:px-8 transition-colors duration-500 ${
+        specialDay
+          ? specialDay.heroSectionClass
+          : "bg-[#f7faf8] dark:bg-zinc-950 border-b border-zinc-200/70 dark:border-zinc-800/70"
+      }`}
     >
       {/* Structured Data JSON-LD */}
       <script
@@ -387,23 +420,79 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroSchema) }}
       />
 
-      {/* Soft brand wash — single calm tint, no glow effects */}
+      {/* Soft brand wash — adapts calmly to Special Day theme in light & dark mode */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-40 right-[-10%] h-96 w-96 rounded-full bg-emerald-100/60 dark:bg-emerald-500/10 blur-3xl" />
-        <div className="absolute -bottom-48 left-[-6%] h-80 w-80 rounded-full bg-teal-50 dark:bg-teal-500/5 blur-3xl" />
+        <div
+          className={`absolute -top-40 right-[-10%] h-96 w-96 rounded-full blur-3xl ${
+            specialDay ? specialDay.washTopRightClass : "bg-emerald-100/60 dark:bg-emerald-500/10"
+          }`}
+        />
+        <div
+          className={`absolute -bottom-48 left-[-6%] h-80 w-80 rounded-full blur-3xl ${
+            specialDay ? specialDay.washBottomLeftClass : "bg-teal-50 dark:bg-teal-500/5"
+          }`}
+        />
+        {specialDay && (
+          <div className="hidden lg:block absolute right-8 top-6 opacity-45 dark:opacity-30">
+            <SpecialDayArtwork artwork={specialDay.artwork} className="h-52 w-52" variant="watermark" />
+          </div>
+        )}
       </div>
 
       <div className="relative mx-auto max-w-7xl z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center text-left">
           {/* Left: headline, search modes, search bar, trending */}
           <div className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span>
-                {lang === "bn"
-                  ? "বাংলাদেশের ৬৪ জেলার লাইভ নাগরিক সুপার-অ্যাপ"
-                  : "Bangladesh's 64-District Live Civic Super-App"}
-              </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {specialDay ? (
+                <>
+                  <div
+                    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-bold shadow-sm ${specialDay.eyebrowClass}`}
+                  >
+                    <span className={`h-2 w-2 rounded-full ${specialDay.eyebrowDotClass}`} />
+                    <span>{lang === "en" ? specialDay.eyebrowEn : specialDay.eyebrowBn}</span>
+                  </div>
+                  <Link
+                    href="/holidays"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 transition-colors shadow-2xs"
+                  >
+                    <CalendarDays className="h-3.5 w-3.5 opacity-75" />
+                    <span>
+                      {specialDay.isPublicHoliday
+                        ? lang === "en"
+                          ? "Public Holiday Today"
+                          : "আজ সরকারি ছুটি"
+                        : lang === "en"
+                        ? "National Observance"
+                        : "রাষ্ট্রীয় স্মরণ দিবস"}
+                    </span>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold shadow-sm">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    <span>
+                      {lang === "bn"
+                        ? "বাংলাদেশের ৬৪ জেলার লাইভ নাগরিক সুপার-অ্যাপ"
+                        : "Bangladesh's 64-District Live Civic Super-App"}
+                    </span>
+                  </div>
+                  {upcomingSpecialDay && (
+                    <Link
+                      href="/holidays"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-100/80 transition-colors"
+                    >
+                      <CalendarDays className="h-3.5 w-3.5" />
+                      <span>
+                        {lang === "en"
+                          ? `${upcomingSpecialDay.nameEn} in ${upcomingSpecialDay.daysLeft}d`
+                          : `${upcomingSpecialDay.dateLabelBn}: ${upcomingSpecialDay.nameBn} (${toBnDigit(upcomingSpecialDay.daysLeft)} দিন বাকি)`}
+                      </span>
+                    </Link>
+                  )}
+                </>
+              )}
             </div>
 
             <div className="space-y-3.5">
@@ -412,7 +501,21 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.15]"
               >
                 <span className="sr-only">KhujeDekho (খুঁজে দেখো) — </span>
-                {lang === "bn" ? (
+                {specialDay ? (
+                  lang === "bn" ? (
+                    <>
+                      <span>{specialDay.headlineTopBn}</span>
+                      <br />
+                      <span className={specialDay.headlineAccentClass}>{specialDay.headlineAccentBn}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>{specialDay.headlineTopEn}</span>
+                      <br />
+                      <span className={specialDay.headlineAccentClass}>{specialDay.headlineAccentEn}</span>
+                    </>
+                  )
+                ) : lang === "bn" ? (
                   <>
                     <span>সব নাগরিক তথ্য ও সেবা</span>
                     <br />
@@ -428,7 +531,11 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               </h1>
 
               <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl font-normal leading-relaxed">
-                {lang === "bn"
+                {specialDay
+                  ? lang === "bn"
+                    ? specialDay.tributeBn
+                    : specialDay.tributeEn
+                  : lang === "bn"
                   ? "KhujeDekho (খুঁজে দেখো): মেট্রোরেল ও বাস রুট, জরুরি হাসপাতাল ও হেল্পলাইন, মার্কেট ছুটির তালিকা, কাঁচাবাজার, স্বর্ণ-ফরেক্স এবং সরকারি চাকরির রিয়েল-টাইম তথ্য।"
                   : "KhujeDekho: Live Metro & bus routes, 24/7 hospitals & civic helplines, market schedules, daily bajaar, gold/forex & government services."}
               </p>
@@ -453,7 +560,9 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
                   }}
                   className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     searchMode === tab.id
-                      ? "bg-emerald-600 text-white shadow-sm"
+                      ? specialDay
+                        ? specialDay.modeActiveClass
+                        : "bg-emerald-600 text-white shadow-sm"
                       : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-300 hover:text-emerald-700 dark:hover:text-emerald-300"
                   }`}
                 >
@@ -467,8 +576,10 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
               <div
                 className={`relative flex items-center rounded-2xl sm:rounded-full bg-white dark:bg-zinc-900 p-1.5 border transition-all duration-200 shadow-[0_8px_30px_rgba(2,44,34,0.07)] ${
                   isSearchFocused
-                    ? "border-emerald-500 ring-4 ring-emerald-500/15"
-                    : "border-zinc-200 dark:border-zinc-800 hover:border-emerald-300"
+                    ? specialDay
+                      ? specialDay.searchRingFocusClass
+                      : "border-emerald-500 ring-4 ring-emerald-500/15"
+                    : "border-zinc-200 dark:border-zinc-800 hover:border-zinc-300"
                 }`}
               >
                 <label htmlFor="hero-search-input" className="sr-only">
@@ -518,7 +629,11 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
 
                 <button
                   type="submit"
-                  className="shrink-0 rounded-xl sm:rounded-full bg-emerald-600 hover:bg-emerald-700 transition-colors px-5 sm:px-7 py-3 text-sm font-bold text-white shadow-sm active:scale-95 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className={`shrink-0 rounded-xl sm:rounded-full transition-colors px-5 sm:px-7 py-3 text-sm font-bold shadow-sm active:scale-95 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                    specialDay
+                      ? specialDay.searchSubmitClass
+                      : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                  }`}
                 >
                   <span>{t.search}</span>
                   <ArrowRight className="h-4 w-4 hidden sm:inline-block" />
@@ -552,12 +667,52 @@ export function AnimatedHero({ stats }: AnimatedHeroProps) {
             </form>
           </div>
 
-          {/* Right: live civic quick hub */}
+          {/* Right: live civic quick hub + Special Day Observance Card */}
           <div className="lg:col-span-5 w-full min-w-0">
             <div className="rounded-[1.75rem] bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 p-5 sm:p-6 shadow-[0_12px_40px_rgba(2,44,34,0.08)] space-y-4">
+              {specialDay && (
+                <div className={`rounded-2xl border p-3.5 space-y-2 ${specialDay.bentoBannerClass}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-900 dark:bg-black/50 border border-black/10 dark:border-white/15 p-1.5">
+                        <SpecialDayArtwork artwork={specialDay.artwork} className="h-8 w-8" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white truncate">
+                          {lang === "en" ? specialDay.nameEn : specialDay.nameBn}
+                        </div>
+                        <div className="text-[11px] text-zinc-600 dark:text-zinc-300 truncate">
+                          {specialDayDateText || (lang === "en" ? specialDay.dateLabelEn : specialDay.dateLabelBn)}
+                        </div>
+                      </div>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${specialDay.bentoBadgeClass}`}
+                    >
+                      {specialDay.isPublicHoliday
+                        ? lang === "en"
+                          ? "Holiday"
+                          : "সরকারি ছুটি"
+                        : lang === "en"
+                        ? "Special Day"
+                        : "বিশেষ দিবস"}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-zinc-700 dark:text-zinc-300 leading-relaxed border-t border-black/10 dark:border-white/10 pt-2 flex items-center justify-between gap-2">
+                    <span className="truncate">{lang === "en" ? specialDay.civicStatusEn : specialDay.civicStatusBn}</span>
+                    <Link
+                      href="/holidays"
+                      className="shrink-0 text-[11px] font-bold text-zinc-900 dark:text-white hover:underline whitespace-nowrap"
+                    >
+                      {lang === "en" ? "Details →" : "বিস্তারিত →"}
+                    </Link>
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3.5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <span className={`h-2 w-2 rounded-full ${specialDay ? specialDay.eyebrowDotClass : "bg-emerald-500"}`} />
                   <span className="text-sm font-bold text-zinc-900 dark:text-white tracking-wide">
                     {lang === "en" ? "Live Civic Quick Hub" : "লাইভ নাগরিক কুইক হাব"}
                   </span>

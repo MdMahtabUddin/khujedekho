@@ -33,7 +33,7 @@ const SEARCH_CRAWLER_UA_RE =
   /(Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Mediapartners-Google|Bingbot|AdIdxBot|Slurp|DuckDuckBot|Applebot|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|IndexNow)/i;
 
 const UI_FILTER_QUERY_RE =
-  /(?:^|[?&])(q|category|division|district|area|openNow|openStatus|verified|sort|tab|tool|service|tier)=/i;
+  /(?:^|[?&])(q|category|division|district|area|openNow|openStatus|verified|sort|tab|tool|service|tier|specialDay)=/i;
 
 function nextWithSeoHeaders(req: NextRequest): NextResponse {
   const res = NextResponse.next();
