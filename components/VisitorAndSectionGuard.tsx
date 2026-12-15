@@ -11,6 +11,7 @@ import { showMaintenanceWarning } from "@/components/MaintenanceWarningModal";
 const ROUTE_TO_SECTION: {
   prefix: string;
   key: keyof SectionSettings;
+  extraKey?: keyof SectionSettings;
   apiKey?: keyof SectionSettings;
   titleBn: string;
 }[] = [
@@ -19,11 +20,11 @@ const ROUTE_TO_SECTION: {
   { prefix: "/tcb-trucks", key: "menuBajaar", apiKey: "apiBajaar", titleBn: "টিসিবি ট্রাক সেল" },
   { prefix: "/gold", key: "menuGold", apiKey: "apiForexGold", titleBn: "স্বর্ণ ও রূপার বাজারদর" },
   { prefix: "/forex", key: "menuForex", apiKey: "apiForexGold", titleBn: "ফরেক্স ও রেমিট্যান্স" },
-  { prefix: "/transit-metro", key: "tabTransit", apiKey: "apiShohozBuses", titleBn: "মেট্রোরেল লাইভ ট্র্যাকিং" },
-  { prefix: "/transit-buses", key: "tabTransit", apiKey: "apiShohozBuses", titleBn: "ঢাকা বাস রুট ডিরেক্টরি" },
-  { prefix: "/transit-trains", key: "tabTransit", titleBn: "আন্তঃনগর ট্রেন শিডিউল" },
-  { prefix: "/transit-launches", key: "tabTransit", titleBn: "সদরঘাট লঞ্চ শিডিউল" },
-  { prefix: "/transit-flights", key: "tabTransit", titleBn: "ফ্লাইট ও বিমানবন্দর" },
+  { prefix: "/transit-metro", key: "tabTransit", extraKey: "transitTabMetro", apiKey: "apiShohozBuses", titleBn: "মেট্রোরেল লাইভ ট্র্যাকিং" },
+  { prefix: "/transit-buses", key: "tabTransit", extraKey: "transitTabBus", apiKey: "apiShohozBuses", titleBn: "ঢাকা বাস রুট ডিরেক্টরি" },
+  { prefix: "/transit-trains", key: "tabTransit", extraKey: "transitTabTrain", titleBn: "আন্তঃনগর ট্রেন শিডিউল" },
+  { prefix: "/transit-launches", key: "tabTransit", extraKey: "transitTabLaunch", titleBn: "সদরঘাট লঞ্চ শিডিউল" },
+  { prefix: "/transit-flights", key: "tabTransit", extraKey: "transitTabPlane", titleBn: "ফ্লাইট ও বিমানবন্দর" },
   { prefix: "/live-tracking", key: "menuLiveTracking", titleBn: "ঢাকা লাইভ ট্র্যাকিং" },
   { prefix: "/add-business", key: "menuAddBusiness", titleBn: "প্রতিষ্ঠান যুক্ত করুন" },
   { prefix: "/fuel-cng", key: "menuCivicHub", titleBn: "জ্বালানি, সিএনজি ও এলপিজি" },
@@ -182,7 +183,9 @@ function findDisabledSectionForPath(
   }
   for (const rule of ROUTE_TO_SECTION) {
     if (clean === rule.prefix || clean.startsWith(rule.prefix + "/")) {
-      const sectionOff = !isSectionEnabled(rule.key);
+      const sectionOff =
+        !isSectionEnabled(rule.key) ||
+        (rule.extraKey ? !isSectionEnabled(rule.extraKey) : false);
       const apiOff = rule.apiKey ? !isSectionEnabled(rule.apiKey) : false;
       if (sectionOff || apiOff) {
         return { ...rule, isApiUpgrade: apiOff && !sectionOff };

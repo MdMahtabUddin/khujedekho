@@ -25,6 +25,7 @@ import { useSectionSettings } from "@/components/SectionSettingsContext";
 import { SectionSettings } from "@/lib/sectionSettingsTypes";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
+import { SectionUpgradeNotice } from "@/components/SectionUpgradeNotice";
 import { BANGLADESH_INTERCITY_TRAINS } from "@/lib/trainLiveTracking";
 import { BANGLADESH_LAUNCH_DATABASE } from "@/lib/launchLiveTracking";
 
@@ -37,25 +38,23 @@ export function TransitFourTabsHub() {
     id: TransitTab;
     settingKey: keyof SectionSettings;
     labelBn: string;
+    labelEn: string;
     subBn: string;
     icon: typeof Train;
     activeCls: string;
     iconCls: string;
   }[] = [
-    { id: "metro", settingKey: "transitTabMetro", labelBn: "মেট্রোরেল", subBn: "MRT Line-6", icon: Train, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
-    { id: "bus", settingKey: "transitTabBus", labelBn: "বাস রুট", subBn: "ঢাকা লোকাল", icon: Bus, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
-    { id: "train", settingKey: "transitTabTrain", labelBn: "আন্তঃনগর ট্রেন", subBn: "বাংলাদেশ রেলওয়ে", icon: Train, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
-    { id: "launch", settingKey: "transitTabLaunch", labelBn: "লঞ্চ শিডিউল", subBn: "সদরঘাট টার্মিনাল", icon: Ship, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
-    { id: "plane", settingKey: "transitTabPlane", labelBn: "ফ্লাইট / প্লেন", subBn: "বিমানবন্দর ও FIDS", icon: Plane, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+    { id: "metro", settingKey: "transitTabMetro", labelBn: "মেট্রোরেল", labelEn: "Metro Rail", subBn: "MRT Line-6", icon: Train, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+    { id: "bus", settingKey: "transitTabBus", labelBn: "বাস রুট", labelEn: "Bus Routes", subBn: "ঢাকা লোকাল", icon: Bus, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+    { id: "train", settingKey: "transitTabTrain", labelBn: "আন্তঃনগর ট্রেন", labelEn: "Intercity Trains", subBn: "বাংলাদেশ রেলওয়ে", icon: Train, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+    { id: "launch", settingKey: "transitTabLaunch", labelBn: "লঞ্চ শিডিউল", labelEn: "Launch Schedule", subBn: "সদরঘাট টার্মিনাল", icon: Ship, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
+    { id: "plane", settingKey: "transitTabPlane", labelBn: "ফ্লাইট / প্লেন", labelEn: "Flights", subBn: "বিমানবন্দর ও FIDS", icon: Plane, activeCls: "border-sky-500 bg-sky-50/90 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 shadow-sm", iconCls: "bg-sky-600 text-white" },
   ];
 
-  const enabledTransitTabs = transitTabsList.filter((t) => isSectionEnabled(t.settingKey));
-
-  useEffect(() => {
-    if (enabledTransitTabs.length > 0 && !enabledTransitTabs.some((t) => t.id === activeTab)) {
-      setActiveTab(enabledTransitTabs[0].id);
-    }
-  }, [enabledTransitTabs, activeTab]);
+  // Admin-off sections stay visible with an "আপগ্রেড চলছে" badge;
+  // clicking one shows the upgrade panel instead of hiding the tab.
+  const activeTabInfo = transitTabsList.find((t) => t.id === activeTab);
+  const activeTabDisabled = activeTabInfo ? !isSectionEnabled(activeTabInfo.settingKey) : false;
 
   // Metro & BST live telemetry (auto-refreshes every 15 seconds)
   const [metroStatus, setMetroStatus] = useState<MetroSystemLiveStatus | null>(null);
@@ -281,34 +280,51 @@ export function TransitFourTabsHub() {
             )}
           </div>
 
-          {/* Enabled Modern Transit Mode Tabs */}
+          {/* Modern Transit Mode Tabs — admin-off tabs stay visible with upgrade badge */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            {enabledTransitTabs.map((tab) => {
+            {transitTabsList.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
+              const isDisabled = !isSectionEnabled(tab.settingKey);
               return (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as TransitTab)}
+                  aria-pressed={isActive}
                   className={`flex items-center gap-2.5 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                    isActive
-                      ? tab.activeCls
-                      : "border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800"
+                    isDisabled
+                      ? isActive
+                        ? "border-amber-400 bg-amber-50/90 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 shadow-sm"
+                        : "border-dashed border-amber-300 dark:border-amber-800 bg-zinc-50/70 dark:bg-zinc-800/40 text-zinc-500 dark:text-zinc-400 hover:bg-amber-50/60 dark:hover:bg-amber-950/30"
+                      : isActive
+                        ? tab.activeCls
+                        : "border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800"
                   }`}
                 >
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                      isActive
-                        ? tab.iconCls
-                        : "bg-white dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 border border-zinc-200/70 dark:border-zinc-700"
+                      isDisabled
+                        ? "bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800"
+                        : isActive
+                          ? tab.iconCls
+                          : "bg-white dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 border border-zinc-200/70 dark:border-zinc-700"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs font-extrabold truncate">{tab.labelBn}</span>
-                    <span className="block text-[10px] opacity-75 truncate">{tab.subBn}</span>
+                    <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                      <span className="text-xs font-extrabold">{tab.labelBn}</span>
+                      {isDisabled && (
+                        <span className="shrink-0 rounded-full bg-amber-100 dark:bg-amber-950 border border-amber-300/80 dark:border-amber-800 px-1.5 py-px text-[9px] font-black text-amber-800 dark:text-amber-300">
+                          আপগ্রেড চলছে
+                        </span>
+                      )}
+                    </span>
+                    <span className="block text-[10px] opacity-75 truncate">
+                      {isDisabled ? "শীঘ্রই আবার চালু হবে" : tab.subBn}
+                    </span>
                   </span>
                 </button>
               );
@@ -316,8 +332,20 @@ export function TransitFourTabsHub() {
           </div>
         </div>
 
+        {/* Admin-off section: upgrade-in-progress message instead of content */}
+        {activeTabDisabled && activeTabInfo && (
+          <SectionUpgradeNotice
+            titleBn={activeTabInfo.labelBn}
+            titleEn={activeTabInfo.labelEn}
+            icon={activeTabInfo.icon}
+            links={transitTabsList
+              .filter((t) => t.id !== activeTab && isSectionEnabled(t.settingKey))
+              .map((t) => ({ labelBn: t.labelBn, onClick: () => setActiveTab(t.id) }))}
+          />
+        )}
+
         {/* TAB 1: METRO RAIL */}
-        {activeTab === "metro" && (() => {
+        {!activeTabDisabled && activeTab === "metro" && (() => {
           const fareResult = calculateMetroFare(fromStationId, toStationId);
           return (
           <div className="space-y-5 animate-in fade-in duration-200">
@@ -441,7 +469,7 @@ export function TransitFourTabsHub() {
         })()}
 
         {/* TAB 2: DHAKA LOCAL BUS ROUTE & FARE FINDER */}
-        {activeTab === "bus" && (
+        {!activeTabDisabled && activeTab === "bus" && (
           <div className="space-y-4 animate-in fade-in duration-200">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -466,7 +494,7 @@ export function TransitFourTabsHub() {
         )}
 
         {/* TAB 3: REAL-TIME INTERCITY TRAINS */}
-        {activeTab === "train" && (
+        {!activeTabDisabled && activeTab === "train" && (
           <div className="space-y-6 animate-in fade-in duration-200">
             {/* SECTION A: BANGLADESH RAILWAY REAL-TIME TRAIN DEPARTURES */}
             <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-850/60 p-4 sm:p-6 space-y-4">
@@ -646,7 +674,7 @@ export function TransitFourTabsHub() {
         )}
 
         {/* TAB 4: SADARGHAT LAUNCH TERMINAL REAL-TIME DEPARTURES */}
-        {activeTab === "launch" && (
+        {!activeTabDisabled && activeTab === "launch" && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div className="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-850/60 p-4 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200/80 dark:border-zinc-700/80 pb-3">
@@ -824,7 +852,7 @@ export function TransitFourTabsHub() {
         )}
 
         {/* TAB 5: FLIGHTS & AIRPORTS */}
-        {activeTab === "plane" && (
+        {!activeTabDisabled && activeTab === "plane" && (
           <div className="space-y-4 animate-in fade-in duration-200">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
