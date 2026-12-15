@@ -4,8 +4,18 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { SectionSettings, DEFAULT_SECTION_SETTINGS } from "@/lib/sectionSettingsTypes";
 
+export interface SectionSettingsStorageInfo {
+  mode: "cloud" | "local-file";
+  durable: boolean;
+  cloudConfigured: boolean;
+  degraded: boolean;
+  messageBn: string;
+  lastCloudSyncAt: string | null;
+}
+
 interface SectionSettingsContextType {
   settings: SectionSettings;
+  storage: SectionSettingsStorageInfo | null;
   loading: boolean;
   isSectionEnabled: (key: keyof SectionSettings) => boolean;
   refreshSettings: () => Promise<void>;
@@ -14,6 +24,7 @@ interface SectionSettingsContextType {
 
 const SectionSettingsContext = createContext<SectionSettingsContextType>({
   settings: DEFAULT_SECTION_SETTINGS,
+  storage: null,
   loading: true,
   isSectionEnabled: () => true,
   refreshSettings: async () => {},
@@ -22,10 +33,10 @@ const SectionSettingsContext = createContext<SectionSettingsContextType>({
 
 const SETTINGS_CACHE_KEY = "kd_section_settings_cache";
 const SETTINGS_CACHE_AT_KEY = "kd_section_settings_cache_at";
-const SETTINGS_CACHE_TTL_MS = 2 * 60 * 1000;
 
 export function SectionSettingsProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<SectionSettings>(DEFAULT_SECTION_SETTINGS);
+  const [storage, setStorage] = useState<SectionSettingsStorageInfo | null>(null);
   const [loading, setLoading] = useState(true);
 
   const persistClientCache = (next: SectionSettings) => {
@@ -40,12 +51,13 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
 
   const refreshSettings = useCallback(async () => {
     try {
-      const res = await fetch("/api/admin/section-settings");
+      const res = await fetch("/api/admin/section-settings", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data.success && data.settings) {
           const merged = { ...DEFAULT_SECTION_SETTINGS, ...data.settings };
           setSettings(merged);
+          if (data.storage) setStorage(data.storage);
           persistClientCache(merged);
         }
       }
@@ -68,6 +80,7 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
         if (data.success && data.settings) {
           const merged = { ...DEFAULT_SECTION_SETTINGS, ...data.settings };
           setSettings(merged);
+          if (data.storage) setStorage(data.storage);
           persistClientCache(merged);
           return true;
         }
@@ -80,24 +93,20 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
   }, []);
 
   useEffect(() => {
-    let cacheIsFresh = false;
+    // localStorage is instant-paint only. It must never skip the server:
+    // a stale cache here is exactly how a deactivated section came back
+    // active after refresh / in another browser. Always revalidate.
     if (typeof window !== "undefined") {
       try {
         const cached = window.localStorage.getItem(SETTINGS_CACHE_KEY);
-        const cachedAt = Number(window.localStorage.getItem(SETTINGS_CACHE_AT_KEY) || 0);
         if (cached) {
           setSettings({ ...DEFAULT_SECTION_SETTINGS, ...JSON.parse(cached) });
-          cacheIsFresh = Date.now() - cachedAt < SETTINGS_CACHE_TTL_MS;
         }
       } catch {
         // ignore
       }
     }
-    if (cacheIsFresh) {
-      setLoading(false);
-    } else {
-      refreshSettings();
-    }
+    refreshSettings();
   }, [refreshSettings]);
 
   const isSectionEnabled = useCallback(
@@ -115,6 +124,7 @@ export function SectionSettingsProvider({ children }: { children: React.ReactNod
     <SectionSettingsContext.Provider
       value={{
         settings,
+        storage,
         loading,
         isSectionEnabled,
         refreshSettings,

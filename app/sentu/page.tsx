@@ -91,7 +91,7 @@ type AdminTab =
 export default function SentuAdminPage() {
   const { lang } = useLanguage();
   const { user, refreshUser, logout } = useAuth();
-  const { settings, updateSettings, refreshSettings } = useSectionSettings();
+  const { settings, storage: settingsStorage, updateSettings, refreshSettings } = useSectionSettings();
 
   // Navigation State
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
@@ -1444,6 +1444,13 @@ export default function SentuAdminPage() {
             >
               ✕
             </button>
+          </div>
+        )}
+
+        {/* Section-settings durable storage warning */}
+        {settingsStorage && !settingsStorage.durable && (
+          <div className="mx-4 sm:mx-6 lg:mx-8 mt-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold leading-relaxed">
+            {settingsStorage.messageBn}
           </div>
         )}
 

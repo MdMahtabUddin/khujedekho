@@ -1,21 +1,29 @@
 // app/api/admin/section-settings/route.ts
 import { NextResponse } from "next/server";
-import { getSectionSettings, saveSectionSettings } from "@/lib/sectionSettings";
+import {
+  getSectionSettingsAsync,
+  updateSectionSettingsAsync,
+  getSectionSettingsStorageStatus,
+  sanitizeSectionSettings,
+} from "@/lib/sectionSettings";
 import { getCurrentUser, getSessionFromHeader } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function GET() {
-  const settings = getSectionSettings();
+  // Durable cloud read, never CDN-cached: a deactivated section must stay
+  // deactivated for every visitor, browser and refresh.
+  const settings = await getSectionSettingsAsync();
   return NextResponse.json(
     {
       success: true,
       settings,
+      storage: getSectionSettingsStorageStatus(),
     },
     {
       headers: {
-        "Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
+        "Cache-Control": "no-store, max-age=0",
       },
     }
   );
@@ -48,16 +56,29 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
     }
 
-    const payload = body.settings || body;
-    const updated = saveSectionSettings(payload);
+    const payload = sanitizeSectionSettings(body.settings || body);
+    if (Object.keys(payload).length === 0) {
+      return NextResponse.json({ error: "No valid settings in payload" }, { status: 400 });
+    }
+    // Throws when cloud storage is configured but unreachable, so the admin
+    // never sees a false "saved" that vanishes on refresh.
+    const { settings: updated, storage, persistedDurably } =
+      await updateSectionSettingsAsync(payload);
 
     return NextResponse.json({
       success: true,
-      message: "Section settings updated successfully",
+      message: persistedDurably
+        ? "Section settings saved to durable cloud storage"
+        : "Section settings saved locally only — durable cloud storage is not configured",
       settings: updated,
+      storage,
+      persistedDurably,
     });
-  } catch (err: any) {
+  } catch (err) {
     console.error("Error updating section settings:", err);
-    return NextResponse.json({ error: err.message || "Failed to update settings" }, { status: 500 });
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Failed to update settings" },
+      { status: 500 }
+    );
   }
 }

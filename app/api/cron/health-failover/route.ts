@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSectionSettings, saveSectionSettings } from "@/lib/sectionSettings";
+import { getSectionSettingsAsync, updateSectionSettingsAsync } from "@/lib/sectionSettings";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -51,7 +51,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const settings = getSectionSettings();
+  const settings = await getSectionSettingsAsync();
   const primaryUrl = settings.cloudPrimaryUrl || "https://khujedekho.xyz";
   const secondaryUrl = settings.cloudSecondaryUrl || "https://khujedekho.vercel.app";
 
@@ -78,7 +78,7 @@ export async function GET(req: Request) {
   }
 
   const checkedAt = new Date().toISOString();
-  saveSectionSettings({
+  await updateSectionSettingsAsync({
     cloudFailoverActive: nextFailoverActive,
     cloudLastHealthStatus: nextStatus,
     cloudLastCheckedAt: checkedAt,
