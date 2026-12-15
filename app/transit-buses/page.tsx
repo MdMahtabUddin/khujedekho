@@ -16,6 +16,18 @@
 
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+
+// Full Shohoz/BDTickets trip explorer — lazy chunk (collected datasets
+// are large), loaded only when the intercity tab opens.
+const BusTripExplorer = dynamic(() => import("@/components/BusTripExplorer"), {
+  ssr: false,
+  loading: () => (
+    <div className="rounded-[2rem] bg-white p-6 text-sm font-semibold text-zinc-500 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-zinc-800">
+      বাসের তালিকা লোড হচ্ছে…
+    </div>
+  ),
+});
 import { useLanguage } from "@/components/LanguageContext";
 import { TOP_TOURIST_TRAVEL_PLACES } from "@/lib/travelDestinationsBusData";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
@@ -99,9 +111,9 @@ const FAQ = [
   },
   {
     qBn: "আন্তঃজেলা বাসের টিকিট অনলাইনে কোথায় পাবো?",
-    aBn: "Shohoz (shohoz.com, হটলাইন ১৬৩৭৪) ও BDTickets (bdtickets.com, হটলাইন ১৬৪৬০) প্ল্যাটফর্মে ঢাকা থেকে বেশিরভাগ জেলার বাসের টিকিট অনলাইনে পাওয়া যায়। এই পেজের জেলা কার্ডে ‘বাসের বিবরণ ও টিকিট’ খুললে Shohoz থেকে সংগৃহীত ট্রিপ, নমুনা ছাড়ার সময়, ভাড়ার পরিসর ও বোর্ডিং পয়েন্ট এবং দুই প্ল্যাটফর্মের বুকিং লিংক পাবেন। সংগৃহীত তথ্য ১৭ নভেম্বর ২০২৬-এর — নির্দিষ্ট তারিখের সময়, ভাড়া ও আসন বুকিং পেজেই চূড়ান্ত।",
+    aBn: "Shohoz (shohoz.com, হটলাইন ১৬৩৭৪) ও BDTickets (bdtickets.com, হটলাইন ১৬৪৬০) প্ল্যাটফর্মে ঢাকা থেকে বেশিরভাগ জেলার বাসের টিকিট অনলাইনে পাওয়া যায়। এই পেজের ‘সব বাস একসাথে খুঁজুন’ অংশে রুট বেছে Shohoz-এর সংগৃহীত সব ট্রিপের বিবরণ (অপারেটর, ছাড়ার সময়, ভাড়া, কোচ, বোর্ডিং পয়েন্ট) আর BDTickets-এর অপারেটর তালিকা এই পেজেই দেখতে পাবেন, বুকিং বোতামসহ। সংগৃহীত তথ্য ১৭ নভেম্বর ২০২৬-এর — নির্দিষ্ট তারিখের সময়, ভাড়া ও আসন বুকিং পেজেই চূড়ান্ত।",
     qEn: "Where can I buy intercity bus tickets online?",
-    aEn: "Shohoz (shohoz.com, hotline 16374) and BDTickets (bdtickets.com, hotline 16460) sell online tickets from Dhaka to most districts. Open 'Bus details & tickets' on a district card here for Shohoz-collected trips, sample departure times, fare range and boarding points, plus booking links to both platforms. Collected data is from 17 November 2026 — times, fares and seats for a travel date are final only on the booking page.",
+    aEn: "Shohoz (shohoz.com, hotline 16374) and BDTickets (bdtickets.com, hotline 16460) sell online tickets from Dhaka to most districts. In the 'Search all buses in one place' section on this page, pick a route to see all collected Shohoz trip details (operator, departure, fare, coach, boarding points) and the BDTickets operator list right here, with booking buttons. Collected data is from 17 November 2026 — times, fares and seats for a travel date are final only on the booking page.",
   },
 ];
 
@@ -696,6 +708,9 @@ function IntercitySection({
 
   return (
     <section className="space-y-4">
+      {/* Full Shohoz + BDTickets trip explorer */}
+      <BusTripExplorer bn={bn} num={num} />
+
       {/* Terminal guide */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {BUS_TERMINALS.map((t) => (
@@ -740,8 +755,8 @@ function IntercitySection({
         </h2>
         <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-sky-100 sm:text-sm">
           {bn
-            ? `জেলা কার্ডে ‘বাসের বিবরণ ও টিকিট’ খুললেই Shohoz থেকে সংগৃহীত ট্রিপ, নমুনা ছাড়ার সময়, ভাড়ার পরিসর ও বোর্ডিং পয়েন্ট (${SHOHOZ_COLLECTED_BN}) এবং Shohoz ও BDTickets — দুই প্ল্যাটফর্মের বুকিং লিংক পাবেন। নির্দিষ্ট তারিখের সময়, ভাড়া ও আসন বুকিং পেজেই চূড়ান্ত।`
-            : `Open 'Bus details & tickets' on a district card for Shohoz-collected trips, sample departure times, fare range and boarding points (${SHOHOZ_COLLECTED_EN}), plus booking links to both Shohoz and BDTickets. Times, fares and seats for your date are final only on the booking page.`}
+            ? `উপরের ‘সব বাস একসাথে খুঁজুন’ অংশে রুট বাছলেই Shohoz-এর সংগৃহীত সব ট্রিপের বিবরণ ও BDTickets-এর অপারেটর তালিকা এই পেজেই পাবেন (${SHOHOZ_COLLECTED_BN} সংগৃহীত)। নির্দিষ্ট তারিখের সময়, ভাড়া ও আসন বুকিং পেজেই চূড়ান্ত।`
+            : `Pick a route in 'Search all buses in one place' above for all collected Shohoz trip details and the BDTickets operator list right on this page (collected ${SHOHOZ_COLLECTED_EN}). Times, fares and seats for your date are final only on the booking page.`}
         </p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <a
