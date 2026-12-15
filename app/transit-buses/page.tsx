@@ -30,6 +30,12 @@ import {
 } from "@/lib/intercityBusData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
 import {
+  SHOHOZ_COLLECTED_BN,
+  SHOHOZ_COLLECTED_EN,
+  TICKETING_BY_DISTRICT,
+  shohozBookingUrl,
+} from "@/lib/ticketingBusData";
+import {
   ArrowLeft,
   ArrowRight,
   Bus,
@@ -45,6 +51,7 @@ import {
   Search,
   Ticket,
   Building2,
+  ChevronDown,
 } from "lucide-react";
 
 const FAQ = [
@@ -89,6 +96,12 @@ const FAQ = [
     aBn: "বিআরটিএর সেপ্টেম্বর ২০২৬-এ পুনঃনির্ধারিত তালিকা অনুযায়ী যেমন সায়েদাবাদ–চট্টগ্রাম ৫৯৩ টাকা (৫১ সিট), ঢাকা–কক্সবাজার ৯৬৭ টাকা, মহাখালী–ময়মনসিংহ ২৭৮ টাকা। এসি অপারেটরের ভাড়া এর চেয়ে বেশি ও আনুমানিক — এই পেজে যেখানে আনুমানিক লেখা আছে সেখানে কাউন্টার বা বুকিং প্ল্যাটফর্মে যাচাই করুন।",
     qEn: "What are intercity bus fares?",
     aEn: "Per BRTA's September 2026 refixed list, e.g. Sayedabad–Chattogram ৳593 (51-seat), Dhaka–Cox's Bazar ৳967, Mohakhali–Mymensingh ৳278. AC operator fares are higher and approximate — where this page says approximate, verify at the counter or booking platform.",
+  },
+  {
+    qBn: "আন্তঃজেলা বাসের টিকিট অনলাইনে কোথায় পাবো?",
+    aBn: "Shohoz (shohoz.com, হটলাইন ১৬৩৭৪) ও BDTickets (bdtickets.com, হটলাইন ১৬৪৬০) প্ল্যাটফর্মে ঢাকা থেকে বেশিরভাগ জেলার বাসের টিকিট অনলাইনে পাওয়া যায়। এই পেজের জেলা কার্ডে ‘বাসের বিবরণ ও টিকিট’ খুললে Shohoz থেকে সংগৃহীত ট্রিপ, নমুনা ছাড়ার সময়, ভাড়ার পরিসর ও বোর্ডিং পয়েন্ট এবং দুই প্ল্যাটফর্মের বুকিং লিংক পাবেন। সংগৃহীত তথ্য ১৭ নভেম্বর ২০২৬-এর — নির্দিষ্ট তারিখের সময়, ভাড়া ও আসন বুকিং পেজেই চূড়ান্ত।",
+    qEn: "Where can I buy intercity bus tickets online?",
+    aEn: "Shohoz (shohoz.com, hotline 16374) and BDTickets (bdtickets.com, hotline 16460) sell online tickets from Dhaka to most districts. Open 'Bus details & tickets' on a district card here for Shohoz-collected trips, sample departure times, fare range and boarding points, plus booking links to both platforms. Collected data is from 17 November 2026 — times, fares and seats for a travel date are final only on the booking page.",
   },
 ];
 
@@ -518,6 +531,139 @@ export default function BusRoutesPage() {
 // public timetable, so exact departure times come from the counter /
 // booking platform (linked, verified only).
 // ------------------------------------------------------------------
+
+// Shohoz + BDTickets collected details for one district card.
+// Shohoz: collected snapshot 17 Nov 2026 (trips, sampled fare range,
+// sample departure times, frequent boarding points) — not live.
+// BDTickets: collected route/operator directory + booking link only.
+function TicketingDetails({
+  districtId,
+  bn,
+  num,
+}: {
+  districtId: string;
+  bn: boolean;
+  num: (n: number) => string;
+}) {
+  const t = TICKETING_BY_DISTRICT[districtId];
+  if (!t) return null;
+  const money = (n: number) =>
+    bn ? `৳${toBnDigit(n.toLocaleString("en-IN"))}` : `৳${n.toLocaleString("en-IN")}`;
+  const time = (hhmm: string) => {
+    const [h, m] = hhmm.split(":").map(Number);
+    const period = bn
+      ? h < 4
+        ? "রাত"
+        : h < 12
+          ? "সকাল"
+          : h < 16
+            ? "দুপুর"
+            : h < 19
+              ? "বিকাল"
+              : "রাত"
+      : h < 12
+        ? "AM"
+        : "PM";
+    const dh = h === 0 ? 12 : h > 12 ? h - 12 : h;
+    return bn
+      ? `${period} ${toBnDigit(dh)}:${toBnDigit(String(m).padStart(2, "0"))}`
+      : `${dh}:${String(m).padStart(2, "0")} ${period}`;
+  };
+  return (
+    <div className="space-y-3">
+      {t.shohoz.map((r) => (
+        <div
+          key={r.cityEn}
+          className="rounded-2xl bg-sky-50/70 p-3 ring-1 ring-sky-100 dark:bg-sky-950/40 dark:ring-sky-900"
+        >
+          <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-black text-sky-800 dark:text-sky-200">
+            <Ticket className="h-3.5 w-3.5" />
+            {bn ? "Shohoz-এ বাস" : "Buses on Shohoz"}
+            {r.labelBn ? (
+              <span className="font-bold text-sky-600 dark:text-sky-300">
+                ({bn ? r.labelBn : r.labelEn})
+              </span>
+            ) : null}
+            <span className="ml-auto font-bold tabular-nums text-sky-600 dark:text-sky-300">
+              {num(r.trips)} {bn ? "টি ট্রিপ তালিকাভুক্ত" : "trips listed"}
+            </span>
+          </p>
+          {r.fareMin ? (
+            <p className="mt-1.5 text-xs font-black tabular-nums text-zinc-800 dark:text-zinc-100">
+              {bn ? "ভাড়া" : "Fare"} {money(r.fareMin)}
+              {r.fareMax && r.fareMax !== r.fareMin ? ` – ${money(r.fareMax)}` : ""}
+              <span className="ml-1 font-semibold text-zinc-400">
+                ({bn ? `সংগৃহীত, ${SHOHOZ_COLLECTED_BN}` : `collected, ${SHOHOZ_COLLECTED_EN}`})
+              </span>
+            </p>
+          ) : null}
+          {r.sampleTimes.length ? (
+            <p className="mt-1 flex flex-wrap items-center gap-1 text-[11px] font-semibold tabular-nums text-zinc-600 dark:text-zinc-300">
+              <Clock3 className="h-3 w-3 shrink-0 text-[#0284C7]" />
+              {bn ? "নমুনা ছাড়ার সময়:" : "Sample departures:"}{" "}
+              {r.sampleTimes.map(time).join(" · ")}
+            </p>
+          ) : null}
+          {r.boarding.length ? (
+            <p className="mt-1 flex items-start gap-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-[#0284C7]" />
+              {bn ? "বোর্ডিং:" : "Boarding:"} {r.boarding.join(", ")}
+            </p>
+          ) : null}
+          {r.operators.length ? (
+            <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+              {r.operators.join(" · ")}
+            </p>
+          ) : null}
+          <a
+            href={shohozBookingUrl(r.cityEn)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#0284C7] px-3 py-1.5 text-[11px] font-black text-white transition hover:bg-sky-700"
+          >
+            <Ticket className="h-3 w-3" />
+            {bn ? "Shohoz-এ টিকিট দেখুন" : "See tickets on Shohoz"}
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+      ))}
+      {t.bdtickets ? (
+        <div className="rounded-2xl bg-emerald-50/70 p-3 ring-1 ring-emerald-100 dark:bg-emerald-950/40 dark:ring-emerald-900">
+          <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-black text-emerald-800 dark:text-emerald-200">
+            <Ticket className="h-3.5 w-3.5" />
+            {bn ? "BDTickets-এ বাস" : "Buses on BDTickets"}
+            {t.bdtickets.labelBn ? (
+              <span className="font-bold text-emerald-600 dark:text-emerald-300">
+                ({bn ? t.bdtickets.labelBn : t.bdtickets.labelEn})
+              </span>
+            ) : null}
+          </p>
+          {t.bdtickets.operators.length ? (
+            <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+              {t.bdtickets.operators.join(" · ")}
+            </p>
+          ) : null}
+          <p className="mt-1 text-[11px] text-zinc-400">
+            {bn
+              ? "ছাড়ার সময় ও ভাড়া বুকিং পেজে তারিখ অনুযায়ী চূড়ান্ত"
+              : "Departure times and fares are final on the booking page for your date"}
+          </p>
+          <a
+            href={t.bdtickets.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-black text-white transition hover:bg-emerald-700"
+          >
+            <Ticket className="h-3 w-3" />
+            {bn ? "BDTickets-এ টিকিট দেখুন" : "See tickets on BDTickets"}
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function IntercitySection({
   bn,
   num,
@@ -528,6 +674,7 @@ function IntercitySection({
   const [query, setQuery] = useState("");
   const [terminal, setTerminal] = useState<TerminalId | "all">("all");
   const [division, setDivision] = useState<DivisionId | "all">("all");
+  const [expanded, setExpanded] = useState<string | null>(null);
   const q = query.trim().toLowerCase();
   const destinations = INTERCITY_DESTINATIONS.filter((d) => {
     if (terminal !== "all" && d.terminal !== terminal) return false;
@@ -580,6 +727,52 @@ function IntercitySection({
             </p>
           </article>
         ))}
+      </div>
+
+
+      {/* Shohoz + BDTickets platform banner */}
+      <div className="rounded-[2rem] bg-gradient-to-r from-sky-700 to-[#0284C7] p-4 text-white shadow-sm sm:p-6">
+        <h2 className="flex items-center gap-2 text-base font-black sm:text-lg">
+          <Ticket className="h-5 w-5" />
+          {bn
+            ? "অনলাইনে টিকিট: Shohoz ও BDTickets"
+            : "Online tickets: Shohoz & BDTickets"}
+        </h2>
+        <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-sky-100 sm:text-sm">
+          {bn
+            ? `জেলা কার্ডে ‘বাসের বিবরণ ও টিকিট’ খুললেই Shohoz থেকে সংগৃহীত ট্রিপ, নমুনা ছাড়ার সময়, ভাড়ার পরিসর ও বোর্ডিং পয়েন্ট (${SHOHOZ_COLLECTED_BN}) এবং Shohoz ও BDTickets — দুই প্ল্যাটফর্মের বুকিং লিংক পাবেন। নির্দিষ্ট তারিখের সময়, ভাড়া ও আসন বুকিং পেজেই চূড়ান্ত।`
+            : `Open 'Bus details & tickets' on a district card for Shohoz-collected trips, sample departure times, fare range and boarding points (${SHOHOZ_COLLECTED_EN}), plus booking links to both Shohoz and BDTickets. Times, fares and seats for your date are final only on the booking page.`}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <a
+            href="https://www.shohoz.com/bus-tickets"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-black text-sky-800 transition hover:bg-sky-50"
+          >
+            Shohoz <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href="tel:16374"
+            className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-black tabular-nums text-white ring-1 ring-white/40 transition hover:bg-white/25"
+          >
+            <Phone className="h-3 w-3" /> {bn ? "Shohoz হটলাইন" : "Shohoz hotline"} {num(16374)}
+          </a>
+          <a
+            href="https://bdtickets.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-black text-emerald-800 transition hover:bg-emerald-50"
+          >
+            BDTickets <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href="tel:16460"
+            className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-black tabular-nums text-white ring-1 ring-white/40 transition hover:bg-white/25"
+          >
+            <Phone className="h-3 w-3" /> {bn ? "BDTickets হটলাইন" : "BDTickets hotline"} {num(16460)}
+          </a>
+        </div>
       </div>
 
       {/* Search + terminal filter */}
@@ -749,6 +942,27 @@ function IntercitySection({
                     {bn ? d.noteBn : d.noteEn}
                   </p>
                 ) : null}
+                {TICKETING_BY_DISTRICT[d.id] ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpanded(expanded === d.id ? null : d.id)
+                      }
+                      aria-expanded={expanded === d.id}
+                      className="inline-flex items-center gap-1 self-start rounded-full bg-sky-50 px-3 py-1.5 text-[11px] font-black text-sky-700 ring-1 ring-sky-100 transition hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 dark:ring-sky-900 dark:hover:bg-sky-900/60"
+                    >
+                      <Ticket className="h-3 w-3" />
+                      {bn ? "বাসের বিবরণ ও টিকিট" : "Bus details & tickets"}
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform ${expanded === d.id ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {expanded === d.id ? (
+                      <TicketingDetails districtId={d.id} bn={bn} num={num} />
+                    ) : null}
+                  </>
+                ) : null}
               </div>
             </article>
           ))}
@@ -762,8 +976,8 @@ function IntercitySection({
         </h2>
         <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400 sm:text-sm">
           {bn
-            ? "টিকিট অপারেটরের কাউন্টার, অফিসিয়াল সাইট বা Shohoz প্ল্যাটফর্মে পাওয়া যায়। যাচাই করা লিংক/হটলাইনই শুধু দেওয়া হয়েছে।"
-            : "Tickets at operator counters, official sites or the Shohoz platform. Only verified links/hotlines are shown."}
+            ? "টিকিট অপারেটরের কাউন্টার, অফিসিয়াল সাইট, Shohoz ও BDTickets প্ল্যাটফর্মে পাওয়া যায়। যাচাই করা লিংক/হটলাইনই শুধু দেওয়া হয়েছে।"
+            : "Tickets at operator counters, official sites, and the Shohoz and BDTickets platforms. Only verified links/hotlines are shown."}
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {BUS_OPERATORS.map((op) => (
