@@ -1,17 +1,14 @@
-﻿// components/BusDetailsModal.tsx - Comprehensive Dhaka Bus Route & Fare Details Modal
+// components/BusDetailsModal.tsx - Comprehensive Dhaka Bus Route & Fare Details Modal
 "use client";
 
 import React, { useEffect, useState } from "react";
 import {
   X,
-  Bus,
-  MapPin,
   Clock,
   Timer,
   GraduationCap,
   Ticket,
   Phone,
-  Share2,
   Copy,
   Check,
   ExternalLink,
@@ -63,7 +60,7 @@ export function BusDetailsModal({
 
   // Copy bus route summary to clipboard
   const handleCopyRoute = async () => {
-    const textToCopy = `🚌 ${bus.nameBn} (${bus.nameEn})\n📍 রুট: ${bus.originBn} ➔ ${bus.destinationBn}\n💰 ভাড়া: ${bus.fareMinMaxBn}\n🕒 সময়: ${bus.operatingHoursBn || "সকাল ০৫:৩০ – রাত ১১:০০"}\n🎓 হাফ পাস: ${bus.studentHalfPassBn || "হ্যাঁ (৫০% বহাল)"}\n🛑 সকল স্টপেজ:\n${bus.stopsBn.map((s, idx) => `${toBnDigit(idx + 1)}. ${s}`).join(" ➔ ")}\n\nতথ্যসূত্র: খুঁজে দেখো (https://khujedekho.xyz)`;
+    const textToCopy = `🚌 ${bus.nameBn} (${bus.nameEn})\n📍 রুট: ${bus.originBn} ➔ ${bus.destinationBn}\n💰 ভাড়া (সংগৃহীত আনুমানিক): ${bus.fareMinMaxBn}\n🕒 চলাচল (আনুমানিক): ${bus.operatingHoursBn || "তথ্য নেই — কাউন্টারে যাচাই করুন"}\n🎓 হাফ পাস: ${bus.studentHalfPassBn || "আইডি কার্ডে সিটি সার্ভিসে বহাল"}\n🛑 সকল স্টপেজ:\n${bus.stopsBn.map((s, idx) => `${toBnDigit(idx + 1)}. ${s}`).join(" ➔ ")}\n\nতথ্যসূত্র: খুঁজে দেখো (https://khujedekho.xyz)`;
 
     try {
       if (navigator.clipboard) {
@@ -185,25 +182,25 @@ export function BusDetailsModal({
             )}
           </div>
 
-          {/* 4-Item Telemetry & Schedule Grid */}
+          {/* Collected info grid (approximate, not live) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-3 bg-zinc-50/70 dark:bg-zinc-850 space-y-1">
               <span className="text-zinc-500 flex items-center gap-1 text-[11px] font-bold">
                 <Clock className="h-3.5 w-3.5 text-sky-500" />
-                <span>চলার সময়</span>
+                <span>চলাচল (আনুমানিক)</span>
               </span>
               <p className="text-xs font-black text-zinc-900 dark:text-zinc-100">
-                {bus.operatingHoursBn || "সকাল ০৫:৩০ – রাত ১১:৩০"}
+                {bus.operatingHoursBn || "তথ্য নেই"}
               </p>
             </div>
 
             <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-3 bg-zinc-50/70 dark:bg-zinc-850 space-y-1">
               <span className="text-zinc-500 flex items-center gap-1 text-[11px] font-bold">
                 <Timer className="h-3.5 w-3.5 text-amber-500" />
-                <span>বাসের বিরতি</span>
+                <span>ট্রিপ-ব্যবধান (আনুমানিক)</span>
               </span>
               <p className="text-xs font-black text-zinc-900 dark:text-zinc-100">
-                {bus.frequencyBn || "প্রতি ৫-৮ মিনিট অন্তর"}
+                {bus.frequencyBn || "তথ্য নেই"}
               </p>
             </div>
 
@@ -213,7 +210,7 @@ export function BusDetailsModal({
                 <span>হাফ পাস (Student)</span>
               </span>
               <p className="text-xs font-black text-emerald-700 dark:text-emerald-400">
-                {bus.studentHalfPassBn || "হ্যাঁ (৫০% ছাড় বহাল)"}
+                {bus.studentHalfPassBn || "আইডি কার্ডে বহাল"}
               </p>
             </div>
 
@@ -223,7 +220,7 @@ export function BusDetailsModal({
                 <span>টিকেট ব্যবস্থা</span>
               </span>
               <p className="text-xs font-black text-zinc-900 dark:text-zinc-100">
-                {bus.ticketingSystemBn || "কাউন্টার ও ই-টিকেট"}
+                {bus.ticketingSystemBn || "তথ্য নেই"}
               </p>
             </div>
           </div>
