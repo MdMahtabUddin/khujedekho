@@ -1,31 +1,27 @@
-// app/transit-flights/layout.tsx - SEO Layout for Bangladesh Flights & HSIA Airport Hub
+// app/transit-flights/layout.tsx - SEO layout for Dhaka airport live flight board
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "শাহজালাল বিমানবন্দর ফ্লাইট শিডিউল — অ্যারাইভাল ও ডিপার্চার",
+  title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট — আজকের ছাড়া ও আসা",
   description:
-    "ঢাকা, চট্টগ্রাম ও সিলেট বিমানবন্দরের শিডিউলভিত্তিক অভ্যন্তরীণ ও আন্তর্জাতিক ফ্লাইটের অ্যারাইভাল-ডিপার্চার তথ্য।",
+    "হযরত শাহজালাল বিমানবন্দরের আজকের আন্তর্জাতিক ফ্লাইটের লাইভ অবস্থা — ছাড়া, আসা, বিলম্ব, বাতিল, টার্মিনাল ও গেট, HSIA অফিসিয়াল বোর্ড থেকে।",
   keywords: [
-    "হযরত শাহজালাল বিমানবন্দর ফ্লাইট শিডিউল",
-    "Dhaka airport flight schedule live",
-    "শাহজালাল বিমানবন্দর ফ্লাইট অ্যারাইভাল",
-    "HSIA arrivals departures live",
+    "ঢাকা বিমানবন্দর ফ্লাইট লাইভ",
+    "শাহজালাল বিমানবন্দর ফ্লাইট স্ট্যাটাস",
+    "Dhaka airport flight status live",
+    "HSIA flight info",
     "বিমান বাংলাদেশ ফ্লাইট স্ট্যাটাস",
-    "biman bangladesh flight schedule",
-    "ইউএস বাংলা এয়ারলাইন্স টিকিট",
-    "us bangla flight status",
-    "এয়ার অ্যাস্ট্রা ফ্লাইট শিডিউল",
+    "ইউএস বাংলা ফ্লাইট স্ট্যাটাস",
     "ঢাকা বিমানবন্দর হেল্পলাইন ১৩৬০০",
-    "domestic flight ticket bangladesh",
-    "চট্টগ্রাম বিমানবন্দর ফ্লাইট",
-    "সিলেট বিমানবন্দর ফ্লাইট",
+    "flight delayed cancelled Dhaka airport",
   ],
   alternates: {
     canonical: "https://khujedekho.xyz/transit-flights",
   },
   openGraph: {
-    title: "ঢাকা বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট স্ট্যাটাস | KhujeDekho",
-    description: "শাহজালাল বিমানবন্দর ও অভ্যন্তরীণ ফ্লাইটের শিডিউলভিত্তিক অ্যারাইভাল ও ডিপার্চার গাইড।",
+    title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট অবস্থা | KhujeDekho",
+    description:
+      "আজকের আন্তর্জাতিক ফ্লাইটের ছাড়া, আসা, বিলম্ব ও বাতিল — HSIA অফিসিয়াল বোর্ড থেকে লাইভ।",
     url: "https://khujedekho.xyz/transit-flights",
     type: "website",
     images: [
@@ -33,14 +29,15 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "ঢাকা বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট স্ট্যাটাস - KhujeDekho",
+        alt: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট অবস্থা - KhujeDekho",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ঢাকা বিমানবন্দর শিডিউলভিত্তিক ফ্লাইট ও টিকিট | KhujeDekho",
-    description: "শিডিউলভিত্তিক ফ্লাইট তথ্য, এয়ারলাইন্স শিডিউল ও বিমানবন্দর তথ্য।",
+    title: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট | KhujeDekho",
+    description:
+      "আজকের ফ্লাইটের লাইভ ছাড়া, আসা, বিলম্ব ও বাতিলের তথ্য।",
     images: ["/opengraph-image"],
   },
 };
@@ -50,32 +47,68 @@ const flightJsonLd = {
   "@graph": [
     {
       "@type": "BreadcrumbList",
-      "itemListElement": [
+      itemListElement: [
         {
           "@type": "ListItem",
-          "position": 1,
-          "name": "হোম (Home)",
-          "item": "https://khujedekho.xyz",
+          position: 1,
+          name: "হোম (Home)",
+          item: "https://khujedekho.xyz",
         },
         {
           "@type": "ListItem",
-          "position": 2,
-          "name": "ফ্লাইট ও বিমানবন্দর",
-          "item": "https://khujedekho.xyz/transit-flights",
+          position: 2,
+          name: "সফরনামা • Safarnama",
+          item: "https://khujedekho.xyz/transit",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "ফ্লাইট ও বিমানবন্দর",
+          item: "https://khujedekho.xyz/transit-flights",
         },
       ],
     },
     {
       "@type": "Service",
-      "name": "বাংলাদেশ বিমানবন্দর ও ফ্লাইট তথ্য সেবা",
-      "serviceType": "Airport Flight Schedule Information",
-      "provider": {
+      name: "ঢাকা বিমানবন্দর লাইভ ফ্লাইট তথ্য",
+      serviceType: "Live Airport Flight Status",
+      provider: {
         "@type": "Organization",
-        "name": "KhujeDekho",
-        "url": "https://khujedekho.xyz",
+        name: "KhujeDekho",
+        url: "https://khujedekho.xyz",
       },
-      "areaServed": "Bangladesh",
-      "description": "হযরত শাহজালাল ও অভ্যন্তরীণ বিমানবন্দরের শিডিউলভিত্তিক ফ্লাইট অ্যারাইভাল ও ডিপার্চার স্ট্যাটাস",
+      areaServed: "Bangladesh",
+      description:
+        "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরের আজকের আন্তর্জাতিক ফ্লাইটের লাইভ ছাড়া, আসা, বিলম্ব ও বাতিলের তথ্য HSIA অফিসিয়াল বোর্ড থেকে",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "এই তথ্য কতটা লাইভ?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "আন্তর্জাতিক ছাড়া/আসার তালিকা সরাসরি HSIA অফিসিয়াল বোর্ড থেকে আসে এবং প্রতি ২ মিনিটে হালনাগাদ হয়। বোর্ডে বিলম্ব বা বাতিল ঘোষণা হলেই এখানে দেখা যাবে।",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "আমার ফ্লাইট তালিকায় নেই কেন?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "এই বোর্ডে শুধু আজকের আন্তর্জাতিক ফ্লাইট থাকে। অভ্যন্তরীণ ফ্লাইট, আগামীকালের ফ্লাইট বা চট্টগ্রাম/সিলেটের ফ্লাইট এখানে থাকবে না — এয়ারলাইন্সের সাইটে দেখুন।",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "ফ্লাইট বাতিল বা বিলম্ব হলে কী করবো?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "সবার আগে এয়ারলাইন্সের হটলাইন বা অফিসিয়াল সাইটে যোগাযোগ করুন — রি-বুকিং ও রিফান্ডের সিদ্ধান্ত এয়ারলাইন্সই দেয়। বিমানবন্দরের তথ্যের জন্য হটলাইন ১৩৬০০।",
+          },
+        },
+      ],
     },
   ],
 };
