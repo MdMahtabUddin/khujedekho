@@ -482,8 +482,8 @@ export default function BusTripExplorer({
             <Bus className="mx-auto h-8 w-8 text-zinc-300 dark:text-zinc-600" />
             <p className="mx-auto mt-2 max-w-md text-sm font-semibold leading-relaxed text-zinc-500 dark:text-zinc-400">
               {bn
-                ? "এই রুটের সংগৃহীত বাসের বিবরণ আমাদের কাছে নেই — বানানো শিডিউল দেখানো হয় না। নিচের ৬৪ জেলার তালিকায় টার্মিনাল ও অপারেটরের তথ্য পাবেন।"
-                : "We have no collected bus details for this route — no schedules are invented here. See the 64-district list below for terminal and operator information."}
+                ? "এই রুটের সংগৃহীত বাসের বিবরণ আমাদের কাছে নেই — বানানো শিডিউল দেখানো হয় না। নিচে টার্মিনাল গাইড ও পরিচিত অপারেটরের তথ্য পাবেন।"
+                : "We have no collected bus details for this route — no schedules are invented here. See the terminal guide and known operators below."}
             </p>
             <a
               href={bookingUrl(from, to)}

@@ -33,20 +33,11 @@ import { TOP_TOURIST_TRAVEL_PLACES } from "@/lib/travelDestinationsBusData";
 import { DhakaLocalBusFinder } from "@/components/DhakaLocalBusFinder";
 import { DHAKA_BUS_ROUTES } from "@/lib/dhakaCityBusesData";
 import {
-  BUS_DIVISIONS,
   BUS_OPERATORS,
   BUS_TERMINALS,
   INTERCITY_DESTINATIONS,
-  type DivisionId,
-  type TerminalId,
 } from "@/lib/intercityBusData";
 import { toBnDigit } from "@/lib/bangladeshDateHelper";
-import {
-  SHOHOZ_COLLECTED_BN as COLLECTED_BN,
-  SHOHOZ_COLLECTED_EN as COLLECTED_EN,
-  TICKETING_BY_DISTRICT,
-  shohozBookingUrl,
-} from "@/lib/ticketingBusData";
 import {
   ArrowLeft,
   ArrowRight,
@@ -60,10 +51,8 @@ import {
   Phone,
   PhoneCall,
   Satellite,
-  Search,
   Ticket,
   Building2,
-  ChevronDown,
 } from "lucide-react";
 
 const FAQ = [
@@ -99,15 +88,15 @@ const FAQ = [
   },
   {
     qBn: "ঢাকা থেকে সারাদেশে বাস কোন টার্মিনাল থেকে ছাড়ে?",
-    aBn: "এই পেজে ৬৪ জেলার সবকটির তথ্য আছে। চট্টগ্রাম, কক্সবাজার, সিলেট, পাহাড়ি জেলা ও বরিশাল অঞ্চলের বাস মূলত সায়েদাবাদ–আরামবাগ থেকে; রাজশাহী, রংপুর, খুলনাসহ উত্তর ও দক্ষিণ-পশ্চিমের বাস গাবতলী থেকে; ময়মনসিংহ বিভাগের বাস মহাখালী থেকে; আর কাছের জেলার বাস গুলিস্তান–ফুলবাড়িয়া থেকেও ছাড়ে। অপারেটরভেদে কাউন্টার বদলাতে পারে — টিকিটে লেখা বোর্ডিং পয়েন্টই চূড়ান্ত।",
+    aBn: "চট্টগ্রাম, কক্সবাজার, সিলেট, পাহাড়ি জেলা ও বরিশাল অঞ্চলের বাস মূলত সায়েদাবাদ–আরামবাগ থেকে; রাজশাহী, রংপুর, খুলনাসহ উত্তর ও দক্ষিণ-পশ্চিমের বাস গাবতলী থেকে; ময়মনসিংহ বিভাগের বাস মহাখালী থেকে; আর কাছের জেলার বাস গুলিস্তান–ফুলবাড়িয়া থেকেও ছাড়ে। অপারেটরভেদে কাউন্টার বদলাতে পারে — টিকিটে লেখা বোর্ডিং পয়েন্টই চূড়ান্ত।",
     qEn: "Which terminal do intercity buses leave from in Dhaka?",
-    aEn: "This page covers all 64 districts. Chattogram, Cox's Bazar, Sylhet, hill districts and Barishal region mainly from Sayedabad–Arambagh; Rajshahi, Rangpur, Khulna and the north/south-west from Gabtoli; Mymensingh division from Mohakhali; nearby districts also from Gulistan–Fulbaria. Counters vary by operator — the boarding point printed on your ticket is final.",
+    aEn: "Chattogram, Cox's Bazar, Sylhet, hill districts and Barishal region mainly from Sayedabad–Arambagh; Rajshahi, Rangpur, Khulna and the north/south-west from Gabtoli; Mymensingh division from Mohakhali; nearby districts also from Gulistan–Fulbaria. Counters vary by operator — the boarding point printed on your ticket is final.",
   },
   {
     qBn: "আন্তঃজেলা বাসের ভাড়া কত?",
-    aBn: "বিআরটিএর সেপ্টেম্বর ২০২৬-এ পুনঃনির্ধারিত তালিকা অনুযায়ী যেমন সায়েদাবাদ–চট্টগ্রাম ৫৯৩ টাকা (৫১ সিট), ঢাকা–কক্সবাজার ৯৬৭ টাকা, মহাখালী–ময়মনসিংহ ২৭৮ টাকা। এসি অপারেটরের ভাড়া এর চেয়ে বেশি ও আনুমানিক — এই পেজে যেখানে আনুমানিক লেখা আছে সেখানে কাউন্টার বা বুকিং প্ল্যাটফর্মে যাচাই করুন।",
+    aBn: "বিআরটিএর সেপ্টেম্বর ২০২৬-এ পুনঃনির্ধারিত তালিকা অনুযায়ী যেমন সায়েদাবাদ–চট্টগ্রাম ৫৯৩ টাকা (৫১ সিট), ঢাকা–কক্সবাজার ৯৬৭ টাকা, মহাখালী–ময়মনসিংহ ২৭৮ টাকা। এসি অপারেটরের ভাড়া এর চেয়ে বেশি হতে পারে — এই পেজের ট্রিপ তালিকার ভাড়া সংগৃহীত, চূড়ান্ত ভাড়া বুকিং পেজে যাচাই করুন।",
     qEn: "What are intercity bus fares?",
-    aEn: "Per BRTA's September 2026 refixed list, e.g. Sayedabad–Chattogram ৳593 (51-seat), Dhaka–Cox's Bazar ৳967, Mohakhali–Mymensingh ৳278. AC operator fares are higher and approximate — where this page says approximate, verify at the counter or booking platform.",
+    aEn: "Per BRTA's September 2026 refixed list, e.g. Sayedabad–Chattogram ৳593 (51-seat), Dhaka–Cox's Bazar ৳967, Mohakhali–Mymensingh ৳278. AC operator fares can be higher — fares in the trip list on this page are collected figures; verify the final fare on the booking page.",
   },
   {
     qBn: "আন্তঃজেলা বাসের টিকিট অনলাইনে কোথায় পাবো?",
@@ -176,8 +165,8 @@ export default function BusRoutesPage() {
       value: num(DHAKA_BUS_ROUTES.length),
     },
     {
-      label: bn ? "জেলা (সারাদেশ)" : "Districts (nationwide)",
-      value: num(INTERCITY_DESTINATIONS.length),
+      label: bn ? "আন্তঃজেলা টার্মিনাল গাইড" : "Intercity terminal guide",
+      value: num(BUS_TERMINALS.length),
     },
     {
       label: bn ? "বিআরটিএ ভাড়া (প্রতি কিমি)" : "BRTA fare (per km)",
@@ -241,8 +230,8 @@ export default function BusRoutesPage() {
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-sky-50/90">
               {bn
-                ? `ঢাকা সিটির রুট-স্টপেজ-ভাড়া আর ৬৪ জেলার আন্তঃজেলা বাসের টার্মিনাল, অপারেটর ও বিআরটিএ নির্ধারিত ভাড়া — এক পেজেই। লোকাল বাসের প্রকাশিত টাইমটেবল বা (ঢাকা চাকা ছাড়া) লাইভ GPS নেই — তাই এখানে ভুয়া কাউন্টডাউন বা অনুমান করা অবস্থান দেখানো হয় না।`
-                : `Dhaka city routes, stops and fares plus intercity terminals, operators and BRTA fixed fares for all 64 districts — on one page. Local buses have no published timetable and (except Dhaka Chaka) no live GPS — so no fake countdowns or simulated positions here.`}
+                ? `ঢাকা সিটির রুট-স্টপেজ-ভাড়া আর সারাদেশের আন্তঃজেলা বাসের ট্রিপ, টার্মিনাল ও অপারেটরের তথ্য — এক পেজেই। লোকাল বাসের প্রকাশিত টাইমটেবল বা (ঢাকা চাকা ছাড়া) লাইভ GPS নেই — তাই এখানে ভুয়া কাউন্টডাউন বা অনুমান করা অবস্থান দেখানো হয় না।`
+                : `Dhaka city routes, stops and fares plus intercity trips, terminals and operators nationwide — on one page. Local buses have no published timetable and (except Dhaka Chaka) no live GPS — so no fake countdowns or simulated positions here.`}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -538,149 +527,11 @@ export default function BusRoutesPage() {
 }
 
 // ------------------------------------------------------------------
-// Intercity (সারাদেশ) section — terminal guide, destination search,
-// operator cards. No schedules are shown: operators publish no single
-// public timetable, so exact departure times come from the counter /
-// booking platform (linked, verified only).
+// Intercity (সারাদেশ) section — unified trip explorer, terminal
+// guide, operator cards. Trip times/fares are a collected snapshot
+// (labelled in the UI); final times, fares and seats for a travel
+// date come from the booking page.
 // ------------------------------------------------------------------
-
-// Unified collected bus details for one district card: both booking
-// datasets merged into a single KhujeDekho summary (no platform
-// names in the UI; generic ticket buttons deep-link to booking).
-// Collected snapshot 17 Nov 2026 — not live; times, fares and seats
-// for a travel date are final only on the booking page. Directory
-// operators without verified times/fares contribute names + link.
-function TicketingDetails({
-  districtId,
-  bn,
-  num,
-}: {
-  districtId: string;
-  bn: boolean;
-  num: (n: number) => string;
-}) {
-  const t = TICKETING_BY_DISTRICT[districtId];
-  if (!t) return null;
-  const money = (n: number) =>
-    bn ? `৳${toBnDigit(n.toLocaleString("en-IN"))}` : `৳${n.toLocaleString("en-IN")}`;
-  const time = (hhmm: string) => {
-    const [h, m] = hhmm.split(":").map(Number);
-    const period = bn
-      ? h < 4
-        ? "রাত"
-        : h < 12
-          ? "সকাল"
-          : h < 16
-            ? "দুপুর"
-            : h < 19
-              ? "বিকাল"
-              : "রাত"
-      : h < 12
-        ? "AM"
-        : "PM";
-    const dh = h === 0 ? 12 : h > 12 ? h - 12 : h;
-    return bn
-      ? `${period} ${toBnDigit(dh)}:${toBnDigit(String(m).padStart(2, "0"))}`
-      : `${dh}:${String(m).padStart(2, "0")} ${period}`;
-  };
-  // Merge: operators union (deduplicated), one fare range, sample
-  // times and boarding points across entries, all booking links.
-  const operators = [
-    ...new Set([
-      ...t.shohoz.flatMap((r) => r.operators),
-      ...(t.bdtickets?.operators ?? []),
-    ]),
-  ];
-  const fareMins = t.shohoz.map((r) => r.fareMin).filter((n): n is number => !!n);
-  const fareMaxs = t.shohoz.map((r) => r.fareMax).filter((n): n is number => !!n);
-  const fareMin = fareMins.length ? Math.min(...fareMins) : null;
-  const fareMax = fareMaxs.length ? Math.max(...fareMaxs) : null;
-  const sampleTimes = [...new Set(t.shohoz.flatMap((r) => r.sampleTimes))].sort();
-  const boarding = [...new Set(t.shohoz.flatMap((r) => r.boarding))];
-  const tripsListed = t.shohoz.reduce((n, r) => n + r.trips, 0);
-  const labelBn = t.shohoz.find((r) => r.labelBn)?.labelBn ?? t.bdtickets?.labelBn;
-  const labelEn = t.shohoz.find((r) => r.labelEn)?.labelEn ?? t.bdtickets?.labelEn;
-  const bookingLinks = [
-    ...t.shohoz.map((r) => shohozBookingUrl(r.cityEn)),
-    ...(t.bdtickets ? [t.bdtickets.url] : []),
-  ];
-  return (
-    <div className="rounded-2xl bg-sky-50/70 p-3 ring-1 ring-sky-100 dark:bg-sky-950/40 dark:ring-sky-900">
-      <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-black text-sky-800 dark:text-sky-200">
-        <Ticket className="h-3.5 w-3.5" />
-        {bn ? "অনলাইন বাস ও টিকিট" : "Online buses & tickets"}
-        {labelBn ? (
-          <span className="font-bold text-sky-600 dark:text-sky-300">
-            ({bn ? labelBn : labelEn})
-          </span>
-        ) : null}
-        {tripsListed ? (
-          <span className="ml-auto font-bold tabular-nums text-sky-600 dark:text-sky-300">
-            {num(tripsListed)} {bn ? "টি ট্রিপ তালিকাভুক্ত" : "trips listed"}
-          </span>
-        ) : null}
-      </p>
-      {fareMin ? (
-        <p className="mt-1.5 text-xs font-black tabular-nums text-zinc-800 dark:text-zinc-100">
-          {bn ? "ভাড়া" : "Fare"} {money(fareMin)}
-          {fareMax && fareMax !== fareMin ? ` – ${money(fareMax)}` : ""}
-          <span className="ml-1 font-semibold text-zinc-400">
-            ({bn ? `সংগৃহীত, ${COLLECTED_BN}` : `collected, ${COLLECTED_EN}`})
-          </span>
-        </p>
-      ) : (
-        <p className="mt-1.5 text-[11px] font-semibold text-zinc-400">
-          {bn
-            ? "ছাড়ার সময় ও ভাড়া বুকিং পেজে তারিখ অনুযায়ী চূড়ান্ত"
-            : "Departure times and fares are final on the booking page for your date"}
-        </p>
-      )}
-      {sampleTimes.length ? (
-        <p className="mt-1 flex flex-wrap items-center gap-1 text-[11px] font-semibold tabular-nums text-zinc-600 dark:text-zinc-300">
-          <Clock3 className="h-3 w-3 shrink-0 text-[#0284C7]" />
-          {bn ? "নমুনা ছাড়ার সময়:" : "Sample departures:"}{" "}
-          {sampleTimes.slice(0, 8).map(time).join(" · ")}
-        </p>
-      ) : null}
-      {boarding.length ? (
-        <p className="mt-1 flex items-start gap-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-          <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-[#0284C7]" />
-          {bn ? "বোর্ডিং:" : "Boarding:"} {boarding.slice(0, 6).join(", ")}
-        </p>
-      ) : null}
-      {operators.length ? (
-        <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-          {operators.join(" · ")}
-        </p>
-      ) : null}
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {bookingLinks.map((href, i) => (
-          <a
-            key={href}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={
-              i === 0
-                ? "inline-flex items-center gap-1 rounded-full bg-[#0284C7] px-3 py-1.5 text-[11px] font-black text-white transition hover:bg-sky-700"
-                : "inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-black text-sky-700 ring-1 ring-sky-200 transition hover:bg-sky-50 dark:bg-zinc-900 dark:text-sky-300 dark:ring-sky-800"
-            }
-          >
-            <Ticket className="h-3 w-3" />
-            {i === 0
-              ? bn
-                ? "টিকিট কাটুন"
-                : "Book ticket"
-              : bn
-                ? "বিকল্প বুকিং"
-                : "Alternative booking"}
-            <ExternalLink className="h-3 w-3" />
-          </a>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function IntercitySection({
   bn,
@@ -689,29 +540,6 @@ function IntercitySection({
   bn: boolean;
   num: (n: number) => string;
 }) {
-  const [query, setQuery] = useState("");
-  const [terminal, setTerminal] = useState<TerminalId | "all">("all");
-  const [division, setDivision] = useState<DivisionId | "all">("all");
-  const [expanded, setExpanded] = useState<string | null>(null);
-  const q = query.trim().toLowerCase();
-  const destinations = INTERCITY_DESTINATIONS.filter((d) => {
-    if (terminal !== "all" && d.terminal !== terminal) return false;
-    if (division !== "all" && d.division !== division) return false;
-    if (!q) return true;
-    return (
-      d.nameBn.includes(query.trim()) ||
-      d.nameEn.toLowerCase().includes(q) ||
-      d.divisionBn.includes(query.trim()) ||
-      d.divisionEn.toLowerCase().includes(q) ||
-      d.operators.some((o) => o.toLowerCase().includes(q))
-    );
-  });
-  const terminalName = (id: TerminalId) => {
-    if (id === "dhaka") return bn ? "ঢাকা সিটি" : "Dhaka city";
-    const t = BUS_TERMINALS.find((x) => x.id === id);
-    return t ? (bn ? t.nameBn : t.nameEn) : id;
-  };
-
   return (
     <section className="space-y-4">
       {/* Unified KhujeDekho trip explorer */}
@@ -750,244 +578,6 @@ function IntercitySection({
         ))}
       </div>
 
-
-      {/* Online booking banner — unified, no platform names */}
-      <div className="rounded-[2rem] bg-[#0B2A4A] p-5 text-white shadow-sm ring-1 ring-sky-900/40 sm:p-6">
-        <h2 className="flex items-center gap-2 text-base font-black sm:text-lg">
-          <Ticket className="h-5 w-5 text-sky-300" />
-          {bn ? "অনলাইনে টিকিট কাটুন" : "Book tickets online"}
-        </h2>
-        <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-sky-100/90 sm:text-sm">
-          {bn
-            ? `উপরের ‘সব বাস একসাথে খুঁজুন’ অংশে রুট বাছলেই সব ট্রিপের বিবরণ এক তালিকায় পাবেন (${COLLECTED_BN} সংগৃহীত)। পছন্দের বাসে ‘টিকিট কাটুন’ চাপলেই বুকিং পেজ খুলবে — নির্দিষ্ট তারিখের সময়, ভাড়া ও আসন সেখানেই চূড়ান্ত।`
-            : `Pick a route in 'Search all buses in one place' above for every trip detail in one list (collected ${COLLECTED_EN}). Tap 'Book ticket' on any bus to open its booking page — times, fares and seats for your date are final there.`}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <a
-            href="https://www.shohoz.com/bus-tickets"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-black text-sky-900 transition hover:bg-sky-50"
-          >
-            <Ticket className="h-3 w-3" />
-            {bn ? "টিকিট বুকিং" : "Ticket booking"} <ExternalLink className="h-3 w-3" />
-          </a>
-          <a
-            href="https://bdtickets.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-black text-white ring-1 ring-white/40 transition hover:bg-white/20"
-          >
-            {bn ? "বিকল্প বুকিং" : "Alternative booking"} <ExternalLink className="h-3 w-3" />
-          </a>
-          <a
-            href="tel:16374"
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-black tabular-nums text-white ring-1 ring-white/40 transition hover:bg-white/20"
-          >
-            <Phone className="h-3 w-3" /> {bn ? "বুকিং হেল্পলাইন" : "Booking helpline"} {num(16374)}
-          </a>
-          <a
-            href="tel:16460"
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-black tabular-nums text-white ring-1 ring-white/40 transition hover:bg-white/20"
-          >
-            <Phone className="h-3 w-3" /> {bn ? "বুকিং হেল্পলাইন" : "Booking helpline"} {num(16460)}
-          </a>
-        </div>
-      </div>
-
-      {/* Search + terminal filter */}
-      <div className="rounded-[2rem] bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800 sm:p-6">
-        <h2 className="text-lg font-black tracking-tight text-zinc-900 dark:text-white sm:text-xl">
-          {bn ? "কোথায় যাবেন? ৬৪ জেলার সব বাস" : "Where are you going? Buses to all 64 districts"}
-        </h2>
-        <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-zinc-500 dark:text-zinc-400 sm:text-sm">
-          {bn
-            ? "বিভাগ বেছে বা জেলা খুঁজলেই কোন টার্মিনাল থেকে ছাড়ে, পরিচিত অপারেটর আর ভাড়ার ধারণা পাবেন। ছাড়ার নির্দিষ্ট সময় অপারেটরের কাউন্টার বা বুকিং প্ল্যাটফর্মে জানা যাবে — একক প্রকাশিত টাইমটেবল নেই বলে এখানে সময় বানানো হয়নি।"
-            : "Pick a division or search a district for its departure terminal, known operators and fare idea. Exact departure times come from the operator counter or booking platform — there is no single published timetable, so no times are invented here."}
-        </p>
-        <div className="relative mt-4">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              bn
-                ? "গন্তব্য বা অপারেটর খুঁজুন — যেমন কক্সবাজার, Green Line"
-                : "Search destination or operator — e.g. Cox's Bazar, Green Line"
-            }
-            className="w-full rounded-full bg-zinc-50 py-3 pl-11 pr-4 text-sm font-semibold text-zinc-900 ring-1 ring-zinc-200 outline-none transition placeholder:text-zinc-400 focus:ring-2 focus:ring-[#0284C7] dark:bg-zinc-800/60 dark:text-white dark:ring-zinc-700"
-          />
-        </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {(
-            [
-              { id: "all" as const, bn: "সব টার্মিনাল", en: "All terminals" },
-              ...BUS_TERMINALS.map((t) => ({
-                id: t.id as TerminalId | "all",
-                bn: t.nameBn,
-                en: t.nameEn,
-              })),
-            ]
-          ).map((chip) => {
-            const active = terminal === chip.id;
-            return (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => setTerminal(chip.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-black transition ${
-                  active
-                    ? "bg-[#0284C7] text-white"
-                    : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
-                }`}
-              >
-                {bn ? chip.bn : chip.en}
-              </button>
-            );
-          })}
-          <span className="ml-auto self-center text-[11px] font-bold tabular-nums text-zinc-400">
-            {num(destinations.length)} {bn ? "টি জেলা" : "districts"}
-          </span>
-        </div>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {(
-            [
-              { id: "all" as const, bn: "সব বিভাগ", en: "All divisions" },
-              ...BUS_DIVISIONS.map((dv) => ({
-                id: dv.id as DivisionId | "all",
-                bn: `${dv.nameBn} বিভাগ`,
-                en: `${dv.nameEn} division`,
-              })),
-            ]
-          ).map((chip) => {
-            const active = division === chip.id;
-            const count =
-              chip.id === "all"
-                ? INTERCITY_DESTINATIONS.length
-                : INTERCITY_DESTINATIONS.filter((d) => d.division === chip.id)
-                    .length;
-            return (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => setDivision(chip.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-black transition ${
-                  active
-                    ? "bg-emerald-600 text-white"
-                    : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-900"
-                }`}
-              >
-                {bn ? chip.bn : chip.en} ({num(count)})
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Destination cards */}
-      {destinations.length === 0 ? (
-        <div className="rounded-[2rem] bg-white p-8 text-center text-sm font-semibold text-zinc-500 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-zinc-800">
-          {bn
-            ? "এই নামে গন্তব্য পাওয়া যায়নি — অন্য বানানে খুঁজুন বা টার্মিনাল ফিল্টার বদলান।"
-            : "No destination found — try another spelling or terminal filter."}
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {destinations.map((d) => (
-            <article
-              key={d.id}
-              className="flex flex-col gap-3 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-zinc-200/70 transition hover:ring-sky-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:ring-sky-800"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="text-base font-black text-zinc-900 dark:text-white">
-                    {d.id === "dhaka"
-                      ? bn
-                        ? "ঢাকা (সিটি বাস)"
-                        : "Dhaka (city bus)"
-                      : bn
-                        ? `ঢাকা → ${d.nameBn}`
-                        : `Dhaka → ${d.nameEn}`}
-                  </h3>
-                  <p className="mt-0.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
-                    {bn ? `${d.divisionBn} বিভাগ` : `${d.divisionEn} division`}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-black text-sky-700 ring-1 ring-sky-100 dark:bg-sky-950/60 dark:text-sky-300 dark:ring-sky-900">
-                  {terminalName(d.terminal)}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {d.operators.length === 0 ? (
-                  <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                    {bn
-                      ? "স্থানীয়/আঞ্চলিক অপারেটর — কাউন্টারে যাচাই করুন"
-                      : "Local/regional operators — verify at counter"}
-                  </span>
-                ) : null}
-                {d.operators.map((op) => (
-                  <span
-                    key={op}
-                    className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
-                  >
-                    {op}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-auto space-y-1.5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-                {d.brtaFareBn ? (
-                  <p className="text-xs font-black tabular-nums text-emerald-700 dark:text-emerald-400">
-                    {bn ? d.brtaFareBn : d.brtaFareEn}
-                    <span className="ml-1 font-semibold text-zinc-400">
-                      ({bn ? "সেপ্টেম্বর ২০২৬" : "Sep 2026"})
-                    </span>
-                  </p>
-                ) : null}
-                {d.approxFareBn ? (
-                  <p className="text-xs font-bold tabular-nums text-zinc-600 dark:text-zinc-300">
-                    {bn ? d.approxFareBn : d.approxFareEn}
-                  </p>
-                ) : null}
-                {!d.brtaFareBn && !d.approxFareBn ? (
-                  <p className="text-xs font-semibold text-zinc-400">
-                    {bn
-                      ? "ভাড়া কাউন্টারে যাচাই করুন"
-                      : "Verify fare at the counter"}
-                  </p>
-                ) : null}
-                {d.noteBn ? (
-                  <p className="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-                    {bn ? d.noteBn : d.noteEn}
-                  </p>
-                ) : null}
-                {TICKETING_BY_DISTRICT[d.id] ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpanded(expanded === d.id ? null : d.id)
-                      }
-                      aria-expanded={expanded === d.id}
-                      className="inline-flex items-center gap-1 self-start rounded-full bg-sky-50 px-3 py-1.5 text-[11px] font-black text-sky-700 ring-1 ring-sky-100 transition hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 dark:ring-sky-900 dark:hover:bg-sky-900/60"
-                    >
-                      <Ticket className="h-3 w-3" />
-                      {bn ? "বাসের বিবরণ ও টিকিট" : "Bus details & tickets"}
-                      <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform ${expanded === d.id ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                    {expanded === d.id ? (
-                      <TicketingDetails districtId={d.id} bn={bn} num={num} />
-                    ) : null}
-                  </>
-                ) : null}
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
 
       {/* Operator cards */}
       <div className="rounded-[2rem] bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800 sm:p-6">
