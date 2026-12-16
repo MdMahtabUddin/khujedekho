@@ -140,7 +140,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/admin/", "/sentu", "/sentu/", "/owner/dashboard", "/login"],
       },
     ],
-    sitemap: "https://khujedekho.xyz/sitemap.xml",
+    sitemap: [
+      "https://khujedekho.xyz/sitemap-index.xml",
+      "https://khujedekho.xyz/sitemap.xml",
+    ],
     host: "https://khujedekho.xyz",
   };
 }
