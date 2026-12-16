@@ -64,9 +64,9 @@ const FAQ = [
   },
   {
     qBn: "বাস কখন ছাড়বে বা কত মিনিটে আসবে জানা যাবে কি?",
-    aBn: "ঢাকার লোকাল বাসের প্রকাশিত কোনো টাইমটেবল নেই, তাই নির্দিষ্ট ছাড়ার সময় বা কাউন্টডাউন দেওয়া সম্ভব নয়। রুট কার্ডে সংগৃহীত আনুমানিক চলাচলের সময় ও ট্রিপ-ব্যবধান দেওয়া আছে — যানজটে প্রকৃত ব্যবধান বদলাতে পারে।",
+    aBn: "ঢাকার লোকাল বাসের প্রকাশিত কোনো টাইমটেবল নেই, তাই নির্দিষ্ট ছাড়ার সময় বা কাউন্টডাউন দেওয়া সম্ভব নয়। রুট কার্ডে শুধু সংগৃহীত রুট ও স্টপেজের তথ্য দেওয়া আছে — বানানো সময় বা ব্যবধান দেখানো হয় না।",
     qEn: "Can I know when a bus will depart or arrive?",
-    aEn: "Dhaka local buses have no published timetable, so exact departure times or countdowns are not possible. Route cards show collected approximate operating hours and trip gaps — actual gaps vary with traffic.",
+    aEn: "Dhaka local buses have no published timetable, so exact departure times or countdowns are not possible. Route cards show collected route and stop information only — no invented times or gaps.",
   },
   {
     qBn: "ঢাকা সিটি বাসের ভাড়া কত?",
@@ -290,8 +290,8 @@ export default function BusRoutesPage() {
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400 sm:text-sm">
                 {bn
-                  ? "ঢাকা চাকা বাসে GPS ট্র্যাকিং চালু আছে — BusKothay.com-এ ম্যাপে তাদের আসল অবস্থান ও কাছের বাস দেখা যায়। বাকি লোকাল বাসের পাবলিক লাইভ ফিড এখনো নেই; সরকারি উদ্যোগে সব গণপরিবহনে GPS বাধ্যতামূলক হচ্ছে, ফিড এলে এখানেই যুক্ত হবে। ততদিন রুট কার্ডের সংগৃহীত আনুমানিক ট্রিপ-ব্যবধানই ভরসা।"
-                  : "Dhaka Chaka buses run GPS tracking — see their real position and nearest bus on the map at BusKothay.com. Other local buses have no public live feed yet; GPS is becoming mandatory for all public transport, and the feed will be added here when available. Until then, route cards show collected approximate trip gaps."}
+                  ? "ঢাকা চাকা বাসে GPS ট্র্যাকিং চালু আছে — BusKothay.com-এ ম্যাপে তাদের আসল অবস্থান ও কাছের বাস দেখা যায়। বাকি লোকাল বাসের পাবলিক লাইভ ফিড এখনো নেই; সরকারি উদ্যোগে সব গণপরিবহনে GPS বাধ্যতামূলক হচ্ছে, ফিড এলে এখানেই যুক্ত হবে। ততদিন রুট ও স্টপেজের সংগৃহীত তথ্যই ভরসা — কোনো বানানো সময় বা অবস্থান দেখানো হয় না।"
+                  : "Dhaka Chaka buses run GPS tracking — see their real position and nearest bus on the map at BusKothay.com. Other local buses have no public live feed yet; GPS is becoming mandatory for all public transport, and the feed will be added here when available. Until then, route cards show collected route and stop information only — no invented times or positions."}
               </p>
             </div>
             <a
@@ -517,8 +517,8 @@ export default function BusRoutesPage() {
           <p className="mt-4 flex items-start gap-1.5 text-[11px] leading-relaxed text-zinc-400">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             {bn
-              ? "রুট, স্টপেজ, চলাচলের সময়, ট্রিপ-ব্যবধান ও ভাড়ার পরিসর সংগৃহীত তথ্য — রুট ও ভাড়া বদলাতে পারে, বাসে প্রদর্শিত অনুমোদিত ভাড়া চার্ট ও কাউন্টারের তথ্যই চূড়ান্ত।"
-              : "Routes, stops, operating hours, trip gaps and fare ranges are collected data — routes and fares can change; the approved fare chart displayed in the bus and counter information are final."}
+              ? "রুট ও স্টপেজ সংগৃহীত তথ্য; ভাড়া BRTA নির্ধারিত হার অনুযায়ী হিসাব করা — রুট ও ভাড়া বদলাতে পারে, বাসে প্রদর্শিত অনুমোদিত ভাড়া চার্ট ও কাউন্টারের তথ্যই চূড়ান্ত।"
+              : "Routes and stops are collected data; fares are calculated from the official BRTA rate — routes and fares can change; the approved fare chart displayed in the bus and counter information are final."}
           </p>
         </section>
       </div>
