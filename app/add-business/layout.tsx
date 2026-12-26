@@ -31,10 +31,27 @@ export const metadata: Metadata = {
   },
 };
 
+const addBizJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "হোম (Home)", "item": "https://khujedekho.xyz" },
+    { "@type": "ListItem", "position": 2, "name": "প্রতিষ্ঠান যুক্ত করুন", "item": "https://khujedekho.xyz/add-business" },
+  ],
+};
+
 export default function AddBusinessLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(addBizJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

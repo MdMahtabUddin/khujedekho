@@ -32,6 +32,34 @@ export const metadata: Metadata = {
   },
 };
 
+const ajSaradinJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "হোম (Home)", "item": "https://khujedekho.xyz" },
+        { "@type": "ListItem", "position": 2, "name": "আজ সারাদিন", "item": "https://khujedekho.xyz/aj-saradin" },
+      ],
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "আজ সারাদিন — বাংলাদেশের ব্রেকিং নিউজ ও শিরোনাম",
+      "url": "https://khujedekho.xyz/aj-saradin",
+      "inLanguage": "bn-BD",
+      "publisher": { "@type": "Organization", "name": "KhujeDekho", "url": "https://khujedekho.xyz" },
+    },
+  ],
+};
+
 export default function AjSaradinLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ajSaradinJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

@@ -41,10 +41,38 @@ export const metadata: Metadata = {
   },
 };
 
+const houseRentJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "হোম (Home)", "item": "https://khujedekho.xyz" },
+        { "@type": "ListItem", "position": 2, "name": "বাড়ি ও ফ্ল্যাট ভাড়া ডিরেক্টরি", "item": "https://khujedekho.xyz/house-rent" },
+      ],
+    },
+    {
+      "@type": "Service",
+      "name": "বাংলাদেশ বাড়ি ও ফ্ল্যাট ভাড়া গাইড ও এলাকাভিত্তিক রেট",
+      "serviceType": "Residential Rental Directory & Tenant Information Guide",
+      "provider": { "@type": "Organization", "name": "KhujeDekho", "url": "https://khujedekho.xyz" },
+      "areaServed": "Bangladesh",
+    },
+  ],
+};
+
 export default function HouseRentLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(houseRentJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

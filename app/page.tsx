@@ -1625,6 +1625,208 @@ export default function HomePage() {
         {/* Admin-Controlled Mid-Page Sponsor Banner */}
         <MidSponsorBanner />
 
+        {/* ========================================================================= */}
+        {/* 4. EDITORIAL CIVIC DIRECTORY HUB & FAQ (CLEAN SEO TOPIC AUTHORITY)        */}
+        {/* ========================================================================= */}
+        <section
+          aria-labelledby="home-directory-heading"
+          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full pb-8 space-y-6"
+        >
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: [
+                  {
+                    "@type": "Question",
+                    name: "KhujeDekho (খুঁজে দেখো) কী এবং কী কী সেবা পাওয়া যায়?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "KhujeDekho (khujedekho.xyz) বাংলাদেশের একটি বিনামূল্যের নাগরিক তথ্য ও লাইভ সুপার-অ্যাপ। এখানে ঢাকা ও ৬৪ জেলার বাস-মেট্রো-ট্রেন-লঞ্চ-ফ্লাইট সময়সূচি, বাজুস আজকের স্বর্ণের দাম, ডলার ও রেমিট্যান্স রেট, কাঁচাবাজার ও টিসিবি ট্রাক, ২৪/৭ হাসপাতাল ও ব্লাড ব্যাংক, মার্কেট ছুটি, লোডশেডিং, নামাজের সময়, সরকারি চাকরি ও ই-পাসপোর্ট/এনআইডি গাইড এক ঠিকানায় পাওয়া যায়।",
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: "আজকের ২২, ২১ ও ১৮ ক্যারেট স্বর্ণের দাম ও ডলার রেট কীভাবে দেখব?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "KhujeDekho-এর মোহর (/gold) পেজে বাজুস নির্ধারিত ২২, ২১ ও ১৮ ক্যারেট স্বর্ণ ও রূপার প্রতি ভরি ও গ্রামের সর্বশেষ দাম এবং ভ্যাট-মজুরি ক্যালকুলেটর রয়েছে। এছাড়া /forex পেজে ব্যাংক, ২.৫% প্রবাসী রেমিট্যান্স ও খোলাবাজার ডলার রেট দেখা যায়।",
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: "ঢাকার কোন মার্কেট কোন দিন বন্ধ ও বাস-মেট্রোরেলের রুট কোথায় পাব?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "সাপ্তাহিক পূর্ণ ও অর্ধদিবস মার্কেট ছুটির তালিকা দেখতে /market-holidays পেজ এবং ঢাকা মেট্রোরেল MRT-6 ও সিটি বাস রুট-ভাড়া জানতে /transit-metro ও /transit-buses পেজ ব্যবহার করুন।",
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: "KhujeDekho ব্যবহার করতে বা প্রতিষ্ঠান যুক্ত করতে কি কোনো ফি লাগে?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "না, KhujeDekho সম্পূর্ণ বিনামূল্যে সবার জন্য উন্মুক্ত। আপনার দোকান, ফার্মেসি, ক্লিনিক বা প্রতিষ্ঠান ফ্রি-তে যুক্ত করতে /add-business পেজে গিয়ে ফরম পূরণ করতে পারেন।",
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
+
+          <div className="rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-xs space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-4">
+              <div>
+                <h2
+                  id="home-directory-heading"
+                  className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white tracking-tight"
+                >
+                  {lang === "en"
+                    ? "KhujeDekho — All Bangladesh Live Civic Hubs"
+                    : "খুঁজে দেখো — বাংলাদেশের সকল লাইভ নাগরিক সেবা হাব"}
+                </h2>
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                  {lang === "en"
+                    ? "Direct verified guides covering 64 districts: transit, gold & forex rates, emergency healthcare, government paperwork, and daily utilities."
+                    : "বাংলাদেশের ৬৪ জেলার যাতায়াত, বাজুস স্বর্ণ ও ডলার রেট, জরুরি হাসপাতাল, মার্কেট ছুটি, বিদ্যুৎ ও সরকারি কাগজপত্রের যাচাইকৃত নির্দেশিকা।"}
+                </p>
+              </div>
+              <Link
+                href="/search"
+                className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline shrink-0"
+              >
+                {lang === "en" ? "Explore 3,200+ Listings →" : "সব ডিরেক্টরি দেখুন →"}
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              {[
+                {
+                  titleBn: "যাতায়াত ও সফরনামা",
+                  titleEn: "Transit & Travel",
+                  descBn: "মেট্রোরেল MRT-6, ঢাকা সিটি বাস, আন্তঃজেলা ট্রেন, সদরঘাট লঞ্চ, ফ্লাইট, সেতু টোল ও ১৪২টি দর্শনীয় স্থান।",
+                  links: [
+                    { href: "/transit-metro", label: "মেট্রোরেল MRT-6" },
+                    { href: "/transit-buses", label: "বাস রুট ও ভাড়া" },
+                    { href: "/transit-trains", label: "ট্রেন শিডিউল" },
+                    { href: "/transit-launches", label: "লঞ্চ ও ঘাট" },
+                    { href: "/transit-flights", label: "ফ্লাইট বোর্ড" },
+                    { href: "/tolls", label: "সেতু ও টানেল টোল" },
+                    { href: "/tourist-places", label: "ভ্রমণ গাইড (GhureDekho)" },
+                  ],
+                },
+                {
+                  titleBn: "স্বর্ণ, মুদ্রা ও বাজারদর",
+                  titleEn: "Gold, Forex & Bajaar",
+                  descBn: "বাজুস ২২/২১/১৮ ক্যারেট স্বর্ণ ও রূপার ভরি দাম, ডলার-রিয়াল রেমিট্যান্স রেট, কাঁচাবাজার ও টিসিবি ট্রাক সেল।",
+                  links: [
+                    { href: "/gold", label: "আজকের স্বর্ণের দাম (BAJUS)" },
+                    { href: "/forex", label: "ডলার ও রেমিট্যান্স রেট" },
+                    { href: "/bajaar", label: "আজকের কাঁচাবাজার" },
+                    { href: "/tcb-trucks", label: "টিসিবি ট্রাক সেল" },
+                    { href: "/fuel-cng", label: "জ্বালানি তেল ও এলপিজি" },
+                    { href: "/market-holidays", label: "মার্কেট সাপ্তাহিক ছুটি" },
+                  ],
+                },
+                {
+                  titleBn: "স্বাস্থ্য ও জরুরি সেবা",
+                  titleEn: "Health & Emergency",
+                  descBn: "৯৯৯ ও সরকারি জরুরি হেল্পলাইন, ৬৪ জেলার হাসপাতাল ও আইসিইউ, ২৪/৭ অ্যাম্বুলেন্স এবং রক্তদাতা ও ব্লাড ব্যাংক।",
+                  links: [
+                    { href: "/health_info", label: "স্বাস্থ্য ও হাসপাতাল হাব" },
+                    { href: "/blood", label: "রক্তদাতা ও ব্লাড ব্যাংক" },
+                    { href: "/emergency-helpline", label: "৯৯৯ ও জাতীয় হেল্পলাইন" },
+                    { href: "/house-rent", label: "বাড়ি ও মেস ভাড়া গাইড" },
+                    { href: "/add-business", label: "প্রতিষ্ঠান যুক্ত করুন" },
+                  ],
+                },
+                {
+                  titleBn: "সরকারি সেবা ও দৈনন্দিন",
+                  titleEn: "Govt & Daily Utilities",
+                  descBn: "ই-পাসপোর্ট, স্মার্ট এনআইডি, জন্ম নিবন্ধন, বিআরটিএ লাইসেন্স, নামজারি, চাকরি, বিদ্যুৎ, গ্যাস, নামাজ ও ছুটি।",
+                  links: [
+                    { href: "/gov_services", label: "কাগজপত্র ও সরকারি সেবা" },
+                    { href: "/gov-services-jobs", label: "সরকারি চাকরি সার্কুলার" },
+                    { href: "/gov-services-education", label: "শিক্ষা বোর্ড ও ভর্তি" },
+                    { href: "/electricity", label: "বিদ্যুৎ ও লোডশেডিং" },
+                    { href: "/gas-water", label: "গ্যাস ও ওয়াসা সেবা" },
+                    { href: "/holidays", label: "সরকারি ছুটি ২০২৬-২০২৭" },
+                    { href: "/prayer-times", label: "নামাজের সময়সূচি" },
+                    { href: "/post-codes", label: "৬৪ জেলার পোস্ট কোড" },
+                  ],
+                },
+              ].map((group) => (
+                <div
+                  key={group.titleBn}
+                  className="rounded-2xl border border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 p-4 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-1.5">
+                    <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                      {lang === "en" ? group.titleEn : group.titleBn}
+                    </h3>
+                    <p className="text-[11.5px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {group.descBn}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/80">
+                    {group.links.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-500 px-2 py-1 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Compact Accessible FAQ Accordion */}
+            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-2.5">
+              <h2 className="text-sm font-black text-zinc-900 dark:text-white">
+                {lang === "en" ? "Frequently Asked Questions" : "সাধারণ জিজ্ঞাসা (FAQ)"}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                {[
+                  {
+                    q: "KhujeDekho (খুঁজে দেখো) থেকে কী কী তথ্য পাওয়া যায়?",
+                    a: "ঢাকা মেট্রোরেল, সিটি ও আন্তঃজেলা বাস রুট, ট্রেন-লঞ্চ-ফ্লাইট সময়সূচি, বাজুস আজকের স্বর্ণের দাম, ডলার রেট, কাঁচাবাজার, টিসিবি ট্রাক, ২৪/৭ হাসপাতাল, ব্লাড ব্যাংক, সরকারি চাকরি ও ই-পাসপোর্ট/এনআইডি গাইড।",
+                  },
+                  {
+                    q: "আজকের স্বর্ণের দাম ও ডলার রেট কি নিয়মিত আপডেট হয়?",
+                    a: "হ্যাঁ, /gold পেজে বাজুস নির্ধারিত ২২, ২১ ও ১৮ ক্যারেট স্বর্ণ-রূপার সর্বশেষ দাম ও ভ্যাট-মজুরি ক্যালকুলেটর এবং /forex পেজে ব্যাংক ও রেমিট্যান্স রেট নিয়মিত হালনাগাদ করা হয়।",
+                  },
+                  {
+                    q: "ঢাকার কোন মার্কেট আজ বন্ধ তা কীভাবে দেখব?",
+                    a: "/market-holidays পেজে গেলে ঢাকা শহরের কোন শপিং মল ও মার্কেট আজ পূর্ণদিবস বন্ধ, কোনটি অর্ধদিবস বন্ধ এবং কোনটি খোলা আছে তা সাথে সাথে দেখা যায়।",
+                  },
+                  {
+                    q: "আমার দোকান, ফার্মেসি বা প্রতিষ্ঠান কি বিনামূল্যে যুক্ত করতে পারব?",
+                    a: "হ্যাঁ, /add-business পেজে গিয়ে সম্পূর্ণ বিনামূল্যে আপনার দোকান, হাসপাতাল, ফার্মেসি বা প্রতিষ্ঠানের নাম, ঠিকানা, ফোন ও সময়সূচি যুক্ত করতে পারবেন।",
+                  },
+                ].map((faq) => (
+                  <details
+                    key={faq.q}
+                    className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 px-3.5 py-2.5 group"
+                  >
+                    <summary className="cursor-pointer font-bold text-zinc-900 dark:text-zinc-100 list-none flex items-center justify-between gap-2">
+                      <span>{faq.q}</span>
+                      <ChevronDown className="h-3.5 w-3.5 text-zinc-400 shrink-0 group-open:rotate-180 transition-transform" />
+                    </summary>
+                    <p className="mt-2 text-[11.5px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
   );

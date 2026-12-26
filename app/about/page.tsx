@@ -34,9 +34,32 @@ export const metadata: Metadata = {
   },
 };
 
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "হোম (Home)", "item": "https://khujedekho.xyz" },
+        { "@type": "ListItem", "position": 2, "name": "আমাদের সম্পর্কে", "item": "https://khujedekho.xyz/about" },
+      ],
+    },
+    {
+      "@type": "AboutPage",
+      "name": "KhujeDekho (খুঁজে দেখো) সম্পর্কে",
+      "url": "https://khujedekho.xyz/about",
+      "mainEntity": { "@id": "https://khujedekho.xyz/#organization" },
+    },
+  ],
+};
+
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100 py-12 px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
       <div className="max-w-4xl mx-auto space-y-10">
         {/* Back Link */}
         <Link

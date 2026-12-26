@@ -33,6 +33,34 @@ export const metadata: Metadata = {
   },
 };
 
+const bppaJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "হোম (Home)", "item": "https://khujedekho.xyz" },
+        { "@type": "ListItem", "position": 2, "name": "BPPA ও e-GP দরপত্র", "item": "https://khujedekho.xyz/bppa-tenders" },
+      ],
+    },
+    {
+      "@type": "GovernmentService",
+      "name": "BPPA ও e-GP সরকারি দরপত্র বিজ্ঞপ্তি",
+      "serviceType": "Public Procurement & e-GP Tender Information",
+      "provider": { "@type": "Organization", "name": "Bangladesh Public Procurement Authority (BPPA)", "url": "https://bppa.gov.bd" },
+      "areaServed": "Bangladesh",
+    },
+  ],
+};
+
 export default function BppaTendersLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(bppaJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

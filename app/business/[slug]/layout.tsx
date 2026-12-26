@@ -30,10 +30,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     business.banglaDescription || business.description || "বাংলাদেশের নির্ভরযোগ্য প্রতিষ্ঠান ও জরুরি নাগরিক সেবা।";
   const url = `https://khujedekho.xyz/business/${business.slug}`;
 
-  const compactTitle =
-    nameBn.length + nameEn.length <= 34 && nameBn !== nameEn
+  let compactTitle =
+    nameBn.length + nameEn.length <= 32 && nameBn !== nameEn
       ? `${nameBn} (${nameEn}) — সময়সূচি ও ঠিকানা`
-      : `${nameBn} — সময়সূচি, ঠিকানা ও ফোন`;
+      : nameBn.length <= 38
+      ? `${nameBn} — সময়সূচি ও ঠিকানা`
+      : nameBn.length <= 48
+      ? `${nameBn} — সময়সূচি`
+      : nameBn;
+  if (compactTitle.length > 58) {
+    compactTitle = `${compactTitle.slice(0, 55).trim()}...`;
+  }
 
   const phoneBit = business.phone ? ` ফোন: ${business.phone}।` : "";
   const fullDesc = `${rawDesc} ঠিকানা: ${address}।${phoneBit} লাইভ খোলা/বন্ধ স্ট্যাটাস দেখুন।`;
