@@ -206,6 +206,43 @@ export function getSitemapEntries(): MetadataRoute.Sitemap {
       changeFrequency: "hourly",
       priority: 0.98,
     },
+    // English international pages (hreflang pairs of gold/prayer/tourist/forex)
+    {
+      url: `${baseUrl}/en`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/en/bangladesh-visa-guide`,
+      lastModified: contentUpdated,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/en/gold-price`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/en/prayer-times`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/en/travel-guide`,
+      lastModified: touristUpdated,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/en/currency-converter`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.9,
+    },
     {
       url: `${baseUrl}/fuel-cng`,
       lastModified: contentUpdated,

@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Download, X, Smartphone, Share } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -10,6 +11,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function PwaInstallPrompt() {
+  const pathname = usePathname();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
@@ -77,6 +79,8 @@ export function PwaInstallPrompt() {
     sessionStorage.setItem("kd_pwa_dismissed", "true");
   };
 
+  // Bangla install banner stays off the English edition (/en/*).
+  if (pathname === "/en" || pathname?.startsWith("/en/")) return null;
   if (!showPrompt || isDismissed) return null;
 
   return (

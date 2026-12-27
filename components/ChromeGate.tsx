@@ -18,7 +18,10 @@ export const STANDALONE_PATHS = new Set([
 ]);
 
 export function isStandalonePath(pathname: string | null): boolean {
-  return !!pathname && STANDALONE_PATHS.has(pathname);
+  if (!pathname) return false;
+  // English international pages carry their own English chrome (EnShell).
+  if (pathname === "/en" || pathname.startsWith("/en/")) return true;
+  return STANDALONE_PATHS.has(pathname);
 }
 
 /** Renders children everywhere EXCEPT the standalone sub-brand pages. */

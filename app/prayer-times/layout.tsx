@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://khujedekho.xyz/prayer-times",
+    languages: {
+      "bn-BD": "https://khujedekho.xyz/prayer-times",
+      en: "https://khujedekho.xyz/en/prayer-times",
+      "x-default": "https://khujedekho.xyz/prayer-times",
+    },
   },
   openGraph: {
     title: "আজকের নামাজের সময়সূচি ও বাংলা ক্যালেন্ডার | KhujeDekho",

@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://khujedekho.xyz/forex",
+    languages: {
+      "bn-BD": "https://khujedekho.xyz/forex",
+      en: "https://khujedekho.xyz/en/currency-converter",
+      "x-default": "https://khujedekho.xyz/forex",
+    },
   },
   openGraph: {
     title: "আজকের ডলার, রিয়াল, দিরহাম ও প্রবাসী রেমিট্যান্স লাইভ রেট | KhujeDekho",

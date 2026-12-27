@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://khujedekho.xyz/gold",
+    languages: {
+      "bn-BD": "https://khujedekho.xyz/gold",
+      en: "https://khujedekho.xyz/en/gold-price",
+      "x-default": "https://khujedekho.xyz/gold",
+    },
   },
   openGraph: {
     title: "আজকের স্বর্ণের দাম (BAJUS ২২, ২১ ও ১৮ ক্যারেট লাইভ রেট) | KhujeDekho",

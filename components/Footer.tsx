@@ -39,6 +39,13 @@ export function Footer() {
                 <span>১৬২৬৩</span>
               </a>
               <Link prefetch={false}
+                href="/en"
+                hrefLang="en"
+                className="inline-flex items-center gap-1 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-2.5 py-1 font-semibold transition-colors"
+              >
+                <span>English edition</span>
+              </Link>
+              <Link prefetch={false}
                 href="/add-business"
                 className="inline-flex items-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 font-semibold transition-colors"
               >

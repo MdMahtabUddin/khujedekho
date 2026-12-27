@@ -43,6 +43,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://khujedekho.xyz/tourist-places",
+    languages: {
+      "bn-BD": "https://khujedekho.xyz/tourist-places",
+      en: "https://khujedekho.xyz/en/travel-guide",
+      "x-default": "https://khujedekho.xyz/tourist-places",
+    },
   },
 };
 
